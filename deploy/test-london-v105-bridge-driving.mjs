@@ -8,7 +8,9 @@ import {MachineCore} from '../src/machine.ts';
 const {chromium}=await import(process.env.PLAYWRIGHT_MODULE||'playwright');
 const out=resolve(process.env.EVIDENCE_DIR||'london-v105-bridge-evidence');
 await mkdir(out,{recursive:true});
-const cases=JSON.parse(await readFile('docs/street-atlas/sources/london-v105-bridge-seams.json','utf8')).cases;
+const allCases=JSON.parse(await readFile('docs/street-atlas/sources/london-v105-bridge-seams.json','utf8')).cases;
+const cases=process.env.BRIDGE_CASE_LIMIT?allCases.slice(0,Math.max(1,Math.min(allCases.length,Number(process.env.BRIDGE_CASE_LIMIT)))):allCases;
+assert.ok(cases.length>0);
 const raw=await readFile('axiom0-casino/floor/london-crossings.js','utf8');
 const ways=Function(raw.replace(/^export /gm,'')+';return sourceLondonCrossings')();
 for (const c of cases) {
@@ -27,16 +29,24 @@ try {
  for(const [name,w,h,mobile] of [['desktop',1100,720,false],['mobile',390,844,true]]) {
   const ctx=await browser.newContext({viewport:{width:w,height:h},deviceScaleFactor:1,isMobile:mobile,hasTouch:mobile,serviceWorkers:'block'});
   const page=await ctx.newPage(),errors=[];
+  await page.addInitScript(()=>{window.bbBridgeFrames=0;const f=()=>{window.bbBridgeFrames++;requestAnimationFrame(f)};requestAnimationFrame(f)});
   page.on('pageerror',e=>errors.push(e.message));
   await page.route('**/*',r=>{let u=new URL(r.request().url());return u.origin!==origin||u.pathname.startsWith('/api/')?r.abort():r.continue()});
   await page.goto(origin+'/casino-floor/truth-ave.html?city=ldn&osm=0&quality=low'+(mobile?'&touch=1':''),{waitUntil:'domcontentloaded',timeout:90000});
   await page.waitForFunction(()=>window.TruthAve&&!document.getElementById('btn-start').disabled,null,{timeout:120000});
   if(mobile) await page.locator('#btn-start').tap(); else await page.locator('#btn-start').click();
-  await page.waitForFunction(()=>TruthAve.state.phase==='running'&&TruthAve.core.tick>0,null,{timeout:60000});
-  const useCar=()=>mobile?page.locator('#touch [data-t="car"]').tap():page.keyboard.press('KeyV');
+  await page.waitForFunction(()=>TruthAve.state.phase==='running'&&TruthAve.core.tick>0,null,{timeout:300000});
+  const useCar=async()=>{
+   if(!mobile)return page.keyboard.press('KeyV');
+   const car=page.locator('#touch [data-t="car"]'),more=page.locator('#touch [data-t="more"]');
+   assert.ok(await more.isVisible(),'MORE touch control hidden');
+   if(!await car.isVisible())await more.tap();
+   await car.waitFor({state:'visible',timeout:10000});await car.tap();
+   if(await car.isVisible())await more.tap();
+  };
   const trace=()=>page.evaluate(()=>{
    const t=TruthAve,d=t.vehicles.driving,c=t.core,p=d||c,a=t.atlas,g=a.metersToLatLon(p.x,p.z);
-   return {driving:!!d,x:p.x,z:p.z,yaw:d?.yaw,v:d?.v,position:[c.x,c.z],street:document.querySelector('#hud-street').textContent,gps:document.querySelector('#hud-gps').textContent,calculated:g,telemetry:a.getPlayerLocationTelemetry(p.x,p.z),paused:t.state.paused,phase:t.state.phase,tick:c.tick,stall:t.vehicles.stall};
+   return {driving:!!d,x:p.x,z:p.z,yaw:d?.yaw,v:d?.v,position:[c.x,c.z],street:document.querySelector('#hud-street').textContent,gps:document.querySelector('#hud-gps').textContent,calculated:g,telemetry:a.getPlayerLocationTelemetry(p.x,p.z),paused:t.state.paused,phase:t.state.phase,tick:c.tick,stall:t.vehicles.stall,frames:window.bbBridgeFrames,wallMs:performance.now()};
   });
   for(const c of cases){
    const row={viewport:name,from:c.from.n,to:c.to.n,sourceWayIds:[c.from.id,c.to.id],success:false};
@@ -60,9 +70,10 @@ try {
     assert.equal(row.setup.startStreet.street,c.from.n,'source centerline starting label');
     assert.equal(row.setup.targetStreet.street,c.to.n,'source centerline target label');
     await useCar();
-    await page.waitForFunction(()=>TruthAve.vehicles.driving===window.__bbBridgeFixtureCar,null,{timeout:6000});
-    await page.waitForFunction(n=>document.querySelector('#hud-street').textContent===n,c.from.n,{timeout:6000});
+    await page.waitForFunction(()=>TruthAve.vehicles.driving===window.__bbBridgeFixtureCar,null,{timeout:30000});
+    await page.waitForFunction(n=>document.querySelector('#hud-street').textContent===n,c.from.n,{timeout:30000});
     row.initial=await trace();
+    row.frameStart=row.initial.frames;
     const cross=async()=>{
       const handle=await page.waitForFunction(({s,ux,uz,n,x,z})=>{
       const T=TruthAve,d=T.vehicles.driving;if(!d)return false;
@@ -72,7 +83,7 @@ try {
       if((d.x-s.x)*ux+(d.z-s.z)*uz>1.5&&Math.hypot(d.x-x,d.z-z)>6.5&&street===n&&t.street===n&&gps===expected)
        return {driving:true,x:d.x,z:d.z,yaw:d.yaw,v:d.v,position:[T.core.x,T.core.z],street,gps,calculated:g,telemetry:t,tick:T.core.tick};
       return false;
-    },{s:row.setup.seam,ux:row.setup.ux,uz:row.setup.uz,n:c.to.n,x:row.initial.x,z:row.initial.z},{timeout:18000});
+    },{s:row.setup.seam,ux:row.setup.ux,uz:row.setup.uz,n:c.to.n,x:row.initial.x,z:row.initial.z},{timeout:120000,polling:250});
     try{return await handle.jsonValue()}finally{await handle.dispose()}
     };
     if(mobile){
@@ -91,7 +102,7 @@ try {
     assert.ok(Math.abs(+t.lat-g.lat)<=.000001&&Math.abs(+t.lon-g.lon)<=.000001,'coordinate round trip');
     assert.equal(row.final.gps,Math.abs(+t.lat).toFixed(6)+'°'+(+t.lat>=0?'N':'S')+', '+Math.abs(+t.lon).toFixed(6)+'°'+(+t.lon>=0?'E':'W'),'HUD GPS mismatch');
     row.movementM=Math.hypot(row.final.x-row.initial.x,row.final.z-row.initial.z);
-    row.success=true;
+    row.success=true;row.frameEnd=await page.evaluate(()=>window.bbBridgeFrames);row.elapsedWallMs=(await page.evaluate(()=>performance.now()))-row.initial.wallMs;
    }catch(e){row.error=String(e);row.last=await trace().catch(()=>null);}
    await page.screenshot({path:resolve(out,name+'-'+c.from.id+'.png')}).catch(()=>{});
    console.log('BRIDGE_RESULT '+JSON.stringify(row));

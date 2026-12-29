@@ -1,0 +1,40 @@
+name: London bridge control diagnostic reserve
+on:
+  pull_request:
+    paths:
+      - '.github/workflows/london-v105-control-diagnostic.yml'
+      - 'deploy/test-london-v105-bridge-driving.mjs'
+permissions:
+  contents: read
+jobs:
+  focused:
+    if: github.head_ref == 'reserve/street-v105-bridge-control-diagnostic-20261228'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: ${{ github.event.pull_request.head.sha }}
+          persist-credentials: false
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 24
+      - run: npm install --no-audit --no-fund
+      - run: npm run build:casino
+      - name: Install browser
+        run: |
+          npm ci --prefix engine/axiom
+          cd engine/axiom
+          npx playwright install --with-deps chromium
+      - name: First bridge seam actual controls, desktop and touch; bounded wall budget
+        env:
+          PLAYWRIGHT_MODULE: file://${{ github.workspace }}/engine/axiom/node_modules/playwright/index.mjs
+          BRIDGE_CASE_LIMIT: '1'
+          EVIDENCE_DIR: london-focused-control-evidence
+        run: node deploy/test-london-v105-bridge-driving.mjs
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: london-focused-control-evidence
+          path: london-focused-control-evidence
+          if-no-files-found: ignore

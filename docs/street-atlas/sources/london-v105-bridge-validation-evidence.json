@@ -1,0 +1,983 @@
+{
+  "date": "2026-12-28",
+  "tested_sha": "96dccaeca6c8822afbb6a4a64c79c1f0d0278bcb",
+  "workflow": 52447713654,
+  "job": 162245942309,
+  "artifact_id": 18114591822,
+  "artifact_sha256": "4a23a12cd277bbd32ef9d829a9ffdc6a37b7af1664ca86c65e61b113f23c0949",
+  "source_mapped_cases": 12,
+  "source_labels_correct_cases": 12,
+  "actual_driving_pass": 0,
+  "hold": 12,
+  "notes": "All six source seam geometries and start/end street lookup verified in both viewports. Desktop all six entered fixture car, two applied W and moved only 0.343 and 0.263 m before wall deadline; four timed out on setup/HUD. Mobile CAR button is deliberately hidden until MORE drawer opened; original harness omitted that tap. This is a harness error, not a confirmed mobile gameplay defect. Do not widen spatial tolerances or alter gameplay. New focused one seam uses actual MORE/CAR controls and longer low-performance runner wall budget with frame count; no physical device performance claim.",
+  "rows": [
+    {
+      "viewport": "desktop",
+      "from": "TOWER BRIDGE",
+      "to": "TOWER BRIDGE ROAD",
+      "sourceWayIds": [
+        153173959,
+        971902662
+      ],
+      "success": false,
+      "setup": {
+        "first": {
+          "x": 3581.671325046182,
+          "z": 350.17925843866914
+        },
+        "last": {
+          "x": 3578.587052821047,
+          "z": 357.5607982548936
+        },
+        "seam": {
+          "x": 3579.738468121003,
+          "z": 354.79055588155734
+        },
+        "ux": -0.38657138503585886,
+        "uz": 0.9222594885776403,
+        "exact": [
+          true,
+          true
+        ],
+        "startStreet": {
+          "street": "TOWER BRIDGE",
+          "cross": "TOWER BRIDGE ROAD · 5 m",
+          "lat": "51.504253",
+          "lon": "-0.076213",
+          "friction": 11.5
+        },
+        "targetStreet": {
+          "street": "TOWER BRIDGE ROAD",
+          "cross": "TOWER BRIDGE · 3 m",
+          "lat": "51.504186",
+          "lon": "-0.076257",
+          "friction": 11.5
+        },
+        "collision": [
+          [],
+          []
+        ]
+      },
+      "initial": {
+        "driving": true,
+        "x": 3581.6711988835063,
+        "z": 350.17914750579706,
+        "yaw": -0.3972133057935056,
+        "v": -0.0004397052626128849,
+        "position": [
+          3581.6711988835063,
+          350.17914750579706
+        ],
+        "street": "TOWER BRIDGE",
+        "gps": "51.504253°N, 0.076213°W",
+        "calculated": {
+          "lat": 51.504252547890665,
+          "lon": -0.07621266259438036
+        },
+        "telemetry": {
+          "street": "TOWER BRIDGE",
+          "cross": "TOWER BRIDGE ROAD · 5 m",
+          "lat": "51.504253",
+          "lon": "-0.076213",
+          "friction": 11.5
+        },
+        "paused": false,
+        "phase": "running",
+        "tick": 24,
+        "stall": 0
+      },
+      "error": "TimeoutError: page.waitForFunction: Timeout 18000ms exceeded.",
+      "last": {
+        "driving": true,
+        "x": 3581.5409741369513,
+        "z": 350.49634800833695,
+        "yaw": -0.3951364233462008,
+        "v": 1.3486614710337481,
+        "position": [
+          3581.5409741369513,
+          350.49634800833695
+        ],
+        "street": "TOWER BRIDGE",
+        "gps": "51.504250°N, 0.076214°W",
+        "calculated": {
+          "lat": 51.504249696854565,
+          "lon": -0.07621453824057067
+        },
+        "telemetry": {
+          "street": "TOWER BRIDGE",
+          "cross": "TOWER BRIDGE ROAD · 5 m",
+          "lat": "51.504250",
+          "lon": "-0.076215",
+          "friction": 11.5
+        },
+        "paused": false,
+        "phase": "running",
+        "tick": 24,
+        "stall": 0
+      }
+    },
+    {
+      "viewport": "desktop",
+      "from": "SOUTHWARK BRIDGE",
+      "to": "QUEEN STREET PLACE",
+      "sourceWayIds": [
+        2700151,
+        3713141
+      ],
+      "success": false,
+      "setup": {
+        "first": {
+          "x": 2378.818423414062,
+          "z": -263.1327918318505
+        },
+        "last": {
+          "x": 2381.522390593134,
+          "z": -270.6618455021297
+        },
+        "seam": {
+          "x": 2380.5283377517558,
+          "z": -267.83132276797835
+        },
+        "ux": 0.341982867538718,
+        "uz": -0.9397061872255676,
+        "exact": [
+          true,
+          true
+        ],
+        "startStreet": {
+          "street": "SOUTHWARK BRIDGE",
+          "cross": "QUEEN STREET PLACE · 5 m",
+          "lat": "51.509765",
+          "lon": "-0.093538",
+          "friction": 11.5
+        },
+        "targetStreet": {
+          "street": "QUEEN STREET PLACE",
+          "cross": "SOUTHWARK BRIDGE · 3 m",
+          "lat": "51.509833",
+          "lon": "-0.093499",
+          "friction": 11.5
+        },
+        "collision": [
+          [],
+          []
+        ]
+      },
+      "error": "TimeoutError: page.waitForFunction: Timeout 6000ms exceeded.",
+      "last": {
+        "driving": true,
+        "x": 2378.818576550907,
+        "z": -263.1326997555594,
+        "yaw": 2.7929229578630617,
+        "v": -0.00034951880544190615,
+        "position": [
+          2378.818576550907,
+          -263.1326997555594
+        ],
+        "street": "SOUTHWARK BRIDGE",
+        "gps": "51.509765°N, 0.093562°W",
+        "calculated": {
+          "lat": 51.50976506821374,
+          "lon": -0.09353752594220785
+        },
+        "telemetry": {
+          "street": "SOUTHWARK BRIDGE",
+          "cross": "QUEEN STREET PLACE · 5 m",
+          "lat": "51.509765",
+          "lon": "-0.093538",
+          "friction": 11.5
+        },
+        "paused": false,
+        "phase": "running",
+        "tick": 36,
+        "stall": 0
+      }
+    },
+    {
+      "viewport": "desktop",
+      "from": "LONDON BRIDGE",
+      "to": "KING WILLIAM STREET",
+      "sourceWayIds": [
+        849624791,
+        4223982
+      ],
+      "success": false,
+      "setup": {
+        "first": {
+          "x": 2803.1458109775695,
+          "z": -171.69591756241644
+        },
+        "last": {
+          "x": 2804.837936244252,
+          "z": -179.51474983862525
+        },
+        "seam": {
+          "x": 2804.227403405132,
+          "z": -176.5775318262271
+        },
+        "ux": 0.21631848551251096,
+        "uz": -0.9763228527621323,
+        "exact": [
+          true,
+          true
+        ],
+        "startStreet": {
+          "street": "LONDON BRIDGE",
+          "cross": "KING WILLIAM STREET · 5 m",
+          "lat": "51.508943",
+          "lon": "-0.087426",
+          "friction": 11.5
+        },
+        "targetStreet": {
+          "street": "KING WILLIAM STREET",
+          "cross": "LONDON BRIDGE · 3 m",
+          "lat": "51.509014",
+          "lon": "-0.087402",
+          "friction": 11.5
+        },
+        "collision": [
+          [],
+          []
+        ]
+      },
+      "error": "TimeoutError: page.waitForFunction: Timeout 6000ms exceeded.",
+      "last": {
+        "driving": true,
+        "x": 2803.1459020497705,
+        "z": -171.69581719705818,
+        "yaw": 2.923722865333981,
+        "v": -0.0005356730298719612,
+        "position": [
+          2803.1459020497705,
+          -171.69581719705818
+        ],
+        "street": "LONDON BRIDGE",
+        "gps": "51.508943°N, 0.087426°W",
+        "calculated": {
+          "lat": 51.50894322256436,
+          "lon": -0.08742587702318991
+        },
+        "telemetry": {
+          "street": "LONDON BRIDGE",
+          "cross": "KING WILLIAM STREET · 5 m",
+          "lat": "51.508943",
+          "lon": "-0.087426",
+          "friction": 11.5
+        },
+        "paused": false,
+        "phase": "running",
+        "tick": 48,
+        "stall": 0
+      }
+    },
+    {
+      "viewport": "desktop",
+      "from": "WATERLOO BRIDGE",
+      "to": "LANCASTER PLACE",
+      "sourceWayIds": [
+        225025827,
+        944217726
+      ],
+      "success": false,
+      "setup": {
+        "first": {
+          "x": 661.828406823245,
+          "z": -316.2274514473982
+        },
+        "last": {
+          "x": 658.0914405402812,
+          "z": -323.29925197333927
+        },
+        "seam": {
+          "x": 659.4253245768416,
+          "z": -320.61210601954195
+        },
+        "ux": -0.4806164492806829,
+        "uz": -0.876930914428749,
+        "exact": [
+          true,
+          true
+        ],
+        "startStreet": {
+          "street": "WATERLOO BRIDGE",
+          "cross": "LANCASTER PLACE · 5 m",
+          "lat": "51.510242",
+          "lon": "-0.118268",
+          "friction": 11.5
+        },
+        "targetStreet": {
+          "street": "LANCASTER PLACE",
+          "cross": "WATERLOO BRIDGE · 3 m",
+          "lat": "51.510306",
+          "lon": "-0.118321",
+          "friction": 11.5
+        },
+        "collision": [
+          [],
+          []
+        ]
+      },
+      "error": "TimeoutError: page.waitForFunction: Timeout 6000ms exceeded.",
+      "last": {
+        "driving": true,
+        "x": 661.8282523499213,
+        "z": -316.2272770143329,
+        "yaw": -2.640705478259704,
+        "v": -0.0005380174341225094,
+        "position": [
+          661.8282523499213,
+          -316.2272770143329
+        ],
+        "street": "WATERLOO BRIDGE",
+        "gps": "51.510242°N, 0.118268°W",
+        "calculated": {
+          "lat": 51.51024228863185,
+          "lon": -0.11826759027763636
+        },
+        "telemetry": {
+          "street": "WATERLOO BRIDGE",
+          "cross": "LANCASTER PLACE · 5 m",
+          "lat": "51.510242",
+          "lon": "-0.118268",
+          "friction": 11.5
+        },
+        "paused": false,
+        "phase": "running",
+        "tick": 60,
+        "stall": 0
+      }
+    },
+    {
+      "viewport": "desktop",
+      "from": "WESTMINSTER BRIDGE",
+      "to": "WESTMINSTER BRIDGE ROAD",
+      "sourceWayIds": [
+        216998718,
+        27747227
+      ],
+      "success": false,
+      "setup": {
+        "first": {
+          "x": 536.698880189525,
+          "z": 734.2400560695816
+        },
+        "last": {
+          "x": 544.6940934942897,
+          "z": 734.4482259891911
+        },
+        "seam": {
+          "x": 541.6941107289026,
+          "z": 734.4583949311465
+        },
+        "ux": 0.9990461078755288,
+        "uz": 0.043667772312983286,
+        "exact": [
+          true,
+          true
+        ],
+        "startStreet": {
+          "street": "WESTMINSTER BRIDGE",
+          "cross": "WESTMINSTER BRIDGE ROAD · 5 m",
+          "lat": "51.500801",
+          "lon": "-0.120070",
+          "friction": 11.5
+        },
+        "targetStreet": {
+          "street": "WESTMINSTER BRIDGE ROAD",
+          "cross": "WESTMINSTER BRIDGE · 3 m",
+          "lat": "51.500799",
+          "lon": "-0.119955",
+          "friction": 11.5
+        },
+        "collision": [
+          [],
+          []
+        ]
+      },
+      "error": "TimeoutError: page.waitForFunction: Timeout 6000ms exceeded.",
+      "last": {
+        "driving": true,
+        "x": 536.6988281235831,
+        "z": 734.2400290869732,
+        "yaw": 1.5568883863349519,
+        "v": -0.0004394622607829576,
+        "position": [
+          536.6988281235831,
+          734.2400290869732
+        ],
+        "street": "WESTMINSTER BRIDGE",
+        "gps": "51.500801°N, 0.120070°W",
+        "calculated": {
+          "lat": 51.50080056269836,
+          "lon": -0.12006984779053906
+        },
+        "telemetry": {
+          "street": "WESTMINSTER BRIDGE",
+          "cross": "WESTMINSTER BRIDGE ROAD · 5 m",
+          "lat": "51.500801",
+          "lon": "-0.120070",
+          "friction": 11.5
+        },
+        "paused": false,
+        "phase": "running",
+        "tick": 72,
+        "stall": 0
+      }
+    },
+    {
+      "viewport": "desktop",
+      "from": "TOWER BRIDGE",
+      "to": "TOWER BRIDGE APPROACH",
+      "sourceWayIds": [
+        24951423,
+        245601870
+      ],
+      "success": false,
+      "setup": {
+        "first": {
+          "x": 3702.5193536235815,
+          "z": 63.941393106053496
+        },
+        "last": {
+          "x": 3705.390107803163,
+          "z": 56.48130931024544
+        },
+        "seam": {
+          "x": 3704.4612095000425,
+          "z": 59.333877967168455
+        },
+        "ux": 0.3883711752921954,
+        "uz": -0.9215030277770083,
+        "exact": [
+          true,
+          true
+        ],
+        "startStreet": {
+          "street": "TOWER BRIDGE",
+          "cross": "TOWER BRIDGE APPROACH · 5 m",
+          "lat": "51.506825",
+          "lon": "-0.074472",
+          "friction": 11.5
+        },
+        "targetStreet": {
+          "street": "TOWER BRIDGE APPROACH",
+          "cross": "TOWER BRIDGE · 3 m",
+          "lat": "51.506892",
+          "lon": "-0.074431",
+          "friction": 11.5
+        },
+        "collision": [
+          [],
+          []
+        ]
+      },
+      "initial": {
+        "driving": true,
+        "x": 3702.5195316479744,
+        "z": 63.94162162491455,
+        "yaw": 2.7431904569171834,
+        "v": -0.0007208376713489756,
+        "position": [
+          3702.5195316479744,
+          63.94162162491455
+        ],
+        "street": "TOWER BRIDGE",
+        "gps": "51.506825°N, 0.074472°W",
+        "calculated": {
+          "lat": 51.506825285048265,
+          "lon": -0.07447206627186741
+        },
+        "telemetry": {
+          "street": "TOWER BRIDGE",
+          "cross": "TOWER BRIDGE APPROACH · 5 m",
+          "lat": "51.506825",
+          "lon": "-0.074472",
+          "friction": 11.5
+        },
+        "paused": false,
+        "phase": "running",
+        "tick": 84,
+        "stall": 0
+      },
+      "error": "TimeoutError: page.waitForFunction: Timeout 18000ms exceeded.",
+      "last": {
+        "driving": true,
+        "x": 3702.620405396407,
+        "z": 63.69897622003034,
+        "yaw": 2.739976274844642,
+        "v": 1.1716303532699661,
+        "position": [
+          3702.620405396407,
+          63.69897622003034
+        ],
+        "street": "TOWER BRIDGE",
+        "gps": "51.506827°N, 0.074471°W",
+        "calculated": {
+          "lat": 51.50682746597422,
+          "lon": -0.07447061337242275
+        },
+        "telemetry": {
+          "street": "TOWER BRIDGE",
+          "cross": "TOWER BRIDGE APPROACH · 5 m",
+          "lat": "51.506827",
+          "lon": "-0.074471",
+          "friction": 11.5
+        },
+        "paused": false,
+        "phase": "running",
+        "tick": 84,
+        "stall": 0
+      }
+    },
+    {
+      "viewport": "mobile",
+      "from": "TOWER BRIDGE",
+      "to": "TOWER BRIDGE ROAD",
+      "sourceWayIds": [
+        153173959,
+        971902662
+      ],
+      "success": false,
+      "setup": {
+        "first": {
+          "x": 3581.671325046182,
+          "z": 350.17925843866914
+        },
+        "last": {
+          "x": 3578.587052821047,
+          "z": 357.5607982548936
+        },
+        "seam": {
+          "x": 3579.738468121003,
+          "z": 354.79055588155734
+        },
+        "ux": -0.38657138503585886,
+        "uz": 0.9222594885776403,
+        "exact": [
+          true,
+          true
+        ],
+        "startStreet": {
+          "street": "TOWER BRIDGE",
+          "cross": "TOWER BRIDGE ROAD · 5 m",
+          "lat": "51.504253",
+          "lon": "-0.076213",
+          "friction": 11.5
+        },
+        "targetStreet": {
+          "street": "TOWER BRIDGE ROAD",
+          "cross": "TOWER BRIDGE · 3 m",
+          "lat": "51.504186",
+          "lon": "-0.076257",
+          "friction": 11.5
+        },
+        "collision": [
+          [],
+          []
+        ]
+      },
+      "error": "TimeoutError: locator.tap: Timeout 30000ms exceeded.\nCall log:\n  - waiting for locator('#touch [data-t=\"car\"]')\n    - locator resolved to <button data-t=\"car\" class=\"more\" type=\"button\">CAR</button>\n  - attempting tap action\n    2 × waiting for element to be visible, enabled and stable\n      - element is not visible\n    - retrying tap action\n    - waiting 20ms\n    2 × waiting for element to be visible, enabled and stable\n      - element is not visible\n    - retrying tap action\n      - waiting 100ms\n    36 × waiting for element to be visible, enabled and stable\n       - element is not visible\n     - retrying tap action\n       - waiting 500ms\n    - waiting for element to be visible, enabled and stable\n",
+      "last": {
+        "driving": false,
+        "x": 3579.8560643464507,
+        "z": 350.17925843866914,
+        "position": [
+          3579.8560643464507,
+          350.17925843866914
+        ],
+        "street": "TOWER BRIDGE",
+        "gps": "51.504253°N, 0.076239°W",
+        "calculated": {
+          "lat": 51.50425254689359,
+          "lon": -0.0762388062442578
+        },
+        "telemetry": {
+          "street": "TOWER BRIDGE",
+          "cross": "TOWER BRIDGE ROAD · 5 m",
+          "lat": "51.504253",
+          "lon": "-0.076239",
+          "friction": 11.5
+        },
+        "paused": false,
+        "phase": "running",
+        "tick": 1972,
+        "stall": 0
+      }
+    },
+    {
+      "viewport": "mobile",
+      "from": "SOUTHWARK BRIDGE",
+      "to": "QUEEN STREET PLACE",
+      "sourceWayIds": [
+        2700151,
+        3713141
+      ],
+      "success": false,
+      "setup": {
+        "first": {
+          "x": 2378.818423414062,
+          "z": -263.1327918318505
+        },
+        "last": {
+          "x": 2381.522390593134,
+          "z": -270.6618455021297
+        },
+        "seam": {
+          "x": 2380.5283377517558,
+          "z": -267.83132276797835
+        },
+        "ux": 0.341982867538718,
+        "uz": -0.9397061872255676,
+        "exact": [
+          true,
+          true
+        ],
+        "startStreet": {
+          "street": "SOUTHWARK BRIDGE",
+          "cross": "QUEEN STREET PLACE · 5 m",
+          "lat": "51.509765",
+          "lon": "-0.093538",
+          "friction": 11.5
+        },
+        "targetStreet": {
+          "street": "QUEEN STREET PLACE",
+          "cross": "SOUTHWARK BRIDGE · 3 m",
+          "lat": "51.509833",
+          "lon": "-0.093499",
+          "friction": 11.5
+        },
+        "collision": [
+          [],
+          []
+        ]
+      },
+      "error": "TimeoutError: locator.tap: Timeout 30000ms exceeded.\nCall log:\n  - waiting for locator('#touch [data-t=\"car\"]')\n    - locator resolved to <button data-t=\"car\" class=\"more\" type=\"button\">CAR</button>\n  - attempting tap action\n    2 × waiting for element to be visible, enabled and stable\n      - element is not visible\n    - retrying tap action\n    - waiting 20ms\n    2 × waiting for element to be visible, enabled and stable\n      - element is not visible\n    - retrying tap action\n      - waiting 100ms\n    35 × waiting for element to be visible, enabled and stable\n       - element is not visible\n     - retrying tap action\n       - waiting 500ms\n",
+      "last": {
+        "driving": false,
+        "x": 2377.0891419408586,
+        "z": -263.1327918318505,
+        "position": [
+          2377.0891419408586,
+          -263.1327918318505
+        ],
+        "street": "SOUTHWARK BRIDGE",
+        "gps": "51.509765°N, 0.093562°W",
+        "calculated": {
+          "lat": 51.50976506904133,
+          "lon": -0.09356243524342381
+        },
+        "telemetry": {
+          "street": "SOUTHWARK BRIDGE",
+          "cross": "QUEEN STREET PLACE · 6 m",
+          "lat": "51.509765",
+          "lon": "-0.093562",
+          "friction": 11.5
+        },
+        "paused": false,
+        "phase": "running",
+        "tick": 3999,
+        "stall": 0
+      }
+    },
+    {
+      "viewport": "mobile",
+      "from": "LONDON BRIDGE",
+      "to": "KING WILLIAM STREET",
+      "sourceWayIds": [
+        849624791,
+        4223982
+      ],
+      "success": false,
+      "setup": {
+        "first": {
+          "x": 2803.1458109775695,
+          "z": -171.69591756241644
+        },
+        "last": {
+          "x": 2804.837936244252,
+          "z": -179.51474983862525
+        },
+        "seam": {
+          "x": 2804.227403405132,
+          "z": -176.5775318262271
+        },
+        "ux": 0.21631848551251096,
+        "uz": -0.9763228527621323,
+        "exact": [
+          true,
+          true
+        ],
+        "startStreet": {
+          "street": "LONDON BRIDGE",
+          "cross": "KING WILLIAM STREET · 5 m",
+          "lat": "51.508943",
+          "lon": "-0.087426",
+          "friction": 11.5
+        },
+        "targetStreet": {
+          "street": "KING WILLIAM STREET",
+          "cross": "LONDON BRIDGE · 3 m",
+          "lat": "51.509014",
+          "lon": "-0.087402",
+          "friction": 11.5
+        },
+        "collision": [
+          [],
+          []
+        ]
+      },
+      "error": "TimeoutError: locator.tap: Timeout 30000ms exceeded.\nCall log:\n  - waiting for locator('#touch [data-t=\"car\"]')\n    - locator resolved to <button data-t=\"car\" class=\"more\" type=\"button\">CAR</button>\n  - attempting tap action\n    2 × waiting for element to be visible, enabled and stable\n      - element is not visible\n    - retrying tap action\n    - waiting 20ms\n    2 × waiting for element to be visible, enabled and stable\n      - element is not visible\n    - retrying tap action\n      - waiting 100ms\n    35 × waiting for element to be visible, enabled and stable\n       - element is not visible\n     - retrying tap action\n       - waiting 500ms\n",
+      "last": {
+        "driving": false,
+        "x": 2801.6707717507666,
+        "z": -171.69591756241644,
+        "position": [
+          2801.6707717507666,
+          -171.69591756241644
+        ],
+        "street": "LONDON BRIDGE",
+        "gps": "51.508943°N, 0.087447°W",
+        "calculated": {
+          "lat": 51.50894322346645,
+          "lon": -0.08744712354198697
+        },
+        "telemetry": {
+          "street": "LONDON BRIDGE",
+          "cross": "KING WILLIAM STREET · 6 m",
+          "lat": "51.508943",
+          "lon": "-0.087447",
+          "friction": 11.5
+        },
+        "paused": false,
+        "phase": "running",
+        "tick": 6064,
+        "stall": 0
+      }
+    },
+    {
+      "viewport": "mobile",
+      "from": "WATERLOO BRIDGE",
+      "to": "LANCASTER PLACE",
+      "sourceWayIds": [
+        225025827,
+        944217726
+      ],
+      "success": false,
+      "setup": {
+        "first": {
+          "x": 661.828406823245,
+          "z": -316.2274514473982
+        },
+        "last": {
+          "x": 658.0914405402812,
+          "z": -323.29925197333927
+        },
+        "seam": {
+          "x": 659.4253245768416,
+          "z": -320.61210601954195
+        },
+        "ux": -0.4806164492806829,
+        "uz": -0.876930914428749,
+        "exact": [
+          true,
+          true
+        ],
+        "startStreet": {
+          "street": "WATERLOO BRIDGE",
+          "cross": "LANCASTER PLACE · 5 m",
+          "lat": "51.510242",
+          "lon": "-0.118268",
+          "friction": 11.5
+        },
+        "targetStreet": {
+          "street": "LANCASTER PLACE",
+          "cross": "WATERLOO BRIDGE · 3 m",
+          "lat": "51.510306",
+          "lon": "-0.118321",
+          "friction": 11.5
+        },
+        "collision": [
+          [],
+          []
+        ]
+      },
+      "error": "TimeoutError: locator.tap: Timeout 30000ms exceeded.\nCall log:\n  - waiting for locator('#touch [data-t=\"car\"]')\n    - locator resolved to <button data-t=\"car\" class=\"more\" type=\"button\">CAR</button>\n  - attempting tap action\n    2 × waiting for element to be visible, enabled and stable\n      - element is not visible\n    - retrying tap action\n    - waiting 20ms\n    2 × waiting for element to be visible, enabled and stable\n      - element is not visible\n    - retrying tap action\n      - waiting 100ms\n    40 × waiting for element to be visible, enabled and stable\n       - element is not visible\n     - retrying tap action\n       - waiting 500ms\n",
+      "last": {
+        "driving": false,
+        "x": 659.8399046211922,
+        "z": -316.2274514473982,
+        "position": [
+          659.8399046211922,
+          -316.2274514473982
+        ],
+        "street": "WATERLOO BRIDGE",
+        "gps": "51.510242°N, 0.118296°W",
+        "calculated": {
+          "lat": 51.51024229019967,
+          "lon": -0.1182962287426059
+        },
+        "telemetry": {
+          "street": "WATERLOO BRIDGE",
+          "cross": "LANCASTER PLACE · 4 m",
+          "lat": "51.510242",
+          "lon": "-0.118296",
+          "friction": 11.5
+        },
+        "paused": false,
+        "phase": "running",
+        "tick": 8858,
+        "stall": 0
+      }
+    },
+    {
+      "viewport": "mobile",
+      "from": "WESTMINSTER BRIDGE",
+      "to": "WESTMINSTER BRIDGE ROAD",
+      "sourceWayIds": [
+        216998718,
+        27747227
+      ],
+      "success": false,
+      "setup": {
+        "first": {
+          "x": 536.698880189525,
+          "z": 734.2400560695816
+        },
+        "last": {
+          "x": 544.6940934942897,
+          "z": 734.4482259891911
+        },
+        "seam": {
+          "x": 541.6941107289026,
+          "z": 734.4583949311465
+        },
+        "ux": 0.9990461078755288,
+        "uz": 0.043667772312983286,
+        "exact": [
+          true,
+          true
+        ],
+        "startStreet": {
+          "street": "WESTMINSTER BRIDGE",
+          "cross": "WESTMINSTER BRIDGE ROAD · 5 m",
+          "lat": "51.500801",
+          "lon": "-0.120070",
+          "friction": 11.5
+        },
+        "targetStreet": {
+          "street": "WESTMINSTER BRIDGE ROAD",
+          "cross": "WESTMINSTER BRIDGE · 3 m",
+          "lat": "51.500799",
+          "lon": "-0.119955",
+          "friction": 11.5
+        },
+        "collision": [
+          [],
+          []
+        ]
+      },
+      "error": "TimeoutError: locator.tap: Timeout 30000ms exceeded.\nCall log:\n  - waiting for locator('#touch [data-t=\"car\"]')\n    - locator resolved to <button data-t=\"car\" class=\"more\" type=\"button\">CAR</button>\n  - attempting tap action\n    2 × waiting for element to be visible, enabled and stable\n      - element is not visible\n    - retrying tap action\n    - waiting 20ms\n    2 × waiting for element to be visible, enabled and stable\n      - element is not visible\n    - retrying tap action\n      - waiting 100ms\n    40 × waiting for element to be visible, enabled and stable\n       - element is not visible\n     - retrying tap action\n       - waiting 500ms\n",
+      "last": {
+        "driving": false,
+        "x": 536.698880189525,
+        "z": 733.14052639078,
+        "position": [
+          536.698880189525,
+          733.14052639078
+        ],
+        "street": "WESTMINSTER BRIDGE",
+        "gps": "51.500810°N, 0.120070°W",
+        "calculated": {
+          "lat": 51.50081044516025,
+          "lon": -0.12006984704062564
+        },
+        "telemetry": {
+          "street": "WESTMINSTER BRIDGE",
+          "cross": "WESTMINSTER BRIDGE ROAD · 5 m",
+          "lat": "51.500810",
+          "lon": "-0.120070",
+          "friction": 11.5
+        },
+        "paused": false,
+        "phase": "running",
+        "tick": 11211,
+        "stall": 0
+      }
+    },
+    {
+      "viewport": "mobile",
+      "from": "TOWER BRIDGE",
+      "to": "TOWER BRIDGE APPROACH",
+      "sourceWayIds": [
+        24951423,
+        245601870
+      ],
+      "success": false,
+      "setup": {
+        "first": {
+          "x": 3702.5193536235815,
+          "z": 63.941393106053496
+        },
+        "last": {
+          "x": 3705.390107803163,
+          "z": 56.48130931024544
+        },
+        "seam": {
+          "x": 3704.4612095000425,
+          "z": 59.333877967168455
+        },
+        "ux": 0.3883711752921954,
+        "uz": -0.9215030277770083,
+        "exact": [
+          true,
+          true
+        ],
+        "startStreet": {
+          "street": "TOWER BRIDGE",
+          "cross": "TOWER BRIDGE APPROACH · 5 m",
+          "lat": "51.506825",
+          "lon": "-0.074472",
+          "friction": 11.5
+        },
+        "targetStreet": {
+          "street": "TOWER BRIDGE APPROACH",
+          "cross": "TOWER BRIDGE · 3 m",
+          "lat": "51.506892",
+          "lon": "-0.074431",
+          "friction": 11.5
+        },
+        "collision": [
+          [],
+          []
+        ]
+      },
+      "error": "TimeoutError: locator.tap: Timeout 30000ms exceeded.\nCall log:\n  - waiting for locator('#touch [data-t=\"car\"]')\n    - locator resolved to <button data-t=\"car\" class=\"more\" type=\"button\">CAR</button>\n  - attempting tap action\n    2 × waiting for element to be visible, enabled and stable\n      - element is not visible\n    - retrying tap action\n    - waiting 20ms\n    2 × waiting for element to be visible, enabled and stable\n      - element is not visible\n    - retrying tap action\n      - waiting 100ms\n    39 × waiting for element to be visible, enabled and stable\n       - element is not visible\n     - retrying tap action\n       - waiting 500ms\n    - waiting for element to be visible, enabled and stable\n",
+      "last": {
+        "driving": false,
+        "x": 3700.7006720440213,
+        "z": 63.941393106053496,
+        "position": [
+          3700.7006720440213,
+          63.941393106053496
+        ],
+        "street": "TOWER BRIDGE",
+        "gps": "51.506825°N, 0.074498°W",
+        "calculated": {
+          "lat": 51.50682528710222,
+          "lon": -0.0744982635744316
+        },
+        "telemetry": {
+          "street": "TOWER BRIDGE",
+          "cross": "TOWER BRIDGE APPROACH · 6 m",
+          "lat": "51.506825",
+          "lon": "-0.074498",
+          "friction": 11.5
+        },
+        "paused": false,
+        "phase": "running",
+        "tick": 13484,
+        "stall": 0
+      }
+    }
+  ]
+}
