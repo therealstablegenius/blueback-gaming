@@ -1,0 +1,56 @@
+name: SimKit construction solid clearance reserve QA
+on:
+  pull_request:
+    branches: ['reserve/simkit-construction-signal-dropout-20261228']
+    paths:
+      - '.github/workflows/simkit-construction-rig-reserve.yml'
+      - 'school-simulators/construction-rig*'
+      - 'school-simulators/construction/**'
+      - 'school-simulators/build.mjs'
+permissions:
+  contents: read
+jobs:
+  local-qa:
+    if: github.head_ref == 'reserve/simkit-construction-solid-clearance-20261229'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 25
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: ${{ github.event.pull_request.head.sha }}
+          fetch-depth: 0
+          persist-credentials: false
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 24
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: npm install --no-audit --no-fund
+      - name: Native Three geometry and trolley dynamics
+        run: node --test school-simulators/construction-rig.test.mjs school-simulators/construction-room.test.mjs
+      - name: School and Institute regression
+        if: success() || failure()
+        run: node --test school-simulators/*.test.mjs institute/test/*.test.mjs
+      - name: Candidate preview and exact paired parent
+        if: success() || failure()
+        run: |
+          node school-simulators/build.mjs
+          mkdir -p parent382
+          cp -a dist-school-preview parent382/dist-school-preview
+          git show d6c3f7632f22d56a7cc3fcdf3a79b8159b4c0831:school-simulators/construction/construction-room.js > parent382/dist-school-preview/casino-floor/construction-room.js
+          git show d6c3f7632f22d56a7cc3fcdf3a79b8159b4c0831:school-simulators/construction/construction-core.js | cmp - parent382/dist-school-preview/casino-floor/construction-core.js
+      - name: Loopback browser setup
+        if: success() || failure()
+        run: |
+          python -m pip install playwright==1.55.0
+          python -m playwright install --with-deps chromium
+      - name: Paired actual WebGL desktop and touch reduced-motion
+        if: success() || failure()
+        run: python school-simulators/construction-rig-browser.py
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: simkit-construction-solid-clearance-evidence
+          path: construction-rig-evidence
+          if-no-files-found: ignore
