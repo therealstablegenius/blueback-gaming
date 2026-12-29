@@ -1,6 +1,16 @@
 // Fictional indexed mannequin apparatus, not human hair or actual salon equipment.
 // All dimensions and lengths are abstract model units; state is bounded integers.
 export const COLS=12, ROWS=4, ZONES=['Front','Right','Back','Left','Crown'];
+// Shared authored geometry units. Grade is a discrete fictional finish, not a real clipper setting.
+export const TUFT_HEIGHTS=Object.freeze([0,.038,.088,.15]);
+export const CUTTER_BOX_Y=-.02, CUTTER_BOX_HEIGHT=.03, RING_TUBE=.012;
+export const CUTTER_FACE_OFFSET=-CUTTER_BOX_Y+CUTTER_BOX_HEIGHT/2;
+export const RING_Y=RING_TUBE-CUTTER_FACE_OFFSET;
+export function guardClearance(grade){
+ if(!Number.isInteger(grade)||grade<1||grade>3)throw new RangeError('Invalid fictional finish grade');
+ return TUFT_HEIGHTS[grade];
+}
+export const guardOriginOffset=grade=>guardClearance(grade)+CUTTER_FACE_OFFSET;
 export const PRESETS=Object.freeze({contrast:[2,1,1,1,3],even:[2,2,2,2,2]});
 export const zone=s=>s.crown?4:s.index;
 export function initial(preset='contrast'){
