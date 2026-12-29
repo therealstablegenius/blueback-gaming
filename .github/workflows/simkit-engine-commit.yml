@@ -1,0 +1,60 @@
+name: Engine render-submit integrity reserve QA
+on:
+  pull_request:
+    branches: ['reserve/simkit-engine-dial-20261228-1656']
+    paths:
+      - '.github/workflows/simkit-engine-commit.yml'
+      - 'school-simulators/engine-workshop/**'
+      - 'docs/engineering/engine-render-commit-2026-12-29.md'
+permissions:
+  contents: read
+jobs:
+  offline-school-qa:
+    if: github.head_ref == 'reserve/simkit-engine-render-commit-20261229'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 18
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: ${{ github.event.pull_request.head.sha }}
+          fetch-depth: 3
+          persist-credentials: false
+      - run: git merge-base --is-ancestor 60364f2124e9e98be714217db6939fddc0588de4 HEAD
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 24
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: npm install --no-audit --no-fund
+      - run: node school-simulators/build.mjs
+      - name: Native engine model and exact handler tests
+        run: node --test school-simulators/engine-workshop/*.test.mjs
+      - name: School and Institute regression
+        if: success() || failure()
+        run: node --test school-simulators/*.test.mjs school-simulators/engine-workshop/*.test.mjs institute/test/*.test.mjs
+      - name: Exact parent preview and red comparison
+        if: success() || failure()
+        run: |
+          mkdir -p engine-parent
+          cp -a dist-school-preview engine-parent/dist-school-preview
+          git show 60364f2124e9e98be714217db6939fddc0588de4:school-simulators/engine-workshop/engine-workshop.js > engine-parent/dist-school-preview/casino-floor/engine-workshop.js
+          if ENGINE_HANDLER_SOURCE="$PWD/engine-parent/dist-school-preview/casino-floor/engine-workshop.js" node --test school-simulators/engine-workshop/engine-workshop-commit.test.mjs > parent-negative.txt 2>&1; then
+            cat parent-negative.txt; echo "Unexpected parent pass"; exit 1
+          fi
+          cat parent-negative.txt
+          grep -E 'fail 15$' parent-negative.txt
+      - name: Paired software Chromium injected draw failure and GL recovery
+        if: success() || failure()
+        run: |
+          python -m pip install playwright
+          python -m playwright install --with-deps chromium
+          python school-simulators/engine-workshop/engine-workshop-commit-browser.py
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: engine-submit-integrity-evidence
+          path: |
+            engine-commit-evidence/
+            parent-negative.txt
+          if-no-files-found: warn
