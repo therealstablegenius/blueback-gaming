@@ -37,8 +37,8 @@ jobs:
           cd candidate
           npm install --no-audit --no-fund
           node school-simulators/build.mjs
-          node --check axiom0-casino/floor/rotorcraft-visual.js
-          node --check axiom0-casino/floor/vehicle-practice.js
+          node --input-type=module --check < axiom0-casino/floor/rotorcraft-visual.js
+          node --input-type=module --check < axiom0-casino/floor/vehicle-practice.js
           node --test school-simulators/immersive.test.mjs school-simulators/rotorcraft-dynamics.test.mjs school-simulators/rotorcraft-visual.test.mjs
           cd ../parent
           ln -s ../candidate/node_modules node_modules
