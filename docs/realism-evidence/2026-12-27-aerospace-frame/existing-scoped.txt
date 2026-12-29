@@ -1,0 +1,14 @@
+✔ the 1976 standard atmosphere at sea level and 11 km (1.560802ms)
+✔ WGS-84: the origin maps to the origin, and a point east of it maps east (0.378961ms)
+✔ the same flight gives the same hash, every time (lockstep and replays) (27.789656ms)
+✔ the autopilot flies toward its waypoint and climbs; the ground stops a fall (24.446939ms)
+✔ subsystems: reaction wheels saturate, slosh settles, sensors repeat from the same seed (2.673579ms)
+✔ flight kernel exports its public API and resolves relative wind in body axes (1.096382ms)
+ℹ tests 6
+ℹ suites 0
+ℹ pass 6
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 179.310949

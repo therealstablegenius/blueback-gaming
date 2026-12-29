@@ -1,0 +1,48 @@
+[
+  {
+    "name": "desktop",
+    "viewport": {
+      "width": 1280,
+      "height": 800
+    },
+    "touch": false,
+    "keyboard": true,
+    "errors": [],
+    "external": [],
+    "sizing": {
+      "noHorizontalOverflow": true,
+      "minButtonHeight": 48
+    },
+    "before": [
+      353.90199395215245,
+      170
+    ],
+    "after": [
+      219.42412974415154,
+      303.90075562822904
+    ]
+  },
+  {
+    "name": "touch",
+    "viewport": {
+      "width": 390,
+      "height": 844
+    },
+    "touch": true,
+    "keyboard": false,
+    "errors": [],
+    "external": [],
+    "sizing": {
+      "noHorizontalOverflow": true,
+      "minButtonHeight": 48
+    },
+    "before": [
+      353.90199395215245,
+      170
+    ],
+    "after": [
+      219.42412974415154,
+      303.90075562822904
+    ]
+  }
+]

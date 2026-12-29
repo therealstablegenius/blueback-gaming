@@ -1,0 +1,15 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Blueback aerospace · educational frame test</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#0a1725;color:#e7f4fd;font:16px/1.5 system-ui,sans-serif}main{max-width:780px;margin:auto;padding:20px}h1{font-size:clamp(24px,5vw,32px);line-height:1.2;margin:0 0 8px}p{margin:0 0 14px}.panel{background:#101f30;border:1px solid #426381;border-radius:12px;padding:14px}svg{display:block;width:100%;max-height:400px}button{min-height:48px;border:1px solid #83a8c3;border-radius:8px;background:#203c54;color:white;padding:10px 15px;font:inherit;touch-action:manipulation}button[aria-pressed=true]{background:#d6f0ff;color:#091b2d}button:focus-visible{outline:3px solid #f8c064;outline-offset:2px}.controls{display:flex;gap:8px;flex-wrap:wrap}.readout{font-variant-numeric:tabular-nums;margin-top:12px}.muted{color:#b7ccdc;font-size:.92rem}.accent{color:#ffcc75} 
+</style></head><body><main><h1>Earth-fixed coordinate study</h1><p>Compare an intentionally unrotated reference with a mean sidereal transform. The marker is a synthetic inertial direction, not a real satellite or an orbit.</p>
+<div class="panel"><svg viewBox="0 0 440 340" role="img" aria-label="North-pole view of Earth and synthetic direction marker">
+<defs><radialGradient id="earth" cx=".36" cy=".35" r=".8"><stop stop-color="#4386ad"/><stop offset=".75" stop-color="#1b4775"/><stop offset="1" stop-color="#14283e"/></radialGradient></defs>
+<circle cx="220" cy="170" r="126" fill="url(#earth)" stroke="#80c3de" stroke-width="2"/>
+<circle cx="220" cy="170" r="95" fill="none" stroke="#6a9ab5" stroke-dasharray="4 7"/><circle cx="220" cy="170" r="60" fill="none" stroke="#6a9ab5" stroke-dasharray="4 7"/>
+<path d="M220 44V296M94 170H346M131 81L309 259M131 259L309 81" stroke="#7199b3" fill="none"/>
+<g font-size="17" text-anchor="middle" fill="#c5e7fb"><text x="220" y="22">North pole view</text><text x="386" y="175">0°</text><text x="55" y="175">180°</text><text x="220" y="321">−90°</text><text x="220" y="42">90°</text></g>
+<line id="ray" x1="220" y1="170" x2="353" y2="170" stroke="#ffcc75" stroke-width="3"/><circle id="marker" cx="353" cy="170" r="6" fill="#ffcc75" stroke="#121f2e" stroke-width="2"/>
+</svg>
+<div class="controls"><button id="naive" aria-pressed="true">Unrotated reference</button><button id="corrected" aria-pressed="false">Sidereal transform</button><button id="step">Advance 6 hours</button><button id="reset">Reset epoch</button></div>
+<p class="readout" role="status" aria-live="polite"><span id="hour">Elapsed 0 h</span> · <strong class="accent" id="longitude">Longitude 0.000°</strong></p><p class="muted">J2000 educational epoch. Fixed camera; equatorial Earth radius and 400 km marker distance drawn proportionally. Original diagram. UTC approximates UT1; not navigation-grade.</p></div>
+</main><script type="module" src="./fixture.mjs"></script></body></html>
