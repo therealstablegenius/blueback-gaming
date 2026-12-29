@@ -6,7 +6,10 @@ function run(read, assert) {
   const source=read('axiom0-casino/floor/kc-civic-data.js');
   const logic=read('axiom0-casino/floor/kc-civic.js');
   const strip=s=>s.replace(/^import .*;\s*$/gm,'').replace(/^export /gm,'');
-  const allEntries=Function(strip(source)+';return RESOURCES')();
+  const resources=Function(strip(source)+';return RESOURCES')();
+  const gis=JSON.parse(read('docs/civic-map/sources/civic-i70-gis-reserve-20261228.json'));
+  const gisUrls=new Set(gis.entries.map(r=>r.url));
+  const allEntries=resources.filter(r=>!gisUrls.has(r.url));
   const water=JSON.parse(read('docs/civic-map/sources/civic-midwest-water-reserve-20261228.json'));
   const waterUrls=new Set(water.entries.map(r=>r.url));
   const entries=allEntries.filter(r=>!waterUrls.has(r.url));
@@ -51,6 +54,12 @@ function run(read, assert) {
     assert(JSON.stringify(find(entries,q))===JSON.stringify(find(allEntries,q).filter(x=>!waterUrls.has(x[0]))),'previous results changed: '+q);
     waterControls++;
   }
-  return {resources:allEntries.length,priorReserveLinks:urls.size,newWaterLinks:waterUrls.size,districtAliases:aliases.length,districtResults:first.length,parkMetadata:parks.size,titles,controls,waterTitles,waterControls};
+  assert(resources.length===349&&gisUrls.size===14);
+  assert(new Set(resources.map(r=>r.url.toLowerCase().replace(/\/$/,''))).size===resources.length);
+  let gisTitles=0,gisControls=0;
+  for(const r of gis.entries){assert(find(resources,r.name).filter(x=>x[0]===r.url&&x[1]==='_blank'&&x[2]==='noopener noreferrer').length===1);assert(r.publisher&&r.source_id&&r.terms&&r.review_date&&r.geographic_extent&&!r.geometry_ready&&!r.live_integrated&&!r.gameplay_verified&&r.imported_records===0);gisTitles++;}
+  for(const r of gis.held)assert(!resources.some(x=>x.url===r.url));
+  for(const q of [...allEntries.map(r=>r.name),'','water','GIS','Missouri','Kansas','federal','HUD','RideKC',...aliases]){assert(JSON.stringify(find(allEntries,q))===JSON.stringify(find(resources,q).filter(x=>!gisUrls.has(x[0]))),'old query changed '+q);gisControls++;}
+  return {resources:resources.length,gisTitles,gisControls,priorReserveLinks:urls.size,newWaterLinks:waterUrls.size,districtAliases:aliases.length,districtResults:first.length,parkMetadata:parks.size,titles,controls,waterTitles,waterControls};
 }
 console.log(JSON.stringify(run(path=>readFileSync(path,'utf8'),assert),null,2));
