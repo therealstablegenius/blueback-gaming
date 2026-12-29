@@ -1,0 +1,183 @@
+{
+  "version": 105,
+  "source": "Previously integrated BBBike London 2026-12-19 / OpenStreetMap contributors ODbL 1.0",
+  "source_path": "axiom0-casino/floor/london-crossings.js",
+  "terms": "https://www.openstreetmap.org/copyright",
+  "scope": "Existing exact shared endpoints. No new identities, lanes, grade/access, physical direction or route certification.",
+  "cases": [
+    {
+      "from": {
+        "id": 153173959,
+        "n": "TOWER BRIDGE",
+        "p": [
+          -0.0762405,
+          51.5042111
+        ],
+        "q": [
+          -0.0757675,
+          51.5049153
+        ]
+      },
+      "to": {
+        "id": 971902662,
+        "n": "TOWER BRIDGE ROAD",
+        "p": [
+          -0.0762405,
+          51.5042111
+        ],
+        "q": [
+          -0.07649,
+          51.5038365
+        ]
+      },
+      "deflection_deg": 0.17158690051419967,
+      "from_edge_m": 84.8908051486946,
+      "to_edge_m": 45.10142513933563
+    },
+    {
+      "from": {
+        "id": 2700151,
+        "n": "SOUTHWARK BRIDGE",
+        "p": [
+          -0.0935129,
+          51.5098073
+        ],
+        "q": [
+          -0.0940433,
+          51.5088978
+        ]
+      },
+      "to": {
+        "id": 3713141,
+        "n": "QUEEN STREET PLACE",
+        "p": [
+          -0.0935129,
+          51.5098073
+        ],
+        "q": [
+          -0.0934739,
+          51.5098766
+        ]
+      },
+      "deflection_deg": 0.6462627502021974,
+      "from_edge_m": 107.60867934368075,
+      "to_edge_m": 8.166363280879924
+    },
+    {
+      "from": {
+        "id": 849624791,
+        "n": "LONDON BRIDGE",
+        "p": [
+          -0.0874103,
+          51.5089871
+        ],
+        "q": [
+          -0.0881117,
+          51.5070116
+        ]
+      },
+      "to": {
+        "id": 4223982,
+        "n": "KING WILLIAM STREET",
+        "p": [
+          -0.0874103,
+          51.5089871
+        ],
+        "q": [
+          -0.0873191,
+          51.5092609
+        ]
+      },
+      "deflection_deg": 0.7496280341206898,
+      "from_edge_m": 224.98891445726306,
+      "to_edge_m": 31.095617669925325
+    },
+    {
+      "from": {
+        "id": 225025827,
+        "n": "WATERLOO BRIDGE",
+        "p": [
+          -0.1183022,
+          51.5102817
+        ],
+        "q": [
+          -0.1172136,
+          51.5090422
+        ]
+      },
+      "to": {
+        "id": 944217726,
+        "n": "LANCASTER PLACE",
+        "p": [
+          -0.1183022,
+          51.5102817
+        ],
+        "q": [
+          -0.1184282,
+          51.5104401
+        ]
+      },
+      "deflection_deg": 2.324343770142093,
+      "from_edge_m": 157.12721302201888,
+      "to_edge_m": 19.659606951130296
+    },
+    {
+      "from": {
+        "id": 216998718,
+        "n": "WESTMINSTER BRIDGE",
+        "p": [
+          -0.1199979,
+          51.5007986
+        ],
+        "q": [
+          -0.1219813,
+          51.5008527
+        ]
+      },
+      "to": {
+        "id": 27747227,
+        "n": "WESTMINSTER BRIDGE ROAD",
+        "p": [
+          -0.1199979,
+          51.5007986
+        ],
+        "q": [
+          -0.1198088,
+          51.500799
+        ]
+      },
+      "deflection_deg": 2.7006063795690523,
+      "from_edge_m": 137.58120995103405,
+      "to_edge_m": 13.104705487239949
+    },
+    {
+      "from": {
+        "id": 24951423,
+        "n": "TOWER BRIDGE",
+        "p": [
+          -0.0744441,
+          51.5068667
+        ],
+        "q": [
+          -0.0745735,
+          51.5066751
+        ]
+      },
+      "to": {
+        "id": 245601870,
+        "n": "TOWER BRIDGE APPROACH",
+        "p": [
+          -0.0744441,
+          51.5068667
+        ],
+        "q": [
+          -0.0743879,
+          51.5069744
+        ]
+      },
+      "deflection_deg": 4.811205223461144,
+      "from_edge_m": 23.116159899663568,
+      "to_edge_m": 12.593597620884708
+    }
+  ]
+}
