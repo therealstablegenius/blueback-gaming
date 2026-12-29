@@ -1,0 +1,41 @@
+name: I-70 v110 linear water reference acquisition (reserve only)
+on:
+  pull_request:
+    paths:
+      - 'docs/street-atlas/us-regions/acquire-i70-linearwater-v110.py'
+      - '.github/workflows/street-i70-linearwater-v110.yml'
+permissions:
+  contents: read
+  actions: read
+jobs:
+  source:
+    if: github.head_ref == 'reserve/street-v110-i70-linearwater-reference-20261229'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 40
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: ${{ github.event.pull_request.head.sha }}
+          persist-credentials: false
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: sudo apt-get update -qq && sudo apt-get install -y -qq gdal-bin
+      - run: pip install --quiet pyshp==2.3.1 pyproj==3.7.0 shapely==2.0.7
+      - name: Reuse prior validated county geometry from exact run, no re-download
+        uses: actions/download-artifact@v4
+        with:
+          name: admin-v108-reference
+          path: prior-admin
+          github-token: ${{ github.token }}
+          run-id: 52471418221
+      - name: Checksum-pinned primary roads and bounded selected county LINEARWATER archives
+        run: python docs/street-atlas/us-regions/acquire-i70-linearwater-v110.py i70-linearwater-v110-evidence "${RUNNER_TEMP}/i70-linearwater-v110-raw" prior-admin
+      - name: Exact offline replay from disposable source cache, no network
+        run: python docs/street-atlas/us-regions/acquire-i70-linearwater-v110.py i70-linearwater-v110-evidence "${RUNNER_TEMP}/i70-linearwater-v110-raw" prior-admin --offline
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: i70-linearwater-v110-reference
+          path: i70-linearwater-v110-evidence/
+          retention-days: 14
