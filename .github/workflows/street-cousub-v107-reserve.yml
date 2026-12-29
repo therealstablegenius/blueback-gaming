@@ -1,0 +1,44 @@
+name: Nationwide county subdivision reference v107 (reserve only)
+on:
+  pull_request:
+    paths:
+      - 'docs/street-atlas/us-regions/acquire-cousub-v107.py'
+      - '.github/workflows/street-cousub-v107-reserve.yml'
+permissions:
+  contents: read
+jobs:
+  geometry-reference:
+    if: github.head_ref == 'reserve/street-v107-county-subdivisions-20261229'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 40
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: ${{ github.event.pull_request.head.sha }}
+          persist-credentials: false
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: sudo apt-get update -qq && sudo apt-get install -y -qq gdal-bin
+      - run: python -m pip install --quiet 'pyshp==2.3.1' 'pyproj==3.7.2' 'shapely==2.1.2'
+      - name: Missouri first, I-70 corridor states then nationwide
+        run: |
+          python -m py_compile docs/street-atlas/us-regions/acquire-cousub-v107.py
+          python docs/street-atlas/us-regions/acquire-cousub-v107.py cousub-v107-evidence "$RUNNER_TEMP/cousub-v107-raw"
+      - name: Checksum-pinned offline replay
+        if: always()
+        run: |
+          test -s cousub-v107-evidence/manifest.json
+          python docs/street-atlas/us-regions/acquire-cousub-v107.py cousub-v107-evidence "$RUNNER_TEMP/cousub-v107-raw" --offline
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: cousub-v107-reference
+          path: |
+            cousub-v107-evidence/*.geojsonl.gz
+            cousub-v107-evidence/manifest.json
+            cousub-v107-evidence/fetch.json
+            cousub-v107-evidence/state-coverage.csv
+            cousub-v107-evidence/summary.json
+            cousub-v107-evidence/README.md
+          retention-days: 14
