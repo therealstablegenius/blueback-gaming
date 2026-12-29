@@ -1,0 +1,33 @@
+{
+  "bridge_source_ways": 303,
+  "contacts_to_nonbridge": 235,
+  "distinct_endpoints": 340,
+  "distinct_normalized_nonempty_labels": 22,
+  "endpoint_contact_records": 555,
+  "explicit_layer_difference": 36,
+  "files": [
+    {
+      "bytes": 118543,
+      "path": "london123-bridge-groups.json",
+      "sha256": "6d76edcaf9f1ef6620728d72a609c3589368bc559b7fd02b158faf8b81ced2ab"
+    },
+    {
+      "bytes": 341072,
+      "path": "london123-endpoint-contacts.json",
+      "sha256": "27ec19d27fb2273f6fb021fd00b2703e2cb5dfb3215bb1a9e0dc9abaa72e091e"
+    }
+  ],
+  "gameplay_verified": 0,
+  "input_geometry_sha256": "b281cc05be13398527324555419d90d69f42b091e21ba40c0e2366907d08736b",
+  "license": "ODbL 1.0 \u00a9 OpenStreetMap contributors",
+  "named_changes": 48,
+  "named_groups": 50,
+  "new_playable": 0,
+  "runtime_mapped": 0,
+  "scope": "Groups are labeled source-endpoint components, not distinct physical bridges; contacts only exact source IDs and WGS84; not validated movement, turn, legal access, direction or grade. Unnamed segments separate. No activation.",
+  "source": "https://download.geofabrik.de/europe/united-kingdom/england/greater-london/greater-london-261224.osm.pbf",
+  "source_date": "2026-12-24",
+  "source_sha256": "e9750eb6b42d05d3e6ebd79e572cbf4813fede1adf73f12a57694b309f11c289",
+  "span_reference_groups": 249,
+  "terms": "https://www.openstreetmap.org/copyright"
+}
