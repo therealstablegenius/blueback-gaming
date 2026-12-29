@@ -1,0 +1,960 @@
+{
+  "version": "civic-bluford-vermont-20261229",
+  "base_candidate_links": 418,
+  "existing_map_stops": 58,
+  "new_map_stops": 0,
+  "source_run": 52540679526,
+  "entries": [
+    {
+      "category": "City / regional",
+      "name": "KCPL technology access directory",
+      "description": "Technology resources linked from the District 3 Bluford Library map stop’s branch page. Confirm equipment and support with KCPL.",
+      "url": "https://kclibrary.org/techaccess",
+      "expected_title": "Tech",
+      "publisher": "Kansas City Public Library",
+      "geographic_extent": "Kansas City library system",
+      "terms": "https://kclibrary.org/policies",
+      "terms_expected": "Policies",
+      "terms_summary": "Official policy index. External link only. No patron information or program records imported.",
+      "source_date": "Undated web directory",
+      "source_id": "kclibrary.org/techaccess",
+      "review_date": "2026-12-29",
+      "crs": "N/A public link only",
+      "geometry_ready": false,
+      "live_integrated": false,
+      "gameplay_verified": false,
+      "imported_records": 0,
+      "integration": "reserve-static-link",
+      "publisher_http": {
+        "url": "https://kclibrary.org/techaccess",
+        "ok": true,
+        "status": 200,
+        "final_url": "https://kclibrary.org/techaccess",
+        "title": "Tech Access | Kansas City Public Library",
+        "sha256": "db347ce611897497fa687dc157a7b873221ff32b0788fd742d46aff04dd436b9",
+        "bytes": 140912
+      },
+      "terms_http": {
+        "url": "https://kclibrary.org/policies",
+        "ok": true,
+        "status": 200,
+        "final_url": "https://kclibrary.org/policies",
+        "title": "Policies | Kansas City Public Library",
+        "sha256": "ac59c833ef69ee779a3b13ed8aec73d8ca5ee0f7c2a2382f33be0a655532b297",
+        "bytes": 137224
+      }
+    },
+    {
+      "category": "City / regional",
+      "name": "KCPL library services directory",
+      "description": "Library services and borrowing information linked from the District 3 Bluford branch page. Check local availability with KCPL.",
+      "url": "https://kclibrary.org/services",
+      "expected_title": "Services",
+      "publisher": "Kansas City Public Library",
+      "geographic_extent": "Kansas City library system",
+      "terms": "https://kclibrary.org/policies",
+      "terms_expected": "Policies",
+      "terms_summary": "Official policy index. External link only. No patron information or program records imported.",
+      "source_date": "Undated web directory",
+      "source_id": "kclibrary.org/services",
+      "review_date": "2026-12-29",
+      "crs": "N/A public link only",
+      "geometry_ready": false,
+      "live_integrated": false,
+      "gameplay_verified": false,
+      "imported_records": 0,
+      "integration": "reserve-static-link",
+      "publisher_http": {
+        "url": "https://kclibrary.org/services",
+        "ok": true,
+        "status": 200,
+        "final_url": "https://kclibrary.org/services",
+        "title": "Library Services | Kansas City Public Library",
+        "sha256": "301efda85dc4124e972b85b2abb04b818fd788eadde72ca0c928db0e8bea07f3",
+        "bytes": 140403
+      },
+      "terms_http": {
+        "url": "https://kclibrary.org/policies",
+        "ok": true,
+        "status": 200,
+        "final_url": "https://kclibrary.org/policies",
+        "title": "Policies | Kansas City Public Library",
+        "sha256": "ac59c833ef69ee779a3b13ed8aec73d8ca5ee0f7c2a2382f33be0a655532b297",
+        "bytes": 137224
+      }
+    },
+    {
+      "category": "City / regional",
+      "name": "KCPL Community Learning Specialists",
+      "description": "Library information on community learning specialists and their areas of focus.",
+      "url": "https://kclibrary.org/learning",
+      "expected_title": "Learning",
+      "publisher": "Kansas City Public Library",
+      "geographic_extent": "Kansas City library system",
+      "terms": "https://kclibrary.org/policies",
+      "terms_expected": "Policies",
+      "terms_summary": "Official policy index. External link only. No patron information or program records imported.",
+      "source_date": "Undated web directory",
+      "source_id": "kclibrary.org/learning",
+      "review_date": "2026-12-29",
+      "crs": "N/A public link only",
+      "geometry_ready": false,
+      "live_integrated": false,
+      "gameplay_verified": false,
+      "imported_records": 0,
+      "integration": "reserve-static-link",
+      "publisher_http": {
+        "url": "https://kclibrary.org/learning",
+        "ok": true,
+        "status": 200,
+        "final_url": "https://kclibrary.org/learning",
+        "title": "Community Learning Specialists | Kansas City Public Library",
+        "sha256": "935c9e8a6d8233244146776ce8ef6d7dc50d90d03b1051e710d64a7f47030288",
+        "bytes": 136783
+      },
+      "terms_http": {
+        "url": "https://kclibrary.org/policies",
+        "ok": true,
+        "status": 200,
+        "final_url": "https://kclibrary.org/policies",
+        "title": "Policies | Kansas City Public Library",
+        "sha256": "ac59c833ef69ee779a3b13ed8aec73d8ca5ee0f7c2a2382f33be0a655532b297",
+        "bytes": 137224
+      }
+    },
+    {
+      "category": "State / regional GIS",
+      "name": "Vermont open geodata portal",
+      "description": "Search the statewide GIS catalog and check each layer’s metadata and reuse conditions.",
+      "url": "https://geodata.vermont.gov/",
+      "expected_title": "Vermont",
+      "publisher": "State of Vermont",
+      "geographic_extent": "Vermont",
+      "terms": "https://files.vcgi.vermont.gov/other/policies/vermont-open-geodata-policy.html",
+      "terms_expected": "Vermont Open Geodata Policy",
+      "terms_summary": "Policy v1.1 prohibits direct non-value-added reproduction for sale. Inspect individual metadata before reuse.",
+      "source_date": "Portal date varies by layer",
+      "source_id": "geodata.vermont.gov/",
+      "review_date": "2026-12-29",
+      "crs": "N/A public link only",
+      "geometry_ready": false,
+      "live_integrated": false,
+      "gameplay_verified": false,
+      "imported_records": 0,
+      "integration": "reserve-static-link",
+      "publisher_http": {
+        "url": "https://geodata.vermont.gov/",
+        "ok": true,
+        "status": 200,
+        "final_url": "https://geodata.vermont.gov/",
+        "title": "Vermont Open Geodata Portal  Your source for geospatial data",
+        "sha256": "28b557587f4bff176acc7d57c8efa546f627725e9690b773144104b06aad263d",
+        "bytes": 65891
+      },
+      "terms_http": {
+        "url": "https://files.vcgi.vermont.gov/other/policies/vermont-open-geodata-policy.html",
+        "ok": true,
+        "status": 200,
+        "final_url": "https://files.vcgi.vermont.gov/other/policies/vermont-open-geodata-policy.html",
+        "title": "Vermont Open Geodata Policy",
+        "sha256": "5b41a89769d002c11ed7098ceb09275bdfa1127481bf6933e75fb39a74f73f47",
+        "bytes": 21305
+      }
+    },
+    {
+      "category": "State / regional GIS",
+      "name": "Vermont open geodata policy",
+      "description": "State guidance on access, reuse restrictions, and source metadata.",
+      "url": "https://files.vcgi.vermont.gov/other/policies/vermont-open-geodata-policy.html",
+      "expected_title": "Vermont Open Geodata Policy",
+      "publisher": "State of Vermont",
+      "geographic_extent": "Vermont",
+      "terms": "https://files.vcgi.vermont.gov/other/policies/vermont-open-geodata-policy.html",
+      "terms_expected": "Vermont Open Geodata Policy",
+      "terms_summary": "Policy v1.1 prohibits direct non-value-added reproduction for sale. Inspect individual metadata before reuse.",
+      "source_date": "2025-12-10",
+      "source_id": "files.vcgi.vermont.gov/other/policies/vermont-open-geodata-policy.html",
+      "review_date": "2026-12-29",
+      "crs": "N/A public link only",
+      "geometry_ready": false,
+      "live_integrated": false,
+      "gameplay_verified": false,
+      "imported_records": 0,
+      "integration": "reserve-static-link",
+      "publisher_http": {
+        "url": "https://files.vcgi.vermont.gov/other/policies/vermont-open-geodata-policy.html",
+        "ok": true,
+        "status": 200,
+        "final_url": "https://files.vcgi.vermont.gov/other/policies/vermont-open-geodata-policy.html",
+        "title": "Vermont Open Geodata Policy",
+        "sha256": "5b41a89769d002c11ed7098ceb09275bdfa1127481bf6933e75fb39a74f73f47",
+        "bytes": 21305
+      },
+      "terms_http": {
+        "url": "https://files.vcgi.vermont.gov/other/policies/vermont-open-geodata-policy.html",
+        "ok": true,
+        "status": 200,
+        "final_url": "https://files.vcgi.vermont.gov/other/policies/vermont-open-geodata-policy.html",
+        "title": "Vermont Open Geodata Policy",
+        "sha256": "5b41a89769d002c11ed7098ceb09275bdfa1127481bf6933e75fb39a74f73f47",
+        "bytes": 21305
+      }
+    }
+  ],
+  "held": [
+    {
+      "name": "KCPL printing information",
+      "url": "https://kclibrary.org/techaccess/print",
+      "ok": false,
+      "publisher": {
+        "url": "https://kclibrary.org/techaccess/print",
+        "ok": false,
+        "error": "HTTP Error 404: Not Found",
+        "status": 404
+      },
+      "terms": {
+        "url": "https://kclibrary.org/policies",
+        "ok": true,
+        "status": 200,
+        "final_url": "https://kclibrary.org/policies",
+        "title": "Policies | Kansas City Public Library",
+        "sha256": "ac59c833ef69ee779a3b13ed8aec73d8ca5ee0f7c2a2382f33be0a655532b297",
+        "bytes": 137224
+      }
+    },
+    {
+      "name": "KCPL Ask a Librarian",
+      "url": "https://kclibrary.org/ask",
+      "ok": false,
+      "publisher": {
+        "url": "https://kclibrary.org/ask",
+        "ok": false,
+        "error": "HTTP Error 404: Not Found",
+        "status": 404
+      },
+      "terms": {
+        "url": "https://kclibrary.org/policies",
+        "ok": true,
+        "status": 200,
+        "final_url": "https://kclibrary.org/policies",
+        "title": "Policies | Kansas City Public Library",
+        "sha256": "ac59c833ef69ee779a3b13ed8aec73d8ca5ee0f7c2a2382f33be0a655532b297",
+        "bytes": 137224
+      }
+    }
+  ],
+  "branch_evidence": {
+    "url": "https://kclibrary.org/locations/bluford",
+    "ok": true,
+    "status": 200,
+    "final_url": "https://kclibrary.org/locations/bluford",
+    "title": "Lucile H. Bluford Branch | Kansas City Public Library",
+    "sha256": "4991e4fe935be9de1fc7bb00045e4b1414ed067377355c8c8952ddbfe13c8a66",
+    "bytes": 152633,
+    "public_links": [
+      "/learning/business",
+      "/learning/career",
+      "/learning/civic-engagement",
+      "/learning/civic-engagement/voting",
+      "/learning/finance",
+      "/learning/health",
+      "/learning/legal",
+      "/learning/nonprofit",
+      "/services",
+      "/services/borrowing",
+      "/services/copy-requests",
+      "/services/interlibrary-loan",
+      "/services/library-cards",
+      "/services/library-cards/portal",
+      "/services/notary",
+      "/services/passport",
+      "/services/purchase-suggestion",
+      "/services/technology",
+      "/services/technology/printing",
+      "/techaccess",
+      "/techaccess/learn/tech-help"
+    ]
+  },
+  "existing_school_directory_evidence": [
+    {
+      "name": "Census unified school district archives",
+      "url": "https://www2.census.gov/geo/tiger/TIGER2026/UNSD/",
+      "ok": true,
+      "publisher": {
+        "url": "https://www2.census.gov/geo/tiger/TIGER2026/UNSD/",
+        "ok": true,
+        "status": 200,
+        "final_url": "https://www2.census.gov/geo/tiger/TIGER2026/UNSD/",
+        "title": "Index of /geo/tiger/TIGER2026/UNSD",
+        "sha256": "54a64396c5539fe36e9890c714c0ea624a200fcf16768e008dd5090ae49e3783",
+        "bytes": 27302,
+        "fips": [
+          "01",
+          "02",
+          "04",
+          "05",
+          "06",
+          "08",
+          "09",
+          "10",
+          "11",
+          "12",
+          "13",
+          "15",
+          "16",
+          "17",
+          "18",
+          "19",
+          "20",
+          "21",
+          "22",
+          "23",
+          "24",
+          "25",
+          "26",
+          "27",
+          "28",
+          "29",
+          "30",
+          "31",
+          "32",
+          "33",
+          "34",
+          "35",
+          "36",
+          "37",
+          "38",
+          "39",
+          "40",
+          "41",
+          "42",
+          "44",
+          "45",
+          "46",
+          "47",
+          "48",
+          "49",
+          "50",
+          "51",
+          "53",
+          "54",
+          "55",
+          "56",
+          "60",
+          "66",
+          "69",
+          "72",
+          "78"
+        ]
+      },
+      "terms": {
+        "url": "https://www2.census.gov/geo/pdfs/maps-data/data/tiger/tgrshp2026/TGRSHP2026_TechDoc_Ch1.pdf",
+        "ok": true,
+        "status": 200,
+        "final_url": "https://www2.census.gov/geo/pdfs/maps-data/data/tiger/tgrshp2026/TGRSHP2026_TechDoc_Ch1.pdf",
+        "title": "PDF",
+        "sha256": "5d7aa0cd2c32b0738552991e4a6b784fcff85aca90a72c8879787028659dc7a2",
+        "bytes": 137663
+      }
+    },
+    {
+      "name": "Census elementary school district archives",
+      "url": "https://www2.census.gov/geo/tiger/TIGER2026/ELSD/",
+      "ok": true,
+      "publisher": {
+        "url": "https://www2.census.gov/geo/tiger/TIGER2026/ELSD/",
+        "ok": true,
+        "status": 200,
+        "final_url": "https://www2.census.gov/geo/tiger/TIGER2026/ELSD/",
+        "title": "Index of /geo/tiger/TIGER2026/ELSD",
+        "sha256": "929f65d780d4f04802a994e915bd2146dc2aeaaed9583facdb3c9cc1ce4e9131",
+        "bytes": 20420,
+        "fips": [
+          "04",
+          "06",
+          "09",
+          "13",
+          "17",
+          "21",
+          "23",
+          "25",
+          "26",
+          "27",
+          "29",
+          "30",
+          "33",
+          "34",
+          "36",
+          "38",
+          "40",
+          "41",
+          "44",
+          "47",
+          "48",
+          "50",
+          "51",
+          "55",
+          "56"
+        ]
+      },
+      "terms": {
+        "url": "https://www2.census.gov/geo/pdfs/maps-data/data/tiger/tgrshp2026/TGRSHP2026_TechDoc_Ch1.pdf",
+        "ok": true,
+        "status": 200,
+        "final_url": "https://www2.census.gov/geo/pdfs/maps-data/data/tiger/tgrshp2026/TGRSHP2026_TechDoc_Ch1.pdf",
+        "title": "PDF",
+        "sha256": "5d7aa0cd2c32b0738552991e4a6b784fcff85aca90a72c8879787028659dc7a2",
+        "bytes": 137663
+      }
+    },
+    {
+      "name": "Census secondary school district archives",
+      "url": "https://www2.census.gov/geo/tiger/TIGER2026/SCSD/",
+      "ok": true,
+      "publisher": {
+        "url": "https://www2.census.gov/geo/tiger/TIGER2026/SCSD/",
+        "ok": true,
+        "status": 200,
+        "final_url": "https://www2.census.gov/geo/tiger/TIGER2026/SCSD/",
+        "title": "Index of /geo/tiger/TIGER2026/SCSD",
+        "sha256": "d9df8e5570a71f01dddfd1b96390d7375ceebd8ad373f3880e559444e311d80a",
+        "bytes": 19088,
+        "fips": [
+          "04",
+          "06",
+          "09",
+          "13",
+          "17",
+          "21",
+          "23",
+          "25",
+          "27",
+          "30",
+          "33",
+          "34",
+          "36",
+          "41",
+          "44",
+          "47",
+          "48",
+          "50",
+          "55"
+        ]
+      },
+      "terms": {
+        "url": "https://www2.census.gov/geo/pdfs/maps-data/data/tiger/tgrshp2026/TGRSHP2026_TechDoc_Ch1.pdf",
+        "ok": true,
+        "status": 200,
+        "final_url": "https://www2.census.gov/geo/pdfs/maps-data/data/tiger/tgrshp2026/TGRSHP2026_TechDoc_Ch1.pdf",
+        "title": "PDF",
+        "sha256": "5d7aa0cd2c32b0738552991e4a6b784fcff85aca90a72c8879787028659dc7a2",
+        "bytes": 137663
+      }
+    }
+  ],
+  "state_archive_listing_only": [
+    {
+      "state": "AL",
+      "fips": "01",
+      "available_indexes": [
+        "UNSD"
+      ],
+      "geometry_ready": false,
+      "gameplay_verified": false
+    },
+    {
+      "state": "AK",
+      "fips": "02",
+      "available_indexes": [
+        "UNSD"
+      ],
+      "geometry_ready": false,
+      "gameplay_verified": false
+    },
+    {
+      "state": "AZ",
+      "fips": "04",
+      "available_indexes": [
+        "UNSD",
+        "ELSD",
+        "SCSD"
+      ],
+      "geometry_ready": false,
+      "gameplay_verified": false
+    },
+    {
+      "state": "AR",
+      "fips": "05",
+      "available_indexes": [
+        "UNSD"
+      ],
+      "geometry_ready": false,
+      "gameplay_verified": false
+    },
+    {
+      "state": "CA",
+      "fips": "06",
+      "available_indexes": [
+        "UNSD",
+        "ELSD",
+        "SCSD"
+      ],
+      "geometry_ready": false,
+      "gameplay_verified": false
+    },
+    {
+      "state": "CO",
+      "fips": "08",
+      "available_indexes": [
+        "UNSD"
+      ],
+      "geometry_ready": false,
+      "gameplay_verified": false
+    },
+    {
+      "state": "CT",
+      "fips": "09",
+      "available_indexes": [
+        "UNSD",
+        "ELSD",
+        "SCSD"
+      ],
+      "geometry_ready": false,
+      "gameplay_verified": false
+    },
+    {
+      "state": "DE",
+      "fips": "10",
+      "available_indexes": [
+        "UNSD"
+      ],
+      "geometry_ready": false,
+      "gameplay_verified": false
+    },
+    {
+      "state": "DC",
+      "fips": "11",
+      "available_indexes": [
+        "UNSD"
+      ],
+      "geometry_ready": false,
+      "gameplay_verified": false
+    },
+    {
+      "state": "FL",
+      "fips": "12",
+      "available_indexes": [
+        "UNSD"
+      ],
+      "geometry_ready": false,
+      "gameplay_verified": false
+    },
+    {
+      "state": "GA",
+      "fips": "13",
+      "available_indexes": [
+        "UNSD",
+        "ELSD",
+        "SCSD"
+      ],
+      "geometry_ready": false,
+      "gameplay_verified": false
+    },
+    {
+      "state": "HI",
+      "fips": "15",
+      "available_indexes": [
+        "UNSD"
+      ],
+      "geometry_ready": false,
+      "gameplay_verified": false
+    },
+    {
+      "state": "ID",
+      "fips": "16",
+      "available_indexes": [
+        "UNSD"
+      ],
+      "geometry_ready": false,
+      "gameplay_verified": false
+    },
+    {
+      "state": "IL",
+      "fips": "17",
+      "available_indexes": [
+        "UNSD",
+        "ELSD",
+        "SCSD"
+      ],
+      "geometry_ready": false,
+      "gameplay_verified": false
+    },
+    {
+      "state": "IN",
+      "fips": "18",
+      "available_indexes": [
+        "UNSD"
+      ],
+      "geometry_ready": false,
+      "gameplay_verified": false
+    },
+    {
+      "state": "IA",
+      "fips": "19",
+      "available_indexes": [
+        "UNSD"
+      ],
+      "geometry_ready": false,
+      "gameplay_verified": false
+    },
+    {
+      "state": "KS",
+      "fips": "20",
+      "available_indexes": [
+        "UNSD"
+      ],
+      "geometry_ready": false,
+      "gameplay_verified": false
+    },
+    {
+      "state": "KY",
+      "fips": "21",
+      "available_indexes": [
+        "UNSD",
+        "ELSD",
+        "SCSD"
+      ],
+      "geometry_ready": false,
+      "gameplay_verified": false
+    },
+    {
+      "state": "LA",
+      "fips": "22",
+      "available_indexes": [
+        "UNSD"
+      ],
+      "geometry_ready": false,
+      "gameplay_verified": false
+    },
+    {
+      "state": "ME",
+      "fips": "23",
+      "available_indexes": [
+        "UNSD",
+        "ELSD",
+        "SCSD"
+      ],
+      "geometry_ready": false,
+      "gameplay_verified": false
+    },
+    {
+      "state": "MD",
+      "fips": "24",
+      "available_indexes": [
+        "UNSD"
+      ],
+      "geometry_ready": false,
+      "gameplay_verified": false
+    },
+    {
+      "state": "MA",
+      "fips": "25",
+      "available_indexes": [
+        "UNSD",
+        "ELSD",
+        "SCSD"
+      ],
+      "geometry_ready": false,
+      "gameplay_verified": false
+    },
+    {
+      "state": "MI",
+      "fips": "26",
+      "available_indexes": [
+        "UNSD",
+        "ELSD"
+      ],
+      "geometry_ready": false,
+      "gameplay_verified": false
+    },
+    {
+      "state": "MN",
+      "fips": "27",
+      "available_indexes": [
+        "UNSD",
+        "ELSD",
+        "SCSD"
+      ],
+      "geometry_ready": false,
+      "gameplay_verified": false
+    },
+    {
+      "state": "MS",
+      "fips": "28",
+      "available_indexes": [
+        "UNSD"
+      ],
+      "geometry_ready": false,
+      "gameplay_verified": false
+    },
+    {
+      "state": "MO",
+      "fips": "29",
+      "available_indexes": [
+        "UNSD",
+        "ELSD"
+      ],
+      "geometry_ready": false,
+      "gameplay_verified": false
+    },
+    {
+      "state": "MT",
+      "fips": "30",
+      "available_indexes": [
+        "UNSD",
+        "ELSD",
+        "SCSD"
+      ],
+      "geometry_ready": false,
+      "gameplay_verified": false
+    },
+    {
+      "state": "NE",
+      "fips": "31",
+      "available_indexes": [
+        "UNSD"
+      ],
+      "geometry_ready": false,
+      "gameplay_verified": false
+    },
+    {
+      "state": "NV",
+      "fips": "32",
+      "available_indexes": [
+        "UNSD"
+      ],
+      "geometry_ready": false,
+      "gameplay_verified": false
+    },
+    {
+      "state": "NH",
+      "fips": "33",
+      "available_indexes": [
+        "UNSD",
+        "ELSD",
+        "SCSD"
+      ],
+      "geometry_ready": false,
+      "gameplay_verified": false
+    },
+    {
+      "state": "NJ",
+      "fips": "34",
+      "available_indexes": [
+        "UNSD",
+        "ELSD",
+        "SCSD"
+      ],
+      "geometry_ready": false,
+      "gameplay_verified": false
+    },
+    {
+      "state": "NM",
+      "fips": "35",
+      "available_indexes": [
+        "UNSD"
+      ],
+      "geometry_ready": false,
+      "gameplay_verified": false
+    },
+    {
+      "state": "NY",
+      "fips": "36",
+      "available_indexes": [
+        "UNSD",
+        "ELSD",
+        "SCSD"
+      ],
+      "geometry_ready": false,
+      "gameplay_verified": false
+    },
+    {
+      "state": "NC",
+      "fips": "37",
+      "available_indexes": [
+        "UNSD"
+      ],
+      "geometry_ready": false,
+      "gameplay_verified": false
+    },
+    {
+      "state": "ND",
+      "fips": "38",
+      "available_indexes": [
+        "UNSD",
+        "ELSD"
+      ],
+      "geometry_ready": false,
+      "gameplay_verified": false
+    },
+    {
+      "state": "OH",
+      "fips": "39",
+      "available_indexes": [
+        "UNSD"
+      ],
+      "geometry_ready": false,
+      "gameplay_verified": false
+    },
+    {
+      "state": "OK",
+      "fips": "40",
+      "available_indexes": [
+        "UNSD",
+        "ELSD"
+      ],
+      "geometry_ready": false,
+      "gameplay_verified": false
+    },
+    {
+      "state": "OR",
+      "fips": "41",
+      "available_indexes": [
+        "UNSD",
+        "ELSD",
+        "SCSD"
+      ],
+      "geometry_ready": false,
+      "gameplay_verified": false
+    },
+    {
+      "state": "PA",
+      "fips": "42",
+      "available_indexes": [
+        "UNSD"
+      ],
+      "geometry_ready": false,
+      "gameplay_verified": false
+    },
+    {
+      "state": "RI",
+      "fips": "44",
+      "available_indexes": [
+        "UNSD",
+        "ELSD",
+        "SCSD"
+      ],
+      "geometry_ready": false,
+      "gameplay_verified": false
+    },
+    {
+      "state": "SC",
+      "fips": "45",
+      "available_indexes": [
+        "UNSD"
+      ],
+      "geometry_ready": false,
+      "gameplay_verified": false
+    },
+    {
+      "state": "SD",
+      "fips": "46",
+      "available_indexes": [
+        "UNSD"
+      ],
+      "geometry_ready": false,
+      "gameplay_verified": false
+    },
+    {
+      "state": "TN",
+      "fips": "47",
+      "available_indexes": [
+        "UNSD",
+        "ELSD",
+        "SCSD"
+      ],
+      "geometry_ready": false,
+      "gameplay_verified": false
+    },
+    {
+      "state": "TX",
+      "fips": "48",
+      "available_indexes": [
+        "UNSD",
+        "ELSD",
+        "SCSD"
+      ],
+      "geometry_ready": false,
+      "gameplay_verified": false
+    },
+    {
+      "state": "UT",
+      "fips": "49",
+      "available_indexes": [
+        "UNSD"
+      ],
+      "geometry_ready": false,
+      "gameplay_verified": false
+    },
+    {
+      "state": "VT",
+      "fips": "50",
+      "available_indexes": [
+        "UNSD",
+        "ELSD",
+        "SCSD"
+      ],
+      "geometry_ready": false,
+      "gameplay_verified": false
+    },
+    {
+      "state": "VA",
+      "fips": "51",
+      "available_indexes": [
+        "UNSD",
+        "ELSD"
+      ],
+      "geometry_ready": false,
+      "gameplay_verified": false
+    },
+    {
+      "state": "WA",
+      "fips": "53",
+      "available_indexes": [
+        "UNSD"
+      ],
+      "geometry_ready": false,
+      "gameplay_verified": false
+    },
+    {
+      "state": "WV",
+      "fips": "54",
+      "available_indexes": [
+        "UNSD"
+      ],
+      "geometry_ready": false,
+      "gameplay_verified": false
+    },
+    {
+      "state": "WI",
+      "fips": "55",
+      "available_indexes": [
+        "UNSD",
+        "ELSD",
+        "SCSD"
+      ],
+      "geometry_ready": false,
+      "gameplay_verified": false
+    },
+    {
+      "state": "WY",
+      "fips": "56",
+      "available_indexes": [
+        "UNSD",
+        "ELSD"
+      ],
+      "geometry_ready": false,
+      "gameplay_verified": false
+    }
+  ]
+}

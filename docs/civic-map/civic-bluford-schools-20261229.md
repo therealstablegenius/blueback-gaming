@@ -1,0 +1,7 @@
+# Bluford and school district directory review, December 29, 2026
+
+Reserve only. This change follows #542 at 4a9ce06d0299d79fc6299594560c4f8dcc6e1b9b. On that branch the Bluford branch page was present but its text omitted the district label required by the search filter. The existing approximate District 3 map stop (TIGER line 91450174) now identifies that branch in district searches. The coordinates and all 58 stops are unchanged. No route or service availability is implied.
+
+Eleven Kansas City Public Library links and three US Census Bureau 2026 school district archive indexes bring the reserve directory from 404 to 418. No geographic records copied or loaded. Coverage varies by state and school district type. Publisher checks and source metadata are recorded in [the ledger](sources/civic-bluford-schools-20261229.json) and [source run](https://github.com/therealstablegenius/blueback-gaming/actions/runs/52530142667). Library policies apply to external services. Users can search the local directory offline after loading. Following a link requires network access.
+
+Run node deploy/test-kc-civic-district3-reserve.mjs and node --test test-kc-civic.mjs for the historical and full candidate comparisons. Browser checks cover offline search, district aliases, link targets and zero physical GPS calls. The 3D diagnostic uses the existing #445 workaround only in disposable build output. Release remains held pending clean repository tests, audio and an unmodified full boot.

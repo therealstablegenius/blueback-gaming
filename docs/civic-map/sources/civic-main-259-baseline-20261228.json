@@ -1,0 +1,1561 @@
+{
+  "main_sha": "26e9d8355c2e000f3901b760a326d3f97c985150",
+  "review_date": "2026-12-28",
+  "count": 259,
+  "entries": [
+    {
+      "group": "City / regional",
+      "name": "Linwood Green Park",
+      "description": "Official District 3 park information; check access and current conditions with KC Parks",
+      "url": "https://kcparks.org/places/linwood-green/"
+    },
+    {
+      "group": "City / regional",
+      "name": "Belvidere Park closure notice",
+      "description": "KC Parks reports the park closed and no trespassing as checked December 26, 2026; consult the official notice for current status",
+      "url": "https://kcparks.org/places/belvidere-park/"
+    },
+    {
+      "group": "City / regional",
+      "name": "MARC older adult services and programs",
+      "description": "Regional in-home, nutrition, transport and caregiver referral information; confirm eligibility and availability",
+      "url": "https://marc.org/aging/aging-and-adult-services/find-services-and-programs"
+    },
+    {
+      "group": "City / regional",
+      "name": "MARC community center map",
+      "description": "Regional public center directory and map; confirm access, services and eligibility with the provider",
+      "url": "https://marc.org/aging-health/aging-and-adult-services/community-centers"
+    },
+    {
+      "group": "City / regional",
+      "name": "MARC long-term care ombudsman",
+      "description": "Regional advocacy and referral information for older adults and long-term care residents; no case data",
+      "url": "https://marc.org/aging-health/aging-and-adult-services/long-term-care-ombudsman"
+    },
+    {
+      "group": "City / regional",
+      "name": "Oak Park",
+      "description": "Official District 3 public park information; confirm access and current conditions with KC Parks",
+      "url": "https://kcparks.org/places/oak-park/"
+    },
+    {
+      "group": "City / regional",
+      "name": "Goin’ to Kansas City Plaza at Twelfth Street and Vine",
+      "description": "Official District 3 public park information; confirm access and current conditions with KC Parks",
+      "url": "https://kcparks.org/places/goin-to-kansas-city-plaza-at-twelfth-street-and-vine/"
+    },
+    {
+      "group": "City / regional",
+      "name": "Manheim Green Park",
+      "description": "District 3 public park information; confirm access with KC Parks",
+      "url": "https://kcparks.org/places/manheim-green/"
+    },
+    {
+      "group": "City / regional",
+      "name": "Raytown Road Athletic Field",
+      "description": "District 3 public recreation facility information; confirm access with KC Parks",
+      "url": "https://kcparks.org/places/raytown-road-athletic-field/"
+    },
+    {
+      "group": "City / regional",
+      "name": "Margaret Kemp Park",
+      "description": "District 3 public park and recreation information; confirm access with KC Parks",
+      "url": "https://kcparks.org/places/kemp-margaret-park/"
+    },
+    {
+      "group": "City / regional",
+      "name": "Sanford Brown Plaza Playground",
+      "description": "District 3 public recreation information; confirm access with KC Parks",
+      "url": "https://kcparks.org/places/sanford-brown-plaza-playground/"
+    },
+    {
+      "group": "City / regional",
+      "name": "Independence Plaza",
+      "description": "District 3 public park information; check access and current conditions with KC Parks",
+      "url": "https://kcparks.org/places/independence-plaza/"
+    },
+    {
+      "group": "City / regional",
+      "name": "MARC KC Meal Link",
+      "description": "Regional food and nutrition resource information; confirm eligibility and availability with the publisher",
+      "url": "https://marc.org/aging/kc-meal-link"
+    },
+    {
+      "group": "City / regional",
+      "name": "MARC aging services boundary map",
+      "description": "Official regional aging and adult service area reference; not an eligibility determination or game route",
+      "url": "https://marc.org/aging-and-adult-services-boundaries-map"
+    },
+    {
+      "group": "City / regional",
+      "name": "Palmer Park",
+      "description": "District 3 public park information; confirm access with the publisher",
+      "url": "https://kcparks.org/places/palmer-park/"
+    },
+    {
+      "group": "City / regional",
+      "name": "Skiles Park",
+      "description": "District 3 public park information; confirm access with the publisher",
+      "url": "https://kcparks.org/places/skiles-park/"
+    },
+    {
+      "group": "City / regional",
+      "name": "MARC caregiver support",
+      "description": "Regional public caregiver program and referral information; confirm eligibility and availability",
+      "url": "https://marc.org/aging/aging-and-adult-services/caregiver-support"
+    },
+    {
+      "group": "City / regional",
+      "name": "Ashland Square Sprayground",
+      "description": "Official park amenity reference; check current opening and seasonal availability with KC Parks",
+      "url": "https://kcparks.org/places/ashland-sprayground/"
+    },
+    {
+      "group": "City / regional",
+      "name": "Kansas City Downtown Airport – Wheeler Field",
+      "description": "Official airport overview for visitors and aviation services; check current operating conditions and access",
+      "url": "https://flymkc.com/"
+    },
+    {
+      "group": "City / regional",
+      "name": "Wheeler Field aviation services",
+      "description": "Official directory of airport businesses, general aviation, hangar and fuel services; verify availability with the operator",
+      "url": "https://flymkc.com/services"
+    },
+    {
+      "group": "City / regional",
+      "name": "Kansas City Aviation Department",
+      "description": "Municipal airport system and public agency information; no live aircraft observations or operational guidance",
+      "url": "https://flykc.com/about-us"
+    },
+    {
+      "group": "City / regional",
+      "name": "MARC regional climate action plan",
+      "description": "Voluntary ten-county regional resilience plan and publisher documents; no official endorsement or live hazard status",
+      "url": "https://marc.org/environment/environment-plans/climate-action-plan"
+    },
+    {
+      "group": "Missouri",
+      "name": "Missouri school directory and map",
+      "description": "Official public school district and building directory; reference maps, verify district boundaries with local authorities",
+      "url": "https://dese.mo.gov/data-system-management/directory"
+    },
+    {
+      "group": "Missouri",
+      "name": "Missouri school district reference maps",
+      "description": "Official school district area and legislative-district references; not legal boundaries or eligibility determinations",
+      "url": "https://dese.mo.gov/financial-admin-services/school-governance/maps"
+    },
+    {
+      "group": "Federal",
+      "name": "Census reference maps",
+      "description": "Official reference map catalog, source vintages vary; not legal jurisdiction or navigation maps",
+      "url": "https://www.census.gov/geographies/reference-maps.html"
+    },
+    {
+      "group": "Federal",
+      "name": "Census standardized geographic codes",
+      "description": "Official geographic identifier documentation; source vintage and legal responsibility vary",
+      "url": "https://www.census.gov/library/reference/code-lists/ansi.html"
+    },
+    {
+      "group": "Federal",
+      "name": "Census geographic levels",
+      "description": "Official Economic Census geography definitions; statistical references, not legal/service boundaries",
+      "url": "https://www.census.gov/programs-surveys/economic-census/guidance-geographies/levels.html"
+    },
+    {
+      "group": "Federal",
+      "name": "Census geographic relationship files",
+      "description": "Official links to geographic boundary relationship files; vintages vary, not precise legal jurisdiction boundaries",
+      "url": "https://www.census.gov/geographies/reference-files/time-series/geo/relationship-files.html"
+    },
+    {
+      "group": "Federal",
+      "name": "Census ACS geography guidance",
+      "description": "Official statistical geography guidance for the American Community Survey; not individual data, service eligibility or legal boundaries",
+      "url": "https://www.census.gov/programs-surveys/acs/geography-acs.html"
+    },
+    {
+      "group": "Federal",
+      "name": "Census urban and rural classification",
+      "description": "National statistical urban-area definitions and historical delineations; not legal or service boundaries",
+      "url": "https://www.census.gov/programs-surveys/geography/guidance/geo-areas/urban-rural.html"
+    },
+    {
+      "group": "Federal",
+      "name": "FTA National Transit Database",
+      "description": "Historical US transit agency data and planning products; not a live timetable",
+      "url": "https://www.transit.dot.gov/ntd/ntd-data"
+    },
+    {
+      "group": "Federal",
+      "name": "HUD Open Data Portal",
+      "description": "Federal housing and community development data directory; check provider terms and eligibility",
+      "url": "https://data.hud.gov/"
+    },
+    {
+      "group": "Federal",
+      "name": "Census geography glossary",
+      "description": "Definitions of Census geographic areas; statistical units are not necessarily legal jurisdictions",
+      "url": "https://www.census.gov/programs-surveys/geography/about/glossary.html"
+    },
+    {
+      "group": "Federal",
+      "name": "Census 119th Congress district reference maps",
+      "description": "Historical 119th Congress (2025–2027) map series; check current jurisdiction with the official publisher, not voting eligibility or legal boundaries",
+      "url": "https://www.census.gov/geographies/reference-maps/2025/geo/cong-dist-119-wall.html"
+    },
+    {
+      "group": "Federal",
+      "name": "Census metro and micro area delineation files",
+      "description": "Official statistical area definitions and downloadable delineations; vintage varies, not legal boundaries or service eligibility",
+      "url": "https://www.census.gov/programs-surveys/metro-micro/about/delineation-files.html"
+    },
+    {
+      "group": "Federal",
+      "name": "Census 2026 Gazetteer geography files",
+      "description": "Public geographic codes, area measurements and representative coordinates; not entrances, service locations or legal boundaries",
+      "url": "https://www.census.gov/geographies/reference-files/time-series/geo/gazetteer-files.2026.html"
+    },
+    {
+      "group": "City / regional",
+      "name": "MARC downloadable regional maps",
+      "description": "Regional boundary, Census, digital equity and housing map downloads; check each dataset’s vintage and terms",
+      "url": "https://marc.org/data-maps/download-data-and-maps"
+    },
+    {
+      "group": "Missouri",
+      "name": "Missouri environmental public health tracking",
+      "description": "Official aggregate environmental health maps and data; source dates vary; not individual records or current clinical information",
+      "url": "https://health.mo.gov/data-dashboards-tools/mophims-missouri-public-health-information-management-system/environmental-tracking"
+    },
+    {
+      "group": "Federal",
+      "name": "Census 2025 cartographic boundaries",
+      "description": "Official simplified boundaries for thematic maps; not survey, legal parcel or road navigation geometry",
+      "url": "https://www.census.gov/geographies/mapping-files/2025/geo/carto-boundary-file.html"
+    },
+    {
+      "group": "Federal",
+      "name": "CDC PLACES community health data",
+      "description": "Aggregate small-area health estimates and maps; not individual health records or clinical services",
+      "url": "https://www.cdc.gov/places/"
+    },
+    {
+      "group": "City / regional",
+      "name": "MARC GIS and data services",
+      "description": "Publisher directory of regional research services and public developer data sources; no service fee or availability claim",
+      "url": "https://marc.org/data-maps/data-services-and-resources"
+    },
+    {
+      "group": "Missouri",
+      "name": "Missouri public health information system",
+      "description": "State community health profiles and aggregate data tools; not personal health records or current clinical services",
+      "url": "https://health.mo.gov/data-dashboards-tools/mophims-missouri-public-health-information-management-system"
+    },
+    {
+      "group": "Missouri",
+      "name": "Missouri community assessment data",
+      "description": "Official aggregate public health statistics and downloadable tables and maps; consult source vintage and suppression",
+      "url": "https://health.mo.gov/data-dashboards-tools/data-micas"
+    },
+    {
+      "group": "Federal",
+      "name": "Census disaster response resilience data",
+      "description": "2024 aggregate socioeconomic and housing indicators for disaster planning; not current alerts or individual risk scores",
+      "url": "https://www.census.gov/programs-surveys/community-resilience-estimates/data/cre-response.html"
+    },
+    {
+      "group": "City / regional",
+      "name": "MARC MetroGreen plan",
+      "description": "Regional greenway planning across seven counties; not a live route or current trail-access report",
+      "url": "https://marc.org/environment/natural-spaces/metrogreen"
+    },
+    {
+      "group": "City / regional",
+      "name": "KCATA historical bus stop map",
+      "description": "Public November 2024 stop inventory; not live routes, accessibility or service status",
+      "url": "https://data.kcmo.org/d/ydqf-pvmx"
+    },
+    {
+      "group": "City / regional",
+      "name": "Kansas City Central Library",
+      "description": "Central Library public resources and venue information; check current hours",
+      "url": "https://kclibrary.org/locations/central"
+    },
+    {
+      "group": "City / regional",
+      "name": "Kansas City Plaza Branch Library",
+      "description": "Public branch resources; check current hours",
+      "url": "https://kclibrary.org/locations/plaza"
+    },
+    {
+      "group": "City / regional",
+      "name": "Kansas City Waldo Branch Library",
+      "description": "Public branch resources; check current hours",
+      "url": "https://kclibrary.org/locations/waldo"
+    },
+    {
+      "group": "City / regional",
+      "name": "Kansas City Westport Branch Library",
+      "description": "Public branch resources; check current hours",
+      "url": "https://kclibrary.org/locations/westport"
+    },
+    {
+      "group": "City / regional",
+      "name": "Kansas City Southeast Branch Library",
+      "description": "Public branch resources and digital media lab information; verify access",
+      "url": "https://kclibrary.org/locations/southeast"
+    },
+    {
+      "group": "City / regional",
+      "name": "Kansas City Irene H. Ruiz Branch Library",
+      "description": "Public branch resources and community information; check current hours",
+      "url": "https://kclibrary.org/locations/ruiz"
+    },
+    {
+      "group": "City / regional",
+      "name": "Mid-Continent Red Bridge Branch",
+      "description": "Kansas City regional public library information; check current hours",
+      "url": "https://www.mymcpl.org/locations/red-bridge"
+    },
+    {
+      "group": "City / regional",
+      "name": "Mid-Continent Blue Ridge Branch",
+      "description": "Kansas City regional public library information; check current hours",
+      "url": "https://www.mymcpl.org/locations/blue-ridge"
+    },
+    {
+      "group": "City / regional",
+      "name": "Mid-Continent North Oak Branch",
+      "description": "Kansas City regional public library information; check current hours",
+      "url": "https://www.mymcpl.org/locations/north-oak"
+    },
+    {
+      "group": "City / regional",
+      "name": "Mid-Continent Woodneath Library Center",
+      "description": "Kansas City regional library center information; check current hours",
+      "url": "https://www.mymcpl.org/locations/woodneath-library-center"
+    },
+    {
+      "group": "City / regional",
+      "name": "Mid-Continent Green Hills Library Center",
+      "description": "Kansas City regional library center information; check current hours",
+      "url": "https://www.mymcpl.org/locations/green-hills-library-center"
+    },
+    {
+      "group": "City / regional",
+      "name": "Blue Valley Park",
+      "description": "Official park information; confirm access with publisher",
+      "url": "https://kcparks.org/places/blue-valley-park/"
+    },
+    {
+      "group": "City / regional",
+      "name": "Parade Park",
+      "description": "Official park and site information; confirm access with publisher",
+      "url": "https://kcparks.org/places/the-parade-park/"
+    },
+    {
+      "group": "City / regional",
+      "name": "Bales Lake",
+      "description": "Official lake and park information; published nearby intersection, not a route",
+      "url": "https://kcparks.org/places/bales-lake/"
+    },
+    {
+      "group": "City / regional",
+      "name": "Charlie Parker Memorial",
+      "description": "Official public memorial information; confirm access with publisher",
+      "url": "https://kcparks.org/places/charlie-parker-memorial/"
+    },
+    {
+      "group": "City / regional",
+      "name": "MARC Transportation Improvement Program",
+      "description": "2026–2030 regional transportation investment planning; not live road conditions",
+      "url": "https://marc.org/transportation/plans-and-studies/transportation-improvement-program"
+    },
+    {
+      "group": "City / regional",
+      "name": "MARC Connected Freight KC 2050",
+      "description": "Regional freight planning, not live traffic or a driving route",
+      "url": "https://marc.org/transportation/plans-and-studies/connected-freight-kc-2050"
+    },
+    {
+      "group": "City / regional",
+      "name": "MARC transportation planning products",
+      "description": "Regional transportation planning documents and data discovery",
+      "url": "https://marc.org/transportation/metropolitan-planning/transportation-planning-products"
+    },
+    {
+      "group": "City / regional",
+      "name": "Eastwood Park",
+      "description": "Official park address and site information; verify access with publisher",
+      "url": "https://kcparks.org/places/eastwood-park/"
+    },
+    {
+      "group": "City / regional",
+      "name": "Concourse Park",
+      "description": "Official park and fountain information; confirm access with publisher",
+      "url": "https://kcparks.org/places/the-concourse/"
+    },
+    {
+      "group": "City / regional",
+      "name": "Santa Fe Trail Park",
+      "description": "Official park information and published E 27th Street and Topping Avenue intersection; not a route",
+      "url": "https://kcparks.org/places/santa-fe-trail-park/"
+    },
+    {
+      "group": "City / regional",
+      "name": "MARC Open Data Portal",
+      "description": "Official regional GIS and dataset discovery hub; source-specific terms apply",
+      "url": "https://opendata-marc-gis.hub.arcgis.com/"
+    },
+    {
+      "group": "City / regional",
+      "name": "MARC regional forecasts",
+      "description": "Regional population, household, employment and transportation planning forecasts; not live observations",
+      "url": "https://www.marc.org/data-maps/forecasts"
+    },
+    {
+      "group": "City / regional",
+      "name": "MARC community profiles",
+      "description": "Regional city and county aggregate community profiles",
+      "url": "https://marc.org/data-maps/community-profiles"
+    },
+    {
+      "group": "City / regional",
+      "name": "KC Parks boundary geometry",
+      "description": "Official historical parks and boulevards polygons (6mtg-8522, 2016 data); not current district assignments",
+      "url": "https://data.kcmo.org/d/6mtg-8522"
+    },
+    {
+      "group": "City / regional",
+      "name": "About Open Data KC",
+      "description": "City data guide, usage and public data policy",
+      "url": "https://data.kcmo.org/stories/s/r6fc-iv6d"
+    },
+    {
+      "group": "City / regional",
+      "name": "GO KC capital projects archive",
+      "description": "Official capital projects catalog (5kdn-nmb7); archived 2022 data, not current closures or project status",
+      "url": "https://data.kcmo.org/d/5kdn-nmb7"
+    },
+    {
+      "group": "City / regional",
+      "name": "KC Water drinking water quality",
+      "description": "Public drinking-water information, report links and water treatment overview",
+      "url": "https://www.kcwater.us/water-quality/"
+    },
+    {
+      "group": "City / regional",
+      "name": "MARC coordinated mobility plan",
+      "description": "Regional 2025 transit and human-services transportation plan and map; not a live schedule",
+      "url": "https://marc.org/transportation/plans-and-studies/coordinated-public-transit-human-services-transportation-plan"
+    },
+    {
+      "group": "City / regional",
+      "name": "Cleveland Park",
+      "description": "District 3 park information and published Cleveland Avenue address; confirm access",
+      "url": "https://kcparks.org/places/cleveland-park/"
+    },
+    {
+      "group": "City / regional",
+      "name": "Blue Banks Park",
+      "description": "District 3 park information and published Colorado Avenue address; confirm access",
+      "url": "https://kcparks.org/places/blue-banks-park/"
+    },
+    {
+      "group": "City / regional",
+      "name": "Satchel Paige Memorial Stadium",
+      "description": "District 3 stadium information; facility use agreement applies; confirm access with publisher",
+      "url": "https://kcparks.org/places/paige-satchel-stadium/"
+    },
+    {
+      "group": "City / regional",
+      "name": "MARC Destination Safe",
+      "description": "Regional transportation safety program and planning information; not live road conditions",
+      "url": "https://marc.org/transportation/transportation-programs/destination-safe"
+    },
+    {
+      "group": "City / regional",
+      "name": "Blues Park",
+      "description": "Public park information and published E 20th Street address; confirm access with publisher",
+      "url": "https://kcparks.org/places/blues-park/"
+    },
+    {
+      "group": "City / regional",
+      "name": "Blues Park playground",
+      "description": "Public playground information at the same published park address; confirm access",
+      "url": "https://kcparks.org/places/blues-park-playground/"
+    },
+    {
+      "group": "City / regional",
+      "name": "MARC regional housing partnership",
+      "description": "Regional housing policy, planning and partnership information; not an availability directory",
+      "url": "https://marc.org/economy-housing/housing"
+    },
+    {
+      "group": "City / regional",
+      "name": "Seven Oaks Park tennis courts",
+      "description": "Public recreation facility information and published Jackson Avenue address; confirm access",
+      "url": "https://kcparks.org/places/seven-oaks-park-tennis-courts/"
+    },
+    {
+      "group": "City / regional",
+      "name": "MARC interactive data tools",
+      "description": "Regional maps and aggregate community, housing and transportation information",
+      "url": "https://marc.org/data-maps/data-tools-and-interactive-maps"
+    },
+    {
+      "group": "City / regional",
+      "name": "MARC Population Explorer",
+      "description": "Regional demographic, household, economic and health aggregate maps; consult data vintage",
+      "url": "https://data.marc.org/populationexplorer/"
+    },
+    {
+      "group": "City / regional",
+      "name": "RecycleSpot · MARC",
+      "description": "Regional recycling, reuse and disposal directory",
+      "url": "https://recyclespot.org/"
+    },
+    {
+      "group": "City / regional",
+      "name": "MARC household hazardous waste",
+      "description": "Regional hazardous-waste collection information and participating communities",
+      "url": "https://marc.org/environment/recycling-and-solid-waste/household-hazardous-waste"
+    },
+    {
+      "group": "City / regional",
+      "name": "KC Water quality reports",
+      "description": "Annual drinking-water reports and monitoring summaries",
+      "url": "https://www.kcwater.us/about-us/reports/"
+    },
+    {
+      "group": "City / regional",
+      "name": "KC Water wastewater",
+      "description": "Public overview of sewer collection and treatment services",
+      "url": "https://www.kcwater.us/about-us/wastewater/"
+    },
+    {
+      "group": "City / regional",
+      "name": "KC Water stormwater",
+      "description": "City stormwater management, drainage and floodplain resources",
+      "url": "https://www.kcwater.us/about-us/stormwater/"
+    },
+    {
+      "group": "City / regional",
+      "name": "MARC Emergency Preparedness",
+      "description": "Regional household preparedness resources and emergency planning information",
+      "url": "https://marc.org/safety-security/emergency-services-and-homeland-security/emergency-preparedness"
+    },
+    {
+      "group": "City / regional",
+      "name": "MARC Regional Hazard Mitigation Plan",
+      "description": "Regional hazard planning for five Missouri counties; use current alerts for emergencies",
+      "url": "https://marc.org/safety-security/emergency-services-plans/hazard-mitigation-plan"
+    },
+    {
+      "group": "City / regional",
+      "name": "MARC 2026 Regional Trails and Bikeways Map",
+      "description": "Greater Kansas City trail and bikeway map and publisher download options",
+      "url": "https://marc.org/regional-trails-bikeways-map"
+    },
+    {
+      "group": "City / regional",
+      "name": "MARC Smart Moves KC transit planning",
+      "description": "Regional transit planning maps for 2024, 2034 and 2044; use RideKC for current service",
+      "url": "https://marc.org/transportation/transportation-plans-and-studies/smart-moves"
+    },
+    {
+      "group": "City / regional",
+      "name": "MARC food access",
+      "description": "Regional food assistance and meal program information; check eligibility with the publisher",
+      "url": "https://marc.org/aging-health/food-access"
+    },
+    {
+      "group": "City / regional",
+      "name": "Open Data KC",
+      "description": "Public maps and downloadable datasets",
+      "url": "https://data.kcmo.org/"
+    },
+    {
+      "group": "City / regional",
+      "name": "Parcel Viewer",
+      "description": "Addresses, parcels, street intersections and map layers",
+      "url": "https://maps.kcmo.org/apps/parcelviewer/"
+    },
+    {
+      "group": "City / regional",
+      "name": "Council districts",
+      "description": "Official district information and map",
+      "url": "https://www.kcmo.gov/city-hall/kcmo-council-districts-map"
+    },
+    {
+      "group": "City / regional",
+      "name": "Council district dataset",
+      "description": "District boundaries effective 2023 (5qar-bf4m)",
+      "url": "https://data.kcmo.org/d/5qar-bf4m"
+    },
+    {
+      "group": "City / regional",
+      "name": "311 services",
+      "description": "City service requests and information",
+      "url": "https://www.kcmo.gov/city-hall/311"
+    },
+    {
+      "group": "City / regional",
+      "name": "City departments",
+      "description": "All city service departments, including health and housing",
+      "url": "https://www.kcmo.gov/city-hall/departments"
+    },
+    {
+      "group": "City / regional",
+      "name": "Council meeting calendar",
+      "description": "Official agendas, minutes, meeting details and public video",
+      "url": "https://clerk.kcmo.gov/Calendar.aspx"
+    },
+    {
+      "group": "City / regional",
+      "name": "Housing and community development",
+      "description": "Official housing programs and public notices",
+      "url": "https://www.kcmo.gov/city-hall/housing"
+    },
+    {
+      "group": "City / regional",
+      "name": "Health Department clinical services",
+      "description": "Official health clinic information; confirm availability with provider",
+      "url": "https://www.kcmo.gov/city-hall/departments/clinical-services"
+    },
+    {
+      "group": "City / regional",
+      "name": "Public Works street closures",
+      "description": "Active traffic control permits and closure map",
+      "url": "https://www.kcmo.gov/city-hall/departments/public-works/permit-applications/road-closure-report"
+    },
+    {
+      "group": "City / regional",
+      "name": "Planning and development",
+      "description": "Permits, plans and development information",
+      "url": "https://www.kcmo.gov/city-hall/departments/city-planning-development"
+    },
+    {
+      "group": "City / regional",
+      "name": "KC Parks",
+      "description": "Park locations and amenities",
+      "url": "https://kcparks.org/parks/"
+    },
+    {
+      "group": "City / regional",
+      "name": "KC Water",
+      "description": "Water services and outage map",
+      "url": "https://www.kcwater.us/"
+    },
+    {
+      "group": "City / regional",
+      "name": "Capital projects",
+      "description": "Water, Public Works and Parks project map",
+      "url": "https://www.kcwater.us/projects/"
+    },
+    {
+      "group": "City / regional",
+      "name": "Animal Services",
+      "description": "Municipal animal services and shelter information",
+      "url": "https://www.kcmo.gov/city-hall/departments/neighborhood-services/animal-services"
+    },
+    {
+      "group": "City / regional",
+      "name": "RideKC",
+      "description": "Transit routes, schedules and service updates",
+      "url": "https://ridekc.org/"
+    },
+    {
+      "group": "City / regional",
+      "name": "KC Parks community centers",
+      "description": "Public center information and programs",
+      "url": "https://kcparks.org/community-centers/"
+    },
+    {
+      "group": "City / regional",
+      "name": "KCMO Parks and Boulevards Map",
+      "description": "Official public map catalog (h5fe-gwsc)",
+      "url": "https://data.kcmo.org/d/h5fe-gwsc"
+    },
+    {
+      "group": "City / regional",
+      "name": "RideKC regional connections",
+      "description": "Regional streetcar and transit connections",
+      "url": "https://ridekc.org/getting-around/services/streetcar-regional-connections/"
+    },
+    {
+      "group": "City / regional",
+      "name": "United Way 211",
+      "description": "Regional community-resource referrals",
+      "url": "https://unitedwaygkc.org/211-2/"
+    },
+    {
+      "group": "City / regional",
+      "name": "MARC regional data and maps",
+      "description": "Regional public GIS catalog, community profiles and downloadable datasets",
+      "url": "https://marc.org/data-and-maps"
+    },
+    {
+      "group": "City / regional",
+      "name": "Lucile H. Bluford Library",
+      "description": "East-side public library, technology and community resources; check current hours",
+      "url": "https://kclibrary.org/locations/bluford"
+    },
+    {
+      "group": "City / regional",
+      "name": "RideKC transit open data",
+      "description": "Public routes, stops and scheduled service data (GTFS); not live tracking",
+      "url": "https://ridekc.org/open-data/"
+    },
+    {
+      "group": "City / regional",
+      "name": "Black Archives of Mid-America",
+      "description": "Public cultural history, exhibitions and research information",
+      "url": "https://blackarchives.org/plan-a-visit/"
+    },
+    {
+      "group": "City / regional",
+      "name": "Gregg/Klice Community Center",
+      "description": "Public center and recreation programs; confirm hours and availability",
+      "url": "https://kcparks.org/places/greggklice-community-center/"
+    },
+    {
+      "group": "City / regional",
+      "name": "Mary Williams-Neal Community Center",
+      "description": "Public recreation and community programs; confirm hours and availability",
+      "url": "https://kcparks.org/places/williams-neal-community-center/"
+    },
+    {
+      "group": "City / regional",
+      "name": "9th & Van Brunt Athletic Fields",
+      "description": "Public park, athletics and recreation information",
+      "url": "https://kcparks.org/places/9th-van-brunt-athletic-fields/"
+    },
+    {
+      "group": "City / regional",
+      "name": "RideKC Freedom mobility services",
+      "description": "Accessible transit, eligibility and service details",
+      "url": "https://ridekc.org/getting-around/services/ridekc-freedom-paratransit/"
+    },
+    {
+      "group": "City / regional",
+      "name": "MARC aging and adult services",
+      "description": "Regional directory for older adults and caregivers",
+      "url": "https://www.marc.org/aging/aging-and-adult-services"
+    },
+    {
+      "group": "City / regional",
+      "name": "North-East Branch Library",
+      "description": "Public library, technology and community resources; confirm hours",
+      "url": "https://kclibrary.org/locations/north-east"
+    },
+    {
+      "group": "City / regional",
+      "name": "Seven Oaks Park",
+      "description": "Public park and recreation information",
+      "url": "https://kcparks.org/places/seven-oaks-park/"
+    },
+    {
+      "group": "City / regional",
+      "name": "Prospect Plaza Park",
+      "description": "Public park and recreation information",
+      "url": "https://kcparks.org/places/prospect-plaza-park/"
+    },
+    {
+      "group": "City / regional",
+      "name": "Kansas City fire station map",
+      "description": "Official municipal fire station locations dataset (h3f8-cpr4); not a dispatch tool",
+      "url": "https://data.kcmo.org/d/h3f8-cpr4"
+    },
+    {
+      "group": "City / regional",
+      "name": "Harvesters food assistance",
+      "description": "Regional food assistance locator; confirm site availability with provider",
+      "url": "https://www.harvesters.org/get-food-assistance/food-locator"
+    },
+    {
+      "group": "City / regional",
+      "name": "Spring Valley Park",
+      "description": "Public park and recreation information",
+      "url": "https://kcparks.org/places/spring-valley-park/"
+    },
+    {
+      "group": "City / regional",
+      "name": "Troost Park",
+      "description": "Public park and recreation information",
+      "url": "https://kcparks.org/places/troost-park/"
+    },
+    {
+      "group": "City / regional",
+      "name": "MARC parks and trails",
+      "description": "Regional trail and bikeway maps; not simulated road routes",
+      "url": "https://marc.org/transportation/transportation-programs/parks-and-trails"
+    },
+    {
+      "group": "City / regional",
+      "name": "KC Library accessibility",
+      "description": "Library accessibility and assistive services; confirm availability",
+      "url": "https://kclibrary.org/accessibility"
+    },
+    {
+      "group": "City / regional",
+      "name": "American Jazz Museum",
+      "description": "Public cultural institution and visitor information",
+      "url": "https://americanjazzmuseum.org/"
+    },
+    {
+      "group": "City / regional",
+      "name": "Lykins Square",
+      "description": "Public Third District park and recreation information",
+      "url": "https://kcparks.org/places/lykins-dr-johnstone-square/"
+    },
+    {
+      "group": "City / regional",
+      "name": "RideKC service alerts",
+      "description": "Publisher notices of reroutes, closures and service changes; check current notices",
+      "url": "https://ridekc.org/getting-around/service-alerts/"
+    },
+    {
+      "group": "City / regional",
+      "name": "Dunbar Park",
+      "description": "Public Third District park and historic site information",
+      "url": "https://kcparks.org/places/dunbar-park/"
+    },
+    {
+      "group": "City / regional",
+      "name": "Yvonne Starks Wilson Park",
+      "description": "Public Third District park and historical information",
+      "url": "https://kcparks.org/places/starks-wilson-park/"
+    },
+    {
+      "group": "City / regional",
+      "name": "Vineyard Park",
+      "description": "Public park and recreation information",
+      "url": "https://kcparks.org/places/vineyard-park/"
+    },
+    {
+      "group": "City / regional",
+      "name": "Garrison Community Center",
+      "description": "Historic public center and program information; confirm hours",
+      "url": "https://kcparks.org/places/garrison-community-center/"
+    },
+    {
+      "group": "City / regional",
+      "name": "Central Park Playground",
+      "description": "District 3 · Central Park map stop. Check access and availability with KC Parks.",
+      "url": "https://kcparks.org/places/central-park-playground/"
+    },
+    {
+      "group": "City / regional",
+      "name": "Central Park Tennis Courts",
+      "description": "District 3 · Central Park map stop. Check access and availability with KC Parks.",
+      "url": "https://kcparks.org/places/central-park-tennis-courts-2/"
+    },
+    {
+      "group": "City / regional",
+      "name": "Central Park Soccer Field",
+      "description": "District 3 · Central Park map stop. Check access and availability with KC Parks.",
+      "url": "https://kcparks.org/places/central-park-soccer-field/"
+    },
+    {
+      "group": "City / regional",
+      "name": "Central Park Football Field",
+      "description": "District 3 · Central Park map stop. Check access and availability with KC Parks.",
+      "url": "https://kcparks.org/places/central-park-football-field/"
+    },
+    {
+      "group": "City / regional",
+      "name": "Central Park Ball Diamond",
+      "description": "District 3 · Central Park map stop. Check access and availability with KC Parks.",
+      "url": "https://kcparks.org/places/central-park-ball-diamond/"
+    },
+    {
+      "group": "City / regional",
+      "name": "Central Park",
+      "description": "Public park and recreation information",
+      "url": "https://kcparks.org/places/central-park-2-2/"
+    },
+    {
+      "group": "City / regional",
+      "name": "KC Library digital resources",
+      "description": "Public library online resources and services",
+      "url": "https://kclibrary.org/digital"
+    },
+    {
+      "group": "City / regional",
+      "name": "Sheffield Park",
+      "description": "Public park and recreation information; confirm current access",
+      "url": "https://kcparks.org/places/sheffield-park/"
+    },
+    {
+      "group": "City / regional",
+      "name": "Fairview Park",
+      "description": "Public park and recreation information; confirm current access",
+      "url": "https://kcparks.org/places/fairview-park/"
+    },
+    {
+      "group": "City / regional",
+      "name": "The Grove Park",
+      "description": "Public park and recreation information; confirm current access",
+      "url": "https://kcparks.org/places/the-grove-park/"
+    },
+    {
+      "group": "City / regional",
+      "name": "Montgall Park",
+      "description": "Public park and recreation information; confirm current access",
+      "url": "https://kcparks.org/places/montgall-park/"
+    },
+    {
+      "group": "City / regional",
+      "name": "Harmony Park",
+      "description": "Public park and recreation information; confirm current access",
+      "url": "https://kcparks.org/places/harmony-park/"
+    },
+    {
+      "group": "City / regional",
+      "name": "Chelsea Park",
+      "description": "Public park and recreation information; confirm current access",
+      "url": "https://kcparks.org/places/chelsea-park/"
+    },
+    {
+      "group": "City / regional",
+      "name": "Cliff Drive",
+      "description": "Public scenic byway and park information; not a validated driving route",
+      "url": "https://kcparks.org/places/cliff-drive/"
+    },
+    {
+      "group": "City / regional",
+      "name": "Kessler Park",
+      "description": "Public park and recreation information",
+      "url": "https://kcparks.org/places/kessler-park/"
+    },
+    {
+      "group": "City / regional",
+      "name": "Museum of Kansas City",
+      "description": "Public museum visitor information; confirm hours",
+      "url": "https://museumofkansascity.org/plan-your-visit/"
+    },
+    {
+      "group": "City / regional",
+      "name": "Negro Leagues Baseball Museum",
+      "description": "Visitor information for the historic 18th and Vine district",
+      "url": "https://www.nlbm.com/visit/plan-your-visit/"
+    },
+    {
+      "group": "City / regional",
+      "name": "MARC air quality",
+      "description": "Regional air quality information",
+      "url": "https://marc.org/environment/air-quality"
+    },
+    {
+      "group": "City / regional",
+      "name": "Corrington Park",
+      "description": "Public park and recreation information; confirm current access",
+      "url": "https://kcparks.org/places/corrington-park/"
+    },
+    {
+      "group": "City / regional",
+      "name": "Cypress Park",
+      "description": "Public park and recreation information; confirm current access",
+      "url": "https://kcparks.org/places/cypress-park/"
+    },
+    {
+      "group": "City / regional",
+      "name": "Indiana Park",
+      "description": "Public park and recreation information; confirm current access",
+      "url": "https://kcparks.org/places/indiana-park/"
+    },
+    {
+      "group": "City / regional",
+      "name": "West Rock Creek Park",
+      "description": "Public park and recreation information; confirm current access",
+      "url": "https://kcparks.org/places/west-rock-creek-park/"
+    },
+    {
+      "group": "City / regional",
+      "name": "Freeway Park",
+      "description": "Public park and recreation information; confirm current access",
+      "url": "https://kcparks.org/places/freeway-park/"
+    },
+    {
+      "group": "City / regional",
+      "name": "Ashland Square Park",
+      "description": "Public Third District park and recreation information",
+      "url": "https://kcparks.org/places/ashland-square/"
+    },
+    {
+      "group": "City / regional",
+      "name": "Nelson C. Crews Square",
+      "description": "Public Third District park and recreation information",
+      "url": "https://kcparks.org/places/crews-nelson-c-square/"
+    },
+    {
+      "group": "City / regional",
+      "name": "Van Brunt Park",
+      "description": "Public park and recreation information",
+      "url": "https://kcparks.org/places/van-brunt-park/"
+    },
+    {
+      "group": "City / regional",
+      "name": "Kansas City Housing Authority",
+      "description": "Public housing information and application guidance; confirm availability and eligibility",
+      "url": "https://www.hakc.org/portfolio/how-to-apply-for-public-housing/"
+    },
+    {
+      "group": "City / regional",
+      "name": "Montgall Avenue green space",
+      "description": "Public Third District green space information",
+      "url": "https://kcparks.org/places/montgall-avenue/"
+    },
+    {
+      "group": "City / regional",
+      "name": "KC Water financial assistance",
+      "description": "Public utility assistance information; confirm eligibility",
+      "url": "https://www.kcwater.us/customer-support/financial-assistance-resources/"
+    },
+    {
+      "group": "City / regional",
+      "name": "Kansas City legislation search",
+      "description": "Public ordinance and resolution search; no submissions or case data imported",
+      "url": "https://clerk.kcmo.gov/Legislation.aspx"
+    },
+    {
+      "group": "City / regional",
+      "name": "Jackson County assessment mapping",
+      "description": "County assessment map information; not legal property boundaries; no parcel data imported",
+      "url": "https://www.jacksongov.org/Government/Departments/Assessment/Assessment-Mapping"
+    },
+    {
+      "group": "Missouri",
+      "name": "MoDOT cycling and walking maps",
+      "description": "Regional bicycle map references and road information; not a verified game route or current road-safety report",
+      "url": "https://www.modot.org/road-route-information-cyclists-pedestrians"
+    },
+    {
+      "group": "Missouri",
+      "name": "Missouri local public health agencies",
+      "description": "Official city and county public health agency directory; confirm services with the agency",
+      "url": "https://health.mo.gov/local/find-your-local-public-health-agency"
+    },
+    {
+      "group": "Missouri",
+      "name": "Missouri Office of Geospatial Information",
+      "description": "State GIS coordination and official spatial data discovery; dataset-specific terms and dates",
+      "url": "https://oa.mo.gov/about-ogi"
+    },
+    {
+      "group": "Missouri",
+      "name": "St. Louis Central Library",
+      "description": "St. Louis public library visitor and resource information; confirm hours",
+      "url": "https://www.slpl.org/locations/9/"
+    },
+    {
+      "group": "Missouri",
+      "name": "Columbia Public Library",
+      "description": "Daniel Boone Regional Library public resources; confirm hours",
+      "url": "https://www.dbrl.org/locations-hours/columbia-public-library"
+    },
+    {
+      "group": "Missouri",
+      "name": "Missouri community mental health centers",
+      "description": "State directory of community mental health providers by county",
+      "url": "https://dmh.mo.gov/behavioral-health/treatment-services/locating-services-treatment/community-mental-health-centers"
+    },
+    {
+      "group": "Missouri",
+      "name": "MoDOT traveler map",
+      "description": "Road conditions, closures, traffic and work zones",
+      "url": "https://traveler.modot.org/mapv3/"
+    },
+    {
+      "group": "Missouri",
+      "name": "Improve I-70 Kansas City",
+      "description": "MoDOT project information for the corridor between The Paseo and U.S. 40 / 31st Street",
+      "url": "https://www.modot.org/projects/improvei70kc"
+    },
+    {
+      "group": "Missouri",
+      "name": "State highway maps",
+      "description": "Official state and regional transportation maps",
+      "url": "https://www.modot.org/maps"
+    },
+    {
+      "group": "Missouri",
+      "name": "State parks",
+      "description": "Find Missouri parks and historic sites",
+      "url": "https://mostateparks.com/page/find-your-park"
+    },
+    {
+      "group": "Missouri",
+      "name": "Social Services",
+      "description": "Food, cash, utility, child and health assistance",
+      "url": "https://dss.mo.gov/"
+    },
+    {
+      "group": "Missouri",
+      "name": "DSS office finder",
+      "description": "Official directory of family support offices, food pantries and community agencies",
+      "url": "https://oembed-dss.mo.gov/dss-map"
+    },
+    {
+      "group": "Missouri",
+      "name": "Housing resource map",
+      "description": "State directory of housing and shelter resources; confirm eligibility and availability",
+      "url": "https://dmh.mo.gov/housing"
+    },
+    {
+      "group": "Missouri",
+      "name": "Job centers",
+      "description": "Employment and training services",
+      "url": "https://jobs.mo.gov/"
+    },
+    {
+      "group": "Missouri",
+      "name": "Health and Senior Services",
+      "description": "Health and older adult programs",
+      "url": "https://health.mo.gov/"
+    },
+    {
+      "group": "Missouri",
+      "name": "Emergency management",
+      "description": "Preparedness and recovery information",
+      "url": "https://sema.dps.mo.gov/"
+    },
+    {
+      "group": "Missouri",
+      "name": "TEL-LINK family services",
+      "description": "State family support and community resource referrals",
+      "url": "https://health.mo.gov/families/healthy-families/tel-link"
+    },
+    {
+      "group": "Missouri",
+      "name": "Missouri GeoSTRAT",
+      "description": "State geology and public geospatial map resources",
+      "url": "https://dnr.mo.gov/land-geology/maps-data-research/geosciences-technical-resource-assessment-tool-geostrat"
+    },
+    {
+      "group": "Missouri",
+      "name": "Missouri DNR GIS Open Data",
+      "description": "Public state environmental and natural-resource GIS catalog",
+      "url": "https://gis-modnr.opendata.arcgis.com/"
+    },
+    {
+      "group": "Missouri",
+      "name": "Missouri public library directory",
+      "description": "Find public library branches statewide",
+      "url": "https://s1.sos.mo.gov/library/LibraryDirectory/"
+    },
+    {
+      "group": "Missouri",
+      "name": "Missouri veterans service offices",
+      "description": "State veterans assistance and service officer directory",
+      "url": "https://mvc.dps.mo.gov/service/"
+    },
+    {
+      "group": "Missouri",
+      "name": "Missouri state elections",
+      "description": "Official nonpartisan election and voting information",
+      "url": "https://www.sos.mo.gov/elections"
+    },
+    {
+      "group": "Missouri",
+      "name": "Missouri broadband mapping",
+      "description": "State broadband planning and coverage map; no individual address data imported",
+      "url": "https://ded.mo.gov/office-broadband-development/mapping"
+    },
+    {
+      "group": "Missouri",
+      "name": "Missouri Department of Conservation maps",
+      "description": "Public conservation area map and recreation information",
+      "url": "https://mdc.mo.gov/discover-nature/places"
+    },
+    {
+      "group": "Missouri",
+      "name": "Missouri WIC",
+      "description": "Public nutrition assistance and official WIC location map",
+      "url": "https://health.mo.gov/families/women-infants-children-wic"
+    },
+    {
+      "group": "Missouri",
+      "name": "Missouri energy assistance",
+      "description": "Official energy assistance program information; confirm eligibility",
+      "url": "https://dss.mo.gov/utility-assistance"
+    },
+    {
+      "group": "Missouri",
+      "name": "Missouri vocational rehabilitation",
+      "description": "Public employment rehabilitation services and eligibility information",
+      "url": "https://dese.mo.gov/adult-learning-rehabilitation-services/vocational-rehabilitation"
+    },
+    {
+      "group": "Missouri",
+      "name": "Missouri adult education",
+      "description": "Adult education and literacy program information",
+      "url": "https://dese.mo.gov/college-career-readiness/adult-education-literacy"
+    },
+    {
+      "group": "Missouri",
+      "name": "Missouri SNAP",
+      "description": "Official food assistance program information; confirm eligibility",
+      "url": "https://dss.mo.gov/food-assistance/apply-for-snap"
+    },
+    {
+      "group": "Missouri",
+      "name": "Missouri child care assistance",
+      "description": "Public child care assistance information; confirm eligibility",
+      "url": "https://dese.mo.gov/childhood/child-care-subsidy"
+    },
+    {
+      "group": "Missouri",
+      "name": "Missouri housing resources",
+      "description": "Public housing assistance directory; confirm program eligibility",
+      "url": "https://dmh.mo.gov/housing/unit/housing-resources"
+    },
+    {
+      "group": "Federal",
+      "name": "BTS National Transit Map",
+      "description": "Nationwide scheduled transit GIS catalog; not live service or a trip planner",
+      "url": "https://www.bts.gov/national-transit-map"
+    },
+    {
+      "group": "Federal",
+      "name": "IMLS Public Libraries Survey",
+      "description": "Nationwide public library datasets including FY2024 outlet locations; historical survey, not service availability",
+      "url": "https://www.imls.gov/research-evaluation/surveys/public-libraries-survey-pls"
+    },
+    {
+      "group": "Federal",
+      "name": "USA.gov libraries and archives",
+      "description": "Public libraries, archives and depository library directory; contact providers for availability",
+      "url": "https://www.usa.gov/libraries-and-archives"
+    },
+    {
+      "group": "Federal",
+      "name": "U.S. DOL state labor offices",
+      "description": "Official state labor office directory; contact agencies for eligibility and assistance",
+      "url": "https://www.dol.gov/agencies/whd/state/contacts"
+    },
+    {
+      "group": "Federal",
+      "name": "USA.gov unemployment benefits",
+      "description": "Official state unemployment benefits guidance; eligibility and availability depend on agency",
+      "url": "https://www.usa.gov/unemployment-benefits/"
+    },
+    {
+      "group": "Federal",
+      "name": "USA.gov state governments",
+      "description": "Official state government directory including Washington, DC",
+      "url": "https://www.usa.gov/state-governments/"
+    },
+    {
+      "group": "Federal",
+      "name": "USA.gov local governments",
+      "description": "Official local government directory organized by state",
+      "url": "https://www.usa.gov/local-governments"
+    },
+    {
+      "group": "Federal",
+      "name": "USA.gov state attorneys general",
+      "description": "Official state attorney general directory; not legal advice",
+      "url": "https://www.usa.gov/state-attorney-general"
+    },
+    {
+      "group": "Federal",
+      "name": "USA.gov state and local tax resources",
+      "description": "Official guidance and state/local tax agency links; not individualized tax advice",
+      "url": "https://www.usa.gov/state-taxes"
+    },
+    {
+      "group": "Federal",
+      "name": "USA.gov state emergency management agencies",
+      "description": "State and territorial emergency management agency directory; not current emergency alerts",
+      "url": "https://www.usa.gov/state-emergency-management"
+    },
+    {
+      "group": "Federal",
+      "name": "USA.gov state health departments",
+      "description": "State and territorial public health department directory; confirm services with agency",
+      "url": "https://www.usa.gov/state-health/"
+    },
+    {
+      "group": "Federal",
+      "name": "USA.gov state social service agencies",
+      "description": "State and territorial social services directory; confirm eligibility with agency",
+      "url": "https://www.usa.gov/state-social-services"
+    },
+    {
+      "group": "Federal",
+      "name": "USA.gov state consumer protection offices",
+      "description": "State offices for consumer complaints and assistance; contact agency directly",
+      "url": "https://www.usa.gov/state-consumer"
+    },
+    {
+      "group": "Federal",
+      "name": "USA.gov state election offices",
+      "description": "Nonpartisan directory of state election offices and official voting information",
+      "url": "https://www.usa.gov/state-election-office/"
+    },
+    {
+      "group": "Federal",
+      "name": "USA.gov state motor vehicle services",
+      "description": "State motor vehicle agency directory; real-world services external to gameplay",
+      "url": "https://www.usa.gov/state-motor-vehicle-services"
+    },
+    {
+      "group": "Federal",
+      "name": "HUD public housing agency directory",
+      "description": "Find local public housing agency contact directories by state; check eligibility and availability",
+      "url": "https://www.hud.gov/contactus/public-housing-contacts/"
+    },
+    {
+      "group": "Federal",
+      "name": "USA.gov",
+      "description": "Government service directory",
+      "url": "https://www.usa.gov/"
+    },
+    {
+      "group": "Federal",
+      "name": "Benefits finder",
+      "description": "Find food, housing, health and other assistance programs",
+      "url": "https://www.usa.gov/benefit-finder"
+    },
+    {
+      "group": "Federal",
+      "name": "VA locations",
+      "description": "Find public VA facilities",
+      "url": "https://www.va.gov/find-locations/"
+    },
+    {
+      "group": "Federal",
+      "name": "US Census data",
+      "description": "Community statistics and geographic data",
+      "url": "https://data.census.gov/"
+    },
+    {
+      "group": "Federal",
+      "name": "USGS National Map",
+      "description": "Elevation, hydrography, structures, roads and imagery",
+      "url": "https://www.usgs.gov/tools/national-map-viewer"
+    },
+    {
+      "group": "Federal",
+      "name": "Flood map resources",
+      "description": "USGS directory of FEMA and NOAA flood mapping",
+      "url": "https://www.usgs.gov/faqs/where-can-i-find-flood-maps"
+    },
+    {
+      "group": "Federal",
+      "name": "NWS radar",
+      "description": "Official live radar and advisories",
+      "url": "https://radar.weather.gov/"
+    },
+    {
+      "group": "Federal",
+      "name": "NWS Kansas City forecast",
+      "description": "Forecast office and regional weather",
+      "url": "https://forecast.weather.gov/MapClick.php?lat=39.0997&lon=-94.5786"
+    },
+    {
+      "group": "Federal",
+      "name": "NWS geospatial services",
+      "description": "Official weather map services and datasets",
+      "url": "https://www.weather.gov/gis/cloudgiswebservices"
+    },
+    {
+      "group": "Federal",
+      "name": "NASA Worldview",
+      "description": "Earth observation map viewer",
+      "url": "https://worldview.earthdata.nasa.gov/"
+    },
+    {
+      "group": "Federal",
+      "name": "FEMA Flood Map Service Center",
+      "description": "Official flood maps; not a live flood forecast",
+      "url": "https://msc.fema.gov/portal/home"
+    },
+    {
+      "group": "Federal",
+      "name": "NASA GIBS imagery",
+      "description": "NASA Earth observation imagery and data source",
+      "url": "https://gibs.earthdata.nasa.gov/wmts/epsg3857/best/wmts.cgi?SERVICE=WMTS&REQUEST=GetCapabilities"
+    },
+    {
+      "group": "Federal",
+      "name": "HUD housing counseling",
+      "description": "Housing counseling information and agency search",
+      "url": "https://www.hud.gov/stat/sfh/Housing-Counseling"
+    },
+    {
+      "group": "Federal",
+      "name": "HUD Find Shelter",
+      "description": "Directory of shelter, housing, health and clothing resources",
+      "url": "https://www.hud.gov/FindShelter"
+    },
+    {
+      "group": "Federal",
+      "name": "FEMA disaster recovery center locator",
+      "description": "Official recovery center directory; verify current location and hours on FEMA site",
+      "url": "https://egateway.fema.gov/ESF6/DRCLocator"
+    },
+    {
+      "group": "Federal",
+      "name": "USDA food and nutrition assistance",
+      "description": "Federal nutrition assistance program directory",
+      "url": "https://www.fna.usda.gov/programs"
+    },
+    {
+      "group": "Federal",
+      "name": "HRSA health center finder",
+      "description": "Federally supported health center locator; check availability with provider",
+      "url": "https://findahealthcenter.hrsa.gov/"
+    },
+    {
+      "group": "Federal",
+      "name": "USGS water data",
+      "description": "Official water monitoring data and maps; consult station dates",
+      "url": "https://waterdata.usgs.gov/"
+    },
+    {
+      "group": "Federal",
+      "name": "USGS National Map data download",
+      "description": "Official geospatial download portal for elevation, roads and other public map data",
+      "url": "https://apps.nationalmap.gov/downloader/"
+    },
+    {
+      "group": "Federal",
+      "name": "Federal energy assistance",
+      "description": "Official utility bill assistance program information; confirm eligibility",
+      "url": "https://www.usa.gov/help-with-utility-bills"
+    },
+    {
+      "group": "Federal",
+      "name": "FCC broadband map information",
+      "description": "Official broadband map explanation and access information; no address data imported",
+      "url": "https://help.bdc.fcc.gov/hc/en-us/articles/13532984820379-What-s-on-the-National-Broadband-Map"
+    },
+    {
+      "group": "Federal",
+      "name": "U.S. Census TIGER/Line maps",
+      "description": "Official geographic data and boundary files",
+      "url": "https://www.census.gov/geographies/mapping-files/time-series/geo/tiger-line-file.html"
+    },
+    {
+      "group": "Federal",
+      "name": "National Weather Service safety resources",
+      "description": "Public weather safety information",
+      "url": "https://www.weather.gov/safety/"
+    },
+    {
+      "group": "Federal",
+      "name": "National Park Service historic places",
+      "description": "National Register of Historic Places reference directory",
+      "url": "https://www.nps.gov/subjects/nationalregister/index.htm"
+    },
+    {
+      "group": "Federal",
+      "name": "Missouri drought information",
+      "description": "Public drought maps and indicators for Missouri",
+      "url": "https://www.drought.gov/states/missouri"
+    },
+    {
+      "group": "Federal",
+      "name": "EPA EnviroAtlas",
+      "description": "Public environmental data and mapping portal",
+      "url": "https://www.epa.gov/enviroatlas"
+    },
+    {
+      "group": "Federal",
+      "name": "USA.gov housing help",
+      "description": "Public housing program information; confirm eligibility",
+      "url": "https://www.usa.gov/housing-help"
+    },
+    {
+      "group": "Federal",
+      "name": "USA.gov food help",
+      "description": "Public nutrition assistance information; confirm eligibility",
+      "url": "https://www.usa.gov/food-help"
+    },
+    {
+      "group": "Federal",
+      "name": "NWS Kansas City regional office",
+      "description": "Regional weather forecasts and information",
+      "url": "https://www.weather.gov/eax/"
+    },
+    {
+      "group": "Federal",
+      "name": "Social Security office locator",
+      "description": "Official office location directory",
+      "url": "https://www.ssa.gov/locator"
+    },
+    {
+      "group": "Federal",
+      "name": "AirNow air quality",
+      "description": "Official public air quality map and forecasts; not a game sensor",
+      "url": "https://www.airnow.gov/"
+    },
+    {
+      "group": "Federal",
+      "name": "USGS EarthExplorer",
+      "description": "Public geospatial imagery catalog; imagery terms vary by dataset",
+      "url": "https://earthexplorer.usgs.gov/"
+    },
+    {
+      "group": "Federal",
+      "name": "EPA environmental maps and visualizations",
+      "description": "Public environmental mapping tool directory",
+      "url": "https://www.epa.gov/enviro/maps-visualizations"
+    },
+    {
+      "group": "Federal",
+      "name": "NASA Earthdata Search",
+      "description": "Earth observation data discovery; dataset terms vary",
+      "url": "https://search.earthdata.nasa.gov/search"
+    },
+    {
+      "group": "Federal",
+      "name": "Census Kansas City QuickFacts",
+      "description": "City-level aggregate statistics on housing, economy and population; consult source dates",
+      "url": "https://www.census.gov/quickfacts/kansascitycitymissouri"
+    },
+    {
+      "group": "Federal",
+      "name": "USDA Food Access Research Atlas",
+      "description": "Census-tract food-access indicators; historical estimates, not directions or current retailer availability",
+      "url": "https://www.ers.usda.gov/data-products/food-access-research-atlas"
+    },
+    {
+      "group": "Federal",
+      "name": "USDA Food Environment Atlas",
+      "description": "County-level aggregate food access and nutrition program indicators; consult individual source years",
+      "url": "https://www.ers.usda.gov/data-products/food-environment-atlas"
+    },
+    {
+      "group": "Federal",
+      "name": "USDA ERS geospatial resources",
+      "description": "Official geospatial discovery for food access and rural communities; dataset-specific terms apply",
+      "url": "https://www.ers.usda.gov/geospatial-resources"
+    },
+    {
+      "group": "Federal",
+      "name": "Census TIGERweb map viewer",
+      "description": "Official Census boundary and geographic reference viewer; layer vintages vary, not a live route",
+      "url": "https://tigerweb.geo.census.gov/tigerweb/"
+    },
+    {
+      "group": "Federal",
+      "name": "EPA How’s My Waterway",
+      "description": "Official waterbody and watershed information; source observation dates vary; not a live safety or flood condition",
+      "url": "https://www.epa.gov/waterdata/hows-my-waterway"
+    },
+    {
+      "group": "Federal",
+      "name": "BTS National Transportation Atlas Database",
+      "description": "Official nationwide transportation GIS catalog; source-specific dates and terms; not a validated game route",
+      "url": "https://www.bts.gov/geospatial/national-transportation-atlas-database"
+    }
+  ]
+}

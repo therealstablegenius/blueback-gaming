@@ -1,0 +1,112 @@
+name: Civic current-main paired map stability (validation only)
+# Read-only pull request gate; no deployment, credentials or production tests.
+on:
+  pull_request:
+    branches: [main]
+    paths:
+      - '.github/workflows/civic-current-main-stability-20261229.yml'
+      - 'deploy/check-kc-civic-current-map-stability.mjs'
+      - 'axiom0-casino/floor/kc-civic*.js'
+permissions:
+  contents: read
+concurrency:
+  group: civic-current-main-stability-${{ github.event.pull_request.number }}
+  cancel-in-progress: true
+jobs:
+  validate:
+    if: github.head_ref == 'reserve/civic-current-main-stability-validation-20261229'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 45
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: ${{ github.event.pull_request.head.sha }}
+          fetch-depth: 2
+          persist-credentials: false
+      - name: Assert current-main parent and only civic/validation paths
+        run: |
+          test "$(git rev-parse HEAD^)" = 6e25daa0a3c5783b670fb4c859d1d3e78f225d8e
+          git diff --name-only HEAD^ HEAD | tee /tmp/civic-changes
+          test -z "$(grep -Ev '^(axiom0-casino/floor/kc-civic(-data)?\.js|deploy/(check-civic-.*\.py|civic-bluford-review\.py|test-kc-civic-.*\.mjs|check-kc-civic-current-map-stability\.mjs)|docs/civic-map/.*|test-kc-civic\.mjs|\.github/workflows/civic-current-main-stability-20261229\.yml)$' /tmp/civic-changes)"
+          test "$(git hash-object axiom0-casino/floor/kc-3d.js)" = 973d1b9ade07ca7ac3d734d11266f707971addb9
+          test "$(git hash-object axiom0-casino/floor/kc-3d.html)" = af4a73cfb5e1cd77eddf4681891a66b140f5cc5e
+          test "$(git hash-object axiom0-casino/floor/kc-civic-data.js)" = eab8be095b2ce594aae9f96d040f08b76f6c196b
+          test "$(git hash-object axiom0-casino/floor/kc-civic.js)" = cae5bdd206d5eee17859fc18077222f8d7988b6c
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 24
+      - name: Install root dependencies
+        run: npm install --no-audit --no-fund
+      - name: Focused catalog and source regression
+        run: |
+          node deploy/test-kc-civic-district3-reserve.mjs
+          node --test test-kc-civic.mjs
+      - name: Root regression
+        if: success() || failure()
+        run: npm test
+      - name: Release regression
+        if: success() || failure()
+        run: npm run test:release
+      - name: SaaS regression
+        if: success() || failure()
+        run: npm run test:saas
+      - name: Build local casino
+        if: success() || failure()
+        id: build
+        run: npm run build:casino
+      - name: Install browser
+        if: (success() || failure()) && steps.build.outcome == 'success'
+        id: browser
+        run: |
+          npm ci --prefix engine/axiom
+          cd engine/axiom
+          npx playwright install --with-deps chromium
+      - name: Actual isolated civic module desktop/mobile
+        if: (success() || failure()) && steps.browser.outcome == 'success'
+        env:
+          PLAYWRIGHT_MODULE: file://${{ github.workspace }}/engine/axiom/node_modules/playwright/index.mjs
+        run: node deploy/test-kc-civic-module-browser.mjs civic-current-map-evidence/module
+      - name: Paired current-main baseline - same build, only exact two baseline civic files
+        if: (success() || failure()) && steps.browser.outcome == 'success'
+        shell: bash
+        run: |
+          set -euo pipefail
+          d=dist-casino/casino-floor
+          test "$(git hash-object "$d/kc-3d.js")" = 973d1b9ade07ca7ac3d734d11266f707971addb9
+          test "$(git hash-object "$d/kc-civic-data.js")" = eab8be095b2ce594aae9f96d040f08b76f6c196b
+          test "$(git hash-object "$d/kc-civic.js")" = cae5bdd206d5eee17859fc18077222f8d7988b6c
+          backup=$(mktemp -d)
+          cp "$d/kc-civic-data.js" "$d/kc-civic.js" "$backup/"
+          trap 'cp "$backup/kc-civic-data.js" "$backup/kc-civic.js" "$d/"; rm -rf "$backup"' EXIT
+          git show HEAD^:axiom0-casino/floor/kc-civic-data.js > "$d/kc-civic-data.js"
+          git show HEAD^:axiom0-casino/floor/kc-civic.js > "$d/kc-civic.js"
+          test "$(git hash-object "$d/kc-civic-data.js")" = 682f45963e5e19d8b02d5f8699566426717386ca
+          test "$(git hash-object "$d/kc-civic.js")" = 88911ab756536b1cb5e0cdb1b6a752ad3f2d991b
+          CIVIC_VARIANT=baseline node deploy/check-kc-civic-current-map-stability.mjs
+      - name: Paired candidate - full assembled map and real controls
+        if: (success() || failure()) && steps.browser.outcome == 'success'
+        run: |
+          d=dist-casino/casino-floor
+          test "$(git hash-object "$d/kc-civic-data.js")" = eab8be095b2ce594aae9f96d040f08b76f6c196b
+          test "$(git hash-object "$d/kc-civic.js")" = cae5bdd206d5eee17859fc18077222f8d7988b6c
+          CIVIC_VARIANT=candidate node deploy/check-kc-civic-current-map-stability.mjs
+      - name: Full assembled civic directory exact anchor and alias regression
+        if: (success() || failure()) && steps.browser.outcome == 'success'
+        env:
+          PLAYWRIGHT_MODULE: file://${{ github.workspace }}/engine/axiom/node_modules/playwright/index.mjs
+          CIVIC_FOCUSED: water-directory
+        run: |
+          test "$(git hash-object dist-casino/casino-floor/kc-civic-data.js)" = eab8be095b2ce594aae9f96d040f08b76f6c196b
+          node deploy/test-kc-civic-visual.mjs civic-current-map-evidence/directory
+      - name: Audio diagnostic on disposable loopback
+        if: (success() || failure()) && steps.build.outcome == 'success'
+        run: |
+          python -m pip install playwright
+          python -m playwright install chromium
+          python deploy/check-audio.py
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: civic-current-map-evidence
+          path: civic-current-map-evidence
+          if-no-files-found: warn

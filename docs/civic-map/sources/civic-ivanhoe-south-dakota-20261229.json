@@ -1,0 +1,108 @@
+{
+  "version": "civic-ivanhoe-south-dakota-20261229",
+  "base_candidate_links": 423,
+  "existing_map_stops": 58,
+  "new_map_stops": 0,
+  "entries": [
+    {
+      "category": "State / regional GIS",
+      "name": "South Dakota DOT GIS directory",
+      "description": "State transportation GIS program reference and public contact resources; inspect each dataset’s coverage and access terms.",
+      "url": "https://dot.sd.gov/inside-sddot/forms-publications/maps/gis/",
+      "expected_title": "GIS",
+      "publisher": "South Dakota Department of Transportation",
+      "geographic_extent": "South Dakota",
+      "terms": "https://public.sd.gov/disclaim.aspx",
+      "terms_expected": "Disclaimer",
+      "terms_summary": "State information carries no accuracy or completeness warranty. Dataset reuse rights not established; external link only.",
+      "source_date": "Undated agency directory",
+      "source_id": "dot.sd.gov/inside-sddot/forms-publications/maps/gis/",
+      "review_date": "2026-12-29",
+      "crs": "N/A link only",
+      "geometry_ready": false,
+      "live_integrated": false,
+      "gameplay_verified": false,
+      "imported_records": 0,
+      "integration": "reserve-static-link",
+      "publisher_http": {
+        "url": "https://dot.sd.gov/inside-sddot/forms-publications/maps/gis/",
+        "ok": true,
+        "status": 200,
+        "final_url": "https://dot.sd.gov/inside-sddot/forms-publications/maps/gis/",
+        "title": "GIS",
+        "sha256": "f773ddf577fec2a33e1a79dc9ade98a81d626c9ca2148d65021bdd18281548f6",
+        "bytes": 78324
+      },
+      "terms_http": {
+        "url": "https://public.sd.gov/disclaim.aspx",
+        "ok": true,
+        "status": 200,
+        "final_url": "https://public.sd.gov/disclaim.aspx",
+        "title": "Disclaimer - sd.gov",
+        "sha256": "6004bc824068c468ab110319176c9eb0d8aeb6260fc4bd6c955a8f383058c53c",
+        "bytes": 46879
+      }
+    },
+    {
+      "category": "State / regional GIS",
+      "name": "South Dakota natural resources data and mapping",
+      "description": "State environmental data and map index; consult official publisher for current information and layer terms.",
+      "url": "https://danr.sd.gov/Press/DataAndMapping.aspx",
+      "expected_title": "Data",
+      "publisher": "South Dakota Department of Agriculture and Natural Resources",
+      "geographic_extent": "South Dakota",
+      "terms": "https://public.sd.gov/disclaim.aspx",
+      "terms_expected": "Disclaimer",
+      "terms_summary": "State information carries no accuracy or completeness warranty. Dataset reuse rights not established; external link only.",
+      "source_date": "Undated agency directory",
+      "source_id": "danr.sd.gov/Press/DataAndMapping.aspx",
+      "review_date": "2026-12-29",
+      "crs": "N/A link only",
+      "geometry_ready": false,
+      "live_integrated": false,
+      "gameplay_verified": false,
+      "imported_records": 0,
+      "integration": "reserve-static-link",
+      "publisher_http": {
+        "url": "https://danr.sd.gov/Press/DataAndMapping.aspx",
+        "ok": true,
+        "status": 200,
+        "final_url": "https://danr.sd.gov/Press/DataAndMapping.aspx",
+        "title": "DANR / Data & Mapping",
+        "sha256": "b9d249b511ff72a2c0a10b1024c78337849d1b319c509ab52f16d78628ee541c",
+        "bytes": 71087
+      },
+      "terms_http": {
+        "url": "https://public.sd.gov/disclaim.aspx",
+        "ok": true,
+        "status": 200,
+        "final_url": "https://public.sd.gov/disclaim.aspx",
+        "title": "Disclaimer - sd.gov",
+        "sha256": "6004bc824068c468ab110319176c9eb0d8aeb6260fc4bd6c955a8f383058c53c",
+        "bytes": 46879
+      }
+    }
+  ],
+  "held": [
+    {
+      "name": "Ivanhoe Park — 2024 master plan reference",
+      "url": "https://kcparks.org/wp-content/uploads/flipbook/3/files/basic-html/page222.html",
+      "ok": false,
+      "publisher": {
+        "url": "https://kcparks.org/wp-content/uploads/flipbook/3/files/basic-html/page222.html",
+        "ok": false,
+        "error": "HTTP Error 403: Forbidden",
+        "status": 403
+      },
+      "terms": {
+        "url": "https://kcparks.org/legal-disclaimer/",
+        "ok": false,
+        "error": "HTTP Error 403: Forbidden",
+        "status": 403
+      }
+    }
+  ],
+  "scope": "Official resource links only; no coordinates, records, routing, road, runtime or live changes.",
+  "source_run": 52551542996,
+  "candidate_total": 425
+}
