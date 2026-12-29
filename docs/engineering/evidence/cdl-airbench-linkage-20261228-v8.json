@@ -1,0 +1,236 @@
+{
+  "asOf": "2026-12-28T21:53:00-06:00",
+  "parent": "9acf53c0dac6dca6edd80c1c4fdeac7c7103e4d5",
+  "scope": "Source-level and synthetic V8, not native Node or real WebGL",
+  "independentReview": {
+    "method": "Read exact parent code, independent V8 fixture",
+    "findings": "Rear pin gap begins at travel >7/24; full stroke 0.17, actual 300-step fixture 0.119767441860465. Change fixed rod .90 keeping tip path.",
+    "independentReviewer": "CDL specialist read-only; no edits, no certification"
+  },
+  "tests": {
+    "old": [
+      {
+        "name": "fixed initial snapshot and reset are exact and independent",
+        "pass": true
+      },
+      {
+        "name": "isolated leak A drains only circuit A with supply off",
+        "pass": true
+      },
+      {
+        "name": "isolated leak B drives inverse spring indicator",
+        "pass": true
+      },
+      {
+        "name": "no idle loss or travel, including 10 minutes",
+        "pass": true
+      },
+      {
+        "name": "supply recovers charge but caps at 1",
+        "pass": true
+      },
+      {
+        "name": "service travel rises and release retracts, consumption not indefinite",
+        "pass": true
+      },
+      {
+        "name": "charge, travel, spring remain bounded and ledger closes",
+        "pass": true
+      },
+      {
+        "name": "state is immutable from caller input and invalid commands retained",
+        "pass": true
+      },
+      {
+        "name": "display cadence independent for same fixed ticks, 30/60/120 Hz",
+        "pass": true
+      },
+      {
+        "name": "background stall bounded, zero/NaN ignored and reset clears remainder",
+        "pass": true
+      },
+      {
+        "name": "unbounded tick counts rejected",
+        "pass": true
+      }
+    ],
+    "now": [
+      {
+        "name": "fixed initial snapshot and reset are exact and independent",
+        "pass": true
+      },
+      {
+        "name": "isolated leak A drains only circuit A with supply off",
+        "pass": true
+      },
+      {
+        "name": "isolated leak B drives inverse spring indicator",
+        "pass": true
+      },
+      {
+        "name": "no idle loss or travel, including 10 minutes",
+        "pass": true
+      },
+      {
+        "name": "supply recovers charge but caps at 1",
+        "pass": true
+      },
+      {
+        "name": "service travel rises and release retracts, consumption not indefinite",
+        "pass": true
+      },
+      {
+        "name": "charge, travel, spring remain bounded and ledger closes",
+        "pass": true
+      },
+      {
+        "name": "state is immutable from caller input and invalid commands retained",
+        "pass": true
+      },
+      {
+        "name": "display cadence independent for same fixed ticks, 30/60/120 Hz",
+        "pass": true
+      },
+      {
+        "name": "background stall bounded, zero/NaN ignored and reset clears remainder",
+        "pass": true
+      },
+      {
+        "name": "unbounded tick counts rejected",
+        "pass": true
+      },
+      {
+        "name": "fixed rod remains inside housing through the closed travel range, with unchanged tip",
+        "pass": true
+      },
+      {
+        "name": "fixed-length rocker and coupler close on a continuous branch, without reversal",
+        "pass": true
+      },
+      {
+        "name": "independent circuit state drives distinct poses without modifying state or sharing output",
+        "pass": true
+      },
+      {
+        "name": "invalid travel rejected rather than generating impossible geometry",
+        "pass": true
+      },
+      {
+        "name": "independent angle root agrees across the full stroke",
+        "pass": true
+      }
+    ],
+    "mutants": [
+      {
+        "name": "short rod",
+        "detected": true,
+        "failed": [
+          "fixed rod remains inside housing through the closed travel range, with unchanged tip"
+        ]
+      },
+      {
+        "name": "stretch front trajectory",
+        "detected": true,
+        "failed": [
+          "fixed rod remains inside housing through the closed travel range, with unchanged tip",
+          "independent angle root agrees across the full stroke"
+        ]
+      },
+      {
+        "name": "coupler stretch",
+        "detected": true,
+        "failed": [
+          "fixed-length rocker and coupler close on a continuous branch, without reversal",
+          "independent angle root agrees across the full stroke"
+        ]
+      },
+      {
+        "name": "wrong branch",
+        "detected": true,
+        "failed": [
+          "fixed-length rocker and coupler close on a continuous branch, without reversal",
+          "independent angle root agrees across the full stroke"
+        ]
+      },
+      {
+        "name": "wrong rocker length",
+        "detected": true,
+        "failed": [
+          "independent angle root agrees across the full stroke"
+        ]
+      },
+      {
+        "name": "guard removed",
+        "detected": true,
+        "failed": [
+          "invalid travel rejected rather than generating impossible geometry"
+        ]
+      },
+      {
+        "name": "one output reused globally",
+        "detected": true,
+        "failed": [
+          "fixed rod remains inside housing through the closed travel range, with unchanged tip",
+          "fixed-length rocker and coupler close on a continuous branch, without reversal"
+        ]
+      }
+    ]
+  },
+  "additional": {
+    "stats": {
+      "samples": 10001,
+      "minInsertion": 0.11000000000000001,
+      "maxInsertion": 0.35,
+      "maxRodResidual": 0,
+      "maxRockerResidual": 1.6653345369377348e-16,
+      "maxCouplerResidual": 1.3877787807814457e-16,
+      "minDiscPlanePinClearance": 0.04604620940580408,
+      "oldMaxGap": 0.16999999999999998,
+      "angleEndpoints": [
+        1.369668832759846,
+        0.23605157002413796
+      ],
+      "referenceMaxAngleError": 8.881784197001252e-16,
+      "previousActualTravel": 0.7906976744186044,
+      "previousActualGap": 0.11976744186046503,
+      "newInsertion": 0.160232558139535
+    },
+    "meshStats": {
+      "pairs": 2002,
+      "maxError": 1.1102230246251565e-16
+    },
+    "syntax": {
+      "view": true,
+      "browser": true
+    },
+    "method": "V8 exact pure model exports; independent numeric root; actual authored barPose/renderModel executed with plain math stubs, not Three or WebGL"
+  },
+  "performance": {
+    "actualHardware": null,
+    "frameTimes": null,
+    "screenResolution": null,
+    "note": "No actual GPU, device or browser; source math not frame evidence"
+  },
+  "workflow": {
+    "refs": [
+      "26e9d8355c2e000f3901b760a326d3f97c985150",
+      "194eb8022aa24a0db9316f13481be3345e9e14d1",
+      "9acf53c0dac6dca6edd80c1c4fdeac7c7103e4d5"
+    ],
+    "uniqueBodies": 26,
+    "perRef": [
+      24,
+      25,
+      25
+    ],
+    "productionTriggerMatch": false
+  },
+  "actualRunIds": {
+    "mainCloudflare": 52424200755,
+    "mainAzure": 52424200824,
+    "schoolQA": 52068503543,
+    "monitor": 52442508957
+  },
+  "nativeRunner": "Unavailable, Noise relay handshake; no native Node build, screenshots or browser",
+  "release": "reserve only"
+}

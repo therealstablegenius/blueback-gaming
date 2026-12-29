@@ -31,3 +31,27 @@ export function clock(){let remainder=0;return {step(seconds,fn){
  if(remainder<0)remainder=0;return n;
  },reset(){remainder=0;}};}
 export function balance(s,i){return .85+s.source[i]-s.loss[i]-s.used[i]-s.charge[i];}
+
+// Authored schematic local x/y units, not vehicle dimensions. Fixed rod and two
+// rigid pinned bars; display only, no force/load or pneumatic feedback.
+export const ACTUATOR=Object.freeze({
+ housingCenter:-.45,housingLength:.55,flangeCenter:-.19,flangeLength:.08,
+ rodLength:.90,rodTip0:.40,stroke:.24,pivotX:.54,pivotY:-.20,
+ rockerLength:.20,couplerLength:.18
+});
+export function actuatorPose(travel,out={}){
+ if(!Number.isFinite(travel)||travel<0||travel>1)throw RangeError('normalized actuator travel');
+ const a=ACTUATOR,x=a.rodTip0+a.stroke*travel;
+ const dx=x-a.pivotX,dy=-a.pivotY,d=Math.hypot(dx,dy);
+ // Intersection of the pivot circle and slider-pin circle, same assembly
+ // branch throughout the closed stroke. Never stretch either rigid bar.
+ const q=(a.rockerLength**2-a.couplerLength**2+d*d)/(2*d);
+ const h2=a.rockerLength**2-q*q;
+ if(!(d>Math.abs(a.rockerLength-a.couplerLength)&&d<a.rockerLength+a.couplerLength&&h2>0))throw RangeError('unreachable schematic linkage');
+ const h=Math.sqrt(h2),ux=dx/d,uy=dy/d;
+ out.tipX=x;out.rearX=x-a.rodLength;out.rodX=x-a.rodLength/2;
+ out.pivotX=a.pivotX;out.pivotY=a.pivotY;
+ out.pinX=a.pivotX+q*ux+h*uy;out.pinY=a.pivotY+q*uy-h*ux;
+ out.rockerAngle=Math.atan2(out.pinY-a.pivotY,out.pinX-a.pivotX);
+ return out;
+}
