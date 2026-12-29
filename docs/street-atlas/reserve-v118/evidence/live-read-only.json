@@ -1,0 +1,56 @@
+{
+  "build": "ae35d3e95b35d56969e3403bc2101511ec133dbc",
+  "fingerprint": "851a0c9893c40278a41dded593cf7c7fabf49df53ed0e83462ed6d776737b55a",
+  "build_before_after_byte_equal": true,
+  "health": {
+    "ok": true,
+    "mode": "DEMO_ONLY",
+    "ts": 1798560786085
+  },
+  "read_only_shells": {
+    "/kc-3d": 200,
+    "/casino-floor/truth-ave.html": 200,
+    "/casino-floor/werewolf.html": 200,
+    "/casino-floor/i70.html": 200
+  },
+  "incorrect_probe_path": {
+    "/werewolf.html": 404,
+    "corrected": "/casino-floor/werewolf.html"
+  },
+  "matched_modules": [
+    {
+      "route": "/casino-floor/london-crossings.js",
+      "expected_git_blob": "4e7db11cef12af2c9178725b495560d45ae83572",
+      "served_git_blob": "4e7db11cef12af2c9178725b495560d45ae83572",
+      "sha256": "f762bec77df9902b767aae68a782bb6ad2cc95b62bfe6a00f950b6257bb37e68",
+      "bytes": 38133,
+      "status": 200
+    },
+    {
+      "route": "/casino-floor/truth-ave-city.js",
+      "expected_git_blob": "4f99b02f63b4cf029c5f8906493480ab1af2696b",
+      "served_git_blob": "4f99b02f63b4cf029c5f8906493480ab1af2696b",
+      "sha256": "dc620dcddd812649e3b809a2dd1a2b8165c7005e6c003ea6a1fa0ad223053fa6",
+      "bytes": 90466,
+      "status": 200
+    },
+    {
+      "route": "/casino-floor/truth-ave-atlas.js",
+      "expected_git_blob": "33adb09719de8252ce3ad95d0e7326341c11dd63",
+      "served_git_blob": "33adb09719de8252ce3ad95d0e7326341c11dd63",
+      "sha256": "0a4e72c94de55ef311c69e01469bc509741198a92d39a3ab655ff4ee16a46548",
+      "bytes": 347130,
+      "status": 200
+    },
+    {
+      "route": "/casino-floor/i70-route.js",
+      "expected_git_blob": "9cba855c1f8aeff5834f7c8be2c7285af99b201c",
+      "served_git_blob": "9cba855c1f8aeff5834f7c8be2c7285af99b201c",
+      "sha256": "59459a78252e1785382626a96b4c1b83850efb7f930218b75d81aa7c888775e3",
+      "bytes": 39583,
+      "status": 200
+    }
+  ],
+  "observed_date": "2026-12-29",
+  "scope": "HTTP GET only; not complete runtime gameplay or device verification"
+}
