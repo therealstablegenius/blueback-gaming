@@ -69,4 +69,4 @@ export function step(r,input={},dt=DT){
  if(blocked){p.speed=0;p.yawRate=0;if(r.lastContact!==blocked){r.contacts++;event(r,'contact-rejected',blocked);}r.lastContact=blocked;return false;}
  next.distance=p.distance+Math.abs(dist);Object.assign(p,next);r.lastContact=null;return true;
 }
-export function exportRun(r){return {schema:'blueback-maritime-duo-1',trainingOnly:true,source:'fictional',tick:r.tick,contacts:r.contacts,completed:r.completed,ships:JSON.parse(JSON.stringify(r.ships)),events:r.events.slice()};}
+export function exportRun(r){return {schema:'blueback-maritime-duo-1',trainingOnly:true,source:'fictional',tick:r.tick,contacts:r.contacts,completed:r.completed,ships:JSON.parse(JSON.stringify(r.ships)),events:r.events.map(e=>({...e}))};}

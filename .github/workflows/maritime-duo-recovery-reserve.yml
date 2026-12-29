@@ -1,0 +1,38 @@
+name: Maritime duo reserve recovery QA
+on:
+  pull_request:
+    paths:
+      - 'school-simulators/maritime-duo/**'
+      - 'school-simulators/maritime-duo.test.mjs'
+      - 'school-simulators/maritime-duo-recovery.py'
+      - '.github/workflows/maritime-duo-recovery-reserve.yml'
+permissions:
+  contents: read
+jobs:
+  local-school:
+    if: github.head_ref == 'reserve/simkit-maritime-duo-recovery-20261229'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: ${{ github.event.pull_request.head.sha }}
+          persist-credentials: false
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 24
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: npm install --no-audit --no-fund
+      - run: node --test school-simulators/maritime-duo.test.mjs
+      - run: node school-simulators/build.mjs
+      - run: python -m pip install playwright
+      - run: python -m playwright install --with-deps chromium
+      - run: python school-simulators/maritime-duo-recovery.py
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: maritime-recovery-evidence
+          path: maritime-recovery-evidence.json
+          if-no-files-found: ignore
