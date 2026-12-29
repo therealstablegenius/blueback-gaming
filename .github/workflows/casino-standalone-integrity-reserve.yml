@@ -1,0 +1,60 @@
+name: Casino standalone byte integrity reserve verification
+on:
+  pull_request:
+    paths:
+      - '.github/workflows/casino-standalone-integrity-reserve.yml'
+      - 'src/site-assets.ts'
+      - 'test-full-casino.mjs'
+permissions:
+  contents: read
+jobs:
+  verify:
+    if: github.head_ref == 'reserve/casino-standalone-byte-integrity-20261229'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 35
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: ${{ github.event.pull_request.head.sha }}
+          persist-credentials: false
+          fetch-depth: 2
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 24
+      - run: npm install --no-audit --no-fund
+      - name: Negative control exact previous routing policy and candidate
+        run: |
+          git show 0de1b22e08a82f660b7c8807d7bea73c56a80009:src/site-assets.ts > /tmp/blueback-previous-site-assets.ts
+          node --input-type=module - <<'NODE'
+          import assert from 'node:assert/strict';
+          import {assetCacheControl as prev} from '/tmp/blueback-previous-site-assets.ts';
+          import {assetCacheControl as next} from './src/site-assets.ts';
+          for(const path of ['/slots.html','/orbital.html']){
+            assert.equal(prev(path,200),'no-cache');
+            assert.equal(next(path,200),'public, no-cache, no-transform');
+          }
+          for(const path of ['/','/room.html','/cabinet.html','/verify-audio.html','/casino-floor/index.html','/build.json','/media/rooms.webp','/voice/welcome.mp3','/slots.html.bak'])for(const status of [200,206,403,404])assert.equal(prev(path,status),next(path,status));
+          console.log('NEGATIVE_CONTROL prior=2 missing no-transform, candidate=2 opted out, 36 other route/status controls identical');
+          NODE
+      - name: Focused real loopback asset headers and exact SHA-256
+        if: success() || failure()
+        run: node --test --test-name-pattern='standalone hash-covered pages|served voice controls' test-full-casino.mjs
+      - name: Root regression
+        if: success() || failure()
+        run: npm test
+      - name: Release regression
+        if: success() || failure()
+        run: npm run test:release
+      - name: SaaS regression
+        if: success() || failure()
+        run: npm run test:saas
+      - name: Casino build (local only)
+        if: success() || failure()
+        id: build
+        run: npm run build:casino
+      - name: Audio browser regression (disposable loopback)
+        if: (success() || failure()) && steps.build.outcome == 'success'
+        run: |
+          python3 -m pip install playwright
+          python3 -m playwright install --with-deps chromium
+          python3 deploy/check-audio.py
