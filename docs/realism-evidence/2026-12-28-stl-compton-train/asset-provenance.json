@@ -1,0 +1,62 @@
+{
+  "id": "stl-compton-background-coach-v1",
+  "license": "Original Blueback Gaming geometry; no third-party assets ingested",
+  "reference": {
+    "url": "https://railroads.dot.gov/sites/fra.dot.gov/files/fra_net/14835/761_ord9601.pdf#page=19",
+    "use": "General support and wheelset concept only; no diagram, text or engineering design copied"
+  },
+  "units": "game metres",
+  "model": "fictional passenger coach; not surveyed or physically certified",
+  "format": "Three indexed primitive geometries, five instances batches",
+  "geometry": {
+    "coaches": 6,
+    "wheels": 48,
+    "bogieFrames": 12,
+    "axles": 24,
+    "windows": 42,
+    "coachLength": 17,
+    "coachWidth": 2.9,
+    "radius": 0.42,
+    "railCentreOffset": 0.72
+  },
+  "tiers": {
+    "high": {
+      "triangles": 3792,
+      "wheelSegments": 12,
+      "axleSegments": 8
+    },
+    "medium": {
+      "triangles": 3792,
+      "wheelSegments": 12,
+      "axleSegments": 8
+    },
+    "low": {
+      "triangles": 2832,
+      "wheelSegments": 8,
+      "axleSegments": 6
+    }
+  },
+  "materials": {
+    "body": {
+      "roughness": 0.6,
+      "metalness": 0.4
+    },
+    "bogie": {
+      "roughness": 0.7,
+      "metalness": 0.65
+    },
+    "wheel": {
+      "roughness": 0.43,
+      "metalness": 0.76
+    },
+    "axle": {
+      "roughness": 0.62,
+      "metalness": 0.68
+    },
+    "window": "existing warm emissive-style basic material"
+  },
+  "textureResolution": "none; solid original materials",
+  "collision": "none added; decorative scene only",
+  "status": "Measured CPU geometry in V8 Three r170; actual package/build/browser pending",
+  "sourceBase": "2aa1d743569ecb0082b68a746a154d8cfb7dbff6"
+}

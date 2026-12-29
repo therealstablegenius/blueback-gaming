@@ -1,0 +1,48 @@
+{
+  "base": "2aa1d743569ecb0082b68a746a154d8cfb7dbff6",
+  "threeRevision": "170",
+  "assertions": 576,
+  "rows": [
+    {
+      "low": false,
+      "beforeBatches": 48,
+      "afterBatches": 5,
+      "beforeTri": 576,
+      "afterTri": 3792,
+      "railHeadY": -10.74,
+      "oldBodyBottomY": -10.8,
+      "newBodyBottomY": -9.78,
+      "wheels": 48
+    },
+    {
+      "low": true,
+      "beforeBatches": 48,
+      "afterBatches": 5,
+      "beforeTri": 576,
+      "afterTri": 2832,
+      "railHeadY": -10.74,
+      "oldBodyBottomY": -10.8,
+      "newBodyBottomY": -9.78,
+      "wheels": 48
+    }
+  ],
+  "rejected": [
+    {
+      "name": "wheel gap",
+      "failure": "wheel sits on existing rail head"
+    },
+    {
+      "name": "wrong rail centre",
+      "failure": "wheel follows authored rail centre"
+    },
+    {
+      "name": "detached coach",
+      "failure": "frame fixed to coach"
+    }
+  ],
+  "source": "upstream Three r170 MIT tag, engine lock 0.170.0; native test body executed with ESM imports and disk I/O adapted to V8",
+  "upstreamBlob": "6bc781491ae24ffd29ee22c8f019cdb67c2c61b7",
+  "additionalNumericChecks": 14,
+  "syntaxCompilation": "candidate plus both test bodies compiled in V8 with ESM declarations adapted",
+  "browser": "not executed in this V8 test"
+}
