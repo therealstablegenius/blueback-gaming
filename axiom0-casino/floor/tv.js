@@ -204,6 +204,7 @@
         current && current.n === 1) {
       rotationIdx++;
       playRotation();
+      return; // The ended event belongs to the outgoing clip.
     }
     if (data && data.event === 'onStateChange') {
       playing = data.info === 1;
