@@ -179,3 +179,11 @@ The browser tests use a disposable loopback demo and block external media. Physi
 The patched UI passed locally, including opening Music in the 3D walk drawer and reopening it in Studio after the transition. The initial release was held. The main revision used for this candidate, `a4211711`, already lacks the `HyperAerospaceCore` and `ISA` exports used by several bundled games. The deployed revision `e1307e14` still provides them.
 
 After the flight kernel repair, the combined candidate passed the full local browser audio check, including the 3D exit. Physical speakers and third-party playback remain unverified.
+
+## December 28, 2026 — TV rotation transport state (reserve)
+
+[Issue #439](https://github.com/therealstablegenius/blueback-gaming/issues/439). Reproduced on main `8d458c7e3d1f57eb7161152016daa184ecbc1c3d`. The YouTube ended event both advanced the Main rotation and set the next item's control to Play. An early tap then sent playVideo to a clip configured for autoplay. The rotation branch now returns after advancing the player so only the incoming item owns that state.
+
+The regression test in `test-casino-tv-rotation.mjs` calls the real controller with disposable DOM, timers and iframe doubles. Its test body failed before the change at the incoming label assertion (Play instead of Pause) and passed ten checks after the change in V8. These cover advancing, muted autoplay, first-tap pause, normal YouTube events, standalone replay, explicit Granicus load and leaving the lounge. Standalone Node invocation: `node --test test-casino-tv-rotation.mjs`. This test neither contacts providers nor measures sound.
+
+The workspace runner was unavailable. Full npm and audio check commands, real desktop/mobile browser layout, external playback, device audio and served hashes remain unverified. Current [main release gate](https://github.com/therealstablegenius/blueback-gaming/actions/runs/52414548717) failed two existing Sky Run tests with `c.step is not a function`. No production deploy. Existing Granicus controls tracked separately in [#421](https://github.com/therealstablegenius/blueback-gaming/issues/421).
