@@ -679,3 +679,56 @@ try:
 except ValueError:pass
 summary_db.close()
 print("EMS aggregate summary: provided-hour accounting, unknown/zero/missing separation, withheld rates, provenance and review gates passed")
+
+# The historical KCPD 2023 catalog is police, not EMS. No source records
+# are downloaded: this regression uses only fictional rows and review refs.
+legacy_police_url="https://data.kcmo.org/Public-Safety/KCPD-Calls-for-Service-2023/ICGU-NQMT"
+exclusion_marker="-- Legacy KCPD 2023 catalog exclusion"
+for migrate in (False,True):
+    q=sqlite3.connect(":memory:")
+    q.executescript(Path(__file__).with_name("ems_context.sql").read_text())
+    q.executescript(full_sql.split(exclusion_marker,1)[0] if migrate else full_sql)
+    for ident,kind in (("q-wave","CALL_WAVES"),("q-cell","CELL_ROUTES"),("q-parcel","PARCEL_ROUTES")):
+        q.execute(dataset_sql,(ident,"HISTORICAL",kind,"AGENCY_AGGREGATE" if kind=="CALL_WAVES" else "OFFICIAL_GIS",legacy_police_url,"fixture",900000000,None))
+    for ident,kind in (("s","station"),("h","hospital")):
+        q.execute("INSERT INTO ems_facilities VALUES(?,?,?,?,?,?,?,?)",(ident,"Synthetic",kind,39.1,-94.5,"8928308280fffff","https://example.test","2026-12-25"))
+    q.execute(dataset_sql,("sim-wave","SIM","CALL_WAVES","SYNTHETIC",None,"fixture",0,None))
+    q.execute(dataset_sql,("sim-route","SIM","CELL_ROUTES","SYNTHETIC",None,"fixture",0,None))
+    q.execute(wave_sql,("sim-wave","SIM","CALL_WAVES",cell,0,10))
+    q.execute(cell_sql,("sim-route","SIM","CELL_ROUTES",cell,"s","STATION_TO_CELL",100,"fixture"))
+    q.execute(cell_sql,("sim-route","SIM","CELL_ROUTES",cell,"h","CELL_TO_HOSPITAL",200,"fixture"))
+    wave_review=("q-wave","EMS","EMS_AGGREGATE","fictional-reuse","fictional-aggregate",today)
+    route_reviews=[(ident,"fictional-reuse","fictional-model",today) for ident in ("q-cell","q-parcel")]
+    old_rows=[(wave_sql,("q-wave","HISTORICAL","CALL_WAVES",cell,0,10)),
+              (cell_sql,("q-cell","HISTORICAL","CELL_ROUTES",cell,"s","STATION_TO_CELL",100,"fixture")),
+              (parcel_sql,("q-parcel","HISTORICAL","PARCEL_ROUTES","fictional-parcel","s","fixture",350))]
+    if migrate:
+        q.execute(review_sql,wave_review)
+        for review in route_reviews:q.execute(route_review_sql,review)
+        for stmt,row in old_rows:q.execute(stmt,row)
+        # Existing evidence and rows must remain stored, not deleted.
+        q.executescript(full_sql)
+        q.executescript(full_sql)
+        assert q.execute("SELECT count(*) FROM ems_wave_source_reviews").fetchone()[0]==1
+        assert q.execute("SELECT count(*) FROM ems_route_source_reviews").fetchone()[0]==2
+        assert q.execute("SELECT count(*) FROM ems_call_waves WHERE dataset_id='q-wave'").fetchone()[0]==1
+        assert q.execute("SELECT count(*) FROM ems_cell_routes WHERE dataset_id='q-cell'").fetchone()[0]==1
+        assert q.execute("SELECT count(*) FROM ems_parcel_routes WHERE dataset_id='q-parcel'").fetchone()[0]==1
+    else:
+        refused(q,review_sql,wave_review)
+        for review in route_reviews:refused(q,route_review_sql,review)
+    for fks in (0,1):
+        q.commit()
+        q.execute("PRAGMA foreign_keys="+str(fks))
+        refused(q,wave_sql,("q-wave","HISTORICAL","CALL_WAVES",cell2,0,10))
+        refused(q,cell_sql,("q-cell","HISTORICAL","CELL_ROUTES",cell2,"h","CELL_TO_HOSPITAL",200,"fixture"))
+        refused(q,parcel_sql,("q-parcel","HISTORICAL","PARCEL_ROUTES","another-fictional-parcel","s","fixture",250))
+        for action in (lambda:replay(q,"q-wave","sim-route",{"s":10},{"h":10}),
+                       lambda:replay(q,"sim-wave","q-cell",{"s":10},{"h":10}),
+                       lambda:coverage_bands(q,"q-parcel")):
+            try:
+                action();raise AssertionError("incompatible police catalog admitted to EMS model")
+            except ValueError:pass
+        assert replay(q,"sim-wave","sim-route",{"s":10},{"h":10})[0]["modeled_served"]==10
+    q.close()
+print("EMS legacy police catalog: fresh and migrated reviews/rows rejected, stored evidence retained, SIM unaffected")
