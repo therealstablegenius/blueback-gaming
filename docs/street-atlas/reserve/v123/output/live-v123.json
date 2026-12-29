@@ -1,0 +1,69 @@
+[
+  {
+    "path": "/",
+    "status": "200 https://bluebackgaming.com/?audit=20261229T2050",
+    "sha256": "1b9c4d51fed2c55b826c5edff5df189ed8dff4468e4046cc98368a673c4d13c2",
+    "bytes": 51118,
+    "exit": 0
+  },
+  {
+    "path": "/health",
+    "status": "200 https://bluebackgaming.com/health?audit=20261229T2050",
+    "sha256": "c0e310dce6713196721988aee9d15e194c49e1c09a2757beec4722e3989d8d25",
+    "bytes": 49,
+    "exit": 0
+  },
+  {
+    "path": "/build.json",
+    "status": "200 https://bluebackgaming.com/build.json?audit=20261229T2050",
+    "sha256": "84e08f0890dda2e3e0bfec8eac4537741330404c62f79def891fc7382401208c",
+    "bytes": 9939,
+    "exit": 0,
+    "id": "99c7c2ab7617",
+    "commit": "99c7c2ab761716e2eb500532ba01c4ca1746db77",
+    "fingerprint": "810ed54b1e6b02b0fd1cc080708ec390f32be0f33b944ea831507dc6dfd9b2de"
+  },
+  {
+    "path": "/kc-3d",
+    "status": "200 https://bluebackgaming.com/casino-floor/kc-3d.html?audit=20261229T2050",
+    "sha256": "376fdf7b134f4c735e652c76cd92eefab628612d72862a59bf73959dd8158c0a",
+    "bytes": 14264,
+    "exit": 0
+  },
+  {
+    "path": "/truth-ave.html",
+    "status": "404 https://bluebackgaming.com/truth-ave.html?audit=20261229T2050",
+    "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "bytes": 0,
+    "exit": 0,
+    "note": "Noncanonical URL; do not classify as gameplay outage."
+  },
+  {
+    "path": "/the-don-saga/index.html",
+    "status": "404 https://bluebackgaming.com/the-don-saga/index.html?audit=20261229T2050",
+    "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "bytes": 0,
+    "exit": 0
+  },
+  {
+    "path": "/the-don-saga/cuban-smoke/index.html",
+    "status": "404 https://bluebackgaming.com/the-don-saga/cuban-smoke/index.html?audit=20261229T2050",
+    "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "bytes": 0,
+    "exit": 0
+  },
+  {
+    "path": "/the-don-saga/truth-after-cuba/index.html",
+    "status": "404 https://bluebackgaming.com/the-don-saga/truth-after-cuba/index.html?audit=20261229T2050",
+    "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "bytes": 0,
+    "exit": 0
+  },
+  {
+    "path": "/truth-ave",
+    "status": "200 https://bluebackgaming.com/casino-floor/truth-ave.html?audit=20261229T2051",
+    "bytes": 23508,
+    "sha256": "58774be4cefb045628774a23db934ec6261cea5c7c89faf8990a46665c52ff78",
+    "exit": 0
+  }
+]

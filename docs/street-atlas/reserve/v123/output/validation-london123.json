@@ -1,0 +1,11 @@
+{
+  "status": "PASS",
+  "methods": "independent BFS + source incidence/contact equality + coordinate and source URL checking",
+  "ways": 13733,
+  "bridge_ways": 303,
+  "groups": 249,
+  "contacts": 555,
+  "layer_differences": 36,
+  "name_changes": 48,
+  "new_playable": 0
+}
