@@ -3,16 +3,41 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>Night Shift on the River — Misfits Theatre Preview</title>
-<link rel="stylesheet" href="./game.css">
+<meta name="theme-color" content="#10171c">
+<title>Night Shift on the River | Blueback Gaming</title>
+<link rel="stylesheet" href="/night-shift-on-the-river/edition.css">
 </head>
 <body>
-<canvas id="c" aria-label="Night Shift on the River. Arrows or A and D to move, W or Space to jump, F to fire. Touch controls appear on phones."></canvas>
-<div id="touch" aria-label="Touch controls">
-  <div class="grp"><button data-k="left" aria-label="Left">&#9664;</button><button data-k="right" aria-label="Right">&#9654;</button></div>
-  <div class="grp"><button data-k="jump" aria-label="Jump">JUMP</button><button data-k="fire" aria-label="Fire">FIRE</button></div>
-</div>
-<a class="back" href="/#misfits-theatre">Misfits Theatre</a>
-<script src="./game.js"></script>
+<main id="game" aria-label="Night Shift on the River cinematic edition">
+  <div id="view" aria-label="Third-person 3D game view"></div>
+  <header class="top">
+    <a href="/#misfits-theatre" class="brand"><span class="red">BLUEBACK</span> GAMING <span class="divider">/</span> MISFITS THEATRE</a>
+    <nav aria-label="Game settings"><a href="/night-shift-on-the-river/classic.html">Classic edition</a><button id="audio" type="button" aria-pressed="true">Sound on</button><button id="pause" type="button" disabled>Pause</button></nav>
+  </header>
+  <section id="hud" hidden aria-label="Mission information">
+    <div class="mission"><span id="chapter" class="eyebrow"></span><h1 id="mission"></h1><p id="district"></p><p id="objective"></p><p id="target"></p></div>
+    <div class="meters"><label for="health">Health <span id="healthText"></span></label><progress id="health" max="100" value="100"></progress><label for="alert">Exposure <span id="alertText"></span></label><progress id="alert" max="100" value="0"></progress><div id="mode"></div></div>
+    <canvas id="map" width="180" height="180" aria-label="Local fictional mission map"></canvas>
+  </section>
+  <div id="prompt" hidden role="status"></div>
+  <div id="subtitle" hidden aria-live="polite"></div>
+  <section id="overlay" class="overlay" aria-label="Story and mission briefing">
+    <div class="panel">
+      <span id="kicker" class="eyebrow">A BLUEBACK GAMING ORIGINAL</span>
+      <h2 id="title">Night Shift<br>on the River</h2>
+      <p id="story">One Kansas City night. Nine chapters. Three possible endings.</p>
+      <p id="dialogue" class="dialogue"></p>
+      <div id="actions"><button id="enter" class="primary" disabled>Loading local 3D assets…</button><button id="restart" hidden>New story</button><button id="read" hidden>Read story aloud</button></div>
+      <div id="choices" hidden></div>
+      <p class="note">Fictional characters and mission sets; Kansas City scenery from Blueback’s existing city snapshot. Violence and themes of coercion.</p>
+      <div class="controls" aria-label="Keyboard controls">WASD / arrows · move & drive <span>•</span> Shift · run <span>•</span> C · crouch <span>•</span> Space · jump <span>•</span> E · interact <span>•</span> F · fire <span>•</span> V · vehicle <span>•</span> Q/R · camera <span>•</span> Esc · pause</div>
+    </div>
+  </section>
+  <div id="touch" hidden aria-label="Touch controls">
+    <div class="dpad"><button data-hold="forward" aria-label="Forward">↑</button><div><button data-hold="left" aria-label="Left">←</button><button data-hold="back" aria-label="Back">↓</button><button data-hold="right" aria-label="Right">→</button></div><button data-hold="crouch">Crouch</button></div>
+    <div class="touchActions"><button data-act="vehicle">Drive</button><button data-act="interact">Use</button><button data-act="jump">Jump</button><button data-act="fire">Fire</button></div>
+  </div>
+</main>
+<script type="module" src="/night-shift-on-the-river/edition.mjs"></script>
 </body>
 </html>

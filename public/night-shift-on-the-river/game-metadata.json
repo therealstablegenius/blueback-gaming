@@ -1,40 +1,58 @@
 {
-  "schemaVersion": 1,
+  "schemaVersion": 2,
   "title": "Night Shift on the River",
   "slug": "night-shift-on-the-river",
-  "description": "Original Blueback Gaming Misfits Theatre preview. A run-and-gun across nine levels of one Kansas City night, with a Tec-9-style machine pistol, a debt collector and an ending you choose at the river.",
+  "edition": "Misfits Theatre Cinematic 3D",
   "studio": "Blueback Gaming",
-  "setting": "Invented club, printing plant and rail yard, with public Kansas City places (Union Station, the River Market area) used only as settings",
+  "creativeCredit": "Howard Rice Media",
+  "description": "An original third-person Kansas City noir. One winter night, nine cinematic chapters, three endings. Rell Cordova escapes a coercive debt and chooses his own future.",
   "genre": [
-    "run and gun",
-    "action",
-    "adventure"
+    "third-person action adventure",
+    "stealth",
+    "investigation",
+    "driving",
+    "narrative noir"
   ],
+  "engine": "Three.js WebGL2, JavaScript, fixed-step local gameplay",
   "platforms": [
-    "HTML5 browser prototype"
+    "desktop browser",
+    "touch browser"
   ],
-  "engine": "HTML5 Canvas + JavaScript",
-  "language": "JavaScript",
-  "releaseStage": "browser preview, 2D side-scroller prototype",
-  "productionDeployment": "staged on a release branch; not on the live site until merged",
-  "contentNotice": "Violence and captivity in a fictional story. No sexual content. Fictional characters only.",
-  "topics": [
-    "blueback-gaming",
-    "misfits-theatre",
-    "html5-game",
-    "canvas",
-    "run-and-gun",
-    "kansas-city",
-    "original-game"
-  ],
+  "releaseStage": "isolated reserve 3D gameplay preview; not production",
+  "campaignSequences": 9,
+  "endings": 3,
+  "classicEdition": "/night-shift-on-the-river/classic.html",
+  "setting": "Fictional mission sets with scenery derived from existing River Market and West Bottoms KCMO map snapshot. Station interior is invented, not an actual venue model.",
+  "characters": "All human characters are Black, fictional characters using existing Blueback rigs.",
   "features": [
-    "9 levels",
-    "keyboard and touch controls",
-    "story cards",
-    "three endings",
-    "checkpoint restart per level"
+    "walk, run, crouch, jump, camera orbit",
+    "stealth and mobile searchlight",
+    "evidence collection",
+    "progressive climbs",
+    "ordered driving gates",
+    "fictional combat and boss gate",
+    "three narrative endings",
+    "chapter checkpoints",
+    "pause and resume",
+    "keyboard and touch",
+    "subtitles and optional device speech read-aloud",
+    "original ambient score and generated gameplay cues",
+    "classic edition retained"
   ],
+  "readOnlyAssetSource": {
+    "commit": "77140c04d073cb49ef272640117b9d268ce79520",
+    "path": "public/what-the-mind-cannot-3d/",
+    "mapFeatures": {
+      "roadsInSource": 1057,
+      "footprintsInSource": 600
+    },
+    "notes": "Local snapshot-derived scenery; no connection to, mutation of, or deployment of the shared live city map. Material, character and vehicle assets are referenced, not modified."
+  },
+  "contentNotice": "Fictional violence and coercion; no sexual content.",
   "verification": {
-    "recorded": "release test 5/5; headless Chrome at 1280x720 and 844x390 touch: no page errors, title, level 1 play, fire and move checked"
+    "campaign": "12 automated tests covering all nine traversable chapter routes, actual movement, jumps, driving, boss, checkpoints and endings",
+    "limitations": "Device-generated speech depends on available voices and is not studio-recorded narration. Stage geometry is an illustrative fictional overlay; not a surveyed playable city or the live map. Full production build, physical-device audio, and complete browser campaign not verified. The generated score was decoded and levels checked; listening review not available in this runtime.",
+    "release": "17/17 Node tests: 12 campaign tests and 5 packaging/CSP/asset gates",
+    "browser": "Chromium SwiftShader, local static server with strict route CSP: 1100×620 desktop and 844×390 touch, first mission, movement, jump, pause/resume, audio control and Classic route; no JS errors or failed requests in the smoke run"
   }
 }
