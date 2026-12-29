@@ -55,6 +55,11 @@ export class LiveCity {
     this.live = new Map(); this.want = new Map(); this.ready = []; this.at = null; this.count = { buildings: 0, addresses: 0, streets: 0 };
   }
   tileOf(x, z) { const g = this.geo.toLatLon(x, z); return tileAt(g.lat, g.lon); }
+  /** Change the streaming radius live (Perf pass, 2026-12-28: Fly carries a wider
+   *  window than the ground modes, so its speed-scaled look-ahead fits inside it).
+   *  Raises the tile cache alongside so the bigger window cannot thrash it, and
+   *  forces the next update() to re-plan the window around the player. */
+  setRing(n) { if (n === this.ring) return; this.ring = n; const keep = (2 * n + 1) ** 2 * 3; if (this.store.keep < keep) this.store.keep = keep; this.recheck = 0; }
   /** Call every frame. Builds at most one square a frame, so driving stays smooth. */
   update(x, z) {
     const t = this.tileOf(x, z), k = t.c + ',' + t.r, now = performance.now();
