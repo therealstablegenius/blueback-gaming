@@ -389,4 +389,10 @@ export const RESOURCES = Object.freeze([
   ["State / regional GIS","Georgia Geospatial Information Office","Official GIS coordination and public geographic data discovery.","https://gio.ga.gov/"],
   ["State / regional GIS","District of Columbia GIS public information","Official public GIS FAQ and catalog references.","https://octo.dc.gov/page/gis-frequently-asked-questions"],
   ["State / regional GIS","Open Data DC","Public geospatial catalog and thematic map discovery.","https://opendata.dc.gov/"],
+  ["State / regional GIS","Washington State Geospatial Open Data Portal","Official Washington geographic data discovery and source guidance; verify dataset-specific terms, extent and vintage before reuse.","https://geo.wa.gov/"],
+  ["State / regional GIS","Washington open geospatial data reference","Official Washington geographic data discovery and source guidance; verify dataset-specific terms, extent and vintage before reuse.","https://watech.wa.gov/open-geospatial-data"],
+  ["State / regional GIS","Oregon GEOHub","Official Oregon geographic data discovery and source guidance; verify dataset-specific terms, extent and vintage before reuse.","https://geohub.oregon.gov/"],
+  ["State / regional GIS","Oregon geospatial framework guidance","Official Oregon geographic data discovery and source guidance; verify dataset-specific terms, extent and vintage before reuse.","https://www.oregon.gov/eis/geo/Pages/faq.aspx"],
+  ["State / regional GIS","Nevada NDEP GIS downloads","Official Nevada geographic data discovery and source guidance; verify dataset-specific terms, extent and vintage before reuse.","https://ndep.nv.gov/land/land-gis-map-resources/gis-downloads"],
+  ["State / regional GIS","Wyoming State Geological Survey GIS Data","Official Wyoming geographic data discovery and source guidance; verify dataset-specific terms, extent and vintage before reuse.","https://main.wsgs.wyo.gov/gis"],
 ].map(([group,name,description,url]) => Object.freeze({ group,name,description,url })));
