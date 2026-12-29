@@ -22,6 +22,13 @@ $('inspect-vehicle').onclick=()=>{if(!state&&selectionAvailable)inspection.show(
 // Both buttons share the original turntable, and retain their own focus return.
 const comparisonControls=[['referenceId','reference',$('inspect-reference')],['selectedId','selected',$('inspect-comparison-selection')]];
 let comparisonView=null;
+// The fleet rows already suppress unchanged writes. Apply the same rule to
+// the surrounding hangar so a score refresh does not rewrite every selected
+// label, accessible name or pressed state. These are presentation-only.
+function hangarText(el,value){if(el.textContent!==value)el.textContent=value}
+function hangarFlag(el,key,value){if(el[key]!==value)el[key]=value}
+function hangarAttr(el,key,value){if(el.getAttribute(key)!==value)el.setAttribute(key,value)}
+
 for(const [idKey,,button] of comparisonControls)button.onclick=()=>{
  const id=comparisonView?.[idKey];
  if(!state&&id&&!button.hidden&&!button.disabled)inspection.show(id,button);
@@ -36,8 +43,8 @@ function updateComparisonInspection(view){
  comparisonView=view;
  for(const [idKey,nameKey,button] of comparisonControls){
   const available=Boolean(view?.[idKey]);
-  button.hidden=button.disabled=!available;
-  button.setAttribute('aria-label',available?'Inspect 3D model: '+view[nameKey]:'Inspect unavailable model');
+  hangarFlag(button,'hidden',!available);hangarFlag(button,'disabled',!available);
+  hangarAttr(button,'aria-label',available?'Inspect 3D model: '+view[nameKey]:'Inspect unavailable model');
  }
 }
 
@@ -57,21 +64,21 @@ function updateComparison(record=hangarProfile()){
  const pin=$('fleet-pin'),panel=$('fleet-comparison');
  const view=fleetComparison(referenceCraft,selectionAvailable?chosen:null,{...record,embedded});
  updateComparisonInspection(view);
- pin.disabled=!selectionAvailable;
+ hangarFlag(pin,'disabled',!selectionAvailable);
  const pinned=selectionAvailable&&referenceCraft===chosen;
- pin.setAttribute('aria-pressed',String(pinned));
- pin.textContent=pinned?'Unpin reference':view?'Replace reference':'Pin for comparison';
- panel.hidden=!view;
+ hangarAttr(pin,'aria-pressed',String(pinned));
+ hangarText(pin,pinned?'Unpin reference':view?'Replace reference':'Pin for comparison');
+ hangarFlag(panel,'hidden',!view);
  renderFleetComparison($('comparison-rows'),view);
  if(!view){
-  $('comparison-reference').textContent='Reference';$('comparison-selected').textContent='Selection';
-  $('fleet-comparison-status').textContent='';$('fleet-comparison-note').textContent='';return;
+  hangarText($('comparison-reference'),'Reference');hangarText($('comparison-selected'),'Selection');
+  hangarText($('fleet-comparison-status'),'');hangarText($('fleet-comparison-note'),'');return;
  }
- $('comparison-reference').textContent=view.reference+' (reference)';
- $('comparison-selected').textContent=view.selected??'No other craft';
+ hangarText($('comparison-reference'),view.reference+' (reference)');
+ hangarText($('comparison-selected'),view.selected??'No other craft');
  const status=view.selected?'Comparing '+view.reference+' with '+view.selected+'.':selectionAvailable?'Reference pinned. Select another craft to compare.':'Reference pinned. No craft match the current filters.';
- if($('fleet-comparison-status').textContent!==status)$('fleet-comparison-status').textContent=status;
- $('fleet-comparison-note').textContent=view.note;
+ hangarText($('fleet-comparison-status'),status);
+ hangarText($('fleet-comparison-note'),view.note);
 }
 $('fleet-pin').onclick=()=>{
  if(state||!visibleCraftIds.has(chosen))return;
@@ -85,7 +92,18 @@ $('fleet-unpin').onclick=()=>{
 // An ordinary selection inspection follows the selected fleet entry. A
 // comparison inspection is validated independently by its own opener and ID.
 function closeSelectionInspection(){if($('inspect-vehicle').getAttribute('aria-expanded')==='true')inspection.close()}
-function select(id,record=hangarProfile()){if(state||!visibleCraftIds.has(id))return;if(chosen!==id)closeSelectionInspection();chosen=id;const c=fleetFor(id);$('selected-name').textContent=c.name;$('selected-type').textContent=c.kind.toUpperCase()+' · '+c.station.toUpperCase();$('selected-info').textContent=(reliefInfo(c.id)?reliefInfo(c.id)[1]+' Activate the auxiliary near a checkpoint and clear the ring to earn a support completion.':null)??(c.kind==='land'?'Explore the episode cave operations center with fictional rapid pulse effects.':c.kind==='sub'?'Underwater survey, depth control, systems reserve and virtual sonar pulse.':c.kind==='surface'?'Coastal hover course and rescue beacon.':'Pilot a fictional aircraft in formation with your AI partner.');const details=fleetSelection(c,record.profile,record.persistent);$('selected-stats').textContent=details.stats;$('selected-record').textContent=details.record;for(const b of $('fleet').querySelectorAll('button'))b.setAttribute('aria-pressed',String(b.dataset.craft===id));updateComparison(record)}
+function select(id,record=hangarProfile()){
+ if(state||!visibleCraftIds.has(id))return;
+ if(chosen!==id)closeSelectionInspection();
+ chosen=id;const c=fleetFor(id);
+ hangarText($('selected-name'),c.name);
+ hangarText($('selected-type'),c.kind.toUpperCase()+' · '+c.station.toUpperCase());
+ hangarText($('selected-info'),(reliefInfo(c.id)?reliefInfo(c.id)[1]+' Activate the auxiliary near a checkpoint and clear the ring to earn a support completion.':null)??(c.kind==='land'?'Explore the episode cave operations center with fictional rapid pulse effects.':c.kind==='sub'?'Underwater survey, depth control, systems reserve and virtual sonar pulse.':c.kind==='surface'?'Coastal hover course and rescue beacon.':'Pilot a fictional aircraft in formation with your AI partner.'));
+ const details=fleetSelection(c,record.profile,record.persistent);
+ hangarText($('selected-stats'),details.stats);hangarText($('selected-record'),details.record);
+ for(const b of $('fleet').querySelectorAll('button'))hangarAttr(b,'aria-pressed',String(b.dataset.craft===id));
+ updateComparison(record);
+}
 function list(){renderHangar(hangarProfile())}
 function renderHangar(record,retried=false){
  displayedRecordKey=recordKey(record);
@@ -95,7 +113,7 @@ function renderHangar(record,retried=false){
   const label=FLEET_PROGRESS_LABELS[option.value]+' ('+counts[option.value]+')';
   if(option.textContent!==label)option.textContent=label;
  }
- $('fleet-reset-filters').disabled=category===(embedded?'land':'all')&&!query&&progress.value==='all';
+ hangarFlag($('fleet-reset-filters'),'disabled',category===(embedded?'land':'all')&&!query&&progress.value==='all');
  visibleCraftIds=new Set(crafts.map(c=>c.id));
  selectionAvailable=visibleCraftIds.size>0;
  if(!selectionAvailable)closeSelectionInspection();
@@ -104,23 +122,23 @@ function renderHangar(record,retried=false){
  // In particular, a pinned reference can survive both empty and nonempty
  // result transitions without destroying its independently selected model.
  renderFleetList($('fleet'),crafts,chosen,id=>select(id),record.profile);
- $('fleet-count').textContent=crafts.length+' craft';
+ hangarText($('fleet-count'),crafts.length+' craft');
  const notice=$('fleet-record-source');
- notice.hidden=record.persistent&&!retried;
- notice.textContent=record.persistent?'Local course records are available and saved.':
+ hangarFlag(notice,'hidden',record.persistent&&!retried);
+ hangarText(notice,record.persistent?'Local course records are available and saved.':
   (retried?'Still unable to read or save local records. ':'Local records could not be read or fully saved. ')+
-  'Filters use last readable records and current-session scores where available.';
- $('fleet-retry-records').hidden=record.persistent;
- $('fleet-empty').hidden=selectionAvailable;
- $('selected-craft').hidden=!selectionAvailable;
- $('start').disabled=$('inspect-vehicle').disabled=!selectionAvailable;
- $('fleet-clear').disabled=!query;
+  'Filters use last readable records and current-session scores where available.');
+ hangarFlag($('fleet-retry-records'),'hidden',record.persistent);
+ hangarFlag($('fleet-empty'),'hidden',selectionAvailable);
+ hangarFlag($('selected-craft'),'hidden',!selectionAvailable);
+ hangarFlag($('start'),'disabled',!selectionAvailable);hangarFlag($('inspect-vehicle'),'disabled',!selectionAvailable);
+ hangarFlag($('fleet-clear'),'disabled',!query);
  if(selectionAvailable)select(chosen,record);else updateComparison(record);
 
 }
 function selectCategory(id){
  category=id;
- for(const button of $('categories').children)button.setAttribute('aria-pressed',String(button.dataset.group===id));
+ for(const button of $('categories').children)hangarAttr(button,'aria-pressed',String(button.dataset.group===id));
 }
 for(const [id,label] of groups.filter(([id])=>!embedded||id==='land')){const b=document.createElement('button');b.type='button';b.textContent=label;b.dataset.group=id;b.setAttribute('aria-pressed',String(category===id));b.onclick=()=>{selectCategory(id);list()};$('categories').append(b)}
 $('fleet-order').addEventListener('change',list);
