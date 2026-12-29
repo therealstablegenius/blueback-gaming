@@ -147,10 +147,10 @@
       "route": "/casino-floor/specialty-school.html?track=airplane-preflight",
       "baseline": "decision lab",
       "candidateGameIntegrations": "Airport worlds, Sky Run",
-      "nextDeliverable": "Connect scenarios to existing classroom aircraft",
-      "qa": "Browser/device and expert review pending",
-      "lastWorkerPass": null,
-      "state": "queued"
+      "nextDeliverable": "Retest the 3D room after the shared renderer resumes drawing on context restoration, then obtain physical-device narration and instructor review.",
+      "qa": "December 29 independent paired Chromium tests on desktop and emulated mobile: 6 physical actions and 2 canvas picks per visit. Candidate wheel and lamp discrepancies are visible before inspection. Offline JSON retained state. WebGL drawing after context restoration failed.",
+      "lastWorkerPass": "2026-12-29",
+      "state": "qa-partial"
     },
     {
       "id": "tugboat",

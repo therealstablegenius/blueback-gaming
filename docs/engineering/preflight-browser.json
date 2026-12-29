@@ -1,0 +1,206 @@
+[
+  {
+    "variant": "baseline",
+    "device": "desktop",
+    "browserVersion": "158.0.8127.0",
+    "modelEvidence": [
+      [
+        {
+          "id": "wheel",
+          "geometryCount": 0,
+          "bounds": null
+        },
+        {
+          "id": "light",
+          "geometryCount": 0,
+          "bounds": null
+        }
+      ],
+      [
+        {
+          "id": "tire",
+          "geometryCount": 0,
+          "bounds": null
+        },
+        {
+          "id": "lamp",
+          "geometryCount": 0,
+          "bounds": null
+        }
+      ]
+    ],
+    "checkpoints": 6,
+    "physicalPicks": 2,
+    "privateExports": 2,
+    "networkOfflineDuringExercise": true,
+    "sameAfterLoss": true,
+    "drawCallsAtLoss": 2995,
+    "drawCallsAfterRestore": 2995,
+    "graphicsStatus": "3D interrupted — reload to resume",
+    "renderRecovered": false
+  },
+  {
+    "variant": "baseline",
+    "device": "mobile-emulated",
+    "browserVersion": "158.0.8127.0",
+    "modelEvidence": [
+      [
+        {
+          "id": "wheel",
+          "geometryCount": 0,
+          "bounds": null
+        },
+        {
+          "id": "light",
+          "geometryCount": 0,
+          "bounds": null
+        }
+      ],
+      [
+        {
+          "id": "tire",
+          "geometryCount": 0,
+          "bounds": null
+        },
+        {
+          "id": "lamp",
+          "geometryCount": 0,
+          "bounds": null
+        }
+      ]
+    ],
+    "checkpoints": 6,
+    "physicalPicks": 2,
+    "privateExports": 2,
+    "networkOfflineDuringExercise": true,
+    "sameAfterLoss": true,
+    "drawCallsAtLoss": 4876,
+    "drawCallsAfterRestore": 4876,
+    "graphicsStatus": "3D interrupted — reload to resume",
+    "renderRecovered": false
+  },
+  {
+    "variant": "candidate",
+    "device": "desktop",
+    "browserVersion": "158.0.8127.0",
+    "modelEvidence": [
+      [
+        {
+          "id": "wheel",
+          "geometryCount": 8,
+          "bounds": {
+            "min": [
+              -0.02523329085319924,
+              1.2824557887952506,
+              -0.19100000070035458
+            ],
+            "max": [
+              0.5600348229442772,
+              1.6976204810930349,
+              0.19100000070035458
+            ]
+          }
+        },
+        {
+          "id": "light",
+          "geometryCount": 6,
+          "bounds": {
+            "min": [
+              -0.48738629896185837,
+              0.12301116582504795,
+              0.2629999994635582
+            ],
+            "max": [
+              0.49602401103120075,
+              0.5349287521077162,
+              0.3150000005364418
+            ]
+          }
+        }
+      ],
+      [
+        {
+          "id": "tire",
+          "geometryCount": 0,
+          "bounds": null
+        },
+        {
+          "id": "lamp",
+          "geometryCount": 0,
+          "bounds": null
+        }
+      ]
+    ],
+    "checkpoints": 6,
+    "physicalPicks": 2,
+    "privateExports": 2,
+    "networkOfflineDuringExercise": true,
+    "sameAfterLoss": true,
+    "drawCallsAtLoss": 3421,
+    "drawCallsAfterRestore": 3421,
+    "graphicsStatus": "3D interrupted — reload to resume",
+    "renderRecovered": false
+  },
+  {
+    "variant": "candidate",
+    "device": "mobile-emulated",
+    "browserVersion": "158.0.8127.0",
+    "modelEvidence": [
+      [
+        {
+          "id": "wheel",
+          "geometryCount": 8,
+          "bounds": {
+            "min": [
+              -0.02523329085319924,
+              1.2824557887952506,
+              -0.19100000070035458
+            ],
+            "max": [
+              0.5600348229442772,
+              1.6976204810930349,
+              0.19100000070035458
+            ]
+          }
+        },
+        {
+          "id": "light",
+          "geometryCount": 6,
+          "bounds": {
+            "min": [
+              -0.48738629896185837,
+              0.12301116582504795,
+              0.2629999994635582
+            ],
+            "max": [
+              0.49602401103120075,
+              0.5349287521077162,
+              0.3150000005364418
+            ]
+          }
+        }
+      ],
+      [
+        {
+          "id": "tire",
+          "geometryCount": 0,
+          "bounds": null
+        },
+        {
+          "id": "lamp",
+          "geometryCount": 0,
+          "bounds": null
+        }
+      ]
+    ],
+    "checkpoints": 6,
+    "physicalPicks": 2,
+    "privateExports": 2,
+    "networkOfflineDuringExercise": true,
+    "sameAfterLoss": true,
+    "drawCallsAtLoss": 7025,
+    "drawCallsAfterRestore": 7025,
+    "graphicsStatus": "3D interrupted — reload to resume",
+    "renderRecovered": false
+  }
+]
