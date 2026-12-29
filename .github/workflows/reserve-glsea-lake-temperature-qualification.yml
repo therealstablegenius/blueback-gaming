@@ -1,0 +1,26 @@
+name: Reserve GLSEA lake temperature qualification
+on:
+  pull_request:
+    paths:
+      - 'experiments/mobility/glsea-lake-temperature-qualification.mjs'
+      - 'experiments/mobility/glsea-lake-temperature-qualification.test.mjs'
+      - 'docs/mobility/glsea-lake-temperature-qualification-20261229.md'
+      - '.github/workflows/reserve-glsea-lake-temperature-qualification.yml'
+permissions:
+  contents: read
+jobs:
+  synthetic-only:
+    if: github.head_ref == 'reserve/glsea-michigan-sst-review-20261229'
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '24'
+      - name: Synthetic tests UTC
+        run: TZ=UTC node --test experiments/mobility/glsea-lake-temperature-qualification.test.mjs
+      - name: Synthetic tests America/Chicago
+        run: TZ=America/Chicago node --test experiments/mobility/glsea-lake-temperature-qualification.test.mjs
