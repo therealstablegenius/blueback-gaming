@@ -389,10 +389,11 @@ def check(browser, origin):
             door.tap(trial=True, timeout=4000)
         print(f"{width}x{height} · {doors.count()} hallway tap targets clear")
     # Keep running the independent TV and walk checks after a lobby failure.
-    # Test fresh and resized viewports to separate layout from touch emulation.
+    # Resize checks use CSS-coordinate hit testing. Actual taps run in fresh
+    # device contexts so a previous viewport cannot retain a different zoom.
     lobby_errors = []
 
-    def check_lobby_targets(lobby, width, height, label):
+    def check_lobby_targets(lobby, width, height, label, *, touch):
         right = lobby.locator(".club-nav a, .club-nav button").evaluate_all(
             "els => Math.max(...els.map(el => el.getBoundingClientRect().right))"
         )
@@ -403,8 +404,13 @@ def check(browser, origin):
         for selector in selectors:
             box = lobby.locator(selector)
             try:
-                box.tap(trial=True, timeout=4000)
-                assert box.evaluate("(el, w) => el.getBoundingClientRect().right <= w + 1", width)
+                if touch:
+                    box.tap(trial=True, timeout=4000)
+                assert box.evaluate("""(el, w) => {
+                    const r = el.getBoundingClientRect();
+                    const hit = document.elementFromPoint(r.x + r.width / 2, r.y + r.height / 2);
+                    return r.left >= 0 && r.right <= w + 1 && (hit === el || el.contains(hit));
+                }""", width)
             except (AssertionError, PlaywrightTimeoutError):
                 evidence = box.evaluate("""el => {
                     const r = el.getBoundingClientRect();
@@ -420,20 +426,22 @@ def check(browser, origin):
         if not any(entry.startswith(f"{label} {width}x{height} ") for entry in lobby_errors):
             print(f"{label} {width}x{height} · lobby audio and sign-in controls fit", flush=True)
 
+    lobby_sizes = [(320, 640), (821, 600), (844, 390), (960, 540), (1101, 768), (1180, 768), (1280, 800)]
     page.emulate_media(reduced_motion="reduce")
     page.goto(origin + "/")
-    for width, height in [(320, 640), (821, 600), (844, 390), (960, 540), (1101, 768), (1180, 768), (1280, 800)]:
+    for width, height in lobby_sizes:
         page.set_viewport_size({"width": width, "height": height})
-        check_lobby_targets(page, width, height, "resize")
+        check_lobby_targets(page, width, height, "resize-layout", touch=False)
 
-    tablet = browser.new_page(viewport={"width": 821, "height": 600}, has_touch=True,
-                              is_mobile=True, service_workers="block", reduced_motion="reduce")
-    try:
-        tablet.route("**/*", lambda r: r.continue_() if r.request.url.startswith(origin + "/") else r.abort())
-        tablet.goto(origin + "/")
-        check_lobby_targets(tablet, 821, 600, "fresh")
-    finally:
-        tablet.close()
+    for width, height in lobby_sizes:
+        touch_page = browser.new_page(viewport={"width": width, "height": height}, has_touch=True,
+                                      is_mobile=True, service_workers="block", reduced_motion="reduce")
+        try:
+            touch_page.route("**/*", lambda r: r.continue_() if r.request.url.startswith(origin + "/") else r.abort())
+            touch_page.goto(origin + "/")
+            check_lobby_targets(touch_page, width, height, "fresh-touch", touch=True)
+        finally:
+            touch_page.close()
     for entry in lobby_errors:
         print("Lobby hit target failure · " + entry, flush=True)
     # Exercise the rotation with a simulated end event. All provider requests are blocked.
