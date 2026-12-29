@@ -1,0 +1,60 @@
+name: Fixed-wing input and history reserve QA
+on:
+  pull_request:
+    branches: ['reserve/simkit-fixed-wing-sampled-20261228-1553']
+    paths:
+      - '.github/workflows/simkit-fixed-wing-input-lifecycle.yml'
+      - 'school-simulators/fixed-wing/**'
+      - 'docs/engineering/fixed-wing-input-lifecycle-2026-12-29.md'
+permissions:
+  contents: read
+jobs:
+  offline-school-qa:
+    if: github.head_ref == 'reserve/simkit-fixed-wing-input-lifecycle-20261229'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 18
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: ${{ github.event.pull_request.head.sha }}
+          fetch-depth: 3
+          persist-credentials: false
+      - run: git merge-base --is-ancestor eaa64276764c266dd49d1b3ca20561c52e3184e4 HEAD
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 24
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: npm install --no-audit --no-fund
+      - run: node school-simulators/build.mjs
+      - name: Exact candidate native tests
+        run: node --test school-simulators/fixed-wing/*.test.mjs
+      - name: School and Institute regression
+        if: success() || failure()
+        run: node --test school-simulators/*.test.mjs school-simulators/fixed-wing/*.test.mjs institute/test/*.test.mjs
+      - name: Exact parent preview and negative controls
+        if: success() || failure()
+        run: |
+          mkdir -p flight-parent
+          cp -a dist-school-preview flight-parent/dist-school-preview
+          git show eaa64276764c266dd49d1b3ca20561c52e3184e4:school-simulators/fixed-wing/flight-workshop.js > flight-parent/dist-school-preview/casino-floor/flight-workshop.js
+          if FLIGHT_HANDLER_SOURCE=flight-parent/dist-school-preview/casino-floor/flight-workshop.js node --test school-simulators/fixed-wing/flight-workshop-input.test.mjs > parent-negative.txt 2>&1; then
+            cat parent-negative.txt; echo "Unexpected parent pass"; exit 1
+          fi
+          cat parent-negative.txt
+          grep -E 'fail 7$' parent-negative.txt
+      - name: Paired software Chromium controls and history
+        if: success() || failure()
+        run: |
+          python -m pip install playwright
+          python -m playwright install --with-deps chromium
+          python school-simulators/fixed-wing/flight-workshop-input-browser.py
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: fixed-wing-input-lifecycle-evidence
+          path: |
+            fixed-wing-input-evidence/
+            parent-negative.txt
+          if-no-files-found: warn
