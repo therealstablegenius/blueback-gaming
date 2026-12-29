@@ -1,0 +1,27 @@
+name: KC home repair and Western Southern GIS source qualification (reserve only)
+on:
+  pull_request:
+    paths:
+      - 'docs/civic-map/sources/civic-home-repair-west-south-gis-20261229.json'
+      - 'deploy/check-civic-home-repair-west-south.py'
+      - '.github/workflows/civic-home-repair-west-south-source.yml'
+permissions:
+  contents: read
+jobs:
+  source:
+    if: github.head_ref == 'reserve/civic-home-repair-west-south-20261229'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 8
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: ${{ github.event.pull_request.head.sha }}
+          persist-credentials: false
+      - name: Bounded publisher and terms qualification
+        run: python deploy/check-civic-home-repair-west-south.py
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: civic-home-repair-west-south-source-evidence
+          path: civic-home-repair-west-south-evidence/
+          retention-days: 14

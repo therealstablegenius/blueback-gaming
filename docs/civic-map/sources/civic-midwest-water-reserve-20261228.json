@@ -1,0 +1,324 @@
+{
+  "version": "2026-12-28-water-science-reserve",
+  "base_reserve": "3b4bba5fd225894eaf758b9542d11347edab5ec7",
+  "base_main": "26e9d8355c2e000f3901b760a326d3f97c985150",
+  "terms_review": {
+    "url": "https://www.usgs.gov/information-policies-and-instructions/copyrights-and-credits",
+    "review_date": "2026-12-28",
+    "summary": "USGS-authored data generally public domain; third-party material and agency marks may be protected. Link-only, no raw data or material copied."
+  },
+  "status": "reserve directory links only; no new geometry or availability claim",
+  "entries": [
+    {
+      "category": "Federal",
+      "name": "USGS Central Midwest Water Science Center",
+      "description": "Regional water science information and resources for Missouri, Iowa and Illinois.",
+      "url": "https://www.usgs.gov/centers/cm-water",
+      "publisher": "U.S. Geological Survey",
+      "source_id": "cm-water",
+      "source_date": null,
+      "review_date": "2026-12-28",
+      "geographic_extent": "MO, IA, IL",
+      "states": [
+        "MO",
+        "IA",
+        "IL"
+      ],
+      "crs": null,
+      "terms": "https://www.usgs.gov/information-policies-and-instructions/copyrights-and-credits",
+      "source_catalog": "https://www.usgs.gov/centers/cm-water",
+      "verification": "Direct official HTML read 2026-12-28; Official center homepage and About page identify the three-state remit. Link-only, original description; no raw observations, site or person coordinates, or media imported.",
+      "integrated_reserve": true,
+      "geometry_ready": false,
+      "live_integrated": false,
+      "gameplay_verified": false
+    },
+    {
+      "category": "Federal",
+      "name": "USGS Central Midwest water data catalog",
+      "description": "Public water data releases for the central Midwest; individual releases may differ in dates and area.",
+      "url": "https://www.usgs.gov/centers/cm-water/data",
+      "publisher": "U.S. Geological Survey",
+      "source_id": "cm-water/data",
+      "source_date": null,
+      "review_date": "2026-12-28",
+      "geographic_extent": "MO, IA, IL",
+      "states": [
+        "MO",
+        "IA",
+        "IL"
+      ],
+      "crs": null,
+      "terms": "https://www.usgs.gov/information-policies-and-instructions/copyrights-and-credits",
+      "source_catalog": "https://www.usgs.gov/centers/cm-water",
+      "verification": "Direct official HTML read 2026-12-28; Publisher data catalog states collection sites in Illinois, Iowa and Missouri. Link-only, original description; no raw observations, site or person coordinates, or media imported.",
+      "integrated_reserve": true,
+      "geometry_ready": false,
+      "live_integrated": false,
+      "gameplay_verified": false
+    },
+    {
+      "category": "Federal",
+      "name": "USGS Central Midwest water maps",
+      "description": "Official regional water-related map and publication catalog; individual products have their own scope and date.",
+      "url": "https://www.usgs.gov/centers/cm-water/maps",
+      "publisher": "U.S. Geological Survey",
+      "source_id": "cm-water/maps",
+      "source_date": null,
+      "review_date": "2026-12-28",
+      "geographic_extent": "MO, IA, IL",
+      "states": [
+        "MO",
+        "IA",
+        "IL"
+      ],
+      "crs": null,
+      "terms": "https://www.usgs.gov/information-policies-and-instructions/copyrights-and-credits",
+      "source_catalog": "https://www.usgs.gov/centers/cm-water",
+      "verification": "Direct official HTML read 2026-12-28; Map catalog opened; shows dated water-science publications including Missouri. Link-only, original description; no raw observations, site or person coordinates, or media imported.",
+      "integrated_reserve": true,
+      "geometry_ready": false,
+      "live_integrated": false,
+      "gameplay_verified": false
+    },
+    {
+      "category": "Federal",
+      "name": "USGS Central Midwest water tools",
+      "description": "USGS water science tools catalog, including public data and mapping documentation.",
+      "url": "https://www.usgs.gov/centers/cm-water/tools",
+      "publisher": "U.S. Geological Survey",
+      "source_id": "cm-water/tools",
+      "source_date": null,
+      "review_date": "2026-12-28",
+      "geographic_extent": "MO, IA, IL",
+      "states": [
+        "MO",
+        "IA",
+        "IL"
+      ],
+      "crs": null,
+      "terms": "https://www.usgs.gov/information-policies-and-instructions/copyrights-and-credits",
+      "source_catalog": "https://www.usgs.gov/centers/cm-water",
+      "verification": "Direct official HTML read 2026-12-28; Tools catalog opened; lists national tools and regional partner centers. Link-only, original description; no raw observations, site or person coordinates, or media imported.",
+      "integrated_reserve": true,
+      "geometry_ready": false,
+      "live_integrated": false,
+      "gameplay_verified": false
+    },
+    {
+      "category": "Federal",
+      "name": "USGS Central Midwest water observation links",
+      "description": "Publisher directory for river, groundwater, precipitation and water quality observations; consult the agency for current readings.",
+      "url": "https://www.usgs.gov/centers/cm-water/science/real-time-data-links?qt-science_center_objects=0",
+      "publisher": "U.S. Geological Survey",
+      "source_id": "cm-water/science/real-time-data-links",
+      "source_date": null,
+      "review_date": "2026-12-28",
+      "geographic_extent": "MO, IA, IL",
+      "states": [
+        "MO",
+        "IA",
+        "IL"
+      ],
+      "crs": null,
+      "terms": "https://www.usgs.gov/information-policies-and-instructions/copyrights-and-credits",
+      "source_catalog": "https://www.usgs.gov/centers/cm-water",
+      "verification": "Direct official HTML read 2026-12-28; Directory opened and shows Missouri, Iowa, and Illinois observations; downstream challenges held. Link-only, original description; no raw observations, site or person coordinates, or media imported.",
+      "integrated_reserve": true,
+      "geometry_ready": false,
+      "live_integrated": false,
+      "gameplay_verified": false
+    },
+    {
+      "category": "Federal",
+      "name": "USGS Missouri River microplastics study reference",
+      "description": "2026 public data release for research samples collected in 2025 near Independence and Columbia; not a drinking-water or health advisory.",
+      "url": "https://www.usgs.gov/data/microplastics-data-collected-missouri-river-alluvial-aquifer-and-surface-water-sites-near",
+      "publisher": "U.S. Geological Survey",
+      "source_id": "10.5066/P1M63KNQ",
+      "source_date": "2026-10-05",
+      "review_date": "2026-12-28",
+      "geographic_extent": "MO",
+      "states": [
+        "MO"
+      ],
+      "crs": null,
+      "terms": "https://creativecommons.org/publicdomain/zero/1.0/",
+      "source_catalog": "https://www.usgs.gov/centers/cm-water",
+      "verification": "Direct official HTML read 2026-12-28; USGS published data-release page with DOI, CC0 designation and study location. Link-only, original description; no raw observations, site or person coordinates, or media imported.",
+      "integrated_reserve": true,
+      "geometry_ready": false,
+      "live_integrated": false,
+      "gameplay_verified": false
+    },
+    {
+      "category": "Federal",
+      "name": "USGS Central Plains Water Science Center",
+      "description": "Regional water data and scientific reference for Kansas and Nebraska.",
+      "url": "https://www.usgs.gov/centers/central-plains-water-science-center",
+      "publisher": "U.S. Geological Survey",
+      "source_id": "central-plains-water-science-center",
+      "source_date": null,
+      "review_date": "2026-12-28",
+      "geographic_extent": "KS, NE",
+      "states": [
+        "KS",
+        "NE"
+      ],
+      "crs": null,
+      "terms": "https://www.usgs.gov/information-policies-and-instructions/copyrights-and-credits",
+      "source_catalog": "https://www.usgs.gov/centers/cm-water",
+      "verification": "Direct official HTML read 2026-12-28; Center homepage identifies Kansas and Nebraska. Link-only, original description; no raw observations, site or person coordinates, or media imported.",
+      "integrated_reserve": true,
+      "geometry_ready": false,
+      "live_integrated": false,
+      "gameplay_verified": false
+    },
+    {
+      "category": "Federal",
+      "name": "USGS Lower Mississippi-Gulf Water Science Center",
+      "description": "Regional water data and environmental research for the five-state Lower Mississippi-Gulf center.",
+      "url": "https://www.usgs.gov/centers/lower-mississippi-gulf-water-science-center",
+      "publisher": "U.S. Geological Survey",
+      "source_id": "lower-mississippi-gulf-water-science-center",
+      "source_date": null,
+      "review_date": "2026-12-28",
+      "geographic_extent": "AL, AR, LA, MS, TN",
+      "states": [
+        "AL",
+        "AR",
+        "LA",
+        "MS",
+        "TN"
+      ],
+      "crs": null,
+      "terms": "https://www.usgs.gov/information-policies-and-instructions/copyrights-and-credits",
+      "source_catalog": "https://www.usgs.gov/centers/cm-water",
+      "verification": "Direct official HTML read 2026-12-28; Center homepage explicitly lists all five states. Link-only, original description; no raw observations, site or person coordinates, or media imported.",
+      "integrated_reserve": true,
+      "geometry_ready": false,
+      "live_integrated": false,
+      "gameplay_verified": false
+    },
+    {
+      "category": "Federal",
+      "name": "USGS Upper Midwest Water Science Center",
+      "description": "Regional surface water, groundwater and water-science resources for Michigan, Minnesota and Wisconsin.",
+      "url": "https://www.usgs.gov/centers/upper-midwest-water-science-center",
+      "publisher": "U.S. Geological Survey",
+      "source_id": "upper-midwest-water-science-center",
+      "source_date": null,
+      "review_date": "2026-12-28",
+      "geographic_extent": "MI, MN, WI",
+      "states": [
+        "MI",
+        "MN",
+        "WI"
+      ],
+      "crs": null,
+      "terms": "https://www.usgs.gov/information-policies-and-instructions/copyrights-and-credits",
+      "source_catalog": "https://www.usgs.gov/centers/cm-water",
+      "verification": "Direct official HTML read 2026-12-28; Center homepage explicitly identifies the three states. Link-only, original description; no raw observations, site or person coordinates, or media imported.",
+      "integrated_reserve": true,
+      "geometry_ready": false,
+      "live_integrated": false,
+      "gameplay_verified": false
+    },
+    {
+      "category": "Federal",
+      "name": "USGS Ohio-Kentucky-Indiana Water Science Center",
+      "description": "Regional water science, flood research and environmental mapping references for Ohio, Kentucky and Indiana.",
+      "url": "https://www.usgs.gov/centers/oki-water",
+      "publisher": "U.S. Geological Survey",
+      "source_id": "oki-water",
+      "source_date": null,
+      "review_date": "2026-12-28",
+      "geographic_extent": "OH, KY, IN",
+      "states": [
+        "OH",
+        "KY",
+        "IN"
+      ],
+      "crs": null,
+      "terms": "https://www.usgs.gov/information-policies-and-instructions/copyrights-and-credits",
+      "source_catalog": "https://www.usgs.gov/centers/cm-water",
+      "verification": "Direct official HTML read 2026-12-28; Official center page title and public map tools. Link-only, original description; no raw observations, site or person coordinates, or media imported.",
+      "integrated_reserve": true,
+      "geometry_ready": false,
+      "live_integrated": false,
+      "gameplay_verified": false
+    },
+    {
+      "category": "Federal",
+      "name": "USGS Water Data APIs documentation",
+      "description": "Official information on machine-readable public water observations; no game connection or live data feed.",
+      "url": "https://www.usgs.gov/tools/usgs-water-data-apis",
+      "publisher": "U.S. Geological Survey",
+      "source_id": "usgs-water-data-apis",
+      "source_date": "2026-01-29",
+      "review_date": "2026-12-28",
+      "geographic_extent": "US national",
+      "states": [
+        "US national"
+      ],
+      "crs": null,
+      "terms": "https://www.usgs.gov/information-policies-and-instructions/copyrights-and-credits",
+      "source_catalog": "https://www.usgs.gov/centers/cm-water",
+      "verification": "Direct official HTML read 2026-12-28; Publisher's dated tool page and national water-data scope. Link-only, original description; no raw observations, site or person coordinates, or media imported.",
+      "integrated_reserve": true,
+      "geometry_ready": false,
+      "live_integrated": false,
+      "gameplay_verified": false
+    }
+  ],
+  "held": [
+    {
+      "url": "https://www.kcmo.gov/city-hall/departments/health",
+      "reason": "Official search index exists, direct read failed; no service availability claim or integration."
+    },
+    {
+      "url": "https://www.kcmo.gov/city-hall/departments/health/healthy-homes-rental-inspection-program/",
+      "reason": "Official search index exists, direct read failed; no service availability claim or integration."
+    },
+    {
+      "url": "https://www.kcmo.gov/city-hall/housing/tenant-resources",
+      "reason": "Official search index exists, direct read failed; no service availability claim or integration."
+    },
+    {
+      "url": "https://www.kcmo.gov/city-hall/departments/health/lead-poisoning",
+      "reason": "Official search index exists, direct read failed; no service availability claim or integration."
+    },
+    {
+      "url": "https://www.kcmo.gov/city-hall/departments/health/immunizations-for-adults-and-international-travelers",
+      "reason": "Official search index exists, direct read failed; no service availability claim or integration."
+    },
+    {
+      "url": "https://waterdata.usgs.gov/mo/nwis/current/?type=flow",
+      "reason": "Publisher-linked site returned JavaScript/robot challenge; held, not circumvention."
+    },
+    {
+      "url": "https://waterdata.usgs.gov/ia/nwis/current/?type=flow",
+      "reason": "Publisher-linked site returned JavaScript/robot challenge; held, not circumvention."
+    },
+    {
+      "url": "https://waterdata.usgs.gov/il/nwis/current/?type=flow",
+      "reason": "Publisher-linked site returned JavaScript/robot challenge; held, not circumvention."
+    },
+    {
+      "url": "https://www.usgs.gov/centers/cm-water/science/extreme-events",
+      "reason": "Direct reader unavailable."
+    }
+  ],
+  "counts": {
+    "main_before": 259,
+    "previous_reserve": 324,
+    "new_reserve_links": 11,
+    "reserve_source_integrated": 335,
+    "new_from_main_total": 76,
+    "regional_center_coverage_states": 16,
+    "new_live_links": 0,
+    "map_stops_unchanged": 58,
+    "geometry_ready_added": 0,
+    "gameplay_verified_added": 0
+  }
+}
