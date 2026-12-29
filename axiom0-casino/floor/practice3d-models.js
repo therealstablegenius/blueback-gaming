@@ -13,6 +13,7 @@ const tire=(g,x,y,z,axis='x',r=.55)=>{cyl(g,r,r,.32,x,y,z,c.dark,axis);cyl(g,r*.
 function table(g,w=2.4,d=1.6){box(g,w,.14,d,0,1.15,0,c.white);for(let x of [-w*.42,w*.42])for(let z of [-d*.38,d*.38])box(g,.13,1.1,.13,x,.55,z,c.steel);}
 export function model(o){let g=new THREE.Group(),name=o.model;
  switch(name){
+ case 'evidence-board':{const {width,depth,top}=o.support;box(g,width,top,depth,0,top/2,0,c.wood);for(const x of [-width*.45,width*.45])box(g,.05,.004,depth*.95,x,top-.003,0,c.teal);break;}
  case 'target':{let a=tor(g,.85,.065,0,.08,0,c.teal,'y');a.material.emissive.setHex(0x0c514a);box(g,1.1,.03,1.1,0,.018,0,0x2d7567);break;}
  case 'plane':sized(g,solo('plane',0x347fa0,{detail:true,shadow:false}),4);break;
  case 'car':sized(g,solo('sedan',0x347fa0,{detail:true,shadow:false}),3);break;
