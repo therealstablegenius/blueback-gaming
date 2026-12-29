@@ -1,5 +1,6 @@
 import * as THREE from './three.module.js';
 import {model} from './practice3d-models.js';
+import {buildContactRig,receiverCenter} from './metal-contact-rig.js';
 import {DT,MODEL,createRun,setTarget,injectFault,eligible,record,step,residual,report} from './metal-core.js';
 const $=s=>document.querySelector(s),canvas=$('#view'),reduced=matchMedia('(prefers-reduced-motion: reduce)');
 const controls=['gap','touch','separate','fault','record','reset','export','overview','detail'].map(x=>$('#'+x));
@@ -18,21 +19,6 @@ function ui(){
 const mat=(color,roughness=.55,metalness=.16)=>new THREE.MeshStandardMaterial({color,roughness,metalness});
 function box(parent,w,h,d,x,y,z,m){const o=new THREE.Mesh(new THREE.BoxGeometry(w,h,d),m);o.position.set(x,y,z);parent.add(o);return o;}
 const cold=new THREE.Color(0x347cb2),warm=new THREE.Color(0xd9a14c),color=new THREE.Color();
-function bevelBlock(parent,w,h,d,x,y,z,material){
- const b=.025,sh=new THREE.Shape();sh.moveTo(-w/2+b,-d/2+b);sh.lineTo(w/2-b,-d/2+b);sh.lineTo(w/2-b,d/2-b);sh.lineTo(-w/2+b,d/2-b);sh.closePath();
- const geo=new THREE.ExtrudeGeometry(sh,{depth:h-2*b,bevelEnabled:true,bevelThickness:b,bevelSize:b,bevelSegments:2,steps:1});
- geo.center();geo.rotateX(-Math.PI/2);geo.computeBoundingBox();const size=geo.boundingBox.getSize(new THREE.Vector3());geo.scale(w/size.x,h/size.y,d/size.z);
- const o=new THREE.Mesh(geo,material);o.position.set(x,y,z);parent.add(o);return o;
-}
-function sample(parent,x,steel,strip,rail){
- const g=new THREE.Group();g.position.set(x,0,0);parent.add(g);
- bevelBlock(g,.9,.26,.72,0,.55,0,steel);
- box(g,.70,.045,.52,0,.70,0,mat(0xabb6b7,.39,.4));
- // Original nonweapon decorative motif: shallow rounded disc and four corner studs.
- const disk=new THREE.Mesh(new THREE.CylinderGeometry(.19,.19,.025,32),mat(0x4c656a,.48,.4));disk.position.set(0,.74,0);g.add(disk);
- for(const x of [-.27,.27])for(const z of [-.21,.21]){const n=new THREE.Mesh(new THREE.CylinderGeometry(.035,.035,.025,12),rail);n.position.set(x,.74,z);g.add(n);}
- box(g,.64,.11,.022,0,.56,.372,strip);return g;
-}
 function build(){
  scene=new THREE.Scene();scene.background=new THREE.Color(0xa7b8bc);camera=new THREE.PerspectiveCamera(39,1,.05,70);
  renderer=new THREE.WebGLRenderer({canvas,antialias:true,powerPreference:'low-power'});renderer.setPixelRatio(Math.min(devicePixelRatio,1.5));renderer.outputColorSpace=THREE.SRGBColorSpace;renderer.toneMapping=THREE.ACESFilmicToneMapping;renderer.toneMappingExposure=1.06;
@@ -43,11 +29,9 @@ function build(){
   box(scene,3.75,.065,.12,0,.36,z,rail);
   for(const x of [-1.75,-1.15,-.55,.05,.65,1.25,1.75]){const bolt=new THREE.Mesh(new THREE.CylinderGeometry(.035,.035,.025,8),mat(0xb0b9ba,.52,.5));bolt.position.set(x,.405,z);scene.add(bolt);}
  }
- // Rail spacing and sample centers correspond to solid contact faces; no intersection.
- box(scene,.98,.055,.82,-.55,.39,0,rail);box(scene,.96,.04,.77,-.55,.42,0,dark);
+ // Build the original samples and inset supports from one geometry contract.
  sourceStrip=mat(0xb1b1b1,.58,.02);receiverStrip=mat(0xb1b1b1,.58,.02);
- sample(scene,-.55,steel,sourceStrip,rail);receiver=sample(scene,.35+state.gap,steel,receiverStrip,rail);
- box(receiver,.96,.065,.79,0,.39,0,rail);
+ ({receiver}=buildContactRig(THREE,scene,state.gap,{steel,sourceStrip,receiverStrip,rail,dark}));
  // Existing Blueback anvil, retained as cold workshop display. No strike tool.
  const anvil=model({model:'anvil'});anvil.scale.setScalar(.66);anvil.position.set(-1.5,.12,-1.12);scene.add(anvil);
  box(scene,.72,.38,.46,1.55,.32,-1.05,dark);marker=mat(0x6f8d88,.48,.02);box(scene,.43,.20,.035,1.55,.41,-.806,marker);
@@ -56,7 +40,7 @@ function build(){
 }
 function resize(){const w=canvas.clientWidth,h=canvas.clientHeight;if(!w||!h)return;renderer.setSize(w,h,false);camera.aspect=w/h;camera.updateProjectionMatrix();dirty=true;}
 function draw(){
- receiver.position.x=.35+state.gap;sourceStrip.color.copy(color.copy(cold).lerp(warm,state.a));receiverStrip.color.copy(color.copy(cold).lerp(warm,state.b));marker.color.setHex(state.fault?0xa9433a:state.gap===0?0x2f916c:0x6f8d88);
+ receiver.position.x=receiverCenter(state.gap);sourceStrip.color.copy(color.copy(cold).lerp(warm,state.a));receiverStrip.color.copy(color.copy(cold).lerp(warm,state.b));marker.color.setHex(state.fault?0xa9433a:state.gap===0?0x2f916c:0x6f8d88);
  const p=camera.aspect<.85?1.38:1;camera.zoom=detail?1.03:1.19;camera.updateProjectionMatrix();
  if(detail){camera.position.set(1.6*p,2.5*p,4.4*p);camera.lookAt(.25,.5,0);}else{camera.position.set(5.0*p,3.8*p,6.8*p);camera.lookAt(0,.35,0);}
  renderer.render(scene,camera);dirty=false;

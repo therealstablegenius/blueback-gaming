@@ -1,0 +1,16 @@
+{
+  "schema": "blueback-simkit-checkpoint-v1",
+  "date": "2026-12-29T02:48:00-06:00",
+  "workstream": "blacksmith",
+  "parent": "8c8441b4faea5c7ea3d80471171ac572a22c6728",
+  "state": "exact V8 numerical and geometry-constructor pass; native and browser pending",
+  "nextEligible": "construction",
+  "standaloneRepair": "support inset and actual sample face alignment only",
+  "pending": [
+    "Native Three geometry suite",
+    "Paired packaged WebGL controls/recovery",
+    "Physical devices/audio",
+    "Shared full gates",
+    "Separate sensor-view/ground-truth distinction"
+  ]
+}

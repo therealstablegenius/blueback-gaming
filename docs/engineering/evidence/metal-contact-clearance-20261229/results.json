@@ -1,0 +1,123 @@
+{
+  "method": "Exact source synchronous V8 callback adapter (not native Node), constructor recording stub (not actual Three), analytic planar interval sweep",
+  "testCallbacks": [
+    {
+      "name": "separated samples never exchange energy even with time",
+      "ok": true,
+      "assertions": 303
+    },
+    {
+      "name": "actual contact not command gates transfer; no geometry overlap or time credit on arrival tick",
+      "ok": true,
+      "assertions": 85
+    },
+    {
+      "name": "monotone energy transfer equal-opposite, bounded by analytic equilibrium",
+      "ok": true,
+      "assertions": 12125
+    },
+    {
+      "name": "analytic 60Hz and 120Hz refinement at aligned contact tick agree",
+      "ok": true,
+      "assertions": 1149
+    },
+    {
+      "name": "record only after contact goal and complete retraction; no fresh or touching credit",
+      "ok": true,
+      "assertions": 544
+    },
+    {
+      "name": "opening immediately stops transfer, even before gap visibly increases",
+      "ok": true,
+      "assertions": 123
+    },
+    {
+      "name": "fault at contact immediately shuts transfer and permanently blocks credit until fresh run",
+      "ok": true,
+      "assertions": 548
+    },
+    {
+      "name": "partial gaps never conduct, invalid commands and timesteps fail closed",
+      "ok": true,
+      "assertions": 133
+    },
+    {
+      "name": "identical replay reports and local fields only",
+      "ok": true,
+      "assertions": 3244
+    },
+    {
+      "name": "independent two-zone analytic cooling reference",
+      "ok": true,
+      "assertions": 3
+    },
+    {
+      "name": "isolated exchange conserves energy and approaches equilibrium",
+      "ok": true,
+      "assertions": 1201
+    },
+    {
+      "name": "input-only and passive cooling, bounds",
+      "ok": true,
+      "assertions": 126
+    },
+    {
+      "name": "constant-input exact solution agrees 30/60/120 Hz",
+      "ok": true,
+      "assertions": 6
+    },
+    {
+      "name": "physical experiment gates and deterministic evidence",
+      "ok": true,
+      "assertions": 10
+    },
+    {
+      "name": "fault and budget block credit and reset restores clean state",
+      "ok": true,
+      "assertions": 5
+    },
+    {
+      "name": "shared layout keeps the original contact and inset support clearance",
+      "ok": true,
+      "assertions": 165
+    }
+  ],
+  "assertions": 19771,
+  "skippedGeometryTests": 3,
+  "baselineCandidate": [
+    {
+      "tick": 75,
+      "transfer": 0,
+      "gap": 0.049999999999999475,
+      "parentClearance": [
+        -0.020000000000000462,
+        -0.010000000000000453
+      ],
+      "candidateClearance": [
+        0.08999999999999952,
+        0.08999999999999952
+      ]
+    },
+    {
+      "tick": 80,
+      "transfer": 0,
+      "gap": 0,
+      "parentClearance": [
+        -0.06999999999999995,
+        -0.05999999999999994
+      ],
+      "candidateClearance": [
+        0.040000000000000036,
+        0.040000000000000036
+      ]
+    }
+  ],
+  "poseGrid": 8001,
+  "minCandidateClearance": 0.040000000000000036,
+  "maxFaceGapError": 1.3877787807814457e-16,
+  "constructorRecordedClearance": [
+    0.09000000000000002,
+    0.09000000000000002
+  ],
+  "pass": true
+}
