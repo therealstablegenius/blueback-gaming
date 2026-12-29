@@ -1,0 +1,56 @@
+name: SimKit operations owned stations reserve QA
+on:
+  pull_request:
+    branches: ['reserve/simkit-operations-gantry-20261228-1456']
+    paths:
+      - '.github/workflows/simkit-operations-owned-stations.yml'
+      - 'school-simulators/operations/**'
+      - 'school-simulators/operations-press-browser.py'
+      - 'school-simulators/build.mjs'
+permissions:
+  contents: read
+jobs:
+  offline-school-qa:
+    if: github.head_ref == 'reserve/simkit-operations-owned-stations-20261229'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 18
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: ${{ github.event.pull_request.head.sha }}
+          fetch-depth: 3
+          persist-credentials: false
+      - run: git merge-base --is-ancestor 9bb49af054bfbb364543492ab9979beda7a8fdaf HEAD
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 24
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: npm install --no-audit --no-fund
+      - run: node school-simulators/build.mjs
+      - name: Native workshop integrity
+        run: node --test school-simulators/operations/*.test.mjs
+      - name: School and Institute regression including specialized rooms
+        if: success() || failure()
+        run: node --test school-simulators/*.test.mjs school-simulators/operations/*.test.mjs institute/test/*.test.mjs
+      - name: Exact parent preview
+        if: success() || failure()
+        run: |
+          node school-simulators/build.mjs
+          mkdir -p ops-parent
+          cp -a dist-school-preview ops-parent/dist-school-preview
+          git show 9bb49af054bfbb364543492ab9979beda7a8fdaf:school-simulators/operations/workshop.js > ops-parent/dist-school-preview/casino-floor/workshop.js
+          rm -f ops-parent/dist-school-preview/casino-floor/workshop-press.js
+      - name: Paired actual WebGL and owned stations
+        if: success() || failure()
+        run: |
+          python -m pip install playwright
+          python -m playwright install --with-deps chromium
+          python school-simulators/operations-press-browser.py
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: operations-owned-stations-evidence
+          path: ops-press-evidence/
+          if-no-files-found: warn
