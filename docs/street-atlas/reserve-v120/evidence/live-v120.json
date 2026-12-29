@@ -1,0 +1,99 @@
+{
+  "main": "58022a0a5899dfeb0a2b72ab77632088f488f39d",
+  "start_build": "58022a0a5899dfeb0a2b72ab77632088f488f39d",
+  "end_build": "58022a0a5899dfeb0a2b72ab77632088f488f39d",
+  "fingerprint": "851a0c9893c40278a41dded593cf7c7fabf49df53ed0e83462ed6d776737b55a",
+  "same_manifest": true,
+  "health": {
+    "ok": true,
+    "mode": "DEMO_ONLY",
+    "ts": 1798567924200
+  },
+  "checks": [
+    {
+      "path": "/kc-3d",
+      "status": "200",
+      "exit": 0,
+      "bytes": 14264,
+      "sha256": "a5337aeabb712757d2428d1ff7d4976ee1e0daa7a19c07a3669e247b66696319"
+    },
+    {
+      "path": "/casino-floor/truth-ave.html",
+      "status": "200",
+      "exit": 0,
+      "bytes": 22027,
+      "sha256": "f72f9550d85c893e029f074e5d5a8603ea3c7a6ff706955a148eddd4b68d87ea"
+    },
+    {
+      "path": "/casino-floor/i70.html",
+      "status": "200",
+      "exit": 0,
+      "bytes": 8910,
+      "sha256": "93cd169a8925e775a0be0ee3af9f4c2f64ac21ec17a0b3116623451b3dd5572c"
+    },
+    {
+      "path": "/casino-floor/werewolf.html",
+      "status": "200",
+      "exit": 0,
+      "bytes": 7598,
+      "sha256": "a508f0d35ff3041f0df1877e6a86b27d220f4a74f7d69bbdd346b8ed9f92c087"
+    },
+    {
+      "path": "/casino-floor/london-crossings.js",
+      "status": "200",
+      "exit": 0,
+      "bytes": 38133,
+      "sha256": "f762bec77df9902b767aae68a782bb6ad2cc95b62bfe6a00f950b6257bb37e68",
+      "expected_git_blob": "4e7db11cef12af2c9178725b495560d45ae83572",
+      "served_git_blob": "4e7db11cef12af2c9178725b495560d45ae83572",
+      "match": true
+    },
+    {
+      "path": "/casino-floor/truth-ave-city.js",
+      "status": "200",
+      "exit": 0,
+      "bytes": 90466,
+      "sha256": "dc620dcddd812649e3b809a2dd1a2b8165c7005e6c003ea6a1fa0ad223053fa6",
+      "expected_git_blob": "4f99b02f63b4cf029c5f8906493480ab1af2696b",
+      "served_git_blob": "4f99b02f63b4cf029c5f8906493480ab1af2696b",
+      "match": true
+    },
+    {
+      "path": "/casino-floor/truth-ave-atlas.js",
+      "status": "200",
+      "exit": 0,
+      "bytes": 347130,
+      "sha256": "0a4e72c94de55ef311c69e01469bc509741198a92d39a3ab655ff4ee16a46548",
+      "expected_git_blob": "33adb09719de8252ce3ad95d0e7326341c11dd63",
+      "served_git_blob": "33adb09719de8252ce3ad95d0e7326341c11dd63",
+      "match": true
+    },
+    {
+      "path": "/casino-floor/i70-route.js",
+      "status": "200",
+      "exit": 0,
+      "bytes": 39583,
+      "sha256": "59459a78252e1785382626a96b4c1b83850efb7f930218b75d81aa7c888775e3",
+      "expected_git_blob": "9cba855c1f8aeff5834f7c8be2c7285af99b201c",
+      "served_git_blob": "9cba855c1f8aeff5834f7c8be2c7285af99b201c",
+      "match": true
+    },
+    {
+      "path": "/casino-floor/kc-3d.js",
+      "status": "200",
+      "exit": 0,
+      "bytes": 132508,
+      "sha256": "08349986d85b9b4e16fad335f02b8aeea0a5dc78e0ef8e7c9db132f273242435",
+      "expected_git_blob": "973d1b9ade07ca7ac3d734d11266f707971addb9",
+      "served_git_blob": "973d1b9ade07ca7ac3d734d11266f707971addb9",
+      "match": true
+    }
+  ],
+  "cloudflare_run": 52582148264,
+  "cloudflare_result": "success",
+  "azure_run": 52582148154,
+  "azure_result": "failure",
+  "map_browser_run": 52575029783,
+  "map_browser_result": "failure (paired current-main/civic baseline desktop passes; mobile Map return actual tap timeout, context recovery unverified)",
+  "scope": "GET only; no gameplay control, no deployment or rollback"
+}

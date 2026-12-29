@@ -1,0 +1,36 @@
+# Blueback street atlas v120 — December 29, 2026 — reserve only
+
+**No deployment or runtime changes.** Map Stability Stop takes precedence. Current main and public manifest `58022a0a5899dfeb0a2b72ab77632088f488f39d`; fingerprint `851a0c9893c40278a41dded593cf7c7fabf49df53ed0e83462ed6d776737b55a`, before and after GET-only audit identical, DEMO_ONLY. Four route shells HTTP 200; five exact served source module hashes match current main. Cloudflare run 52582148264 success, Azure 52582148154 failure. The branch is a pure reference-data continuation of v119 (#580, exact 5dc4a66f97dc3a6776f821e0ba40c049c3356d8a; CI 52573072095 success). Previously confirmed paired mobile Map-button return failure in CI 52575029783 remains release-blocking. The prior separate #565 CSS candidate passed an earlier paired browser test but its municipal release gate failed. No new candidate browser claim, no crash repair, no production control interaction, no map activation, no player location, no physical-device performance or full release gate rerun.
+
+## London first
+Pinned Dec 24 Greater London Geofabrik extract (131,313,748 bytes, SHA-256 e9750eb6b42d05d3e6ebd79e572cbf4813fede1adf73f12a57694b309f11c289). Scan full named outdoor highway ways intersecting the retained comparison box -0.13,51.4985,-0.0725,51.5145. Exclude indoor corridors; retain geometry and policy/area tags for review only. 5,981 source ways, 1,048 exact folded name groups, 104 marked bridges, 265 marked tunnels, 40 area-way flags. Independent raw PBF reread verified all 5,981 ways and 26,371 original vertices/node IDs/tags/dates. 3,805 exact source ID/name links to 962 existing London street identities; 174 previously identified-only rows now have exact geometry references in the reserve overlay. All historical identity/mapping/verification cells retained; no source link assumes a new street, valid access, or gameplay.
+ 
+Compare all 114 retained in-box local pack ways in EPSG:32630 to the full exact same-name and same-highway-class source union (excluding area ways). 97 within 8 m at every 5m-or-finer sample, including 45 of the earlier 55 ways without unique matches; 17 exceed threshold or have no same-class comparison, two of 12 priority rows held. These are proximity checks, not resolved identities or continuous Hausdorff distance, grade/access/turn or gameplay evidence. 68 unresolved exact name groups / 154 source ways kept separately with alias/access/class/structure screening; no count increase. The 34,047 outside-box Greater London candidate names stay separate. Do not activate roads or alter boundaries.
+
+OSM-derived London source data, derived link table and geometry comparisons: **© OpenStreetMap contributors, Open Database License 1.0** https://www.openstreetmap.org/copyright and https://opendatacommons.org/licenses/odbl/1-0/. Pinned download source https://download.geofabrik.de/europe/united-kingdom/england/greater-london/greater-london-261224.osm.pbf. No bulk tiles scraped.
+
+## Missouri
+12 newly acquired US Census TIGER/Line® 2026 EDGES ZIPs (42,995,993 bytes) for Cass, Christian, Cole, Franklin, Greene, Johnson, Lincoln, Moniteau, Osage, Pettis, Platte and Ray counties. Exact TLID → retained FEATNAMES relationship with LINEARID/full name/class, original TIGER NAD83 EPSG:4269 transformed to WGS84 EPSG:4326. Independent raw EDGES + FEATNAMES readback compared all 172,743 exported county associations and 1,254,559 vertices, exact attributes/source node IDs and geodesic lengths. 172,040 new distinct TLIDs versus v119; 453,668 total across 24 Missouri county sources; 372,463 exact source nodes, 209 components, largest 401,192 edges, 87,697.629 km source geometry (not route mileage). 124,049 distinct associated LINEARIDs, not named street identities. No conflict holds in exact source-node union. Prior I-70 mainline 2,035 and 1,325 adjacent references including 559 ramp class / 12 frontage class retained unchanged; reference-only and no legal direction, grade, access or spawn certification. No new playable credit.
+
+Official source https://www.census.gov/geographies/mapping-files/time-series/geo/tiger-line-file.2026.html and terms https://www2.census.gov/geo/pdfs/maps-data/data/tiger/tgrshp2026/TGRSHP2026_TechDoc_Ch1.pdf. U.S. Census Bureau government data; TIGER/Line® is Census Bureau registered trademark, source attribution only, no endorsement. This package contains derived road centerline data plus known public street name relations, not raw addresses or personal details. Raw source archives available using exact URLs and checksums. Terms, release page and OSM attribution returned HTTP 200. County coverage still partial; no assertion of complete Missouri or national geometry.
+
+## Canonical playable ledger — unchanged
+9,581 identified street identities with source-backed mapped-area overlap; 1,047 bundled; 6,560 bundled or source-sampled; 1,075 historically local gameplay-sampled targets and 8,506 not sampled. London 976; KC 7,672; STL 168; Columbia 149; Jefferson City 115; I-70 1; Anchorage 61; Cape Town 224; Dubai 132; Tokyo 83. Other fictional/non-georeferenced/casino rooms: not applicable. 419 to 10k, 10,419 to 20k. New playable, runtime mapped and gameplay verified all zero. Retained national county-only ledger v27 11,497,726 source LINEARIDs across 2,606 archives, 47 states+DC partial / 43 states+DC archive-complete; no new national LINEARID credit claimed, because new TLID edges may be covered by older national ROADS data.
+
+## Reproduce
+Use separately saved v118 and v119 ZIPs. V118 contains output/mo, output/regional, input-v116-missouri; V119 contains output. This package contains 12 new county data files, source manifest, exact name relationship exports, all canonical rows and London source links/geometry, comparison/hold rows and independent validation reports.
+Install Python packages pyshp==2.3.1 shapely==2.0.7 pyproj==3.7.0 osmium==4.2.0 in a disposable local environment.
+From package root (replace V118 and V119 with actual paths):
+```
+python replay/fetch_pinned.py cache
+(cd replay && python -m unittest -v test_v120.py)
+python replay/london120.py cache/london.pbf inputs/eu-london.json inputs/current-main-canonical-primary-inventory.csv replay-output inputs/london-pack-source-comparison.csv
+python replay/hold_names120.py replay-output inputs/current-main-canonical-primary-inventory.csv
+python replay/mo120.py replay/edges-pins.json cache names V118/output V118/input-v116-missouri V119/output replay-output
+python replay/validate120.py cache names replay-output --mode london
+python replay/validate120.py cache names replay-output --mode mo
+```
+Compare replay-output JSON summaries and hashes to output/ and SHA256SUMS.json. 8 focused unit tests passed; independent raw geometry and name/source-ID validation passed. This reference-only package has not been loaded into the game, and does not confer release clearance.
+
+## Actual inventory package
+Library file ID: libfile_fde3_f-a07e3f493314819191e43ab9115c6eb9_5b02d22908b48191bfdd13f99fffdb44, 17,022,265 bytes, SHA-256 2eb0628c7abc5d380c03346f52e5182f828e94516898944857667cf4651ebf39. 68 internal hashes verified. Source data and canonical CSV are retained in that offline artifact, not loaded by runtime. Repository evidence is the code and manifest summary only.
