@@ -177,3 +177,33 @@ test('retry cannot overwrite malformed storage or materialize defaults without a
  assert.deepEqual(disk.record.episodeOverrides,{don:{3:'iris'},ally:{1:'supply'}});
  assert.equal(disk.writes,1);
 });
+
+test('pending review is an isolated, deterministic receipt of explicit role edits, pins and unpins',()=>{
+ const disk=store({don:'harbor',ally:'mender',episodeOverrides:{don:{3:'float'},ally:{6:'iris'}},future:'opaque'});
+ const locker=createLoadoutSession(disk);
+ assert.deepEqual(locker.pendingChanges(),[]);
+ disk.denyWrite(true);
+ assert.equal(locker.equipEpisode('ally',9,'glyph'),false);
+ assert.equal(locker.equipEpisode('don',8,'supply'),false);
+ assert.equal(locker.clearEpisode('don',3),false);
+ assert.equal(locker.equip('ally','echo'),false);
+ assert.equal(locker.equip('don','iris'),false);
+ assert.equal(locker.equipEpisode('ally',9,'whisper'),false);
+ const expected=[
+  {role:'don',episode:null,id:'iris'},{role:'don',episode:3,id:null},{role:'don',episode:8,id:'supply'},
+  {role:'ally',episode:null,id:'echo'},{role:'ally',episode:9,id:'whisper'}
+ ];
+ const receipt=locker.pendingChanges();
+ assert.deepEqual(receipt,expected);
+ receipt[0].id='glyph';receipt.pop();
+ assert.deepEqual(locker.pendingChanges(),expected);
+ assert.equal(disk.writes,0);
+ assert.equal(locker.retrySave(),false);
+ assert.deepEqual(locker.pendingChanges(),expected);
+ disk.replace(JSON.stringify({don:'harbor',ally:'mender',episodeOverrides:{don:{3:'float',5:'glyph'},ally:{6:'future-pin'}},future:'newer'}));
+ disk.denyWrite(false);
+ assert.equal(locker.retrySave(),true);
+ assert.deepEqual(locker.pendingChanges(),[]);
+ assert.deepEqual(disk.record,{don:'iris',ally:'echo',episodeOverrides:{don:{5:'glyph',8:'supply'},ally:{6:'future-pin',9:'whisper'}},future:'newer'});
+ assert.equal(disk.writes,1);
+});

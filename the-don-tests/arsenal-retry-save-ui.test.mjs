@@ -41,7 +41,7 @@ test('briefing retry is visible only for unsaved edits and restores focus withou
   const {select,description}=f.controls;
   const retry=f.root.querySelectorAll('#utility-retry-save')[0];
   assert.ok(retry.hidden);
-  assert.equal(retry.getAttribute('aria-describedby'),'utility-description');
+  assert.equal(retry.getAttribute('aria-describedby'),'utility-description utility-retry-changes');
   retry.fire('click');assert.equal(f.writes,0);
   ui.setRole('don',1);
   f.deny(true);
@@ -194,5 +194,37 @@ test('an untouched editor follows a concurrently saved effective pin after retry
   assert.equal(f.saved.episodeOverrides.don[2],'mender');
   assert.equal(f.saved.ally,'future-ally');
   assert.equal(f.writes,2);
+ }finally{if(prior===undefined)delete globalThis.document;else globalThis.document=prior}
+});
+
+test('briefing shows which role defaults, episode pins and removals retry will save, never an uncommitted draft',()=>{
+ const f=fixture(),prior=globalThis.document;
+ globalThis.document=f.doc;
+ try{
+  f.replace(JSON.stringify({don:'harbor',ally:'mender',episodeOverrides:{don:{2:'float'}}}));
+  const ui=createArsenalUI({...f.controls,storage:f.storage,onMessage(){},onPreview(){},onClosePreview(){}});
+  const get=id=>f.root.querySelectorAll('#'+id)[0];
+  const receipt=get('utility-retry-changes'),retry=get('utility-retry-save'),{select}=f.controls;
+  assert.ok(receipt.hidden);assert.equal(receipt.textContent,'');
+  ui.setRole('don',1);f.deny(true);
+  select.value='iris';select.fire('change');
+  assert.match(receipt.textContent,/The Don · role default: Iris Compass/);
+  get('utility-plan-toggle').fire('click');get('utility-plan-edit').fire('click');
+  const chapter=get('utility-pin-episode'),choice=get('utility-pin-choice');
+  chapter.value='2';chapter.fire('change');get('utility-pin-reset').fire('click');
+  chapter.value='4';chapter.fire('change');choice.value='whisper';choice.fire('change');
+  assert.equal(receipt.hidden,false);assert.match(receipt.textContent,/Unsaved changes \(2\)/);
+  assert.match(receipt.textContent,/The Don · episode 2: use role default/);
+  assert.ok(!receipt.textContent.includes('Whisper Bead'),'draft is not pending');
+  ui.setRole('ally',1);select.value='glyph';select.fire('change');
+  assert.match(receipt.textContent,/Companion · role default: Glyph Key/);
+  assert.match(receipt.textContent,/Unsaved changes \(3\)/);
+  assert.equal(f.writes,0);
+  retry.fire('click');
+  assert.equal(receipt.hidden,false);assert.match(receipt.textContent,/Unsaved changes \(3\)/);
+  f.deny(false);retry.fire('click');
+  assert.equal(receipt.hidden,true);assert.equal(receipt.textContent,'');assert.equal(retry.hidden,true);
+  assert.deepEqual(f.saved,{don:'iris',ally:'glyph',episodeOverrides:{don:{}}});
+  assert.equal(f.writes,1);
  }finally{if(prior===undefined)delete globalThis.document;else globalThis.document=prior}
 });

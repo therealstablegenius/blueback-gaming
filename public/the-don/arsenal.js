@@ -275,7 +275,13 @@ export function createLoadoutSession(storage) {
  // Explicit retry only: no write on read-only browsing, no attempt to
  // repair a malformed record, and no need to change an equipped choice.
  const retrySave=()=>hasPending()&&persist();
- return {refresh,equip,equipEpisode,clearEpisode,hasPending,retrySave,
+ // A detached, deterministic receipt of explicit unsaved intentions. Never
+ // read storage or expose opaque future record fields to the briefing.
+ const pendingChanges=()=>roles.flatMap(role=>[
+  ...(pending.has(role)?[{role,episode:null,id:current[role]}]:[]),
+  ...[...pendingOverrides[role]].sort(([a],[b])=>a-b).map(([episode,id])=>({role,episode,id}))
+ ]);
+ return {refresh,equip,equipEpisode,clearEpisode,hasPending,retrySave,pendingChanges,
   hasOverride:(mode,episode)=>validEpisode(episode)&&Object.hasOwn(overrides[roleFor(mode)],episode),
   selection:(mode,episode)=>validEpisode(episode)?overrides[roleFor(mode)][episode]??current[roleFor(mode)]:current[roleFor(mode)],
   saved:()=>readable&&!hasPending()};

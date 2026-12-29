@@ -1,0 +1,71 @@
+THE DON — reserve scoped unsaved-loadout receipt
+December 28, 2026 (Kansas City)
+
+Parent: 0f36ffe85f0084586114ee4726df9120ed30200a (the-don-arsenal).
+Read-only production: 1c87fde006311308057cfebc6186f38cb372e8e6.
+Read-only main: 26e9d8355c2e000f3901b760a326d3f97c985150.
+Before the change, feature branch 142 commits ahead / 42 behind production,
+merge base 1eb618f910fb102f66a0f7b66dd0f7a9237a9ce1. Draft PR #266 remains
+open, draft and reported non-mergeable. Do not merge either direction.
+
+Improvement: the previous retry affordance told the player that some
+local preferences were unsaved but not which ones. The existing loadout
+session now provides a detached deterministic receipt of pending role
+defaults, per-episode pins and removals, ordered by role then episode.
+Only explicit pending intents appear. A reviewed but unsaved editor
+candidate is not a pending write. Multiple edits to the same slot
+coalesce, and a successful retry clears the exact receipt. Failed
+retry retains it. No storage reads or writes for the receipt itself;
+no new key, unlock, charge, mission, role, or external dependency.
+The briefing renders the receipt in a wrapping full-width paragraph,
+with a polite live region and Retry's accessible description referring
+to it. It is hidden when nothing is pending.
+
+Executed isolated exact-source V8 regression:
+- Parent with candidate fixtures: 34 pass / 3 fail / 1 skipped.
+  Missing pendingChanges, missing accessible description and missing
+  receipt explain the three failures.
+- Candidate: 37 pass / 0 fail / 1 skipped. Covers deterministic
+  ordering, independent role and episode intent, duplicate-slot
+  coalescing, detached-copy isolation, pending pin removal, failed
+  retry, recovered persistence, preservation of other/future record
+  fields, uncommitted draft exclusion and receipt clearing.
+  All previously passing groups retained.
+- Scoped suites: arsenal.test.mjs, arsenal-episode-loadout.test.mjs
+  (360 launch-selection combinations), arsenal-compare.test.mjs,
+  arsenal-navigation.test.mjs, arsenal-retry-save-ui.test.mjs.
+- Real application modules transformed only to remove ES module
+  imports/exports and inject their exact-source dependencies in V8.
+  Minimal strict assertion/test shim, existing non-browser DOM
+  fixture, URLSearchParams shim for link construction. One native URL
+  test group skipped on both (native URL unavailable). Asset source
+  evaluated for declared IDs only, without Three.js geometry creation.
+- New loopback-only Playwright fixture
+  the-don-tests/arsenal_retry_receipt_browser.py prepared for
+  desktop and touch-emulated mobile, not executed. Native Node,
+  installed browser, real GPU, physical phones/controllers and full
+  release gate unexecuted: workspace handshake reset, no executor.
+
+Catalog unchanged: 58 original equipment entries, 12 domains, 33
+playable vehicle operations, 20 selectable utilities, two standard
+issue and three inspection-only entries, 58 declared inspectable.
+All nine existing episodes unchanged. Zero new assets, textures,
+audio, GPU contexts, dependencies, simulation loops or vehicle physics.
+Runtime source change: arsenal.js +379, arsenal-ui.js +642,
+the-don.css +101 characters. Receipt generation is briefing event
+driven, bounded by 2 role defaults + 18 episode slots, not per frame.
+No GPU performance measurement this run.
+
+Reuse: read production render (existing MeshStandardMaterial,
+environment and character recovery seam), main shared game-input,
+and feature mobility-render PBR/common model adapters. Do not
+transplant conflicting character, environment, dialogue or aviation
+physics files. No unrelated game or payment/account/ledger change.
+
+Release guard: all six feature-branch workflow definitions and all
+24 main workflow triggers reviewed. No production deployment matches
+a push to the-don-arsenal; the Don release gate targets the distinct
+the-don-release branch. No dispatch, main push, force push, merge,
+live upload or deployment. Next: native browser receipt check,
+controller hardware and nine-episode regression, and coordinated
+realism/production integration on a separate authorized reserve path.
