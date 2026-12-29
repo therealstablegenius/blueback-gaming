@@ -247,6 +247,47 @@ test('direct horizontal drag shares the existing eight turntable detents without
  }
 });
 
+test('every preview rejects unconfirmed pointer capture without latching a drag or blocking a new gesture',()=>{
+ const h=harness();
+ const modes=['throw-set','silent','missing-set','missing-has','throw-has'];
+ for(const {id} of ARSENAL){
+  h.preview.show(id,h.trigger());
+  const r=h.renderers.at(-1),c=r.domElement,p=h.view.panel;
+  const set=c.setPointerCapture,has=c.hasPointerCapture;
+  for(const mode of modes){
+   c.setPointerCapture=set;c.hasPointerCapture=has;
+   if(mode==='throw-set')c.setPointerCapture=()=>{throw Error('Pointer no longer active')};
+   if(mode==='silent')c.setPointerCapture=()=>{};
+   if(mode==='missing-set')c.setPointerCapture=undefined;
+   if(mode==='missing-has')c.hasPointerCapture=undefined;
+   if(mode==='throw-has')c.hasPointerCapture=()=>{throw Error('Capture state unavailable')};
+   const draws=r.draws,camera=r.camera,rotation=p.dataset.rotation;
+   const note=id+' / '+mode;
+   send(c,'pointerdown',12,100);
+   // The failed press may never deliver pointerup/cancel. Even a subsequent
+   // event with that ID must not rotate or permanently occupy the turntable.
+   send(c,'pointermove',12,180);
+   assert.equal(r.draws,draws,note+' must not draw');
+   assert.equal(p.dataset.rotation,rotation,note+' must not turn');
+   assert.equal(r.camera,camera,note+' must not change the camera');
+   assert.equal(p.dataset.previewState,'ready',note);
+   c.setPointerCapture=set;c.hasPointerCapture=has;
+   assert.equal(has.call(c,12),false,note+' must not retain capture');
+   // A different fresh press can turn immediately, without a synthetic
+   // pointerup for the rejected press. Existing context/art stay intact.
+   send(c,'pointerdown',13,100);assert.equal(has.call(c,13),true,note);
+   send(c,'pointermove',13,136);
+   assert.equal(p.dataset.rotation,String((Number(rotation)+45)%360),note);
+   assert.equal(r.draws,draws+1,note);
+   send(c,'pointercancel',13,136);
+   assert.equal(has.call(c,13),false,note);
+   assert.equal(h.view.host.children[0],c,note);
+  }
+  h.view.reset.click();assert.equal(p.dataset.rotation,'0');
+  h.preview.close();
+ }
+});
+
 test('cancel, lost capture, model replacement, context loss and close terminate a drag before any further draw',()=>{
  const h=harness();
  h.preview.show('glyph',h.trigger());const r=h.renderers[0],c=r.domElement,p=h.view.panel;

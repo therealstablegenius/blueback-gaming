@@ -53,7 +53,18 @@ export function createAssetPreview({panel,host,title,turn,quality,stats,close},{
     if(!model||lost||drag||event.isPrimary===false||event.button!==0||!Number.isFinite(event.clientX)||!Number.isFinite(event.clientY))return;
     const canvas=renderer?.domElement;
     if(!canvas)return;
-    try{canvas.setPointerCapture(event.pointerId);}catch{return;}
+    // Like course motion, arm a drag only after positively acquiring capture.
+    // A rejected or interrupted press may never deliver pointerup/cancel.
+    if(typeof canvas.setPointerCapture!=='function'||typeof canvas.hasPointerCapture!=='function')return;
+    try{
+      canvas.setPointerCapture(event.pointerId);
+      if(!canvas.hasPointerCapture(event.pointerId))return;
+    }catch{
+      // A failed state check may follow successful acquisition. Release
+      // best-effort without installing a drag or depending on another event.
+      try{canvas.releasePointerCapture?.(event.pointerId);}catch{}
+      return;
+    }
     drag={canvas,id:event.pointerId,x:event.clientX,y:event.clientY,horizontal:false};
   }
   function pointerMove(event){
