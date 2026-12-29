@@ -16,19 +16,9 @@ SELECTORS = (
     "#lobby-sound", "#lobby-host", "#signin",
     '.club-nav nav a[href="/mandingo-wave-radio"]',
 )
-# Candidate is injected into the disposable page for a paired browser test only.
-# Keep the three buttons in separate tracks at widths where the full row has room.
-GRID = """
-@media (min-width: 561px) and (max-width: 1100px) {
-  .club-nav {
-    display: grid;
-    grid-template-columns: minmax(min-content, 1fr) repeat(3, max-content);
-  }
-  .club-nav nav { grid-column: 1 / -1; }
-}
-"""
+LOBBY_STYLES = ("/misfits-theatre.css", "/storefront.css", "/presented-by.css")
 
-def check(browser, url, candidate=False, fresh=False):
+def check(browser, url, missing_styles=False, fresh=False):
     rows = []
     page = None
     try:
@@ -43,9 +33,8 @@ def check(browser, url, candidate=False, fresh=False):
                     request = route.request
                     if request.method != "GET" or not request.url.startswith(url + "/"):
                         route.abort()
-                    elif candidate and request.url.split("?")[0] == url + "/lobby.css":
-                        response = route.fetch()
-                        route.fulfill(response=response, body=response.text() + GRID)
+                    elif missing_styles and request.url.split("?")[0] in {url + path for path in LOBBY_STYLES}:
+                        route.fulfill(status=404, content_type="text/plain", body="Simulated old preview response")
                     else:
                         route.continue_()
 
@@ -57,7 +46,7 @@ def check(browser, url, candidate=False, fresh=False):
                 """)
                 page.goto(url + "/")
             page.set_viewport_size({"width": width, "height": height})
-            row = {"width": width, "height": height, "candidate": candidate, "fresh": fresh, "issues": []}
+            row = {"width": width, "height": height, "missing_styles": missing_styles, "fresh": fresh, "issues": []}
             row["layout"] = page.evaluate("""selectors => {
                 const item = selector => {
                     const el = document.querySelector(selector), r = el.getBoundingClientRect();
@@ -95,8 +84,15 @@ with subprocess.Popen(["node", "--input-type=module", "-e", audio.SERVER], cwd=R
         with sync_playwright() as pw:
             browser = pw.chromium.launch()
             try:
-                all_rows = [row for candidate in (False, True) for fresh in (False, True)
-                            for row in check(browser, url, candidate, fresh)]
+                context = browser.new_context()
+                try:
+                    for path in LOBBY_STYLES:
+                        response = context.request.get(url + path)
+                        assert response.ok and "text/css" in response.headers.get("content-type", ""), path
+                finally:
+                    context.close()
+                all_rows = [row for missing_styles in (True, False) for fresh in (False, True)
+                            for row in check(browser, url, missing_styles, fresh)]
             finally:
                 browser.close()
     finally:
@@ -104,7 +100,12 @@ with subprocess.Popen(["node", "--input-type=module", "-e", audio.SERVER], cwd=R
 out = ROOT / "casino-lobby-touch-evidence"
 out.mkdir(exist_ok=True)
 (out / "results.json").write_text(json.dumps(all_rows, indent=2))
+baseline = [r for r in all_rows if r["missing_styles"]]
+fixed = [r for r in all_rows if not r["missing_styles"]]
+assert any(r["issues"] and r["width"] == 821 and not r["fresh"] for r in baseline), "Baseline must reproduce at 821px"
+assert not any(r["issues"] for r in fixed), "Touch targets still blocked with preview assets present"
+assert all(r["layout"]["scrollWidth"] <= r["width"] + 1 for r in fixed), "Lobby still overflows the viewport"
 print("LOBBY_TOUCH_SUMMARY", json.dumps({
-    "rows": len(all_rows), "baseline_failures": sum(bool(r["issues"]) for r in all_rows if not r["candidate"]),
-    "candidate_failures": sum(bool(r["issues"]) for r in all_rows if r["candidate"]),
+    "rows": len(all_rows), "baseline_failures": sum(bool(r["issues"]) for r in baseline),
+    "fixed_failures": sum(bool(r["issues"]) for r in fixed),
 }))
