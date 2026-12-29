@@ -17,7 +17,7 @@ try{
   await page.goto(origin+'/simulation-lab/');await page.getByRole('link',{name:/Forklift academy/}).click();await page.waitForFunction(()=>window.draws>0&&document.querySelector('#graphics')?.textContent==='3D workspace ready');
   assert.equal(await page.locator('input[type=radio],[data-answer]').count(),0);assert(await page.locator('canvas').isVisible());
   const press=async loc=>mobile?loc.tap():loc.press('Enter');
-  const exportRun=async()=>{const [d]=await Promise.all([page.waitForEvent('download'),press(page.locator('#export'))]);const body=JSON.parse(await readFile(await d.path(),'utf8'));assert(body.trainingOnly);assert.equal(body.lab,'forklift');assert.equal(body.ledger,null);assert.equal(body.paper,null);return body.run};
+  const exportRun=async()=>{const [d]=await Promise.all([page.waitForEvent('download'),press(page.locator('#export'))]);const body=JSON.parse(await readFile(await d.path(),'utf8'));assert(body.trainingOnly);assert.equal(body.lab,'forklift');assert.equal(body.ledger,undefined);assert.equal(body.paper,null);return body.run};
   const progress=()=>page.locator('#progress').evaluate(el=>Number(el.value));
   const move=async(dir,n)=>{for(let i=0;i<n;i++)await press(page.locator('[data-move="'+dir+'"]'))};
   const moveAxis=async(axis,target)=>{for(let i=0;i<10;i++){const r=await exportRun(),d=target-r.objects.vehicle[axis];if(Math.abs(d)<=.45)return r;const dir=axis==='x'?(d>0?'right':'left'):(d>0?'south':'north');await move(dir,Math.max(1,Math.min(24,Math.round(Math.abs(d)/.54))));}throw Error('Movement did not converge '+axis+' '+target)};
