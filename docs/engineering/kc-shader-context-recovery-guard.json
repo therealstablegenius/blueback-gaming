@@ -1,0 +1,102 @@
+{
+  "base": "80ff21f224307468c5bf7c48474710b1d4e6b1bf",
+  "variant": "reserve-context-guard",
+  "method": "controlled real context loss inside getProgramInfoLog, native return, exact assembled candidate plus test-only unique shader mesh",
+  "profiles": [
+    {
+      "name": "desktop",
+      "pageErrors": [],
+      "localAssetFailures": [],
+      "stage": "complete",
+      "tileSuccess": 25,
+      "blockedExternal": 72,
+      "boot": {
+        "frame": 10,
+        "calls": 46,
+        "pose": [
+          -653.8234531856862,
+          1728.3207492539493
+        ],
+        "mode": "orbit"
+      },
+      "armed": true,
+      "loss": {
+        "lost": 1,
+        "restored": 0,
+        "triggered": 1,
+        "nativeNull": true,
+        "contextLostAtReturn": true,
+        "frame": 13
+      },
+      "afterRestore": {
+        "lost": 1,
+        "restored": 1,
+        "triggered": 1,
+        "nativeNull": true,
+        "contextLostAtReturn": true,
+        "frame": 3,
+        "calls": 91
+      },
+      "resumed": true,
+      "after": {
+        "frame": 6,
+        "calls": 117,
+        "pose": [
+          -653.8234531856862,
+          1728.3207492539493
+        ],
+        "mode": "orbit",
+        "lost": false
+      },
+      "postRecoveryMovement": true
+    },
+    {
+      "name": "mobile",
+      "pageErrors": [],
+      "localAssetFailures": [],
+      "stage": "complete",
+      "tileSuccess": 25,
+      "blockedExternal": 75,
+      "boot": {
+        "frame": 9,
+        "calls": 39,
+        "pose": [
+          -653.8234531856862,
+          1728.3207492539493
+        ],
+        "mode": "orbit"
+      },
+      "armed": true,
+      "loss": {
+        "lost": 1,
+        "restored": 0,
+        "triggered": 1,
+        "nativeNull": true,
+        "contextLostAtReturn": true,
+        "frame": 12
+      },
+      "afterRestore": {
+        "lost": 1,
+        "restored": 1,
+        "triggered": 1,
+        "nativeNull": true,
+        "contextLostAtReturn": true,
+        "frame": 3,
+        "calls": 70
+      },
+      "resumed": true,
+      "after": {
+        "frame": 6,
+        "calls": 75,
+        "pose": [
+          -653.8234531856862,
+          1728.3207492539493
+        ],
+        "mode": "orbit",
+        "lost": false
+      },
+      "postRecoveryMovement": true
+    }
+  ],
+  "chromium": "158.0.8127.0"
+}

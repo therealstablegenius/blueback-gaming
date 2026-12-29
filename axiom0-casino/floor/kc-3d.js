@@ -1129,6 +1129,8 @@ function drawRadar(x, z, yaw) {
 }
 let last = performance.now(), hud = 0, ambDt = 0, ambFlip = false;
 function frame(now) {
+  // Preserve the loop and pose while WebGL is lost; Three owns context restoration.
+  if (renderer.getContext().isContextLost()) { last = now; clearInput(); requestAnimationFrame(frame); return; }
   if ($('howidian-charter').open || $('officer-panel')?.open || $('member-record-drawer')?.open || $('public-safety').open || $('city-news').open || Inside.active || $('civic-map').open || Dock.active) { hall.suspend(); worldMap.suspend(); aeroHud(true); last = now; clearInput(); requestAnimationFrame(frame); return; } // inside a building: the city waits
   const dt = Math.min(0.05, (now - last) / 1000); last = now;
   let ridden = null; const f = (pressed('KeyW') || pressed('ArrowUp') ? 1 : 0) - (pressed('KeyS') || pressed('ArrowDown') ? 1 : 0), s = (pressed('KeyD') || pressed('ArrowRight') ? 1 : 0) - (pressed('KeyA') || pressed('ArrowLeft') ? 1 : 0), fast = pressed('ShiftLeft') || pressed('ShiftRight'), sn = Math.sin(cam.yaw), cs = Math.cos(cam.yaw);
@@ -1254,7 +1256,15 @@ function frame(now) {
   if (camera.aspect !== innerWidth / innerHeight || renderer.domElement.width !== Math.floor(innerWidth * renderer.getPixelRatio())) { camera.aspect = innerWidth / innerHeight; camera.updateProjectionMatrix(); renderer.setSize(innerWidth, innerHeight, false); }
   real.update(dt, x, z);
   aeroHud();
-  if (!window.KC3D.hold) renderer.render(scene, camera);
+  if (!window.KC3D.hold) {
+    try { renderer.render(scene, camera); }
+    catch (error) {
+      // Context loss can occur inside Three's shader-info query after the frame's
+      // initial check. Retry only real context loss; unrelated exceptions remain visible.
+      if (!renderer.getContext().isContextLost()) throw error;
+      last = now; clearInput(); requestAnimationFrame(frame); return;
+    }
+  }
   window.__kcLive = true; // boot watchdog (kc-3d.html): the city has rendered a frame
   requestAnimationFrame(frame);
 }

@@ -1,0 +1,104 @@
+{
+  "candidate": "80ff21f224307468c5bf7c48474710b1d4e6b1bf",
+  "variant": "baseline",
+  "method": "controlled real context loss inside getProgramInfoLog, native return, exact assembled candidate plus test-only unique shader mesh",
+  "profiles": [
+    {
+      "name": "desktop",
+      "pageErrors": [
+        "TypeError: Cannot read properties of null (reading 'trim')\n    at onFirstUse (/casino-floor/three.module.js:20324:54)\n    at WebGLProgram.getUniforms (/casino-floor/three.module.js:20419:4)\n    at setProgram (/casino-floor/three.module.js:30825:31)\n    at WebGLRenderer.renderBufferDirect (/casino-floor/three.module.js:29615:20)\n    at renderObject (/casino-floor/three.module.js:30492:11)\n    at renderObjects (/casino-floor/three.module.js:30461:6)\n    at renderScene (/casino-floor/three.module.js:30310:36)\n    at WebGLRenderer.render (/casino-floor/three.module.js:30128:5)\n    at frame (/casino-floor/kc-3d.js?build=8049eb24:1257:35)"
+      ],
+      "localAssetFailures": [],
+      "stage": "complete",
+      "tileSuccess": 25,
+      "blockedExternal": 70,
+      "boot": {
+        "frame": 10,
+        "calls": 50,
+        "pose": [
+          -653.8234531856862,
+          1728.3207492539493
+        ],
+        "mode": "orbit"
+      },
+      "armed": true,
+      "loss": {
+        "lost": 1,
+        "restored": 0,
+        "triggered": 1,
+        "nativeNull": true,
+        "contextLostAtReturn": true,
+        "frame": 13
+      },
+      "afterRestore": {
+        "lost": 1,
+        "restored": 1,
+        "triggered": 1,
+        "nativeNull": true,
+        "contextLostAtReturn": true,
+        "frame": 0,
+        "calls": 0
+      },
+      "resumed": false,
+      "after": {
+        "frame": 0,
+        "calls": 0,
+        "pose": [
+          -653.8234531856862,
+          1728.3207492539493
+        ],
+        "mode": "orbit",
+        "lost": false
+      }
+    },
+    {
+      "name": "mobile",
+      "pageErrors": [
+        "TypeError: Cannot read properties of null (reading 'trim')\n    at onFirstUse (/casino-floor/three.module.js:20324:54)\n    at WebGLProgram.getUniforms (/casino-floor/three.module.js:20419:4)\n    at setProgram (/casino-floor/three.module.js:30825:31)\n    at WebGLRenderer.renderBufferDirect (/casino-floor/three.module.js:29615:20)\n    at renderObject (/casino-floor/three.module.js:30492:11)\n    at renderObjects (/casino-floor/three.module.js:30461:6)\n    at renderScene (/casino-floor/three.module.js:30310:36)\n    at WebGLRenderer.render (/casino-floor/three.module.js:30128:5)\n    at frame (/casino-floor/kc-3d.js?build=8049eb24:1257:35)"
+      ],
+      "localAssetFailures": [],
+      "stage": "complete",
+      "tileSuccess": 25,
+      "blockedExternal": 81,
+      "boot": {
+        "frame": 8,
+        "calls": 44,
+        "pose": [
+          -653.8234531856862,
+          1728.3207492539493
+        ],
+        "mode": "orbit"
+      },
+      "armed": true,
+      "loss": {
+        "lost": 1,
+        "restored": 0,
+        "triggered": 1,
+        "nativeNull": true,
+        "contextLostAtReturn": true,
+        "frame": 11
+      },
+      "afterRestore": {
+        "lost": 1,
+        "restored": 1,
+        "triggered": 1,
+        "nativeNull": true,
+        "contextLostAtReturn": true,
+        "frame": 0,
+        "calls": 0
+      },
+      "resumed": false,
+      "after": {
+        "frame": 0,
+        "calls": 0,
+        "pose": [
+          -653.8234531856862,
+          1728.3207492539493
+        ],
+        "mode": "orbit",
+        "lost": false
+      }
+    }
+  ],
+  "chromium": "158.0.8127.0"
+}
