@@ -115,7 +115,7 @@ def build(meta):
                 except (ValueError,TypeError,AttributeError,KeyError):mark(st,gid,'nonpolygon_or_bounds');continue
                 if not same_topology(a,b):mark(st,gid,'source_topology_mismatch',source_parts=len(a),output_parts=len(b),source_vertices=sum(len(r) for q in a for r in q),output_vertices=sum(len(r) for q in b for r in q));continue
                 geom=shape(f['geometry'])
-                if geom.is_empty or not geom.is_valid:mark(st,gid,'invalid_polygon',why=explain_validity(geom));continue
+                if geom.is_empty or not geom.is_valid:mark(st,gid,'invalid_polygon',validity=explain_validity(geom));continue
                 if st not in handles:
                     dest=out/(layer.lower()+'-'+st+'.geojsonl.gz');targets[st]=dest
                     fp=dest.open('wb');handles[st]=(fp,gzip.GzipFile(filename='',mode='wb',fileobj=fp,mtime=0))
@@ -137,7 +137,10 @@ for layer,stem,cap in [('COUNTY','tl_2026_us_county',120_000_000),('STATE','tl_2
     m=fetch(layer,stem,cap);fetches.append(m);print('ADMIN_FETCH '+json.dumps(m),flush=True)
     if m['status']=='zip-ok':
         try:result=build(m);layers.append(result);print('ADMIN_LAYER '+json.dumps({k:v for k,v in result.items() if k not in ('states','held')}),flush=True)
-        except Exception as e:print('ADMIN_HOLD '+layer+' '+str(e),flush=True)
+        except Exception as e:
+            (out/(layer.lower()+'-raw.ogr.geojsonl')).unlink(missing_ok=True)
+            for f in out.glob(layer.lower()+'-*.geojsonl.gz'): f.unlink(missing_ok=True)
+            print('ADMIN_HOLD '+layer+' '+str(e),flush=True)
 # Retest only previously missing 2026 road archives, not all counties. If accessible,
 # checksum-pin raw ZIP only, do not count geometry or update mixed-vintage ledger until independent line replay.
 for county in ('13303','32005','40067'):
