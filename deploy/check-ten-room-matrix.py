@@ -1,5 +1,5 @@
 """Ten base rooms, actual Chromium/loopback DEMO only. No production calls or real funds."""
-import json, pathlib, subprocess, re, traceback
+import json, pathlib, subprocess, re, traceback, os
 from urllib.parse import urlsplit
 from playwright.sync_api import sync_playwright, expect
 SERVER="""import {localServer,openStore} from './local.mjs';import {MachineCore} from './src/machine.ts';const server=localServer(new MachineCore(openStore(':memory:')),{assetsDir:'dist-casino'});server.listen(0,'127.0.0.1',()=>console.log('http://127.0.0.1:'+server.address().port));"""
@@ -25,6 +25,9 @@ def context(browser,origin,mobile):
     page=c.new_page(); page.set_default_timeout(10000)
     errors=[]; external=[]
     page.on('pageerror',lambda e:errors.append(str(e)))
+    requests=[]
+    page.on('request',lambda r:requests.append([r.method,urlsplit(r.url).path]) if r.url.startswith(origin+'/') and r.method=='POST' else None)
+    page._qa_requests=requests
     def route(r):
         if r.request.url.startswith(origin+'/'): r.continue_()
         else: external.append(urlsplit(r.request.url).hostname); r.abort()
@@ -34,6 +37,10 @@ def response_match(r, suffix):
     return r.request.method=='POST' and urlsplit(r.url).path.endswith(suffix)
 def open_room(page,origin,game,mobile,solo=True):
     page.goto(origin+'/room?game='+game,wait_until='domcontentloaded')
+    selector='#solo-table' if solo else '#create-table'
+    # Wait for actual room handler and initial session response before the first tap.
+    page.wait_for_function("(sel)=>typeof document.querySelector(sel)?.onclick==='function' && document.querySelector('#setup-message')?.textContent!=='Play instantly — no account needed.'",arg=selector,timeout=15000)
+    print('ROOM_PHASE',game,mobile,'create',flush=True)
     with page.expect_response(lambda r: response_match(r,'/rooms')) as got:
         activate(page.locator('#solo-table' if solo else '#create-table'),mobile)
     res=got.value
@@ -75,6 +82,7 @@ def room_case(browser,origin,game,mobile):
         button,kind=action_button(page,game,mobile)
         activate(button,mobile,trial=True)
         # Actual accepted action against temporary SQLite memory store, not a fixture reply.
+        print('ROOM_PHASE',game,mobile,'action',kind,flush=True)
         with page.expect_response(lambda r:response_match(r,'/action')) as got:
             activate(button,mobile)
         res=got.value; assert res.ok,(res.status,res.text()[:180])
@@ -87,6 +95,10 @@ def room_case(browser,origin,game,mobile):
         assert 'id='+prev['id'] in page.url
         assert not errors,errors
         return {'game':game,'mobile':mobile,'action':kind,'before_version':prev['version'],'after_version':next_['version'],'reload_same_room':True,'external_requests_blocked':sorted(set(external))}
+    except Exception:
+        print('ROOM_DIAGNOSTIC',json.dumps({'game':game,'mobile':mobile,'trace':traceback.format_exc(),'posts':page._qa_requests,'status':page.locator('#table-status').text_content(),'message':page.locator('#setup-message').text_content(),'errors':errors}),flush=True)
+        page.screenshot(path=str(OUT/(game+'-held.png')))
+        raise
     finally:c.close()
 def loss_retry(browser,origin):
     c,page,errors,external=context(browser,origin,False)
@@ -118,10 +130,13 @@ def multiplayer(browser,origin):
     try:
         room=open_room(p,origin,'poker',False,False)
         k.goto(origin+'/room?id='+room['id'],wait_until='domcontentloaded')
+        k.wait_for_function("typeof document.querySelector('#join-table')?.onclick==='function' && !document.querySelector('#join-table').hidden && document.querySelector('#setup-message').textContent!=='Play instantly — no account needed.'",timeout=15000)
+        print('ROOM_PHASE','multiplayer','join',flush=True)
         with k.expect_response(lambda r:response_match(r,'/join')) as got:k.locator('#join-table').tap()
         assert got.value.ok
         expect(k.locator('#room-play')).to_be_visible();expect(p.locator('#table-status')).to_have_text('TWO PLAYERS CONNECTED',timeout=15000)
         for page,mobile in [(p,False),(k,True)]:
+            print('ROOM_PHASE','multiplayer','poker action',mobile,flush=True)
             button,_=action_button(page,'poker',mobile)
             with page.expect_response(lambda r:response_match(r,'/action')) as got:activate(button,mobile)
             assert got.value.ok
@@ -129,6 +144,10 @@ def multiplayer(browser,origin):
         expect(p.locator('#table-status')).to_have_text('SESSION COMPLETE',timeout=15000)
         assert not errors and not other,(errors,other)
         return {'two_contexts':True,'two_actions':True,'reconnect_same_room_complete':True}
+    except Exception:
+        print('ROOM_DIAGNOSTIC',json.dumps({'game':'multiplayer','trace':traceback.format_exc(),'host_posts':p._qa_requests,'guest_posts':k._qa_requests,'host_status':p.locator('#table-status').text_content(),'guest_status':k.locator('#table-status').text_content(),'host_errors':errors,'guest_errors':other}),flush=True)
+        p.screenshot(path=str(OUT/'multiplayer-host-held.png'));k.screenshot(path=str(OUT/'multiplayer-guest-held.png'))
+        raise
     finally:c.close();d.close()
 if __name__=='__main__':
     report={'cases':[],'failures':[]}
@@ -142,11 +161,13 @@ if __name__=='__main__':
                 try:
                     for mobile in [False,True]:
                         for game in GAMES:
+                            if os.getenv('ROOM_MATRIX_HELD_ONLY')=='1' and (not mobile or game not in ('solitaire','blackjack')):continue
                             try:
                                 result=room_case(browser,origin,game,mobile);report['cases'].append(result);print('ROOM_CASE',json.dumps(result),flush=True)
                             except Exception as e:
                                 result={'case':game,'mobile':mobile,'error':str(e)};report['failures'].append(result);print('ROOM_FAILURE',json.dumps(result),flush=True)
                     for name,fn in [('same_key_after_lost_committed_response',loss_retry),('two_player_reconnect',multiplayer)]:
+                        if os.getenv('ROOM_MATRIX_HELD_ONLY')=='1' and name!='two_player_reconnect':continue
                         try:report[name]=fn(browser,origin);print('ROOM_EXTRA',name,json.dumps(report[name]),flush=True)
                         except Exception as e:report['failures'].append({'case':name,'error':str(e)});print('ROOM_FAILURE',name,str(e),flush=True)
                 finally:browser.close()
