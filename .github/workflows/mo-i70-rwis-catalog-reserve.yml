@@ -1,0 +1,32 @@
+name: Missouri I-70 RWIS static archive catalog reserve QA
+on:
+  pull_request:
+    branches: [main]
+    paths:
+      - '.github/workflows/mo-i70-rwis-catalog-reserve.yml'
+      - 'deploy/experiments/mo-i70-rwis-catalog*.mjs'
+      - 'docs/mobility/mo-i70-rwis-catalog-2026-12-29.md'
+      - 'docs/mobility/evidence/mo-i70-rwis-catalog-20261229/**'
+permissions:
+  contents: read
+jobs:
+  fixtures:
+    if: github.head_ref == 'reserve/mo-i70-rwis-catalog-20261229'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: ${{ github.event.pull_request.head.sha }}
+          persist-credentials: false
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 24
+      - name: UTC native catalog fixture checks
+        env:
+          TZ: UTC
+        run: node --test deploy/experiments/mo-i70-rwis-catalog.test.mjs
+      - name: Chicago native catalog fixture checks
+        env:
+          TZ: America/Chicago
+        run: node --test deploy/experiments/mo-i70-rwis-catalog.test.mjs
