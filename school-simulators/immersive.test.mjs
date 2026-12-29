@@ -12,7 +12,7 @@ for(const [id,spec] of Object.entries(LABS))test('Physical workflow '+id,()=>{
  assert(validateSpec(spec));const r=createRun(spec);assert.equal(completeGoal(r,spec).ok,false);
  for(const g of spec.goals){r.selected=g.object;
  if(g.kind==='drive'||g.kind==='place'){const o=r.objects[g.object],t=r.objects[g.target];if(Math.hypot(o.x-t.x,o.z-t.z,o.y-t.y)>(g.radius||1.5))assert(!completeGoal(r,spec).ok);
- if(g.kind==='place')assert(moveTo(r,o.id,t.x,t.z,spec).ok);
+ if(g.kind==='place'){if(t.support)assert(moveObject(r,o.id,'up',t.support.top,spec).ok);assert(moveTo(r,o.id,t.x,t.z,spec).ok);}
  else{const tries=[['left','right','x'],['north','south','z'],['down','up','y']];for(let [minus,plus,k] of tries){let d=t[k]-o[k];if(Math.abs(d)>.001){let res=moveObject(r,o.id,d<0?minus:plus,Math.abs(d),spec);if(!res.ok){o.x=t.x;o.z=t.z;o.y=t.y;break;}}} }
  }
  for(let i=0;i<(g.count||1);i++)assert(completeGoal(r,spec,{ok:true}).ok,id+' '+g.description);
@@ -29,3 +29,32 @@ test('helicopter lifts, turns, translates and lands',()=>{let s=createVehicle('h
 test('fixed wing responds to pitch and bank',()=>{let s=createVehicle('aircraft'),start=s.y;for(let i=0;i<120;i++)stepVehicle('aircraft',s,{pitch:.8,roll:.5,power:.2},.02);assert(s.y>start&&s.yaw>0&&Math.hypot(s.x,s.z)>20);});
 
 test('blocked obstacle contact and incorrect physical placements do not award credit',()=>{const spec=LABS.yard,r=createRun(spec);r.selected='vehicle';const v=r.objects.vehicle,c=r.objects.cone1;v.x=c.x-2;v.z=c.z;assert.equal(moveObject(r,'vehicle','right',2,spec).ok,false);assert.equal(r.collisions,1);assert.equal(completeGoal(r,spec).ok,false);assert.equal(r.step,0);});
+
+test('Evidence workshop: low motion and edge overhang cannot earn credit; contact is dimensionally aligned',()=>{
+ const spec=LABS.metacognition,r=createRun(spec),o=r.objects.observation,t=r.objects.evidence;r.selected=o.id;
+ assert(!moveTo(r,o.id,t.x,t.z,spec).ok);
+ assert.equal(r.step,0);assert(!completeGoal(r,spec).ok);
+ // Lift, then stop just outside a fully-supported footprint.
+ assert(moveObject(r,o.id,'up',.54,spec).ok);
+ assert(moveTo(r,o.id,t.x+.9,t.z,spec).ok);assert(!completeGoal(r,spec).ok);
+ assert(moveTo(r,o.id,t.x+.65,t.z,spec).ok);
+ assert(moveObject(r,o.id,'leftTurn',Math.PI/4,spec).ok);
+ assert(!completeGoal(r,spec).ok,'rotated corner overhang is not fully supported');
+ assert(moveTo(r,o.id,t.x+.3,t.z,spec).ok);
+ assert(moveObject(r,o.id,'up',.54,spec).ok);
+ assert(!completeGoal(r,spec).ok,'airborne block cannot earn placement');
+ assert(moveObject(r,o.id,'down',1,spec).ok);
+ assert.equal(o.y,t.support.top);
+ const x=o.x;assert(completeGoal(r,spec).ok);
+ assert.equal(o.x,x);assert.equal(o.y,t.support.top);assert.equal(o.placed,true);assert.equal(r.step,1);
+ assert(!moveObject(r,o.id,'up',.54,spec).ok);
+});
+test('Evidence workshop rejects low swept board crossing and leaves other workshops unchanged',()=>{
+ const spec=LABS.metacognition,r=createRun(spec),o=r.objects.observation,t=r.objects.evidence;
+ assert(moveTo(r,o.id,t.x,t.z+4,spec).ok);const initial={x:o.x,z:o.z};
+ assert(!moveObject(r,o.id,'north',8,spec).ok);assert.deepEqual({x:o.x,z:o.z},initial);
+ assert(moveObject(r,o.id,'up',.54,spec).ok);assert(moveObject(r,o.id,'north',8,spec).ok);
+ const other=LABS.metacognition_ops,q=createRun(other),g=other.goals[0];q.selected=g.object;const dst=q.objects[g.target];
+ assert(moveTo(q,g.object,dst.x,dst.z,other).ok);assert(completeGoal(q,other).ok);
+ assert.equal(q.objects[g.object].y,dst.y+.35);
+});
