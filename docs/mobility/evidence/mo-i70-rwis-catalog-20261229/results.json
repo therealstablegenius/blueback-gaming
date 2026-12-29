@@ -1,0 +1,138 @@
+{
+  "date": "2026-12-29",
+  "base": "0de1b22e08a82f660b7c8807d7bea73c56a80009",
+  "method": "Exact source V8 callbacks with assertion adapter; no observed weather data.",
+  "passed": 24,
+  "failed": [],
+  "count": 691,
+  "actual": {
+    "status": "ARCHIVE_ONLY",
+    "reason": "all-fixed-catalog-ends-historical",
+    "sourceClass": "STATIC_ARCHIVE_METADATA",
+    "observationCount": 0,
+    "productionEligible": false,
+    "automatedPollingAllowed": false,
+    "gameplayAuthority": false,
+    "roadCondition": null,
+    "reviewedOn": "2026-12-29",
+    "asOf": "2026-12-29",
+    "stationCount": 12,
+    "historicalStations": 12,
+    "recentArchiveMetadataStations": 0,
+    "latestArchiveDate": "2024-10-29",
+    "latestArchiveCalendarAgeDays": 791,
+    "catalogAgeDays": 0
+  },
+  "mutations": [
+    {
+      "label": "expiry",
+      "changed": true,
+      "rejected": [
+        "catalog review expiry has inclusive seven-calendar-day boundary",
+        "a previously recent archive end never gets refreshed by reviewing old rows"
+      ]
+    },
+    {
+      "label": "widen-date",
+      "changed": true,
+      "rejected": [
+        "synthetic archive recency boundary is inclusive yesterday, excludes day before"
+      ]
+    },
+    {
+      "label": "source mismatch",
+      "changed": true,
+      "rejected": [
+        "wrong source, network, schema and catalog URL fail closed"
+      ]
+    },
+    {
+      "label": "duplicate scope",
+      "changed": true,
+      "rejected": [
+        "duplicate and case-variant station identifiers fail closed"
+      ]
+    },
+    {
+      "label": "production eligibility",
+      "changed": true,
+      "rejected": [
+        "actual dated public archive metadata: all 12 historical, 791 calendar days, zero observations",
+        "missing station is not a valid zero result",
+        "out-of-scope and additional stations are rejected, not sampled",
+        "duplicate and case-variant station identifiers fail closed",
+        "wrong source, network, schema and catalog URL fail closed",
+        "raw sensor values or coordinates forbidden in metadata records",
+        "unexpected top-level payload cannot impersonate a reviewed catalog",
+        "null, arrays, missing metadata and invalid prototypes are rejected",
+        "unknown or if-present archive end is not active evidence",
+        "invalid, normalized or unpadded calendar dates rejected",
+        "invalid or future catalog review time fails closed",
+        "reversed begin/end or archive end after catalog review fails closed",
+        "row with missing field or malformed type rejected",
+        "catalog review expiry has inclusive seven-calendar-day boundary",
+        "synthetic today-end catalog prompts manual review only; no live claim",
+        "synthetic archive recency boundary is inclusive yesterday, excludes day before",
+        "all hypothetical recent rows still cannot become observations",
+        "a previously recent archive end never gets refreshed by reviewing old rows",
+        "date-only arithmetic handles leap day, year rollover and DST independently of local time",
+        "every station can individually become recent only for manual re-review; no substitution",
+        "all expected stations reject invalid fake relabeled source date"
+      ]
+    },
+    {
+      "label": "poll flag",
+      "changed": true,
+      "rejected": [
+        "actual dated public archive metadata: all 12 historical, 791 calendar days, zero observations",
+        "missing station is not a valid zero result",
+        "out-of-scope and additional stations are rejected, not sampled",
+        "duplicate and case-variant station identifiers fail closed",
+        "wrong source, network, schema and catalog URL fail closed",
+        "raw sensor values or coordinates forbidden in metadata records",
+        "unexpected top-level payload cannot impersonate a reviewed catalog",
+        "null, arrays, missing metadata and invalid prototypes are rejected",
+        "unknown or if-present archive end is not active evidence",
+        "invalid, normalized or unpadded calendar dates rejected",
+        "invalid or future catalog review time fails closed",
+        "reversed begin/end or archive end after catalog review fails closed",
+        "row with missing field or malformed type rejected",
+        "catalog review expiry has inclusive seven-calendar-day boundary",
+        "synthetic today-end catalog prompts manual review only; no live claim",
+        "synthetic archive recency boundary is inclusive yesterday, excludes day before",
+        "all hypothetical recent rows still cannot become observations",
+        "a previously recent archive end never gets refreshed by reviewing old rows",
+        "date-only arithmetic handles leap day, year rollover and DST independently of local time",
+        "every station can individually become recent only for manual re-review; no substitution",
+        "all expected stations reject invalid fake relabeled source date"
+      ]
+    },
+    {
+      "label": "future archive",
+      "changed": true,
+      "rejected": [
+        "reversed begin/end or archive end after catalog review fails closed",
+        "all expected stations reject invalid fake relabeled source date"
+      ]
+    },
+    {
+      "label": "extra key bypass",
+      "changed": true,
+      "rejected": [
+        "raw sensor values or coordinates forbidden in metadata records",
+        "unexpected top-level payload cannot impersonate a reviewed catalog"
+      ]
+    },
+    {
+      "label": "calendar strict",
+      "changed": true,
+      "rejected": [
+        "invalid, normalized or unpadded calendar dates rejected",
+        "invalid or future catalog review time fails closed"
+      ]
+    }
+  ],
+  "actualProviderRequests": 0,
+  "nativeNode": "pending",
+  "deployment": false
+}
