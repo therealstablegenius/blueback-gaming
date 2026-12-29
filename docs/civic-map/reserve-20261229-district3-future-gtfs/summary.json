@@ -1,0 +1,33 @@
+{
+  "as_of": "2026-12-29",
+  "availability": "published FUTURE schedule 2027-01-03 to 2027-04-03; not current service on 2026-12-29 and not live telemetry, route or accessibility verification",
+  "district3_scheduled_route_ids": 18,
+  "district3_scheduled_stop_refs": 687,
+  "district3_stops": 687,
+  "district_sha256": "1296284808496dff79365ebc006a41829148aea9c79480635a77199b9588af1c",
+  "feed": {
+    "feed_end_date": "20270403",
+    "feed_lang": "en",
+    "feed_publisher_name": "Kansas City Area Transportation Authority",
+    "feed_publisher_url": "http://www.kcata.org",
+    "feed_start_date": "20270103",
+    "feed_version": "Jan2027_20261221"
+  },
+  "feed_bytes": 1654576,
+  "feed_sha256": "4420dd93cec3ecc63f1604f435472b584df084f02a346c54ca48946ebd604299",
+  "new_integrated_map_stops": 0,
+  "new_integrated_resources": 0,
+  "prior_tour_stops": 58,
+  "source": "https://ridekc.org/static-gtfs",
+  "source_calendar_services": 3,
+  "source_crs": "EPSG:4326",
+  "source_routes": 31,
+  "source_stop_time_rows": 169275,
+  "source_stops": 2249,
+  "source_trips": 3920,
+  "terms": "https://ridekc.org/open-data/",
+  "timezone": "America/Chicago",
+  "within_100m": 16,
+  "within_250m": 36,
+  "within_500m": 54
+}

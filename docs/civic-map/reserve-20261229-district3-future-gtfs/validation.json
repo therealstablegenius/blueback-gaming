@@ -1,0 +1,9 @@
+{
+  "source_stop_ids": 2249,
+  "district_stop_ids": 687,
+  "route_service_reconciled": 687,
+  "distinct_route_ids": 18,
+  "geodesic_nearest_reconciled": 58,
+  "status": "PASS",
+  "integration_credit": 0
+}
