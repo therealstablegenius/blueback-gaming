@@ -1,0 +1,86 @@
+name: Civic viewport matrix paired current-main evidence
+on:
+  pull_request:
+    branches: [main]
+    paths:
+      - '.github/workflows/civic-viewport-matrix.yml'
+      - 'deploy/check-civic-viewport-matrix.mjs'
+      - 'docs/civic-map/viewport-matrix-fixtures/**'
+permissions:
+  contents: read
+jobs:
+  diagnostic:
+    if: github.head_ref == 'reserve/civic-viewport-matrix-20261229-1317'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 40
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: ${{ github.event.pull_request.head.sha }}
+          fetch-depth: 2
+          persist-credentials: false
+      - name: Exact current-main parent and read-only fixture scope
+        run: |
+          test "$(git rev-parse HEAD^)" = 2d167919707197df80b547dc2fb7d3bb19e955af
+          git diff --name-only HEAD^ HEAD | tee /tmp/changes
+          test -z "$(grep -Ev '^(deploy/check-civic-viewport-matrix\.mjs|docs/civic-map/viewport-matrix-fixtures/.*|\.github/workflows/civic-viewport-matrix\.yml)$' /tmp/changes)"
+          test "$(git hash-object axiom0-casino/floor/kc-3d.js)" = 973d1b9ade07ca7ac3d734d11266f707971addb9
+          test "$(git hash-object axiom0-casino/floor/kc-3d.css)" = 5890cff4342ef5fdf38a445743a0a47638c98702
+          test "$(git hash-object axiom0-casino/floor/kc-civic-data.js)" = 682f45963e5e19d8b02d5f8699566426717386ca
+          test "$(git hash-object docs/civic-map/viewport-matrix-fixtures/kc-3d.css)" = 37442948054a292ab731db288e1aa928f69202c4
+          test "$(git hash-object docs/civic-map/viewport-matrix-fixtures/kc-civic-data.js)" = eab8be095b2ce594aae9f96d040f08b76f6c196b
+          test "$(git hash-object docs/civic-map/viewport-matrix-fixtures/kc-civic.js)" = cae5bdd206d5eee17859fc18077222f8d7988b6c
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 24
+      - run: npm install --no-audit --no-fund
+      - run: npm test
+      - run: npm run test:release
+        if: success() || failure()
+      - run: npm run test:saas
+        if: success() || failure()
+      - run: npm run build:casino
+        if: success() || failure()
+        id: build
+      - name: Install Chromium solely for local fixture
+        if: (success() || failure()) && steps.build.outcome == 'success'
+        id: browser
+        run: |
+          npm ci --prefix engine/axiom
+          cd engine/axiom
+          npx playwright install --with-deps chromium
+      - name: Three isolated variants, restore original build after testing
+        if: (success() || failure()) && steps.browser.outcome == 'success'
+        run: |
+          set -eu
+          d=dist-casino/casino-floor
+          f=docs/civic-map/viewport-matrix-fixtures
+          test "$(git hash-object "$d/kc-3d.css")" = 5890cff4342ef5fdf38a445743a0a47638c98702
+          test "$(git hash-object "$d/kc-civic-data.js")" = 682f45963e5e19d8b02d5f8699566426717386ca
+          test "$(git hash-object "$d/kc-civic.js")" = 88911ab756536b1cb5e0cdb1b6a752ad3f2d991b
+          b=$(mktemp -d)
+          cp "$d/kc-3d.css" "$d/kc-civic-data.js" "$d/kc-civic.js" "$b/"
+          trap 'cp "$b/"* "$d/"; rm -rf "$b"' EXIT
+          set +e
+          CIVIC_VARIANT=baseline node deploy/check-civic-viewport-matrix.mjs
+          first=$?
+          cp "$f/kc-3d.css" "$d/kc-3d.css"
+          CIVIC_VARIANT=css-only node deploy/check-civic-viewport-matrix.mjs
+          second=$?
+          cp "$f/kc-civic-data.js" "$f/kc-civic.js" "$d/"
+          CIVIC_VARIANT=candidate node deploy/check-civic-viewport-matrix.mjs
+          third=$?
+          set -e
+          test "$first" = 0 && test "$second" = 0 && test "$third" = 0
+      - name: Audio check on original local assembly
+        if: (success() || failure()) && steps.build.outcome == 'success'
+        run: |
+          python -m pip install playwright
+          python -m playwright install chromium
+          python deploy/check-audio.py
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: civic-viewport-matrix-evidence
+          path: civic-viewport-matrix-evidence/
+          if-no-files-found: warn

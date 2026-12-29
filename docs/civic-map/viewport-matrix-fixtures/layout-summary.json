@@ -1,0 +1,1227 @@
+{
+  "scope": "Layout-only exact DOM/CSS hit test, source hidden-state replay, no map, actual movement, context loss or production request",
+  "source_pins": {
+    "kc-3d.html": "af4a73cfb5e1cd77eddf4681891a66b140f5cc5e",
+    "baseline.css": "5890cff4342ef5fdf38a445743a0a47638c98702",
+    "candidate.css": "37442948054a292ab731db288e1aa928f69202c4",
+    "kc-enforcement.css": "02024aab74f884806c6c25abb046699ab5fc1b2f",
+    "kc-honk.css": "eeca4cc2223573301c43b3207587969506133c0d",
+    "kc-civic.css": "f4823aadb231dc6f67dc7827607ffbc4ed16f4e7",
+    "homes.css": "a6e73fed1d2422940de2bfd50355c1d366a9413e"
+  },
+  "raw_sha256": "a595d72ce6099a23364de4ea71305ff77cfdf7b60ce603f585c0a2fed76698a3",
+  "profiles": [
+    {
+      "variant": "baseline",
+      "profile": [
+        320,
+        568
+      ],
+      "groups": {
+        "travel": {
+          "total": 49,
+          "failed": [
+            {
+              "mode": "walk",
+              "target": "orbit",
+              "box": [
+                18,
+                337,
+                67.3,
+                44
+              ],
+              "centerHit": false,
+              "interceptor": "Space",
+              "onscreen": true
+            },
+            {
+              "mode": "walk",
+              "target": "fly",
+              "box": [
+                90.3,
+                337,
+                67.3,
+                44
+              ],
+              "centerHit": false,
+              "interceptor": "pad",
+              "onscreen": true
+            },
+            {
+              "mode": "fly",
+              "target": "orbit",
+              "box": [
+                18,
+                337,
+                67.3,
+                44
+              ],
+              "centerHit": false,
+              "interceptor": "Space",
+              "onscreen": true
+            },
+            {
+              "mode": "fly",
+              "target": "fly",
+              "box": [
+                90.3,
+                337,
+                67.3,
+                44
+              ],
+              "centerHit": false,
+              "interceptor": "ShiftLeft",
+              "onscreen": true
+            },
+            {
+              "mode": "drive",
+              "target": "orbit",
+              "box": [
+                18,
+                337,
+                67.3,
+                44
+              ],
+              "centerHit": false,
+              "interceptor": "Space",
+              "onscreen": true
+            },
+            {
+              "mode": "drive",
+              "target": "fly",
+              "box": [
+                90.3,
+                337,
+                67.3,
+                44
+              ],
+              "centerHit": false,
+              "interceptor": "pad",
+              "onscreen": true
+            },
+            {
+              "mode": "balloon",
+              "target": "orbit",
+              "box": [
+                18,
+                337,
+                67.3,
+                44
+              ],
+              "centerHit": false,
+              "interceptor": "Space",
+              "onscreen": true
+            },
+            {
+              "mode": "balloon",
+              "target": "fly",
+              "box": [
+                90.3,
+                337,
+                67.3,
+                44
+              ],
+              "centerHit": false,
+              "interceptor": "pad",
+              "onscreen": true
+            },
+            {
+              "mode": "boat",
+              "target": "orbit",
+              "box": [
+                18,
+                337,
+                67.3,
+                44
+              ],
+              "centerHit": false,
+              "interceptor": "KeyA",
+              "onscreen": true
+            },
+            {
+              "mode": "boat",
+              "target": "fly",
+              "box": [
+                90.3,
+                337,
+                67.3,
+                44
+              ],
+              "centerHit": false,
+              "interceptor": "KeyD",
+              "onscreen": true
+            },
+            {
+              "mode": "hover",
+              "target": "orbit",
+              "box": [
+                18,
+                337,
+                67.3,
+                44
+              ],
+              "centerHit": false,
+              "interceptor": "KeyA",
+              "onscreen": true
+            },
+            {
+              "mode": "hover",
+              "target": "fly",
+              "box": [
+                90.3,
+                337,
+                67.3,
+                44
+              ],
+              "centerHit": false,
+              "interceptor": "KeyD",
+              "onscreen": true
+            }
+          ]
+        },
+        "pad": {
+          "total": 32,
+          "failed": []
+        },
+        "header": {
+          "total": 14,
+          "failed": []
+        }
+      }
+    },
+    {
+      "variant": "baseline",
+      "profile": [
+        360,
+        640
+      ],
+      "groups": {
+        "travel": {
+          "total": 49,
+          "failed": [
+            {
+              "mode": "walk",
+              "target": "orbit",
+              "box": [
+                18,
+                409,
+                77.3,
+                44
+              ],
+              "centerHit": false,
+              "interceptor": "pad",
+              "onscreen": true
+            },
+            {
+              "mode": "walk",
+              "target": "fly",
+              "box": [
+                100.3,
+                409,
+                77.3,
+                44
+              ],
+              "centerHit": false,
+              "interceptor": "pad",
+              "onscreen": true
+            },
+            {
+              "mode": "fly",
+              "target": "orbit",
+              "box": [
+                18,
+                409,
+                77.3,
+                44
+              ],
+              "centerHit": false,
+              "interceptor": "pad",
+              "onscreen": true
+            },
+            {
+              "mode": "fly",
+              "target": "fly",
+              "box": [
+                100.3,
+                409,
+                77.3,
+                44
+              ],
+              "centerHit": false,
+              "interceptor": "ShiftLeft",
+              "onscreen": true
+            },
+            {
+              "mode": "drive",
+              "target": "orbit",
+              "box": [
+                18,
+                409,
+                77.3,
+                44
+              ],
+              "centerHit": false,
+              "interceptor": "pad",
+              "onscreen": true
+            },
+            {
+              "mode": "drive",
+              "target": "fly",
+              "box": [
+                100.3,
+                409,
+                77.3,
+                44
+              ],
+              "centerHit": false,
+              "interceptor": "pad",
+              "onscreen": true
+            },
+            {
+              "mode": "balloon",
+              "target": "orbit",
+              "box": [
+                18,
+                409,
+                77.3,
+                44
+              ],
+              "centerHit": false,
+              "interceptor": "pad",
+              "onscreen": true
+            },
+            {
+              "mode": "balloon",
+              "target": "fly",
+              "box": [
+                100.3,
+                409,
+                77.3,
+                44
+              ],
+              "centerHit": false,
+              "interceptor": "pad",
+              "onscreen": true
+            },
+            {
+              "mode": "boat",
+              "target": "orbit",
+              "box": [
+                18,
+                409,
+                77.3,
+                44
+              ],
+              "centerHit": false,
+              "interceptor": "pad",
+              "onscreen": true
+            },
+            {
+              "mode": "boat",
+              "target": "fly",
+              "box": [
+                100.3,
+                409,
+                77.3,
+                44
+              ],
+              "centerHit": false,
+              "interceptor": "KeyD",
+              "onscreen": true
+            },
+            {
+              "mode": "hover",
+              "target": "orbit",
+              "box": [
+                18,
+                409,
+                77.3,
+                44
+              ],
+              "centerHit": false,
+              "interceptor": "pad",
+              "onscreen": true
+            },
+            {
+              "mode": "hover",
+              "target": "fly",
+              "box": [
+                100.3,
+                409,
+                77.3,
+                44
+              ],
+              "centerHit": false,
+              "interceptor": "KeyD",
+              "onscreen": true
+            }
+          ]
+        },
+        "pad": {
+          "total": 32,
+          "failed": []
+        },
+        "header": {
+          "total": 14,
+          "failed": []
+        }
+      }
+    },
+    {
+      "variant": "baseline",
+      "profile": [
+        375,
+        667
+      ],
+      "groups": {
+        "travel": {
+          "total": 49,
+          "failed": [
+            {
+              "mode": "walk",
+              "target": "orbit",
+              "box": [
+                18,
+                436,
+                81,
+                44
+              ],
+              "centerHit": false,
+              "interceptor": "ShiftLeft",
+              "onscreen": true
+            },
+            {
+              "mode": "walk",
+              "target": "fly",
+              "box": [
+                104,
+                436,
+                81,
+                44
+              ],
+              "centerHit": false,
+              "interceptor": "pad",
+              "onscreen": true
+            },
+            {
+              "mode": "fly",
+              "target": "orbit",
+              "box": [
+                18,
+                436,
+                81,
+                44
+              ],
+              "centerHit": false,
+              "interceptor": "KeyC",
+              "onscreen": true
+            },
+            {
+              "mode": "fly",
+              "target": "fly",
+              "box": [
+                104,
+                436,
+                81,
+                44
+              ],
+              "centerHit": false,
+              "interceptor": "ShiftLeft",
+              "onscreen": true
+            },
+            {
+              "mode": "drive",
+              "target": "orbit",
+              "box": [
+                18,
+                436,
+                81,
+                44
+              ],
+              "centerHit": false,
+              "interceptor": "pad",
+              "onscreen": true
+            },
+            {
+              "mode": "drive",
+              "target": "fly",
+              "box": [
+                104,
+                436,
+                81,
+                44
+              ],
+              "centerHit": false,
+              "interceptor": "pad",
+              "onscreen": true
+            },
+            {
+              "mode": "balloon",
+              "target": "orbit",
+              "box": [
+                18,
+                436,
+                81,
+                44
+              ],
+              "centerHit": false,
+              "interceptor": "KeyC",
+              "onscreen": true
+            },
+            {
+              "mode": "balloon",
+              "target": "fly",
+              "box": [
+                104,
+                436,
+                81,
+                44
+              ],
+              "centerHit": false,
+              "interceptor": "pad",
+              "onscreen": true
+            },
+            {
+              "mode": "boat",
+              "target": "orbit",
+              "box": [
+                18,
+                436,
+                81,
+                44
+              ],
+              "centerHit": false,
+              "interceptor": "KeyS",
+              "onscreen": true
+            },
+            {
+              "mode": "boat",
+              "target": "fly",
+              "box": [
+                104,
+                436,
+                81,
+                44
+              ],
+              "centerHit": false,
+              "interceptor": "KeyD",
+              "onscreen": true
+            },
+            {
+              "mode": "hover",
+              "target": "orbit",
+              "box": [
+                18,
+                436,
+                81,
+                44
+              ],
+              "centerHit": false,
+              "interceptor": "KeyS",
+              "onscreen": true
+            },
+            {
+              "mode": "hover",
+              "target": "fly",
+              "box": [
+                104,
+                436,
+                81,
+                44
+              ],
+              "centerHit": false,
+              "interceptor": "KeyD",
+              "onscreen": true
+            }
+          ]
+        },
+        "pad": {
+          "total": 32,
+          "failed": []
+        },
+        "header": {
+          "total": 14,
+          "failed": []
+        }
+      }
+    },
+    {
+      "variant": "baseline",
+      "profile": [
+        390,
+        844
+      ],
+      "groups": {
+        "travel": {
+          "total": 49,
+          "failed": [
+            {
+              "mode": "walk",
+              "target": "orbit",
+              "box": [
+                18,
+                613,
+                84.8,
+                44
+              ],
+              "centerHit": false,
+              "interceptor": "ShiftLeft",
+              "onscreen": true
+            },
+            {
+              "mode": "fly",
+              "target": "orbit",
+              "box": [
+                18,
+                613,
+                84.8,
+                44
+              ],
+              "centerHit": false,
+              "interceptor": "KeyC",
+              "onscreen": true
+            },
+            {
+              "mode": "drive",
+              "target": "orbit",
+              "box": [
+                18,
+                613,
+                84.8,
+                44
+              ],
+              "centerHit": false,
+              "interceptor": "pad",
+              "onscreen": true
+            },
+            {
+              "mode": "balloon",
+              "target": "orbit",
+              "box": [
+                18,
+                613,
+                84.8,
+                44
+              ],
+              "centerHit": false,
+              "interceptor": "KeyC",
+              "onscreen": true
+            },
+            {
+              "mode": "boat",
+              "target": "orbit",
+              "box": [
+                18,
+                613,
+                84.8,
+                44
+              ],
+              "centerHit": false,
+              "interceptor": "KeyS",
+              "onscreen": true
+            },
+            {
+              "mode": "hover",
+              "target": "orbit",
+              "box": [
+                18,
+                613,
+                84.8,
+                44
+              ],
+              "centerHit": false,
+              "interceptor": "KeyS",
+              "onscreen": true
+            }
+          ]
+        },
+        "pad": {
+          "total": 32,
+          "failed": []
+        },
+        "header": {
+          "total": 14,
+          "failed": []
+        }
+      }
+    },
+    {
+      "variant": "baseline",
+      "profile": [
+        412,
+        915
+      ],
+      "groups": {
+        "travel": {
+          "total": 49,
+          "failed": [
+            {
+              "mode": "walk",
+              "target": "orbit",
+              "box": [
+                18,
+                684,
+                90.3,
+                44
+              ],
+              "centerHit": false,
+              "interceptor": "ShiftLeft",
+              "onscreen": true
+            },
+            {
+              "mode": "fly",
+              "target": "orbit",
+              "box": [
+                18,
+                684,
+                90.3,
+                44
+              ],
+              "centerHit": false,
+              "interceptor": "KeyC",
+              "onscreen": true
+            },
+            {
+              "mode": "drive",
+              "target": "orbit",
+              "box": [
+                18,
+                684,
+                90.3,
+                44
+              ],
+              "centerHit": false,
+              "interceptor": "pad",
+              "onscreen": true
+            },
+            {
+              "mode": "balloon",
+              "target": "orbit",
+              "box": [
+                18,
+                684,
+                90.3,
+                44
+              ],
+              "centerHit": false,
+              "interceptor": "KeyC",
+              "onscreen": true
+            },
+            {
+              "mode": "boat",
+              "target": "orbit",
+              "box": [
+                18,
+                684,
+                90.3,
+                44
+              ],
+              "centerHit": false,
+              "interceptor": "KeyS",
+              "onscreen": true
+            },
+            {
+              "mode": "hover",
+              "target": "orbit",
+              "box": [
+                18,
+                684,
+                90.3,
+                44
+              ],
+              "centerHit": false,
+              "interceptor": "KeyS",
+              "onscreen": true
+            }
+          ]
+        },
+        "pad": {
+          "total": 32,
+          "failed": []
+        },
+        "header": {
+          "total": 14,
+          "failed": []
+        }
+      }
+    },
+    {
+      "variant": "baseline",
+      "profile": [
+        430,
+        932
+      ],
+      "groups": {
+        "travel": {
+          "total": 49,
+          "failed": [
+            {
+              "mode": "walk",
+              "target": "orbit",
+              "box": [
+                18,
+                701,
+                94.8,
+                44
+              ],
+              "centerHit": false,
+              "interceptor": "ShiftLeft",
+              "onscreen": true
+            },
+            {
+              "mode": "fly",
+              "target": "orbit",
+              "box": [
+                18,
+                701,
+                94.8,
+                44
+              ],
+              "centerHit": false,
+              "interceptor": "KeyC",
+              "onscreen": true
+            },
+            {
+              "mode": "drive",
+              "target": "orbit",
+              "box": [
+                18,
+                701,
+                94.8,
+                44
+              ],
+              "centerHit": false,
+              "interceptor": "pad",
+              "onscreen": true
+            },
+            {
+              "mode": "balloon",
+              "target": "orbit",
+              "box": [
+                18,
+                701,
+                94.8,
+                44
+              ],
+              "centerHit": false,
+              "interceptor": "KeyC",
+              "onscreen": true
+            },
+            {
+              "mode": "boat",
+              "target": "orbit",
+              "box": [
+                18,
+                701,
+                94.8,
+                44
+              ],
+              "centerHit": false,
+              "interceptor": "KeyS",
+              "onscreen": true
+            },
+            {
+              "mode": "hover",
+              "target": "orbit",
+              "box": [
+                18,
+                701,
+                94.8,
+                44
+              ],
+              "centerHit": false,
+              "interceptor": "KeyS",
+              "onscreen": true
+            }
+          ]
+        },
+        "pad": {
+          "total": 32,
+          "failed": []
+        },
+        "header": {
+          "total": 14,
+          "failed": []
+        }
+      }
+    },
+    {
+      "variant": "baseline",
+      "profile": [
+        568,
+        320
+      ],
+      "groups": {
+        "travel": {
+          "total": 49,
+          "failed": []
+        },
+        "pad": {
+          "total": 32,
+          "failed": []
+        },
+        "header": {
+          "total": 14,
+          "failed": []
+        }
+      }
+    },
+    {
+      "variant": "baseline",
+      "profile": [
+        640,
+        360
+      ],
+      "groups": {
+        "travel": {
+          "total": 49,
+          "failed": []
+        },
+        "pad": {
+          "total": 32,
+          "failed": []
+        },
+        "header": {
+          "total": 14,
+          "failed": []
+        }
+      }
+    },
+    {
+      "variant": "baseline",
+      "profile": [
+        667,
+        375
+      ],
+      "groups": {
+        "travel": {
+          "total": 49,
+          "failed": []
+        },
+        "pad": {
+          "total": 32,
+          "failed": []
+        },
+        "header": {
+          "total": 14,
+          "failed": []
+        }
+      }
+    },
+    {
+      "variant": "baseline",
+      "profile": [
+        768,
+        1024
+      ],
+      "groups": {
+        "travel": {
+          "total": 49,
+          "failed": []
+        },
+        "pad": {
+          "total": 32,
+          "failed": []
+        },
+        "header": {
+          "total": 14,
+          "failed": []
+        }
+      }
+    },
+    {
+      "variant": "baseline",
+      "profile": [
+        844,
+        390
+      ],
+      "groups": {
+        "travel": {
+          "total": 49,
+          "failed": []
+        },
+        "pad": {
+          "total": 32,
+          "failed": []
+        },
+        "header": {
+          "total": 14,
+          "failed": []
+        }
+      }
+    },
+    {
+      "variant": "baseline",
+      "profile": [
+        915,
+        412
+      ],
+      "groups": {
+        "travel": {
+          "total": 49,
+          "failed": []
+        },
+        "pad": {
+          "total": 32,
+          "failed": []
+        },
+        "header": {
+          "total": 14,
+          "failed": []
+        }
+      }
+    },
+    {
+      "variant": "candidate",
+      "profile": [
+        320,
+        568
+      ],
+      "groups": {
+        "travel": {
+          "total": 49,
+          "failed": []
+        },
+        "pad": {
+          "total": 32,
+          "failed": []
+        },
+        "header": {
+          "total": 14,
+          "failed": []
+        }
+      }
+    },
+    {
+      "variant": "candidate",
+      "profile": [
+        360,
+        640
+      ],
+      "groups": {
+        "travel": {
+          "total": 49,
+          "failed": []
+        },
+        "pad": {
+          "total": 32,
+          "failed": []
+        },
+        "header": {
+          "total": 14,
+          "failed": []
+        }
+      }
+    },
+    {
+      "variant": "candidate",
+      "profile": [
+        375,
+        667
+      ],
+      "groups": {
+        "travel": {
+          "total": 49,
+          "failed": []
+        },
+        "pad": {
+          "total": 32,
+          "failed": []
+        },
+        "header": {
+          "total": 14,
+          "failed": []
+        }
+      }
+    },
+    {
+      "variant": "candidate",
+      "profile": [
+        390,
+        844
+      ],
+      "groups": {
+        "travel": {
+          "total": 49,
+          "failed": []
+        },
+        "pad": {
+          "total": 32,
+          "failed": []
+        },
+        "header": {
+          "total": 14,
+          "failed": []
+        }
+      }
+    },
+    {
+      "variant": "candidate",
+      "profile": [
+        412,
+        915
+      ],
+      "groups": {
+        "travel": {
+          "total": 49,
+          "failed": []
+        },
+        "pad": {
+          "total": 32,
+          "failed": []
+        },
+        "header": {
+          "total": 14,
+          "failed": []
+        }
+      }
+    },
+    {
+      "variant": "candidate",
+      "profile": [
+        430,
+        932
+      ],
+      "groups": {
+        "travel": {
+          "total": 49,
+          "failed": []
+        },
+        "pad": {
+          "total": 32,
+          "failed": []
+        },
+        "header": {
+          "total": 14,
+          "failed": []
+        }
+      }
+    },
+    {
+      "variant": "candidate",
+      "profile": [
+        568,
+        320
+      ],
+      "groups": {
+        "travel": {
+          "total": 49,
+          "failed": []
+        },
+        "pad": {
+          "total": 32,
+          "failed": []
+        },
+        "header": {
+          "total": 14,
+          "failed": []
+        }
+      }
+    },
+    {
+      "variant": "candidate",
+      "profile": [
+        640,
+        360
+      ],
+      "groups": {
+        "travel": {
+          "total": 49,
+          "failed": []
+        },
+        "pad": {
+          "total": 32,
+          "failed": []
+        },
+        "header": {
+          "total": 14,
+          "failed": []
+        }
+      }
+    },
+    {
+      "variant": "candidate",
+      "profile": [
+        667,
+        375
+      ],
+      "groups": {
+        "travel": {
+          "total": 49,
+          "failed": []
+        },
+        "pad": {
+          "total": 32,
+          "failed": []
+        },
+        "header": {
+          "total": 14,
+          "failed": []
+        }
+      }
+    },
+    {
+      "variant": "candidate",
+      "profile": [
+        768,
+        1024
+      ],
+      "groups": {
+        "travel": {
+          "total": 49,
+          "failed": []
+        },
+        "pad": {
+          "total": 32,
+          "failed": []
+        },
+        "header": {
+          "total": 14,
+          "failed": []
+        }
+      }
+    },
+    {
+      "variant": "candidate",
+      "profile": [
+        844,
+        390
+      ],
+      "groups": {
+        "travel": {
+          "total": 49,
+          "failed": []
+        },
+        "pad": {
+          "total": 32,
+          "failed": []
+        },
+        "header": {
+          "total": 14,
+          "failed": []
+        }
+      }
+    },
+    {
+      "variant": "candidate",
+      "profile": [
+        915,
+        412
+      ],
+      "groups": {
+        "travel": {
+          "total": 49,
+          "failed": []
+        },
+        "pad": {
+          "total": 32,
+          "failed": []
+        },
+        "header": {
+          "total": 14,
+          "failed": []
+        }
+      }
+    }
+  ]
+}
