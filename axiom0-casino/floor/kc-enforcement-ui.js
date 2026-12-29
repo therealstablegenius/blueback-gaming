@@ -20,6 +20,7 @@
 import { resolveLawLink } from './kc-law-link-guard.js';
 
 const TAB_STORAGE_KEY = 'living_city_drawer_tab_v1';
+const SIM_NOTICE = 'SIM — Fictional game exercise. No real police or court action.';
 const VALID_TABS = ['MEMBERS', 'RECORD', 'COURT'];
 const JURISDICTION_FILTERS = [
   { id: 'ALL', label: 'All Jurisdictions' },
@@ -41,7 +42,8 @@ export class EnforcementUI {
     this.pullover = el('div', 'hud-jurisdiction-banner pullover'); this.pullover.hidden = true;
     this.officerDlg = el('dialog', 'officer-panel'); this.officerDlg.id = 'officer-panel';
     this.drawerDlg = el('dialog', 'court-drawer'); this.drawerDlg.id = 'member-record-drawer';
-    this.drawerDlg.setAttribute('aria-label', 'Members and Driving Record');
+    this.officerDlg.setAttribute('aria-label', 'Simulated officer encounter');
+    this.drawerDlg.setAttribute('aria-label', 'Members and simulated driving record');
     document.body.append(this.banner, this.pullover, this.officerDlg, this.drawerDlg);
     this.bannerTimer = 0;
     this.tab = (() => { try { const s = localStorage.getItem(TAB_STORAGE_KEY); return VALID_TABS.includes(s) ? s : 'MEMBERS'; } catch { return 'MEMBERS'; } })();
@@ -64,13 +66,13 @@ export class EnforcementUI {
   }
 
   showBanner(text) {
-    this.banner.textContent = text; this.banner.hidden = false;
+    this.banner.textContent = `SIM — ${text}`; this.banner.hidden = false;
     clearTimeout(this.bannerTimer);
     this.bannerTimer = setTimeout(() => { this.banner.hidden = true; }, 4500);
   }
 
   showPullOver(officer) {
-    this.pullover.textContent = `PULL OVER — ${officer.department} · ${officer.name}, Badge ${officer.badge}`;
+    this.pullover.textContent = `SIM — PULL OVER — ${officer.department} · ${officer.name}, Badge ${officer.badge}`;
     this.pullover.hidden = false;
   }
   hidePullOver() { this.pullover.hidden = true; }
@@ -82,9 +84,9 @@ export class EnforcementUI {
     const d = this.officerDlg; d.replaceChildren();
     const tactical = support || citation.support || null;
     const header = el('header');
-    const strong = el('strong', null, citation.department);
+    const strong = el('strong', null, `SIM — ${citation.department}`);
     header.append(strong, document.createTextNode(` — ${citation.officer.name} (#${citation.officer.badge})`));
-    d.append(header);
+    d.append(header, el('p', null, SIM_NOTICE));
     if (tactical) {
       const strip = el('div', 'tactical-strip'); strip.setAttribute('role', 'group'); strip.setAttribute('aria-label', 'Tactical Comms and Doctrine');
       const badge = (text, cls) => strip.append(el('span', cls, text));
@@ -138,7 +140,7 @@ export class EnforcementUI {
     const d = this.drawerDlg; d.replaceChildren();
     const tabs = el('div', 'actions'); tabs.setAttribute('role', 'tablist');
     const tabBtn = (id, label) => { const b = el('button', null, label); b.type = 'button'; b.dataset.tab = id; b.setAttribute('role', 'tab'); b.setAttribute('aria-selected', String(this.tab === id)); return b; };
-    tabs.append(tabBtn('MEMBERS', `MEMBERS (${members.length})`), tabBtn('RECORD', `RECORD (${record.points} pts)`), tabBtn('COURT', `COURT (${record.docket.length})`));
+    tabs.append(tabBtn('MEMBERS', `MEMBERS (${members.length})`), tabBtn('RECORD', `SIM RECORD (${record.points} pts)`), tabBtn('COURT', `SIM COURT (${record.docket.length})`));
     const close = el('button', null, 'Close'); close.type = 'button'; close.dataset.closeDrawer = '1';
     tabs.append(close);
     d.append(tabs);
@@ -158,12 +160,12 @@ export class EnforcementUI {
     if (this.tab === 'RECORD') {
       const p = el('div', 'tab-panel');
       const head = el('div', 'actions'); head.style.marginBottom = '10px';
-      const h = el('h4', null, 'Driving Record History'); h.style.margin = '0';
+      const h = el('h4', null, 'SIM Driving Record History'); h.style.margin = '0';
       const label = el('label');
       const sr = el('span', 'sr-only', 'Filter by jurisdiction');
       const sel = el('select'); sel.dataset.jurisdictionFilter = '1'; sel.setAttribute('aria-label', 'Filter citations by jurisdiction');
       for (const j of JURISDICTION_FILTERS) { const o = el('option', null, j.label); o.value = j.id; if (j.id === this.jurisdictionFilter) o.selected = true; sel.append(o); }
-      label.append(sr, sel); head.append(h, label); p.append(head);
+      label.append(sr, sel); head.append(h, label); p.append(head, el('p', null, SIM_NOTICE));
       p.append(el('p', null, `Warnings: ${record.warnings} · Tickets: ${record.tickets} · Points: ${record.points} · Paid: ${record.totalFinesPaid} cr`));
       const filtered = this.jurisdictionFilter === 'ALL' ? record.history : record.history.filter((i) => i.jurisdictionId === this.jurisdictionFilter);
       if (!filtered.length) p.append(el('p', null, this.jurisdictionFilter === 'ALL' ? 'No closed warnings or settled citations yet.' : 'No citations recorded for this jurisdiction.'));
@@ -179,7 +181,7 @@ export class EnforcementUI {
 
     if (this.tab === 'COURT') {
       const p = el('div', 'tab-panel');
-      p.append(el('h4', null, 'Court — Open Docket'));
+      p.append(el('h4', null, 'SIM Court — Open Docket'), el('p', null, SIM_NOTICE));
       p.append(el('p', null, `Warnings: ${record.warnings} · Tickets: ${record.tickets} · Points: ${record.points} · Paid: ${record.totalFinesPaid} cr`));
       if (!record.docket.length) p.append(el('p', null, 'No open citations. The docket is clear.'));
       for (const t of record.docket) {
