@@ -1,0 +1,31 @@
+name: KC SPC Day 1 synthetic qualification reserve QA
+on:
+  pull_request:
+    branches: [main]
+    paths:
+      - '.github/workflows/kc-spc-day1-fixture-reserve.yml'
+      - 'deploy/experiments/kc-spc-day1-forecast*.mjs'
+      - 'docs/mobility/kc-spc-day1-forecast-2026-12-29.md'
+permissions:
+  contents: read
+jobs:
+  fixtures:
+    if: github.head_ref == 'reserve/kc-spc-day1-fixture-20261229'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: ${{ github.event.pull_request.head.sha }}
+          persist-credentials: false
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 24
+      - name: Native synthetic qualification checks in UTC
+        env:
+          TZ: UTC
+        run: node --test deploy/experiments/kc-spc-day1-forecast.test.mjs
+      - name: Native synthetic qualification checks in America Chicago
+        env:
+          TZ: America/Chicago
+        run: node --test deploy/experiments/kc-spc-day1-forecast.test.mjs
