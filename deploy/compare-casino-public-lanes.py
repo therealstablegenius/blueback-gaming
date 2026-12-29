@@ -30,6 +30,17 @@ def fetch(path):
     except (URLError,TimeoutError,OSError) as e:
         result.update(status=None,error=type(e).__name__)
         return result,b''
+STAMP = re.compile(
+    rb'^// Blueback Gaming build ([a-f0-9]{12}) \| '
+    rb'(\d{4}-\d{2}-\d{2}T\d\d:\d\d:\d\d\.\d{3}Z) \| /build\.json\n'
+)
+
+def stamp_fields(data):
+    match = STAMP.match(data)
+    if not match:
+        return None
+    return {'id': match[1].decode('ascii'), 'builtAt': match[2].decode('ascii')}
+
 def remove_stamp(data):
     if re.match(rb'^// Blueback Gaming build [a-f0-9]{12} \| [^\n]+ \| /build\.json\n',data):
         return data.partition(b'\n')[2]
@@ -48,6 +59,16 @@ if same:
         for variant in (path,path+'?build='+live['id']):
             result,data=fetch(variant)
             result.update(local_raw_sha256=digest(expected),expected_public_sha256=live['sha256'].get(path),strict_manifest_match=result.get('sha256')==live['sha256'].get(path),local_payload_match_ignoring_stamp=bool(data) and remove_stamp(data)==remove_stamp(expected),served_stamp_present=bool(data.startswith(b'// Blueback Gaming build ')),local_asset_exists=True)
+            result['parsed_served_build'] = stamp_fields(data)
+            manifest_fields = {'id': live['id'], 'builtAt': live.get('builtAt')}
+            if stamp_fields(expected) and stamp_fields(data) and isinstance(manifest_fields['builtAt'], str):
+                header = ('// Blueback Gaming build ' + manifest_fields['id'] + ' | '
+                          + manifest_fields['builtAt'] + ' | /build.json\n').encode('ascii')
+                if STAMP.fullmatch(header):
+                    result['manifest_header_reconstruction_matches_sha'] = (
+                        digest(header + remove_stamp(expected)) == live['sha256'].get(path)
+                    )
+                    result['served_header_differs_from_manifest'] = stamp_fields(data) != manifest_fields
             report['rows'].append(result)
     for name in ('the-don-saga/index.html','the-don-saga/cuban-smoke/index.html','the-don-saga/truth-after-cuba/index.html','the-don-saga/engine.js','the-don-saga/game.css'):
         path='/'+name; file=local/name
