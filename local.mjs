@@ -29,6 +29,10 @@ export function localServer(core,options={}){
   // Every built subfolder (hall, kc3d, london3d/models, ...), so a new 3D asset folder is never left out.
   for(const e of fs.readdirSync(path.join(root,'casino-floor'),{recursive:true,withFileTypes:true}))if(e.isFile()){const rel=path.relative(root,path.join(e.parentPath,e.name)).split(path.sep).join('/');assets['/'+rel]=rel;}
   assets['/casino-floor/']='casino-floor/index.html';
+  // Root lobby styles referenced by index.html. Keep the preview consistent with Worker static assets.
+  for (const name of ['misfits-theatre.css', 'storefront.css', 'presented-by.css']) {
+    if (fs.existsSync(path.join(root, name))) assets['/' + name] = name;
+  }
   for(const f of ['university-directory.html','bu-campus.css','bu-campus.js','bu-course-list.js','bu-study-pass.js','bu-study-view.js'])if(fs.existsSync(path.join(root,f)))assets['/'+f]=f;
   const nasa=path.join(root,'nasa-maps');if(fs.existsSync(nasa))for(const e of fs.readdirSync(nasa,{recursive:true,withFileTypes:true}))if(e.isFile()){const rel=path.relative(root,path.join(e.parentPath,e.name)).split(path.sep).join('/');assets['/'+rel]=rel;}
   const donDir=path.join(root,'the-don');if(fs.existsSync(donDir))for(const e of fs.readdirSync(donDir,{recursive:true,withFileTypes:true}))if(e.isFile()){const rel=path.relative(root,path.join(e.parentPath,e.name)).split(path.sep).join('/');assets['/'+rel]=rel;}

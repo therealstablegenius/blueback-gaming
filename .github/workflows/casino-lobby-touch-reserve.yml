@@ -1,0 +1,34 @@
+name: Casino lobby touch layout diagnosis (reserve only)
+on:
+  pull_request:
+    paths:
+      - 'deploy/check-lobby-touch-reserve.py'
+      - '.github/workflows/casino-lobby-touch-reserve.yml'
+      - 'local.mjs'
+permissions:
+  contents: read
+jobs:
+  paired:
+    if: github.head_ref == 'reserve/casino-lobby-touch-layout-20261229'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 25
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: ${{ github.event.pull_request.head.sha }}
+          persist-credentials: false
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 24
+      - run: npm install --no-audit --no-fund
+      - run: npm run build:casino
+      - run: python3 -m pip install playwright && python3 -m playwright install --with-deps chromium
+      - run: python3 deploy/check-lobby-touch-reserve.py
+      - name: Full audio and remaining TV and 3D scenarios on disposable loopback
+        if: success() || failure()
+        run: python3 deploy/check-audio.py
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: casino-lobby-touch-layout-evidence
+          path: casino-lobby-touch-evidence/
