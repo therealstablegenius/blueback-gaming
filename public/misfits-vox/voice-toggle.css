@@ -1,0 +1,2 @@
+.bb-vox-toggle{position:fixed;z-index:99;left:12px;bottom:12px;background:#121b26;color:#f7e6d5;border:1px solid #8298ac;border-radius:7px;min-height:40px;padding:8px 12px;font:600 13px system-ui;cursor:pointer}
+.bb-vox-toggle:focus-visible{outline:3px solid #e5c48b;outline-offset:3px}
