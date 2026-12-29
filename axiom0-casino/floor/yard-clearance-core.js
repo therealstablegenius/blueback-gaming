@@ -8,7 +8,13 @@ export const LABELS=['Tractor','Trailer 1','Dolly 1','Trailer 2','Dolly 2','Trai
 const clamp=(v,a,b)=>Math.max(a,Math.min(b,v));
 const finite=Number.isFinite;
 export function footprint(p){
- return {x:p.x,z:p.z,yaw:p.yaw,front:p.front,back:p.back,halfWidth:p.kind==='dolly'?1.20:1.30};
+ // Closed-hood original triple rig: conservative model-local envelopes, measured
+ // from the rendered pivot-local mesh vertices in yard-envelope.test.mjs.
+ // These do not change the inherited hitch or axle dynamics.
+ const halfWidth=p.kind==='tractor'?1.335:p.kind==='dolly'?1.20:1.30;
+ const back=p.kind==='tractor'?Math.max(p.back,1.021):p.kind==='trailer'?Math.max(p.back,2.114):p.back;
+ const front=p.kind==='dolly'?Math.max(p.front,3.071):p.front;
+ return {x:p.x,z:p.z,yaw:p.yaw,front,back,halfWidth};
 }
 export function nearestClearance(parts,cones){
  let best=null;

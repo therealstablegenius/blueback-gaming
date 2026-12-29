@@ -45,8 +45,8 @@ test('all six parts screened, last trailer and both dollies can independently mi
   const h=sweepGateRig(a,b);assert.equal(h.state,'GATE_MISS');assert.equal(h.part,i);
  }
 });
-test('straight clear and cone hold unchanged; side bypass fails with exact held pose',()=>{
- const clear=finish(run());assert.equal(clear.status,'CLEAR');assert.equal(clear.ticks,880);assert.equal(clear.minMargin,1.29);
+test('straight clear accounts for model envelope; cone and side holds unchanged; side bypass fails with exact held pose',()=>{
+ const clear=finish(run());assert.equal(clear.status,'CLEAR');assert.equal(clear.ticks,884);assert(err(clear.minMargin,1.255));
  assert(clear.rig.parts.every(p=>backmostZ(p)>GATE_Z));assert.equal(clear.gateScreen,null);
  const cone=finish(run('obstructed'));assert.equal(cone.status,'CONTACT');assert.equal(cone.ticks,214);assert.equal(cone.gateScreen,null);
  const bypass=run('clear',8);let previous;
@@ -57,9 +57,9 @@ test('straight clear and cone hold unchanged; side bypass fails with exact held 
  assert.equal(createYard().gateScreen,null);assert.equal(createYard().gateVisits,0);
 });
 test('gate screen is deterministic across frame grouping and bounded per tick',()=>{
- const a=run(),b=run();for(let i=0;i<880;i++)advanceYard(a,{throttle:1},DT);
- for(let i=0;i<440;i++)advanceYard(b,{throttle:1},2*DT);
- assert.deepEqual(a,b);assert.equal(a.gateVisits,5280);assert.equal(a.maxGateVisits,6);
+ const a=run(),b=run();for(let i=0;i<884;i++)advanceYard(a,{throttle:1},DT);
+ for(let i=0;i<442;i++)advanceYard(b,{throttle:1},2*DT);
+ assert.deepEqual(a,b);assert.equal(a.status,'CLEAR');assert.equal(a.gateVisits,5304);assert.equal(a.maxGateVisits,6);
 });
 // Independent inverse-transform linear interval oracle: at world z=GATE_Z,
 // local lateral and longitudinal slab inequalities constrain a world-x interval.
