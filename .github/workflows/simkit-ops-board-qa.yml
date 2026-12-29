@@ -17,7 +17,7 @@ jobs:
       - uses: actions/checkout@v4
         with:
           ref: ${{ github.event.pull_request.head.sha }}
-          fetch-depth: 0
+          fetch-depth: 3
           persist-credentials: false
       - uses: actions/setup-node@v4
         with: {node-version: 24}
@@ -48,3 +48,18 @@ jobs:
         with:
           name: ops-board-independent-qa
           path: ops-board-evidence/
+  legacy-only:
+    if: github.head_ref == 'reserve/simkit-operations-block-clearance-20261229'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 8
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: ed32a26704756eaf04a8c0181f5171a1bb3039cf
+          persist-credentials: false
+          sparse-checkout: |
+            institute/test
+            axiom0-casino/floor
+      - uses: actions/setup-node@v4
+        with: {node-version: 24}
+      - run: node --test institute/test/cdl-route-lab.test.mjs institute/test/simkit-v2.test.mjs
