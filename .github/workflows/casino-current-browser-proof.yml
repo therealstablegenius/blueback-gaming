@@ -1,6 +1,7 @@
 name: Casino current browser evidence and unchanged main gates
 on:
   pull_request:
+    types: [opened, reopened]
     paths: ['.github/workflows/casino-current-browser-proof.yml','docs/casino-current-browser-proof.md']
 permissions:
   contents: read
