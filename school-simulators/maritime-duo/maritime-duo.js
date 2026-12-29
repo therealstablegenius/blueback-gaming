@@ -3,6 +3,7 @@ import {model} from './practice3d-models.js';
 import {DT,SHIPS,BASIN,BUOYS,createRun,step,selectShip,dock,exportRun} from './maritime-duo-core.js';
 const $=s=>document.querySelector(s),view=$('#view');
 const controls=[...document.querySelectorAll('[data-input],[data-ship]'),$('#dock'),$('#overview'),$('#follow'),$('#reset')];
+let recoverable=false;
 let run=createRun(),renderer,scene,camera,ships={},dirty=true,follow=false,ready=false,raf=0,last=0,acc=0,previousContactCount=0;
 const keys=new Set(),pointers=new Map(),touchOn=n=>[...pointers.values()].includes(n);
 const inputMap={KeyW:'forward',ArrowUp:'forward',KeyS:'back',ArrowDown:'back',KeyA:'left',ArrowLeft:'left',KeyD:'right',ArrowRight:'right',Space:'brake'};
@@ -67,22 +68,25 @@ function render(){for(const id of Object.keys(ships)){const p=run.ships[id];ship
  if(follow){camera.position.set(p.x+12,16,p.z+14);camera.lookAt(p.x,0,p.z-1);}else{const zoom=camera.aspect<.8?1.55:1;camera.position.set(18*zoom,43*zoom,28*zoom);camera.lookAt(0,0,0);}
  renderer.render(scene,camera);dirty=false;
 }
-function loop(t){if(!ready)return;raf=requestAnimationFrame(loop);const elapsed=last?Math.min(.10,(t-last)/1000):0;last=t;
+function loop(t){if(!ready)return;if(renderer.getContext().isContextLost()){unavailable(true);return;}raf=requestAnimationFrame(loop);const elapsed=last?Math.min(.10,(t-last)/1000):0;last=t;
  const p=run.ships[run.active],thrust=Number(active('forward'))-Number(active('back')),steer=Number(active('left'))-Number(active('right')),brake=active('brake');
  if(!p.docked&&(thrust||steer||brake||p.speed||p.yawRate)){acc+=elapsed;let count=0;while(acc>=DT&&count++<6){step(run,{thrust,steer,brake});acc-=DT;dirty=true;}
  if(run.contacts!==previousContactCount){const hit=run.events.findLast(e=>e.type==='contact-rejected');if(hit)msg('Motion blocked: '+hit.detail+'. Steer or reverse away.');previousContactCount=run.contacts;}update();}else acc=0;
  if(dirty)render();
 }
-function unavailable(){ready=false;cancelAnimationFrame(raf);clearInput();$('#graphics').textContent='3D workspace unavailable';controls.forEach(b=>b.disabled=true);msg('3D rendering is unavailable. No virtual task credit can be earned.');}
+function unavailable(lost=false){ready=false;recoverable=lost&&!!renderer;cancelAnimationFrame(raf);last=0;clearInput();$('#resume').hidden=true;$('#resume').disabled=true;$('#graphics').textContent='3D workspace unavailable';controls.forEach(b=>b.disabled=true);msg('3D rendering is unavailable. Exercise paused; no virtual task credit can be earned.');}
+function restored(){if(!recoverable||!renderer||renderer.getContext().isContextLost())return;try{render();$('#graphics').textContent='3D workspace restored — paused';$('#resume').hidden=false;$('#resume').disabled=false;msg('Graphics recovered. Resume explicitly to continue the existing run.');}catch{unavailable(false);}}
+$('#resume').onclick=()=>{if(!recoverable||!renderer||renderer.getContext().isContextLost()||$('#resume').hidden)return;clearInput();last=0;recoverable=false;ready=true;$('#resume').hidden=true;$('#resume').disabled=true;controls.forEach(b=>b.disabled=false);$('#graphics').textContent='3D workspace ready';msg('Exercise resumed.');update();raf=requestAnimationFrame(loop);};
 try{build();ready=true;$('#graphics').textContent='3D workspace ready';update();raf=requestAnimationFrame(loop);}catch(e){unavailable();}
-view.addEventListener('webglcontextlost',e=>{e.preventDefault();unavailable();});
+view.addEventListener('webglcontextlost',e=>{e.preventDefault();unavailable(true);});
+view.addEventListener('webglcontextrestored',restored);
 view.addEventListener('keydown',e=>{if(inputMap[e.code]&&ready){e.preventDefault();keys.add(e.code);}});
 window.addEventListener('keyup',e=>keys.delete(e.code));view.addEventListener('blur',clearInput);
 window.addEventListener('blur',clearInput);document.addEventListener('visibilitychange',clearInput);
 for(const b of document.querySelectorAll('[data-input]')){
  b.addEventListener('pointerdown',e=>{if(!ready||b.disabled)return;e.preventDefault();pointers.set(e.pointerId,b.dataset.input);b.setPointerCapture(e.pointerId);});
  for(const type of ['pointerup','pointercancel','lostpointercapture'])b.addEventListener(type,e=>pointers.delete(e.pointerId));
- b.addEventListener('keydown',e=>{if(['Space','Enter'].includes(e.code)&&!e.repeat){e.preventDefault();pointers.set('key-'+b.dataset.input,b.dataset.input);}});
+ b.addEventListener('keydown',e=>{if(ready&&!b.disabled&&['Space','Enter'].includes(e.code)&&!e.repeat){e.preventDefault();pointers.set('key-'+b.dataset.input,b.dataset.input);}});
  b.addEventListener('keyup',e=>{if(['Space','Enter'].includes(e.code)){e.preventDefault();pointers.delete('key-'+b.dataset.input);}});b.addEventListener('blur',()=>pointers.delete('key-'+b.dataset.input));
 }
 for(const b of document.querySelectorAll('[data-ship]'))b.addEventListener('click',()=>{if(!ready)return;clearInput();if(selectShip(run,b.dataset.ship)){msg(SHIPS[run.active].name+' bridge selected.');dirty=true;update();}else msg('Stop the current vessel before switching.');});
