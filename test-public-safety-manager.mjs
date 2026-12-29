@@ -253,3 +253,45 @@ test('existing jail cells, NPC work and release use the same municipal docket',(
  assert.equal(isMunicipalHeld(c.npcId,480+2*1440),false);
  }finally{if(previous===undefined)delete globalThis.localStorage;else globalThis.localStorage=previous;}
 });
+
+test('Auto SIM refreshes an open panel only when the fictional queue changes, and clears expired speech',()=>{
+ const previous=globalThis.document;
+ function node(dataset={}){
+  return {dataset,children:[],textContent:'',disabled:false,handlers:new Map(),attributes:new Map(),renders:0,
+   addEventListener(name,fn){this.handlers.set(name,fn);},
+   click(){this.handlers.get('click')?.();},
+   append(...items){this.children.push(...items);},
+   replaceChildren(...items){this.children=items;this.renders++;},
+   setAttribute(k,v){this.attributes.set(k,v);}
+  };
+ }
+ const fields=Object.fromEntries(['sources','queue','status','read','advance','auto','reset'].map(k=>[k,node()]));
+ const dialog=node(),launcher=node(),services=['POLICE','FIRE','EMS'].map(safetyService=>node({safetyService}));
+ dialog.open=false;dialog.showModal=()=>{dialog.open=true;};
+ dialog.querySelector=sel=>fields[sel.slice('[data-safety-'.length,-1)];
+ dialog.querySelectorAll=()=>services;
+ const lines=()=>fields.queue.children.map(c=>c.textContent).join(' ');
+ globalThis.document={createElement:()=>node()};
+ try{
+  const q=connectPublicSafetyPanel(dialog,launcher,{clock:()=>480});
+  launcher.click();assert.equal(dialog.open,true);
+  services[2].click();fields.advance.click();fields.advance.click();
+  assert.match(lines(),/COMPLETE_SIM/);assert.equal(fields.read.disabled,false);
+  fields.auto.click();q.tick(8);
+  assert.match(lines(),/No simulated calls queued/);assert.equal(fields.read.disabled,true);assert.match(fields.status.textContent,/No active simulated call/);
+  const afterExpiry=fields.queue.renders;
+  q.tick(1);assert.equal(fields.queue.renders,afterExpiry);
+  q.tick(26);assert.match(lines(),/QUEUED/);assert.match(fields.status.textContent,/QUEUED.*simulation only/);
+  const afterQueued=fields.queue.renders;
+  q.tick(1);assert.equal(fields.queue.renders,afterQueued);
+  q.tick(3);assert.match(lines(),/ASSIGNED_SIM/);assert.match(fields.status.textContent,/ASSIGNED_SIM/);assert.equal(q.activeVehicles().length,1);
+  dialog.open=false;const closedRenders=fields.queue.renders;
+  q.tick(26);assert.equal(fields.queue.renders,closedRenders);
+  launcher.click();assert.match(lines(),/COMPLETE_SIM/);assert.match(fields.status.textContent,/COMPLETE_SIM/);
+  fields.reset.click();assert.match(lines(),/No simulated calls queued/);assert.equal(fields.read.disabled,true);
+  // Clear preserves the user's auto opt-in but resets its cadence.
+  assert.equal(fields.auto.attributes.get('aria-pressed'),'true');
+  q.tick(1);assert.equal(q.snapshot().length,0);
+  fields.auto.click();q.tick(100);assert.equal(q.snapshot().length,0);
+ }finally{if(previous===undefined)delete globalThis.document;else globalThis.document=previous;}
+});

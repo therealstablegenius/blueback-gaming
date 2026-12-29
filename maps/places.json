@@ -147,5 +147,13 @@
 ["jo-g250441","Amman","Jordan",31.95522,35.94503],
 ["rs-g792680","Belgrade","Serbia",44.80401,20.46513],
 ["mz-g1040652","Maputo","Mozambique",-25.96553,32.58322],
-["mr-g2377450","Nouakchott","Mauritania",18.08581,-15.9785]
+["mr-g2377450","Nouakchott","Mauritania",18.08581,-15.9785],
+["dk-g2618425","Copenhagen","Denmark",55.67594,12.56553],
+["bg-g727011","Sofia","Bulgaria",42.69751,23.32415],
+["am-g616052","Yerevan","Armenia",40.17765,44.5126],
+["mw-g927967","Lilongwe","Malawi",-13.96692,33.78725],
+["no-g3143244","Oslo","Norway",59.91273,10.74609],
+["tm-g162183","Ashgabat","Turkmenistan",37.95,58.38333],
+["be-g2800866","Brussels","Belgium",50.85045,4.34878],
+["gt-g3598132","Guatemala City","Guatemala",14.64072,-90.51327]
 ]

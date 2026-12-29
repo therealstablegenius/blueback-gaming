@@ -67,7 +67,7 @@ export function sourceAccessLabel(source){
 const TYPES=Object.freeze({POLICE:'Community assistance exercise',FIRE:'Fire-service readiness exercise',EMS:'Medical-service readiness exercise'});
 const STAGES=Object.freeze(['QUEUED','ASSIGNED_SIM','COMPLETE_SIM']);
 export class PublicSafetyCallManager{
- constructor(clock=()=>480){this.calls=[];this.sequence=0;this.clock=clock;this.session=sessionKey();this.auto=false;this.elapsed=0;this.cadence=0;}
+ constructor(clock=()=>480,onAutoChange=()=>{}){this.calls=[];this.sequence=0;this.clock=clock;this.session=sessionKey();this.auto=false;this.elapsed=0;this.cadence=0;this.onAutoChange=onAutoChange;}
  reserve(call){const u=eligibleUnit(call.service,this.clock(),new Set(this.calls.filter(c=>c!==call&&c.status!=='COMPLETE_SIM').map(c=>c.unit)));call.unit=u?.id||null;call.crew=u?[...u.crew]:[];return !!u;}
  add(service){
   if(!Object.hasOwn(TYPES,service)||this.calls.length>=30)return null;
@@ -81,13 +81,29 @@ export class PublicSafetyCallManager{
   return {...active,crew:[...active.crew]};
  }
  activeVehicles(){return this.calls.filter(c=>c.status==='ASSIGNED_SIM').map(c=>({id:c.id,asset:c.asset,unit:c.unit,source:'SIM'}));}
- tick(dt){if(!this.auto||!Number.isFinite(dt)||dt<=0)return;this.cadence+=dt;for(const c of this.calls)c.age+=dt;this.calls=this.calls.filter(c=>c.status!=='COMPLETE_SIM'||c.age<8);if(this.cadence>=35){this.cadence=0;this.add(['EMS','POLICE','FIRE'][this.sequence%3]);}const active=this.calls.find(c=>c.status!=='COMPLETE_SIM');if(active&&active.age>=(active.status==='QUEUED'?3:25))this.advance();}
+ tick(dt){
+  if(!this.auto||!Number.isFinite(dt)||dt<=0)return;
+  this.cadence+=dt;for(const c of this.calls)c.age+=dt;
+  const previousLength=this.calls.length;
+  this.calls=this.calls.filter(c=>c.status!=='COMPLETE_SIM'||c.age<8);
+  const removed=this.calls.length!==previousLength;
+  let latest=null;
+  if(this.cadence>=35){this.cadence=0;latest=this.add(['EMS','POLICE','FIRE'][this.sequence%3]);}
+  const active=this.calls.find(c=>c.status!=='COMPLETE_SIM');
+  if(active&&active.age>=(active.status==='QUEUED'?3:25)){
+   const oldStatus=active.status,oldUnit=active.unit;
+   const next=this.advance();
+   if(next&&(active.status!==oldStatus||active.unit!==oldUnit))latest=next;
+  }
+  // Notify only on visible queue changes, never on idle frames or repeated waiting.
+  if(latest||removed)this.onAutoChange(latest);
+ }
  reset(){this.session=sessionKey();this.calls=[];this.sequence=0;this.cadence=0;}
  snapshot(){return this.calls.map(c=>({...c,crew:[...c.crew]}));}
 }
 export function connectPublicSafetyPanel(dialog,launcher,{clock=()=>480,onOpen=()=>{},onClose=()=>{}}={}){
  const municipal=new MunicipalDocket({eligibleResident:id=>!staff.has(id)&&ageFor(id)>=21});
- const manager=new PublicSafetyCallManager(clock),links=dialog.querySelector('[data-safety-sources]'),board=dialog.querySelector('[data-safety-queue]');
+ const manager=new PublicSafetyCallManager(clock,onAutoChange),links=dialog.querySelector('[data-safety-sources]'),board=dialog.querySelector('[data-safety-queue]');
  for(const source of PUBLIC_SAFETY_SOURCES){
   const item=document.createElement('li'),a=document.createElement('a'),note=document.createElement('small');
   a.textContent=source.label;a.href=source.url;a.target='_blank';a.rel='noopener noreferrer';note.textContent=source.note;
@@ -117,7 +133,14 @@ export function connectPublicSafetyPanel(dialog,launcher,{clock=()=>480,onOpen=(
   if(!board.children.length){const li=document.createElement('li');li.textContent='No simulated calls queued.';board.append(li);}
   read.disabled=!recent;
  }
- function report(call){recent=call;if(call){status.textContent=call.id+' · '+call.status+' (simulation only)';}else status.textContent='No active simulated call.';render();}
+ function report(call,renderBoard=true){recent=call;if(call){status.textContent=call.id+' · '+call.status+' (simulation only)';}else status.textContent='No active simulated call.';if(renderBoard)render();}
+ // Keep the opt-in automatic queue and read-aloud state current without rebuilding
+ // the DOM every animation frame. A closed dialog refreshes when reopened.
+ function onAutoChange(call){
+  if(call)report(call,dialog.open);
+  else if(recent&&!manager.calls.some(c=>c.exerciseKey===recent.exerciseKey))report(null,dialog.open);
+  else if(dialog.open)render();
+ }
  launcher.addEventListener('click',()=>{if(!dialog.open){onOpen();dialog.showModal();render();}});
  dialog.addEventListener('close',()=>onClose());
  for(const b of dialog.querySelectorAll('[data-safety-service]'))b.addEventListener('click',()=>{const call=manager.add(b.dataset.safetyService);if(call)report(call);else status.textContent='Simulation queue is full or invalid.';});

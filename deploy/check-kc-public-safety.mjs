@@ -140,6 +140,41 @@ try {
   await dialog.getByRole('button',{name:'Clear',exact:true}).click();
   assert.deepEqual(await snapshot(),[]);
   assert.match(await dialog.innerText(),/No simulated calls queued/);
+  // Drive synthetic time synchronously while the actual dialog is open. This
+  // avoids wall-clock sleeps/RAF races and still exercises the real UI handlers.
+  const autoProof = await page.evaluate(() => {
+    const dlg = document.querySelector('#public-safety'), q = window.KC3D.callManager;
+    const select = name => dlg.querySelector('[data-safety-' + name + ']');
+    const queue = select('queue'), status = select('status'), read = select('read');
+    const state = stage => queue.textContent.includes(stage) && status.textContent.includes(stage);
+    dlg.querySelector('[data-safety-service="EMS"]').click();
+    select('advance').click(); select('advance').click();
+    const manualComplete = state('COMPLETE_SIM') && !read.disabled;
+    select('auto').click();
+    q.tick(8);
+    const expired = q.snapshot().length === 0 && queue.textContent.includes('No simulated calls queued') && read.disabled;
+    q.tick(27);
+    const queued = state('QUEUED') && q.snapshot().length === 1 && q.snapshot()[0].source === 'SIM';
+    const row = queue.firstElementChild;
+    q.tick(1);
+    const idleSameNode = row === queue.firstElementChild;
+    q.tick(3);
+    const assigned = state('ASSIGNED_SIM') && q.activeVehicles().length === 1;
+    q.tick(26);
+    const completed = state('COMPLETE_SIM') && q.activeVehicles().length === 0;
+    const previous = q.snapshot()[0].exerciseKey;
+    q.tick(8);
+    const rollover = q.snapshot().length === 1 && q.snapshot().every(c => c.exerciseKey !== previous && c.source === 'SIM') && state('QUEUED');
+    select('reset').click(); select('auto').click();
+    q.tick(100);
+    const clearedAndOff = !q.auto && q.snapshot().length === 0 && queue.textContent.includes('No simulated calls queued') && read.disabled;
+    return {manualComplete, expired, queued, idleSameNode, assigned, completed, rollover, clearedAndOff};
+  });
+  assert.deepEqual(autoProof, {
+    manualComplete: true, expired: true, queued: true, idleSameNode: true,
+    assigned: true, completed: true, rollover: true, clearedAndOff: true,
+  }, 'opt-in automatic fictional queue and expired announcement controls');
+  console.log('KC 3D assembled browser: Auto SIM queue creation, assignment, completion, expiry, rollover, idle-node stability and opt-out passed.');
   assert.deepEqual(radioAttempts, [], 'No automatic radio request (even blocked)');
   assert.equal(ctx.pages().length, 1, 'No listening popup was opened');
   assert.deepEqual(pageErrors, [], 'Page errors');
