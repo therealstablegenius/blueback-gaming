@@ -1,0 +1,216 @@
+{
+  "date": "2026-12-29",
+  "baseMain": "0de1b22e08a82f660b7c8807d7bea73c56a80009",
+  "source": "USGS ComCat FDSN count",
+  "sourceAccess": "web retrieval inaccessible; no verified HTTP response or count",
+  "actualCount": null,
+  "eligibleObservationCount": 0,
+  "sourceGeneration": null,
+  "cors": null,
+  "actualProviderCallsVerified": 0,
+  "manualWebRetrievalAttempts": 1,
+  "automatedPolls": 0,
+  "fixtureResults": {
+    "n": 7697,
+    "results": [
+      {
+        "name": "fixed complete UTC day, exact source endpoint and geography",
+        "pass": true
+      },
+      {
+        "name": "leap year, month/year rollover and DST-independent completed windows",
+        "pass": true
+      },
+      {
+        "name": "invalid plan time rejected",
+        "pass": true
+      },
+      {
+        "name": "canonical count syntax accepted, receipt age not observation age",
+        "pass": true
+      },
+      {
+        "name": "zero response is a catalog count, not a no-earthquake or safety assertion",
+        "pass": true
+      },
+      {
+        "name": "positive canonical integer and deliberately bounded count",
+        "pass": true
+      },
+      {
+        "name": "no implicit numeric coercion or permissive parse",
+        "pass": true
+      },
+      {
+        "name": "HTTP errors and non-text responses are unavailable, never zero",
+        "pass": true
+      },
+      {
+        "name": "strict capture fields: no raw event records or extra fields",
+        "pass": true
+      },
+      {
+        "name": "wrong route, scope, threshold, date, format or extra parameter rejected",
+        "pass": true
+      },
+      {
+        "name": "redirects and arbitrary successful body not accepted",
+        "pass": true
+      },
+      {
+        "name": "invalid request/receipt/now and clock reversal fail closed",
+        "pass": true
+      },
+      {
+        "name": "bounded response latency, exact threshold accepted",
+        "pass": true
+      },
+      {
+        "name": "receipt review age cutoff strict, no cached restamp",
+        "pass": true
+      },
+      {
+        "name": "UTC midnight rollover expires previous day even within receipt TTL",
+        "pass": true
+      },
+      {
+        "name": "packet crossing midnight cannot label prior day as current review",
+        "pass": true
+      },
+      {
+        "name": "same-day revised count is not a safety trend or live observation",
+        "pass": true
+      },
+      {
+        "name": "disposition deterministic and original input not modified",
+        "pass": true
+      }
+    ],
+    "mutants": [
+      {
+        "name": "previous-day window bypass",
+        "rejected": true,
+        "failed": [
+          "fixed complete UTC day, exact source endpoint and geography",
+          "leap year, month/year rollover and DST-independent completed windows",
+          "canonical count syntax accepted, receipt age not observation age"
+        ]
+      },
+      {
+        "name": "wrong geographic threshold",
+        "rejected": true,
+        "failed": [
+          "fixed complete UTC day, exact source endpoint and geography",
+          "wrong route, scope, threshold, date, format or extra parameter rejected"
+        ]
+      },
+      {
+        "name": "ignore redirect",
+        "rejected": true,
+        "failed": [
+          "wrong route, scope, threshold, date, format or extra parameter rejected",
+          "redirects and arbitrary successful body not accepted"
+        ]
+      },
+      {
+        "name": "skip receipt expiry",
+        "rejected": true,
+        "failed": [
+          "receipt review age cutoff strict, no cached restamp"
+        ]
+      },
+      {
+        "name": "skip day rollover",
+        "rejected": true,
+        "failed": [
+          "UTC midnight rollover expires previous day even within receipt TTL",
+          "packet crossing midnight cannot label prior day as current review"
+        ]
+      },
+      {
+        "name": "accept non-200",
+        "rejected": true,
+        "failed": [
+          "HTTP errors and non-text responses are unavailable, never zero"
+        ]
+      },
+      {
+        "name": "allow leading zero",
+        "rejected": true,
+        "failed": [
+          "no implicit numeric coercion or permissive parse"
+        ]
+      },
+      {
+        "name": "omit latency check",
+        "rejected": true,
+        "failed": [
+          "bounded response latency, exact threshold accepted"
+        ]
+      },
+      {
+        "name": "public display authority",
+        "rejected": true,
+        "failed": [
+          "canonical count syntax accepted, receipt age not observation age",
+          "positive canonical integer and deliberately bounded count",
+          "no implicit numeric coercion or permissive parse",
+          "HTTP errors and non-text responses are unavailable, never zero",
+          "strict capture fields: no raw event records or extra fields",
+          "wrong route, scope, threshold, date, format or extra parameter rejected",
+          "redirects and arbitrary successful body not accepted",
+          "invalid request/receipt/now and clock reversal fail closed",
+          "bounded response latency, exact threshold accepted",
+          "receipt review age cutoff strict, no cached restamp",
+          "UTC midnight rollover expires previous day even within receipt TTL",
+          "packet crossing midnight cannot label prior day as current review",
+          "same-day revised count is not a safety trend or live observation"
+        ]
+      },
+      {
+        "name": "mark count as observed",
+        "rejected": true,
+        "failed": [
+          "canonical count syntax accepted, receipt age not observation age",
+          "same-day revised count is not a safety trend or live observation"
+        ]
+      },
+      {
+        "name": "unbounded count",
+        "rejected": true,
+        "failed": [
+          "positive canonical integer and deliberately bounded count"
+        ]
+      },
+      {
+        "name": "allow extra capture fields",
+        "rejected": true,
+        "failed": [
+          "strict capture fields: no raw event records or extra fields"
+        ]
+      }
+    ],
+    "native": "pending exact PR CI"
+  },
+  "authority": {
+    "publicDisplay": false,
+    "poll": false,
+    "gameplay": false,
+    "safetyClearance": false
+  },
+  "release": {
+    "production": false,
+    "mainChanged": false,
+    "costIncurred": false
+  },
+  "airRail": {
+    "confirmation": "2 near-due scheduled MCI services, no position",
+    "airRequests": 0,
+    "railRequests": 0,
+    "eligibleObservations": 0,
+    "providerDrafts": 2,
+    "sentConfirmed": 0,
+    "repliesConfirmed": 0,
+    "credentialsConfirmed": 0
+  }
+}
