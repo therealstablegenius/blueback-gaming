@@ -24,3 +24,24 @@ details { margin: 0 0 16px; } summary { cursor: pointer; font-weight: 700; paddi
 #book36 .nums { display: flex; gap: 22px; margin: 0; } #book36 .nums span { display: grid; font-size: 15px; } #book36 .nums b { font-size: 30px; line-height: 1.1; } #book36 .weigh { width: 100%; margin-top: 18px; background: var(--ink); color: var(--paper); border-color: var(--ink); font-size: 19px; min-height: 54px; } #book36 .verdict { font-size: 20px; line-height: 1.45; margin-top: 18px; } #book36 .verdict p { margin: 0 0 .55em; } #book36 .ink { animation: ink .9s both; } @keyframes ink { from { opacity: 0; filter: blur(6px); } } #book36 .last { display: grid; gap: 8px; margin-top: 16px; padding-top: 14px; border-top: 1px solid var(--rule); } #book36 .last p { font-weight: 700; margin: 0; } #book36 .last button { justify-content: flex-start; text-align: left; } #book36 .roll { margin: 18px 0 0; padding: 0; list-style: none; font-size: 15px; }
 #book36 details { border-top: 1px solid var(--rule); padding-top: 6px; } #book36 details div { display: flex; flex-wrap: wrap; gap: 8px; } #book36 .note { position: fixed; z-index: 4; left: 0; right: 0; bottom: 20px; margin: 0; text-align: center; font-style: italic; color: #ffe2cf; text-shadow: 0 1px 6px #000, 0 0 3px #000; opacity: 0; transition: opacity 1.4s; pointer-events: none; } #book36 .note.on { opacity: 1; }
 @media (max-width: 820px) { #book36 .book { grid-template-columns: 1fr; margin: 0; } #book36 .leaf { padding: 22px 18px 28px; } #book36 .leaf + .leaf { box-shadow: none; border-top: 1px solid var(--rule); } #book36 fieldset button { flex: 1 1 100%; justify-content: flex-start; text-align: left; } } @media (prefers-reduced-motion: reduce) { #book36 .scales g, #book36 .fin, #book36 .book, #book36 .note { transition: none; } }
+
+/* HEAVELL only: the shared upper-right radio dock intercepts the game HUD
+   on the original layout. Keep both controls outside it without hiding radio. */
+html:not([data-saga]) body:has(.sx8-dock-tr) #play #tools {
+  left: max(20px, env(safe-area-inset-left)); right: auto; top: auto;
+  bottom: calc(46px + env(safe-area-inset-bottom));
+  display: flex; gap: 8px;
+}
+@media (pointer: coarse) and (orientation: portrait) {
+  html:not([data-saga]) body:has(.sx8-dock-tr) #play #tools {
+    bottom: calc(160px + env(safe-area-inset-bottom));
+  }
+  html:not([data-saga]) body:has(.sx8-dock-tr) #cap {
+    bottom: calc(222px + env(safe-area-inset-bottom));
+  }
+}
+@media (pointer: coarse) and (orientation: landscape) {
+  html:not([data-saga]) body:has(.sx8-dock-tr) #play #tools {
+    top: calc(136px + env(safe-area-inset-top)); bottom: auto;
+  }
+}

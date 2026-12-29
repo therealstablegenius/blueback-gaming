@@ -13,6 +13,11 @@ mkdirSync(output,{recursive:true});
 const path='axiom0-casino/floor/heavell-kit.js', base='26e9d8355c2e000f3901b760a326d3f97c985150';
 const baseline=execFileSync('git',['show',base+':'+path],{encoding:'utf8'}), candidate=readFileSync(path,'utf8');
 assert.equal(readFileSync(resolve(root,'casino-floor/heavell-kit.js'),'utf8'),candidate);
+const cssPath='axiom0-casino/floor/heavell.css';
+const beforeCss=execFileSync('git',['show',base+':'+cssPath],{encoding:'utf8'}),afterCss=readFileSync(cssPath,'utf8');
+assert.ok(afterCss.startsWith(beforeCss));
+assert.equal(readFileSync(resolve(root,'casino-floor/heavell.css'),'utf8'),afterCss);
+const cssAddition=afterCss.slice(beforeCss.length);
 const types={'.html':'text/html','.css':'text/css','.js':'application/javascript','.json':'application/json','.jpg':'image/jpeg','.png':'image/png','.webp':'image/webp','.mp3':'audio/mpeg','.wav':'audio/wav','.mp4':'video/mp4','.glb':'model/gltf-binary','.wasm':'application/wasm','.svg':'image/svg+xml'};
 const server=createServer((req,res)=>{try{const file=resolve(root,'.'+decodeURIComponent(new URL(req.url,'http://localhost').pathname));if(!file.startsWith(root+sep)||!statSync(file).isFile())throw Error('missing');res.writeHead(200,{'content-type':types[extname(file)]||'application/octet-stream','cache-control':'no-store'});res.end(readFileSync(file));}catch{res.writeHead(404);res.end('not found');}});
 await new Promise(r=>server.listen(0,'127.0.0.1',r));
@@ -25,7 +30,7 @@ try{
     for(const variant of ['before','after']){
       const ctx=await browser.newContext({viewport,hasTouch:mobile,isMobile:mobile,deviceScaleFactor:1,reducedMotion:'reduce',serviceWorkers:'block'});
       try{
-        await ctx.route('**/*',async route=>{const url=new URL(route.request().url());if(url.origin!==origin&&url.protocol!=='blob:'&&url.protocol!=='data:')return route.abort();if(url.pathname==='/casino-floor/heavell-kit.js')return route.fulfill({status:200,contentType:'application/javascript',body:variant==='before'?baseline:candidate});return route.continue();});
+        await ctx.route('**/*',async route=>{const url=new URL(route.request().url());if(url.origin!==origin&&url.protocol!=='blob:'&&url.protocol!=='data:')return route.abort();if(url.pathname==='/casino-floor/heavell-kit.js')return route.fulfill({status:200,contentType:'application/javascript',body:variant==='before'?baseline:candidate});if(url.pathname==='/casino-floor/heavell.css')return route.fulfill({status:200,contentType:'text/css',body:variant==='before'?beforeCss:afterCss});return route.continue();});
         await ctx.addInitScript(()=>{
           let seed=731992; Math.random=()=>((seed=(Math.imul(seed,1664525)+1013904223)>>>0)/4294967296);
           localStorage.setItem('heavell-v1',JSON.stringify({open:1,at:{},ledger:{},sound:false}));
@@ -55,6 +60,24 @@ try{
         }
         const to=await page.evaluate(()=>{const p=Heavell.game.play.p;return [p.x,p.z];});
         const motion=Math.hypot(to[0]-from[0],to[1]-from[1]);assert.ok(motion>0.2);
+        // Preserve the original baseline hit-test failure, then use the same HUD clearance
+        // for both geometry variants. Actual candidate uses the served CSS, not an injected fix.
+        await page.waitForFunction(()=>!!document.querySelector('.sx8-dock-tr .sx8-sw'),null,{timeout:20000});
+        const hit=()=>page.evaluate(()=>{
+          const rect=id=>document.querySelector(id).getBoundingClientRect();
+          const status=id=>{const el=document.querySelector(id),r=rect(id),other=document.elementFromPoint(r.x+r.width/2,r.y+r.height/2);return {hit:el===other||el.contains(other),blocker:other?.closest('.sx8-dock')?.className||other?.id||null,rect:[r.x,r.y,r.width,r.height]};};
+          const dock=document.querySelector('.sx8-dock-tr .sx8-sw');
+          return {pause:status('#pause'),book:status('#book'),radioVisible:!!dock?.getClientRects().length,radioState:dock?.getAttribute('aria-checked')};
+        });
+        const baselineHit=await hit();
+        if(variant==='before'){
+          if(!mobile){assert.equal(baselineHit.pause.hit,false);assert.match(baselineHit.pause.blocker,/sx8-dock/);}
+          await page.addStyleTag({content:cssAddition});
+        }
+        const cleared=await hit();
+        assert.ok(cleared.pause.hit&&cleared.book.hit&&cleared.radioVisible&&cleared.radioState==='false',JSON.stringify(cleared));
+        await click('#book');await page.waitForFunction(()=>Heavell.paused&&!document.querySelector('#page').hidden);
+        await click('#shut');await page.waitForFunction(()=>!Heavell.paused&&document.querySelector('#page').hidden);
         await click('#pause');await page.waitForFunction(()=>Heavell.paused);
         const picture=await page.evaluate(({variant})=>{
           const H=Heavell,{camera,zone}=H; H.auto=false;
@@ -83,7 +106,7 @@ try{
         const disposal=await page.evaluate(()=>({events:window.__lampDisposals,removed:!Heavell.scene.getObjectByName('veil-street-lights')}));
         assert.equal(disposal.events,variant==='after'?5:0);assert.ok(disposal.removed);assert.deepEqual(errors,[]);
         const {floor,ledger,...metrics}=picture;
-        rows.push({device,variant,low,...metrics,floorSha:sha(floor),ledgerSha:sha(ledger),motionM:motion,disposal,pngBytes:png.length,pngSha256:sha(png),pausedResumed:true,errors});
+        rows.push({device,variant,low,...metrics,floorSha:sha(floor),ledgerSha:sha(ledger),motionM:motion,baselineHit,cleared,disposal,pngBytes:png.length,pngSha256:sha(png),pausedResumed:true,errors});
         console.log(device,variant,JSON.stringify(rows.at(-1)));
       }finally{await ctx.close();}
     }
