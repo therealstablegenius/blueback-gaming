@@ -14,6 +14,7 @@ import { StreetPeople } from './kc-people.js';
 import { Dash } from './kc-dash.js';
 import { Traffic } from './kc-traffic.js';
 import { Police } from './kc-police.js';
+import { createOnTheBeat } from './kc-on-the-beat.js'; // ON THE BEAT + Career Ladder + Dispatch Callouts (Premium Feature Agent, 2026-12-29)
 import { EnforcementUI } from './kc-enforcement-ui.js';
 import { KCAirNPCs } from './kc-air-npcs.js';
 import { ObservedAirView, AirportTrafficView } from './kmkc-air-view.js';
@@ -364,6 +365,27 @@ const police = new Police(scene, { ground: (x, z) => ground(x, z), traffic, toMe
   onEscaped: () => enforcementUI.hidePullOver(),
 } });
 $('record-btn').addEventListener('click', () => { clearInput(); enforcementUI.openDrawer(police.record, drawerMembers()); });
+/* ---------------- ON THE BEAT (Premium Feature Agent, 2026-12-29) ----------------
+   Howard's Assignment #1 + the queued Career Ladder and Dispatch Callouts,
+   as three MEMBERS offerings. Guarded by safeFeature like every optional
+   feature since the 2026-12-28 prevention build: a failure here can never
+   kill the city. Play credits only; free-roam driving is never gated. */
+let onTheBeat = null;
+safeFeature('ON THE BEAT patrol game', () => {
+  onTheBeat = createOnTheBeat({
+    police,
+    say: (t) => say(t),
+    player: () => drive.state,
+    driving: () => cam.mode === 'drive',
+    trafficCars: () => traffic.cars,
+    jurisdictionOf: (x, z) => police.jurisdictionOf(x, z),
+    grantCredits: (n) => { police.balance += n; try { localStorage.setItem('kc3d-play-credits-v1', String(police.balance)); } catch { /* in-memory */ } },
+    beginUnit: (roster) => { drive.useSpec({ name: roster.vehicleId, kind: 'suv', color: 0x14181f, accel: 6, top: 36, steer: 0.5 }); if (cam.mode === 'drive') drive.enter(drive.state.x, drive.state.z, drive.state.yaw); },
+    endUnit: () => { drive.useSpec(null); if (cam.mode === 'drive') drive.enter(drive.state.x, drive.state.z, drive.state.yaw); },
+    goToJurisdiction: (jid) => { const a = police.anchorPts[jid]; if (a) { const ll = geo.toLatLon(a.x, a.z); go(ll.lat, ll.lon, jid).then(() => { if (cam.mode !== 'drive') setMode('drive'); }); } },
+  });
+});
+
 const cam = { mode: 'orbit', x: 0, z: 0, y: 45, dist: 420, yaw: 0.5, pitch: 0.75, px: 0, py: 120, pz: 0, vy: 0 };
 // The Apex 300: Fly mode pilots it from behind. It lands on streets, yards and roofs, and buildings stop it.
 const ship = buildCraft(), craft = new DuctedCraft().withTrack(new KernelTrack({ mass: 1450, msl0: BASE })), look = { yaw: 0, pitch: 0 }; // flies on the aerospace kernel (kc-flight.js)
@@ -866,6 +888,14 @@ const MEMBERS = [
   { name: 'Boat — the Blueback Marinas desk', sub: 'launches on the rivers and lakes — the Missouri at River Market, the Mississippi at St. Louis', tier: 'SUPPORTER', run: () => setMode('boat') },
   { name: 'Flight School & plane rental', sub: 'Howard Rice Aerospace — lessons and rentals at four fields, in the Companies menu', tier: 'SUPPORTER', run: () => { const d = $('companies'); if (!d.open) { clearInput(); d.showModal(); } } },
 ];
+safeFeature('ON THE BEAT members entries', () => {
+  if (!onTheBeat) return;
+  MEMBERS.unshift(
+    { name: 'ON THE BEAT — Patrol the Living City', sub: 'work a patrol shift in your roster unit: lightbar stops, house-engine citations, shift pay in play credits', tier: 'VIP', run: () => onTheBeat.openPanel() },
+    { name: 'Career Ladder — ON THE BEAT', sub: 'Rookie to Sergeant: XP, rank pay and jurisdiction unlocks — gates shifts only, the map stays free', tier: 'VIP', run: () => onTheBeat.openPanel() },
+    { name: 'Dispatch Callouts', sub: 'live calls on the net: named citizens, response windows, in-jurisdiction bonuses', tier: 'SEASON PASS', run: () => onTheBeat.openPanel() },
+  );
+});
 safeFeature('Members panel', () => {
   const body = $('members').querySelector('[data-members-body]');
   const list = document.createElement('div'); list.className = 'sites';
@@ -1204,6 +1234,7 @@ function frame(now) {
   observedAir.update(cam.mode==='orbit'||cam.mode==='fly'); observedRail.update(); transportAudio.update(camera,observedAir,observedRail);
   dash.update(dt, me); ambDt += dt; if ((ambFlip = !ambFlip)) { const adt = Math.min(0.1, ambDt); ambDt = 0; souls.update(adt, me); shops.update(adt, me); } callManager.tick(dt); traffic.setSafetyAssignments(callManager.activeVehicles()); traffic.group.visible = cam.mode !== 'orbit' || cam.dist < 600; if (traffic.group.visible) traffic.update(dt, me);
   police.update(dt, { driving: cam.mode === 'drive', player: drive.state, streetName: hudStreet });
+  if (onTheBeat) onTheBeat.tick(dt); // ON THE BEAT shift loop (self-guarding: a tick error stands the game down, never the city)
   homes.update(dt, x, z, cam.mode === 'orbit' || cam.mode === 'fly', cam.mode === 'orbit' ? Math.max(260, cam.dist * 0.8) : 260); homePhotos.update(dt, x, z);
   if (homeView) { const s = homePhotos.slots.find((q) => q.home === homeView && q.pose); if (cam.mode !== 'orbit' || fingers.size || Math.hypot(homeView.x - x, homeView.z - z) > 60) homeView = null; else if (s) { cam.yaw = s.pose.yaw; cam.pitch = 0.3; cam.dist = Math.max(34, s.pose.w * 2.6); homeView = null; } }
   people.mesh.visible = cam.mode !== 'orbit' || cam.dist < 320; if (people.mesh.visible) people.update(dt, x, z);
