@@ -1,0 +1,48 @@
+name: Reserve transport audio native fault boundary
+on:
+  pull_request:
+    branches: ['reserve/map-stability-transport-audio-speed-20261229']
+    paths:
+      - 'deploy/check-transport-audio-native.mjs'
+      - '.github/workflows/transport-audio-native-reserve.yml'
+permissions:
+  contents: read
+concurrency:
+  group: transport-audio-native-reserve-${{ github.ref }}
+  cancel-in-progress: true
+jobs:
+  paired:
+    if: github.head_ref == 'reserve/map-stability-transport-audio-native-20261229'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 12
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: ${{ github.event.pull_request.head.sha }}
+          fetch-depth: 3
+          persist-credentials: false
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 24
+      - name: Exact module inputs and local native unit test
+        run: |
+          mkdir -p /tmp/transport-audio-native
+          git show 829736141031806d5b3200eb0d256484767776e1:axiom0-casino/floor/transport-audio.js > /tmp/transport-audio-native/baseline.js
+          test "$(git hash-object /tmp/transport-audio-native/baseline.js)" = f7778aac78be3aedac53f2a36afe405cfe3b424e
+          test "$(git hash-object axiom0-casino/floor/transport-audio.js)" = 7251e0d9c8d39d86b960344afbccc9ff79cf76d1
+          node --test test-transport-audio.mjs
+      - run: npm ci --no-audit --no-fund
+        working-directory: engine/axiom
+      - run: npx --no-install playwright install --with-deps chromium
+        working-directory: engine/axiom
+      - name: Paired native audio and real local WebGL loop
+        run: |
+          lscpu
+          node deploy/check-transport-audio-native.mjs /tmp/transport-audio-native/baseline.js axiom0-casino/floor/transport-audio.js /tmp/transport-audio-native/results.json
+          cat /tmp/transport-audio-native/results.json
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: transport-audio-native-pair
+          path: /tmp/transport-audio-native/results.json
+          if-no-files-found: warn
