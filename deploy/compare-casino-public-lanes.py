@@ -45,6 +45,38 @@ def remove_stamp(data):
     if re.match(rb'^// Blueback Gaming build [a-f0-9]{12} \| [^\n]+ \| /build\.json\n',data):
         return data.partition(b'\n')[2]
     return data
+def html_delta(expected, served):
+    """Only log sizes and known marker counts. No script bodies, identifiers or URLs."""
+    tags = re.compile(rb'<script\b[^>]*>.*?</script\s*>', re.I | re.S)
+    def scripts(data):
+        return [m.group() for m in tags.finditer(data)]
+    original = scripts(expected)
+    actual = scripts(served)
+    inserted = []
+    remaining = original.copy()
+    for tag in actual:
+        if tag in remaining:
+            remaining.remove(tag)
+        else:
+            inserted.append(tag)
+    delta = b'\n'.join(inserted).lower()
+    # Diagnostics never affect the strict release predicate.
+    without_added = served
+    for tag in inserted:
+        without_added = without_added.replace(tag, b'', 1)
+    return dict(local_bytes=len(expected),served_bytes=len(served),
+                original_scripts_missing_or_changed=len(remaining),additional_scripts=len(inserted),
+                insights=delta.count(b'cloudflareinsights.com'),beacons=delta.count(b'data-cf-beacon'),
+                challenge_platform=delta.count(b'challenge-platform'),email_decode=delta.count(b'email-decode'),
+                exact_after_additional_script_removal=without_added==expected,
+                only_whitespace_elsewhere=b' '.join(without_added.split())==b' '.join(expected.split()))
+
+fixture = b'<body><script src="game.js"></script></body>'
+sample = html_delta(fixture,fixture.replace(b'</body>',b'<script data-cf-beacon="fixture"></script></body>'))
+assert sample['exact_after_additional_script_removal'] and sample['beacons']==1 and sample['additional_scripts']==1
+assert not html_delta(fixture,fixture.replace(b'game.js',b'other.js'))['exact_after_additional_script_removal']
+assert not html_delta(fixture,fixture+b'changed')['only_whitespace_elsewhere']
+
 local=Path(sys.argv[1])
 built=json.loads((local/'build.json').read_bytes())
 first,raw=fetch('/build.json')
@@ -74,6 +106,8 @@ if same:
         path='/'+name; file=local/name
         result,data=fetch(path)
         result.update(local_asset_exists=file.is_file(),local_raw_sha256=digest(file.read_bytes()) if file.is_file() else None,local_payload_match=bool(data) and file.is_file() and data==file.read_bytes())
+        if file.is_file() and name.endswith('.html') and result.get('status')==200 and data and not result['local_payload_match']:
+            result['html_diagnostic']=html_delta(file.read_bytes(),data)
         report['rows'].append(result)
 last,last_raw=fetch('/build.json')
 report['manifest_after']=last
