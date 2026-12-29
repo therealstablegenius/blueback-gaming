@@ -1,0 +1,77 @@
+THE DON — equipment resource isolation during preview disposal
+December 29, 2026 (Kansas City); reserve only.
+
+Parent arsenal: 7f52597b3996c9b438ad337facf9538edae624cf
+Read-only main: 958da5fbdb6e71c58cf9a2c241d584d047e04043
+Read-only campaign foundation: 1c87fde006311308057cfebc6186f38cb372e8e6
+Comparison before change: arsenal 146 ahead / 42 behind production.
+Common ancestor 1eb618f910fb102f66a0f7b66dd0f7a9237a9ce1.
+Draft PR #266 remains open, draft and non-mergeable; no merge.
+
+Problem: the previous renderer recovery correctly discarded the failed
+context, but the lower-level display model adapter stopped at the first
+resource or detach listener exception. Later geometries/materials could
+be skipped, including on the invisible LOD. This affects equipment and
+hangar preview selection and dismissal, not weapons or vehicle physics.
+
+Change: unify the preview-specific release path for both vehicle and
+equipment models. Collect unique owned geometries, used materials,
+registered equipment materials (including unused ones), and instanced
+meshes across both tiers. Attempt each separately and detach each direct
+child even after a fault. Rethrow the first exception so the existing
+preview recovery abandons the affected renderer; the per-model guard
+prevents repeated disposal. This does not change mission asset disposal,
+scene art, models/LODs, catalog, animation, camera, input, character,
+dialogue, or campaign code. Current inspected models are procedural,
+with no new textures/imports. No claim to release shared/future textures.
+
+Tests executed against exact fetched branch source and candidate in the
+isolated V8 runtime with original Three.js r170 source blob
+6bc781491ae24ffd29ee22c8f019cdb67c2c61b7. Adapted ES-module import/export
+wiring and supplied Node test/assert and DOM Event/EventTarget shims.
+The checkout/server was unavailable, so no native Node/Chromium run.
+Geometry, transforms, material and geometry disposal dispatch and
+model removal events were actual Three.js CPU operations. GPU/canvas
+renderer events were fixtures; no physical WebGL or GPU-memory claim.
+
+Suites: arsenal-preview-disposal.test.mjs (new),
+arsenal-preview-lifecycle.test.mjs and arsenal-preview-frame.test.mjs.
+Parent: 23 groups pass, 6 groups fail (all new fault cases).
+Candidate: 29 groups pass, 0 fail, 0 skipped.
+New groups distinguish vehicle and equipment resource faults:
+- All 58 original models, both tiers; first geometry and later material
+  disposal throw; each unique owned resource emits its observed dispose
+  event once; preserve first failure; detach roots; repeat no-op.
+- Material-only failure preserves all other disposal attempts.
+- Root and tier removal listeners throw; all remaining disposal and
+  direct detachment attempted despite the fault.
+The original 23 groups pass including one-context asset switching,
+model replacement, context recovery, render/setup/shutdown faults,
+focus, touch-like drag fixtures, pose/camera cache and all 928 projection
+cases (618,088 vertices; minimum fill 0.60395098; peak 0.8400000000000011).
+Cache: 464 cold fits, 928 revisits, 1,856 avoided geometry sweeps.
+These are geometry/lifecycle counts, not frame times or FPS.
+A listener throwing within a resource event may still prevent another
+listener of that same event from running. We verify independent disposal
+attempts, not driver resource reclamation.
+
+Catalog unchanged: 58 original entries, 12 domains, 33 vehicle
+operations, 20 utilities, two standard issue, three inspect-only;
+all 58 inspectable. Reviewed main's aero-vehicles material batching,
+game-input shared controller contract, boat-core, and production's
+environment-crate PBR/geometry and campaign/game-core seams. Reuse
+existing preview models rather than adding unrelated geometry.
+
+Branch workflow checks: production and arsenal have the same six
+workflow blobs. Deploy-casino and In the Margin push triggers main only;
+Azure push main/azure-**, deploy main only; voice worker push voices;
+map-worker scheduled/manual, monitor scheduled/workflow_run/manual.
+Main's newer release gate triggers only the-don-release, and other
+push-triggered workflows are main or their specific branches; PR graphics
+and release verification workflows do not deploy. No workflow definition
+changed. This reserve ref is not a production deployment trigger.
+
+Outstanding: full native Node/Chromium regression, actual GPU/context
+recovery and memory/profile, physical controller/mobile, all nine
+campaign playthroughs, and coordinated production integration/release
+gate. Do not infer combined production readiness from isolated tests.
