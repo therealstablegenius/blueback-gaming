@@ -2,7 +2,7 @@ import * as THREE from './three.module.js';
 import * as api from './rotor-mechanics-core.js';
 function startWorkshop(THREE,api){
   const $=id=>document.getElementById(id), c=$("model"), reduced=matchMedia("(prefers-reduced-motion: reduce)");
-  let state=api.createState(), lastW=0, lastH=0, renderer, scene, camera, blades=[], rods=[], plate, shaft, raf=0, last=null, ready=false, destroyed=false, observer, view="oblique", utterance=null, inspected=new Set(), collectiveSeen=false, cyclicSeen=false;
+  let state=api.createState(), lastW=0, lastH=0, renderer, scene, camera, blades=[], rods=[], plate, shaft, raf=0, last=null, ready=false, destroyed=false, linkageFault=false, observer, view="oblique", utterance=null, inspected=new Set(), collectiveSeen=false, cyclicSeen=false;
   const colors=[0xa3dcff,0xffd17c,0xb8f995,0xf6a4d4], deg=v=>v*180/Math.PI, display=v=>`${v.toFixed(1)}°`;
   const stageStatus=t=>{$("renderStatus").textContent=t;};
   function invalidate(){if(!raf&&!destroyed&&!document.hidden)raf=requestAnimationFrame(frame);}
@@ -59,9 +59,9 @@ function startWorkshop(THREE,api){
       mesh(new THREE.ExtrudeGeometry(shape,{depth:3.62,bevelEnabled:false,curveSegments:8}),color,pitch,0,0,.73);
       mesh(new THREE.BoxGeometry(.37,.09,.24),dark,pitch,0,0,.65);
       mesh(new THREE.BoxGeometry(.045,.065,.30),color,pitch,0,0,4.34);
-      mesh(new THREE.BoxGeometry(.30,.07,.075),steel,pitch,.15,0,api.RING);
-      mesh(new THREE.SphereGeometry(.088,16,12),color,pitch,.30,0,api.RING);
-      const rod=mesh(new THREE.CylinderGeometry(.027,.027,1,12),color,scene);
+      mesh(new THREE.BoxGeometry(api.ARM,.07,.075),steel,pitch,api.ARM/2,0,api.RING);
+      mesh(new THREE.SphereGeometry(.088,16,12),color,pitch,api.ARM,0,api.RING);
+      const rod=mesh(new THREE.CylinderGeometry(.027,.027,api.LINK,12),color,scene);
       const joint=mesh(new THREE.SphereGeometry(.08,14,10),rubber,scene);
       rods.push({rod,joint});
     }
@@ -75,7 +75,7 @@ function startWorkshop(THREE,api){
     k.blades.forEach((b,i)=>{
       blades[i].rotation.z=b.pitch;
       const {rod,joint}=rods[i];scratch.fromArray(b.plate);end.fromArray(b.horn);joint.position.copy(scratch);
-      dir.subVectors(end,scratch);const length=dir.length();rod.position.copy(scratch).addScaledVector(dir,.5);rod.scale.y=length;rod.quaternion.setFromUnitVectors(up,dir.normalize());
+      dir.subVectors(end,scratch);rod.position.copy(scratch).addScaledVector(dir,.5);rod.quaternion.setFromUnitVectors(up,dir.normalize());
     });
     const w=c.clientWidth,h=c.clientHeight;if(!w||!h)return;
     if(w!==lastW||h!==lastH){renderer.setSize(w,h,false);camera.aspect=w/h;camera.updateProjectionMatrix();lastW=w;lastH=h;}
@@ -89,7 +89,14 @@ function startWorkshop(THREE,api){
   function frame(now){
     raf=0;if(destroyed||document.hidden)return;
     if(state.playing){if(last!==null)api.advance(state,(now-last)/1000);last=now;}
-    const k=api.kinematics(state);updateControls();
+    let k;
+    try{k=api.kinematics(state);}catch{
+      linkageFault=true;api.setPlaying(state,false);last=null;$("play").textContent="Rotate slowly";$("play").setAttribute("aria-pressed","false");
+      for(let i=0;i<4;i++){$("a"+i).textContent="—";$("p"+i).textContent="—";}
+      $("mean").textContent="—";stageStatus("Linkage outside the model range. Reset or adjust the controls.");return;
+    }
+    if(linkageFault){linkageFault=false;stageStatus(ready?"3D assembly ready. Use the controls and camera views.":"3D unavailable. Use the numerical controls and read the explanation.");}
+    updateControls();
     let mean=0;for(let i=0;i<4;i++){const b=k.blades[i];$("a"+i).textContent=display(deg(b.azimuth));$("p"+i).textContent=display(deg(b.pitch));mean+=b.pitch;}
     $("mean").textContent=display(deg(mean/4));updateCheck(k);
     try{draw(k);}catch{ready=false;stageStatus("3D rendering unavailable. The numerical inspection controls still work.");stop();}
@@ -113,7 +120,7 @@ function startWorkshop(THREE,api){
     if(utterance)return;
     const voice=speechSynthesis.getVoices().find(v=>v.localService&&v.lang.toLowerCase().startsWith("en"));
     if(!voice){$("audioStatus").textContent="No local English voice is available. Read the explanation above.";return;}
-    const u=new SpeechSynthesisUtterance("Raise collective to change all four blade pitches equally. Apply cyclic to tilt the swashplate. Rotate the rotor slowly or step through its angle to observe opposite blade pitch changes. This is an illustrative mechanism model, not a flight training qualification.");
+    const u=new SpeechSynthesisUtterance("Raise collective to change all four blade pitches equally. Apply cyclic to tilt the swashplate. Rotate the rotor slowly or step through its angle to observe opposite blade pitch changes. The pitch links retain a fixed length as the blade horns pivot. This is an illustrative mechanism model, not a flight training qualification.");
     utterance=u;u.voice=voice;u.onend=u.onerror=()=>{utterance=null;$("narrate").disabled=false;$("audioStatus").textContent="";};$("narrate").disabled=true;$("audioStatus").textContent="Reading explanation…";try{speechSynthesis.speak(u);}catch{u.onerror();}
   });
   window.addEventListener("pagehide",e=>{

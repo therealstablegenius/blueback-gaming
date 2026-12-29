@@ -20,8 +20,8 @@ try{
   await set('#collective',100);await p.waitForFunction(()=>document.querySelector('#mean').textContent==='12.0°');
   const pitches=()=>p.locator('td[id^=p]').allTextContents();
   assert.deepEqual(await pitches(),Array(4).fill('12.0°'));
-  await set('#cyclicX',100);await p.waitForFunction(()=>document.querySelector('#p1').textContent==='18.0°');
-  assert.deepEqual(await pitches(),['12.0°','18.0°','12.0°','6.0°']);
+  await set('#cyclicX',100);await p.waitForFunction(()=>document.querySelector('#p1').textContent==='18.9°');
+  assert.deepEqual(await pitches(),['12.0°','18.9°','12.0°','5.5°']);
   for(const angle of [0,90,180,270]){await set('#phase',angle);await p.waitForFunction(a=>document.querySelector('#phaseValue').textContent===a+'.0°',angle);}
   assert.match(await p.locator('#taskStatus').textContent(),/Inspection complete/);
   for(const id of ['overhead','side','perspective']){const before=await p.evaluate(()=>window.draws);await p.locator('#'+id).click();await p.waitForFunction(v=>window.draws>v,before);}

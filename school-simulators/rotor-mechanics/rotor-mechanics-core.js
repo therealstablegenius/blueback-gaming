@@ -1,6 +1,6 @@
 // Original educational rotor-kinematics model; no aerodynamic or OEM claims.
 function makeRotorMechanics(){
-  const TAU=2*Math.PI, DT=1/120, RATE=.8, MAX_STEPS=12, PITCH=12*Math.PI/180, HARMONIC=6*Math.PI/180, HUB=2.4, RING=.65;
+  const TAU=2*Math.PI, DT=1/120, RATE=.8, MAX_STEPS=12, PITCH=12*Math.PI/180, HUB=2.4, RING=.65, ARM=.30, GAP=1.2, LINK=Math.hypot(GAP,ARM), TILT=.05;
   const clamp=(v,a,b)=>Math.max(a,Math.min(b,v)), wrap=v=>((v%TAU)+TAU)%TAU;
   const norm=v=>{const n=Math.hypot(...v);return v.map(x=>x/n)};
   const cross=(a,b)=>[a[1]*b[2]-a[2]*b[1],a[2]*b[0]-a[0]*b[2],a[0]*b[1]-a[1]*b[0]];
@@ -26,19 +26,29 @@ function makeRotorMechanics(){
     return steps;
   }
   function kinematics(s){
-    const p=phase(s),sx=.16*s.x,sz=.16*s.z,center=[0,1.2+.25*s.collective,0];
+    const p=phase(s),sx=TILT*s.x,sz=TILT*s.z;
+    // Preserve the collective-only calibration while solving a closed, rigid linkage.
+    // All dimensions and targets are invented bench units, not aircraft data.
+    const rise=ARM*Math.sin(PITCH*s.collective);
+    const center=[0,HUB+rise-Math.hypot(GAP,rise),0];
     const normal=norm([-sx,1,-sz]),ex=norm([1,sx,0]),ez=norm(cross(ex,normal));
     const blades=[];
     for(let i=0;i<4;i++){
       const a=wrap(p+i*TAU/4),sin=Math.sin(a),cos=Math.cos(a);
-      const beta=PITCH*s.collective+HARMONIC*(s.x*sin+s.z*cos);
       const plate=center.map((v,j)=>v+RING*(ex[j]*sin+ez[j]*cos));
-      const hornX=.30*Math.cos(beta),hornZ=RING;
-      const horn=[hornX*cos+hornZ*sin,HUB+.30*Math.sin(beta),-hornX*sin+hornZ*cos];
+      // In the blade's radial/tangential/up frame, solve |horn - plate| = LINK.
+      // The principal branch is continuous near the neutral pose.
+      const pt=plate[0]*cos-plate[2]*sin, pr=plate[0]*sin+plate[2]*cos;
+      const dy=HUB-plate[1], dr=RING-pr, r=Math.hypot(dy,pt);
+      const q=(LINK*LINK-ARM*ARM-pt*pt-dy*dy-dr*dr)/(2*ARM*r);
+      if(!Number.isFinite(q)||Math.abs(q)>1+1e-12||r<1e-12)throw new RangeError("Unreachable rotor linkage");
+      const beta=Math.asin(clamp(q,-1,1))-Math.atan2(-pt,dy);
+      const hornX=ARM*Math.cos(beta),hornZ=RING;
+      const horn=[hornX*cos+hornZ*sin,HUB+ARM*Math.sin(beta),-hornX*sin+hornZ*cos];
       blades.push({azimuth:a,pitch:beta,plate,horn});
     }
     return {phase:p,center,normal,ex,ez,blades};
   }
-  return {TAU,DT,RATE,MAX_STEPS,HUB,RING,createState,phase,setControls,setPhase,setPlaying,advance,kinematics};
+  return {TAU,DT,RATE,MAX_STEPS,HUB,RING,ARM,GAP,LINK,TILT,createState,phase,setControls,setPhase,setPlaying,advance,kinematics};
 }
-export const {TAU,DT,RATE,MAX_STEPS,HUB,RING,createState,phase,setControls,setPhase,setPlaying,advance,kinematics}=makeRotorMechanics();
+export const {TAU,DT,RATE,MAX_STEPS,HUB,RING,ARM,GAP,LINK,TILT,createState,phase,setControls,setPhase,setPlaying,advance,kinematics}=makeRotorMechanics();
