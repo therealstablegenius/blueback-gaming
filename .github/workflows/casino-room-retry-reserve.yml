@@ -1,0 +1,55 @@
+name: Casino focused disposable room retry
+on:
+  pull_request:
+    paths:
+      - '.github/workflows/casino-room-retry-reserve.yml'
+permissions:
+  contents: read
+jobs:
+  retry:
+    if: github.head_ref == 'reserve/casino-public-readonly-probe-20261229-0227'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: ae35d3e95b35d56969e3403bc2101511ec133dbc
+          persist-credentials: false
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 24
+      - run: |
+          npm install --no-audit --no-fund
+          python -m pip install playwright
+          python -m playwright install --with-deps chromium
+      - uses: actions/checkout@v4
+        with:
+          ref: 3c4df2d2842c61efb98f38007fd8b8f94144b37d
+          path: qa-rooms
+          sparse-checkout: /deploy/check-ten-room-matrix.py
+          sparse-checkout-cone-mode: false
+          persist-credentials: false
+      - name: Assemble unmodified main and verify the test blob
+        id: build
+        run: |
+          test "$(git rev-parse HEAD)" = 'ae35d3e95b35d56969e3403bc2101511ec133dbc'
+          test "$(git hash-object qa-rooms/deploy/check-ten-room-matrix.py)" = '41d099671e3413f867e0ce1769c13b067f4a134a'
+          cp qa-rooms/deploy/check-ten-room-matrix.py deploy/
+          npm run build:casino
+      - name: Repeat mobile Solitaire, Blackjack control and two-player poker on independent stores
+        id: retry
+        env:
+          ROOM_MATRIX_HELD_ONLY: '1'
+        run: |
+          status=0
+          for trial in 1 2; do
+            if ! python -u deploy/check-ten-room-matrix.py; then status=1; fi
+            mv casino-ten-room-evidence "casino-retry-evidence-${trial}"
+          done
+          exit "$status"
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: casino-focused-retry-evidence
+          path: casino-retry-evidence-*/
+          retention-days: 10
