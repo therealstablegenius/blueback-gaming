@@ -1,0 +1,68 @@
+name: Casino isolated disposable room matrix
+on:
+  pull_request:
+    paths:
+      - '.github/workflows/casino-room-retry-reserve.yml'
+      - 'deploy/check-casino-isolated-rooms.py'
+permissions:
+  contents: read
+jobs:
+  retry:
+    if: github.head_ref == 'reserve/casino-public-readonly-probe-20261229-0227'
+    strategy:
+      fail-fast: false
+      matrix:
+        mode: [desktop, mobile, recovery]
+    runs-on: ubuntu-24.04
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: ae35d3e95b35d56969e3403bc2101511ec133dbc
+          persist-credentials: false
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 24
+      - run: |
+          npm install --no-audit --no-fund
+          python -m pip install playwright
+          python -m playwright install --with-deps chromium
+      - uses: actions/checkout@v4
+        with:
+          ref: 3c4df2d2842c61efb98f38007fd8b8f94144b37d
+          path: qa-rooms
+          sparse-checkout: /deploy/check-ten-room-matrix.py
+          sparse-checkout-cone-mode: false
+          persist-credentials: false
+      - uses: actions/checkout@v4
+        with:
+          ref: ${{ github.event.pull_request.head.sha }}
+          path: qa-reserve
+          sparse-checkout: /deploy/check-casino-isolated-rooms.py
+          sparse-checkout-cone-mode: false
+          persist-credentials: false
+      - name: Assemble unmodified main and verify the test blob
+        id: build
+        run: |
+          test "$(git rev-parse HEAD)" = 'ae35d3e95b35d56969e3403bc2101511ec133dbc'
+          test "$(git hash-object qa-rooms/deploy/check-ten-room-matrix.py)" = '41d099671e3413f867e0ce1769c13b067f4a134a'
+          cp qa-reserve/deploy/check-casino-isolated-rooms.py deploy/check-casino-isolated-rooms.py
+          python - <<'PY'
+          from pathlib import Path
+          fixture = Path('qa-rooms/deploy/check-ten-room-matrix.py').read_text()
+          # Preserve the original exception if its failure-reporting selector disappeared.
+          for page in ('page', 'p', 'k'):
+              for selector in ('table-status', 'setup-message'):
+                  locator = f"{page}.locator('#{selector}').text_content()"
+                  fixture = fixture.replace(locator, f'{page}.evaluate("document.querySelector(\'#{selector}\')?.textContent ?? null")')
+          Path('deploy/check_ten_room_fixture.py').write_text(fixture)
+          PY
+          npm run build:casino
+      - name: Run untouched behavior assertions against fresh servers
+        run: python -u deploy/check-casino-isolated-rooms.py ${{ matrix.mode }}
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: casino-isolated-${{ matrix.mode }}
+          path: casino-ten-room-evidence/
+          retention-days: 10

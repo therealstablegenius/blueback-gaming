@@ -1,0 +1,153 @@
+name: Casino production GET-only integrity diagnostic (reserve)
+on:
+  pull_request:
+    paths:
+      - '.github/workflows/casino-public-readonly-reserve.yml'
+      - 'deploy/check-casino-public-readonly.py'
+      - 'deploy/compare-casino-public-cabinets.py'
+      - 'deploy/compare-casino-public-lanes.py'
+permissions:
+  contents: read
+concurrency:
+  group: casino-public-readonly-${{ github.event.pull_request.number }}
+  cancel-in-progress: true
+jobs:
+  public_get:
+    if: github.head_ref == 'reserve/casino-public-readonly-probe-20261229-0227'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 18
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: ${{ github.event.pull_request.head.sha }}
+          persist-credentials: false
+          sparse-checkout: |
+            deploy/check-casino-public-readonly.py
+            deploy/compare-casino-public-cabinets.py
+            deploy/compare-casino-public-lanes.py
+          sparse-checkout-cone-mode: false
+      - name: GET-only public origin, bounded retry and manifest SHA-256
+        run: python3 deploy/check-casino-public-readonly.py
+      - uses: actions/checkout@v4
+        if: always()
+        with:
+          ref: ae35d3e95b35d56969e3403bc2101511ec133dbc
+          path: pinned-baseline
+          persist-credentials: false
+      - uses: actions/setup-node@v4
+        if: always()
+        with:
+          node-version: 24
+      - name: Build exact pinned baseline locally, never deploy
+        if: always()
+        working-directory: pinned-baseline
+        env:
+          WORKERS_CI_COMMIT_SHA: ae35d3e95b35d56969e3403bc2101511ec133dbc
+        run: |
+          npm install --no-audit --no-fund
+          npm run build:casino
+      - name: Compare exact local HTML and served manifest bytes, log metrics only
+        if: always()
+        run: python3 deploy/compare-casino-public-cabinets.py pinned-baseline/dist-casino
+      - name: Bracket manifest and compare JS payload stamps and published Don assembly
+        if: always()
+        run: python3 deploy/compare-casino-public-lanes.py pinned-baseline/dist-casino
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: casino-public-readonly-evidence
+          path: casino-public-readonly-evidence/
+          if-no-files-found: warn
+  baseline:
+    if: github.head_ref == 'reserve/casino-public-readonly-probe-20261229-0227'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 25
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: ae35d3e95b35d56969e3403bc2101511ec133dbc
+          persist-credentials: false
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 24
+      - run: npm install --no-audit --no-fund
+      - run: npm test
+      - run: npm run test:release
+        if: success() || failure()
+      - run: npm run test:saas
+        if: success() || failure()
+      - run: npm run build:casino
+        id: build
+        if: success() || failure()
+      - name: Unmodified audio release diagnostic
+        if: (success() || failure()) && steps.build.outcome == 'success'
+        run: |
+          python -m pip install playwright
+          python -m playwright install --with-deps chromium
+          python deploy/check-audio.py
+      - name: Check generated release dependencies after build
+        if: (success() || failure()) && steps.build.outcome == 'success'
+        run: npm run test:release
+  browser:
+    if: github.head_ref == 'reserve/casino-public-readonly-probe-20261229-0227'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: ae35d3e95b35d56969e3403bc2101511ec133dbc
+          persist-credentials: false
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 24
+      - run: |
+          npm install --no-audit --no-fund
+          python -m pip install playwright
+          python -m playwright install --with-deps chromium
+      - uses: actions/checkout@v4
+        with:
+          ref: b8b86e975eec9edf4f91eb54d4be823bb3921109
+          persist-credentials: false
+          path: qa-matrix
+          sparse-checkout-cone-mode: false
+          sparse-checkout: |
+            /deploy/check-casino-nonradio-reserve.py
+
+      - uses: actions/checkout@v4
+        with:
+          ref: 7a7129c8d2c090c97c634b6b07f5795887002800
+          persist-credentials: false
+          path: qa-fold
+          sparse-checkout-cone-mode: false
+          sparse-checkout: /deploy/check-audio.py
+      - uses: actions/checkout@v4
+        with:
+          ref: 3c4df2d2842c61efb98f38007fd8b8f94144b37d
+          persist-credentials: false
+          path: qa-rooms
+          sparse-checkout-cone-mode: false
+          sparse-checkout: /deploy/check-ten-room-matrix.py
+      - name: Verify pinned test fixtures and build untouched main runtime
+        id: tests
+        run: |
+          test "$(git rev-parse HEAD)" = 'ae35d3e95b35d56969e3403bc2101511ec133dbc'
+          test "$(git hash-object qa-rooms/deploy/check-ten-room-matrix.py)" = '41d099671e3413f867e0ce1769c13b067f4a134a'
+          test "$(git hash-object qa-matrix/deploy/check-casino-nonradio-reserve.py)" = 'dad508b0b7154bcda5f7b1f0ecb4accf0e3de10b'
+          test "$(git hash-object qa-fold/deploy/check-audio.py)" = '8cb5c365c435bcbb917d6c2c45dd98bef5c929c4'
+          cp qa-matrix/deploy/check-casino-nonradio-reserve.py qa-rooms/deploy/check-ten-room-matrix.py deploy/
+          cp qa-fold/deploy/check-audio.py deploy/check-audio-independent.py
+          npm run build:casino
+      - name: Ten rooms on both viewports, reconnect and committed response loss
+        run: python -u deploy/check-ten-room-matrix.py
+      - name: Four cabinets, welcome clip, signed receipt refusal, Studio pads and menu
+        if: (success() || failure()) && steps.tests.outcome == 'success'
+        run: python -u deploy/check-casino-nonradio-reserve.py
+      - name: Independent folded radio, TV, lobby and walk audio measurements
+        if: (success() || failure()) && steps.tests.outcome == 'success'
+        run: python -u deploy/check-audio-independent.py
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: current-main-casino-disposable-evidence
+          path: casino-ten-room-evidence/
+          retention-days: 10
