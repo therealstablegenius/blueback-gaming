@@ -80,15 +80,35 @@ export function fleetComparison(referenceId,selectedId,{profile,persistent=true,
   rows:fields.map(([label,value])=>[label,value(reference),selected?value(selected):'—']),
   note:persistent?'Course bests across all roles and episodes. Fictional arcade values, not actual vehicle specifications.':'Course bests include this session; local save unavailable. Fictional arcade values, not actual vehicle specifications.'};
 }
+// A pinned comparison remains a mounted read-only table during record refreshes.
+// Preserve row and cell identities; only change the text that actually changed.
+// If rows/cells were externally replaced, reconstruct the semantic table.
+const comparisonRows=new WeakMap();
 export function renderFleetComparison(body,view){
- const doc=body.ownerDocument;
+ if(!view){
+  if(body.children.length)body.replaceChildren();
+  comparisonRows.delete(body);
+  return;
+ }
+ const previous=comparisonRows.get(body);
+ if(previous?.length===view.rows.length&&body.children.length===view.rows.length&&
+  previous.every(({row,cells},i)=>row===body.children[i]&&row.children.length===cells.length&&
+   cells.every((cell,j)=>cell===row.children[j])&&cells[0].getAttribute?.('scope')==='row')){
+  previous.forEach(({cells},i)=>cells.forEach((cell,j)=>{
+   const value=view.rows[i][j];
+   if(cell.textContent!==value)cell.textContent=value;
+  }));
+  return;
+ }
+ const doc=body.ownerDocument,rows=[];
  body.replaceChildren();
- if(!view)return;
  for(const [label,reference,selected] of view.rows){
   const row=doc.createElement('tr'),name=doc.createElement('th'),a=doc.createElement('td'),b=doc.createElement('td');
   name.setAttribute('scope','row');name.textContent=label;a.textContent=reference;b.textContent=selected;
   row.append(name,a,b);body.append(row);
+  rows.push({row,cells:[name,a,b]});
  }
+ comparisonRows.set(body,rows);
 }
 // Same ordered results may receive newer course records without changing their
 // identity. Keep those native controls mounted (including keyboard/controller

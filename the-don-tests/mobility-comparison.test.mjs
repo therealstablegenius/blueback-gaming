@@ -58,3 +58,57 @@ test('comparison markup uses scoped row headers and clears old data rather than 
  assert.equal(body.children.length,7);assert.ok(body.children.every(row=>row.children[2].textContent==='—'));
  renderFleetComparison(body,null);assert.equal(body.children.length,0);
 });
+
+function comparisonFixture(){
+ let created=0,writes=0,replaced=0;
+ const doc={createElement(tag){
+  created++;let value='';
+  return {tag,children:[],attrs:{},setAttribute(k,v){this.attrs[k]=v},getAttribute(k){return this.attrs[k]},
+   append(...nodes){this.children.push(...nodes)},get textContent(){return value},set textContent(v){writes++;value=v}};
+ }};
+ const body={ownerDocument:doc,children:[],replaceChildren(){replaced++;this.children=[]},append(...nodes){this.children.push(...nodes)}};
+ return {body,counters:()=>({created,writes,replaced}),matrix:()=>body.children.map(row=>row.children.map(cell=>cell.textContent))};
+}
+
+test('record refresh retains the semantic comparison table and writes only changed cells',()=>{
+ const {body,counters,matrix}=comparisonFixture();
+ const initial=fleetComparison('puffer','cairn',{profile:normalizeGarden({courses:{puffer:0,cairn:3},support:{puffer:0}})});
+ renderFleetComparison(body,initial);
+ const rows=[...body.children],cells=rows.map(row=>[...row.children]),before=counters();
+ assert.equal(before.created,28);
+ renderFleetComparison(body,fleetComparison('puffer','cairn',{profile:normalizeGarden({courses:{puffer:0,cairn:3},support:{puffer:0}})}));
+ assert.deepEqual(counters(),before);
+ const changed=fleetComparison('puffer','cairn',{profile:normalizeGarden({courses:{puffer:5,cairn:3},support:{puffer:0,cairn:2}})});
+ renderFleetComparison(body,changed);
+ assert.deepEqual(matrix(),changed.rows);
+ assert.deepEqual(counters(),{...before,writes:before.writes+2});
+ assert.ok(body.children.every((row,i)=>row===rows[i]&&row.children.every((cell,j)=>cell===cells[i][j])));
+ assert.ok(body.children.every(row=>row.children[0].getAttribute('scope')==='row'));
+ const filtered=fleetComparison('puffer',null);
+ renderFleetComparison(body,filtered);
+ assert.deepEqual(matrix(),filtered.rows);
+ assert.ok(body.children.every((row,i)=>row===rows[i]));
+ assert.equal(counters().created,before.created);
+});
+
+test('comparison reconstruction safely handles external DOM changes and blank views',()=>{
+ const {body,counters,matrix}=comparisonFixture();
+ const view=fleetComparison('puffer','cairn');
+ renderFleetComparison(body,view);
+ const a=counters().replaced;
+ body.children[0].children[0].setAttribute('scope','col');
+ renderFleetComparison(body,view);
+ assert.equal(counters().replaced,a+1);
+ assert.equal(body.children[0].children[0].getAttribute('scope'),'row');
+ body.children[0].children.reverse();
+ renderFleetComparison(body,view);
+ assert.equal(counters().replaced,a+2);assert.deepEqual(matrix(),view.rows);
+ body.children.reverse();
+ renderFleetComparison(body,view);
+ assert.equal(counters().replaced,a+3);assert.deepEqual(matrix(),view.rows);
+ renderFleetComparison(body,null);assert.equal(body.children.length,0);
+ const empty=counters();
+ renderFleetComparison(body,null);assert.deepEqual(counters(),empty);
+ renderFleetComparison(body,view);assert.deepEqual(matrix(),view.rows);
+ assert.equal(counters().replaced,empty.replaced+1);
+});
