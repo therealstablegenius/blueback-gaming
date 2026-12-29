@@ -1,7 +1,7 @@
 {
   "schemaVersion": 1,
   "id": "BBU-LESSON-YTH-310-W3-W6-01",
-  "version": "0.1.0-reserve",
+  "version": "0.1.1-reserve",
   "date": "2026-12-29",
   "status": "written-candidate-held-for-integration-and-independent-runtime-qa",
   "parentCourseId": "YTH-310",
@@ -361,7 +361,7 @@
     "qualityStatus": {
       "writtenLesson": "complete candidate",
       "physicalModel": "not implemented; replay only",
-      "academicIndependentReview": "pending post-commit",
+      "academicIndependentReview": "Initial commit cdae4dabe7ed748d69df555b753074f368e61e39 passed independent source review; two UI source improvements made; independent final recheck pending.",
       "browserMobileNarration": "not executed",
       "actualProgress": null,
       "verifiedCourseCompletion": null,
@@ -407,6 +407,8 @@
           "every selection has a native label and initial disabled guard",
           "text fallback and all six fixed values present",
           "native controls, no drag-only handler, no external assets or storage/telemetry calls",
+          "comparison placeholders disabled after selection",
+          "disabled focused controls receive an explicit next-focus target in source",
           "assessment not imported into room; local speech only, no autoplay"
         ],
         "trialOrderPermutations": 720,
@@ -423,7 +425,7 @@
         "invalidRubricFormsRejected": 8
       },
       "execution": "passed",
-      "notes": "No physics, rendering, audio, performance, user-device or integration test. Source blob pins checked via connector."
+      "notes": "No physics, rendering, audio, performance, user-device or integration test. Source blob pins checked via connector. Independent initial QA source improvements: disallow placeholder reselection; direct focus toward the next enabled action when the triggering control becomes disabled. Actual browser behavior remains unverified."
     }
   }
 }
