@@ -1,0 +1,50 @@
+{
+  "boundary_hausdorff_m": 36.468,
+  "boundary_measure": "Shapely discrete Hausdorff densify=0.1; approximate projected reference, not a survey",
+  "crs": "OGC CRS84, EPSG:26915 projected analysis",
+  "difference_area_m2": 258346.653,
+  "district_source": {
+    "date": "effective 2023; last data update 2025-04-03",
+    "id": "5qar-bf4m",
+    "metadata_sha256": "2b5a23cbe6acc2f0d8e55132558a288218ea7f68a0e79471700ba85c3004d659",
+    "sha256": "681b7367f75071ee484bb4a88029926a498bf30f916997e4073c4edb5477f66d",
+    "terms": "https://data.kcmo.org/terms",
+    "url": "https://data.kcmo.org/resource/5qar-bf4m.geojson?$limit=10"
+  },
+  "exact_reference_area_m2": 80385778.183,
+  "gameplay_verified_new": 0,
+  "named_source_polygons": 53,
+  "near_boundary": [
+    "van-brunt-athletic-fields"
+  ],
+  "new_activated_links": 0,
+  "new_activated_stops": 0,
+  "official_inside": 58,
+  "overlap_by_class": {
+    "Community": 11,
+    "County, Major": 1,
+    "Golf, Public": 1,
+    "Greenway": 2,
+    "Neighborhood": 77,
+    "Parkway/Boulevard": 6
+  },
+  "overlapping_source_polygons": 98,
+  "park_source": {
+    "count_url": "https://data.kcmo.org/resource/6mtg-8522.json?$select=count(*)",
+    "date": "2016-05-26 rows; 2024-04-10 metadata update",
+    "id": "6mtg-8522",
+    "metadata_sha256": "27a006aecbe7c01c59a8b3765bf05fe46190d14b3b1f9e2b0ae93012867d57ed",
+    "sha256": "b256f9d127bd0a1556a1e5dc141eec3321f254f305d82da7cb463b510ab45531",
+    "terms": "https://data.kcmo.org/terms",
+    "url": "https://data.kcmo.org/resource/6mtg-8522.geojson?$limit=1000"
+  },
+  "runtime_area_m2": 80267594.044,
+  "runtime_inside": 58,
+  "runtime_ring_vertices": 64,
+  "scope": "No legal boundary, current park status, opening, access, entry point, travel route, collision or spawn claims. No runtime activation.",
+  "source_records": 468,
+  "stops": 58,
+  "stops_with_historical_polygon_overlap": 16,
+  "unnamed_source_polygons": 45,
+  "valid_records": 468
+}

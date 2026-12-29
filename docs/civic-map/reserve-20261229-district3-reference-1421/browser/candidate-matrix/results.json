@@ -1,0 +1,200 @@
+{
+  "baseline": "979fb7b31d5e7e07381a2328abe96332a1ca4e1a",
+  "candidateSource": "91673d2adae5641db50007afc6e7f412a7217aa2 CSS + 430-menu fixtures, exact latest three KC source files over unchanged prior assembled base",
+  "variant": "candidate",
+  "method": "loopback, Chromium software SwiftShader, fixture terrain/roads, no live feeds",
+  "devices": [
+    {
+      "name": "desktop",
+      "config": {
+        "viewport": {
+          "width": 1280,
+          "height": 800
+        },
+        "deviceScaleFactor": 1,
+        "isMobile": false,
+        "hasTouch": false,
+        "reducedMotion": "no-preference"
+      },
+      "stage": "WebGL loss and genuine restored draw",
+      "checks": [
+        "assembled boot, actual draw and loaded ground",
+        "new Members feature is present without starting shift",
+        "actual civic directory open, search and close",
+        "Companies and Flight School menu",
+        "district navigation",
+        "real input moves map/walk"
+      ],
+      "pageErrors": [
+        "Cannot read properties of null (reading 'trim')"
+      ],
+      "localAssetFailures": [],
+      "blockedExternalCount": 124,
+      "tileSuccess": 44,
+      "bootMs": 3005,
+      "render": {
+        "canvas": [
+          1280,
+          800
+        ],
+        "drawCalls": 58,
+        "triangles": 124747,
+        "geometries": 55,
+        "textures": 10,
+        "renderer": "ANGLE (Google, Vulkan 1.3.0 (SwiftShader Device (Subzero) (0x0000C0DE)), SwiftShader driver)"
+      },
+      "pass": false,
+      "failure": "page.waitForFunction: Timeout 45000ms exceeded.",
+      "featureErrors": [],
+      "status": "27th & Prospect · hills unavailable right now"
+    },
+    {
+      "name": "mobile-reduced-motion",
+      "config": {
+        "viewport": {
+          "width": 390,
+          "height": 844
+        },
+        "deviceScaleFactor": 1,
+        "isMobile": true,
+        "hasTouch": true,
+        "reducedMotion": "reduce"
+      },
+      "stage": "no page exception or broken script/style, no hidden feature failure",
+      "checks": [
+        "assembled boot, actual draw and loaded ground",
+        "new Members feature is present without starting shift",
+        "actual civic directory open, search and close",
+        "Companies and Flight School menu",
+        "district navigation",
+        "real input moves map/walk",
+        "WebGL loss and genuine restored draw",
+        "frame timing sample (software only)",
+        "no page exception or broken script/style, no hidden feature failure"
+      ],
+      "pageErrors": [],
+      "localAssetFailures": [],
+      "blockedExternalCount": 140,
+      "tileSuccess": 44,
+      "bootMs": 4484,
+      "render": {
+        "canvas": [
+          390,
+          844
+        ],
+        "drawCalls": 40,
+        "triangles": 72583,
+        "geometries": 40,
+        "textures": 6,
+        "renderer": "ANGLE (Google, Vulkan 1.3.0 (SwiftShader Device (Subzero) (0x0000C0DE)), SwiftShader driver)"
+      },
+      "frameMs": {
+        "n": 30,
+        "p50": 183.3,
+        "p95": 583.3,
+        "p99": 650
+      },
+      "featureErrors": [],
+      "pass": true
+    },
+    {
+      "name": "compact-portrait",
+      "config": {
+        "viewport": {
+          "width": 320,
+          "height": 568
+        },
+        "deviceScaleFactor": 1,
+        "isMobile": true,
+        "hasTouch": true,
+        "reducedMotion": "reduce"
+      },
+      "stage": "no page exception or broken script/style, no hidden feature failure",
+      "checks": [
+        "assembled boot, actual draw and loaded ground",
+        "new Members feature is present without starting shift",
+        "actual civic directory open, search and close",
+        "Companies and Flight School menu",
+        "district navigation",
+        "real input moves map/walk",
+        "WebGL loss and genuine restored draw",
+        "frame timing sample (software only)",
+        "no page exception or broken script/style, no hidden feature failure"
+      ],
+      "pageErrors": [],
+      "localAssetFailures": [],
+      "blockedExternalCount": 132,
+      "tileSuccess": 44,
+      "bootMs": 2040,
+      "render": {
+        "canvas": [
+          320,
+          568
+        ],
+        "drawCalls": 43,
+        "triangles": 72637,
+        "geometries": 43,
+        "textures": 6,
+        "renderer": "ANGLE (Google, Vulkan 1.3.0 (SwiftShader Device (Subzero) (0x0000C0DE)), SwiftShader driver)"
+      },
+      "frameMs": {
+        "n": 30,
+        "p50": 83.4,
+        "p95": 366.6,
+        "p99": 433.3
+      },
+      "featureErrors": [],
+      "pass": true
+    },
+    {
+      "name": "phone-landscape",
+      "config": {
+        "viewport": {
+          "width": 844,
+          "height": 390
+        },
+        "deviceScaleFactor": 1,
+        "isMobile": true,
+        "hasTouch": true,
+        "reducedMotion": "reduce"
+      },
+      "stage": "no page exception or broken script/style, no hidden feature failure",
+      "checks": [
+        "assembled boot, actual draw and loaded ground",
+        "new Members feature is present without starting shift",
+        "actual civic directory open, search and close",
+        "Companies and Flight School menu",
+        "district navigation",
+        "real input moves map/walk",
+        "WebGL loss and genuine restored draw",
+        "frame timing sample (software only)",
+        "no page exception or broken script/style, no hidden feature failure"
+      ],
+      "pageErrors": [],
+      "localAssetFailures": [],
+      "blockedExternalCount": 135,
+      "tileSuccess": 44,
+      "bootMs": 3346,
+      "render": {
+        "canvas": [
+          844,
+          390
+        ],
+        "drawCalls": 70,
+        "triangles": 123319,
+        "geometries": 66,
+        "textures": 10,
+        "renderer": "ANGLE (Google, Vulkan 1.3.0 (SwiftShader Device (Subzero) (0x0000C0DE)), SwiftShader driver)"
+      },
+      "frameMs": {
+        "n": 30,
+        "p50": 116.6,
+        "p95": 333.4,
+        "p99": 483.4
+      },
+      "featureErrors": [],
+      "pass": true
+    }
+  ],
+  "chromium": "158.0.8127.0"
+}
