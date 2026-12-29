@@ -1,0 +1,28 @@
+name: District 3 career and national GIS source qualification (reserve only)
+on:
+  pull_request:
+    paths:
+      - 'docs/civic-map/sources/civic-district3-careers-national-gis-20261229.json'
+      - 'deploy/check-civic-district3-careers-national-gis-20261229.py'
+      - '.github/workflows/civic-district3-careers-national-gis-20261229-source.yml'
+permissions:
+  contents: read
+jobs:
+  source:
+    if: github.head_ref == 'reserve/civic-district3-careers-national-gis-20261229'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 8
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: ${{ github.event.pull_request.head.sha }}
+          persist-credentials: false
+      - name: Bounded publisher and terms qualification
+        run: python deploy/check-civic-district3-careers-national-gis-20261229.py
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: civic-district3-careers-national-gis-20261229-source-evidence
+          path: civic-district3-careers-national-gis-20261229-evidence/
+          retention-days: 14
+

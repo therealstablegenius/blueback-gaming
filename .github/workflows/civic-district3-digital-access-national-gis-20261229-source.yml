@@ -1,0 +1,55 @@
+name: District 3 digital access and national GIS source qualification (reserve only)
+on:
+  pull_request:
+    paths:
+      - 'docs/civic-map/sources/civic-district3-digital-access-national-gis-20261229.json'
+      - 'deploy/check-civic-district3-digital-access-national-gis-20261229.py'
+      - '.github/workflows/civic-district3-digital-access-national-gis-20261229-source.yml'
+permissions:
+  contents: read
+jobs:
+  source:
+    if: github.head_ref == 'reserve/civic-district3-digital-access-national-gis-20261229'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 8
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: ${{ github.event.pull_request.head.sha }}
+          persist-credentials: false
+      - name: Bounded publisher and terms qualification
+        run: python deploy/check-civic-district3-digital-access-national-gis-20261229.py
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: civic-district3-digital-access-national-gis-20261229-source-evidence
+          path: civic-district3-digital-access-national-gis-20261229-evidence/
+          retention-days: 14
+
+  production-readonly:
+    if: github.head_ref == 'reserve/civic-district3-digital-access-national-gis-20261229'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 4
+    steps:
+      - name: GET only, classify status and retry once after 25 seconds
+        run: |
+          python - <<'PY'
+          import urllib.request, urllib.error, json, time
+          origin='https://bluebackgaming.com'
+          for path in ('/health','/build.json','/kc-3d'):
+              for attempt in range(2):
+                  try:
+                      req=urllib.request.Request(origin+path,headers={'User-Agent':'Blueback public read-only civic QA/1.0','Cache-Control':'no-cache'},method='GET')
+                      with urllib.request.urlopen(req,timeout=12) as r:
+                          status=r.status; body=r.read(3000001); assert len(body)<=3000000
+                          row={'path':path,'attempt':attempt+1,'status':status,'type':r.headers.get('Content-Type'),'final':r.geturl()}
+                          if path=='/build.json' and status==200:
+                              data=json.loads(body);row.update(id=data.get('id'),commit=data.get('commit'))
+                  except urllib.error.HTTPError as e:
+                      status=e.code;row={'path':path,'attempt':attempt+1,'status':status,'mitigated':e.headers.get('CF-Mitigated')}
+                  except Exception as e:
+                      status=None;row={'path':path,'attempt':attempt+1,'error':str(e)[:150]}
+                  print('CIVIC_LIVE_GET '+json.dumps(row),flush=True)
+                  if status==200:break
+                  if attempt==0:time.sleep(25)
+          PY
