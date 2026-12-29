@@ -1,0 +1,42 @@
+{
+  "schema": "blueback-simulation-standards-qa-delta-v1",
+  "asOf": "2026-12-29T06:29:00-06:00",
+  "parentMatrix": "docs/engineering/simulation-standards-coverage-20261227-0457.json",
+  "parentCommit": "6cc45b97d271786ece2795bc8c6b8eb7cf73d61e",
+  "schoolRelease": "194eb8022aa24a0db9316f13481be3345e9e14d1",
+  "rosterBranch": "school/cdl-route-hazard-lab-20261226@ed32a26704756eaf04a8c0181f5171a1bb3039cf",
+  "workstream": "maritime-duo",
+  "status": "candidate held; verify exact commit in PR CI",
+  "source": "https://wikis.khronos.org/webgl/HandlingContextLost",
+  "standards": {
+    "physics": {
+      "status": "partial, prior reserve only",
+      "note": "unchanged prior first-order 60 Hz fictional response; replay and refinement rerun"
+    },
+    "spatial": {
+      "status": "unverified"
+    },
+    "distributed": {
+      "status": "not applicable (local single-room model)"
+    },
+    "syntheticSensorRender": {
+      "status": "partial, pending browser gate",
+      "note": "Actual WebGL context-loss/restoration with Three.js r170 existing renderer; no ASAM OSI, ANARI or PBRT conformity"
+    },
+    "agents": {
+      "status": "not applicable (manually controlled ships)"
+    },
+    "atmosphereOcean": {
+      "status": "unverified"
+    },
+    "vva": {
+      "status": "partial, pending browser gate",
+      "note": "Exact pinned baseline reproduction and candidate comparison, frozen JSON while paused, explicit continuation, both berth actions, no WebGL fail closed"
+    },
+    "hardware": {
+      "status": "partial, pending browser gate",
+      "note": "Software Chromium desktop and emulated phone only. No measured physical-device input latency, frame rate, memory or audio."
+    }
+  },
+  "next": "Independent hydrodynamic model and maritime calibration against sourced reference cases; physical phone, GPU, audio, full normal-game regression; select next least recently verified eligible track using newest PR evidence (not stale school roster alone)."
+}

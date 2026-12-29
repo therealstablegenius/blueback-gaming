@@ -1,0 +1,41 @@
+name: Maritime vessel explicit context recovery (reserve QA only)
+on:
+  pull_request:
+    paths:
+      - 'school-simulators/maritime-duo/**'
+      - 'school-simulators/qa/maritime-recovery-browser.mjs'
+      - '.github/workflows/simkit-maritime-recovery-qa.yml'
+permissions:
+  contents: read
+jobs:
+  focused:
+    if: github.head_ref == 'reserve/simkit-maritime-recovery-20261229'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: ${{ github.event.pull_request.head.sha }}
+          fetch-depth: 0
+          persist-credentials: false
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 24
+      - run: npm install --no-audit --no-fund
+      - run: npm install --no-save --package-lock=false playwright
+      - run: npx playwright install --with-deps chromium
+      - run: |
+          mkdir -p maritime-qa-baseline
+          git show 6cc45b97d271786ece2795bc8c6b8eb7cf73d61e:school-simulators/maritime-duo/maritime-duo.js > maritime-qa-baseline/maritime-duo.js
+          git show 6cc45b97d271786ece2795bc8c6b8eb7cf73d61e:school-simulators/maritime-duo/maritime-duo.html > maritime-qa-baseline/maritime-duo.html
+          node --test school-simulators/maritime-duo.test.mjs school-simulators/immersive.test.mjs
+          node school-simulators/build.mjs
+          node school-simulators/qa/maritime-recovery-browser.mjs
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: maritime-recovery-qa-evidence
+          path: |
+            maritime-recovery-results.json
+            maritime-*.png
+          retention-days: 14
