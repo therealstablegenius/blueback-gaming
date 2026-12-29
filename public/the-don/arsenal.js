@@ -233,7 +233,11 @@ export function createLoadoutSession(storage) {
   // only the same slot; unrelated role/chapter pins are retained.
   const record=refresh();
   if(!record)return false;
-  const next={...record,...current};
+  // Materialize missing legacy defaults as before, but never rewrite an
+  // existing unrecognized role value merely because the active build displays
+  // its fallback. A newer build or another tab may own that preference.
+  const next={...record};
+  for(const role of roles)if(pending.has(role)||!Object.hasOwn(record,role))next[role]=current[role];
   if(roles.some(role=>pendingOverrides[role].size)){
    const pins={...record.episodeOverrides};
    for(const role of roles)if(pendingOverrides[role].size){

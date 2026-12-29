@@ -94,3 +94,42 @@ test('invalid chapter, unknown role or nonutility never creates a pin; malformed
  assert.equal(a.selection('don',1),'float');
  assert.equal(a.selection('ally',9),'caretaker');
 });
+
+test('pin, unpin and other-role equip preserve unrecognized stored defaults until explicitly replaced',()=>{
+ for(const role of ['don','ally'])for(const opaque of ['future-utility-v2',null,{id:'future-utility',version:2}]){
+  const other=role==='don'?'ally':'don';
+  const disk=store({[role]:opaque,[other]:defaultUtility(other),future:{version:2}});
+  const locker=createLoadoutSession(disk);
+  assert.equal(locker.selection(role),defaultUtility(role));
+  assert.ok(locker.equipEpisode(role,2,'float'));
+  assert.equal(locker.selection(role,2),'float');
+  assert.deepEqual(disk.record[role],opaque);
+  assert.ok(locker.clearEpisode(role,2));
+  assert.equal(locker.selection(role,2),defaultUtility(role));
+  assert.deepEqual(disk.record[role],opaque);
+  assert.ok(locker.equip(other,'iris'));
+  assert.deepEqual(disk.record[role],opaque);
+  assert.equal(disk.record[other],'iris');
+  assert.deepEqual(disk.record.future,{version:2});
+  const reopened=createLoadoutSession(disk);
+  assert.equal(reopened.selection(role),defaultUtility(role));
+  assert.ok(reopened.equip(role,'glyph'));
+  assert.equal(disk.record[role],'glyph');
+  assert.equal(disk.record[other],'iris');
+ }
+});
+
+test('pending explicit edit after denied write changes only that role and scoped pins on recovery',()=>{
+ const disk=store({don:'harbor',ally:'future-ally-v2',episodeOverrides:{ally:{8:'future-pin-v2'}}});
+ const locker=createLoadoutSession(disk);
+ disk.denyWrite(true);
+ assert.equal(locker.equip('don','iris'),false);
+ assert.equal(locker.selection('don'),'iris');
+ assert.equal(locker.saved(),false);
+ disk.replace(JSON.stringify({don:'echo',ally:{id:'future-ally-v3'},episodeOverrides:{ally:{8:'future-pin-v3'}},future:true}));
+ disk.denyWrite(false);
+ assert.ok(locker.equipEpisode('don',1,'supply'));
+ assert.deepEqual(disk.record,{don:'iris',ally:{id:'future-ally-v3'},episodeOverrides:{ally:{8:'future-pin-v3'},don:{1:'supply'}},future:true});
+ assert.equal(locker.selection('ally'),defaultUtility('ally'));
+ assert.ok(locker.saved());
+});

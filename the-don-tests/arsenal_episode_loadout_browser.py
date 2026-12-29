@@ -43,6 +43,11 @@ with sync_playwright() as p:
         def stored():
             return page.evaluate("(key)=>JSON.parse(localStorage.getItem(key))", KEY)
 
+        # Emulate a preference written by a newer version in the other role.
+        # A fallback may be displayed, but an unrelated pin/equip must not
+        # normalize that opaque value out of the saved record.
+        opaque = {'id':'future-utility-v2','version':2}
+        page.evaluate("([key, other, value])=>localStorage.setItem(key, JSON.stringify({[other]:value}))", [KEY, other, opaque])
         briefing(1, role)
         assert selected.input_value() == defaults[role]
         assert scope.inner_text() == 'Pin to episode 1'
@@ -67,6 +72,7 @@ with sync_playwright() as p:
         selected.select_option('float')
         assert stored()[role] == defaults[role]
         assert stored()['episodeOverrides'][role]['1'] == 'float'
+        assert stored()[other] == opaque
         assert '2 charges' in page.locator('#utility-description').inner_text()
         assert 'Float Petal · Pinned' in plan.locator('li[aria-current=step]').inner_text()
         assert '1 pinned' in plan.inner_text()
@@ -119,6 +125,7 @@ with sync_playwright() as p:
         assert scope.bounding_box()['width']>=42 and scope.bounding_box()['height']>=42
         briefing(1, other)
         assert selected.input_value()==defaults[other] and scope.inner_text()=='Pin to episode 1'
+        assert stored()[other] == opaque
         briefing(1, role)
         assert selected.input_value()=='supply' and scope.inner_text()=='Use role default'
         page.reload(wait_until='domcontentloaded')
