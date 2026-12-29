@@ -1,0 +1,132 @@
+name: Civic home repair and Western Southern GIS integration reserve verification
+# This workflow is scoped to the civic Midwest draft branch, read-only, loopback tests only.
+# It never deploys or uses production tokens.
+on:
+  pull_request:
+    paths:
+      - '.github/workflows/civic-home-repair-west-south-integration-reserve.yml'
+      - 'deploy/test-kc-civic-district3-reserve.mjs'
+      - 'deploy/test-kc-civic-visual.mjs'
+      - 'deploy/test-kc-civic-module-browser.mjs'
+      - 'axiom0-casino/floor/kc-civic-data.js'
+      - 'test-kc-civic.mjs'
+      - 'deploy/check-civic-home-repair-west-south.py'
+permissions:
+  contents: read
+concurrency:
+  group: civic-home-repair-west-south-integration-reserve-${{ github.event.pull_request.number }}
+  cancel-in-progress: true
+jobs:
+  production-readonly:
+    if: github.head_ref == 'reserve/civic-home-repair-west-south-20261229'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 4
+    steps:
+      - name: GET only, classify status and retry once after 25 seconds
+        run: |
+          python - <<'PY'
+          import urllib.request, urllib.error, json, time
+          origin='https://bluebackgaming.com'
+          for path in ('/health','/build.json','/kc-3d'):
+              for attempt in range(2):
+                  try:
+                      req=urllib.request.Request(origin+path,headers={'User-Agent':'Blueback public read-only civic QA/1.0','Cache-Control':'no-cache'},method='GET')
+                      with urllib.request.urlopen(req,timeout=12) as r:
+                          status=r.status; body=r.read(3000001); assert len(body)<=3000000
+                          row={'path':path,'attempt':attempt+1,'status':status,'type':r.headers.get('Content-Type'),'final':r.geturl()}
+                          if path=='/build.json' and status==200:
+                              data=json.loads(body);row.update(id=data.get('id'),commit=data.get('commit'))
+                  except urllib.error.HTTPError as e:
+                      status=e.code;row={'path':path,'attempt':attempt+1,'status':status,'mitigated':e.headers.get('CF-Mitigated')}
+                  except Exception as e:
+                      status=None;row={'path':path,'attempt':attempt+1,'error':str(e)[:150]}
+                  print('CIVIC_LIVE_GET '+json.dumps(row),flush=True)
+                  if status==200:break
+                  if attempt==0:time.sleep(25)
+          PY
+  validation:
+    if: github.head_ref == 'reserve/civic-home-repair-west-south-20261229'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 45
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: ${{ github.event.pull_request.head.sha }}
+          persist-credentials: false
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 24
+      - name: Install root dependencies
+        run: npm install --no-audit --no-fund
+      - name: Exact civic catalog, aliases, source and map tests
+        run: |
+          node deploy/test-kc-civic-district3-reserve.mjs
+          node --test test-kc-civic.mjs
+      - name: Independent bounded publisher URL check
+        if: success() || failure()
+        run: python deploy/check-civic-home-repair-west-south.py
+      - name: Root regression
+        if: success() || failure()
+        run: npm test
+      - name: Release regression
+        if: success() || failure()
+        run: npm run test:release
+      - name: SaaS regression
+        if: success() || failure()
+        run: npm run test:saas
+      - name: Build local casino
+        if: success() || failure()
+        id: build
+        run: npm run build:casino
+      - name: Install browser
+        if: (success() || failure()) && steps.build.outcome == 'success'
+        id: browser
+        run: |
+          npm ci --prefix engine/axiom
+          cd engine/axiom
+          npx playwright install --with-deps chromium
+      - name: Isolated production CivicMap actual desktop/mobile viewport
+        if: (success() || failure()) && steps.browser.outcome == 'success'
+        env:
+          PLAYWRIGHT_MODULE: file://${{ github.workspace }}/engine/axiom/node_modules/playwright/index.mjs
+        run: node deploy/test-kc-civic-module-browser.mjs civic-home-repair-west-south-integration-evidence/module
+      - name: Apply known PR 445 boot fix to disposable assembly only (diagnostic dependency)
+        if: (success() || failure()) && steps.browser.outcome == 'success'
+        id: overlay
+        run: |
+          python - <<'PY'
+          from pathlib import Path
+          import hashlib
+          src=Path('axiom0-casino/floor/kc-3d.js')
+          dest=Path('dist-casino/casino-floor/kc-3d.js')
+          old=src.read_text()
+          assert dest.read_text()==old, 'built asset differs from exact source; hold rather than overlay'
+          before="  const hraDesk = new AerospaceBookingService();"
+          replacement="  const body = $('companies').querySelector('[data-companies-body]'); // same menu, own lexical scope\n"+before
+          assert old.count(before)==1
+          after=old.replace(before,replacement)
+          dest.write_text(after)
+          print("KC_BOOT_DIAGNOSTIC_DEPENDENCY PR445 a644ad4e00530b07302a9e5558cbec92ea92b1f3",hashlib.sha256(old.encode()).hexdigest(),hashlib.sha256(after.encode()).hexdigest())
+          assert src.read_text()==old
+          PY
+      - name: KC-3D civic directory actual desktop/mobile (PR 445 diagnostic dependency)
+        if: (success() || failure()) && steps.overlay.outcome == 'success'
+        env:
+          PLAYWRIGHT_MODULE: file://${{ github.workspace }}/engine/axiom/node_modules/playwright/index.mjs
+          CIVIC_FOCUSED: water-directory
+        run: node deploy/test-kc-civic-visual.mjs civic-home-repair-west-south-integration-evidence/integrated-with-pr445
+      - name: Restore unmodified assembly before other diagnostic gates
+        if: always() && steps.overlay.outcome == 'success'
+        run: cp axiom0-casino/floor/kc-3d.js dist-casino/casino-floor/kc-3d.js
+      - name: Audio diagnostic on disposable loopback build
+        if: (success() || failure()) && steps.build.outcome == 'success'
+        run: |
+          python -m pip install playwright
+          python -m playwright install chromium
+          python deploy/check-audio.py
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: civic-home-repair-west-south-integration-evidence
+          path: civic-home-repair-west-south-integration-evidence
+          if-no-files-found: ignore

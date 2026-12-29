@@ -34,17 +34,17 @@ try{
   const dialog=page.locator('#civic-map');
   // The modal intentionally pauses the 3D frame loop. Deep-link first, check
   // the visible directory, then close it so the initial terrain can render.
-  if(mobile){await dialog.waitFor({state:'visible'});assert.equal(await dialog.locator('.civic-links li').count(),380);await dialog.getByRole('button',{name:'Close',exact:true}).click();}
+  if(mobile){await dialog.waitFor({state:'visible'});assert.equal(await dialog.locator('.civic-links li').count(),387);await dialog.getByRole('button',{name:'Close',exact:true}).click();}
   try {await page.waitForFunction(()=>window.KC3D&&[...KC3D.city.live.values()].some(e=>e.tile.ground),null,{timeout:120000});}
   catch(e){console.error('KC-3D boot/terrain diagnostic',JSON.stringify({mobile,errors,body:await page.locator('#say').textContent().catch(()=>null),state:await page.evaluate(()=>({hasKC3D:!!window.KC3D,live:window.KC3D?.city?.live?.size??null,tiles:window.KC3D?[...KC3D.city.live.values()].slice(0,6).map(x=>({hasGround:!!x.tile?.ground,hasHeight:!!x.tile?.height})):[]})).catch(()=>null)}));await page.screenshot({path:out+'/boot-failure-'+(mobile?'mobile':'desktop')+'.png'}).catch(()=>{});throw e;}
   await page.locator('#civic-btn').click();await dialog.waitFor({state:'visible'});
 
   // Exact reserve-batch directory and alias checks in the actual game DOM.
   const search=dialog.getByRole('searchbox',{name:'Search public resources'});
-  const newEntries=['civic-district3-transit-housing-reserve-20261228','civic-midwest-water-reserve-20261228','civic-i70-gis-reserve-20261228','civic-brush-creek-regional-gis-reserve-20261228','civic-parade-park-national-landmarks-reserve-20261228','civic-library-midwest-gis-reserve-2026-12-29','civic-boulevards-upper-midwest-reserve-20261229','civic-library-housing-national-gis-20261229']
+  const newEntries=['civic-district3-transit-housing-reserve-20261228','civic-midwest-water-reserve-20261228','civic-i70-gis-reserve-20261228','civic-brush-creek-regional-gis-reserve-20261228','civic-parade-park-national-landmarks-reserve-20261228','civic-library-midwest-gis-reserve-2026-12-29','civic-boulevards-upper-midwest-reserve-20261229','civic-library-housing-national-gis-20261229','civic-home-repair-west-south-gis-20261229']
     .flatMap(n=>JSON.parse(readFileSync('docs/civic-map/sources/'+n+'.json')).entries);
-  assert.equal(newEntries.length,121);
-  assert.equal(await dialog.locator('.civic-links li').count(),380);
+  assert.equal(newEntries.length,128);
+  assert.equal(await dialog.locator('.civic-links li').count(),387);
   for(const r of newEntries){
     await search.fill(r.name);
     const a=dialog.getByRole('link',{name:r.name,exact:true});
@@ -58,13 +58,13 @@ try{
     assert.equal(urls.length,46);if(districtURLs)assert.deepEqual(urls,districtURLs);else districtURLs=urls;
   }
   await search.fill('');
-  assert.equal(await dialog.locator('.civic-links li').count(),380);
+  assert.equal(await dialog.locator('.civic-links li').count(),387);
   if(process.env.CIVIC_FOCUSED==='water-directory'){
     await page.screenshot({path:out+'/'+(mobile?'mobile':'desktop')+'-water-directory.png'});
     if(mobile)await dialog.getByRole('button',{name:'Close',exact:true}).tap();else await page.keyboard.press('Escape');
     await dialog.waitFor({state:'hidden'});
     assert.deepEqual(errors,[]);
-    console.log((mobile?'Mobile':'Desktop')+' 380 links, 121 exact new anchors, seven district aliases, offline fixture and dismissal passed');
+    console.log((mobile?'Mobile':'Desktop')+' 387 links, 128 exact new anchors, seven district aliases, offline fixture and dismissal passed');
     await ctx.close();continue;
   }
 
@@ -141,7 +141,7 @@ try{
       await dialog.getByRole('searchbox').fill(name);assert.equal(await dialog.getByRole('link',{name,exact:true}).getAttribute('href'),url);
     }
     await dialog.getByRole('searchbox').fill('');
-    assert.equal(await dialog.locator('.civic-links li').count(),380);
+    assert.equal(await dialog.locator('.civic-links li').count(),387);
     for(const [name,url] of [["Census TIGERweb map viewer", "https://tigerweb.geo.census.gov/tigerweb/"], ["EPA How’s My Waterway", "https://www.epa.gov/waterdata/hows-my-waterway"], ["BTS National Transportation Atlas Database", "https://www.bts.gov/geospatial/national-transportation-atlas-database"]]){
       await dialog.getByRole('searchbox').fill(name);
       assert.equal(await dialog.getByRole('link',{name,exact:true}).getAttribute('href'),url);
@@ -203,12 +203,12 @@ try{
     }
     assert.ok(await next.isDisabled());assert.deepEqual(errors,[]);
     await page.screenshot({path:out+'/'+(mobile?'mobile':'desktop')+'-bales-lake.png'});
-    console.log((mobile?'Mobile':'Desktop')+' focused civic directory: 380 links, prior and current search targets, 58 tour labels, '+(latestOnly?'fourteen actual map jumps':'twenty actual map jumps')+' and terrain fixtures PASS');
+    console.log((mobile?'Mobile':'Desktop')+' focused civic directory: 387 links, prior and current search targets, 58 tour labels, '+(latestOnly?'fourteen actual map jumps':'twenty actual map jumps')+' and terrain fixtures PASS');
     await ctx.close();continue;
   }
   await dialog.locator('img').first().evaluate(i=>i.decode());
   assert.match(await dialog.innerText(),/Simulated map position: 39\.07700, -94\.55220/);
-  assert.equal(await dialog.locator('.civic-links li').count(),380);
+  assert.equal(await dialog.locator('.civic-links li').count(),387);
   for (const [name,url] of [["Cleveland Park", "https://kcparks.org/places/cleveland-park/"], ["Blue Banks Park", "https://kcparks.org/places/blue-banks-park/"], ["Satchel Paige Memorial Stadium", "https://kcparks.org/places/paige-satchel-stadium/"], ["MARC Destination Safe", "https://marc.org/transportation/transportation-programs/destination-safe"], ["USA.gov state emergency management agencies", "https://www.usa.gov/state-emergency-management"], ["USA.gov state health departments", "https://www.usa.gov/state-health/"], ["USA.gov state social service agencies", "https://www.usa.gov/state-social-services"],["Blues Park", "https://kcparks.org/places/blues-park/"], ["Blues Park playground", "https://kcparks.org/places/blues-park-playground/"], ["MARC regional housing partnership", "https://marc.org/economy-housing/housing"], ["Seven Oaks Park tennis courts", "https://kcparks.org/places/seven-oaks-park-tennis-courts/"], ["MARC interactive data tools", "https://marc.org/data-maps/data-tools-and-interactive-maps"], ["MARC Population Explorer", "https://data.marc.org/populationexplorer/"], ["KC Water wastewater", "https://www.kcwater.us/about-us/wastewater/"], ["KC Water stormwater", "https://www.kcwater.us/about-us/stormwater/"], ["RecycleSpot · MARC", "https://recyclespot.org/"], ["MARC household hazardous waste", "https://marc.org/environment/recycling-and-solid-waste/household-hazardous-waste"], ["KC Water quality reports", "https://www.kcwater.us/about-us/reports/"], ["MARC Emergency Preparedness", "https://marc.org/safety-security/emergency-services-and-homeland-security/emergency-preparedness"], ["MARC Regional Hazard Mitigation Plan", "https://marc.org/safety-security/emergency-services-plans/hazard-mitigation-plan"], ["MARC 2026 Regional Trails and Bikeways Map", "https://marc.org/regional-trails-bikeways-map"], ["Improve I-70 Kansas City", "https://www.modot.org/projects/improvei70kc"], ["MARC Smart Moves KC transit planning", "https://marc.org/transportation/transportation-plans-and-studies/smart-moves"], ["MARC food access", "https://marc.org/aging-health/food-access"], ["Missouri community mental health centers", "https://dmh.mo.gov/behavioral-health/treatment-services/locating-services-treatment/community-mental-health-centers"]]) {
     await dialog.getByRole('searchbox').fill(name);
     const link=dialog.getByRole('link',{name,exact:true});
