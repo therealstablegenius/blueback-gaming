@@ -1,0 +1,27 @@
+{
+  "district3_positive_overlap_records": 40,
+  "district_area_m2": 80385778.183,
+  "district_geometry_sha256": "1296284808496dff79365ebc006a41829148aea9c79480635a77199b9588af1c",
+  "district_union_percent": 60.494,
+  "license": "SEE_TERMS_OF_USE",
+  "metadata_update": "2026-12-10T16:00:42+00:00",
+  "metric_crs": "EPSG:26915",
+  "new_integrated_map_stops": 0,
+  "new_integrated_resources": 0,
+  "prior_stops": 58,
+  "scope": "Notification polygons as published, not political boundaries, verified membership, route or service availability; overlapping areas counted once only in union.",
+  "source_crs": "EPSG:4326 (GeoJSON longitude/latitude)",
+  "source_dataset_id": "58bj-mewu",
+  "source_geometry_sha256": "9a677ab74ffd12139c8acfa2f5a150044b482637239915c8be6994685e2c8934",
+  "source_status_counts": {
+    "Active": 99
+  },
+  "source_title": "Registered Neighborhood Associations",
+  "source_update": "2026-12-08T21:36:45+00:00",
+  "source_url": "https://data.kcmo.org/Neighborhoods/Registered-Neighborhood-Associations/58bj-mewu",
+  "stops_with_reference_overlap": 50,
+  "summed_feature_overlap_m2": 55006935.205,
+  "terms": "https://data.kcmo.org/terms",
+  "total_source_records": 99,
+  "unique_union_area_m2": 48628957.444
+}

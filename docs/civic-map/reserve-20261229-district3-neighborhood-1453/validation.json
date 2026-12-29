@@ -1,0 +1,10 @@
+{
+  "status": "pass",
+  "alternate_json_geometry_records": 99,
+  "positive_district_overlap_records": 40,
+  "union_area_m2": 48628957.444,
+  "stop_records": 58,
+  "integrated_resources": 0,
+  "integrated_stops": 0,
+  "negative_disposition": "No routes, gameplay, availability or official endorsement verified"
+}

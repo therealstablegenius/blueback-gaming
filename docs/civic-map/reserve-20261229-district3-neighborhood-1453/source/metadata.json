@@ -1,0 +1,43 @@
+{
+  "id": "58bj-mewu",
+  "name": "Registered Neighborhood Associations",
+  "rowsUpdatedAt": 1796765805,
+  "viewLastModified": 1796918442,
+  "publicationStage": "published",
+  "licenseId": "SEE_TERMS_OF_USE",
+  "description": "Areas defined by the Neighborhoods when they request notificaiton of city planning activity used to notify the neighborhood or homowners association of activites.",
+  "attribution": null,
+  "attributionLink": null,
+  "columns": [
+    {
+      "name": "the_geom",
+      "fieldName": "the_geom",
+      "dataTypeName": "multipolygon"
+    },
+    {
+      "name": "OBJECTID",
+      "fieldName": "objectid",
+      "dataTypeName": "number"
+    },
+    {
+      "name": "ORGANIZATIONID",
+      "fieldName": "organizationid",
+      "dataTypeName": "number"
+    },
+    {
+      "name": "GROUPTITLE",
+      "fieldName": "grouptitle",
+      "dataTypeName": "text"
+    },
+    {
+      "name": "STATUS",
+      "fieldName": "status",
+      "dataTypeName": "text"
+    },
+    {
+      "name": "GROUPTYPE",
+      "fieldName": "grouptype",
+      "dataTypeName": "text"
+    }
+  ]
+}

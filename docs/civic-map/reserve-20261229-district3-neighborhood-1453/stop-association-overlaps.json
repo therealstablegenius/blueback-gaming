@@ -1,0 +1,519 @@
+[
+  {
+    "association_reference_ids": [
+      "479"
+    ],
+    "reference_only": true,
+    "route_verified": false,
+    "stop_id": "northeast",
+    "stop_name": "Historic Northeast"
+  },
+  {
+    "association_reference_ids": [],
+    "reference_only": true,
+    "route_verified": false,
+    "stop_id": "cliff-drive",
+    "stop_name": "Cliff Drive / Kessler Park"
+  },
+  {
+    "association_reference_ids": [
+      "479"
+    ],
+    "reference_only": true,
+    "route_verified": false,
+    "stop_id": "kc-museum",
+    "stop_name": "Museum of Kansas City"
+  },
+  {
+    "association_reference_ids": [
+      "405"
+    ],
+    "reference_only": true,
+    "route_verified": false,
+    "stop_id": "pendleton",
+    "stop_name": "Pendleton Heights"
+  },
+  {
+    "association_reference_ids": [
+      "447"
+    ],
+    "reference_only": true,
+    "route_verified": false,
+    "stop_id": "prospect-plaza-park",
+    "stop_name": "Prospect Plaza Park \u00b7 approximate map stop"
+  },
+  {
+    "association_reference_ids": [
+      "349"
+    ],
+    "reference_only": true,
+    "route_verified": false,
+    "stop_id": "18th-vine",
+    "stop_name": "18th & Vine"
+  },
+  {
+    "association_reference_ids": [
+      "349"
+    ],
+    "reference_only": true,
+    "route_verified": false,
+    "stop_id": "nlbm",
+    "stop_name": "Negro Leagues Baseball Museum"
+  },
+  {
+    "association_reference_ids": [
+      "349"
+    ],
+    "reference_only": true,
+    "route_verified": false,
+    "stop_id": "parade-park",
+    "stop_name": "Parade Park \u00b7 approximate map stop"
+  },
+  {
+    "association_reference_ids": [
+      "349"
+    ],
+    "reference_only": true,
+    "route_verified": false,
+    "stop_id": "gregg-klice",
+    "stop_name": "Gregg/Klice Community Center \u00b7 approximate nearby map stop"
+  },
+  {
+    "association_reference_ids": [
+      "349"
+    ],
+    "reference_only": true,
+    "route_verified": false,
+    "stop_id": "black-archives",
+    "stop_name": "Black Archives of Mid-America \u00b7 approximate map stop"
+  },
+  {
+    "association_reference_ids": [
+      "59"
+    ],
+    "reference_only": true,
+    "route_verified": false,
+    "stop_id": "blue-valley-park",
+    "stop_name": "Blue Valley Park \u00b7 approximate map stop"
+  },
+  {
+    "association_reference_ids": [
+      "129"
+    ],
+    "reference_only": true,
+    "route_verified": false,
+    "stop_id": "27th-prospect",
+    "stop_name": "27th & Prospect"
+  },
+  {
+    "association_reference_ids": [
+      "129",
+      "93"
+    ],
+    "reference_only": true,
+    "route_verified": false,
+    "stop_id": "bluford-library",
+    "stop_name": "Lucile H. Bluford Library \u00b7 approximate map stop"
+  },
+  {
+    "association_reference_ids": [
+      "412"
+    ],
+    "reference_only": true,
+    "route_verified": false,
+    "stop_id": "ivanhoe",
+    "stop_name": "Ivanhoe"
+  },
+  {
+    "association_reference_ids": [
+      "129",
+      "312"
+    ],
+    "reference_only": true,
+    "route_verified": false,
+    "stop_id": "35th-prospect",
+    "stop_name": "35th & Prospect"
+  },
+  {
+    "association_reference_ids": [
+      "312"
+    ],
+    "reference_only": true,
+    "route_verified": false,
+    "stop_id": "oak-park",
+    "stop_name": "Oak Park"
+  },
+  {
+    "association_reference_ids": [
+      "90"
+    ],
+    "reference_only": true,
+    "route_verified": false,
+    "stop_id": "lykins-square",
+    "stop_name": "Lykins Square \u00b7 approximate map stop"
+  },
+  {
+    "association_reference_ids": [
+      "129"
+    ],
+    "reference_only": true,
+    "route_verified": false,
+    "stop_id": "spring-valley-park",
+    "stop_name": "Spring Valley Park \u00b7 approximate map stop"
+  },
+  {
+    "association_reference_ids": [
+      "326",
+      "34",
+      "474",
+      "59"
+    ],
+    "reference_only": true,
+    "route_verified": false,
+    "stop_id": "dunbar-park",
+    "stop_name": "Dunbar Park \u00b7 approximate map stop"
+  },
+  {
+    "association_reference_ids": [
+      "326",
+      "34",
+      "474",
+      "59"
+    ],
+    "reference_only": true,
+    "route_verified": false,
+    "stop_id": "starks-wilson-park",
+    "stop_name": "Yvonne Starks Wilson Park \u00b7 approximate map stop"
+  },
+  {
+    "association_reference_ids": [
+      "142"
+    ],
+    "reference_only": true,
+    "route_verified": false,
+    "stop_id": "central-park",
+    "stop_name": "Central Park \u00b7 approximate map stop \u00b7 Search Central Park in Civic map for sports and playground details"
+  },
+  {
+    "association_reference_ids": [
+      "15"
+    ],
+    "reference_only": true,
+    "route_verified": false,
+    "stop_id": "montgall-park",
+    "stop_name": "Montgall Park \u00b7 approximate map stop"
+  },
+  {
+    "association_reference_ids": [
+      "447"
+    ],
+    "reference_only": true,
+    "route_verified": false,
+    "stop_id": "harmony-park",
+    "stop_name": "Harmony Park \u00b7 approximate map stop"
+  },
+  {
+    "association_reference_ids": [
+      "403"
+    ],
+    "reference_only": true,
+    "route_verified": false,
+    "stop_id": "chelsea-park",
+    "stop_name": "Chelsea Park \u00b7 approximate map stop"
+  },
+  {
+    "association_reference_ids": [
+      "15"
+    ],
+    "reference_only": true,
+    "route_verified": false,
+    "stop_id": "indiana-park",
+    "stop_name": "Indiana Park \u00b7 approximate map stop"
+  },
+  {
+    "association_reference_ids": [
+      "403"
+    ],
+    "reference_only": true,
+    "route_verified": false,
+    "stop_id": "ashland-square-park",
+    "stop_name": "Ashland Square Park \u00b7 approximate map stop"
+  },
+  {
+    "association_reference_ids": [
+      "349"
+    ],
+    "reference_only": true,
+    "route_verified": false,
+    "stop_id": "nelson-crews-square",
+    "stop_name": "Nelson C. Crews Square \u00b7 approximate map stop"
+  },
+  {
+    "association_reference_ids": [],
+    "reference_only": true,
+    "route_verified": false,
+    "stop_id": "grove-park",
+    "stop_name": "The Grove Park \u00b7 approximate nearby map stop"
+  },
+  {
+    "association_reference_ids": [
+      "403",
+      "59"
+    ],
+    "reference_only": true,
+    "route_verified": false,
+    "stop_id": "van-brunt-park",
+    "stop_name": "Van Brunt Park \u00b7 approximate nearby map stop"
+  },
+  {
+    "association_reference_ids": [
+      "90"
+    ],
+    "reference_only": true,
+    "route_verified": false,
+    "stop_id": "van-brunt-athletic-fields",
+    "stop_name": "9th & Van Brunt Athletic Fields \u00b7 approximate nearby map stop"
+  },
+  {
+    "association_reference_ids": [
+      "289"
+    ],
+    "reference_only": true,
+    "route_verified": false,
+    "stop_id": "williams-neal-center",
+    "stop_name": "Mary Williams-Neal Community Center \u00b7 approximate nearby map stop"
+  },
+  {
+    "association_reference_ids": [
+      "59"
+    ],
+    "reference_only": true,
+    "route_verified": false,
+    "stop_id": "blue-valley-rec-football",
+    "stop_name": "Blue Valley Recreation Center Park Football Field \u00b7 approximate map stop"
+  },
+  {
+    "association_reference_ids": [
+      "405"
+    ],
+    "reference_only": true,
+    "route_verified": false,
+    "stop_id": "maple-park",
+    "stop_name": "Maple Park \u00b7 approximate nearby map stop"
+  },
+  {
+    "association_reference_ids": [
+      "479"
+    ],
+    "reference_only": true,
+    "route_verified": false,
+    "stop_id": "concourse-park",
+    "stop_name": "Concourse Park \u00b7 approximate nearby map stop"
+  },
+  {
+    "association_reference_ids": [
+      "6"
+    ],
+    "reference_only": true,
+    "route_verified": false,
+    "stop_id": "vineyard-park",
+    "stop_name": "Vineyard Park \u00b7 approximate nearby map stop"
+  },
+  {
+    "association_reference_ids": [],
+    "reference_only": true,
+    "route_verified": false,
+    "stop_id": "troost-park",
+    "stop_name": "Troost Park \u00b7 approximate nearby map stop"
+  },
+  {
+    "association_reference_ids": [
+      "230"
+    ],
+    "reference_only": true,
+    "route_verified": false,
+    "stop_id": "seven-oaks-tennis-reference",
+    "stop_name": "Seven Oaks tennis courts \u00b7 approximate Jackson Avenue map stop"
+  },
+  {
+    "association_reference_ids": [
+      "349"
+    ],
+    "reference_only": true,
+    "route_verified": false,
+    "stop_id": "blues-park-reference",
+    "stop_name": "Blues Park \u00b7 approximate E 20th Street map stop"
+  },
+  {
+    "association_reference_ids": [
+      "312",
+      "6"
+    ],
+    "reference_only": true,
+    "route_verified": false,
+    "stop_id": "cleveland-reference",
+    "stop_name": "Cleveland Park \u00b7 approximate Cleveland Ave map stop"
+  },
+  {
+    "association_reference_ids": [],
+    "reference_only": true,
+    "route_verified": false,
+    "stop_id": "blue-banks-reference",
+    "stop_name": "Blue Banks Park \u00b7 approximate Colorado Ave map stop"
+  },
+  {
+    "association_reference_ids": [
+      "289"
+    ],
+    "reference_only": true,
+    "route_verified": false,
+    "stop_id": "satchel-paige-reference",
+    "stop_name": "Satchel Paige Memorial Stadium \u00b7 approximate E 51st St map stop"
+  },
+  {
+    "association_reference_ids": [
+      "425"
+    ],
+    "reference_only": true,
+    "route_verified": false,
+    "stop_id": "eastwood-park-reference",
+    "stop_name": "Eastwood Park \u00b7 approximate Sni A Bar Road map stop"
+  },
+  {
+    "association_reference_ids": [
+      "59"
+    ],
+    "reference_only": true,
+    "route_verified": false,
+    "stop_id": "santa-fe-trail-park-reference",
+    "stop_name": "Santa Fe Trail Park \u00b7 approximate nearby map stop"
+  },
+  {
+    "association_reference_ids": [
+      "59"
+    ],
+    "reference_only": true,
+    "route_verified": false,
+    "stop_id": "bales-lake-reference",
+    "stop_name": "Bales Lake \u00b7 approximate nearby map stop"
+  },
+  {
+    "association_reference_ids": [
+      "425"
+    ],
+    "reference_only": true,
+    "route_verified": false,
+    "stop_id": "palmer-park-reference",
+    "stop_name": "Palmer Park \u00b7 approximate park map stop"
+  },
+  {
+    "association_reference_ids": [
+      "425"
+    ],
+    "reference_only": true,
+    "route_verified": false,
+    "stop_id": "skiles-park-reference",
+    "stop_name": "Skiles Park \u00b7 approximate park map stop"
+  },
+  {
+    "association_reference_ids": [],
+    "reference_only": true,
+    "route_verified": false,
+    "stop_id": "fairview-park-reference",
+    "stop_name": "Fairview Park \u00b7 approximate park map stop"
+  },
+  {
+    "association_reference_ids": [],
+    "reference_only": true,
+    "route_verified": false,
+    "stop_id": "cypress-park-reference",
+    "stop_name": "Cypress Park \u00b7 approximate park map stop"
+  },
+  {
+    "association_reference_ids": [
+      "405"
+    ],
+    "reference_only": true,
+    "route_verified": false,
+    "stop_id": "independence-plaza-reference",
+    "stop_name": "Independence Plaza \u00b7 approximate park map stop"
+  },
+  {
+    "association_reference_ids": [
+      "419"
+    ],
+    "reference_only": true,
+    "route_verified": false,
+    "stop_id": "manheim-park-reference",
+    "stop_name": "Manheim Green Park \u00b7 approximate park map stop"
+  },
+  {
+    "association_reference_ids": [],
+    "reference_only": true,
+    "route_verified": false,
+    "stop_id": "raytown-park-reference",
+    "stop_name": "Raytown Road Athletic Field \u00b7 approximate park map stop"
+  },
+  {
+    "association_reference_ids": [
+      "250"
+    ],
+    "reference_only": true,
+    "route_verified": false,
+    "stop_id": "kemp-park-reference",
+    "stop_name": "Margaret Kemp Park \u00b7 approximate park map stop"
+  },
+  {
+    "association_reference_ids": [
+      "129",
+      "412"
+    ],
+    "reference_only": true,
+    "route_verified": false,
+    "stop_id": "sanford-play-park-reference",
+    "stop_name": "Sanford Brown Plaza \u00b7 approximate park map stop"
+  },
+  {
+    "association_reference_ids": [],
+    "reference_only": true,
+    "route_verified": false,
+    "stop_id": "west-rock-park-reference",
+    "stop_name": "West Rock Creek Park \u00b7 approximate park map stop"
+  },
+  {
+    "association_reference_ids": [
+      "90"
+    ],
+    "reference_only": true,
+    "route_verified": false,
+    "stop_id": "freeway-park-reference",
+    "stop_name": "Freeway Park \u00b7 approximate park map stop"
+  },
+  {
+    "association_reference_ids": [
+      "312"
+    ],
+    "reference_only": true,
+    "route_verified": false,
+    "stop_id": "oak-park-reference",
+    "stop_name": "Oak Park \u00b7 approximate park map stop"
+  },
+  {
+    "association_reference_ids": [
+      "280"
+    ],
+    "reference_only": true,
+    "route_verified": false,
+    "stop_id": "plaza-park-reference",
+    "stop_name": "Goin\u2019 to Kansas City Plaza at Twelfth Street and Vine \u00b7 approximate park map stop"
+  },
+  {
+    "association_reference_ids": [
+      "230"
+    ],
+    "reference_only": true,
+    "route_verified": false,
+    "stop_id": "linwood-green-park-reference",
+    "stop_name": "Linwood Green Park \u00b7 approximate park map stop"
+  }
+]
