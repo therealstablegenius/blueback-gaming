@@ -56,6 +56,8 @@ function selectGame(game){S.game=game;const r=rule();if(!r)return;$('game-select
  // Idle preview is not an outcome. Choose deterministic stops without any winning line.
  function previewWin(g){return r.lines.some(line=>r.symbols.some(s=>{let n=0;for(const [c,row] of line.entries()){const x=g[c][row];if(x===s.id||(game!=='classic'&&s.id!=='WILD'&&x==='WILD'))n++;else break;}return n>=3;}));}
  for(let trial=0;trial<64;trial++){S.stops=Array.from({length:r.cols},(_,i)=>(i*7+trial*(i+1))%r.reelStrips[i].length);S.grid=S.stops.map((stop,i)=>Array.from({length:r.rows},(_,j)=>r.reelStrips[i][(stop+j)%r.reelStrips[i].length]));if(!previewWin(S.grid))break;}
+ // This selection discards the preceding result receipt and its replayable narration.
+ if(S.last)BBAudio.speak('');
  S.lines=[];S.last=null;renderReceipt();$('last-win').textContent='0';msg('spin-status','Game selected. Spin to receive a verified outcome.');msg('proof-status','The server commits to a seed before the client supplies its seed.');$('proof-data').textContent='No spin recorded for this selection.';draw(S.grid);update();}
 const canvas=$('reels'),ctx=canvas.getContext('2d');
 function draw(grid,winning=[]){
