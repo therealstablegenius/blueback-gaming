@@ -55,6 +55,7 @@ test('public service catalog includes city, state and federal sources with uniqu
  const additionalPublicLinks=JSON.parse(readFileSync("docs/civic-map/sources/civic-bluford-vermont-20261229.json"));
  assert.equal(additionalPublicLinks.entries.length,5);
  const southDakota=JSON.parse(readFileSync("docs/civic-map/sources/civic-ivanhoe-south-dakota-20261229.json"));assert.equal(southDakota.entries.length,2);
+ const blufordMassGIS=JSON.parse(readFileSync('docs/civic-map/sources/civic-bluford-services-massgis-20261229.json'));assert.equal(blufordMassGIS.entries.length,5);
  const schools=JSON.parse(readFileSync('docs/civic-map/sources/civic-bluford-schools-20261229.json'));
  assert.equal(schools.entries.length,14);
  const branch=THIRD_TOUR.find(s=>s.id==='bluford-library');
@@ -64,17 +65,21 @@ test('public service catalog includes city, state and federal sources with uniqu
  assert.equal(schools.existing_stop.source.status,200);
  const parks=new Set(prior.existing_park_metadata.map(r=>r.url));
  const expected=base.entries.map(r=>r.url===branch.source?{...r,description:r.description+schools.existing_stop.label}:parks.has(r.url)?{...r,description:r.description+'; Council District 3 (publisher reference)'}:r)
-  .concat([...prior.entries,...water.entries,...gis.entries,...expansion.entries,...delta.entries,...library.entries,...newest.entries,...qualified.entries,...current.entries,...pacific.entries,...digital.entries,...career.entries,...schools.entries,...additionalPublicLinks.entries,...southDakota.entries].map(r=>({group:r.category,name:r.name,description:r.description,url:r.url})));
+  .concat([...prior.entries,...water.entries,...gis.entries,...expansion.entries,...delta.entries,...library.entries,...newest.entries,...qualified.entries,...current.entries,...pacific.entries,...digital.entries,...career.entries,...schools.entries,...additionalPublicLinks.entries,...southDakota.entries,...blufordMassGIS.entries].map(r=>({group:r.category,name:r.name,description:r.description,url:r.url})));
  const ordered=rows=>[...rows].sort((a,b)=>a.url.localeCompare(b.url));
- assert.equal(RESOURCES.length,425);
+ assert.equal(RESOURCES.length,430);
  assert.deepEqual(ordered(RESOURCES),ordered(expected));
  assert.equal(new Set(RESOURCES.map(r=>r.url.toLowerCase().replace(/\/$/,''))).size,RESOURCES.length);
  for(const r of water.entries){assert.ok(r.publisher&&r.source_id&&r.review_date&&r.terms&&r.geographic_extent);assert.equal(r.geometry_ready,false);assert.equal(r.live_integrated,false);assert.equal(r.gameplay_verified,false);}
  const clearedHolds=new Set([...library.entries,...digital.entries,...career.entries].filter(r=>r.supersedes_hold?.ledger==='civic-i70-gis-reserve-20261228'&&r.publisher_http?.ok===true&&r.publisher_http?.status===200&&r.publisher_http?.url===r.url&&r.publisher_http?.sha256).map(r=>r.url));
  assert.equal(clearedHolds.size,4);
  for(const r of [...digital.entries,...career.entries].filter(r=>r.supersedes_hold))assert.ok(gis.held.some(h=>h.url===r.url)&&clearedHolds.has(r.url)&&r.terms_http.ok&&r.terms_http.status===200&&r.terms_http.sha256);
- for(const r of [...water.held,...gis.held,...delta.held,...library.held,...newest.held,...qualified.held,...current.held,...pacific.held,...digital.held,...career.held])if(!clearedHolds.has(r.url))assert.ok(!RESOURCES.some(q=>q.url===r.url));
- for(const r of [...gis.entries,...expansion.entries,...delta.entries,...library.entries,...newest.entries,...qualified.entries,...current.entries,...pacific.entries,...digital.entries,...career.entries,...schools.entries,...additionalPublicLinks.entries,...southDakota.entries]){assert.ok(r.source_id&&r.terms&&r.review_date&&r.geographic_extent&&r.crs);assert.equal(r.imported_records,0);assert.equal(r.geometry_ready,false);assert.equal(r.live_integrated,false);assert.equal(r.gameplay_verified,false);}
+ const freshHolds=blufordMassGIS.entries.filter(r=>r.supersedes_hold);
+ assert.equal(freshHolds.length,1);
+ for(const r of freshHolds){assert.equal(r.supersedes_hold.ledger,'civic-district3-digital-access-national-gis-20261229');assert.ok(digital.held.some(h=>h.url===r.url&&h.publisher_http.status===403&&h.terms_http.status===403));assert.equal(r.publisher_http.status,200);assert.equal(r.terms_http.status,200);assert.ok(r.publisher_http.sha256&&r.terms_http.sha256);}
+ const freshHoldURLs=new Set(freshHolds.map(r=>r.url));
+ for(const r of [...water.held,...gis.held,...delta.held,...library.held,...newest.held,...qualified.held,...current.held,...pacific.held,...digital.held,...career.held])if(!clearedHolds.has(r.url)&&!freshHoldURLs.has(r.url))assert.ok(!RESOURCES.some(q=>q.url===r.url));
+ for(const r of [...gis.entries,...expansion.entries,...delta.entries,...library.entries,...newest.entries,...qualified.entries,...current.entries,...pacific.entries,...digital.entries,...career.entries,...schools.entries,...additionalPublicLinks.entries,...southDakota.entries,...blufordMassGIS.entries]){assert.ok(r.source_id&&r.terms&&r.review_date&&r.geographic_extent&&r.crs);assert.equal(r.imported_records,0);assert.equal(r.geometry_ready,false);assert.equal(r.live_integrated,false);assert.equal(r.gameplay_verified,false);}
  assert.deepEqual([...new Set(RESOURCES.map(r=>r.group))],['City / regional','Missouri','Federal','State / regional GIS']);
  for(const href of ['https://clerk.kcmo.gov/Calendar.aspx','https://www.kcmo.gov/city-hall/housing','https://www.kcmo.gov/city-hall/departments/clinical-services','https://marc.org/data-and-maps','https://kclibrary.org/locations/bluford','https://ridekc.org/open-data/','https://dmh.mo.gov/housing','https://oembed-dss.mo.gov/dss-map','https://blackarchives.org/plan-a-visit/'])assert.ok(RESOURCES.some(r=>r.url===href));
  for(const r of RESOURCES){assert.equal(new URL(r.url).protocol,'https:');assert.ok(r.description&&r.name);}
@@ -761,4 +766,10 @@ test('qualified KC library, MARC, Virginia and Montana resource links preserve s
 
 test('December 29 South Dakota public directories are qualified static links; Ivanhoe held, no stops or live records',()=>{
  const d=JSON.parse(readFileSync('docs/civic-map/sources/civic-ivanhoe-south-dakota-20261229.json'));assert.equal(d.entries.length,2);assert.equal(d.new_map_stops,0);assert.equal(d.candidate_total,425);for(const r of d.entries){assert.equal(RESOURCES.filter(x=>x.name===r.name&&x.url===r.url&&x.description===r.description).length,1);assert.equal(r.publisher_http.status,200);assert.equal(r.terms_http.status,200);assert.equal(r.imported_records,0);assert.ok(!r.geometry_ready&&!r.live_integrated&&!r.gameplay_verified);assert.ok(!THIRD_TOUR.some(x=>x.source===r.url));}assert.ok(d.held.every(r=>!RESOURCES.some(x=>x.url===r.url)));assert.equal(THIRD_TOUR.length,58);
+});
+
+test('Bluford public services and Massachusetts GIS static links only',()=>{
+ const d=JSON.parse(readFileSync('docs/civic-map/sources/civic-bluford-services-massgis-20261229.json'));assert.equal(d.candidate_total,430);assert.equal(d.entries.length,5);assert.equal(d.held.length,7);assert.equal(d.new_map_stops,0);assert.equal(THIRD_TOUR.length,58);
+ for(const r of d.entries){assert.equal(RESOURCES.filter(x=>x.name===r.name&&x.url===r.url&&x.description===r.description).length,1);assert.equal(r.publisher_http.status,200);assert.equal(r.terms_http.status,200);assert.equal(r.imported_records,0);assert.ok(!r.geometry_ready&&!r.live_integrated&&!r.gameplay_verified);assert.ok(!THIRD_TOUR.some(x=>x.source===r.url));}
+ for(const r of d.held)assert.ok(!RESOURCES.some(x=>x.url===r.url));
 });
