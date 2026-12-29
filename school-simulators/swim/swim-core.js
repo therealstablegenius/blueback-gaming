@@ -1,13 +1,14 @@
 // Fictional tabletop motion model, not human swimming or fluid dynamics.
 export const DT=1/60;
 export const M=Object.freeze({lane:8,half:4,margin:1.4,maxX:2.6,drive:2.4,drag:2,scale:.8,arm1:.48,arm2:.46,leg1:.42,leg2:.43});
-export function createRun(){return {x:-M.maxX,v:0,t:0,distance:0,dir:1,lengths:0,phase:'ready',drive:true,recorded:false,fault:null};}
+export function createRun(){return {x:-M.maxX,v:0,t:0,distance:0,strokeDistance:0,dir:1,lengths:0,phase:'ready',drive:true,recorded:false,fault:null};}
 // This is an internal coherence check, not identity/security or physical validation.
 const EPS=1e-9, span=2*M.maxX, speedLimit=M.drive/M.drag;
 function coherent(s){
- if(!s||![s.x,s.v,s.t,s.distance].every(Number.isFinite)||
+ if(!s||![s.x,s.v,s.t,s.distance,s.strokeDistance].every(Number.isFinite)||
     Math.abs(s.x)>M.maxX+EPS||s.v<0||s.v>speedLimit+EPS||s.t<0||
     s.distance<0||s.distance>2*span+EPS||s.distance>speedLimit*s.t+EPS||
+    s.strokeDistance<0||s.strokeDistance>s.distance||
     ![1,-1].includes(s.dir)||typeof s.drive!=='boolean'||
     typeof s.recorded!=='boolean'||s.fault!==null)return false;
  const close=(a,b)=>Math.abs(a-b)<=EPS;
@@ -46,7 +47,7 @@ function markerTime(v0,target,remaining,dt){
 export function step(s,dt=DT){
  if(!s||s.phase!=='travel')return false;
  if(!Number.isFinite(dt)||dt<=0||dt>.1||!coherent(s))return fault(s);
- const target=s.drive?speedLimit:0,v0=s.v,dx=displacement(v0,target,dt);
+ const target=s.drive?speedLimit:0,v0=s.v,dx=displacement(v0,target,dt),before=s.distance;
  const remaining=M.maxX-s.x*s.dir;
  const arrived=dx>=remaining||s.dir*(s.x+s.dir*dx)>=M.maxX;
  if(arrived){
@@ -57,6 +58,10 @@ export function step(s,dt=DT){
    s.x+=s.dir*dx;s.distance+=dx;s.t+=dt;
    s.v=v0+(target-v0)*(-Math.expm1(-M.drag*dt));
  }
+ // Artistic stroke phase advances only on accepted powered displacement. Coast
+ // still moves the torso via linear resistance; paused/turn/idle do not stroke.
+ // Clamp numerical roundoff, without changing route distance or reported time.
+ if(s.drive)s.strokeDistance=Math.min(s.distance,s.strokeDistance+(s.distance-before));
  return true;
 }
 // Local-space joint chains. Vary joint angles, never segment length.

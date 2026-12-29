@@ -33,7 +33,7 @@ function build(){
  avatar.scale.setScalar(M.scale);scene.add(avatar);observer=new ResizeObserver(()=>{if(ready)resize();});observer.observe(canvas);resize();
 }
 function resize(){const w=canvas.clientWidth,h=canvas.clientHeight;if(!w||!h)return;renderer.setSize(w,h,false);camera.aspect=w/h;camera.updateProjectionMatrix();dirty=true;}
-function draw(){avatar.position.set(s.x,-.08,0);avatar.rotation.y=s.dir>0?-Math.PI/2:Math.PI/2;for(const l of limbs){const p=limbPose(s.distance,l.side,l.leg);connect(l.upper,p.root,p.joint);connect(l.lower,p.joint,p.end);}
+function draw(){avatar.position.set(s.x,-.08,0);avatar.rotation.y=s.dir>0?-Math.PI/2:Math.PI/2;for(const l of limbs){const p=limbPose(s.strokeDistance,l.side,l.leg);connect(l.upper,p.root,p.joint);connect(l.lower,p.joint,p.end);}
  const k=camera.aspect<.95?1.48:1;
  if(detail){camera.position.set(s.x+1.8*k,2.8*k,3.2*k);camera.lookAt(s.x,.05,0);}else{camera.position.set(1.7*k,7.4*k,9.1*k);camera.lookAt(0,-.15,0);}
  renderer.render(scene,camera);dirty=false;}
