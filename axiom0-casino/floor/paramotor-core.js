@@ -56,7 +56,11 @@ export class Paramotor {
     s[0] = this.pos.x; s[1] = this.pos.y + this.msl0; s[2] = this.pos.z; this.attitude(s);
     c.externalForce[0] = m * (vx - s[3]) * inv; c.externalForce[1] = m * ((vy - s[4]) * inv + ISA.G0); c.externalForce[2] = m * (vz - s[5]) * inv; // externalForce channel (2026-12-26): c.force is overwritten by the kernel's own aero total inside _evalDerivative — writing it never moved the wing
     c.torque[0] = c.torque[1] = c.torque[2] = 0; c.dt = dt; c.step();
-    this.pos.x = s[0]; this.pos.y = s[1] - this.msl0; this.pos.z = s[2]; this.aeroHash = c.telemetry[5];
+    this.pos.x = s[0]; this.pos.y = s[1] - this.msl0; this.pos.z = s[2];
+    // Preserve the legacy unsigned Q32.32 state hash without relying on the removed telemetry buffer.
+    let hash = 0;
+    for (let i = 0; i < c.fixedState.length; i++) hash = (hash * 31 + Number(c.fixedState[i] & 0xffffffffn)) | 0;
+    this.aeroHash = hash >>> 0;
   }
   /** Keeps the kernel's state on the pilot when the game moves him directly (on the ground, placed, relaunched). */
   syncAero() { const s = this.aero.state, v = this.vel; s[0] = this.pos.x; s[1] = this.pos.y + this.msl0; s[2] = this.pos.z; s[3] = v.x; s[4] = v.y; s[5] = v.z; s[10] = s[11] = s[12] = 0; this.attitude(s); }

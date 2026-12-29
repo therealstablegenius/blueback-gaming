@@ -94,6 +94,13 @@ try {
   assert.match(label, /USFA NERIS Public/);
   assert.match(label, /publisher-declared 60-day lag, not a verified local record date/);
   assert.match(label, /governing reuse terms unverified; no incident data imported, no EMS-only or replay input/);
+  assert.match(label, /MARC regional 911 call-taking statistics/);
+  assert.match(label, /Call intake is not dispatched incidents, EMS-only demand, field response time or service coverage/);
+  assert.match(label, /Local reporting period and reuse terms unverified; no records or figures imported/);
+  const regional = await dialog.getByRole('link', { name: 'MARC regional 911 call-taking statistics' }).evaluate(a => ({ href: a.href, target: a.target, rel: a.rel }));
+  assert.equal(regional.href, 'https://www.marc.org/safety-security/public-safety-communications/911-statistics-and-maintenance');
+  assert.equal(regional.target, '_blank');
+  assert.ok(regional.rel.includes('noopener') && regional.rel.includes('noreferrer'));
   assert.match(label, /KCPD 2023 annual report/);
   assert.match(label, /ambulance and fire intake categories/);
   assert.match(label, /Not verified KCFD-dispatched incidents, unique patient counts, EMS demand or replay input/);

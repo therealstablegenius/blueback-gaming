@@ -1,6 +1,6 @@
 /**
  * ============================================================================
- * BLUEBACK GAMING — HYPER-AEROSPACE SIMULATION KERNEL (v6.3) · Howard Rice
+ * BLUEBACK GAMING — HYPER-AEROSPACE SIMULATION KERNEL (v6.4) · Howard Rice
  * ============================================================================
  * Architecture Standards:
  *  - NASA Power-of-Ten Flight Software Rules (zero dynamic allocation in step,
@@ -12,9 +12,10 @@
  *  - Guidance, Navigation & Control (GNC): Closed-Loop Attitude & Waypoint PID
  *  - Accurate local ENU Earth-rate Coriolis + altitude-dependent gravity (zero-alloc)
  *  - Residual fractional carry on fixed-point latch for long-run determinism
- *  - v4.5-v6.2: prior zero-GC deterministic aero, moments, damping, gust, fuel burn, variable inertia, CG shift, attitude-aware forces (see history)
- *  - v6.3: Zero-GC deterministic in-place quaternion normalization after each RK4 step to bound long-term attitude drift;
- *          identity/short runs preserve prior numerical behavior; improves edge-case robustness & 6DOF fidelity for extended simulations without allocation.
+ *  - v4.5-v6.3: prior zero-GC deterministic aero, moments, damping, gust, fuel burn, variable inertia, CG shift, attitude-aware forces, quaternion renormalization (see history)
+ *  - v6.4: Zero-GC residual fractional carry on FixedQ32 latch (residualFixed accumulates sub-LSB error for long-run determinism);
+ *          zero-allocation local ENU Coriolis acceleration (-2ω×v) using GeodesyFrame.computeLocalOmega in RK4 derivative.
+ *          Defaults (zero residual, origin omega) preserve short-run/lockstep numerical behavior; improves edge-case robustness & 6DOF fidelity for extended simulations without allocation.
  *          externalForceBodyFrame default false preserves bit-compatible ENU lockstep.
  * ============================================================================
  */
@@ -266,6 +267,7 @@ export class HyperAerospaceCore {
     this.atmo = new AtmosphereAeroSolver();
     this.gnc = new AerospaceGNC();
     this.normalizeQuat = true;
+    this._omega = new Float64Array(3);
   }
 
   _evalDerivative(s, outK) {
@@ -286,6 +288,14 @@ export class HyperAerospaceCore {
       fy -= vy * scale;
       fz -= vz * scale;
     }
+    // Zero-GC local ENU Coriolis (-2 ω × v)
+    const ox = this._omega[0], oy = this._omega[1], oz = this._omega[2];
+    const corX = -2.0 * (oy * vz - oz * vy);
+    const corY = -2.0 * (oz * vx - ox * vz);
+    const corZ = -2.0 * (ox * vy - oy * vx);
+    fx += this.mass * corX;
+    fy += this.mass * corY;
+    fz += this.mass * corZ;
     outK[0] = vx;
     outK[1] = vy;
     outK[2] = vz;
@@ -302,6 +312,7 @@ export class HyperAerospaceCore {
   }
 
   step() {
+    this.geodesy.computeLocalOmega(this._omega);
     this._evalDerivative(this.state, this._k1);
     for (let i = 0; i < 13; i++) this._tmp[i] = this.state[i] + 0.5 * this.dt * this._k1[i];
     this._evalDerivative(this._tmp, this._k2);
@@ -328,8 +339,15 @@ export class HyperAerospaceCore {
     }
     this.simTime += this.dt;
     this.tickCount += 1n;
+    // Residual fractional carry for long-run fixed-point determinism (zero-GC)
+    const SCALE = 4294967296.0;
     for (let i = 0; i < 13; i++) {
-      this.fixedState[i] = FixedQ32.fromFloat(this.state[i]);
+      const scaled = this.state[i] * SCALE;
+      const withRes = scaled + Number(this.residualFixed[i]);
+      const rounded = Math.round(withRes);
+      this.fixedState[i] = BigInt(rounded) & FixedQ32.MASK;
+      const error = withRes - rounded;
+      this.residualFixed[i] = BigInt(Math.round(error * SCALE));
     }
   }
 

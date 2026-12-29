@@ -927,6 +927,9 @@ test('Sky Run: paramotor launch, glide, fuel, tricks, GPX, the two food runs and
  assert.equal(pm.onGround, false, 'runs, inflates, powers up and lifts off'); assert.ok(pm.inflate >= 1);
  for (let i = 0; i < 400; i++) pm.step(0.05, inp());
  assert.ok(pm.vy > 1 && pm.pos.y > 20, 'full power climbs');
+ // The v6.4 kernel no longer provides a telemetry array: retain the original lockstep hash from its fixed-point latch.
+ const expectedHash = pm.aero.fixedState.reduce((hash, value) => (hash * 31 + Number(value & 0xffffffffn)) | 0, 0) >>> 0;
+ assert.equal(pm.aeroHash, expectedHash); assert.ok(Number.isInteger(pm.aeroHash) && pm.aeroHash >= 0 && pm.aeroHash <= 0xffffffff);
  // glide: motor off, about 9:1 at trim
  pm.motor = false; pm.pos.y = 1000; pm.wind.ms = 0; for (let i = 0; i < 200; i++) pm.step(0.05, inp());
  assert.ok(pm.v / -pm.vy > 7 && pm.v / -pm.vy < 11, 'glide ratio ~9:1');

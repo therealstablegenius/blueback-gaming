@@ -80,7 +80,7 @@ test('source catalog keeps official stations and monthly police records separate
    assert.ok(['PUBLISHER_DOCUMENT','INDEXED_PUBLIC_KPI'].includes(source.metadataEvidence));assert.equal(source.updateFrequency,'FIXED_PUBLICATION');
    assert.match(source.license,/reuse not verified/);assert.ok(!source.termsUrl);assert.ok(!source.termsReviewedAt);
   }else{assert.equal(source.sourceVintage,null);assert.ok(!source.termsUrl);assert.ok(!source.termsReviewedAt);}
-  assert.equal(source.reviewedAt,source.kind==='EXTERNAL_AUDIO'?null:source.kind==='HISTORICAL_CONTEXT'?(source.sourceScope==='KCPD_CALL_CENTER_ANNUAL_CONTEXT'?'2026-12-28':'2026-12-27'):(source.sourceScope?.startsWith('MO_')||source.sourceScope==='USFA_NERIS_PUBLIC_OVERVIEW')?'2026-12-28':'2026-12-26');
+  assert.equal(source.reviewedAt,source.sourceScope==='MARC_REGIONAL_CALL_INTAKE_OVERVIEW'?'2026-12-29':source.kind==='EXTERNAL_AUDIO'?null:source.kind==='HISTORICAL_CONTEXT'?(source.sourceScope==='KCPD_CALL_CENTER_ANNUAL_CONTEXT'?'2026-12-28':'2026-12-27'):(source.sourceScope?.startsWith('MO_')||source.sourceScope==='USFA_NERIS_PUBLIC_OVERVIEW')?'2026-12-28':'2026-12-26');
  }
  for(const service of ['POLICE','FIRE','EMS'])assert.ok(PUBLIC_SAFETY_SOURCES.some(s=>s.kind==='OFFICIAL_RESOURCE'&&s.service===service));
  const ems=PUBLIC_SAFETY_SOURCES.find(s=>s.service==='EMS'&&s.kind==='OFFICIAL_RESOURCE'),fireAgency=PUBLIC_SAFETY_SOURCES.find(s=>s.service==='FIRE'&&s.kind==='OFFICIAL_RESOURCE');
@@ -128,6 +128,23 @@ test('NERIS overview is an unqualified official link, not a local dataset or rep
  assert.match(s.note,/governing reuse terms unverified/);
  assert.match(s.note,/no EMS-only or replay input/);
  assert.match(sourceAccessLabel(s),/Not a telemetry feed/);
+});
+
+
+test('regional MARC call-taking is cross-service information, not EMS demand or a dispatchable service',()=>{
+ const s=PUBLIC_SAFETY_SOURCES.find(x=>x.sourceScope==='MARC_REGIONAL_CALL_INTAKE_OVERVIEW');
+ assert.ok(s);assert.equal(s.service,'CROSS_SERVICE');assert.equal(s.kind,'OFFICIAL_RESOURCE');
+ assert.equal(s.url,'https://www.marc.org/safety-security/public-safety-communications/911-statistics-and-maintenance');
+ assert.equal(s.reviewedAt,'2026-12-29');assert.equal(s.reportingPeriod,null);assert.equal(s.latestRecordDate,null);
+ assert.equal(s.sourceVintage,null);assert.equal(s.sourceTag,null);assert.equal(s.qualificationStatus,'NOT_QUALIFIED');
+ assert.equal(s.coverageStatus,'UNVERIFIED');assert.equal(s.coverageEstimate,null);
+ assert.equal(s.access,'LINK_ONLY');assert.equal(s.liveFeedAuthorized,false);assert.equal(s.replayEligible,false);
+ assert.match(s.license,/no data reuse authorized here/);
+ assert.match(s.note,/911 and non-emergency incoming call volumes/);
+ assert.match(s.note,/Call intake is not dispatched incidents, EMS-only demand, field response time or service coverage/);
+ assert.match(s.note,/Local reporting period and reuse terms unverified; no records or figures imported/);
+ assert.match(sourceAccessLabel(s),/Not a telemetry feed/);
+ const q=new PublicSafetyCallManager();assert.equal(q.add(s.service),null);assert.deepEqual(q.snapshot(),[]);
 });
 
 test('all catalog entries are link-only, with explicit non-ingestion and visible access labels',()=>{

@@ -1,0 +1,97 @@
+name: Misfits two games publication gate
+on:
+  push:
+    branches: ['release/misfits-two-preview-games-20261229']
+  workflow_dispatch:
+permissions:
+  contents: read
+concurrency:
+  group: misfits-two-preview-release
+  cancel-in-progress: false
+jobs:
+  stage-and-test:
+    runs-on: ubuntu-24.04
+    permissions:
+      contents: write
+    timeout-minutes: 25
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/checkout@v4
+        with:
+          repository: therealstablegenius/hooligan-kc
+          ref: 3893406ecd32cf0febae190e0c0fbdcbf0a73b1f
+          path: _hooligan-src
+          persist-credentials: false
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '24'
+      - name: Install pinned Godot engine and web export template
+        shell: bash
+        run: |
+          set -euo pipefail
+          base=https://github.com/godotengine/godot/releases/download/4.3-stable
+          mkdir -p "$RUNNER_TEMP/godot" "$HOME/.local/share/godot/export_templates/4.3.stable"
+          curl --fail --location --retry 3 -o "$RUNNER_TEMP/godot/godot.zip" "$base/Godot_v4.3-stable_linux.x86_64.zip"
+          unzip -q "$RUNNER_TEMP/godot/godot.zip" -d "$RUNNER_TEMP/godot"
+          chmod +x "$RUNNER_TEMP/godot/Godot_v4.3-stable_linux.x86_64"
+          echo "$RUNNER_TEMP/godot" >> "$GITHUB_PATH"
+          curl --fail --location --retry 3 -o "$RUNNER_TEMP/templates.tpz" "$base/Godot_v4.3-stable_export_templates.tpz"
+          unzip -j "$RUNNER_TEMP/templates.tpz" 'templates/web_nothreads_release.zip' -d "$HOME/.local/share/godot/export_templates/4.3.stable"
+      - name: Import and test standalone Hooligan source
+        shell: bash
+        run: |
+          set -euo pipefail
+          timeout 180 Godot_v4.3-stable_linux.x86_64 --headless --editor --path _hooligan-src --import 2>&1 | tee hk-import.log
+          if grep -E 'SCRIPT ERROR|Parse Error|Failed to load script' hk-import.log; then exit 1; fi
+          timeout 120 Godot_v4.3-stable_linux.x86_64 --headless --path _hooligan-src res://tests/hk_smoke.tscn 2>&1 | tee hk-smoke.log
+          grep -F 'Hooligan KC smoke failures: 0' hk-smoke.log
+      - name: Generate independent browser distribution
+        shell: bash
+        run: |
+          set -euo pipefail
+          if test -e public/hooligan-kc/index.html; then
+            echo "Distribution already present; verify it rather than overwrite it."
+          else
+            mkdir -p "$RUNNER_TEMP/hk-export"
+            timeout 240 Godot_v4.3-stable_linux.x86_64 --headless --path _hooligan-src --export-release Web "$RUNNER_TEMP/hk-export/index.html" 2>&1 | tee hk-export.log
+            node deploy/prepare-misfits-preview.mjs "$RUNNER_TEMP/hk-export"
+          fi
+      - name: Install Blueback build and browser dependencies
+        run: |
+          npm install --no-audit --no-fund
+          npm install --no-save --package-lock=false playwright@1.51.1
+          npx playwright install --with-deps chromium
+      - name: Check additive release manifest, routes and hosting limits
+        run: node --test tests/misfits-preview/release.test.mjs
+      - name: Build entire Blueback site from the candidate
+        run: npm run build:casino
+      - name: Verify actual browser launch under Blueback page policies
+        run: node tests/misfits-preview/browser-smoke.mjs
+      - name: Preserve only the verified game export on the release branch
+        if: github.ref == 'refs/heads/release/misfits-two-preview-games-20261229'
+        shell: bash
+        run: |
+          set -euo pipefail
+          git add -- public/hooligan-kc
+          if git diff --cached --quiet; then exit 0; fi
+          git config user.name 'Blueback Release Automation'
+          git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
+          git commit -m "Add verified Hooligan KC browser distribution under Misfits Theatre"
+          git push origin HEAD:refs/heads/release/misfits-two-preview-games-20261229
+      - name: Existing production release gates (no deployment)
+        run: |
+          npm run test:genine
+          npm run test:release
+          npm run test:saas
+      - name: Upload title-specific verification evidence
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: misfits-preview-release-evidence
+          path: |
+            hk-import.log
+            hk-smoke.log
+            hk-export.log
+            mind-integrated-startup.png
+            hooligan-integrated-startup.png
+          if-no-files-found: warn
