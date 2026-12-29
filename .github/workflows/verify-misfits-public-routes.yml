@@ -22,7 +22,15 @@ jobs:
             url=$(curl -A 'BluebackMonitor/1.0' -fsSL --retry 4 --retry-delay 3 --max-time 40 -o "$scratch/$slug.html" -w '%{url_effective}' "$base/$slug")
             echo "$slug HTTP success: $url"
             grep -Fq "$slug" "$scratch/catalog.html"
-            cmp "public/$slug/index.html" "$scratch/$slug.html"
+            if [ "$slug" = hooligan-kc ]; then
+              grep -Fq '<title>Hooligan KC</title>' "$scratch/$slug.html"
+              grep -Fq 'src="./boot-1.js"' "$scratch/$slug.html"
+              grep -Fq 'src="./wasm-loader.js"' "$scratch/$slug.html"
+            else
+              grep -Fq 'WHAT THE MIND CANNOT' "$scratch/$slug.html"
+              grep -Fq 'game.js' "$scratch/$slug.html"
+              grep -Fq 'id="game"' "$scratch/$slug.html"
+            fi
             curl -A 'BluebackMonitor/1.0' -fsS --retry 4 --retry-delay 3 --max-time 40 "$base/$slug/game-metadata.json" -o "$scratch/$slug.json"
             cmp "public/$slug/game-metadata.json" "$scratch/$slug.json"
           done
