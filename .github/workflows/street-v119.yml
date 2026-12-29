@@ -1,0 +1,37 @@
+name: Street v119 offline source and topology verification
+on:
+  pull_request:
+    paths: ['docs/street-atlas/reserve-v118/**', '.github/workflows/street-v119.yml']
+permissions:
+  contents: read
+  actions: read
+jobs:
+  reference:
+    if: github.head_ref == 'reserve/street-v119-mo-full-source-node-adjacency-20261229'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 12
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: ${{ github.event.pull_request.head.sha }}
+          persist-credentials: false
+      - run: python -m pip install --disable-pip-version-check pyshp==2.3.1 shapely==2.0.7 pyproj==3.7.0
+      - uses: actions/download-artifact@v4
+        with:
+          name: street-v116-london-source-comparison
+          path: /tmp/ldn116
+          run-id: 52539026494
+          github-token: ${{ github.token }}
+      - run: |
+          cd docs/street-atlas/reserve-v118
+          python -m unittest -v test_atlas119.py
+          mkdir -p /tmp/v119-london
+          python -c "from pathlib import Path; from atlas119 import london,dump; p=Path('/tmp/v119-london'); s=london(Path('/tmp/ldn116'),Path('../../../maps/streets/eu-london.json'),p); (p/'london-summary.json').write_text(dump(s)+'\\n')"
+          cmp /tmp/v119-london/london-summary.json evidence/v119-london-summary.json
+      - run: node --test test-map-worker.mjs
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: street-v119-london-replay
+          path: /tmp/v119-london/
+          retention-days: 30

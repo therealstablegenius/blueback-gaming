@@ -1,0 +1,73 @@
+{
+  "checked_date": "2026-12-29",
+  "main": "a17914d6b1c4fc7dc78e980da99390e6ba3d6b2b",
+  "public_commit": "a17914d6b1c4fc7dc78e980da99390e6ba3d6b2b",
+  "fingerprint": "851a0c9893c40278a41dded593cf7c7fabf49df53ed0e83462ed6d776737b55a",
+  "identical_manifest_before_after": true,
+  "health": {
+    "ok": true,
+    "mode": "DEMO_ONLY",
+    "ts": 1798564275909
+  },
+  "shell_status": {
+    "/kc-3d": 200,
+    "/casino-floor/truth-ave.html": 200,
+    "/casino-floor/i70.html": 200,
+    "/casino-floor/werewolf.html": 200
+  },
+  "source_modules": [
+    {
+      "path": "london-crossings.js",
+      "status": 200,
+      "expected_git_blob": "4e7db11cef12af2c9178725b495560d45ae83572",
+      "served_git_blob": "4e7db11cef12af2c9178725b495560d45ae83572",
+      "bytes": 38133,
+      "sha256": "f762bec77df9902b767aae68a782bb6ad2cc95b62bfe6a00f950b6257bb37e68"
+    },
+    {
+      "path": "truth-ave-city.js",
+      "status": 200,
+      "expected_git_blob": "4f99b02f63b4cf029c5f8906493480ab1af2696b",
+      "served_git_blob": "4f99b02f63b4cf029c5f8906493480ab1af2696b",
+      "bytes": 90466,
+      "sha256": "dc620dcddd812649e3b809a2dd1a2b8165c7005e6c003ea6a1fa0ad223053fa6"
+    },
+    {
+      "path": "truth-ave-atlas.js",
+      "status": 200,
+      "expected_git_blob": "33adb09719de8252ce3ad95d0e7326341c11dd63",
+      "served_git_blob": "33adb09719de8252ce3ad95d0e7326341c11dd63",
+      "bytes": 347130,
+      "sha256": "0a4e72c94de55ef311c69e01469bc509741198a92d39a3ab655ff4ee16a46548"
+    },
+    {
+      "path": "i70-route.js",
+      "status": 200,
+      "expected_git_blob": "9cba855c1f8aeff5834f7c8be2c7285af99b201c",
+      "served_git_blob": "9cba855c1f8aeff5834f7c8be2c7285af99b201c",
+      "bytes": 39583,
+      "sha256": "59459a78252e1785382626a96b4c1b83850efb7f930218b75d81aa7c888775e3"
+    },
+    {
+      "path": "kc-3d.js",
+      "status": 200,
+      "expected_git_blob": "973d1b9ade07ca7ac3d734d11266f707971addb9",
+      "served_git_blob": "973d1b9ade07ca7ac3d734d11266f707971addb9",
+      "bytes": 132508,
+      "sha256": "08349986d85b9b4e16fad335f02b8aeea0a5dc78e0ef8e7c9db132f273242435"
+    }
+  ],
+  "previous_main": "ae35d3e95b35d56969e3403bc2101511ec133dbc",
+  "main_delta": [
+    "docs/aerospace-plan.md"
+  ],
+  "cloudflare_workflow": 52565477580,
+  "cloudflare_conclusion": "success",
+  "azure_workflow": 52565477857,
+  "azure_conclusion": "failure before deploy",
+  "candidate_map_browser_workflow": 52546672223,
+  "candidate_map_browser_conclusion": "success at prior exact base",
+  "candidate_map_municipal_gate": 52546672181,
+  "candidate_map_municipal_conclusion": "failure",
+  "scope": "HTTP GET, no game controls or player data; no fresh runtime browser pass. Main map source unchanged from preceding audit. No deployment or rollback performed."
+}
