@@ -108,6 +108,21 @@ with sync_playwright() as p:
         for control in [ep, candidate, save, reset]:
             box = control.bounding_box()
             assert box and box['height'] >= 44, box
+
+        # Pristine candidate follows a changed inherited default. Once the
+        # player deliberately picks a candidate, a separate briefing equip
+        # must not silently overwrite the pending episode edit.
+        selected.select_option('iris')
+        assert candidate.input_value() == 'iris'
+        ep.select_option('4')
+        candidate.select_option('whisper')
+        press('#utility-pin-filter')
+        selected.select_option(defaults[role])
+        assert ep.input_value() == '4' and candidate.input_value() == 'whisper'
+        assert 'Show all' in page.locator('#utility-pin-filter').inner_text()
+        assert 'Current: ' in review.inner_text()
+        assert stored() == before
+        press('#utility-pin-filter')
         ep.select_option('3')
         assert choice_text(candidate, 'float') == 'Float Petal · Unavailable here · Rescue'
         assert choice_text(candidate, 'caretaker') == 'Caretaker · 1 check-in · Infantry'

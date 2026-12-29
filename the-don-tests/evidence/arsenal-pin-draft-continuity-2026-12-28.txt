@@ -1,0 +1,69 @@
+THE DON — reserve independent pin-draft continuity checkpoint
+December 28, 2026 (Kansas City)
+
+Parent: b237d0a0ec18b24d263628e339bd13abbf0f0e8c (the-don-arsenal).
+Read-only references checked: the-don-production 1c87fde006311308057cfebc6186f38cb372e8e6;
+main 26e9d8355c2e000f3901b760a326d3f97c985150.
+Before this change: 141 commits ahead of and 42 behind the production
+development branch. Draft PR #266 remains open and unmerged; GitHub
+reports mergeable=false. Do not merge either direction; integration
+needs coordination with the realism/environment lane and native tests.
+
+Observed actual event-handler defects: (1) an open episode pin editor
+discarded a separately chosen candidate when the user explicitly changed
+the briefing's role default or pin; (2) retrying storage preserved even
+an untouched editor choice after another tab changed the effective pin,
+misleading the player into reviewing stale gear.
+
+Fix: track explicit candidate edits only inside the open editor.
+Independent equip, scope and retry actions refresh effective state and
+preserve that candidate and compatibility filter; an untouched editor
+follows the effective selection. Explicit editor Pin/Reset consumes the
+draft, and a chapter change/closing/reopening resets it deliberately.
+No automatic pins or new persistence, no new inventory/charges. Reuse
+existing comparison, preview teardown, chapter fit, focus and session
+storage contracts without changing the campaign, character, dialogue,
+terrain, simulation, controller, or unrelated game files.
+
+Executed exact-source isolated V8 regression with new tests against both
+versions:
+- Parent: 32 pass, 3 fail, 1 skipped. Both role-draft tests lose Whisper
+  Bead to Iris Compass; untouched retry retains Iris instead of Mender Pod.
+- Candidate: 35 pass, 0 fail, 1 skipped. Both roles retain their explicit
+  draft across separate equip, scope pin and comparison equip; the draft
+  saves only when explicitly requested. Reset consumes it and independent
+  edits do not write another role/episode. Untouched retry follows a
+  concurrently stored pin; changing edited episode clears prior draft.
+- Existing 32 passing groups retained. Test files: arsenal.test.mjs,
+  arsenal-episode-loadout.test.mjs (360 launch-selection combinations),
+  arsenal-compare.test.mjs, arsenal-navigation.test.mjs, and
+  arsenal-retry-save-ui.test.mjs. Lightweight strict assertions, real
+  application handlers and existing non-browser DOM fixture; exact source
+  with ES imports/exports removed and dependencies injected in V8.
+  URLSearchParams shim only for link initialization; one native URL group
+  skipped on both. Model source evaluated for declared IDs, not rendering.
+- Loopback real-browser desktop/touch case extended in
+  arsenal_campaign_pin_editor_browser.py; prepared, not executed.
+- Source footprint: UI +124 bytes; test +4420 bytes; browser fixture +739 bytes.
+  Registry verified: 58 original entries, 12 domains, 33 playable fleet
+  entries, 20 selectable utilities, 58 declared inspectable, nine episodes.
+  Two standard-issue and three inspection-only entries remain unchanged.
+  No new geometry/textures/dependencies or performance measurement.
+
+Read-only reuse review: production campaign, render and game-core headers
+confirm existing procedural PBR and updated character recovery seam.
+Main aero-vehicles and game-input headers confirm shared materials,
+articulation and input settings. Reuse existing game interface; avoid
+transplanting newer cross-game vehicle physics or character files. The
+local Three.js file is not present at the main source path
+axiom0-casino/floor/three.module.js (404); no renderer import was altered.
+
+Release guard: six feature/production workflow definitions and all 24
+main workflow triggers inspected. No production deployment workflow
+matches a push to the-don-arsenal. No dispatch, force push, main merge,
+production upload or release.
+
+Outstanding: full native Node suite, actual desktop/touch/controller and
+WebGL/PBR/LOD/frame-time validation, all-nine-episode playthrough, and
+coordinated production/realism integration. Workspace connection reset
+before becoming available; native execution remains blocked.

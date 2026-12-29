@@ -71,7 +71,7 @@ export function createArsenalUI({select,description,catalogToggle,catalog,status
     loadout.retrySave();
     onClosePreview();comparisonOrigin=null;
     select.value=loadout.selection(role,episode);
-    describe(false,undefined,true);
+    describe();
     (retrySave.hidden?select:retrySave).focus();
   });
   scopeButton.addEventListener('click',()=>{
@@ -104,7 +104,7 @@ export function createArsenalUI({select,description,catalogToggle,catalog,status
   const pinReview=document.createElement('p'),pinActions=document.createElement('div');
   const pinSave=document.createElement('button'),pinReset=document.createElement('button'),pinClose=document.createElement('button'),pinInspect=document.createElement('button'),pinCurrentInspect=document.createElement('button');
   const planEdits=new Map();
-  let pinOrigin=null,compatibleOnly=false;
+  let pinOrigin=null,compatibleOnly=false,pinDraftEdited=false;
   planEdit.id='utility-plan-edit';planEdit.type='button';
   planEdit.setAttribute('aria-controls','utility-plan-editor');
   pinEditor.id='utility-plan-editor';pinEditor.setAttribute('aria-label','Edit one episode pin');
@@ -185,6 +185,7 @@ export function createArsenalUI({select,description,catalogToggle,catalog,status
     pinFilter.setAttribute('aria-label',pinFilter.textContent+' for episode '+ep.id);
   }
   function syncPinEditor(){
+    pinDraftEdited=false;
     const ep=editedChapter();
     if(ep)refreshPinChoices(ep,loadout.selection(role,ep.id));
     reviewPin();
@@ -192,6 +193,7 @@ export function createArsenalUI({select,description,catalogToggle,catalog,status
   function showPinEditor(open,targetEpisode=episode,origin=null,returnFocus=false){
     closePinInspection();
     compatibleOnly=false;
+    pinDraftEdited=false;
     pinEditor.hidden=!open;
     planEdit.setAttribute('aria-expanded',String(open));
     planEdit.textContent=open?'Close episode pin editor':'Edit episode pins';
@@ -220,6 +222,7 @@ export function createArsenalUI({select,description,catalogToggle,catalog,status
       if(!validUtility(pinChoice.value)||!utilityChapterFit(item,ep).compatible||(loadout.hasOverride(role,ep.id)&&loadout.selection(role,ep.id)===item.id))return;
       loadout.equipEpisode(role,ep.id,item.id);
     }
+    pinDraftEdited=false; // This editor's explicit Pin or Reset consumes its draft.
     onClosePreview();comparisonOrigin=null;
     select.value=loadout.selection(role,episode);
     describe();
@@ -232,7 +235,10 @@ export function createArsenalUI({select,description,catalogToggle,catalog,status
   pinEpisode.addEventListener('change',syncPinEditor);
   pinChoice.addEventListener('change',()=>{
     const ep=editedChapter();
-    if(ep&&validUtility(pinChoice.value)&&compatibleOnly)refreshPinChoices(ep,pinChoice.value);
+    if(ep&&validUtility(pinChoice.value)){
+      pinDraftEdited=true;
+      if(compatibleOnly)refreshPinChoices(ep,pinChoice.value);
+    }
     reviewPin();
   });
   pinFilter.addEventListener('click',()=>{
@@ -265,7 +271,7 @@ export function createArsenalUI({select,description,catalogToggle,catalog,status
     if(![...planInspections.values()].some(button=>button.getAttribute('aria-expanded')==='true'))return false;
     onClosePreview();return true;
   }
-  function renderPlan(preservePinDraft=false){
+  function renderPlan(){
     if(plan.hidden)return;
     // An explicit loadout mutation may replace the row that opened a model.
     // Close before detaching it so dismissal can never focus a stale opener.
@@ -315,10 +321,10 @@ export function createArsenalUI({select,description,catalogToggle,catalog,status
     }
     if(!pinEditor.hidden){
       const ep=editedChapter(),draft=pinChoice.value;
-      // Retrying previously committed edits is separate from the candidate
-      // still under review in the editor. Refresh the effective storage
-      // state and comparison without replacing that unsaved candidate.
-      if(preservePinDraft&&ep&&validUtility(draft)){
+      // Refresh inherited/current state after any independent loadout edit.
+      // Preserve a deliberately selected candidate, but let an untouched
+      // editor follow the effective choice rather than showing stale gear.
+      if(pinDraftEdited&&ep&&validUtility(draft)){
         refreshPinChoices(ep,draft);reviewPin();
       }else syncPinEditor();
     }
@@ -450,7 +456,7 @@ export function createArsenalUI({select,description,catalogToggle,catalog,status
     if(compareBody.hidden||comparePin.hidden||comparePin.disabled||loadout.hasOverride(role,episode)||!view?.candidate.compatible)return;
     equip(view.candidate.id,view.equipped.id,true);select.focus();
   });
-  function describe(resetComparison=false,comparisonCandidate,preservePinDraft=false){
+  function describe(resetComparison=false,comparisonCandidate){
     labelChoices(select,chapter());
     const item=itemFor(select.value);
     const pinned=loadout.hasOverride(role,episode),compatible=chapterFit(item).compatible;
@@ -474,7 +480,7 @@ export function createArsenalUI({select,description,catalogToggle,catalog,status
       compareButtons.get(id).disabled=equipped;
     }
     updateComparisonOptions(resetComparison,comparisonCandidate);
-    renderPlan(preservePinDraft);
+    renderPlan();
   }
   function equip(id,comparisonCandidate,episodeOnly=false){
     if(!validUtility(id))return;

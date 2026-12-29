@@ -109,3 +109,90 @@ for(const succeeds of [false,true])test('retry '+(succeeds?'success':'failure')+
   }
  }finally{if(prior===undefined)delete globalThis.document;else globalThis.document=prior}
 });
+
+
+// An independent briefing action may change what an unpinned chapter
+// inherits. An already chosen pin candidate is not part of that action.
+for(const role of ['don','ally'])test(role+' draft survives direct equip, scope pin and comparison equip until explicitly saved',()=>{
+ const f=fixture(),prior=globalThis.document;
+ globalThis.document=f.doc;
+ try{
+  const ui=createArsenalUI({...f.controls,storage:f.storage,onMessage(){},onPreview(){},onClosePreview(){}});
+  ui.setRole(role,1);
+  const get=id=>f.root.querySelectorAll('#'+id)[0];
+  const {select}=f.controls;
+  const other=role==='don'?'ally':'don',otherDefault=f.saved[other];
+  get('utility-plan-toggle').fire('click');get('utility-plan-edit').fire('click');
+  const chapter=get('utility-pin-episode'),choice=get('utility-pin-choice'),review=get('utility-pin-review');
+  const filter=get('utility-pin-filter'),save=get('utility-pin-save'),reset=get('utility-pin-reset');
+  chapter.value='2';chapter.fire('change');
+  choice.value='whisper';choice.fire('change');filter.fire('click');
+  assert.equal(f.writes,0);
+  select.value='iris';select.fire('change');
+  assert.equal(chapter.value,'2');
+  assert.equal(choice.value,'whisper');
+  assert.match(filter.textContent,/Show all/);
+  assert.match(review.textContent,/Current: Iris Compass \(role default\)/);
+  assert.equal(f.saved[role],'iris');
+  assert.equal(f.saved.episodeOverrides,undefined);
+  get('utility-scope-button').fire('click');
+  assert.equal(choice.value,'whisper');
+  assert.equal(f.saved.episodeOverrides[role][1],'iris');
+  assert.equal(f.saved.episodeOverrides[role][2],undefined);
+  const compare=get('utility-compare-select');
+  compare.value='echo';compare.fire('change');get('utility-compare-equip').fire('click');
+  assert.equal(choice.value,'whisper');
+  assert.equal(f.saved.episodeOverrides[role][1],'echo');
+  assert.equal(f.saved[role],'iris');
+  assert.equal(f.saved[other],otherDefault);
+  assert.equal(f.writes,3);
+  assert.equal(save.disabled,false);
+  save.fire('click');
+  assert.equal(f.writes,4);
+  assert.equal(f.saved.episodeOverrides[role][2],'whisper');
+  assert.equal(f.saved.episodeOverrides[role][1],'echo');
+  assert.equal(save.disabled,true);
+  assert.equal(f.doc.activeElement,choice);
+  reset.fire('click');
+  assert.equal(f.writes,5);
+  assert.equal(choice.value,'iris');
+  assert.equal(f.saved.episodeOverrides[role][2],undefined);
+  get('utility-scope-button').fire('click'); // Unpin briefing only.
+  select.value='mender';select.fire('change');
+  assert.equal(choice.value,'mender','a consumed draft follows the new effective default');
+  assert.equal(ui.selection(role,2),'mender');
+  assert.equal(f.saved[other],otherDefault);
+ }finally{if(prior===undefined)delete globalThis.document;else globalThis.document=prior}
+});
+
+test('an untouched editor follows a concurrently saved effective pin after retry; changing chapter discards the old draft',()=>{
+ const f=fixture(),prior=globalThis.document;
+ globalThis.document=f.doc;
+ try{
+  const ui=createArsenalUI({...f.controls,storage:f.storage,onMessage(){},onPreview(){},onClosePreview(){}});
+  ui.setRole('don',1);
+  const get=id=>f.root.querySelectorAll('#'+id)[0];
+  const {select}=f.controls;
+  f.deny(true);
+  select.value='iris';select.fire('change');
+  get('utility-plan-toggle').fire('click');get('utility-plan-edit').fire('click');
+  const chapter=get('utility-pin-episode'),choice=get('utility-pin-choice'),filter=get('utility-pin-filter');
+  chapter.value='2';chapter.fire('change');filter.fire('click');
+  assert.equal(choice.value,'iris');
+  f.replace(JSON.stringify({don:'harbor',ally:'future-ally',episodeOverrides:{don:{2:'mender'}}}));
+  f.deny(false);get('utility-retry-save').fire('click');
+  assert.equal(choice.value,'mender');
+  assert.match(filter.textContent,/Show all/);
+  assert.match(get('utility-pin-review').textContent,/Current: Mender Pod \(pinned\)/);
+  assert.equal(get('utility-pin-save').disabled,true);
+  assert.equal(f.writes,1);
+  choice.value='whisper';choice.fire('change');
+  chapter.value='3';chapter.fire('change');
+  assert.equal(choice.value,'iris');
+  select.value='echo';select.fire('change');
+  assert.equal(choice.value,'echo');
+  assert.equal(f.saved.episodeOverrides.don[2],'mender');
+  assert.equal(f.saved.ally,'future-ally');
+  assert.equal(f.writes,2);
+ }finally{if(prior===undefined)delete globalThis.document;else globalThis.document=prior}
+});
