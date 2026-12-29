@@ -33,7 +33,7 @@ try{
    await ctx.route('**/*',route=>{const url=route.request().url();if(url.startsWith(base+'/'))return route.continue();r.external.push(url);return route.abort();});
    // A local-only save checkpoint resumes the actual second chapter.
    await ctx.addInitScript(()=>{try{localStorage.setItem('salt.part2','1')}catch{}});
-   const p=await ctx.newPage();
+   const p=await ctx.newPage();r.snapshot=()=>p.evaluate(()=>({x:Salt.eye.x,z:Salt.eye.z,yaw:Salt.eye.yaw,keys:[...Salt.keys],held:Salt.W.held,locked:!!document.pointerLockElement,active:document.activeElement?.tagName,near:Salt.g.near?.label||null,goal:document.querySelector('#goal')?.textContent}));
    p.on('pageerror',e=>r.errors.push(String(e)));
    p.on('console',m=>{if(m.type()==='error')r.errors.push(m.text())});
    p.on('response',response=>{if(response.status()>=400)r.failedResponses.push([response.status(),response.url()])});
@@ -44,7 +44,7 @@ try{
    await p.waitForFunction(()=>Salt.g.chapter===1&&document.querySelector('#picks button'),{},{timeout:60000});
    for(let i=0;i<4;i++){await press('#picks button');await p.waitForTimeout(125);}
    await p.waitForFunction(()=>document.querySelector('#talk').hidden&&!Salt.W.held&&Salt.g.spots?.length===2,{},{timeout:45000});
-   r.initial=await p.evaluate(()=>({x:Salt.eye.x,z:Salt.eye.z,phase:Salt.g.chapter,spots:Salt.g.spots.map(({label,x,z,r})=>({label,x,z,r})),webgl:!Salt.W.renderer.getContext().isContextLost(),save:localStorage.getItem('salt.part2')}));
+   r.initial=await p.evaluate(()=>({x:Salt.eye.x,z:Salt.eye.z,yaw:Salt.eye.yaw,phase:Salt.g.chapter,spots:Salt.g.spots.map(({label,x,z,r})=>({label,x,z,r})),webgl:!Salt.W.renderer.getContext().isContextLost(),save:localStorage.getItem('salt.part2')}));
    assert.equal(r.initial.phase,1);assert.equal(r.initial.save,'1');assert.ok(r.initial.webgl);
    r.scene=await p.evaluate(async()=>{
     const T=await import('./three.module.js'),{W}=Salt;
@@ -103,13 +103,37 @@ try{
       try{await p.waitForFunction(condition,{},{timeout:20000});}
       finally{await cdp.send('Input.dispatchTouchEvent',{type:'touchEnd',touchPoints:[]});}
      }else{
-      const k=key.slice(-1).toLowerCase();await p.keyboard.down(k);
-      try{await p.waitForFunction(condition,{},{timeout:20000});}
+      const k=key.startsWith('Arrow')?key:key.slice(-1).toLowerCase();
+      await p.keyboard.down(k);
+      try{
+        await p.waitForFunction(code=>Salt.keys.has(code),key,{timeout:5000});
+        await p.waitForFunction(condition,{},{timeout:35000});
+      }
       finally{await p.keyboard.up(k);}
      }
    };
-   await hold('KeyD',()=>Salt.eye.x>-.8);
-   await hold('KeyW',()=>Salt.g.near?.label==='feed the intersection');
+   if(touch){
+     r.inputStage='touch right';await hold('KeyD',()=>Salt.eye.x>-.8);
+     r.inputStage='touch forward';await hold('KeyW',()=>Salt.g.near?.label==='feed the intersection');
+   }else{
+     // Desktop pointer-lock entry can shift yaw. Measure and navigate using
+     // genuine arrow-key rotation, not a direct eye.position/yaw mutation.
+     await p.bringToFront();
+     await p.keyboard.press('Escape');
+     r.inputStage='desktop orientation';
+     r.beforeSteer=await p.evaluate(()=>{
+       const {x,z,yaw}=Salt.eye, target=Math.atan2(x,z);
+       const delta=Math.atan2(Math.sin(target-yaw),Math.cos(target-yaw));
+       return {x,z,yaw,target,delta,active:document.activeElement?.tagName,locked:!!document.pointerLockElement,held:Salt.W.held};
+     });
+     if(Math.abs(r.beforeSteer.delta)>.12){
+       await hold(r.beforeSteer.delta>0?'ArrowLeft':'ArrowRight',()=>{
+         const {x,z,yaw}=Salt.eye,target=Math.atan2(x,z);
+         return Math.abs(Math.atan2(Math.sin(target-yaw),Math.cos(target-yaw)))<.12;
+       });
+     }
+     r.inputStage='desktop forward';await hold('KeyW',()=>Salt.g.near?.label==='feed the intersection');
+   }
    r.walk=await p.evaluate(()=>({x:Salt.eye.x,z:Salt.eye.z,near:Salt.g.near?.label,keys:[...Salt.keys]}));
    assert.ok(Math.hypot(r.walk.x-r.initial.x,r.walk.z-r.initial.z)>4);
    assert.equal(r.walk.near,'feed the intersection');
@@ -119,8 +143,8 @@ try{
    assert.deepEqual(r.choice,{crossed:'feed',save:'1',camera:false});
    assert.deepEqual(r.errors,[]);assert.deepEqual(r.external,[]);assert.deepEqual(r.failedResponses,[]);
    r.passed=true;
-  }catch(e){r.passed=false;r.error=String(e);console.error(name,r.error);}
-  finally{await ctx.close();}
+  }catch(e){r.passed=false;r.error=String(e);try{r.failureState=await r.snapshot?.();}catch{}console.error(name,r.inputStage,r.error);}finally{delete r.snapshot;await ctx.close();}
+
  }
  for(const touch of ['desktop','touch']){
    const a=result.find(r=>r.name==='parent-'+touch),b=result.find(r=>r.name==='candidate-'+touch);
