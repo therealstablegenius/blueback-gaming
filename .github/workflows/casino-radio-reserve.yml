@@ -1,0 +1,45 @@
+name: Casino radio reserve verification
+on:
+  pull_request:
+    paths:
+      - .github/workflows/casino-radio-reserve.yml
+      - axiom0-casino/floor/sexchun8.js
+      - test-radio-dock.mjs
+      - deploy/check-audio.py
+permissions:
+  contents: read
+jobs:
+  regression:
+    if: github.head_ref == 'reserve/casino-radio-late-ready-20261228'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: ${{ github.event.pull_request.head.sha }}
+          persist-credentials: false
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 24
+      - run: npm install --no-audit --no-fund
+      - name: Local radio, receipt and table regressions
+        run: node --test test-radio-dock.mjs test-slot-receipts.mjs test-tables.mjs test-parlor.mjs test-dominoes-allfives.mjs
+      - name: Repository tests
+        if: success() || failure()
+        run: npm test
+      - name: Release tests
+        if: success() || failure()
+        run: npm run test:release
+      - name: SaaS tests
+        if: success() || failure()
+        run: npm run test:saas
+      - name: Build disposable casino preview
+        if: success() || failure()
+        id: build
+        run: npm run build:casino
+      - name: Chromium audio, rooms, lobby and Studio against loopback
+        if: (success() || failure()) && steps.build.outcome == 'success'
+        run: |
+          python -m pip install playwright
+          python -m playwright install --with-deps chromium
+          python deploy/check-audio.py

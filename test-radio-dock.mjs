@@ -11,26 +11,67 @@ for(const file of ['sexchun8.js','sexchun8-lines.js','bb-music.js'])writeFileSyn
 const {Station}=await import(pathToFileURL(join(dir,'sexchun8.js')).href);
 const {Jukebox}=await import(pathToFileURL(join(dir,'bb-music.js')).href);
 test.after(()=>rmSync(dir,{recursive:true,force:true}));
-test('closing a boombox clears deferred video playback, pauses provider and continues the local wave',()=>{
-  const oldDoc=globalThis.document,oldDispatch=globalThis.dispatchEvent;
-  const cmd=[],event=[],s={expanded:true,ready:false,queue:[['playVideo',[]]],live:true,allowed:true,held:false,
-    wave:{start(){s.local=true}},cmd(f){cmd.push(f)},level(){s.levelled=true},draw(){s.drawn=true},tick(){s.ticked=true}};
+test('fold and unfold preserve the current radio playback and save the panel preference',()=>{
+  const oldDispatch=globalThis.dispatchEvent;
+  const event=[],queue=[['playVideo',[]]],s={expanded:true,queue,live:true,allowed:true,held:false,set:{},
+    keep(){s.saved=(s.saved||[]).concat(s.set.open)},cmd(){throw Error('fold must not send playback commands')},
+    draw(){s.drawn=true},tick(){s.ticked=true}};
   try{
-    globalThis.document={hidden:false};globalThis.dispatchEvent=e=>event.push(e.detail);
+    globalThis.dispatchEvent=e=>event.push(e.detail);
     Station.prototype.setExpanded.call(s,false);
-    assert.equal(s.expanded,false);assert.deepEqual(s.queue,[]);assert.deepEqual(cmd,['mute','pauseVideo']);assert.equal(s.local,true);assert.equal(s.gap,true);assert.equal(s.drawn,true);
+    assert.equal(s.expanded,false);
+    assert.equal(s.queue,queue);
+    assert.equal(s.ticked,undefined);
+    assert.equal(s.drawn,true);
     Station.prototype.setExpanded.call(s,true);
-    assert.equal(s.expanded,true);assert.equal(s.ticked,true);assert.deepEqual(event,[{expanded:false},{expanded:true}]);
-  }finally{if(oldDoc===undefined)delete globalThis.document;else globalThis.document=oldDoc;if(oldDispatch===undefined)delete globalThis.dispatchEvent;else globalThis.dispatchEvent=oldDispatch;}
+    assert.equal(s.expanded,true);
+    assert.equal(s.ticked,true);
+    assert.deepEqual(s.saved,[false,true]);
+    assert.deepEqual(event,[{expanded:false},{expanded:true}]);
+  }finally{if(oldDispatch===undefined)delete globalThis.dispatchEvent;else globalThis.dispatchEvent=oldDispatch;}
 });
-test('collapsed music never loads a provider iframe and preserves audio while radio is on',()=>{
-  const old=globalThis.document,now=Date.now;let loaded=false,started=0;
+test('folded music starts only when enabled and keeps using the current song',()=>{
+  const old=globalThis.document,now=Date.now;
+  const commands=[];
+  let frames=0;
   try{
-    globalThis.document={hidden:false};Date.now=()=>Date.parse('2026-12-26T18:00:55Z');
-    const s={live:true,allowed:true,held:false,expanded:false,n:-1,this:0,youtube:true,dead:new Set(),
-      wave:{start(){started++},stop(){throw Error('no stop')}},draw(){},level(){},frameUp(){loaded=true;throw Error('must not create iframe')},cmd(){throw Error('must not send playback command')}};
+    globalThis.document={hidden:false};
+    Date.now=()=>Date.parse('2026-12-26T18:00:55Z');
+    const s={live:true,allowed:false,held:false,expanded:false,n:-1,youtube:true,dead:new Set(),
+      wave:{start(){},stop(){}},draw(){},level(){},frameUp(){frames++},cmd(name){commands.push(name)}};
     Station.prototype.tick.call(s);
-    assert.equal(loaded,false);assert.ok(started>=1);assert.equal(s.gap,true);assert.equal(s.begun,true);
+    assert.equal(frames,0);
+    assert.deepEqual(commands,[]);
+    s.allowed=true;
+    Station.prototype.tick.call(s);
+    assert.equal(frames,1);
+    assert.deepEqual(commands,['loadVideoById','unMute','playVideo']);
+    assert.equal(s.begun,true);
+  }finally{Date.now=now;if(old===undefined)delete globalThis.document;else globalThis.document=old;}
+});
+test('provider readiness cannot replay a pending start after hold, power off, master mute, or page hide',()=>{
+  const old=globalThis.document,now=Date.now;
+  try{
+    globalThis.document={hidden:false};
+    Date.now=()=>Date.parse('2026-12-26T18:00:55Z');
+    for(const mode of ['hold','power-off','master-mute','hidden','active']){
+      const sent=[],frame={contentWindow:{}};
+      const s={live:mode!=='power-off'&&mode!=='master-mute',allowed:mode!=='power-off'&&mode!=='master-mute',
+        held:mode==='hold',begun:true,gap:false,air:{},frame,ready:false,
+        voice:{pause(){}},wave:{stop(){}},level(){},draw(){},
+        queue:[['loadVideoById',[]],['unMute',[]],['playVideo',[]]],
+        cmd(name,args=[]){if(this.ready)sent.push(name);else this.queue.push([name,args]);}};
+      globalThis.document.hidden=mode==='hidden';
+      if(mode==='hold'||mode==='power-off'||mode==='master-mute'){
+        Station.prototype.rest.call(s,mode==='master-mute');
+        assert.equal(s.voice,null,mode);
+        assert.ok(s.queue.every(([name])=>['mute','pauseVideo'].includes(name)),mode);
+      }
+      Station.prototype.heard.call(s,{origin:'https://www.youtube-nocookie.com',source:frame.contentWindow,data:{event:'onReady'}});
+      if(mode==='active')assert.deepEqual(sent.slice(-3),['loadVideoById','unMute','playVideo']);
+      else assert.ok(sent.every(name=>['mute','pauseVideo'].includes(name)),mode+': '+sent);
+      assert.equal(s.ready,true,mode);
+    }
   }finally{Date.now=now;if(old===undefined)delete globalThis.document;else globalThis.document=old;}
 });
 test('legacy location jukebox waits behind the same Music button',()=>{
@@ -45,9 +86,10 @@ test('legacy location jukebox waits behind the same Music button',()=>{
 test('phone adopts the shared boombox into the Music tab; no radio-imposed layout changes',()=>{
   const js=readFileSync(floor+'sexchun8.js','utf8'),css=readFileSync(floor+'sexchun8.css','utf8'),phone=readFileSync(floor+'phone-hud.js','utf8');
   assert.match(js,/anchor\.setAttribute\('aria-controls','sx8-boombox'\)/);
-  assert.match(js,/box\.hidden=!this\.expanded/);
+  assert.match(js,/this\.expanded \? '' : ' sx8-fold'/);
   assert.doesNotMatch(js,/p\.style\.maxHeight|this\.dock\(Q|this\.scan\(W/);
-  assert.match(css,/\.sx8\[hidden\]\{display:none!important/);
+  assert.match(css,/\.sx8\.sx8-fold\{[^}]*pointer-events:none/);
+  assert.match(css,/\.sx8-fold \.sx8-h,\.sx8-fold \.sx8-c,\.sx8-fold \.sx8-close\{display:none/);
   assert.match(phone,/'MUSIC', '#car-radio,\.bb-jukebox,\.sx8-dock'/);
   assert.match(phone,/setExpanded\(false\)/);
 });

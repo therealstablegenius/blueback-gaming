@@ -199,7 +199,9 @@ def check_radio_master(browser, origin):
         switch = page.get_by_role("switch", name="Radio", exact=True)
         pad = page.locator("#pads button").first
         master = page.locator("#studioSoundBtn")
-        expect(station).to_be_hidden()
+        expect(station).to_have_class(re.compile(r"\bsx8-fold\b"))
+        expect(switch).to_be_hidden()
+        expect(station.locator("iframe")).to_have_count(0)
         expect(music).to_be_visible()
 
         def assert_silent():
@@ -225,7 +227,11 @@ def check_radio_master(browser, origin):
         assert_silent()
         expect(switch).to_have_attribute("aria-checked", "true")
         page.reload(wait_until="domcontentloaded")
-        expect(station).to_be_hidden()
+        expect(station).not_to_have_class(re.compile(r"\bsx8-fold\b"))
+        expect(switch).to_have_attribute("aria-checked", "true")
+        page.get_by_role("button", name="Close music controls").first.tap()
+        expect(station).to_have_class(re.compile(r"\bsx8-fold\b"))
+        expect(switch).to_be_hidden()
         pad.tap()
         assert_silent()
         music.tap()
@@ -264,8 +270,10 @@ def check_table_radio_layout(browser, origin):
             expect(page.locator("#room-play")).to_be_visible()
             dock = page.locator("#sx8-boombox")
             music = page.locator(".sx8-anchor")
-            expect(dock).to_be_hidden()
-            expect(dock.locator("iframe")).to_have_count(0)
+            expect(dock).to_have_class(re.compile(r"\bsx8-fold\b"))
+            expect(page.get_by_role("switch", name="Radio", exact=True)).to_be_hidden()
+            # The folded station keeps its current player. Network requests are blocked above.
+            expect(dock.locator("iframe")).to_have_count(1)
             action = page.locator("#game-controls").get_by_role("button", name="Stand pat")
             expect(action).to_be_enabled()
             # Focus is automatic for an active table. Both layouts must be usable.
@@ -287,7 +295,8 @@ def check_table_radio_layout(browser, origin):
             expect(switch).to_have_attribute("aria-checked", "true")
             expect(page.get_by_role("slider", name="Radio volume")).to_be_enabled()
             activate(music)
-            expect(dock).to_be_hidden()
+            expect(dock).to_have_class(re.compile(r"\bsx8-fold\b"))
+            expect(dock.locator("iframe")).to_have_count(1)
         finally:
             page.close()
         print(f"{w}x{h} · radio on, table action reachable in focus and restore")
