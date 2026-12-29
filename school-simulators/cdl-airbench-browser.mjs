@@ -6,6 +6,7 @@ await new Promise(r=>server.listen(0,'127.0.0.1',r));const origin='http://127.0.
 const dir=process.env.AIRBENCH_EVIDENCE||'airbench-evidence';await mkdir(dir,{recursive:true});let browser;
 const ready=async p=>{await p.waitForFunction(()=>window.__airbenchQA?.().renders>2,{},{timeout:30000});};
 function checkLinkage(q){
+ assert.equal(q.feed.length,2);for(const f of q.feed){assert.equal(f.terminalInHousing,f.terminalVertices);assert(f.hoseInHousing>=11&&f.hoseInCollar>0&&f.collarInHousing>0,JSON.stringify(f));}
  const near=(a,b)=>assert(Math.abs(a-b)<1e-9,`${a} != ${b}`);
  const ends=([x,y,angle,l])=>[[x-Math.cos(angle)*l/2,y-Math.sin(angle)*l/2],[x+Math.cos(angle)*l/2,y+Math.sin(angle)*l/2]];
  for(let i=0;i<2;i++){const c=q.linkage[i],t=q.state.travel[i],r=ends(c.rocker),l=ends(c.coupler);
@@ -28,6 +29,15 @@ try{
  checkLinkage(await p.evaluate(()=>window.__airbenchQA()));await p.screenshot({path:dir+'/desktop-fault-actuator.png',fullPage:true});await p.locator('#release').click();await p.waitForFunction(()=>window.__airbenchQA().state.travel[0]<.12,{},{timeout:30000});
  await p.locator('#pause').click();s=await p.evaluate(()=>window.__airbenchQA().state);await p.waitForTimeout(350);assert.deepEqual(await p.evaluate(()=>window.__airbenchQA().state),s);
  const download=p.waitForEvent('download');await p.locator('#export').click();const d=await download;const data=JSON.parse(await readFile(await d.path(),'utf8'));assert.equal(data.units,'normalized');assert.equal(data.state.tick,s.tick);assert(Math.abs(data.imbalance[0])<1e-9);
+ const contextSupported=await p.evaluate(()=>{const gl=document.querySelector('#stage canvas').getContext('webgl2');const ext=gl?.getExtension('WEBGL_lose_context');if(!ext)return false;window.__airbenchTestLoss=ext;ext.loseContext();return true;});
+ assert(contextSupported,'context loss extension required for gate');
+ await p.waitForFunction(()=>document.querySelector('#status').textContent.includes('Graphics context lost.'));
+ await p.waitForTimeout(250);assert.deepEqual(await p.evaluate(()=>window.__airbenchQA().state),s);
+ const beforeRestore=await p.evaluate(()=>window.__airbenchQA().renders);
+ await p.evaluate(()=>window.__airbenchTestLoss.restoreContext());
+ await p.waitForFunction(()=>document.querySelector('#status').textContent.includes('Graphics restored.'));
+ await p.waitForFunction(n=>window.__airbenchQA().renders>n,beforeRestore,{timeout:30000});
+ assert.deepEqual(await p.evaluate(()=>window.__airbenchQA().state),s);checkLinkage(await p.evaluate(()=>window.__airbenchQA()));
  await p.locator('#reset').click();await p.waitForFunction(()=>window.__airbenchQA().state.fault===-1);await p.waitForFunction(()=>document.querySelector('#b').textContent==='85%');await p.locator('[data-view=overview]').click();
  const q=await p.evaluate(()=>window.__airbenchQA());assert(q.drawCalls>0&&q.triangles>0);assert.deepEqual(errors,[]);assert.deepEqual(external,[]);console.log(JSON.stringify({desktop:{browser:await browser.version(),three:q.three,renderer:q.renderer,drawCalls:q.drawCalls,triangles:q.triangles,frameIntervalsMs:stats(q.frames),viewport:'1280x900 DPR1'},checks:'menu/link, CSP, real WebGL, isolated fault A/B, keyboard slider, 3D picking, camera, release, pause, export, reset, no external requests or page errors'}));await ctx.close();
  const mobile=await browser.newContext({viewport:{width:390,height:844},deviceScaleFactor:2,isMobile:true,hasTouch:true,reducedMotion:'reduce'});const m=await mobile.newPage();const merr=[];m.on('pageerror',e=>merr.push(e.message));await m.goto(origin+'/simulation-lab/cdl-airbench.html?qa=1');await ready(m);assert(await m.evaluate(()=>document.documentElement.scrollWidth<=innerWidth+2));assert(await m.evaluate(()=>window.__airbenchQA().paused&&window.__airbenchQA().state.tick===0));await m.locator('#pause').tap();await m.locator('[data-view=a]').tap();assert.equal(await m.evaluate(()=>window.__airbenchQA().view),'a');await m.locator('[data-fault="0"]').tap();await m.waitForFunction(()=>window.__airbenchQA().state.charge[0]<.75,{},{timeout:30000});assert.equal(await m.evaluate(()=>window.__airbenchQA().state.charge[1]),.85);await m.screenshot({path:dir+'/mobile-fault.png',fullPage:true});const mq=await m.evaluate(()=>window.__airbenchQA());checkLinkage(mq);assert.deepEqual(merr,[]);console.log(JSON.stringify({mobile:{viewport:'390x844 DPR2, renderer capped DPR1.5, touch emulation',drawCalls:mq.drawCalls,triangles:mq.triangles,frameIntervalsMs:stats(mq.frames)},checks:'no horizontal overflow, reduced motion starts paused, touch resume/focus/fault'}));await mobile.close();

@@ -55,3 +55,44 @@ export function actuatorPose(travel,out={}){
  out.rockerAngle=Math.atan2(out.pinY-a.pivotY,out.pinX-a.pivotX);
  return out;
 }
+
+// Schematic static feed geometry, authored local scene units only.
+// Each endpoint is physically seated in the original reservoir port/housing;
+// this is visual continuity, not pneumatic routing or equipment engineering.
+export const FEED=Object.freeze({
+ radius:.044, collarRadius:.075, collarLength:.10,
+ collarX:-.755, collarY:1.15, collarZ:.53,
+ housingY:1.22, housingZ:.68
+});
+export function feedPath(x){
+ if(!Number.isFinite(x))throw RangeError('finite circuit position');
+ return [[x-.63,1.93,-.75],[x-.63,2.23,-.75],[x-1.12,2.15,-.4],
+ [x-1.12,1.15,.2],[x-.9,FEED.collarY,FEED.collarZ],
+ [x+ACTUATOR.housingCenter-ACTUATOR.housingLength/2+.020,FEED.collarY,FEED.collarZ]];
+}
+export function feedGeometry(THREE,x){
+ const hose=new THREE.TubeGeometry(new THREE.CatmullRomCurve3(feedPath(x).map(p=>new THREE.Vector3(...p))),48,FEED.radius,10,false);
+ const collar=new THREE.CylinderGeometry(FEED.collarRadius,FEED.collarRadius,FEED.collarLength,32);
+ return {hose,collar,collarPosition:[x+FEED.collarX,FEED.collarY,FEED.collarZ]};
+}
+// QA only: use actual transformed mesh vertices, not route constants, to
+// witness seating in the closed original housing and the new connector.
+export function feedWitness(THREE,hose,collar,housing){
+ const v=new THREE.Vector3(),tmp=new THREE.Vector3();
+ hose.updateWorldMatrix(true,false);collar.updateWorldMatrix(true,false);housing.updateWorldMatrix(true,false);
+ function insideCylinder(mesh,point){
+  tmp.copy(point);mesh.worldToLocal(tmp);
+  const {height,radiusTop,radiusBottom}=mesh.geometry.parameters,r=Math.min(radiusTop,radiusBottom);
+  return Math.abs(tmp.y)<=height/2+1e-7&&Math.hypot(tmp.x,tmp.z)<=r+1e-7;
+ }
+ function countInside(source,target,start=0){
+  const pos=source.geometry.attributes.position;
+  let inside=0;
+  for(let i=start;i<pos.count;i++){v.fromBufferAttribute(pos,i);source.localToWorld(v);if(insideCylinder(target,v))inside++;}
+  return inside;
+ }
+ const count=hose.geometry.attributes.position.count,ring=hose.geometry.parameters.radialSegments+1;
+ return {vertices:count,terminalVertices:ring,terminalInHousing:countInside(hose,housing,count-ring),
+  hoseInHousing:countInside(hose,housing),hoseInCollar:countInside(hose,collar),
+  collarInHousing:countInside(collar,housing)};
+}

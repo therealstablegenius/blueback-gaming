@@ -1,0 +1,69 @@
+name: CDL schematic feed contact (reserve only)
+on:
+  pull_request:
+    branches: ['reserve/cdl-airbench-linkage-20261228-2147']
+    paths:
+      - 'school-simulators/cdl-airbench/**'
+      - 'school-simulators/cdl-airbench-feed.test.mjs'
+      - 'school-simulators/cdl-airbench-browser.mjs'
+      - 'docs/engineering/cdl-airbench-feed-2026-12-29.md'
+      - '.github/workflows/cdl-airbench-feed-review.yml'
+permissions:
+  contents: read
+jobs:
+  qualify:
+    if: github.head_ref == 'reserve/cdl-airbench-feed-20261229' && github.event.pull_request.base.sha == 'a35169a66cf20dd5037620753857716ad8e19df4'
+    runs-on: ubuntu-latest
+    timeout-minutes: 16
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: ${{ github.event.pull_request.head.sha }}
+          persist-credentials: false
+          path: candidate
+      - uses: actions/checkout@v4
+        with:
+          ref: ${{ github.event.pull_request.base.sha }}
+          persist-credentials: false
+          path: parent
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '24'
+      - name: Build exact isolated school previews and native scoped verification
+        run: |
+          cd candidate
+          npm install --no-audit --no-fund --no-save playwright
+          node school-simulators/build.mjs
+          node --input-type=module --check < school-simulators/cdl-airbench/cdl-airbench.js
+          node --input-type=module --check < school-simulators/cdl-airbench/cdl-airbench-model.js
+          node --test school-simulators/cdl-airbench.test.mjs school-simulators/cdl-airbench-feed.test.mjs school-simulators/immersive.test.mjs
+          cd ../parent
+          ln -s ../candidate/node_modules node_modules
+          node school-simulators/build.mjs
+          node --test school-simulators/cdl-airbench.test.mjs
+      - name: Verify exact model prefix and same 36000-tick output
+        run: |
+          node --input-type=module <<'JS'
+          import {readFileSync} from 'node:fs';
+          const rp='school-simulators/cdl-airbench/cdl-airbench-model.js';
+          if(!readFileSync('candidate/'+rp,'utf8').startsWith(readFileSync('parent/'+rp,'utf8')))throw Error('model prefix changed');
+          const a=await import('./parent/'+rp),b=await import('./candidate/'+rp);
+          let s=a.initial(),t=b.initial();
+          for(let i=0;i<36000;i++){const cmd={pedal:(i%43)/42,supply:i%7===0,fault:i%3-1};s=a.tick(s,cmd);t=b.tick(t,cmd);}
+          if(JSON.stringify(s)!==JSON.stringify(t))throw Error('state drift');
+          JS
+      - name: Actual local offline Chromium desktop and touch controls
+        run: |
+          cd candidate
+          npx playwright install --with-deps chromium
+          AIRBENCH_EVIDENCE=airbench-evidence node school-simulators/cdl-airbench-browser.mjs
+          cd ../parent
+          AIRBENCH_EVIDENCE=airbench-evidence node school-simulators/cdl-airbench-browser.mjs
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: cdl-airbench-paired-browser-evidence
+          path: |
+            parent/airbench-evidence
+            candidate/airbench-evidence
+          if-no-files-found: ignore
