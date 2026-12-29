@@ -1,0 +1,50 @@
+name: SimKit corrections audit retention reserve QA
+on:
+  pull_request:
+    branches: ['reserve/simkit-corrections-pointer-20261228']
+    paths:
+      - '.github/workflows/simkit-corrections-audit-retention-20261229.yml'
+      - 'school-simulators/corrections/**'
+      - 'school-simulators/corrections-audit-retention*'
+permissions:
+  contents: read
+jobs:
+  isolated-corrections-qa:
+    if: github.head_ref == 'reserve/simkit-corrections-audit-retention-20261229'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 22
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: ${{ github.event.pull_request.head.sha }}
+          fetch-depth: 3
+          persist-credentials: false
+      - run: git merge-base --is-ancestor 13e7999a5913293074c721a430ad08852b357a12 HEAD
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 24
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: npm install --no-audit --no-fund
+      - name: Isolated school bundle
+        run: node school-simulators/build.mjs
+      - name: Native candidate and inherited regressions
+        if: success() || failure()
+        run: node --test school-simulators/corrections-audit-retention.test.mjs school-simulators/corrections-pointer.test.mjs school-simulators/corrections-room.test.mjs
+      - name: Exact parent core and paired local browser
+        if: success() || failure()
+        run: |
+          node school-simulators/build.mjs
+          mkdir -p corrections-audit-parent
+          cp -a dist-school-preview corrections-audit-parent/dist-school-preview
+          git show 13e7999a5913293074c721a430ad08852b357a12:school-simulators/corrections/accountability-core.js > corrections-audit-parent/dist-school-preview/casino-floor/accountability-core.js
+          python -m pip install playwright
+          python -m playwright install --with-deps chromium
+          python school-simulators/corrections-audit-retention-browser.py
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: paired-corrections-audit-retention-evidence
+          path: corrections-audit-evidence/
+          if-no-files-found: warn

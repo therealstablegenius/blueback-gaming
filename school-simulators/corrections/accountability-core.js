@@ -1,6 +1,19 @@
 // Fictional classroom records only. Fixed 60 Hz kinematics in model units.
 export const MODEL=Object.freeze({dt:1/60,speed:1.1,span:2.2,ticksPerMove:120,positions:Object.freeze({intake:-2.2,review:0,response:2.2}),logLimit:64});
-function event(s,action){const item={tick:s.ticks,action};if(s.events.length<MODEL.logLimit)s.events.push(item);else s.dropped++}
+const isControl=action=>action==='pause'||action==='resume';
+// The finite workflow emits at most thirteen milestones, but users may pause
+// and resume arbitrarily. Retain the ordered workflow trace before optional
+// repeated control records. The existing drop count still reports all omitted
+// events: this is not a complete replay whenever it is nonzero.
+function event(s,action){
+ const item={tick:s.ticks,action};
+ if(s.events.length<MODEL.logLimit){s.events.push(item);return;}
+ if(!isControl(action)){
+  const index=s.events.findIndex(e=>isControl(e.action));
+  if(index!==-1){s.events.splice(index,1);s.events.push(item);}
+ }
+ s.dropped++;
+}
 export function create(scenario='missing'){
  if(!['complete','missing'].includes(scenario))throw Error('Invalid exercise');
  return {scenario,packet:'intake',summary:null,complete:scenario==='complete',review:'pending',repaired:false,acknowledged:false,recorded:false,active:null,paused:false,ticks:0,events:[],dropped:0};
