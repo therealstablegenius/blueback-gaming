@@ -56,9 +56,11 @@ def studio(browser,origin,mobile):
         out['mute_peak']=measure('#studioSoundBtn',700,True)
         expect(page.locator('#studioSoundBtn')).to_have_attribute('aria-pressed','false')
         expect(page.locator('#studioPlayBtn')).to_have_attribute('aria-pressed','false')
+        print('STUDIO_SIGNAL_EVIDENCE',json.dumps(out),flush=True)
         act('#studioMenu');act('#roomMenu [data-room="hallway"]')
         expect(page.locator('body')).to_have_attribute('data-view','hallway')
-        act('#roomMenu [data-room="studio"]')
+        # Hallway hides the room-tab menu; use the actual visible Studio door.
+        act('.fp-door.door-studio')
         expect(page.locator('body')).to_have_attribute('data-room','studio')
         expect(page.locator('#studioSoundBtn')).to_have_attribute('aria-pressed','false')
         expect(page.locator('#studioPlayBtn')).to_have_attribute('aria-pressed','false')
