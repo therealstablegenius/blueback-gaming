@@ -1,0 +1,187 @@
+{
+  "schema": "blueback-mobility-source-qualification-v1",
+  "at": "2026-12-28T19:08:00-06:00",
+  "baseMain": "8d458c7e3d1f57eb7161152016daa184ecbc1c3d",
+  "candidate": {
+    "source": "TfL Unified API v1",
+    "fixedScope": "London Underground, 11 public lines, no individual movement",
+    "endpoint": "https://api.tfl.gov.uk/line/mode/tube/status",
+    "sourceClass": "PROVIDER_REPORTED_LINE_STATUS_RECEIPT_ONLY",
+    "providerPublicationIntervalSeconds": 30,
+    "proposedSharedMinimumRefreshSeconds": 60,
+    "maximumTransportAgeSeconds": 60,
+    "maximumReceiptAgeSeconds": 120,
+    "sourceTimestamp": "no trustworthy observation timestamp asserted; validity period and receipt only",
+    "auth": "developer registration recommended, app_key query parameter, no key requested or supplied",
+    "cost": "TfL public site describes free service; exact applicable plan terms/limits unverified",
+    "rights": "current linked terms page unavailable; older archive and UK government descriptions describe OGL-derived open reuse; no current binding terms acceptance or permission claim",
+    "cors": "unverified; prefer authorized server-side shared cache",
+    "freshness": "unmeasured",
+    "status": "discovered and offline synthetic qualification tested only; not approved, integrated, or live"
+  },
+  "testExecution": {
+    "method": "Exact module and test callback bodies evaluated in available V8; import/export syntax removed and small assertion shim provided. Native node:test runner, native browser/graphics/full build not available. No real source payload, transport or latency tested.",
+    "actual": [
+      {
+        "name": "all eleven explicit reports counted once; no source observation timestamp inferred",
+        "pass": true
+      },
+      {
+        "name": "overlapping current statuses or good entry count once as disrupted",
+        "pass": true
+      },
+      {
+        "name": "planned or information status never counts as realtime disruption or all clear",
+        "pass": true
+      },
+      {
+        "name": "unknown realtime flag or inconsistent future/expired interval cannot count as current",
+        "pass": true
+      },
+      {
+        "name": "invalid dates, missing zone, malformed intervals and unsupported labels are unknown",
+        "pass": true
+      },
+      {
+        "name": "duplicate, missing, wrong mode and nested line mismatch cannot become good",
+        "pass": true
+      },
+      {
+        "name": "empty, oversized, entirely invalid data are unavailable and never zero-delay claims",
+        "pass": true
+      },
+      {
+        "name": "trusted original receipt and conservative transport Age required",
+        "pass": true
+      },
+      {
+        "name": "transport cache origin must fall inside real-time interval; cannot backdate status",
+        "pass": true
+      },
+      {
+        "name": "cached time remains original, expires at exact edge and drops all counters",
+        "pass": true
+      },
+      {
+        "name": "shortest realtime or planned validity stops reuse, not merely receipt TTL",
+        "pass": true
+      },
+      {
+        "name": "explicit good without status time is receipt only; no timestamps invented from metadata",
+        "pass": true
+      },
+      {
+        "name": "private or incident detail, raw coordinates, keys and line names never leave qualification",
+        "pass": true
+      },
+      {
+        "name": "timezone offsets are accepted only with explicit valid calendar/time and period",
+        "pass": true
+      },
+      {
+        "name": "deterministic 500 seeded mixed reports maintain nonnegative exact partition and immutable output",
+        "pass": true
+      }
+    ],
+    "mutants": [
+      {
+        "name": "promote planned to realtime",
+        "failed": [
+          "planned or information status never counts as realtime disruption or all clear"
+        ]
+      },
+      {
+        "name": "allow stale at interval edge",
+        "failed": [
+          "cached time remains original, expires at exact edge and drops all counters",
+          "shortest realtime or planned validity stops reuse, not merely receipt TTL"
+        ]
+      },
+      {
+        "name": "refresh from receipt ignoring Age",
+        "failed": [
+          "trusted original receipt and conservative transport Age required",
+          "cached time remains original, expires at exact edge and drops all counters"
+        ]
+      },
+      {
+        "name": "accept duplicate first entry",
+        "failed": [
+          "duplicate, missing, wrong mode and nested line mismatch cannot become good"
+        ]
+      },
+      {
+        "name": "approve untrusted snapshot",
+        "failed": [
+          "cached time remains original, expires at exact edge and drops all counters"
+        ]
+      },
+      {
+        "name": "ignore interval source origin",
+        "failed": [
+          "transport cache origin must fall inside real-time interval; cannot backdate status"
+        ]
+      },
+      {
+        "name": "allow good despite current disruption",
+        "failed": [
+          "overlapping current statuses or good entry count once as disrupted",
+          "planned or information status never counts as realtime disruption or all clear"
+        ]
+      },
+      {
+        "name": "ignore unknown zone validation",
+        "failed": [
+          "invalid dates, missing zone, malformed intervals and unsupported labels are unknown"
+        ]
+      },
+      {
+        "name": "ignore interval delivery deadline",
+        "failed": [
+          "overlapping current statuses or good entry count once as disrupted",
+          "shortest realtime or planned validity stops reuse, not merely receipt TTL"
+        ]
+      }
+    ],
+    "independentCases": 15,
+    "randomizedFixtureReplays": 500,
+    "detectedMutants": 9
+  },
+  "priorTransport": {
+    "scheduleVerification": {
+      "localDate": "2026-12-28",
+      "nearDueCommercialMciScheduleMatches": 2,
+      "Wheeler15kmEligible": 0,
+      "MciEligible": 0,
+      "providerCalls": 0,
+      "positionObservations": 0,
+      "publishedTracks": 0,
+      "classification": "public scheduled commercial services only",
+      "rejectionReasons": [
+        "No authorized/verified privacy and altitude evidence or reliable eligible position sample; optional queries withheld pending eligibility and shared polling ownership",
+        "Schedule is not a position; MCI distinct from Wheeler"
+      ],
+      "sourceLinks": [
+        "https://www.track.fly/airport/MCI/arrivals",
+        "https://map.flights/airport/KMCI/arrivals"
+      ]
+    },
+    "providerEmail": {
+      "drafts": 2,
+      "sentVerified": 0,
+      "repliesFound": 0,
+      "status": "two matching DRAFT messages; no matching sent/provider reply found; no sending or duplicate creation"
+    }
+  },
+  "release": {
+    "mainWorkerFailure": 52414548717,
+    "azureFailure": 52414548690,
+    "monitorRun": 52414768034,
+    "monitorConclusion": "reporter success only",
+    "directReadOnlyLive": "tool inaccessible; no fresh runtime result or outage claim",
+    "workflowFilesReviewed": 24,
+    "productionTriggers": "main/azure named branches or manual workflow; not reserve path; no action dispatch",
+    "cost": "none",
+    "roadmap": "existing same-day #443 carried, separate #233 workstream; no duplicate adapter edits"
+  }
+}
