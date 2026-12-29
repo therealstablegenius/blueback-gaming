@@ -1,0 +1,7 @@
+html,body{margin:0;height:100%;background:#05070a;overflow:hidden;font-family:system-ui,-apple-system,sans-serif;user-select:none;-webkit-user-select:none;touch-action:none}
+canvas{position:fixed;inset:0;width:100vw;height:100vh;object-fit:contain;display:block;background:#05070a}
+#touch{position:fixed;left:0;right:0;bottom:0;display:none;justify-content:space-between;align-items:flex-end;padding:12px;pointer-events:none}
+#touch .grp{display:flex;gap:10px;pointer-events:auto}
+#touch button{width:68px;height:68px;border-radius:14px;border:1px solid #5c7480;background:rgba(20,30,36,.72);color:#e8eef2;font-size:20px;touch-action:none}
+body.touch #touch{display:flex}
+.back{position:fixed;top:8px;right:10px;color:#a9bcc6;font-size:13px;text-decoration:none;background:rgba(5,8,12,.7);padding:6px 10px;border:1px solid #3c4d57;border-radius:8px;z-index:2}
