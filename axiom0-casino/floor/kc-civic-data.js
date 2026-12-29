@@ -372,4 +372,7 @@ export const RESOURCES = Object.freeze([
   ["State / regional GIS","Kentucky Geography Network","Commonwealth statewide spatial catalog and map services; consult publisher metadata before reuse.","https://kygeonet.ky.gov/default.htm"],
   ["State / regional GIS","Minnesota Geospatial Commons","Statewide catalog of geographic resources from state and regional publishers; consult individual metadata and terms before reuse.","https://gis.data.mn.gov/"],
   ["Federal","Census 2026 county subdivision boundary downloads","Official statistical county subdivision boundaries; not legal parcel limits, validated game boundaries or routes.","https://www2.census.gov/geo/tiger/TIGER2026/COUSUB/"],
+  ["State / regional GIS","Wisconsin State Cartographer GIS directory","Wisconsin statewide catalog for GIS, imagery, elevation and boundaries; check each dataset's reuse terms.","https://www.sco.wisc.edu/data/"],
+  ["State / regional GIS","North Dakota GIS Hub data","North Dakota statewide public data discovery and vector/raster download directory; no private parcel data imported.","https://www.gis.nd.gov/data"],
+  ["State / regional GIS","Michigan Geographic Framework boundary FAQs","Statewide Michigan geographic data and boundary source guidance; review layer metadata and rights before any reuse.","https://www.michigan.gov/dtmb/services/maps/mgf-data-hub/boundaries-and-mgf/boundary-faqs"],
 ].map(([group,name,description,url]) => Object.freeze({ group,name,description,url })));

@@ -6,7 +6,10 @@ function run(read, assert) {
   const source=read('axiom0-casino/floor/kc-civic-data.js');
   const logic=read('axiom0-casino/floor/kc-civic.js');
   const strip=s=>s.replace(/^import .*;\s*$/gm,'').replace(/^export /gm,'');
-  const extended=Function(strip(source)+';return RESOURCES')();
+  const newest=JSON.parse(read('docs/civic-map/sources/civic-boulevards-upper-midwest-reserve-20261229.json'));
+  const latest=Function(strip(source)+';return RESOURCES')();
+  const newestURLs=new Set(newest.entries.map(r=>r.url));
+  const extended=latest.filter(r=>!newestURLs.has(r.url));
   const library=JSON.parse(read('docs/civic-map/sources/civic-library-midwest-gis-reserve-2026-12-29.json'));const extraUrls=new Set(library.entries.map(x=>x.url));
   const final=extended.filter(x=>!extraUrls.has(x.url));
   const delta=JSON.parse(read('docs/civic-map/sources/civic-parade-park-national-landmarks-reserve-20261228.json'));const deltaUrls=new Set(delta.entries.map(r=>r.url));const complete=final.filter(r=>!deltaUrls.has(r.url));
@@ -80,6 +83,11 @@ function run(read, assert) {
   for(const r of library.entries){assert(find(extended,r.name).filter(x=>x[0]===r.url&&x[1]==='_blank'&&x[2]==='noopener noreferrer').length===1);assert(r.publisher&&r.terms&&r.crs&&r.source_id&&!r.geometry_ready&&!r.live_integrated&&r.imported_records===0);}
   for(const q of [...final.map(x=>x.name),'','GIS','library',...aliases])assert(JSON.stringify(find(final,q))===JSON.stringify(find(extended,q).filter(x=>!extraUrls.has(x[0]))),'old search result changed '+q);
   for(const q of aliases)assert.equal(find(extended,q).length,45);
-  return {extended:extended.length,libraryLinks:extraUrls.size,extendedDistrictMatches:45,final:final.length,deltaTitles:deltaUrls.size,finalDistrictMatches:44,complete:complete.length,expansionTitles:expansionUrls.size,resources:resources.length,gisTitles,gisControls,priorReserveLinks:urls.size,newWaterLinks:waterUrls.size,districtAliases:aliases.length,districtResults:first.length,parkMetadata:parks.size,titles,controls,waterTitles,waterControls};
+  assert.equal(latest.length,373);assert.equal(newestURLs.size,3);assert.equal(new Set(latest.map(r=>r.url.toLowerCase().replace(/\/$/,''))).size,373);
+  for(const r of newest.entries){assert(find(latest,r.name).filter(x=>x[0]===r.url&&x[1]==='_blank'&&x[2]==='noopener noreferrer').length===1);assert(r.publisher&&r.terms&&r.crs&&r.source_id&&!r.geometry_ready&&!r.live_integrated&&r.imported_records===0);}
+  for(const q of [...extended.map(x=>x.name),'','GIS','parks',...aliases])assert(JSON.stringify(find(extended,q))===JSON.stringify(find(latest,q).filter(x=>!newestURLs.has(x[0]))),'old search result changed '+q);
+  for(const q of aliases)assert.equal(find(latest,q).length,45);
+  for(const r of newest.held)assert(!latest.some(x=>x.url===r.url));
+  return {latest:latest.length,newestLinks:newestURLs.size,latestDistrictMatches:45,extended:extended.length,libraryLinks:extraUrls.size,extendedDistrictMatches:45,final:final.length,deltaTitles:deltaUrls.size,finalDistrictMatches:44,complete:complete.length,expansionTitles:expansionUrls.size,resources:resources.length,gisTitles,gisControls,priorReserveLinks:urls.size,newWaterLinks:waterUrls.size,districtAliases:aliases.length,districtResults:first.length,parkMetadata:parks.size,titles,controls,waterTitles,waterControls};
 }
 console.log(JSON.stringify(run(path=>readFileSync(path,'utf8'),assert),null,2));
