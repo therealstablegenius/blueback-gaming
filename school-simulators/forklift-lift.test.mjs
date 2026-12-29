@@ -40,7 +40,7 @@ test('whole transfer and park through controls with deterministic replay',()=>{
 test('wrong alignment, runner angle and premature action award no progress',()=>{
  const run=start();
  assert(!performLift(run,spec).ok);
- move(run,'forward',21);move(run,'leftTurn',2);
+ move(run,'forward',20);move(run,'leftTurn',2);
  assert(!performLift(run,spec).ok);
  assert.equal(run.step,0);
  assert.equal(run.cargo,null);
