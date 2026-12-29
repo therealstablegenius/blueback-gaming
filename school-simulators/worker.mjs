@@ -50,7 +50,9 @@ export async function handle(request,env,upstream=fetch){
  const file=path.slice(ROOT.length)||'index.html';
  if(!/^[a-zA-Z0-9][a-zA-Z0-9_.-]*$/.test(file)||['simkit-technical-tracks.js','simkit-human-tracks.js'].includes(file))return invalid();
  if(file==='specialty-school.html'&&locked.has(url.searchParams.get('track')))return invalid();
- const next=primaryFile(file,url);if(next){const dst=new URL(ROOT+next,url);return new Response(null,{status:302,headers:{location:dst.toString(),'cache-control':'no-store'}});}
+ const next=primaryFile(file,url);
+ if(file==='specialty-school.html'&&!next)return invalid();
+ if(next){const dst=new URL(ROOT+next,url);return new Response(null,{status:302,headers:{location:dst.toString(),'cache-control':'no-store'}});}
  url.pathname='/casino-floor/'+file;
  const response=await env.ASSETS.fetch(new Request(url,{method:request.method}));
  if(!response.ok)return invalid();
