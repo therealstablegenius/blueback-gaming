@@ -5,9 +5,9 @@ import {MachineCore} from '../src/machine.ts';
 import {localServer,openStore} from '../local.mjs';
 const {chromium}=await import(process.env.PLAYWRIGHT_MODULE||'playwright');
 const out=process.argv[2]||'civic-i70-component-evidence';mkdirSync(out,{recursive:true});
-const ledgerNames=['civic-district3-transit-housing-reserve-20261228','civic-midwest-water-reserve-20261228','civic-i70-gis-reserve-20261228','civic-brush-creek-regional-gis-reserve-20261228'];
+const ledgerNames=['civic-district3-transit-housing-reserve-20261228','civic-midwest-water-reserve-20261228','civic-i70-gis-reserve-20261228','civic-brush-creek-regional-gis-reserve-20261228','civic-parade-park-national-landmarks-reserve-20261228'];
 const entries=ledgerNames.flatMap(n=>JSON.parse(readFileSync('docs/civic-map/sources/'+n+'.json')).entries);
-assert.equal(entries.length,100);
+assert.equal(entries.length,105);
 const server=localServer(new MachineCore(openStore()),{assetsDir:'dist-casino'});
 await new Promise(r=>server.listen(0,'127.0.0.1',r));const origin='http://127.0.0.1:'+server.address().port;
 const browser=await chromium.launch({headless:true,args:['--no-sandbox','--disable-dev-shm-usage','--mute-audio']});
@@ -24,22 +24,22 @@ try{
   await page.goto(origin+'/casino-floor/civic-module-harness.html');await page.waitForFunction(()=>window.ready===true);
   const dialog=page.getByRole('dialog',{name:'Civic map & services'});
   const open=page.getByRole('button',{name:'Open civic resources'});if(mobile)await open.tap();else{await open.focus();await page.keyboard.press('Enter');}
-  await dialog.waitFor({state:'visible'});assert.equal(await dialog.locator('.civic-links li').count(),359);
+  await dialog.waitFor({state:'visible'});assert.equal(await dialog.locator('.civic-links li').count(),364);
   const box=await dialog.boundingBox();assert.ok(box.width<=page.viewportSize().width+1&&box.height<=page.viewportSize().height+1,'dialog overflows viewport');
   const search=dialog.getByRole('searchbox',{name:'Search public resources'});
   for(const r of entries){await search.fill(r.name);const a=dialog.getByRole('link',{name:r.name,exact:true});assert.equal(await a.count(),1);assert.equal(await a.getAttribute('href'),r.url);assert.equal(await a.getAttribute('rel'),'noopener noreferrer');assert.equal(await a.getAttribute('target'),'_blank');}
   let expected;for(const q of ['District 3','Council District 3','Third District','Third Council District','3rd District','3rd Council District','  3rD   CoUnCiL District   ']){
-   await search.fill(q);const actual=await dialog.locator('.civic-links a').evaluateAll(a=>a.map(x=>x.href));assert.equal(actual.length,41);if(expected)assert.deepEqual(actual,expected);else expected=actual;
+   await search.fill(q);const actual=await dialog.locator('.civic-links a').evaluateAll(a=>a.map(x=>x.href));assert.equal(actual.length,44);if(expected)assert.deepEqual(actual,expected);else expected=actual;
   }
   await search.fill('not a real public resource zz999');assert.ok(await dialog.getByText('No matching resources.').isVisible());
   await search.fill('State / regional GIS');assert.equal(await dialog.locator('.civic-links li').count(),13);
-  await search.fill('');assert.equal(await dialog.locator('.civic-links li').count(),359);
+  await search.fill('');assert.equal(await dialog.locator('.civic-links li').count(),364);
   await search.fill('Missouri Spatial Data Information Service');const a=dialog.getByRole('link',{name:'Missouri Spatial Data Information Service',exact:true});await a.scrollIntoViewIfNeeded();await a.focus();assert.ok(await a.evaluate(n=>document.activeElement===n));
   await page.screenshot({path:out+'/'+kind+'.png'});
   if(mobile)await dialog.getByRole('button',{name:'Close',exact:true}).tap();else await page.keyboard.press('Escape');
   await dialog.waitFor({state:'hidden'});assert.equal(await page.evaluate(()=>window.geoCalls),0);assert.deepEqual(external,[]);assert.deepEqual(errors,[]);
-  report.push({kind,links:359,exactNewAnchors:100,districtAliases:7,districtMatches:41,externalRequests:external.length,geolocationCalls:0,errors});
-  console.log(kind,'actual CivicMap module: 359 resources, 100 exact new anchors, district aliases, dismissal and no external/physical GPS requests passed');
+  report.push({kind,links:364,exactNewAnchors:105,districtAliases:7,districtMatches:44,externalRequests:external.length,geolocationCalls:0,errors});
+  console.log(kind,'actual CivicMap module: 364 resources, 105 exact new anchors, district aliases, dismissal and no external/physical GPS requests passed');
   await ctx.close();
  }
 }finally{writeFileSync(out+'/result.json',JSON.stringify(report,null,2));await browser.close();server.closeAllConnections?.();await new Promise(r=>server.close(r));}

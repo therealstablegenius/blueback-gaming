@@ -6,7 +6,8 @@ function run(read, assert) {
   const source=read('axiom0-casino/floor/kc-civic-data.js');
   const logic=read('axiom0-casino/floor/kc-civic.js');
   const strip=s=>s.replace(/^import .*;\s*$/gm,'').replace(/^export /gm,'');
-  const complete=Function(strip(source)+';return RESOURCES')();
+  const final=Function(strip(source)+';return RESOURCES')();
+  const delta=JSON.parse(read('docs/civic-map/sources/civic-parade-park-national-landmarks-reserve-20261228.json'));const deltaUrls=new Set(delta.entries.map(r=>r.url));const complete=final.filter(r=>!deltaUrls.has(r.url));
   const expansion=JSON.parse(read('docs/civic-map/sources/civic-brush-creek-regional-gis-reserve-20261228.json'));
   const expansionUrls=new Set(expansion.entries.map(r=>r.url));
   const resources=complete.filter(r=>!expansionUrls.has(r.url));
@@ -68,6 +69,11 @@ function run(read, assert) {
   for(const r of expansion.entries){assert(find(complete,r.name).filter(x=>x[0]===r.url&&x[1]==='_blank'&&x[2]==='noopener noreferrer').length===1);assert(r.publisher&&r.source_id&&r.terms&&r.review_date&&r.geographic_extent&&r.crs&&r.imported_records===0&&!r.geometry_ready&&!r.live_integrated&&!r.gameplay_verified);}
   for(const q of [...resources.map(x=>x.name),'','water','Missouri','GIS',...aliases])assert(JSON.stringify(find(resources,q))===JSON.stringify(find(complete,q).filter(x=>!expansionUrls.has(x[0]))),'previous result changes '+q);
   for(const q of aliases)assert.equal(find(complete,q).length,41);
-  return {complete:complete.length,expansionTitles:expansionUrls.size,resources:resources.length,gisTitles,gisControls,priorReserveLinks:urls.size,newWaterLinks:waterUrls.size,districtAliases:aliases.length,districtResults:first.length,parkMetadata:parks.size,titles,controls,waterTitles,waterControls};
+  assert.equal(final.length,364);assert.equal(deltaUrls.size,5);assert.equal(new Set(final.map(r=>r.url.toLowerCase().replace(/\/$/,''))).size,364);
+  for(const r of delta.entries){assert(find(final,r.name).filter(x=>x[0]===r.url&&x[1]==='_blank'&&x[2]==='noopener noreferrer').length===1);assert(r.publisher&&r.source_id&&r.terms&&r.crs&&r.review_date&&r.geographic_extent&&r.imported_records===0&&!r.geometry_ready&&!r.gameplay_verified&&!r.live_integrated);}
+  for(const r of delta.held)assert(!final.some(x=>x.url===r.url));
+  for(const q of [...complete.map(x=>x.name),'','Parade','Missouri','GIS',...aliases])assert(JSON.stringify(find(complete,q))===JSON.stringify(find(final,q).filter(x=>!deltaUrls.has(x[0]))),'old search result changed '+q);
+  for(const q of aliases)assert.equal(find(final,q).length,44);
+  return {final:final.length,deltaTitles:deltaUrls.size,finalDistrictMatches:44,complete:complete.length,expansionTitles:expansionUrls.size,resources:resources.length,gisTitles,gisControls,priorReserveLinks:urls.size,newWaterLinks:waterUrls.size,districtAliases:aliases.length,districtResults:first.length,parkMetadata:parks.size,titles,controls,waterTitles,waterControls};
 }
 console.log(JSON.stringify(run(path=>readFileSync(path,'utf8'),assert),null,2));
