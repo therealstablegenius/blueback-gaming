@@ -20,7 +20,7 @@ test('hangar refresh leaves unchanged fleet, selection and comparison presentati
   setAttribute(k,v){mutations.push([this.key(),k,String(v)]);this.attrs[k]=String(v)}
   getAttribute(k){return this.attrs[k]??null}
   append(...nodes){this.children.push(...nodes)}
-  replaceChildren(...nodes){mutations.push([this.key(),'replaceChildren']);this.children=nodes}
+  replaceChildren(...nodes){mutations.push([this.key(),'replaceChildren']);if(this.children.includes(doc.activeElement))doc.activeElement=doc.body;this.children=nodes}
   querySelectorAll(q){assert.equal(q,'button');return this.children.filter(n=>n.tagName==='BUTTON')}
   focus(){doc.activeElement=this}
   getClientRects(){return this.hidden?[]:[{}]}
@@ -111,6 +111,39 @@ test('hangar refresh leaves unchanged fleet, selection and comparison presentati
   assert.equal($('comparison-reference').textContent,'Reference');
   assert.equal($('comparison-selected').textContent,'Selection');
   assert.equal($('comparison-rows').children.length,0);
+  assert.equal(storageWrites,0);assert.equal(allocations,0);
+  // An asynchronous record refresh can change the untried ordering or
+  // remove a craft from a progress filter while its native button is focused.
+  // Keep focus on that exact craft if it survives; otherwise land on the
+  // progress selector, never silently activate the newly selected craft.
+  $('fleet-order').value='untried';
+  $('fleet-order').dispatchEvent(new Event('change'));
+  let zephyr=host.children.find(e=>e.dataset.craft==='zephyr');
+  zephyr.focus();
+  bag.set('bb-the-don-living-garden-v1',JSON.stringify({courses:{cairn:4,zephyr:1},support:{cairn:2}}));
+  win.dispatchEvent(notification);
+  const reordered=host.children.find(e=>e.dataset.craft==='zephyr');
+  assert.notEqual(reordered,zephyr);
+  assert.equal(doc.activeElement,reordered,'asynchronous untried-sort changes restore the exact surviving craft focus');
+  assert.equal($('selected-name').textContent,'Zephyr Escort Jet');
+  // A remaining-rings filter excludes a completed craft via a storage event.
+  $('fleet-progress').value='rings';
+  $('fleet-progress').dispatchEvent(new Event('change'));
+  zephyr=host.children.find(e=>e.dataset.craft==='zephyr');zephyr.focus();
+  bag.set('bb-the-don-living-garden-v1',JSON.stringify({courses:{cairn:4,zephyr:5},support:{cairn:2}}));
+  win.dispatchEvent(notification);
+  assert.equal(host.children.some(e=>e.dataset.craft==='zephyr'),false);
+  assert.equal(doc.activeElement,$('fleet-progress'),'removed row returns focus to the safe filter control');
+  assert.equal($('selected-name').textContent,'Cairn 6 Armored Transport');
+  assert.equal(win.TheDonMobility.snapshot(),null);
+  // When a keyboard or touch user is already in another control, a changed
+  // list must not steal that focus, even as it becomes empty.
+  $('fleet-search').focus();
+  bag.set('bb-the-don-living-garden-v1',JSON.stringify({courses:{cairn:5,zephyr:5},support:{cairn:2}}));
+  win.dispatchEvent(notification);
+  assert.equal(host.children.length,0);
+  assert.equal(doc.activeElement,$('fleet-search'));
+  assert.equal($('start').disabled,true);
   assert.equal(storageWrites,0);assert.equal(allocations,0);
   // The record notification updates only changed facet labels, the row
   // record, selected-record and two comparison cells.

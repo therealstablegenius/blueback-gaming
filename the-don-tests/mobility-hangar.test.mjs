@@ -206,3 +206,31 @@ test('fleet row cache repairs detached record labels, metadata and stale static 
  renderFleetList(host,crafts,'shieldkart',()=>{},next);
  assert.equal(host.children[index].children[0].textContent,crafts[index].name);
 });
+
+test('rebuilt fleet restores surviving row focus or a safe filter without stealing outside focus',()=>{
+ const doc={activeElement:null,body:{},createElement(tag){return {
+  tag,dataset:{},attributes:{},children:[],setAttribute(k,v){this.attributes[k]=v},
+  getAttribute(k){return this.attributes[k]},append(...nodes){this.children.push(...nodes)},focus(){doc.activeElement=this}
+ }}};
+ const host={ownerDocument:doc,children:[],replaceChildren(){
+  if(this.children.includes(doc.activeElement))doc.activeElement=doc.body;this.children=[]
+ },append(...nodes){this.children.push(...nodes)}};
+ const fallback=doc.createElement('select'),elsewhere=doc.createElement('input');
+ let calls=0;
+ const render=(crafts,profile)=>renderFleetList(host,crafts,'cairn',()=>calls++,profile,fallback);
+ const initial=normalizeGarden({}),next=normalizeGarden({courses:{cairn:1},support:{cairn:0}});
+ render(orderedFleet({order:'untried',profile:initial}),initial);
+ const first=host.children.find(b=>b.dataset.craft==='cairn');first.focus();
+ render(orderedFleet({order:'untried',profile:next}),next);
+ const replacement=host.children.find(b=>b.dataset.craft==='cairn');
+ assert.notEqual(first,replacement);
+ assert.ok(doc.activeElement===replacement,'surviving focused row should regain focus after reorder');
+ assert.equal(calls,0);
+ render(orderedFleet({progress:'untried',profile:next}),next);
+ assert.ok(doc.activeElement===fallback,'filtered-out craft must return focus to safe filter');
+ assert.equal(calls,0);
+ elsewhere.focus();
+ render([],next);
+ assert.ok(doc.activeElement===elsewhere,'do not steal focus from another control');
+ assert.equal(calls,0);
+});

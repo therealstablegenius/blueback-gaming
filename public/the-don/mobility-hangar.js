@@ -113,14 +113,15 @@ export function renderFleetComparison(body,view){
 // Same ordered results may receive newer course records without changing their
 // identity. Keep those native controls mounted (including keyboard/controller
 // focus), update only changed labels, and avoid reallocating their DOM trees.
-// A changed membership/order or profile-presence still rebuilds as before.
+// A changed membership/order or profile-presence still rebuilds as before,
+// but restores focus to a surviving craft or the caller’s safe filter.
 const fleetRows=new WeakMap();
 function fleetRecordLabel(craft,profile){
  const record=fleetRecord(craft,profile);
  return !record.attempted?'No available course record':
   'Best rings '+record.rings+'/5'+(record.relief?' · Support '+(record.support===null?'not recorded':record.support+'/5'):'');
 }
-export function renderFleetList(host,crafts,chosen,onSelect,profile){
+export function renderFleetList(host,crafts,chosen,onSelect,profile,focusFallback=null){
  const previous=fleetRows.get(host),withRecords=Boolean(profile);
  if(previous&&previous.withRecords===withRecords&&previous.rows.length===crafts.length&&
   host.children.length===crafts.length&&previous.rows.every(({craft,button,children,staticText,handler},index)=>
@@ -141,6 +142,12 @@ export function renderFleetList(host,crafts,chosen,onSelect,profile){
   return;
  }
  const doc=host.ownerDocument,rows=[],view={withRecords,rows,select:onSelect};
+ // A storage event may reorder the untried list or remove a completed
+ // craft while its native action has focus. Track only a genuinely mounted
+ // row, not a stale dataset, and do not move focus from other controls.
+ const active=doc.activeElement;
+ const focused=previous?.rows.find(({button,craft})=>button===active&&
+  button.dataset.craft===craft.id&&Array.from(host.children).includes(button));
  host.replaceChildren();
  for(const craft of crafts){
   const button=doc.createElement('button'),name=doc.createElement('strong'),station=doc.createElement('small'),stats=doc.createElement('small');
@@ -163,4 +170,10 @@ export function renderFleetList(host,crafts,chosen,onSelect,profile){
   host.append(button);rows.push({craft,button,label,children,staticText,handler});
  }
  fleetRows.set(host,view);
+ // A synchronous blur listener may have already put focus somewhere useful;
+ // respect that decision. Never activate the replacement or its fallback.
+ if(focused&&(!doc.activeElement||doc.activeElement===doc.body||doc.activeElement===active)){
+  const target=rows.find(({craft})=>craft===focused.craft)?.button??focusFallback;
+  if(target&&!target.disabled)target.focus?.();
+ }
 }

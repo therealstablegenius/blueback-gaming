@@ -121,7 +121,7 @@ function renderHangar(record,retried=false){
  // The comparison updater invalidates only its own missing/changed opener.
  // In particular, a pinned reference can survive both empty and nonempty
  // result transitions without destroying its independently selected model.
- renderFleetList($('fleet'),crafts,chosen,id=>select(id),record.profile);
+ renderFleetList($('fleet'),crafts,chosen,id=>select(id),record.profile,progress);
  hangarText($('fleet-count'),crafts.length+' craft');
  const notice=$('fleet-record-source');
  hangarFlag(notice,'hidden',record.persistent&&!retried);

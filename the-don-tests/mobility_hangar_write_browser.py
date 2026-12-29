@@ -79,6 +79,32 @@ def run(context, base, mobile):
     page.locator("#fleet-clear").click()
     assert page.locator("#fleet").locator("button").count() == 33
     assert page.locator("#start").is_enabled()
+    # The real DOM must restore the same focused craft if a record changes
+    # sorting, then return to the filter if that craft is removed.
+    page.locator("#fleet-order").select_option("untried")
+    zephyr = page.locator('[data-craft="zephyr"]')
+    zephyr.focus()
+    page.evaluate('window.beforeFocus = document.activeElement')
+    def scores(cairn, zephyr):
+        page.evaluate('''([cairn, zephyr]) => {
+          const key='bb-the-don-living-garden-v1';
+          const value=JSON.stringify({courses:{cairn,zephyr},support:{cairn:2}});
+          localStorage.setItem(key,value);
+          dispatchEvent(new StorageEvent('storage',{key,newValue:value,storageArea:localStorage}));
+        }''', [cairn, zephyr])
+    scores(4, 1)
+    assert page.evaluate('document.activeElement.dataset.craft==="zephyr" && document.activeElement!==beforeFocus')
+    assert page.locator("#selected-name").inner_text() == "Cairn 6 Armored Transport"
+    page.locator("#fleet-progress").select_option("rings")
+    zephyr.focus()
+    scores(4, 5)
+    assert zephyr.count() == 0
+    assert page.locator("#fleet-progress").evaluate("(el)=>document.activeElement===el")
+    page.locator("#fleet-search").focus()
+    scores(5, 5)
+    assert page.locator("#fleet-search").evaluate("(el)=>document.activeElement===el")
+    assert page.locator("#fleet").locator("button").count() == 0
+    assert page.locator("#start").is_disabled() and page.evaluate("TheDonMobility.snapshot()") is None
     assert not errors, errors
     print(f"{'mobile touch' if mobile else 'desktop keyboard'}: {before}; record update {result}")
 
