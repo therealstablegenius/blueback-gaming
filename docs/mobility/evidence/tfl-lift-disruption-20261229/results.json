@@ -1,0 +1,89 @@
+{
+  "date": "2026-12-29",
+  "timezone": "America/Chicago",
+  "base": "2aa1d743569ecb0082b68a746a154d8cfb7dbff6",
+  "method": "Executed exact function and test callback bodies in V8 isolate; adjusted imports/exports; minimal strict and structural JSON equality adapter. Native executor unavailable. Node module loader untested.",
+  "passed": 16,
+  "total": 16,
+  "results": [
+    {
+      "name": "fresh fixture counts active but is never live or route clearance",
+      "pass": true
+    },
+    {
+      "name": "empty does not certify equipment operation",
+      "pass": true
+    },
+    {
+      "name": "planned future and ended windows are not active",
+      "pass": true
+    },
+    {
+      "name": "end at current instant does not imply repair",
+      "pass": true
+    },
+    {
+      "name": "start at current instant is active",
+      "pass": true
+    },
+    {
+      "name": "dedup and overlapping windows are order invariant",
+      "pass": true
+    },
+    {
+      "name": "stale original time cannot be refreshed by receipt time",
+      "pass": true
+    },
+    {
+      "name": "freshness inclusive boundary",
+      "pass": true
+    },
+    {
+      "name": "missing or unverified original source age fails closed",
+      "pass": true
+    },
+    {
+      "name": "future timestamps and receipt preceding source are held",
+      "pass": true
+    },
+    {
+      "name": "invalid clock and wrong source/endpoint or non-fixture held",
+      "pass": true
+    },
+    {
+      "name": "outage, quota and malformed payload are held",
+      "pass": true
+    },
+    {
+      "name": "bounded row count; exactly limit allowed",
+      "pass": true
+    },
+    {
+      "name": "reject outside station; never claim wide coverage",
+      "pass": true
+    },
+    {
+      "name": "malformed IDs and intervals held",
+      "pass": true
+    },
+    {
+      "name": "aggregate output omits raw IDs, messages, locations and input payload",
+      "pass": true
+    }
+  ],
+  "liveSourceRequests": 0,
+  "aircraftObservationRequests": 0,
+  "railObservationRequests": 0,
+  "releaseGates": {
+    "node": false,
+    "fullBuild": false,
+    "browser": false,
+    "desktopMobile": false,
+    "reducedMotion": false,
+    "sourceRights": false,
+    "liveSchema": false,
+    "credentials": false,
+    "sharedCache": false
+  },
+  "deployment": "not triggered"
+}
