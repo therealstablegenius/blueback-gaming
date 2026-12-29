@@ -3,7 +3,7 @@ import os
 import re
 from pathlib import Path
 import subprocess
-from playwright.sync_api import expect, sync_playwright
+from playwright.sync_api import TimeoutError as PlaywrightTimeoutError, expect, sync_playwright
 
 ROOT = Path(__file__).resolve().parents[1]
 SERVER = """
@@ -199,7 +199,9 @@ def check_radio_master(browser, origin):
         switch = page.get_by_role("switch", name="Radio", exact=True)
         pad = page.locator("#pads button").first
         master = page.locator("#studioSoundBtn")
-        expect(station).to_be_hidden()
+        expect(station).to_have_class(re.compile(r"\bsx8-fold\b"))
+        expect(switch).to_be_hidden()
+        expect(station.locator("iframe")).to_have_count(0)
         expect(music).to_be_visible()
 
         def assert_silent():
@@ -225,7 +227,11 @@ def check_radio_master(browser, origin):
         assert_silent()
         expect(switch).to_have_attribute("aria-checked", "true")
         page.reload(wait_until="domcontentloaded")
-        expect(station).to_be_hidden()
+        expect(station).not_to_have_class(re.compile(r"\bsx8-fold\b"))
+        expect(switch).to_have_attribute("aria-checked", "true")
+        page.get_by_role("button", name="Close music controls").first.tap()
+        expect(station).to_have_class(re.compile(r"\bsx8-fold\b"))
+        expect(switch).to_be_hidden()
         pad.tap()
         assert_silent()
         music.tap()
@@ -264,8 +270,10 @@ def check_table_radio_layout(browser, origin):
             expect(page.locator("#room-play")).to_be_visible()
             dock = page.locator("#sx8-boombox")
             music = page.locator(".sx8-anchor")
-            expect(dock).to_be_hidden()
-            expect(dock.locator("iframe")).to_have_count(0)
+            expect(dock).to_have_class(re.compile(r"\bsx8-fold\b"))
+            expect(page.get_by_role("switch", name="Radio", exact=True)).to_be_hidden()
+            # The folded station keeps its current player. Network requests are blocked above.
+            expect(dock.locator("iframe")).to_have_count(1)
             action = page.locator("#game-controls").get_by_role("button", name="Stand pat")
             expect(action).to_be_enabled()
             # Focus is automatic for an active table. Both layouts must be usable.
@@ -287,7 +295,8 @@ def check_table_radio_layout(browser, origin):
             expect(switch).to_have_attribute("aria-checked", "true")
             expect(page.get_by_role("slider", name="Radio volume")).to_be_enabled()
             activate(music)
-            expect(dock).to_be_hidden()
+            expect(dock).to_have_class(re.compile(r"\bsx8-fold\b"))
+            expect(dock.locator("iframe")).to_have_count(1)
         finally:
             page.close()
         print(f"{w}x{h} · radio on, table action reachable in focus and restore")
@@ -379,20 +388,62 @@ def check(browser, origin):
         for door in doors.all():
             door.tap(trial=True, timeout=4000)
         print(f"{width}x{height} · {doors.count()} hallway tap targets clear")
-    # Check against the requested viewport. Mobile auto-zoom can conceal overflow.
-    page.emulate_media(reduced_motion="reduce")
-    page.goto(origin + "/")
-    for width, height in [(320, 640), (821, 600), (844, 390), (960, 540), (1101, 768), (1180, 768), (1280, 800)]:
-        page.set_viewport_size({"width": width, "height": height})
-        right = page.locator(".club-nav a, .club-nav button").evaluate_all(
+    # Keep running the independent TV and walk checks after a lobby failure.
+    # Resize checks use CSS-coordinate hit testing. Actual taps run in fresh
+    # device contexts so a previous viewport cannot retain a different zoom.
+    lobby_errors = []
+
+    def check_lobby_targets(lobby, width, height, label, *, touch):
+        right = lobby.locator(".club-nav a, .club-nav button").evaluate_all(
             "els => Math.max(...els.map(el => el.getBoundingClientRect().right))"
         )
         if right > width + 1:
-            raise RuntimeError(f"Lobby controls extend to {right:.1f}px at {width}px")
-        for selector in ("#lobby-sound", "#lobby-host", "#signin"):
-            page.locator(selector).tap(trial=True, timeout=4000)
-        page.locator('.club-nav nav a[href="/mandingo-wave-radio"]').tap(trial=True, timeout=4000)
-        print(f"{width}x{height} · lobby audio and sign-in controls fit")
+            lobby_errors.append(f"{label} {width}x{height} header reaches {right:.1f}px")
+        selectors = ("#lobby-sound", "#lobby-host", "#signin",
+                     '.club-nav nav a[href="/mandingo-wave-radio"]')
+        for selector in selectors:
+            box = lobby.locator(selector)
+            try:
+                if touch:
+                    box.tap(trial=True, timeout=4000)
+                assert box.evaluate("""(el, w) => {
+                    const r = el.getBoundingClientRect();
+                    const hit = document.elementFromPoint(r.x + r.width / 2, r.y + r.height / 2);
+                    return r.left >= 0 && r.right <= w + 1 && (hit === el || el.contains(hit));
+                }""", width)
+            except (AssertionError, PlaywrightTimeoutError):
+                evidence = box.evaluate("""el => {
+                    const r = el.getBoundingClientRect();
+                    const point = document.elementFromPoint(r.x + r.width / 2, r.y + r.height / 2);
+                    return { rect: r.toJSON(), centerOwner: point?.closest('button,a')?.outerHTML.slice(0, 220),
+                             innerWidth, clientWidth: document.documentElement.clientWidth,
+                             scrollWidth: document.documentElement.scrollWidth, scrollX, scrollY,
+                             visualViewport: { width: visualViewport.width, height: visualViewport.height,
+                                               scale: visualViewport.scale },
+                             tablet: matchMedia('(max-width: 1100px)').matches };
+                }""")
+                lobby_errors.append(f"{label} {width}x{height} {selector}: {evidence}")
+        if not any(entry.startswith(f"{label} {width}x{height} ") for entry in lobby_errors):
+            print(f"{label} {width}x{height} · lobby audio and sign-in controls fit", flush=True)
+
+    lobby_sizes = [(320, 640), (821, 600), (844, 390), (960, 540), (1101, 768), (1180, 768), (1280, 800)]
+    page.emulate_media(reduced_motion="reduce")
+    page.goto(origin + "/")
+    for width, height in lobby_sizes:
+        page.set_viewport_size({"width": width, "height": height})
+        check_lobby_targets(page, width, height, "resize-layout", touch=False)
+
+    for width, height in lobby_sizes:
+        touch_page = browser.new_page(viewport={"width": width, "height": height}, has_touch=True,
+                                      is_mobile=True, service_workers="block", reduced_motion="reduce")
+        try:
+            touch_page.route("**/*", lambda r: r.continue_() if r.request.url.startswith(origin + "/") else r.abort())
+            touch_page.goto(origin + "/")
+            check_lobby_targets(touch_page, width, height, "fresh-touch", touch=True)
+        finally:
+            touch_page.close()
+    for entry in lobby_errors:
+        print("Lobby hit target failure · " + entry, flush=True)
     # Exercise the rotation with a simulated end event. All provider requests are blocked.
     page.set_viewport_size({"width": 390, "height": 844})
     page.goto(origin + "/casino-floor/#/tv", wait_until="domcontentloaded")
@@ -479,6 +530,8 @@ def check(browser, origin):
     if page.get_attribute("#owSound", "aria-pressed") != "false" or page.evaluate("window.peak") > .0001:
         raise RuntimeError("3D audio still active after navigating back to the hallway")
     print("3D world · master mute, promo, sound restore and hallway exit")
+    if lobby_errors:
+        raise AssertionError(f"{len(lobby_errors)} lobby controls failed the touch hit test")
     print("PASS · Browser signal only. Check physical speakers separately.")
 
 

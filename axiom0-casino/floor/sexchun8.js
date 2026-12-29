@@ -101,11 +101,9 @@ export class Station {
   begin() { if (!this.allowed || this.live) return; this.live = true; this.n = -1; this.wave.start(); this.tick(); fetch('/api/kc-today').then((r) => (r.ok ? r.json() : null)).then((d) => { this.today = d; }).catch(() => {}); this.draw(); }
   rest(immediate = false) {
     this.wave.stop(immediate);
-    if (immediate && this.frame) {
-      // Discard delayed playback commands before an external player becomes ready.
-      if (!this.ready) this.queue = [];
-      this.cmd('mute');
-    }
+    // A held, powered-off or muted station must not replay an old queued start.
+    if (this.frame && !this.ready) this.queue = [];
+    if (immediate && this.frame) this.cmd('mute');
     this.cmd('pauseVideo');
     this.voice?.pause();
     this.voice = null;
@@ -136,7 +134,21 @@ export class Station {
   heard(e) {
     if (!/^https:\/\/www\.youtube(-nocookie)?\.com$/.test(e.origin)) return; let d; try { d = typeof e.data === 'string' ? JSON.parse(e.data) : e.data; } catch { return; } if (!d) return; const i = d.info, state = d.event === 'onStateChange' ? i : i?.playerState;
     if (e.source !== this.frame?.contentWindow) { if (i?.muted !== undefined) this.other = !i.muted && (i.volume ?? 100) > 0; if (state === 1 && this.other && !this.held && this.live) { this.holder = e.source; this.hold(true); } else if (this.held && e.source === this.holder && (state === 0 || state === 2 || i?.muted === true)) this.hold(false); return; }
-    if (!this.ready && (d.event === 'onReady' || d.event === 'initialDelivery')) { this.ready = true; for (const [f, a] of this.queue.splice(0)) this.cmd(f, a); this.was = -1; this.level(); if (this.live && this.begun && !this.gap && this.air) { const a = onAir(Date.now(), this.today); this.cmd('loadVideoById', [{ videoId: a.song.id, startSeconds: Math.floor(a.songAt) }]); this.cmd('unMute'); this.cmd('playVideo'); } }
+    if (!this.ready && (d.event === 'onReady' || d.event === 'initialDelivery')) {
+      const mayPlay = this.live && this.allowed && !this.held && !document.hidden;
+      this.ready = true;
+      for (const [command, args] of this.queue.splice(0)) {
+        if (mayPlay || ['mute', 'pauseVideo', 'stopVideo'].includes(command)) this.cmd(command, args);
+      }
+      this.was = -1;
+      this.level();
+      if (mayPlay && this.begun && !this.gap && this.air) {
+        const a = onAir(Date.now(), this.today);
+        this.cmd('loadVideoById', [{ videoId: a.song.id, startSeconds: Math.floor(a.songAt) }]);
+        this.cmd('unMute');
+        this.cmd('playVideo');
+      }
+    }
     if (d.event === 'onError') { if (i === 152 || i === 153) this.youtube = false; else if (this.air) this.dead.add(this.air.song.id); if (this.live && !this.gap) this.fillGap(); return; }
     if (typeof state === 'number' && state !== this.yt) { this.yt = state; if (state === 1) { this.stuck = false; if (!this.live || !this.allowed || this.held) this.cmd('pauseVideo'); else this.wave.stop(); } if (state === 0 && this.begun && !this.gap && this.live) this.fillGap(true); this.draw(); }
   }
