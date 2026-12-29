@@ -1,6 +1,6 @@
 ## 🟢 bluebackgaming.com — all checks passed
 
-2026-12-29T11:20Z · Independent verification (Incident #83 continued response)
+2026-12-29T14:20Z · Independent verification (Incident #83 continued response)
 
 ### Status
 All systems operational. Independent live checks confirm:
@@ -8,9 +8,10 @@ All systems operational. Independent live checks confirm:
 - /game-rules → 200 (rules/math served without database)
 - / → 200 (Grand Lobby loads)
 - Truth Ave Relay (/truth-ave) → 308→200 (redirects to /casino-floor/truth-ave.html, content loads)
-- Recent aerospace kernel v6.6 (zero-GC deterministic aerodynamic moments & lift from alpha/beta) deployed; defaults preserve prior lockstep behavior
-- WebSocket hubs return expected upgrade behavior on plain HTTP (426 expected)
-- No 500, 1101, auth, or routing issues observed
+- Killa City Arena (/killa-city) → 308→200 (redirects to /casino-floor/killa-city.html, content loads)
+- WebSocket hubs (/world/ws, /truth-ave/ws, /arena/ws) return expected 426 Upgrade Required on plain HTTP (route alive, no ghost players)
+- Recent aerospace kernel advances (zero-GC deterministic RK4, attitude-aware forces, CG shift, aero moments) deployed; defaults preserve prior lockstep behavior
+- No 401, 500, 1101, auth, or routing issues observed
 
 Games remain up and responsive. No traffic bottlenecks, congestion, or downtime detected.
 
@@ -24,13 +25,14 @@ Prior Dec 23 DO/SQLite quota incident fully mitigated:
 Live verification continues to confirm stability under current load. Production exception logs remain useful for post-mortem but are no longer blocking recovery. Previously reported 401s on Truth Ave / Arena / WS hubs have not recurred.
 
 ### Verification performed this run
-- Live endpoints: /health (200), /game-rules (200), lobby (Grand Lobby loads), Truth Ave (308→200)
-- Recent commits: aerospace v6.6 zero-GC aero moments (9a89173), Sky Run telemetry fix, new Misfits Theatre releases — all compatible with live uptime
+- Live endpoints: /health (200), /game-rules (200), lobby (Grand Lobby loads), Truth Ave (308→200), Killa City (308→200)
+- WS hubs: /world/ws, /truth-ave/ws, /arena/ws all 426 as expected
+- Recent commits: aerospace kernel fidelity improvements, monitor all-clear updates — all compatible with live uptime
 - No open site-monitor issues; scheduled monitor workflow continues
 - Updated this report only. All clear. No code changes required this run.
 
 ### Aerospace note
-v6.6 zero-GC deterministic aerodynamic moments & lift from alpha/beta advances physics fidelity while preserving short-run lockstep & edge-case robustness via zero defaults. No impact on game uptime or WS hubs.
+Recent zero-GC deterministic aerospace kernel advances (RK4 integration, attitude-aware external forces, CG shift with fuel burn, aerodynamic moments & lift) improve physics fidelity while preserving short-run lockstep & edge-case robustness via zero defaults. No impact on game uptime or WS hubs.
 
 ### Remaining
 Production Worker / Durable Object exception logs from the original Dec 23 window would complete the forensic post-mortem. Not required for ongoing recovery.
