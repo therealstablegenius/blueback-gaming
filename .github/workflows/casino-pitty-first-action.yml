@@ -1,0 +1,37 @@
+name: Pitty Pat legal first action on disposable room
+on:
+  pull_request:
+    paths: ['deploy/check-ten-room-matrix.py','.github/workflows/casino-pitty-first-action.yml']
+permissions:
+  contents: read
+jobs:
+  pitty:
+    if: github.head_ref == 'reserve/casino-current-browser-proof-20261229'
+    timeout-minutes: 12
+    runs-on: ubuntu-24.04
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: ${{ github.event.pull_request.head.sha }}
+          fetch-depth: 2
+          persist-credentials: false
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 24
+      - name: Require unchanged runtime relative to full failing baseline
+        run: |
+          git diff --exit-code 4610d49fae5415c5bd78874c96500d9b072a5d7d HEAD -- . ':!deploy/check-ten-room-matrix.py' ':!.github/workflows/casino-current-browser-proof.yml' ':!.github/workflows/casino-pitty-first-action.yml'
+          echo 'QA-only retry. Full baseline 52530566667 remains failed and is required separately for release.'
+      - run: npm install --no-audit --no-fund
+      - run: npm run build:casino
+      - run: python -m pip install playwright && python -m playwright install --with-deps chromium
+      - name: Matching rank and no-match decision followed by four real deals per viewport
+        env:
+          ROOM_MATRIX_PITTY_ONLY: '1'
+        run: python -u deploy/check-ten-room-matrix.py
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: pitty-legal-first-action-evidence
+          path: casino-ten-room-evidence/
+          retention-days: 10
