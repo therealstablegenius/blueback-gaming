@@ -32,6 +32,10 @@ def get(path):
         result.update(status=None,kind=type(exc).__name__,error=str(exc)[:180])
         print('PROBE',json.dumps(result),flush=True);return result,b''
 paths=['/health','/build.json','/verify-audio.html','/','/casino-floor/','/kc-3d','/the-don-saga/index.html','/the-don-saga/cuban-smoke/index.html','/the-don-saga/truth-after-cuba/index.html','/casino-floor/floor.js','/casino-audio.js','/voice/welcome.mp3','/voice/classic.mp3']
+# Every current lobby room link, intentionally GET-only: no JavaScript is
+# executed, no table is created and no game state is requested.
+room_paths=["/room?game=blackjack","/room?game=poker","/room?game=baccarat","/room?game=dominoes","/room?game=roulette","/room?game=tunk","/room?game=pitty-pat","/room?game=solitaire","/room?game=slots","/room?game=craps","/room?game=spades","/room?game=bid-whist","/room?game=holdem","/room?game=three-card","/room?game=pai-gow","/room?game=video-poker","/room?game=bingo","/room?game=trucker-bingo"]
+paths += room_paths + ['/room.js']
 records={p:[get(p)] for p in paths}
 failed=[p for p,v in records.items() if v[-1][0].get('status')!=200 or v[-1][0].get('kind')!='http-response']
 if failed:
@@ -85,8 +89,13 @@ page_valid={}
 for p in pages:
     r,d=records[p][-1]
     page_valid[p]=r.get('status')==200 and 'html' in r.get('content_type','').lower() and r.get('kind')=='http-response'
-summary={'requests':{p:[r for r,d in v] for p,v in records.items()},'manifest':manifest,'health_json':health_json,'html_pages':page_valid,'hash_checks':hash_checks,'hash_passed':sum(all(c[k] for k in ('hash_match','build_stamp','controls')) and c['status']==200 for c in hash_checks),'read_only':True,'release_ready':False}
-summary['release_ready']=health_json and all(page_valid.values()) and bool(hash_checks) and summary['hash_passed']==len(hash_checks) and manifest and 'error' not in manifest
+room_shells={}
+for p in room_paths:
+    r,d=records[p][-1]
+    room_shells[p]=r.get('status')==200 and r.get('kind')=='http-response' and 'html' in r.get('content_type','').lower() and all(marker in d for marker in (b'id="room-main"',b'id="solo-table"',b'src="/room.js"'))
+print('ROOM_SHELLS',json.dumps(room_shells),flush=True)
+summary={'room_shells':room_shells,'requests':{p:[r for r,d in v] for p,v in records.items()},'manifest':manifest,'health_json':health_json,'html_pages':page_valid,'hash_checks':hash_checks,'hash_passed':sum(all(c[k] for k in ('hash_match','build_stamp','controls')) and c['status']==200 for c in hash_checks),'read_only':True,'release_ready':False}
+summary['release_ready']=health_json and all(page_valid.values()) and all(room_shells.values()) and bool(hash_checks) and summary['hash_passed']==len(hash_checks) and manifest and 'error' not in manifest
 Path('casino-public-readonly-evidence').mkdir(exist_ok=True)
 Path('casino-public-readonly-evidence/report.json').write_text(json.dumps(summary,indent=2))
 print('PUBLIC_QA_SUMMARY',json.dumps({k:v for k,v in summary.items() if k!='requests'}))
