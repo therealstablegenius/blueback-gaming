@@ -51,19 +51,20 @@ test('public service catalog includes city, state and federal sources with uniqu
  const current=JSON.parse(readFileSync('docs/civic-map/sources/civic-home-repair-west-south-gis-20261229.json'));assert.equal(current.entries.length,7);assert.equal(current.held.length,5);
  const pacific=JSON.parse(readFileSync('docs/civic-map/sources/civic-district3-amenities-pacific-gis-20261229.json'));assert.equal(pacific.entries.length,6);assert.equal(pacific.held.length,4);
  const digital=JSON.parse(readFileSync('docs/civic-map/sources/civic-district3-digital-access-national-gis-20261229.json'));assert.equal(digital.entries.length,7);assert.equal(digital.held.length,2);
+ const career=JSON.parse(readFileSync('docs/civic-map/sources/civic-district3-careers-national-gis-20261229.json'));assert.equal(career.entries.length,4);assert.equal(career.held.length,3);
  const parks=new Set(prior.existing_park_metadata.map(r=>r.url));
  const expected=base.entries.map(r=>parks.has(r.url)?{...r,description:r.description+'; Council District 3 (publisher reference)'}:r)
-  .concat([...prior.entries,...water.entries,...gis.entries,...expansion.entries,...delta.entries,...library.entries,...newest.entries,...qualified.entries,...current.entries,...pacific.entries,...digital.entries].map(r=>({group:r.category,name:r.name,description:r.description,url:r.url})));
+  .concat([...prior.entries,...water.entries,...gis.entries,...expansion.entries,...delta.entries,...library.entries,...newest.entries,...qualified.entries,...current.entries,...pacific.entries,...digital.entries,...career.entries].map(r=>({group:r.category,name:r.name,description:r.description,url:r.url})));
  const ordered=rows=>[...rows].sort((a,b)=>a.url.localeCompare(b.url));
- assert.equal(RESOURCES.length,400);
+ assert.equal(RESOURCES.length,404);
  assert.deepEqual(ordered(RESOURCES),ordered(expected));
  assert.equal(new Set(RESOURCES.map(r=>r.url.toLowerCase().replace(/\/$/,''))).size,RESOURCES.length);
  for(const r of water.entries){assert.ok(r.publisher&&r.source_id&&r.review_date&&r.terms&&r.geographic_extent);assert.equal(r.geometry_ready,false);assert.equal(r.live_integrated,false);assert.equal(r.gameplay_verified,false);}
- const clearedHolds=new Set([...library.entries,...digital.entries].filter(r=>r.supersedes_hold?.ledger==='civic-i70-gis-reserve-20261228'&&r.publisher_http?.ok===true&&r.publisher_http?.status===200&&r.publisher_http?.url===r.url&&r.publisher_http?.sha256).map(r=>r.url));
- assert.equal(clearedHolds.size,3);
- for(const r of digital.entries.filter(r=>r.supersedes_hold))assert.ok(gis.held.some(h=>h.url===r.url)&&clearedHolds.has(r.url)&&r.terms_http.ok&&r.terms_http.status===200&&r.terms_http.sha256);
- for(const r of [...water.held,...gis.held,...delta.held,...library.held,...newest.held,...qualified.held,...current.held,...pacific.held,...digital.held])if(!clearedHolds.has(r.url))assert.ok(!RESOURCES.some(q=>q.url===r.url));
- for(const r of [...gis.entries,...expansion.entries,...delta.entries,...library.entries,...newest.entries,...qualified.entries,...current.entries,...pacific.entries,...digital.entries]){assert.ok(r.source_id&&r.terms&&r.review_date&&r.geographic_extent&&r.crs);assert.equal(r.imported_records,0);assert.equal(r.geometry_ready,false);assert.equal(r.live_integrated,false);assert.equal(r.gameplay_verified,false);}
+ const clearedHolds=new Set([...library.entries,...digital.entries,...career.entries].filter(r=>r.supersedes_hold?.ledger==='civic-i70-gis-reserve-20261228'&&r.publisher_http?.ok===true&&r.publisher_http?.status===200&&r.publisher_http?.url===r.url&&r.publisher_http?.sha256).map(r=>r.url));
+ assert.equal(clearedHolds.size,4);
+ for(const r of [...digital.entries,...career.entries].filter(r=>r.supersedes_hold))assert.ok(gis.held.some(h=>h.url===r.url)&&clearedHolds.has(r.url)&&r.terms_http.ok&&r.terms_http.status===200&&r.terms_http.sha256);
+ for(const r of [...water.held,...gis.held,...delta.held,...library.held,...newest.held,...qualified.held,...current.held,...pacific.held,...digital.held,...career.held])if(!clearedHolds.has(r.url))assert.ok(!RESOURCES.some(q=>q.url===r.url));
+ for(const r of [...gis.entries,...expansion.entries,...delta.entries,...library.entries,...newest.entries,...qualified.entries,...current.entries,...pacific.entries,...digital.entries,...career.entries]){assert.ok(r.source_id&&r.terms&&r.review_date&&r.geographic_extent&&r.crs);assert.equal(r.imported_records,0);assert.equal(r.geometry_ready,false);assert.equal(r.live_integrated,false);assert.equal(r.gameplay_verified,false);}
  assert.deepEqual([...new Set(RESOURCES.map(r=>r.group))],['City / regional','Missouri','Federal','State / regional GIS']);
  for(const href of ['https://clerk.kcmo.gov/Calendar.aspx','https://www.kcmo.gov/city-hall/housing','https://www.kcmo.gov/city-hall/departments/clinical-services','https://marc.org/data-and-maps','https://kclibrary.org/locations/bluford','https://ridekc.org/open-data/','https://dmh.mo.gov/housing','https://oembed-dss.mo.gov/dss-map','https://blackarchives.org/plan-a-visit/'])assert.ok(RESOURCES.some(r=>r.url===href));
  for(const r of RESOURCES){assert.equal(new URL(r.url).protocol,'https:');assert.ok(r.description&&r.name);}
@@ -736,7 +737,8 @@ test('library and Midwest reserve link provenance; no geometry or service assump
  const d=JSON.parse(readFileSync('docs/civic-map/sources/civic-library-midwest-gis-reserve-2026-12-29.json'));
  assert.equal(d.entries.length,6); assert.equal(d.total_candidate_links,370); assert.equal(d.new_map_stops,0);
  for(const r of d.entries){assert.equal(RESOURCES.filter(x=>x.url===r.url&&x.name===r.name).length,1);assert.ok(r.terms&&r.crs&&r.source_id&&r.geographic_extent);assert.equal(r.imported_records,0);assert.ok(!r.geometry_ready&&!r.gameplay_verified&&!r.live_integrated);assert.ok(!THIRD_TOUR.some(x=>x.source===r.url));}
- for(const r of d.held)assert.ok(!RESOURCES.some(x=>x.url===r.url));
+ const career=JSON.parse(readFileSync('docs/civic-map/sources/civic-district3-careers-national-gis-20261229.json'));
+ for(const r of d.held){const latest=career.entries.find(x=>x.url===r.url&&x.supersedes_hold?.additional_ledger==='civic-library-midwest-gis-reserve-2026-12-29'&&x.publisher_http.ok&&x.publisher_http.status===200&&x.terms_http.ok&&x.terms_http.status===200);assert.equal(RESOURCES.filter(x=>x.url===r.url).length,latest?1:0);}
 });
 
 

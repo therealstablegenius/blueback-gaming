@@ -84,9 +84,10 @@
       },
       "source_review": "Direct bounded publisher and terms/title GET run 52519895504; link-only, no content copied.",
       "supersedes_hold": {
-        "ledger": "civic-i70-gis-reserve-20261228; civic-library-midwest-gis-reserve-2026-12-29",
+        "ledger": "civic-i70-gis-reserve-20261228",
         "url": "https://kclibrary.org/community-resources",
-        "reason": "Exact prior held publisher URL now returns direct title-matched 200 with policy page 200; preserve historical holds."
+        "reason": "Exact prior held publisher URL now returns direct title-matched 200 with policy page 200; preserve historical holds.",
+        "additional_ledger": "civic-library-midwest-gis-reserve-2026-12-29"
       }
     },
     {
