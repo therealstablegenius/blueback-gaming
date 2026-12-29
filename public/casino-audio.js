@@ -222,6 +222,7 @@
  },true);
  window.addEventListener('storage',e=>{if(e.key===key)set(e.newValue==='on',false);if(e.key===voiceKey){voice=e.newValue==='on';if(!voice)stop();labels()}});
  window.addEventListener('pagehide',silence);
- window.addEventListener('pageshow',e=>{if(e.persisted)set(read(key,'on')==='on',false)});
+ // A restored document can miss storage events while it was cached.
+ window.addEventListener('pageshow',e=>{if(e.persisted){voice=read(voiceKey,voice?'on':'off')==='on';set(read(key,on?'on':'off')==='on',false)}});
  document.addEventListener('visibilitychange',()=>{if(document.hidden){stop();if(ctx?.state==='running')ctx.suspend().catch(()=>{})}else if(ctx&&on)unlock()});
 })();

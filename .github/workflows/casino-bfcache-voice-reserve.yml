@@ -1,0 +1,58 @@
+name: Casino BFCache voice preference reserve verification
+on:
+  pull_request:
+    paths:
+      - 'public/casino-audio.js'
+      - 'test-casino-bfcache-voice.mjs'
+      - 'deploy/check-casino-bfcache-voice.py'
+      - '.github/workflows/casino-bfcache-voice-reserve.yml'
+permissions:
+  contents: read
+jobs:
+  regression:
+    if: github.head_ref == 'reserve/casino-bfcache-voice-preference-20261229'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 35
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: ${{ github.event.pull_request.head.sha }}
+          persist-credentials: false
+          fetch-depth: 0
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 24
+      - run: npm install --no-audit --no-fund
+      - name: Reproduce original and verify corrected mixer
+        run: |
+          git show 958da5fbdb6e71c58cf9a2c241d584d047e04043:public/casino-audio.js > /tmp/before-casino-audio.js
+          if node test-casino-bfcache-voice.mjs /tmp/before-casino-audio.js >/tmp/before.log 2>&1; then cat /tmp/before.log; exit 1; fi
+          cat /tmp/before.log
+          grep -q '"hostMismatches":8,"recordingMismatches":4' /tmp/before.log
+          node --check public/casino-audio.js
+          node test-casino-bfcache-voice.mjs
+      - name: Sequential repository tests
+        if: success() || failure()
+        run: npm test
+      - name: Sequential release tests
+        if: success() || failure()
+        run: npm run test:release
+      - name: Sequential SaaS tests
+        if: success() || failure()
+        run: npm run test:saas
+      - name: Build disposable casino
+        if: success() || failure()
+        id: build
+        run: npm run build:casino
+      - name: Install Chromium
+        if: (success() || failure()) && steps.build.outcome == 'success'
+        id: browser
+        run: |
+          python -m pip install playwright
+          python -m playwright install --with-deps chromium
+      - name: Local restored preferences and actual browser decoding
+        if: (success() || failure()) && steps.browser.outcome == 'success'
+        run: python deploy/check-casino-bfcache-voice.py
+      - name: Full disposable audio diagnostic
+        if: (success() || failure()) && steps.browser.outcome == 'success'
+        run: python deploy/check-audio.py
