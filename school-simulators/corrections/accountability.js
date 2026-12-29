@@ -5,7 +5,7 @@ const $=id=>document.getElementById(id),canvas=$('view'),reduce=matchMedia('(pre
 const actions=['toReview','inspect','returnPacket','repair','sendSummary','ack','pause','resume','record'];
 const instruction='At intake, transfer the sealed fictional request. Review it independently. Return an incomplete packet, attach the missing marker, and review again. Send only the separate summary, then acknowledge receipt and record the outcome.';
 const xPos=C.MODEL.positions,buttons={},hits=[],stationPress=C.createStationPress();
-let renderer,scene,camera,observer,packet,summary,s=null,ready=false,dirty=true,last=0,acc=0,frame=0,active=!document.hidden;
+let renderer,scene,camera,observer,packet,summary,receipt,s=null,ready=false,dirty=true,last=0,acc=0,frame=0,active=!document.hidden;
 function label(g,title,x,y,z,w=1.74,h=.38){
  const c=document.createElement('canvas');c.width=512;c.height=112;const ctx=c.getContext('2d');
  ctx.fillStyle='#152d3b';ctx.fillRect(0,0,512,112);ctx.strokeStyle='#769daa';ctx.lineWidth=5;ctx.strokeRect(3,3,506,106);ctx.fillStyle='#e6f3f5';ctx.font='bold 39px system-ui';ctx.textAlign='center';ctx.textBaseline='middle';ctx.fillText(title,256,56,470);
@@ -36,7 +36,11 @@ function make(){
  const away=box(scene,.045,.55,.70,1.08,1.72,-.48,0x315263);away.material.roughness=.85;
  packet=model({model:'folder'});packet.scale.setScalar(.66);scene.add(packet);
  box(packet,1.18,.045,.77,0,.265,0,0x9b745a);const seal=box(packet,.25,.04,.19,.38,.31,.08,0x4e9d89);seal.userData.marker=true;
- summary=new THREE.Group();box(summary,.74,.07,.40,0,.045,0,0xe6e5d4);box(summary,.48,.025,.035,0,.09,-.09,0x4b827a);box(summary,.36,.025,.035,-.05,.09,.03,0x4b827a);scene.add(summary);scene.traverse(o=>{if(o.isMesh&&o.material.isMeshStandardMaterial){o.receiveShadow=true;o.castShadow=true}});
+ summary=new THREE.Group();box(summary,.74,.07,.40,0,.045,0,0xe6e5d4);box(summary,.48,.025,.035,0,.09,-.09,0x4b827a);box(summary,.36,.025,.035,-.05,.09,.03,0x4b827a);receipt=new THREE.Group();receipt.name='receipt-tab';receipt.position.set(.304,.08,-.10);
+ // The local hinge is at the lower rear edge. The .18 unit tab rests on
+ // the paper when pressed and stays clear of both printed strips.
+ box(receipt,.105,.024,.18,0,.012,.09,0xd88a26);
+ summary.add(receipt);scene.add(summary);scene.traverse(o=>{if(o.isMesh&&o.material.isMeshStandardMaterial){o.receiveShadow=true;o.castShadow=true}});
  observer=new ResizeObserver(()=>{dirty=true;draw()});observer.observe(canvas);
 }
 function stationAction(station){
@@ -53,7 +57,7 @@ function visuals(){
  if(!s)return;
  const x=C.position(s,'packet'),y=C.position(s,'summary');
  packet.position.set(x,1.45,-.22);packet.children.find(o=>o.userData.marker).visible=s.complete;
- summary.visible=y!==null;summary.position.set(y??0,1.47,.36);
+ receipt.rotation.x=C.receiptAngle(s);summary.visible=y!==null;summary.position.set(y??0,1.47,.36);
  for(const [st,key] of Object.entries(buttons)){const ok=!!stationAction(st);key.material.color.setHex(ok?0x4ca594:0x364651);key.material.emissive.setHex(ok?(stationPress.station===st?0x346454:0x12372b):0);}
  dirty=true;
 }
@@ -72,7 +76,7 @@ function run(a){
  stationPress.cancel();
  if(!ready||!s)return;
  if(!C.act(s,a)){$('feedback').textContent='That action is not available at this stage.';visuals();draw();return;}
- const messages={toReview:'Request moving to independent review.',inspect:s.review==='rejected'?'Incomplete marker detected. Return the sealed request and correct it.':'Verified. A separate summary has been created.',returnPacket:'Returning the request to intake.',repair:'Marker attached. Transfer the packet for a fresh review.',sendSummary:'Summary moving; sealed request stays at review.',ack:'Receipt acknowledged.',record:'Verified synthetic outcome ready to export.',pause:'Transfer paused.',resume:'Transfer resumed.'};
+ const messages={toReview:'Request moving to independent review.',inspect:s.review==='rejected'?'Incomplete marker detected. Return the sealed request and correct it.':'Verified. A separate summary has been created.',returnPacket:'Returning the request to intake.',repair:'Marker attached. Transfer the packet for a fresh review.',sendSummary:'Summary moving; sealed request stays at review.',ack:'Receipt acknowledged. The amber tab is folded down.',record:'Verified synthetic outcome ready to export.',pause:'Transfer paused.',resume:'Transfer resumed.'};
  $('feedback').textContent=messages[a];sync();visuals();draw();
 }
 function loop(t){
@@ -119,6 +123,19 @@ for(const type of ['pointercancel','lostpointercapture','pointerleave'])canvas.a
  const wasHeld=stationPress.station;stationPress.interrupt(e);if(wasHeld!==stationPress.station)refreshPress();
 });
 window.addEventListener('blur',cancelPress);
-canvas.addEventListener('webglcontextlost',e=>{e.preventDefault();fail()});
+canvas.addEventListener('webglcontextlost',e=>{
+ e.preventDefault();
+ if(s?.active&&!s.paused)C.act(s,'pause');
+ fail();
+});
+canvas.addEventListener('webglcontextrestored',()=>{
+ if(ready||!s||!renderer||!observer)return;
+ try{
+  last=acc=0;ready=true;observer.observe(canvas);visuals();draw();sync();
+  $('graphics').textContent='3D workspace ready';
+  $('feedback').textContent=s.paused?'Workspace restored. Resume the paused transfer.':'Workspace restored. Review the station indicators.';
+  frame=requestAnimationFrame(loop);
+ }catch{fail();}
+});
 document.addEventListener('visibilitychange',()=>{active=!document.hidden;last=0;acc=0;cancelPress();});
 try{make();ready=true;load();$('graphics').textContent='3D workspace ready';frame=requestAnimationFrame(loop)}catch{fail()}

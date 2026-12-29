@@ -1,6 +1,25 @@
 // Fictional classroom records only. Fixed 60 Hz kinematics in model units.
 export const MODEL=Object.freeze({dt:1/60,speed:1.1,span:2.2,ticksPerMove:120,positions:Object.freeze({intake:-2.2,review:0,response:2.2}),logLimit:64});
-function event(s,action){const item={tick:s.ticks,action};if(s.events.length<MODEL.logLimit)s.events.push(item);else s.dropped++}
+// Retain command/docking history. Pause and resume happen at the same
+// fixed tick, so a whole pair can be omitted without changing the replay.
+function event(s,action){
+ const log=s.events;
+ if(action==='pause'||action==='resume'){
+  if(log.length===MODEL.logLimit){s.dropped++;return;}
+ }else{
+  // A saturated prefix may end on pause with the matching resume omitted.
+  if(log.at(-1)?.action==='pause'){log.pop();s.dropped++;}
+  if(log.length===MODEL.logLimit){
+   const i=log.findLastIndex(e=>e.action==='pause');
+   if(i<0||log[i+1]?.action!=='resume'||log[i].tick!==log[i+1].tick)throw Error('Unexpected desk history');
+   log.splice(i,2);s.dropped+=2;
+  }
+ }
+ log.push({tick:s.ticks,action});
+}
+// The hinged receipt tab belongs to the summary, never to the sealed packet.
+// Its angle is a discrete visual indicator of a confirmed station action.
+export function receiptAngle(s){return s.acknowledged?0:-Math.PI/2;}
 export function create(scenario='missing'){
  if(!['complete','missing'].includes(scenario))throw Error('Invalid exercise');
  return {scenario,packet:'intake',summary:null,complete:scenario==='complete',review:'pending',repaired:false,acknowledged:false,recorded:false,active:null,paused:false,ticks:0,events:[],dropped:0};
