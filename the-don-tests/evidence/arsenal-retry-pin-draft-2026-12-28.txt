@@ -1,0 +1,65 @@
+THE DON — reserve loadout retry / editor draft continuity checkpoint
+December 28, 2026 (Kansas City)
+
+Parent: 037c5e8398ec63fa83c50a0b1e0b8bdedd7ec337 (the-don-arsenal).
+Read-only references: the-don-production 1c87fde006311308057cfebc6186f38cb372e8e6,
+main 26e9d8355c2e000f3901b760a326d3f97c985150.
+Production comparison before this change: 140 commits ahead, 42 behind.
+Draft review #266 is open, unmerged and targets the-don-production.
+Neither merge direction is authorized by this checkpoint.
+
+Observed defect: retrying a failed local loadout write rebuilt the open
+campaign plan and silently replaced the separately selected, uncommitted
+episode-pin candidate. A failed retry reset Whisper Bead to the current
+role default; a successful retry could instead reset it to a newly read
+pin from another tab.
+
+Fix: the explicit retry refreshes the plan and current comparison while
+preserving its open editor's valid draft, selected episode and compatibility
+filter. An unsaved candidate is not queued or persisted by retry, even if
+another tab changed the effective pin. Only the separate explicit Pin
+action commits it. Existing reset/role-switch, preview disposal, storage
+merge, focus and normal equip behaviors remain unchanged. No new state,
+geometry, textures, dependencies or game/character/dialogue changes.
+
+Executed exact-source V8 scoped regression:
+- Parent: 30 pass, 2 fail, 1 skipped. The two new event-handler cases failed
+  with actual selected candidate iris (failed retry) or mender (successful
+  retry), instead of the uncommitted whisper draft.
+- Candidate: 32 pass, 0 fail, 1 skipped. Both new cases retain the editor,
+  episode, compatibility filter and candidate; the correct effective item,
+  saved-state status and focus are refreshed. The success case preserves a
+  concurrent Don pin and unknown other-role default until an explicit Pin
+  action, and retains the companion episode pin. No retry writes on failure.
+- Regression files: arsenal.test.mjs, arsenal-navigation.test.mjs,
+  arsenal-compare.test.mjs, arsenal-episode-loadout.test.mjs (includes 360
+  utility/episode/role pin-launch combinations), arsenal-retry-save-ui.test.mjs.
+- Method: separately evaluate exact fetched ES modules with module import/
+  export syntax stripped and actual dependencies injected, lightweight
+  strict assertions, and the existing non-browser event-handler DOM fixture.
+  The model module is evaluated only for MODEL_IDS; no Three.js geometry
+  or rendering calls. URLSearchParams shim used only for initialization;
+  the fleet URL/role/episode group is skipped on both because native URL
+  is unavailable. This is V8 regression, not Node, Playwright or browser.
+- Runtime source delta +478 bytes (ASCII); test source delta +2,461 bytes.
+  Verified from actual registries: 58 catalog entries in 12 domains, 33
+  vehicle-operation entries, 20 selectable utilities, 2 standard issue,
+  3 inspection-only concepts, 58 declared inspectable, 9 campaign episodes.
+  No new assets or geometry measurements; no whole-game FPS claim.
+
+Main reuse review: the latest v6.3 aerospace core and headers of existing
+vehicle graphics, marine and road physics, terrain and shared controller
+adapter were read-only inspected. Do not transplant other-game physics,
+real terrain, ledger dependencies or shared systems into the fictional
+arcade branch. Keep the existing original asset/controls contract.
+
+Release guard: inspected all 6 feature and production workflow definitions
+(identical blob SHAs), plus all 24 main workflow triggers. None matches a
+push to the-don-arsenal as a production-deploy trigger; the production
+Worker is main-only and The Don release gate is the-don-release-only.
+No workflow dispatch, force push, main merge or deployment.
+
+Remaining gates: native Node, real browser desktop/touch/controller,
+WebGL/PBR/LOD and frame-time measurements, full nine-episode playthrough
+and coordinated realism integration. The local exec environment failed at
+connection handshake/reset; these checks were not executed this pass.

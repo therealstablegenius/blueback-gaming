@@ -71,7 +71,7 @@ export function createArsenalUI({select,description,catalogToggle,catalog,status
     loadout.retrySave();
     onClosePreview();comparisonOrigin=null;
     select.value=loadout.selection(role,episode);
-    describe();
+    describe(false,undefined,true);
     (retrySave.hidden?select:retrySave).focus();
   });
   scopeButton.addEventListener('click',()=>{
@@ -265,7 +265,7 @@ export function createArsenalUI({select,description,catalogToggle,catalog,status
     if(![...planInspections.values()].some(button=>button.getAttribute('aria-expanded')==='true'))return false;
     onClosePreview();return true;
   }
-  function renderPlan(){
+  function renderPlan(preservePinDraft=false){
     if(plan.hidden)return;
     // An explicit loadout mutation may replace the row that opened a model.
     // Close before detaching it so dismissal can never focus a stale opener.
@@ -313,7 +313,15 @@ export function createArsenalUI({select,description,catalogToggle,catalog,status
       row.append(edit);
       planList.append(row);
     }
-    if(!pinEditor.hidden)syncPinEditor();
+    if(!pinEditor.hidden){
+      const ep=editedChapter(),draft=pinChoice.value;
+      // Retrying previously committed edits is separate from the candidate
+      // still under review in the editor. Refresh the effective storage
+      // state and comparison without replacing that unsaved candidate.
+      if(preservePinDraft&&ep&&validUtility(draft)){
+        refreshPinChoices(ep,draft);reviewPin();
+      }else syncPinEditor();
+    }
   }
   function showPlan(open){
     plan.hidden=!open;planToggle.setAttribute('aria-expanded',String(open));
@@ -442,7 +450,7 @@ export function createArsenalUI({select,description,catalogToggle,catalog,status
     if(compareBody.hidden||comparePin.hidden||comparePin.disabled||loadout.hasOverride(role,episode)||!view?.candidate.compatible)return;
     equip(view.candidate.id,view.equipped.id,true);select.focus();
   });
-  function describe(resetComparison=false,comparisonCandidate){
+  function describe(resetComparison=false,comparisonCandidate,preservePinDraft=false){
     labelChoices(select,chapter());
     const item=itemFor(select.value);
     const pinned=loadout.hasOverride(role,episode),compatible=chapterFit(item).compatible;
@@ -466,7 +474,7 @@ export function createArsenalUI({select,description,catalogToggle,catalog,status
       compareButtons.get(id).disabled=equipped;
     }
     updateComparisonOptions(resetComparison,comparisonCandidate);
-    renderPlan();
+    renderPlan(preservePinDraft);
   }
   function equip(id,comparisonCandidate,episodeOnly=false){
     if(!validUtility(id))return;

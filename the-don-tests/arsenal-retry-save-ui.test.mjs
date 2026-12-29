@@ -60,3 +60,52 @@ test('briefing retry is visible only for unsaved edits and restores focus withou
   retry.fire('click');assert.equal(f.writes,1);
  }finally{if(prior===undefined)delete globalThis.document;else globalThis.document=prior}
 });
+
+// A pin candidate under review is not one of the explicit pending writes.
+// A retry is allowed to update the effective selection but not silently
+// replace that candidate, regardless of the persistence outcome.
+for(const succeeds of [false,true])test('retry '+(succeeds?'success':'failure')+' preserves the uncommitted episode-pin candidate and refreshed comparison',()=>{
+ const f=fixture(),prior=globalThis.document;
+ globalThis.document=f.doc;
+ try{
+  const ui=createArsenalUI({...f.controls,storage:f.storage,onMessage(){},onPreview(){},onClosePreview(){}});
+  ui.setRole('don',1);
+  const get=id=>f.root.querySelectorAll('#'+id)[0];
+  const {select}=f.controls;
+  f.deny(true);
+  select.value='iris';select.fire('change');
+  const retry=get('utility-retry-save');
+  get('utility-plan-toggle').fire('click');get('utility-plan-edit').fire('click');
+  const chapter=get('utility-pin-episode'),choice=get('utility-pin-choice'),filter=get('utility-pin-filter'),review=get('utility-pin-review'),save=get('utility-pin-save');
+  chapter.value='2';chapter.fire('change');
+  choice.value='whisper';choice.fire('change');filter.fire('click');
+  assert.match(filter.textContent,/Show all/);
+  assert.equal(ui.selection('don',2),'iris');
+  assert.equal(f.writes,0);
+  if(succeeds){
+   f.replace(JSON.stringify({don:'harbor',ally:'future-ally',episodeOverrides:{don:{2:'mender'},ally:{5:'float'}}}));
+   f.deny(false);
+  }
+  retry.fire('click');
+  assert.equal(get('utility-plan-editor').hidden,false);
+  assert.equal(chapter.value,'2');
+  assert.equal(choice.value,'whisper');
+  assert.match(filter.textContent,/Show all/);
+  assert.match(review.textContent,/Whisper Bead/);
+  assert.equal(save.disabled,false);
+  assert.equal(retry.hidden,succeeds);
+  assert.equal(f.doc.activeElement,succeeds?select:retry);
+  assert.equal(f.writes,succeeds?1:0);
+  if(succeeds){
+   assert.match(review.textContent,/Current: Mender Pod \(pinned\)/);
+   assert.deepEqual(f.saved,{don:'iris',ally:'future-ally',episodeOverrides:{don:{2:'mender'},ally:{5:'float'}}});
+   save.fire('click');
+   assert.equal(f.writes,2);
+   assert.equal(f.saved.episodeOverrides.don[2],'whisper');
+   assert.equal(f.saved.episodeOverrides.ally[5],'float');
+  }else{
+   assert.match(review.textContent,/Current: Iris Compass \(role default\)/);
+   assert.deepEqual(f.saved,{don:'harbor',ally:'mender'});
+  }
+ }finally{if(prior===undefined)delete globalThis.document;else globalThis.document=prior}
+});
