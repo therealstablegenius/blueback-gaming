@@ -3,6 +3,7 @@ on:
   pull_request:
     paths:
       - 'deploy/check-ten-room-matrix.py'
+      - 'deploy/check-casino-nonradio-reserve.py'
       - '.github/workflows/casino-ten-room-matrix-reserve.yml'
 permissions:
   contents: read
@@ -27,6 +28,9 @@ jobs:
         env:
           ROOM_MATRIX_HELD_ONLY: '1'
         run: python deploy/check-ten-room-matrix.py
+      - name: Existing welcome, machine switch, proof rejection and Studio controls independently of radio gate
+        if: success() || failure()
+        run: python deploy/check-casino-nonradio-reserve.py
       - uses: actions/upload-artifact@v4
         if: always()
         with:
