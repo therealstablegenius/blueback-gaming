@@ -1,7 +1,7 @@
 name: Casino ten-room and Studio paired controls reserve
 on:
   pull_request:
-    types: [opened, reopened, synchronize]
+    types: [opened, reopened]
     paths: ['.github/workflows/casino-paired-controls-0824.yml','docs/casino-paired-controls-0824.md']
 permissions:
   contents: read
