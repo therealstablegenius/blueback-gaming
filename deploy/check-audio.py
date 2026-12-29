@@ -3,7 +3,7 @@ import os
 import re
 from pathlib import Path
 import subprocess
-from playwright.sync_api import expect, sync_playwright
+from playwright.sync_api import TimeoutError as PlaywrightTimeoutError, expect, sync_playwright
 
 ROOT = Path(__file__).resolve().parents[1]
 SERVER = """
@@ -388,20 +388,54 @@ def check(browser, origin):
         for door in doors.all():
             door.tap(trial=True, timeout=4000)
         print(f"{width}x{height} · {doors.count()} hallway tap targets clear")
-    # Check against the requested viewport. Mobile auto-zoom can conceal overflow.
+    # Keep running the independent TV and walk checks after a lobby failure.
+    # Test fresh and resized viewports to separate layout from touch emulation.
+    lobby_errors = []
+
+    def check_lobby_targets(lobby, width, height, label):
+        right = lobby.locator(".club-nav a, .club-nav button").evaluate_all(
+            "els => Math.max(...els.map(el => el.getBoundingClientRect().right))"
+        )
+        if right > width + 1:
+            lobby_errors.append(f"{label} {width}x{height} header reaches {right:.1f}px")
+        selectors = ("#lobby-sound", "#lobby-host", "#signin",
+                     '.club-nav nav a[href="/mandingo-wave-radio"]')
+        for selector in selectors:
+            box = lobby.locator(selector)
+            try:
+                box.tap(trial=True, timeout=4000)
+                assert box.evaluate("(el, w) => el.getBoundingClientRect().right <= w + 1", width)
+            except (AssertionError, PlaywrightTimeoutError):
+                evidence = box.evaluate("""el => {
+                    const r = el.getBoundingClientRect();
+                    const point = document.elementFromPoint(r.x + r.width / 2, r.y + r.height / 2);
+                    return { rect: r.toJSON(), centerOwner: point?.closest('button,a')?.outerHTML.slice(0, 220),
+                             innerWidth, clientWidth: document.documentElement.clientWidth,
+                             scrollWidth: document.documentElement.scrollWidth, scrollX, scrollY,
+                             visualViewport: { width: visualViewport.width, height: visualViewport.height,
+                                               scale: visualViewport.scale },
+                             tablet: matchMedia('(max-width: 1100px)').matches };
+                }""")
+                lobby_errors.append(f"{label} {width}x{height} {selector}: {evidence}")
+        if not any(entry.startswith(f"{label} {width}x{height} ") for entry in lobby_errors):
+            print(f"{label} {width}x{height} · lobby audio and sign-in controls fit", flush=True)
+
     page.emulate_media(reduced_motion="reduce")
     page.goto(origin + "/")
     for width, height in [(320, 640), (821, 600), (844, 390), (960, 540), (1101, 768), (1180, 768), (1280, 800)]:
         page.set_viewport_size({"width": width, "height": height})
-        right = page.locator(".club-nav a, .club-nav button").evaluate_all(
-            "els => Math.max(...els.map(el => el.getBoundingClientRect().right))"
-        )
-        if right > width + 1:
-            raise RuntimeError(f"Lobby controls extend to {right:.1f}px at {width}px")
-        for selector in ("#lobby-sound", "#lobby-host", "#signin"):
-            page.locator(selector).tap(trial=True, timeout=4000)
-        page.locator('.club-nav nav a[href="/mandingo-wave-radio"]').tap(trial=True, timeout=4000)
-        print(f"{width}x{height} · lobby audio and sign-in controls fit")
+        check_lobby_targets(page, width, height, "resize")
+
+    tablet = browser.new_page(viewport={"width": 821, "height": 600}, has_touch=True,
+                              is_mobile=True, service_workers="block", reduced_motion="reduce")
+    try:
+        tablet.route("**/*", lambda r: r.continue_() if r.request.url.startswith(origin + "/") else r.abort())
+        tablet.goto(origin + "/")
+        check_lobby_targets(tablet, 821, 600, "fresh")
+    finally:
+        tablet.close()
+    for entry in lobby_errors:
+        print("Lobby hit target failure · " + entry, flush=True)
     # Exercise the rotation with a simulated end event. All provider requests are blocked.
     page.set_viewport_size({"width": 390, "height": 844})
     page.goto(origin + "/casino-floor/#/tv", wait_until="domcontentloaded")
@@ -488,6 +522,8 @@ def check(browser, origin):
     if page.get_attribute("#owSound", "aria-pressed") != "false" or page.evaluate("window.peak") > .0001:
         raise RuntimeError("3D audio still active after navigating back to the hallway")
     print("3D world · master mute, promo, sound restore and hallway exit")
+    if lobby_errors:
+        raise AssertionError(f"{len(lobby_errors)} lobby controls failed the touch hit test")
     print("PASS · Browser signal only. Check physical speakers separately.")
 
 
