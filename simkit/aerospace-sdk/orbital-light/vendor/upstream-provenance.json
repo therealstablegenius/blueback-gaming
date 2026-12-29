@@ -1,0 +1,17 @@
+{
+  "package": "astronomy-engine",
+  "version": "2.1.19",
+  "spdx": "MIT",
+  "commit": "61dc07020aaa6885d2c7f688a4d82beaf6edb9ef",
+  "tag": "v2.1.19",
+  "repository": "https://github.com/cosinekitty/astronomy",
+  "sourcePath": "source/js/astronomy.js",
+  "sourceBlob": "ab660622e4111e8229ae57356648ac7af6964959",
+  "licenseBlob": "9dd5faf8b0dad1d25ce768b8c0792c8185b0e7ae",
+  "packageBlob": "5c768b59d5c5f1b0fc183d747e10867efa0886bb",
+  "sourceSHA256": "729c0ce37cc1a8096034a689039a5f04585ee8184177c638e8c74dec4fa3185a",
+  "licenseSHA256": "690dd98cb13ba4db77c6327deea852a816892bb9debbad5943405c66972f8023",
+  "excerptSHA256": "48e664db137d461e4b07cccb216df071458ba81a7d2e6e6bdc56fa0ec9875a43",
+  "vendorSHA256": "0df5b9488163f73e9c7712f554a96a32c7086777fde52774c96ada0dad0534cd",
+  "imported": "Exact Obscuration function only; wrapper exports function; no dependencies."
+}

@@ -1,0 +1,38 @@
+name: Educational orbital light reserve evidence
+on:
+  pull_request:
+    paths:
+      - 'simkit/aerospace-sdk/orbital-light/**'
+      - '.github/workflows/realism-orbital-light.yml'
+permissions:
+  contents: read
+jobs:
+  paired:
+    if: github.head_ref == 'realism/aerospace-orbital-light-20261229-0747'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: ${{ github.event.pull_request.head.sha }}
+          persist-credentials: false
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '24'
+      - run: |
+          node --check simkit/aerospace-sdk/orbital-light/eclipse.mjs
+          node --check simkit/aerospace-sdk/orbital-light/fixture.mjs
+          node --check simkit/aerospace-sdk/orbital-light/browser.mjs
+          node --test simkit/aerospace-sdk/orbital-light/*.test.mjs
+      - run: npm ci --prefix engine/axiom --no-audit --no-fund
+      - run: engine/axiom/node_modules/.bin/playwright install --with-deps chromium
+      - name: Paired offline 3D lighting and controls
+        run: node simkit/aerospace-sdk/orbital-light/browser.mjs
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: orbital-light-paired
+          path: artifacts/orbit-light
+          if-no-files-found: warn
+      - name: Existing SimKit regression, no integration
+        run: node --test test-simkit.mjs
