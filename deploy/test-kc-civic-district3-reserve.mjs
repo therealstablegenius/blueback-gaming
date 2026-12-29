@@ -15,7 +15,10 @@ function run(read, assert) {
   const digitalUrls=new Set(digital.entries.map(r=>r.url));
   const currentLedger=JSON.parse(read('docs/civic-map/sources/civic-district3-careers-national-gis-20261229.json'));
   const currentUrls=new Set(currentLedger.entries.map(r=>r.url));
-  const expanded=Function(strip(source)+';return RESOURCES')();
+  const newestComplete=Function(strip(source)+';return RESOURCES')();
+  const south=JSON.parse(read('docs/civic-map/sources/civic-ivanhoe-south-dakota-20261229.json'));
+  const sdURLs=new Set(south.entries.map(q=>q.url));
+  const expanded=newestComplete.filter(x=>!sdURLs.has(x.url));
   const vt=JSON.parse(read('docs/civic-map/sources/civic-bluford-vermont-20261229.json'));
   const added=new Set(vt.entries.map(x=>x.url));
   const full=expanded.filter(x=>!added.has(x.url));
@@ -165,6 +168,17 @@ function run(read, assert) {
     assert.deepEqual(got.filter(x=>!added.has(x[0])),find(full,a));
   }
   assert.equal(new Set(vt.state_archive_listing_only.map(x=>x.state)).size,51);
-  return {total:expanded.length,blufordVermontLinks:added.size,districtResultsExpanded:51,schoolAndLibraryLinks:newSchoolURLs.size,districtMatchesWithBluford:49,newLinksThisPass:currentUrls.size,currentDistrictMatchesThisPass:actualDistrictMatches+1,digitalLinks:digitalUrls.size,digitalDistrictMatches:actualDistrictMatches,pacificLinks:pacificURLs.size,previousTotal:candidate.length,newLinks:newURLs.size,prior:allCurrent.length,qualifiedLinks:qualifiedUrls.size,currentDistrictMatches:46,latest:latest.length,newestLinks:newestURLs.size,latestDistrictMatches:45,extended:extended.length,libraryLinks:extraUrls.size,extendedDistrictMatches:45,final:final.length,deltaTitles:deltaUrls.size,finalDistrictMatches:44,complete:complete.length,expansionTitles:expansionUrls.size,resources:resources.length,gisTitles,gisControls,priorReserveLinks:urls.size,newWaterLinks:waterUrls.size,districtAliases:aliases.length,districtResults:first.length,parkMetadata:parks.size,titles,controls,waterTitles,waterControls};
+  assert.equal(newestComplete.length,425);
+  assert.equal(sdURLs.size,2);
+  assert.equal(new Set(newestComplete.map(x=>x.url.toLowerCase().replace(/\/$/,''))).size,425);
+  for(const r of south.entries){
+    assert(r.publisher_http.ok&&r.terms_http.ok&&r.publisher_http.status===200&&r.terms_http.status===200);
+    assert.equal(r.imported_records,0);assert(!r.geometry_ready&&!r.live_integrated&&!r.gameplay_verified);
+    assert.deepEqual(find(newestComplete,r.name).filter(y=>y[0]===r.url),[[r.url,'_blank','noopener noreferrer']]);
+  }
+  for(const r of south.held) assert(!newestComplete.some(x=>x.url===r.url));
+  for(const q of [...expanded.map(r=>r.name),'','GIS',...aliases]) assert.deepEqual(find(newestComplete,q).filter(x=>!sdURLs.has(x[0])),find(expanded,q),'prior directory changed '+q);
+  for(const q of aliases) assert.equal(find(newestComplete,q).length,51);
+  return {total:newestComplete.length,southDakotaLinks:sdURLs.size,blufordVermontLinks:added.size,districtResultsExpanded:51,schoolAndLibraryLinks:newSchoolURLs.size,districtMatchesWithBluford:49,newLinksThisPass:currentUrls.size,currentDistrictMatchesThisPass:actualDistrictMatches+1,digitalLinks:digitalUrls.size,digitalDistrictMatches:actualDistrictMatches,pacificLinks:pacificURLs.size,previousTotal:candidate.length,newLinks:newURLs.size,prior:allCurrent.length,qualifiedLinks:qualifiedUrls.size,currentDistrictMatches:46,latest:latest.length,newestLinks:newestURLs.size,latestDistrictMatches:45,extended:extended.length,libraryLinks:extraUrls.size,extendedDistrictMatches:45,final:final.length,deltaTitles:deltaUrls.size,finalDistrictMatches:44,complete:complete.length,expansionTitles:expansionUrls.size,resources:resources.length,gisTitles,gisControls,priorReserveLinks:urls.size,newWaterLinks:waterUrls.size,districtAliases:aliases.length,districtResults:first.length,parkMetadata:parks.size,titles,controls,waterTitles,waterControls};
 }
 console.log(JSON.stringify(run(path=>readFileSync(path,'utf8'),assert),null,2));

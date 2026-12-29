@@ -1,0 +1,26 @@
+name: Civic Ivanhoe and South Dakota reserve qualification
+on:
+  pull_request:
+    paths:
+      - 'docs/civic-map/sources/civic-ivanhoe-south-dakota-20261229.json'
+      - 'deploy/check-civic-ivanhoe-south-dakota-20261229.py'
+      - '.github/workflows/civic-ivanhoe-south-dakota-20261229-reserve.yml'
+      - 'axiom0-casino/floor/kc-civic-data.js'
+permissions:
+  contents: read
+jobs:
+  sources:
+    if: github.head_ref == 'reserve/civic-ivanhoe-south-dakota-20261229'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: ${{ github.event.pull_request.head.sha }}
+          persist-credentials: false
+      - run: python deploy/check-civic-ivanhoe-south-dakota-20261229.py
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: civic-ivanhoe-south-dakota-20261229-evidence
+          path: civic-ivanhoe-south-dakota-20261229-evidence
