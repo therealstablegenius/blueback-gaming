@@ -29,8 +29,10 @@ for(const [idKey,,button] of comparisonControls)button.onclick=()=>{
 function updateComparisonInspection(view){
  // If the active comparison changes, release the model before an opener is
  // hidden or relabelled. Unchanged sort/record refreshes preserve the pose.
- const changed=comparisonControls.some(([idKey])=>comparisonView?.[idKey]!==view?.[idKey]);
- if(changed&&comparisonControls.some(([, ,button])=>button.getAttribute('aria-expanded')==='true'))inspection.close();
+ // Only invalidate the open model when its own comparison slot changes.
+ // A pinned reference remains valid while the other craft is filtered out,
+ // replaced or restored; retain its pose, detail and existing GL context.
+ if(comparisonControls.some(([idKey,,button])=>button.getAttribute('aria-expanded')==='true'&&comparisonView?.[idKey]!==view?.[idKey]))inspection.close();
  comparisonView=view;
  for(const [idKey,nameKey,button] of comparisonControls){
   const available=Boolean(view?.[idKey]);
@@ -80,7 +82,10 @@ $('fleet-unpin').onclick=()=>{
  referenceCraft=null;updateComparison();
  (selectionAvailable?$('fleet-pin'):$('fleet-search')).focus();
 };
-function select(id,record=hangarProfile()){if(state||!visibleCraftIds.has(id))return;if(chosen!==id)inspection.close();chosen=id;const c=fleetFor(id);$('selected-name').textContent=c.name;$('selected-type').textContent=c.kind.toUpperCase()+' · '+c.station.toUpperCase();$('selected-info').textContent=(reliefInfo(c.id)?reliefInfo(c.id)[1]+' Activate the auxiliary near a checkpoint and clear the ring to earn a support completion.':null)??(c.kind==='land'?'Explore the episode cave operations center with fictional rapid pulse effects.':c.kind==='sub'?'Underwater survey, depth control, systems reserve and virtual sonar pulse.':c.kind==='surface'?'Coastal hover course and rescue beacon.':'Pilot a fictional aircraft in formation with your AI partner.');const details=fleetSelection(c,record.profile,record.persistent);$('selected-stats').textContent=details.stats;$('selected-record').textContent=details.record;for(const b of $('fleet').querySelectorAll('button'))b.setAttribute('aria-pressed',String(b.dataset.craft===id));updateComparison(record)}
+// An ordinary selection inspection follows the selected fleet entry. A
+// comparison inspection is validated independently by its own opener and ID.
+function closeSelectionInspection(){if($('inspect-vehicle').getAttribute('aria-expanded')==='true')inspection.close()}
+function select(id,record=hangarProfile()){if(state||!visibleCraftIds.has(id))return;if(chosen!==id)closeSelectionInspection();chosen=id;const c=fleetFor(id);$('selected-name').textContent=c.name;$('selected-type').textContent=c.kind.toUpperCase()+' · '+c.station.toUpperCase();$('selected-info').textContent=(reliefInfo(c.id)?reliefInfo(c.id)[1]+' Activate the auxiliary near a checkpoint and clear the ring to earn a support completion.':null)??(c.kind==='land'?'Explore the episode cave operations center with fictional rapid pulse effects.':c.kind==='sub'?'Underwater survey, depth control, systems reserve and virtual sonar pulse.':c.kind==='surface'?'Coastal hover course and rescue beacon.':'Pilot a fictional aircraft in formation with your AI partner.');const details=fleetSelection(c,record.profile,record.persistent);$('selected-stats').textContent=details.stats;$('selected-record').textContent=details.record;for(const b of $('fleet').querySelectorAll('button'))b.setAttribute('aria-pressed',String(b.dataset.craft===id));updateComparison(record)}
 function list(){renderHangar(hangarProfile())}
 function renderHangar(record,retried=false){
  displayedRecordKey=recordKey(record);
@@ -93,12 +98,11 @@ function renderHangar(record,retried=false){
  $('fleet-reset-filters').disabled=category===(embedded?'land':'all')&&!query&&progress.value==='all';
  visibleCraftIds=new Set(crafts.map(c=>c.id));
  selectionAvailable=visibleCraftIds.size>0;
- if(!selectionAvailable){
-  // An explicitly inspected pinned reference remains meaningful even when
-  // no craft match. The comparison updater closes it if its context changes.
-  if($('inspect-reference').getAttribute('aria-expanded')!=='true')inspection.close();
- }
- else if(!crafts.some(c=>c.id===chosen)){inspection.close();chosen=crafts[0].id;}
+ if(!selectionAvailable)closeSelectionInspection();
+ else if(!crafts.some(c=>c.id===chosen)){closeSelectionInspection();chosen=crafts[0].id;}
+ // The comparison updater invalidates only its own missing/changed opener.
+ // In particular, a pinned reference can survive both empty and nonempty
+ // result transitions without destroying its independently selected model.
  renderFleetList($('fleet'),crafts,chosen,id=>select(id),record.profile);
  $('fleet-count').textContent=crafts.length+' craft';
  const notice=$('fleet-record-source');

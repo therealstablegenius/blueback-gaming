@@ -80,13 +80,25 @@ function fixture(role,chapter=9,craft="deepwatch",{embedded=false,autoStart=true
  const emit=(type,event={})=>{for(const fn of listeners.get(type)??[])fn(event)};
  const exits=[];win.parent=embedded?{postMessage:(message,origin)=>exits.push({message,origin})}:win;
  $('campaign-return').onclick=()=>exits.push({route:'standalone'});
- $('vehicle-preview-close').onclick=()=>{$('vehicle-inspection').hidden=true;$('inspect-vehicle').focus()};
+ // Track the same opener contract as the actual static PBR inspector. The
+ // fake graphics sink records lifecycle only; it does not render any model.
+ let previewOpener=null,previewOpens=0,previewCloses=0;
+ const panel=$('vehicle-inspection');
+ const preview={show(id,trigger){
+  if(previewOpener)previewOpener.setAttribute('aria-expanded','false');
+  previewOpener=trigger;trigger.setAttribute('aria-expanded','true');
+  panel.hidden=false;panel.dataset.modelId=id;previewOpens++;$('vehicle-preview-title').focus();
+ },close(){
+  if(previewOpener){previewOpener.setAttribute('aria-expanded','false');previewOpener=null;previewCloses++;}
+  panel.hidden=true;delete panel.dataset.modelId;
+ }};
+ $('vehicle-preview-close').onclick=()=>{const opener=previewOpener;preview.close();if(opener&&!opener.disabled&&!opener.hidden)opener.focus()};
  let now=0,callback,pads=virtualPad(),raf=fn=>{callback=fn;return 1},draws=0,graphicsReady=true;
  const renderer=class {canRender(){return graphicsReady}setup(){}render(){draws++}close(){}telemetry(){return {}}};
  // This test-only wrapper binds the real imported logic and runs the exact
  // mobility.js top-level code with a fake DOM instead of a browser.
  const bindings={...core,MobilityInput,MobilityMotion,menuDirection,suspendMobilityForGraphics,createMobilityRecords,browseFleet,FLEET_PROGRESS_LABELS,fleetSelection,renderFleetList,fleetComparison,renderFleetComparison,
-  GARDEN_KEY,MobilityRenderer:renderer,createAssetPreview:()=>({show(){$('vehicle-inspection').hidden=false;$('vehicle-preview-title').focus()},close(){$('vehicle-inspection').hidden=true}}),
+  GARDEN_KEY,MobilityRenderer:renderer,createAssetPreview:()=>preview,
   document:doc,window:win,localStorage:storage,location:{origin:'https://example.test',search:'?vehicle='+craft+'&episode='+chapter+'&role='+role+(embedded?'&embedded=1':'')},
   navigator:{getGamepads:()=>pads},performance:{now:()=>now},requestAnimationFrame:raf,cancelAnimationFrame(){}};
  const source=readFileSync(new URL('../public/the-don/mobility.js',import.meta.url),'utf8').replace(/^import .*$/gm,'');
@@ -95,7 +107,7 @@ function fixture(role,chapter=9,craft="deepwatch",{embedded=false,autoStart=true
  const set=(buttons=[],axes=[0,0])=>{pads=virtualPad(buttons,axes)};
  const snap=()=>win.TheDonMobility.snapshot();
  if(autoStart){$('start').click();tick(2);assert.equal(snap().status,'playing');assert.equal(snap().role,role);assert.equal(snap().episode,chapter);assert.equal(snap().id,craft)}
- return {$,tick,set,snap,exits,emit,storage,draws:()=>draws,graphics:ready=>{graphicsReady=ready},disconnect:()=>{pads=[]},setPads:next=>{pads=next}};
+ return {$,tick,set,snap,exits,emit,storage,previewCounts:()=>[previewOpens,previewCloses],draws:()=>draws,graphics:ready=>{graphicsReady=ready},disconnect:()=>{pads=[]},setPads:next=>{pads=next}};
 }
 const controls=s=>[s.player.x,s.player.y,s.throttle,s.auxUses];
 test('real vehicle event loop requires neutral after pause-button and controller-menu resume, without blocking normal fresh controls',()=>{
@@ -542,6 +554,53 @@ test('vehicle controller resumes beside mixed-input fleet search or inspection h
   title.focus();tap(1,0,13);assert.equal($('vehicle-inspection').hidden,true);
   assert.equal(active(),$('inspect-vehicle'));assert.equal(f.snap(),null);assert.deepEqual(f.exits,[]);
   assert.equal($('episode').value,String(chapter));assert.equal($('role').value,role);
+  contexts++;
+ }
+ assert.equal(contexts,36);
+});
+
+test('pinned vehicle inspection survives independent selection changes and closes only when its own source changes',()=>{
+ let contexts=0;
+ for(const role of ['don','ally'])for(let chapter=1;chapter<=9;chapter++)for(const embedded of [false,true]){
+  const reference=embedded?'dustkart':'zephyr',other=embedded?'shieldkart':'cairn';
+  let raw=JSON.stringify({courses:{[reference]:5,[other]:0}}),writes=0;
+  const storage={getItem:k=>k===GARDEN_KEY?raw:null,setItem:()=>writes++};
+  const f=fixture(role,chapter,reference,{embedded,autoStart:false,recordStorage:storage}),$=f.$;
+  const panel=$('vehicle-inspection'),title=$('vehicle-preview-title'),doc=panel.ownerDocument;
+  const refButton=$('inspect-reference'),candidateButton=$('inspect-comparison-selection'),ordinary=$('inspect-vehicle');
+  const choose=id=>$('fleet').children.find(e=>e.dataset.craft===id).click();
+  const progress=value=>{$('fleet-progress').value=value;$('categories').children[0].click()};
+  const refresh=(a,b)=>{raw=JSON.stringify({courses:{[reference]:a,[other]:b}});f.emit('storage',{key:GARDEN_KEY,storageArea:storage})};
+  const selected=()=>$('fleet').children.find(e=>e.getAttribute('aria-pressed')==='true')?.dataset.craft;
+  const isReferenceOpen=()=>{assert.equal(panel.hidden,false);assert.equal(panel.dataset.modelId,reference);assert.equal(refButton.getAttribute('aria-expanded'),'true');assert.deepEqual(f.previewCounts(),[1,0]);};
+  $('fleet-pin').click();refButton.click();isReferenceOpen();
+  // Explicit selection and a filter cannot retire an independent reference.
+  choose(other);assert.equal(selected(),other);isReferenceOpen();
+  progress('rings');assert.equal(selected(),other);isReferenceOpen();
+  title.focus();
+  // A record changes the selected craft, then removes all results, then
+  // restores a different comparison target. The pinned preview stays live.
+  refresh(0,5);assert.equal(selected(),reference);isReferenceOpen();assert.equal(doc.activeElement,title);
+  refresh(5,5);assert.equal(selected(),undefined);assert.equal($('start').disabled,true);isReferenceOpen();assert.equal(doc.activeElement,title);
+  refresh(5,2);assert.equal(selected(),other);isReferenceOpen();assert.equal(doc.activeElement,title);
+  assert.equal(candidateButton.getAttribute('aria-label'),'Inspect 3D model: '+core.fleetFor(other).name);
+  $('fleet-unpin').click();assert.equal(panel.hidden,true);assert.deepEqual(f.previewCounts(),[1,1]);
+  assert.equal(refButton.getAttribute('aria-expanded'),'false');
+  // The ordinary inspector and comparison candidate really do follow the
+  // selected craft. No stale model can remain after an authoritative update.
+  ordinary.click();assert.equal(panel.dataset.modelId,other);
+  refresh(0,5);assert.equal(selected(),reference);assert.equal(panel.hidden,true);
+  assert.deepEqual(f.previewCounts(),[2,2]);assert.equal(doc.activeElement,$('fleet-progress'));
+  $('fleet-pin').click();progress('all');choose(other);candidateButton.click();
+  assert.equal(panel.dataset.modelId,other);assert.equal(candidateButton.getAttribute('aria-expanded'),'true');
+  progress('rings');assert.equal(selected(),reference);assert.equal(panel.hidden,true);
+  assert.equal(candidateButton.getAttribute('aria-expanded'),'false');assert.deepEqual(f.previewCounts(),[3,3]);
+  // A changed reference itself must still dispose its old inspection.
+  refButton.click();progress('all');choose(other);$('fleet-pin').click();
+  assert.equal(panel.hidden,true);assert.equal(refButton.getAttribute('aria-expanded'),'false');
+  assert.deepEqual(f.previewCounts(),[4,4]);
+  assert.equal($('role').value,role);assert.equal($('episode').value,String(chapter));
+  assert.equal(f.snap(),null);assert.equal(writes,0);assert.equal(f.draws(),0);
   contexts++;
  }
  assert.equal(contexts,36);
