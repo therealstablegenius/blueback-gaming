@@ -1,0 +1,71 @@
+{
+  "schemaVersion": 1,
+  "title": "What the Mind Cannot — Let the Hands Do It",
+  "slug": "what-the-mind-cannot",
+  "description": "Original Howard Rice Media / Blueback Gaming psychological action thriller. Explore a fictionalized Kansas City, repair a collapsing city, and confront the Reckoning across 13 story sequences. Standalone HTML5 vertical slice.",
+  "studio": "Blueback Gaming",
+  "creativeCredit": "Howard Rice Media",
+  "campaignSequences": 13,
+  "setting": "Fictionalized environments inspired by Kansas City, Missouri",
+  "genre": [
+    "psychological action thriller",
+    "adventure",
+    "puzzle"
+  ],
+  "platforms": [
+    "HTML5 browser prototype"
+  ],
+  "engine": "HTML5 Canvas + JavaScript",
+  "language": "JavaScript",
+  "releaseStage": "tested standalone browser-preview candidate",
+  "productionDeployment": "not live; GitHub Pages publishing source not configured at validation",
+  "contentNotice": "Psychological horror, fictional non-human confrontations.",
+  "topics": [
+    "blueback-gaming",
+    "howard-rice-media",
+    "html5-game",
+    "canvas",
+    "psychological-thriller",
+    "action-adventure",
+    "kansas-city",
+    "accessibility",
+    "original-game"
+  ],
+  "features": [
+    "13 mission transitions",
+    "keyboard, pointer and touch controls",
+    "subtitles",
+    "optional browser speech",
+    "procedural sound effects",
+    "pause, checkpoint and reset"
+  ],
+  "verification": {
+    "recorded": "Node smoke test passed on all 13 campaign transitions and reset; Chromium confirmed canvas startup, movement key input, pause/resume, sound toggle, and reset.",
+    "workflowRun": "https://github.com/therealstablegenius/what-the-mind-cannot/actions/runs/52460857631",
+    "outstanding": [
+      "manual full campaign playthrough",
+      "physical-device audio and accessibility testing",
+      "production visual and map integration",
+      "cinematic audio assets and distinct voice recordings"
+    ]
+  },
+  "source": {
+    "repository": "therealstablegenius/blueback-gaming",
+    "ref": "reserve/what-the-mind-cannot-20261228",
+    "originalPath": "apps/what-the-mind-cannot/",
+    "files": [
+      {
+        "path": "README.md",
+        "blobSha": "9c1ef53f809575b96ae1eff6b035b38282acdee5"
+      },
+      {
+        "path": "index.html",
+        "blobSha": "e62e2ce6fe3c38856534535d91d163bce25ad85a"
+      },
+      {
+        "path": "smoke.test.mjs",
+        "blobSha": "83b3480cc9b534e03b18cbecd1c1a3d8be705217"
+      }
+    ]
+  }
+}
