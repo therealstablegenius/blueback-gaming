@@ -1,11 +1,13 @@
 import * as THREE from './three.module.js';
 import {box,model,environment} from './practice3d-models.js';
 import * as C from './workshop-core.js';
+import {stationPress} from './workshop-press.js';
 const $=id=>document.getElementById(id),canvas=$('view'),reduce=matchMedia('(prefers-reduced-motion: reduce)');
 const ids=['A','B','C','bay0','bay1','repair','pause','resume'];
 const instructions='Select A or B and dispatch to an available bay. Wait for the shared carriage before dispatching another pallet. Install the reserved cartridge when a bay fails. C can start only when A and B have been delivered.';
 let s=C.create(),renderer,scene,camera,ready=false,dirty=true,last=0,acc=0,frame=0,visible=!document.hidden;
 const pallets={},keys={},hits=[],lights=[],tools=[],displays=[];
+const press=stationPress(),ray=new THREE.Raycaster(),ndc=new THREE.Vector2();
 const base=C.QUARANTINE,reserve=C.RESERVE;
 let bridge,trolley,cable,hook,hookLamp;
 function textPlate(g,title,x,y,z,w=1,h=.28){
@@ -88,15 +90,46 @@ function sync(){const count=Object.values(s.jobs).filter(j=>j.phase==='done').le
  const prompt=C.finished(s)?'All three pallets delivered. Export the verified fictional run.':s.paused?'Simulation paused.':s.bays.some(b=>b.phase==='fault')?'Equipment fault: wait for carriage, then install reserve.':s.selected?'Pallet '+s.selected+' selected. Dispatch to an available bay.':C.eligible(s,'C')?'Dependencies complete. Select pallet C.':'Select A or B. C requires both deliveries.';
  if($('feedback').textContent!==prompt)$('feedback').textContent=prompt;
  for(const id of ids)$(id).disabled=!ready||!allowed(id);$('export').disabled=!ready||!C.finished(s);$('reset').disabled=!ready;$('scenario').disabled=!ready;}
-function perform(id){if(!ready||!allowed(id))return;let ok=false;if(['A','B','C'].includes(id))ok=C.select(s,id);else if(id.startsWith('bay'))ok=C.dispatch(s,Number(id.at(-1)));else if(id==='repair')ok=C.recover(s);else if(id==='pause')ok=C.pause(s);else if(id==='resume')ok=C.resume(s);if(ok){visuals();sync();draw()}}
+function perform(id){clearPress();if(!ready||!allowed(id))return;let ok=false;if(['A','B','C'].includes(id))ok=C.select(s,id);else if(id.startsWith('bay'))ok=C.dispatch(s,Number(id.at(-1)));else if(id==='repair')ok=C.recover(s);else if(id==='pause')ok=C.pause(s);else if(id==='resume')ok=C.resume(s);if(ok){visuals();sync();draw()}}
 function loop(t){frame=0;if(!ready||!visible)return;if(!last)last=t;acc=Math.min(acc+Math.max(0,t-last),100);last=t;let moved=false,phase=s.transfer?.kind;
  for(let n=0;acc>=1000/60&&n<6;n++){acc-=1000/60;moved=C.tick(s)||moved}
  if(moved){sync();if(!reduce.matches||phase!==s.transfer?.kind||!s.transfer){visuals();draw()}}
  frame=requestAnimationFrame(loop)}
-function fail(){ready=false;cancelAnimationFrame(frame);frame=0;$('graphics').textContent='3D unavailable — exercise disabled. Reload to recover.';sync()}
-for(const id of ids)$(id).addEventListener('click',()=>perform(id));$('reset').addEventListener('click',()=>{if(!ready)return;s=C.create($('scenario').value==='fault');acc=0;visuals();sync();draw()});
+function fail(){clearPress();ready=false;cancelAnimationFrame(frame);frame=0;$('graphics').textContent='3D unavailable — exercise disabled. Reload to recover.';sync()}
+for(const id of ids)$(id).addEventListener('click',()=>perform(id));$('reset').addEventListener('click',()=>{if(!ready)return;clearPress();s=C.create($('scenario').value==='fault');acc=0;visuals();sync();draw()});
 $('export').addEventListener('click',()=>{if(!ready)return;const result=C.outcome(s);if(!result)return;const url=URL.createObjectURL(new Blob([JSON.stringify(result,null,2)],{type:'application/json'}));const a=document.createElement('a');a.href=url;a.download='blueback-fictional-workshop.json';a.click();setTimeout(()=>URL.revokeObjectURL(url),1000)});
 $('narrate').addEventListener('click',()=>{if('speechSynthesis'in window){speechSynthesis.cancel();speechSynthesis.speak(new SpeechSynthesisUtterance(instructions))}else $('feedback').textContent=instructions;});
-canvas.addEventListener('pointerup',e=>{if(!ready)return;const r=canvas.getBoundingClientRect(),ray=new THREE.Raycaster();ray.setFromCamera(new THREE.Vector2(2*(e.clientX-r.left)/r.width-1,1-2*(e.clientY-r.top)/r.height),camera);const h=ray.intersectObjects(hits,false)[0];if(h)perform(h.object.userData.action)});
-canvas.addEventListener('webglcontextlost',e=>{e.preventDefault();fail()});document.addEventListener('visibilitychange',()=>{visible=!document.hidden;if(!visible){cancelAnimationFrame(frame);frame=0;last=0;acc=0}else if(ready&&!frame){last=0;frame=requestAnimationFrame(loop)}});window.addEventListener('pagehide',()=>{cancelAnimationFrame(frame);if('speechSynthesis'in window)speechSynthesis.cancel()});
+function pick(e){
+ if(!ready||!visible)return null;
+ const r=canvas.getBoundingClientRect(),x=e.clientX-r.left,y=e.clientY-r.top;
+ if(!r.width||!r.height||x<0||y<0||x>r.width||y>r.height)return null;
+ ndc.set(2*x/r.width-1,1-2*y/r.height);ray.setFromCamera(ndc,camera);
+ return ray.intersectObjects(hits,false)[0]?.object??null;
+}
+function intent(mesh){
+ const id=mesh?.userData.action;
+ if(!id||!allowed(id))return null;
+ // A held bay button must never dispatch a newly selected pallet. Likewise
+ // repair is bound to the failed bay, not a later replacement fault.
+ if(id.startsWith('bay'))return id+':'+s.selected;
+ if(id==='repair')return id+':'+s.bays.findIndex(b=>b.phase==='fault');
+ return id;
+}
+function releaseCapture(id){if(id!==null&&canvas.hasPointerCapture?.(id))try{canvas.releasePointerCapture(id)}catch{}}
+function clearPress(id){const owner=press.owner;if(press.cancel(id))releaseCapture(owner)}
+canvas.addEventListener('pointerdown',e=>{
+ if(press.owner!==null||!e.isPrimary||e.button!==0)return;
+ const mesh=pick(e);if(!press.down(e,mesh,intent(mesh)))return;
+ try{canvas.setPointerCapture(e.pointerId)}catch{clearPress(e.pointerId)}
+});
+canvas.addEventListener('pointermove',e=>{if(press.move(e))releaseCapture(e.pointerId)});
+canvas.addEventListener('pointerup',e=>{
+ if(e.pointerId!==press.owner)return;
+ const mesh=pick(e),action=press.up(e,mesh,intent(mesh));releaseCapture(e.pointerId);
+ if(action)perform(action.userData.action);
+});
+canvas.addEventListener('pointercancel',e=>clearPress(e.pointerId));
+canvas.addEventListener('lostpointercapture',e=>clearPress(e.pointerId));
+window.addEventListener('blur',()=>clearPress());
+canvas.addEventListener('webglcontextlost',e=>{e.preventDefault();fail()});document.addEventListener('visibilitychange',()=>{visible=!document.hidden;if(!visible){clearPress();cancelAnimationFrame(frame);frame=0;last=0;acc=0}else if(ready&&!frame){last=0;frame=requestAnimationFrame(loop)}});window.addEventListener('pagehide',()=>{clearPress();cancelAnimationFrame(frame);if('speechSynthesis'in window)speechSynthesis.cancel()});
 try{make();ready=true;$('graphics').textContent='3D workspace ready';visuals();sync();draw();frame=requestAnimationFrame(loop)}catch(e){console.warn(e.message);fail()}
