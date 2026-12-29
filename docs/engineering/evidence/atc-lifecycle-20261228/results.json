@@ -1,0 +1,205 @@
+{
+  "schema": "blueback-atc-lifecycle-evidence-v1",
+  "localTime": "2026-12-28T18:50:00-06:00",
+  "main": "8d458c7e3d1f57eb7161152016daa184ecbc1c3d",
+  "school": "194eb8022aa24a0db9316f13481be3345e9e14d1",
+  "parent": "4572cff8c89b68b01e2ac62048797c4f2c0c0815",
+  "parentUiBlob": "8916f96ebc9ef2c5d108e6c691ab74fa9f1ba054",
+  "coreBlob": "df6a7f684e2a49a53e256a0d09b854c5d2d6c7de",
+  "testMethod": "Exact fetched production UI/main state module body, ESM imports replaced by explicit source test fixtures. Actual V8 runtime, small assertion shim and test callbacks; not Node, actual DOM, Three, browser, GPU or speech.",
+  "independentBaseline": {
+    "afterPersistedHide": {
+      "boardDisposed": 1,
+      "rendererDisposed": 1,
+      "observerDisconnected": 1,
+      "stepEnabled": true
+    },
+    "afterReturnAndStep": {
+      "tick": 12,
+      "updateAfterDispose": 1
+    },
+    "terminalHideListener": "absent due to once:true"
+  },
+  "results": {
+    "baseline": {
+      "name": "parent",
+      "results": [
+        {
+          "name": "persisted hide preserves a gate reservation and simulated model position, pauses RAF, restores once",
+          "pass": false,
+          "error": "Error: assertion failed"
+        },
+        {
+          "name": "all synthetic input routes, resize and narration are inert while cached",
+          "pass": false,
+          "error": "Error: assertion failed"
+        },
+        {
+          "name": "repeated cached trips retain one scene; terminal pagehide disposes exactly once and removes listeners",
+          "pass": false,
+          "error": "Error: equal 1 != 0"
+        },
+        {
+          "name": "hidden tab blocks input and pauses without wall-clock catch-up; explicit restart uses new epoch",
+          "pass": false,
+          "error": "Error: assertion failed"
+        },
+        {
+          "name": "context loss during cache suspension cannot be resurrected; terminal disposal still works",
+          "pass": false,
+          "error": "Error: assertion failed"
+        },
+        {
+          "name": "reduced-motion cache restoration retains manual stepping and disables automatic run",
+          "pass": true
+        },
+        {
+          "name": "cached page shown while hidden stays inert until actual visibility returns, with no auto-run",
+          "pass": false,
+          "error": "Error: assertion failed"
+        },
+        {
+          "name": "initial graphics failure cannot re-enable any controls even after returning from history",
+          "pass": false,
+          "error": "Error: assertion failed"
+        }
+      ]
+    },
+    "candidate": {
+      "name": "candidate",
+      "results": [
+        {
+          "name": "persisted hide preserves a gate reservation and simulated model position, pauses RAF, restores once",
+          "pass": true
+        },
+        {
+          "name": "all synthetic input routes, resize and narration are inert while cached",
+          "pass": true
+        },
+        {
+          "name": "repeated cached trips retain one scene; terminal pagehide disposes exactly once and removes listeners",
+          "pass": true
+        },
+        {
+          "name": "hidden tab blocks input and pauses without wall-clock catch-up; explicit restart uses new epoch",
+          "pass": true
+        },
+        {
+          "name": "context loss during cache suspension cannot be resurrected; terminal disposal still works",
+          "pass": true
+        },
+        {
+          "name": "reduced-motion cache restoration retains manual stepping and disables automatic run",
+          "pass": true
+        },
+        {
+          "name": "cached page shown while hidden stays inert until actual visibility returns, with no auto-run",
+          "pass": true
+        },
+        {
+          "name": "initial graphics failure cannot re-enable any controls even after returning from history",
+          "pass": true
+        }
+      ]
+    },
+    "pure": [
+      {
+        "name": "simultaneous requests reserve exactly one crossing; complete both; bounded ticks",
+        "pass": true
+      },
+      {
+        "name": "first request wins simultaneous arrivals; later hold retains ownership",
+        "pass": true
+      },
+      {
+        "name": "synthetic link loss freezes occupied marker, retains owner, rejects phantom restart",
+        "pass": true
+      },
+      {
+        "name": "exact tick replay across arbitrary batch sizes and deterministic faults",
+        "pass": true
+      },
+      {
+        "name": "fuzz deterministic crossing invariant over 32 action seeds, 800 ticks each",
+        "pass": true
+      },
+      {
+        "name": "invalid inputs fail before mutating; reset is exact",
+        "pass": true
+      },
+      {
+        "name": "idle and fault scenarios have a fixed time budget and require reset",
+        "pass": true
+      }
+    ],
+    "skipped": [
+      "baseline reproduction: generic placement permits overlapping model aircraft and credits occupied target",
+      "actual original Three geometry follows discrete state, levers, observation and gate; no intersecting AABBs for every successful scenario tick",
+      "school preview links new room without replacing prior entry or Q&A/course content",
+      "all admissible discrete marker pairs have separated actual geometry envelopes"
+    ],
+    "mutants": [
+      {
+        "name": "dispose persisted",
+        "failed": [
+          "persisted hide preserves a gate reservation and simulated model position, pauses RAF, restores once",
+          "all synthetic input routes, resize and narration are inert while cached",
+          "repeated cached trips retain one scene; terminal pagehide disposes exactly once and removes listeners",
+          "context loss during cache suspension cannot be resurrected; terminal disposal still works",
+          "reduced-motion cache restoration retains manual stepping and disables automatic run",
+          "cached page shown while hidden stays inert until actual visibility returns, with no auto-run"
+        ]
+      },
+      {
+        "name": "allow hidden/suspended UI",
+        "failed": [
+          "persisted hide preserves a gate reservation and simulated model position, pauses RAF, restores once",
+          "all synthetic input routes, resize and narration are inert while cached",
+          "hidden tab blocks input and pauses without wall-clock catch-up; explicit restart uses new epoch",
+          "cached page shown while hidden stays inert until actual visibility returns, with no auto-run"
+        ]
+      },
+      {
+        "name": "resume automatically",
+        "failed": [
+          "persisted hide preserves a gate reservation and simulated model position, pauses RAF, restores once"
+        ]
+      },
+      {
+        "name": "do not remove listeners",
+        "failed": [
+          "repeated cached trips retain one scene; terminal pagehide disposes exactly once and removes listeners"
+        ]
+      },
+      {
+        "name": "context-loss resurrect",
+        "failed": [
+          "context loss during cache suspension cannot be resurrected; terminal disposal still works"
+        ]
+      }
+    ]
+  },
+  "unexecuted": [
+    "Node test runner",
+    "4 inherited Three/build/baseline tests",
+    "whole school preview and full repo build",
+    "native browser/device BFCache/WebGL",
+    "screenshots and actual scene geometry in this pass",
+    "touch, assistive tech and audio listening",
+    "real frame times/latency/load/GC/memory"
+  ],
+  "executionBlocker": "Selected environment unavailable: Noise relay handshake failure; web retrieval of live site and school route inaccessible. No outage asserted.",
+  "workflowAudit": {
+    "exactParentWorkflowFiles": 25,
+    "mainWorkflowFiles": 24,
+    "schoolWorkflowFiles": 25,
+    "productionPushTriggers": [
+      "main",
+      "main or azure-** (Azure build; deployment main)",
+      "exact school/simulation-laboratory-rooms-20261226"
+    ],
+    "draftTarget": "reserve/simkit-atc-crossing-20261227-1958",
+    "notes": "No release branch or path match. No workflow dispatch. Schedule workflows untouched; monitor's restore flag not invoked."
+  },
+  "cost": "No purchases, no paid service, no new package/asset."
+}
