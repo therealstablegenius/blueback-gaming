@@ -1,0 +1,74 @@
+THE DON — equipment inspection recovery under renderer teardown faults
+December 29, 2026 (Kansas City); reserve-only feature milestone.
+
+Parent feature head: 1a2a9eac9ba477481b019cb4f5a90e7b82c8bf15
+Read-only main: 2aa1d743569ecb0082b68a746a154d8cfb7dbff6
+Read-only campaign foundation: 1c87fde006311308057cfebc6186f38cb372e8e6
+Pre-change comparison: arsenal 145 ahead / 42 behind production;
+merge base 1eb618f910fb102f66a0f7b66dd0f7a9237a9ce1. Draft PR #266 is
+open, draft and non-mergeable. No automatic reconciliation.
+
+Defect reproduced: renderer.dispose(), renderer.forceContextLoss(), or
+a model resource disposal listener can throw during inspection dismissal,
+failed rendering, partial initialization, or asset replacement. The
+prior preview could propagate the exception, strand its canvas or stale
+metrics, skip remaining cleanup or prevent fresh inspection.
+
+Change: detach owned scene/model/cache and renderer references before
+releasing resources; independently attempt listener removal, renderer
+disposal, context-loss request and canvas removal even if an earlier
+step fails. Move outgoing model release into the existing guarded
+selection path so partial model-disposal failure abandons the affected
+context rather than reusing it. Keep the unavailable state, focus and
+explicit reopen contract. No claim that a failing graphics driver
+actually frees GPU resources: the context-loss request itself is tested
+as best effort, not physical GPU teardown.
+
+Executed isolated V8 test run using the exact fetched branch JS and the
+branch's existing Three.js r170 source blob
+6bc781491ae24ffd29ee22c8f019cdb67c2c61b7. Only ES module import/export
+wiring was adapted for the isolate; Node assertion/test and DOM event
+APIs were supplied by shims. Actual original Three.js model geometry,
+matrix math, poses, LOD and disposal events were used; renderer/canvas
+and injected failure events are fixtures, not a browser or WebGL driver.
+
+Scoped suites: arsenal-preview-lifecycle.test.mjs and
+arsenal-preview-frame.test.mjs, both tested with the candidate fixtures.
+Parent: 17 passed / 6 failed (all six new fault groups).
+Candidate: 23 passed / 0 failed / 0 skipped. Earlier 17 retained.
+New groups: disposal-only, context-loss-only and combined shutdown
+faults; draw + shutdown failure; partial setup + shutdown failure;
+resource disposal failure on a model replacement. Verified detached
+canvas, cleared/recoverable metrics, explicit focus restoration,
+no action from late restoration, single cleanup attempt and fresh
+renderer creation. A normal successful model disposal was observed in
+the dismissal/draw fault tests. Geometry release after an injected
+resource-listener exception cannot be guaranteed.
+
+All 58 fictional catalog entries exercised across both LOD tiers,
+eight headings per view: 928 projection cases / 618,088 vertices;
+minimum projection fill 0.60395098, peak 0.8400000000000011
+(normalized coordinates). Existing one-context switching, turn caching,
+drag intent and keyboard pose groups passed. Cache counters: 464 cold
+fits, 928 revisits, 1,856 avoided geometry sweeps. These are CPU geometry
+and fixture counts, not measured FPS/draws on a real GPU.
+
+Catalog unchanged: 58 original entries in 12 domains (33 vehicle
+operations, 20 selectable utilities, 2 standard issue, 3 inspection
+prototypes), all 58 inspectable. Reviewed main vehicle material batching
+and shared input, production crate/PBR and game-core seams. Reuse existing
+asset inspection for locker and hangar. No new assets, shaders,
+dependencies, loops, per-frame work, scoring, coordinates or changes to
+the nine episodes, characters, facial/dialogue/audio or unrelated games.
+
+Native Node/browser execution unavailable: workspace handshake reset.
+No physical phone/controller, actual context-loss GPU recovery, FPS,
+full integrated production/arsenal campaign, or full release gate run.
+Next: isolated desktop/touch browser context failure and recovery,
+then coordinated integration with realism branch before release review.
+
+Release guard: inspected all six arsenal workflow definitions and
+24 main workflow definitions at the recorded heads. Push-triggered
+deployment paths target main or other explicit branches; The Don release
+gate targets the-don-release, not the-don-arsenal. No dispatch, main/production
+write, merge, production upload, or deployment. Existing draft PR retained.

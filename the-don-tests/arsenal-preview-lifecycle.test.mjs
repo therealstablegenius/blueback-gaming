@@ -27,12 +27,12 @@ function harness(){
   view.panel.append(view.title,view.host,view.turn,view.reverse,view.reset,view.quality,view.stats,view.close);
   const trigger=()=>{const e=new Element();e.ownerDocument=doc;e.hidden=false;e.setAttribute('aria-expanded','false');return e};
   const renderers=[];
-  let failFactory=false;
+  let failFactory=false,failNextSetup=false;
   const preview=createAssetPreview(view,{rendererFactory:()=>{
     if(failFactory)throw Error('fixture initialization failure');
     const canvas=new Element(),r={
-      domElement:canvas,draws:0,disposals:0,losses:0,lost:false,failDraw:false,scene:null,
-      info:{render:{triangles:0,calls:0}},setPixelRatio(v){this.ratio=v},setSize(w,h){this.size=[w,h]},
+      domElement:canvas,draws:0,disposals:0,losses:0,lost:false,failDraw:false,failDispose:failNextSetup,failLoss:failNextSetup,scene:null,
+      info:{render:{triangles:0,calls:0}},setPixelRatio(v){this.ratio=v},setSize(w,h){this.size=[w,h];if(failNextSetup){failNextSetup=false;throw Error('fixture size failure')}},
       getContext(){return {isContextLost:()=>this.lost}},
       render(scene,camera){this.camera=camera;if(this.failDraw)throw Error('fixture draw failure');
         this.draws++;this.scene=scene;
@@ -43,14 +43,14 @@ function harness(){
         });
         this.info.render={triangles,calls};
       },
-      dispose(){this.disposals++},
-      forceContextLoss(){this.losses++;this.lost=true;canvas.dispatchEvent(new Event('webglcontextlost',{cancelable:true}))},
+      dispose(){this.disposals++;if(this.failDispose)throw Error('fixture disposal failure')},
+      forceContextLoss(){this.losses++;if(this.failLoss)throw Error('fixture loss failure');this.lost=true;canvas.dispatchEvent(new Event('webglcontextlost',{cancelable:true}))},
       lose(){this.lost=true;const e=new Event('webglcontextlost',{cancelable:true});canvas.dispatchEvent(e);return e.defaultPrevented},
       restore(){this.lost=false;canvas.dispatchEvent(new Event('webglcontextrestored'))}
     };
     renderers.push(r);return r;
   }});
-  return {view,preview,renderers,doc,trigger,failFactory:()=>{failFactory=true},allowFactory:()=>{failFactory=false}};
+  return {view,preview,renderers,doc,trigger,failFactory:()=>{failFactory=true},allowFactory:()=>{failFactory=false},failNextSetup:()=>{failNextSetup=true}};
 }
 function watchResources(root){
   const counts=new Map();
@@ -437,4 +437,59 @@ test('explicit reverse and reset buttons preserve pose cache, LOD and focus, inc
   assert.equal(view.host.children.length,0);assert.equal(r.disposals,1);
   h.renderers.length=0;
  }
+});
+
+for(const [disposeFails,lossFails] of [[true,false],[false,true],[true,true]])test('driver shutdown failure ('+disposeFails+'/'+lossFails+') does not strand a dismissed canvas or opener',()=>{
+ const h=harness(),trigger=h.trigger();h.preview.show('glyph',trigger);ready(h,'glyph');
+ const r=h.renderers[0],disposed=watchResources(r.scene.children.at(-1));
+ r.failDispose=disposeFails;r.failLoss=lossFails;
+ h.view.close.click();disposed();
+ assert.equal(r.disposals,1);assert.equal(r.losses,1);
+ assert.equal(h.view.host.children.length,0);
+ assert.equal(h.view.panel.hidden,true);assert.deepEqual(h.view.panel.dataset,{});
+ assert.equal(trigger.attrs['aria-expanded'],'false');assert.equal(h.doc.activeElement,trigger);
+ const draws=r.draws;
+ r.restore();assert.equal(r.draws,draws);assert.equal(h.view.panel.hidden,true);
+ h.preview.close();assert.equal(r.disposals,1);assert.equal(r.losses,1);
+ h.preview.show('wren',trigger);ready(h,'wren');assert.equal(h.renderers.length,2);
+ h.preview.close();
+});
+test('draw failure combined with shutdown failure still exposes a recoverable inspection status',()=>{
+ const h=harness(),trigger=h.trigger();h.preview.show('mender',trigger);ready(h,'mender');
+ const r=h.renderers[0],disposed=watchResources(r.scene.children.at(-1));
+ r.failDraw=true;r.failDispose=true;r.failLoss=true;
+ h.view.turn.focus();h.view.turn.click();disposed();
+ assert.deepEqual(h.view.panel.dataset,{previewState:'unavailable'});
+ assert.equal(h.view.host.children.length,0);assert.equal(h.view.panel.hidden,false);
+ assert.equal(h.doc.activeElement,h.view.title);
+ assert.equal(h.view.turn.disabled,true);assert.equal(h.view.quality.disabled,true);
+ assert.equal(r.disposals,1);assert.equal(r.losses,1);
+ r.restore();assert.deepEqual(h.view.panel.dataset,{previewState:'unavailable'});
+ h.preview.show('deepwatch',trigger);ready(h,'deepwatch');assert.equal(h.renderers.length,2);
+ h.preview.close();
+});
+test('partial renderer setup can fail before canvas attachment without preventing another inspection',()=>{
+ const h=harness(),trigger=h.trigger();h.failNextSetup();
+ h.preview.show('iris',trigger);const r=h.renderers[0];
+ assert.deepEqual(h.view.panel.dataset,{previewState:'unavailable'});
+ assert.equal(h.view.host.children.length,0);assert.equal(h.view.panel.hidden,false);
+ assert.equal(r.disposals,1);assert.equal(r.losses,1);
+ assert.equal(h.view.quality.disabled,true);
+ r.restore();assert.deepEqual(h.view.panel.dataset,{previewState:'unavailable'});
+ h.preview.show('cairn',trigger);ready(h,'cairn');assert.equal(h.renderers.length,2);
+ h.preview.close();
+});
+
+test('interrupted model disposal on a selection change abandons the shared context before recovery',()=>{
+ const h=harness(),trigger=h.trigger();h.preview.show('glyph',trigger);ready(h,'glyph');
+ const r=h.renderers[0],root=r.scene.children.at(-1);
+ let firstGeometry;
+ root.traverse(n=>{if(n.geometry&&!firstGeometry)firstGeometry=n.geometry});
+ assert.ok(firstGeometry);firstGeometry.addEventListener('dispose',()=>{throw Error('fixture resource release failure')});
+ h.preview.show('cairn',trigger);
+ assert.deepEqual(h.view.panel.dataset,{previewState:'unavailable'});
+ assert.equal(h.view.host.children.length,0);assert.equal(h.view.panel.hidden,false);
+ assert.equal(r.disposals,1);assert.equal(r.losses,1);
+ h.preview.show('cairn',trigger);ready(h,'cairn');assert.equal(h.renderers.length,2);
+ h.preview.close();
 });

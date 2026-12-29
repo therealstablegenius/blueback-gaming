@@ -76,17 +76,28 @@ export function createAssetPreview({panel,host,title,turn,quality,stats,close},{
     ['pointerdown',pointerDown],['pointermove',pointerMove],
     ['pointerup',endDrag],['pointercancel',endDrag],['lostpointercapture',endDrag]
   ];
+  // A failed driver/context can throw even during shutdown. Abandon each
+  // owned resource once, then attempt the remaining cleanup independently.
+  // A dead context must never strand its canvas, metrics or keyboard focus.
+  const cleanup=fn=>{try{fn()}catch{/* best-effort teardown of an unusable preview */}};
   function releaseModel(){
-    endDrag();model?.dispose();model=null;scene=null;frames.fill(null);
+    endDrag();
+    const previous=model;model=null;scene=null;frames.fill(null);
+    previous?.dispose();
   }
   function resetGraphics(){
-    releaseModel();
-    if(renderer){
-      const canvas=renderer.domElement;
-      for(const [type,handler] of pointerEvents)canvas.removeEventListener(type,handler);
-      canvas.removeEventListener('webglcontextlost',contextLost);
-      canvas.removeEventListener('webglcontextrestored',contextRestored);
-      renderer.dispose();renderer.forceContextLoss();canvas.remove();renderer=null;
+    cleanup(releaseModel);
+    const previous=renderer;renderer=null;
+    if(previous){
+      const canvas=previous.domElement;
+      if(canvas){
+        for(const [type,handler] of pointerEvents)cleanup(()=>canvas.removeEventListener(type,handler));
+        cleanup(()=>canvas.removeEventListener('webglcontextlost',contextLost));
+        cleanup(()=>canvas.removeEventListener('webglcontextrestored',contextRestored));
+      }
+      cleanup(()=>previous.dispose());
+      cleanup(()=>previous.forceContextLoss());
+      if(canvas)cleanup(()=>canvas.remove());
     }
     lost=false;controls(false);clearMetrics();panel.hidden=true;
   }
@@ -167,8 +178,8 @@ export function createAssetPreview({panel,host,title,turn,quality,stats,close},{
       catch{unavailable();}
       reveal(trigger);return;
     }
-    releaseModel();clearMetrics();controls(false);
     try{
+      releaseModel();clearMetrics();controls(false);
       model=createDisplayModel(id);if(!model){release();return;}
       if(!renderer)initRenderer();
       scene=new T.Scene();scene.background=new T.Color(0x263637);
