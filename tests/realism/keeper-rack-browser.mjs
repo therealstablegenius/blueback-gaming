@@ -24,11 +24,12 @@ const result=[];
 // Measure the real interactive hit target, not a forced/programmatic click.
 const hudHit=page=>page.evaluate(()=>{
  const r=document.querySelector('#pause').getBoundingClientRect(), n=document.querySelector('#count').getBoundingClientRect();
- const el=document.elementFromPoint(r.x+r.width/2,r.y+r.height/2);
+ const samples=[[.5,.5],[.18,.18],[.82,.18],[.18,.82],[.82,.82]].map(([x,y])=>document.elementFromPoint(r.x+r.width*x,r.y+r.height*y));
+ const el=samples[0];
  const rect=a=>({x:a.x,y:a.y,w:a.width,h:a.height});
  const intersects=(a,b)=>a.left<b.right&&a.right>b.left&&a.top<b.bottom&&a.bottom>b.top;
  const radio=[...document.querySelectorAll('.sx8-dock .sx8-bar,.sx8-dock .sx8:not(.sx8-fold)')].map(e=>e.getBoundingClientRect());
- return {pause:rect(r),count:rect(n),target:el?.id||el?.className||null,radioBlocked:!!el?.closest('.sx8-dock'),pauseOwns:!!el?.closest('#pause'),countClear:!radio.some(b=>intersects(n,b)),pauseClear:!radio.some(b=>intersects(r,b))};
+ return {pause:rect(r),count:rect(n),target:el?.id||el?.className||null,radioBlocked:samples.some(e=>!!e?.closest('.sx8-dock')),pauseOwns:samples.every(e=>!!e?.closest('#pause')),sampleTargets:samples.map(e=>e?.id||e?.className||null),countClear:!radio.some(b=>intersects(n,b)),pauseClear:!radio.some(b=>intersects(r,b))};
 });
 async function cssVersion(page,version){
  await page.evaluate(v=>new Promise((ok,fail)=>{
@@ -61,7 +62,7 @@ try{
     const radio=page.locator('.sx8-dock-tr .sx8-anchor');
     assert.equal(await radio.getAttribute('aria-expanded'),'false');
     let previousHit=null;
-    if(variant==='before'){await cssVersion(page,'baseline');previousHit=await hudHit(page);console.log(device,'old HUD hit',JSON.stringify(previousHit));if(!mobile)assert.ok(previousHit.radioBlocked&&!previousHit.pauseOwns,'reproduce original desktop dock interception');await cssVersion(page,'candidate');}
+    if(variant==='before'){await cssVersion(page,'baseline');previousHit=await hudHit(page);console.log(device,'old HUD hit',JSON.stringify(previousHit));if(!mobile)assert.ok(!previousHit.pauseClear&&!previousHit.countClear,'reproduce original desktop dock overlap; exact hit ownership can vary with radio title width');await cssVersion(page,'candidate');}
     const foldedHit=await hudHit(page);assert.ok(foldedHit.pauseOwns&&foldedHit.pauseClear&&foldedHit.countClear,'candidate folded dock leaves both game controls clear');
     assert.ok(foldedHit.pause.w>=44&&foldedHit.pause.h>=44,'accessible pause target');
     // Leave the station off and exercise its real open/close controls.
