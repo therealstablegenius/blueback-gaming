@@ -1,0 +1,135 @@
+{
+  "main": "2d167919707197df80b547dc2fb7d3bb19e955af",
+  "start_build": "2d167919707197df80b547dc2fb7d3bb19e955af",
+  "end_build": "2d167919707197df80b547dc2fb7d3bb19e955af",
+  "start_fingerprint": "81bfde0d511430d4e4920ffbc5d64d8bbfcf8a20f7cc7a69f53ef0e6d03dd950",
+  "end_fingerprint": "81bfde0d511430d4e4920ffbc5d64d8bbfcf8a20f7cc7a69f53ef0e6d03dd950",
+  "same_manifest": true,
+  "health": {
+    "ok": true,
+    "mode": "DEMO_ONLY",
+    "ts": 1798571616440
+  },
+  "checks": [
+    {
+      "path": "/kc-3d",
+      "status": "200",
+      "exit": 0,
+      "bytes": 14264,
+      "sha256": "e99e8b95d13d1503f5d96b73a34230623cc212a5a86c95a0c42180b10a786708"
+    },
+    {
+      "path": "/casino-floor/truth-ave.html",
+      "status": "200",
+      "exit": 0,
+      "bytes": 22027,
+      "sha256": "f4cd4dcbb9e1bf174f1f26d52fd8fd018aaee57d56700b6fd92a02d34a8732b6"
+    },
+    {
+      "path": "/casino-floor/i70.html",
+      "status": "200",
+      "exit": 0,
+      "bytes": 8910,
+      "sha256": "3fa647db76cd7946aeb9ab0c0bcc2fb26602d4000a9da35b1b3e7652ad529c17"
+    },
+    {
+      "path": "/casino-floor/werewolf.html",
+      "status": "200",
+      "exit": 0,
+      "bytes": 7598,
+      "sha256": "00d3ff8085a8065d6440e1a29bae4e12fe79a03b9c8d36cb466ffd262d6f792b"
+    },
+    {
+      "path": "/truth-ave",
+      "status": "200",
+      "exit": 0,
+      "bytes": 22027,
+      "sha256": "3b888132d920b2342f65a09508b9ec3ffc2ccde5adbdc0043a82db2d671947b4"
+    },
+    {
+      "path": "/i70",
+      "status": "200",
+      "exit": 0,
+      "bytes": 8910,
+      "sha256": "f1db8c9c2db239437f6f7a527baff847315d5418755edb8fe000719e5b6b8c50"
+    },
+    {
+      "path": "/night-shift-on-the-river",
+      "status": "200",
+      "exit": 0,
+      "bytes": 4506,
+      "sha256": "ffa068e18af44c2233034b781e78b68d7c0bf70e1e9f33d8bdf9995aae08076f"
+    },
+    {
+      "path": "/hooligan-kc-3d",
+      "status": "200",
+      "exit": 0,
+      "bytes": 3660,
+      "sha256": "e51117de244e270bef36f458e19734f2cdb478b288f0cc53d60e46b0974bdc5b"
+    },
+    {
+      "path": "/what-the-mind-cannot-3d",
+      "status": "200",
+      "exit": 0,
+      "bytes": 5218,
+      "sha256": "c1bcd7be633e0fc846ec2cf1e2080ac010215b0705ca78a8e4ae5c6b638a2eaf"
+    },
+    {
+      "path": "/casino-floor/i70-route.js",
+      "status": "200",
+      "exit": 0,
+      "bytes": 39583,
+      "sha256": "59459a78252e1785382626a96b4c1b83850efb7f930218b75d81aa7c888775e3",
+      "expected_git_blob": "9cba855c1f8aeff5834f7c8be2c7285af99b201c",
+      "served_git_blob": "9cba855c1f8aeff5834f7c8be2c7285af99b201c",
+      "match": true
+    },
+    {
+      "path": "/casino-floor/kc-3d.js",
+      "status": "200",
+      "exit": 0,
+      "bytes": 132508,
+      "sha256": "08349986d85b9b4e16fad335f02b8aeea0a5dc78e0ef8e7c9db132f273242435",
+      "expected_git_blob": "973d1b9ade07ca7ac3d734d11266f707971addb9",
+      "served_git_blob": "973d1b9ade07ca7ac3d734d11266f707971addb9",
+      "match": true
+    },
+    {
+      "path": "/casino-floor/london-crossings.js",
+      "status": "200",
+      "exit": 0,
+      "bytes": 38133,
+      "sha256": "f762bec77df9902b767aae68a782bb6ad2cc95b62bfe6a00f950b6257bb37e68",
+      "expected_git_blob": "4e7db11cef12af2c9178725b495560d45ae83572",
+      "served_git_blob": "4e7db11cef12af2c9178725b495560d45ae83572",
+      "match": true
+    },
+    {
+      "path": "/casino-floor/truth-ave-atlas.js",
+      "status": "200",
+      "exit": 0,
+      "bytes": 347130,
+      "sha256": "0a4e72c94de55ef311c69e01469bc509741198a92d39a3ab655ff4ee16a46548",
+      "expected_git_blob": "33adb09719de8252ce3ad95d0e7326341c11dd63",
+      "served_git_blob": "33adb09719de8252ce3ad95d0e7326341c11dd63",
+      "match": true
+    },
+    {
+      "path": "/casino-floor/truth-ave-city.js",
+      "status": "200",
+      "exit": 0,
+      "bytes": 90466,
+      "sha256": "dc620dcddd812649e3b809a2dd1a2b8165c7005e6c003ea6a1fa0ad223053fa6",
+      "expected_git_blob": "4f99b02f63b4cf029c5f8906493480ab1af2696b",
+      "served_git_blob": "4f99b02f63b4cf029c5f8906493480ab1af2696b",
+      "match": true
+    }
+  ],
+  "inventory": {
+    "previous": "58022a0a5899dfeb0a2b72ab77632088f488f39d",
+    "current": "2d167919707197df80b547dc2fb7d3bb19e955af",
+    "identical": true,
+    "treeEntries": 114
+  },
+  "scope": "Read-only GET only. HTTP shell/source bytes not user interaction or playable boot. Concurrent main workflow observed; no deployment/rollback or map change."
+}
