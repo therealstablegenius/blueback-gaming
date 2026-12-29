@@ -380,3 +380,31 @@ test('Olathe South Carriage Road retains one display name through the source-bac
  assert.equal(elsewhere.streets.filter(road=>road.name==='S Carraige Rd').length,1);
 });
 
+
+test('KC Flight School desk initializes its own companies body without blocking map startup', () => {
+  const source = readFileSync('axiom0-casino/floor/kc-3d.js', 'utf8');
+  const start = source.indexOf('// The Flight School desk (Howard, 2026-12-28)');
+  const end = source.indexOf('// Trips (Howard, 2026-12-27)', start);
+  assert.ok(start >= 0 && end > start, 'flight school desk source block');
+  // Execute the actual top-level desk block with mock-only DOM/booking services.
+  // No booking, rental, location lookup, network, WebGL or external calls.
+  const element = () => ({children: [], textContent: '', append(...nodes) { this.children.push(...nodes); }, addEventListener() {}});
+  const menuBody = element(), document = {createElement: element};
+  const $ = id => { assert.equal(id, 'companies'); return {querySelector(selector) { assert.equal(selector, '[data-companies-body]'); return menuBody; }}; };
+  let bookingsConstructed = 0, logbooksConstructed = 0;
+  class Booking { constructor() { bookingsConstructed++; } }
+  class Logbook { constructor() { logbooksConstructed++; } }
+  const school = {name: 'SIM Flight School', operator: 'SIM', blurb: 'Fixture', facts: ['Fixture only']};
+  const airport = id => ({field: {id, name: 'Fixture'}, cityId: 'fixture'});
+  const initialize = new Function('$', 'document', 'AerospaceBookingService', 'FlightSchoolLogbook', 'SCHOOL_ENTRY', 'airportByField', '"use strict";\n' + source.slice(start, end));
+  initialize($, document, Booking, Logbook, school, airport);
+  assert.equal(bookingsConstructed, 1);
+  assert.equal(logbooksConstructed, 1);
+  const labels = node => [node.textContent, ...node.children.flatMap(labels)];
+  const text = labels(menuBody);
+  for (const field of ['KMKC','KCPS','KPWK','KPWA']) {
+    assert.ok(text.includes('Book a lesson — ' + field), 'booking control: ' + field);
+    assert.ok(text.includes('Rent a plane — ' + field), 'rental control: ' + field);
+  }
+  assert.ok(text.includes('My flights & logbook'));
+});
