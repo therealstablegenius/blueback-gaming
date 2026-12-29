@@ -1,0 +1,19 @@
+; Hooligan KC standalone Godot 4 project
+config_version=5
+
+[application]
+config/name="Hooligan KC"
+run/main_scene="res://scenes/main_alley.tscn"
+config/features=PackedStringArray("4.2", "GL Compatibility")
+
+[autoload]
+HkGameState="*res://scripts/hk_game_state.gd"
+
+[display]
+window/size/viewport_width=1280
+window/size/viewport_height=720
+window/stretch/mode="canvas_items"
+
+[rendering]
+renderer/rendering_method="gl_compatibility"
+renderer/rendering_method.mobile="gl_compatibility"
