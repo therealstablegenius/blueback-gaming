@@ -174,6 +174,6 @@ export function renderFleetList(host,crafts,chosen,onSelect,profile,focusFallbac
  // respect that decision. Never activate the replacement or its fallback.
  if(focused&&(!doc.activeElement||doc.activeElement===doc.body||doc.activeElement===active)){
   const target=rows.find(({craft})=>craft===focused.craft)?.button??focusFallback;
-  if(target&&!target.disabled)target.focus?.();
+  if(target&&!target.disabled)target.focus?.({preventScroll:true});
  }
 }

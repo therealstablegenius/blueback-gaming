@@ -427,18 +427,22 @@ function refreshAvailableRecords(){
  if(state&&state.status!=='complete')return;
  const record=records.read();
  if(recordKey(record)===displayedRecordKey)return;
- const focused=document.activeElement,craftId=focused?.dataset?.craft;
+ const focused=document.activeElement;
  if(state){
   updateDebriefRecord(state,record);
   if(focused===$('result-retry-records')&&focused.hidden)$('again').focus({preventScroll:true});
   return;
  }
  renderHangar(record);
- if(craftId){
-  const button=[...$('fleet').querySelectorAll('button')].find(b=>b.dataset.craft===craftId);
-  (button??$('fleet-progress')).focus({preventScroll:true});
- }else if(focused&&(focused.hidden||focused.disabled||!focused.getClientRects().length)){
-  // The selected operation or an inspection opener may no longer match a
+ // The fleet renderer owns row focus. Do not refocus a mounted row or
+ // infer ownership from an arbitrary data-craft attribute. Only recover
+ // an unavailable control if focus has not already moved somewhere useful
+ // (for example, a blur listener or the shared inspection close handler).
+ const active=document.activeElement;
+ if(focused&&focused!==document.body&&
+  (!active||active===document.body||active===focused)&&
+  (focused.hidden||focused.disabled||!focused.getClientRects().length)){
+  // The selected operation or inspection opener may no longer match a
   // record filter. Recover focus without inadvertently starting a course.
   $('fleet-progress').focus({preventScroll:true});
  }

@@ -7,7 +7,7 @@ import {registerHooks} from 'node:module';
 // requested writes (even same-value writes). No WebGL or browser is claimed.
 test('hangar refresh leaves unchanged fleet, selection and comparison presentation untouched',async()=>{
  const doc=new EventTarget(),win=new EventTarget(),ids=new Map();
- let mutations=[],allocations=0,storageWrites=0;
+ let mutations=[],allocations=0,storageWrites=0,focusCalls=[],onRowBlur=null;
  class Element extends EventTarget{
   constructor(tag,id=''){super();this.tagName=tag.toUpperCase();this.id=id;this.dataset={};this.attrs={};this.children=[];this.ownerDocument=doc;this._text='';this._hidden=false;this._disabled=false;this.value=''}
   key(){return this.id||this.dataset.craft||this.className||this.tagName}
@@ -20,9 +20,9 @@ test('hangar refresh leaves unchanged fleet, selection and comparison presentati
   setAttribute(k,v){mutations.push([this.key(),k,String(v)]);this.attrs[k]=String(v)}
   getAttribute(k){return this.attrs[k]??null}
   append(...nodes){this.children.push(...nodes)}
-  replaceChildren(...nodes){mutations.push([this.key(),'replaceChildren']);if(this.children.includes(doc.activeElement))doc.activeElement=doc.body;this.children=nodes}
+  replaceChildren(...nodes){mutations.push([this.key(),'replaceChildren']);if(this.children.includes(doc.activeElement)){doc.activeElement=doc.body;onRowBlur?.()}this.children=nodes}
   querySelectorAll(q){assert.equal(q,'button');return this.children.filter(n=>n.tagName==='BUTTON')}
-  focus(){doc.activeElement=this}
+  focus(opts){focusCalls.push([this.key(),opts]);doc.activeElement=this}
   getClientRects(){return this.hidden?[]:[{}]}
   click(){if(!this.disabled)this.onclick?.()}
  }
@@ -73,7 +73,9 @@ test('hangar refresh leaves unchanged fleet, selection and comparison presentati
   bag.set('bb-the-don-living-garden-v1',JSON.stringify({courses:{cairn:4},support:{cairn:2}}));
   const notification=new Event('storage');
   Object.defineProperties(notification,{key:{value:'bb-the-don-living-garden-v1'},storageArea:{value:storage}});
+  focusCalls=[];
   win.dispatchEvent(notification);
+  const unchangedFocus=focusCalls.slice();
   const updated=mutations.slice();
   assert.equal(record.textContent,'Best rings 4/5 · Support 2/5');
   assert.match($('selected-record').textContent,/4\/5 rings · 2\/5 support/);
@@ -121,7 +123,9 @@ test('hangar refresh leaves unchanged fleet, selection and comparison presentati
   let zephyr=host.children.find(e=>e.dataset.craft==='zephyr');
   zephyr.focus();
   bag.set('bb-the-don-living-garden-v1',JSON.stringify({courses:{cairn:4,zephyr:1},support:{cairn:2}}));
+  focusCalls=[];
   win.dispatchEvent(notification);
+  const reorderedFocus=focusCalls.slice();
   const reordered=host.children.find(e=>e.dataset.craft==='zephyr');
   assert.notEqual(reordered,zephyr);
   assert.equal(doc.activeElement,reordered,'asynchronous untried-sort changes restore the exact surviving craft focus');
@@ -131,7 +135,9 @@ test('hangar refresh leaves unchanged fleet, selection and comparison presentati
   $('fleet-progress').dispatchEvent(new Event('change'));
   zephyr=host.children.find(e=>e.dataset.craft==='zephyr');zephyr.focus();
   bag.set('bb-the-don-living-garden-v1',JSON.stringify({courses:{cairn:4,zephyr:5},support:{cairn:2}}));
+  focusCalls=[];
   win.dispatchEvent(notification);
+  const removedFocus=focusCalls.slice();
   assert.equal(host.children.some(e=>e.dataset.craft==='zephyr'),false);
   assert.equal(doc.activeElement,$('fleet-progress'),'removed row returns focus to the safe filter control');
   assert.equal($('selected-name').textContent,'Cairn 6 Armored Transport');
@@ -144,6 +150,32 @@ test('hangar refresh leaves unchanged fleet, selection and comparison presentati
   assert.equal(host.children.length,0);
   assert.equal(doc.activeElement,$('fleet-search'));
   assert.equal($('start').disabled,true);
+  assert.equal(storageWrites,0);assert.equal(allocations,0);
+  // An unrelated focus owner may also carry a data-craft value. Only the
+  // fleet renderer owns row focus; the page refresh must not steal it.
+  $('fleet-progress').value='all';$('fleet-progress').dispatchEvent(new Event('change'));
+  const external=new Element('button','other-craft-control');external.dataset.craft='zephyr';external.focus();
+  bag.set('bb-the-don-living-garden-v1',JSON.stringify({courses:{cairn:3,zephyr:5},support:{cairn:2}}));
+  win.dispatchEvent(notification);
+  const outsideKept=doc.activeElement===external;
+  // A synchronous blur handler can legitimately move focus while sorting.
+  // The list renderer respects this; no second outer refocus may undo it.
+  zephyr=host.children.find(e=>e.dataset.craft==='zephyr');zephyr.focus();
+  onRowBlur=()=>$('fleet-search').focus();
+  bag.set('bb-the-don-living-garden-v1',JSON.stringify({courses:{cairn:3},support:{cairn:2}}));
+  win.dispatchEvent(notification);onRowBlur=null;
+  const blurKept=doc.activeElement===$('fleet-search');
+  // A genuine selected-operation control becomes unavailable on an async
+  // progress change. That control still needs the existing safe fallback.
+  $('fleet-progress').value='rings';$('fleet-progress').dispatchEvent(new Event('change'));
+  $('start').focus();
+  bag.set('bb-the-don-living-garden-v1',JSON.stringify({courses:{cairn:5},support:{cairn:2}}));
+  win.dispatchEvent(notification);
+  const disabledRecovered=doc.activeElement===$('fleet-progress');
+  assert.equal(win.TheDonMobility.snapshot(),null);
+  assert.deepEqual({unchangedFocus,reorderedFocus,removedFocus,outsideKept,blurKept,disabledRecovered},{
+   unchangedFocus:[],reorderedFocus:[['zephyr',{preventScroll:true}]],removedFocus:[['fleet-progress',{preventScroll:true}]],
+   outsideKept:true,blurKept:true,disabledRecovered:true});
   assert.equal(storageWrites,0);assert.equal(allocations,0);
   // The record notification updates only changed facet labels, the row
   // record, selected-record and two comparison cells.

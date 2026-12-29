@@ -55,6 +55,13 @@ def run(context, base, mobile):
       const host=document.querySelector('#fleet'),{choice,rows,comparison}=writeProbe;
       const monitor=new MutationObserver(()=>{});
       monitor.observe(document.querySelector('#hangar'),{subtree:true,childList:true,attributes:true,characterData:true});
+      choice.focus();
+      const nativeFocus=HTMLElement.prototype.focus;
+      window.focusCalls=[];
+      HTMLElement.prototype.focus=function(options){
+        focusCalls.push([this.dataset.craft||this.id,options?.preventScroll===true]);
+        return nativeFocus.call(this,options);
+      };
       const key='bb-the-don-living-garden-v1';
       const value=JSON.stringify({courses:{cairn:4},support:{cairn:2}});
       localStorage.setItem(key,value);
@@ -67,10 +74,11 @@ def run(context, base, mobile):
         comparison:comparison.every((node,i)=>node===document.querySelector('#comparison-rows').children[i]),
         row:choice.querySelector('.fleet-record').textContent,
         selected:document.querySelector('#selected-record').textContent,
-        snapshot:TheDonMobility.snapshot()};
+        snapshot:TheDonMobility.snapshot(),focusCalls:[...focusCalls]};
     }""")
     assert result["count"] == 7 and result["attrs"] == 0, result
     assert result["rows"] and result["comparison"], result
+    assert result["focusCalls"] == [], result
     assert result["row"] == "Best rings 4/5 · Support 2/5", result
     assert "4/5 rings · 2/5 support" in result["selected"] and result["snapshot"] is None, result
     page.locator("#fleet-search").fill("not-a-fictional-craft")
@@ -92,12 +100,16 @@ def run(context, base, mobile):
           localStorage.setItem(key,value);
           dispatchEvent(new StorageEvent('storage',{key,newValue:value,storageArea:localStorage}));
         }''', [cairn, zephyr])
+    page.evaluate("focusCalls.length=0")
     scores(4, 1)
+    assert page.evaluate("focusCalls") == [["zephyr", True]]
     assert page.evaluate('document.activeElement.dataset.craft==="zephyr" && document.activeElement!==beforeFocus')
     assert page.locator("#selected-name").inner_text() == "Cairn 6 Armored Transport"
     page.locator("#fleet-progress").select_option("rings")
     zephyr.focus()
+    page.evaluate("focusCalls.length=0")
     scores(4, 5)
+    assert page.evaluate("focusCalls") == [["fleet-progress", True]]
     assert zephyr.count() == 0
     assert page.locator("#fleet-progress").evaluate("(el)=>document.activeElement===el")
     page.locator("#fleet-search").focus()
@@ -105,6 +117,42 @@ def run(context, base, mobile):
     assert page.locator("#fleet-search").evaluate("(el)=>document.activeElement===el")
     assert page.locator("#fleet").locator("button").count() == 0
     assert page.locator("#start").is_disabled() and page.evaluate("TheDonMobility.snapshot()") is None
+    # A separate visible control can have a craft ID without belonging to
+    # the fleet. This is not permission to redirect its focus.
+    page.locator("#fleet-progress").select_option("all")
+    page.evaluate("""() => {
+      const other=document.createElement('button');other.id='external-craft-control';
+      other.dataset.craft='zephyr';other.textContent='Other control';
+      document.querySelector('#hangar').append(other);other.focus();focusCalls.length=0;
+    }""")
+    scores(3, 5)
+    assert page.evaluate('document.activeElement.id==="external-craft-control" && !focusCalls.length')
+    # Simulate synchronous focus transfer by a host/blur integration during
+    # a real DOM replacement. The outer refresh must never override it.
+    zephyr.focus()
+    page.evaluate("""() => {
+      const host=document.querySelector('#fleet'),replace=host.replaceChildren;
+      host.replaceChildren=function(...nodes){
+        replace.apply(host,nodes);document.querySelector('#fleet-search').focus();
+      };
+      const key='bb-the-don-living-garden-v1',value=JSON.stringify({courses:{cairn:3},support:{cairn:2}});
+      focusCalls.length=0;
+      localStorage.setItem(key,value);
+      dispatchEvent(new StorageEvent('storage',{key,newValue:value,storageArea:localStorage}));
+      delete host.replaceChildren;
+    }""")
+    assert page.evaluate('document.activeElement.id==="fleet-search" && focusCalls.length===1')
+    page.locator("#fleet-progress").select_option("rings")
+    page.locator("#start").focus()
+    page.evaluate("focusCalls.length=0")
+    page.evaluate("""() => {
+      const key='bb-the-don-living-garden-v1',value=JSON.stringify({courses:{cairn:5},support:{cairn:2}});
+      localStorage.setItem(key,value);
+      dispatchEvent(new StorageEvent('storage',{key,newValue:value,storageArea:localStorage}));
+    }""")
+    assert page.locator("#fleet-progress").evaluate("(el)=>document.activeElement===el")
+    assert page.evaluate("focusCalls") == [["fleet-progress", True]]
+    assert page.evaluate("TheDonMobility.snapshot()") is None
     assert not errors, errors
     print(f"{'mobile touch' if mobile else 'desktop keyboard'}: {before}; record update {result}")
 
