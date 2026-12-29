@@ -13,7 +13,10 @@ function run(read, assert) {
   const pacificURLs=new Set(pacific.entries.map(r=>r.url));
   const digital=JSON.parse(read('docs/civic-map/sources/civic-district3-digital-access-national-gis-20261229.json'));
   const digitalUrls=new Set(digital.entries.map(r=>r.url));
-  const newestCandidate=Function(strip(source)+';return RESOURCES')();
+  const currentLedger=JSON.parse(read('docs/civic-map/sources/civic-district3-careers-national-gis-20261229.json'));
+  const currentUrls=new Set(currentLedger.entries.map(r=>r.url));
+  const currentCandidate=Function(strip(source)+';return RESOURCES')();
+  const newestCandidate=currentCandidate.filter(r=>!currentUrls.has(r.url));
   const completeCandidate=newestCandidate.filter(r=>!digitalUrls.has(r.url));
   const candidate=completeCandidate.filter(r=>!pacificURLs.has(r.url));
   const allCurrent=candidate.filter(r=>!newURLs.has(r.url));
@@ -127,6 +130,11 @@ function run(read, assert) {
   for(const q of [...completeCandidate.map(r=>r.name),'','GIS','library','housing',...aliases])assert.deepEqual(find(newestCandidate,q).filter(x=>!digitalUrls.has(x[0])),find(completeCandidate,q),'prior directory changed '+q);
   const actualDistrictMatches=46+digital.entries.filter(r=>r.category==='City / regional'&&/district 3/i.test(r.name+' '+r.description)).length;
   for(const q of aliases)assert.equal(find(newestCandidate,q).length,actualDistrictMatches);
-  return {total:newestCandidate.length,digitalLinks:digitalUrls.size,digitalDistrictMatches:actualDistrictMatches,pacificLinks:pacificURLs.size,previousTotal:candidate.length,newLinks:newURLs.size,prior:allCurrent.length,qualifiedLinks:qualifiedUrls.size,currentDistrictMatches:46,latest:latest.length,newestLinks:newestURLs.size,latestDistrictMatches:45,extended:extended.length,libraryLinks:extraUrls.size,extendedDistrictMatches:45,final:final.length,deltaTitles:deltaUrls.size,finalDistrictMatches:44,complete:complete.length,expansionTitles:expansionUrls.size,resources:resources.length,gisTitles,gisControls,priorReserveLinks:urls.size,newWaterLinks:waterUrls.size,districtAliases:aliases.length,districtResults:first.length,parkMetadata:parks.size,titles,controls,waterTitles,waterControls};
+  assert.equal(newestCandidate.length,400);assert.equal(currentCandidate.length,400+currentUrls.size);assert.equal(new Set(currentCandidate.map(r=>r.url.toLowerCase().replace(/\/$/,''))).size,currentCandidate.length);
+  for(const r of currentLedger.entries){assert(find(currentCandidate,r.name).filter(x=>x[0]===r.url&&x[1]==='_blank'&&x[2]==='noopener noreferrer').length===1);assert(r.publisher_http.ok&&r.terms_http.ok&&r.source_id&&r.crs&&r.imported_records===0&&!r.geometry_ready&&!r.live_integrated&&!r.gameplay_verified);}
+  for(const r of currentLedger.held)assert(!currentCandidate.some(x=>x.url===r.url));
+  for(const q of [...newestCandidate.map(r=>r.name),'','GIS','career','library','housing',...aliases])assert.deepEqual(find(currentCandidate,q).filter(x=>!currentUrls.has(x[0])),find(newestCandidate,q),'prior directory changed '+q);
+  for(const q of aliases)assert.equal(find(currentCandidate,q).length,actualDistrictMatches+1);
+  return {total:currentCandidate.length,newLinksThisPass:currentUrls.size,currentDistrictMatchesThisPass:actualDistrictMatches+1,digitalLinks:digitalUrls.size,digitalDistrictMatches:actualDistrictMatches,pacificLinks:pacificURLs.size,previousTotal:candidate.length,newLinks:newURLs.size,prior:allCurrent.length,qualifiedLinks:qualifiedUrls.size,currentDistrictMatches:46,latest:latest.length,newestLinks:newestURLs.size,latestDistrictMatches:45,extended:extended.length,libraryLinks:extraUrls.size,extendedDistrictMatches:45,final:final.length,deltaTitles:deltaUrls.size,finalDistrictMatches:44,complete:complete.length,expansionTitles:expansionUrls.size,resources:resources.length,gisTitles,gisControls,priorReserveLinks:urls.size,newWaterLinks:waterUrls.size,districtAliases:aliases.length,districtResults:first.length,parkMetadata:parks.size,titles,controls,waterTitles,waterControls};
 }
 console.log(JSON.stringify(run(path=>readFileSync(path,'utf8'),assert),null,2));

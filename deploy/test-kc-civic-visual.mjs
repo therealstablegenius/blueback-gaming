@@ -8,7 +8,7 @@ import {localServer,openStore} from '../local.mjs';
 import {fakeSources} from './kc-fixture.mjs';
 const civic44=JSON.parse(readFileSync('docs/civic-map/sources/civic-reference-v44.json'));
 const civic45=JSON.parse(readFileSync('docs/civic-map/sources/civic-reference-v45.json'));
-const civicDigital=JSON.parse(readFileSync('docs/civic-map/sources/civic-district3-digital-access-national-gis-20261229.json')).entries;
+const civicDigital=['civic-district3-digital-access-national-gis-20261229','civic-district3-careers-national-gis-20261229'].flatMap(k=>JSON.parse(readFileSync('docs/civic-map/sources/'+k+'.json')).entries);
 const civicTotal=393+civicDigital.length, civicNewCount=134+civicDigital.length, civicDistrictCount=46+civicDigital.filter(r=>r.category==='City / regional'&&/district 3/i.test(r.name+' '+r.description)).length;
 const civic46=JSON.parse(readFileSync('docs/civic-map/sources/civic-reference-v46.json'));
 const civic48=JSON.parse(readFileSync('docs/civic-map/sources/civic-reference-v48.json'));
@@ -43,7 +43,7 @@ try{
 
   // Exact reserve-batch directory and alias checks in the actual game DOM.
   const search=dialog.getByRole('searchbox',{name:'Search public resources'});
-  const newEntries=['civic-district3-transit-housing-reserve-20261228','civic-midwest-water-reserve-20261228','civic-i70-gis-reserve-20261228','civic-brush-creek-regional-gis-reserve-20261228','civic-parade-park-national-landmarks-reserve-20261228','civic-library-midwest-gis-reserve-2026-12-29','civic-boulevards-upper-midwest-reserve-20261229','civic-library-housing-national-gis-20261229','civic-home-repair-west-south-gis-20261229','civic-district3-amenities-pacific-gis-20261229','civic-district3-digital-access-national-gis-20261229']
+  const newEntries=['civic-district3-transit-housing-reserve-20261228','civic-midwest-water-reserve-20261228','civic-i70-gis-reserve-20261228','civic-brush-creek-regional-gis-reserve-20261228','civic-parade-park-national-landmarks-reserve-20261228','civic-library-midwest-gis-reserve-2026-12-29','civic-boulevards-upper-midwest-reserve-20261229','civic-library-housing-national-gis-20261229','civic-home-repair-west-south-gis-20261229','civic-district3-amenities-pacific-gis-20261229','civic-district3-digital-access-national-gis-20261229','civic-district3-careers-national-gis-20261229']
     .flatMap(n=>JSON.parse(readFileSync('docs/civic-map/sources/'+n+'.json')).entries);
   assert.equal(newEntries.length,civicNewCount);
   assert.equal(await dialog.locator('.civic-links li').count(),civicTotal);
