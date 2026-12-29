@@ -1,0 +1,17 @@
+name: Civic Bluford public source review
+on:
+  pull_request:
+    paths: ['deploy/civic-bluford-review.py','.github/workflows/civic-bluford-review.yml']
+permissions:
+  contents: read
+jobs:
+  review:
+    if: github.head_ref == 'reserve/civic-bluford-school-boundaries-20261229' && github.event.action == 'opened'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: ${{ github.event.pull_request.head.sha }}
+          persist-credentials: false
+      - run: python deploy/civic-bluford-review.py
