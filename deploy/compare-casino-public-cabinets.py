@@ -2,11 +2,21 @@
 """Compare exact pinned local cabinet build and public HTML. GET only; never log payloads."""
 import hashlib,json,re,sys
 from pathlib import Path
-from urllib.request import urlopen, Request
+from urllib.request import Request, HTTPRedirectHandler, build_opener
+from urllib.error import HTTPError
+from urllib.parse import urlsplit
 ORIGIN='https://bluebackgaming.com'
+class SameOrigin(HTTPRedirectHandler):
+    def redirect_request(self, req, fp, code, msg, headers, newurl):
+        parsed = urlsplit(newurl)
+        if parsed.scheme != 'https' or parsed.netloc != 'bluebackgaming.com':
+            raise HTTPError(req.full_url, code, 'External redirect held', headers, fp)
+        return super().redirect_request(req, fp, code, msg, headers, newurl)
+
+opener = build_opener(SameOrigin())
 def digest(d): return hashlib.sha256(d).hexdigest()
 def fetch(p):
-    with urlopen(Request(ORIGIN+p,headers={'User-Agent':'Blueback public read-only cabinet comparison/1.0','Cache-Control':'no-cache'},method='GET'),timeout=15) as r:
+    with opener.open(Request(ORIGIN+p,headers={'User-Agent':'Blueback public read-only cabinet comparison/1.0','Cache-Control':'no-cache'},method='GET'),timeout=15) as r:
         if not r.geturl().startswith(ORIGIN+'/'):raise ValueError('external redirect')
         raw=r.read(3*1024*1024+1)
         assert len(raw)<=3*1024*1024

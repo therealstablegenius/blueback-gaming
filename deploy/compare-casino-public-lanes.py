@@ -102,7 +102,7 @@ if same:
                     )
                     result['served_header_differs_from_manifest'] = stamp_fields(data) != manifest_fields
             report['rows'].append(result)
-    for name in ('the-don-saga/index.html','the-don-saga/cuban-smoke/index.html','the-don-saga/truth-after-cuba/index.html','the-don-saga/engine.js','the-don-saga/game.css'):
+    for name in ('the-don-saga/index.html','the-don-saga/cuban-smoke/index.html','the-don-saga/truth-after-cuba/index.html','the-don-saga/cuban-smoke/config.js','the-don-saga/truth-after-cuba/config.js','the-don-saga/engine.js','the-don-saga/game.css'):
         path='/'+name; file=local/name
         result,data=fetch(path)
         result.update(local_asset_exists=file.is_file(),local_raw_sha256=digest(file.read_bytes()) if file.is_file() else None,local_payload_match=bool(data) and file.is_file() and data==file.read_bytes())
@@ -112,7 +112,7 @@ if same:
 last,last_raw=fetch('/build.json')
 report['manifest_after']=last
 report['same_manifest_bytes']=bool(raw) and last_raw==raw
-report['release_ready']=bool(same and report['same_manifest_bytes'] and len(report['rows'])==21 and all(r.get('status')==200 and r.get('local_asset_exists') and not r.get('mitigated') and (r.get('strict_manifest_match') if 'strict_manifest_match' in r else r.get('local_payload_match')) for r in report['rows']))
+report['release_ready']=bool(same and report['same_manifest_bytes'] and len(report['rows'])==23 and all(r.get('status')==200 and r.get('local_asset_exists') and not r.get('mitigated') and (r.get('strict_manifest_match') if 'strict_manifest_match' in r else r.get('local_payload_match')) for r in report['rows']))
 Path('casino-public-readonly-evidence').mkdir(exist_ok=True)
 Path('casino-public-readonly-evidence/static-lane-comparison.json').write_text(json.dumps(report,indent=2))
 for row in report['rows']:print('STATIC_LANE',json.dumps(row),flush=True)
