@@ -23,7 +23,12 @@ export function model(o){let g=new THREE.Group(),name=o.model;
  case 'forklift':box(g,1.2,.65,1.8,0,.65,.15,c.orange);box(g,.75,.3,.7,0,1.05,.2,c.dark);for(let x of [-.5,.5]){for(let z of [-.67,.65])tire(g,x,.3,z,'x',.31);box(g,.09,1.75,.1,x,1.55,-.65,c.dark);box(g,.1,.08,1.0,x,.18,-1.13,c.steel);box(g,.08,1.35,.08,x,1.56,.65,c.dark);}box(g,1.1,.09,1.55,0,2.2,0,c.dark);break;
  case 'swimmer':ell(g,0,.22,0,.37,.18,.8,c.blue);ell(g,0,.28,-.8,.25,.23,.27,0xc58b6c);for(let x of [-1,1]){rod(g,[x*.25,.24,-.3],[x*.65,.18,-1],.115,0xc58b6c);rod(g,[x*.17,.17,.55],[x*.22,.1,1.25],.115,c.blue);}break;
  case 'wheel':tire(g,0,.85,0,'z',.85);for(let j=0;j<8;j++){let a=j*Math.PI/4;cyl(g,.05,.05,.075,.34*Math.cos(a),.85+.34*Math.sin(a),-.22,c.white,'z');}break;
- case 'lamp':box(g,1.35,.7,.45,0,.35,0,c.dark);box(g,1.14,.51,.075,0,.35,-.25,0xe28b69);break;
+ case 'lamp':{
+  box(g,1.35,.7,.45,0,.35,0,c.dark);
+  const forward=o.fault&&o.visualDiscrepancy==='split-lens';
+  box(g,1.14,.51,.075,0,.35,forward?.25:-.25,0xe28b69);
+  break;
+ }
  case 'hose':for(let i=0;i<18;i++){let a=i*Math.PI/9;rod(g,[Math.cos(a)*.75,.18+Math.sin(a)*.12,Math.sin(a)*.75],[Math.cos(a+Math.PI/9)*.75,.18+Math.sin(a+Math.PI/9)*.12,Math.sin(a+Math.PI/9)*.75],.115,c.dark);}cyl(g,.17,.17,.38,.75,.2,0,c.steel,'z');break;
  case 'coupling':cyl(g,.8,.8,.15,0,.35,0,c.steel);box(g,.24,.45,1.4,0,.65,0,c.dark);tor(g,.26,.08,0,.52,-.57,c.orange,'y');break;
  case 'cone':cyl(g,.035,.46,.9,0,.45,0,c.orange);box(g,.95,.08,.95,0,.04,0,c.dark);cyl(g,.21,.27,.16,0,.55,0,c.white);break;
@@ -60,7 +65,27 @@ export function model(o){let g=new THREE.Group(),name=o.model;
  case 'cube':box(g,1.0,.9,1.0,0,.45,0,c.blue);box(g,.77,.04,.77,0,.93,0,c.teal);break;
  default:throw Error('Unknown training model: '+name);
  }
- if(o.fault){const mark=box(g,.14,.025,.6,0,.04,-.72,c.red);mark.rotation.y=.47;const a=rod(g,[-.34,.18,-.45],[.32,.18,-.45],.033,c.red);a.material.emissive.setHex(0x8f120d);}
+ if(o.fault&&name==='wheel'&&o.visualDiscrepancy==='wheel-wear'){
+  // A hatched patch on the virtual sidewall, clear of the hub and grounded
+  // in the original wheel mesh's local coordinates.
+  const patch=new THREE.Group();
+  patch.name='wheel-wear';
+  for(const side of [-1,1]){
+   for(const angle of [.78,1.01,1.24,1.47]){
+    const inner=[.63*Math.cos(angle),.85+.63*Math.sin(angle),side*.164];
+    const outer=[.84*Math.cos(angle+.10),.85+.84*Math.sin(angle+.10),side*.164];
+    rod(patch,inner,outer,.027,0xe9b979);
+   }
+  }
+  g.add(patch);
+ }else if(o.fault&&name==='lamp'&&o.visualDiscrepancy==='split-lens'){
+  const seam=new THREE.Group();
+  seam.name='split-lens';
+  const points=[[-.48,.51,.289],[-.21,.43,.289],[-.09,.48,.289],[.055,.29,.289],[.25,.34,.289],[.48,.16,.289]];
+  for(let i=1;i<points.length;i++)rod(seam,points[i-1],points[i],.026,0x452435);
+  rod(seam,points[3],[.02,.127,.289],.019,0x452435);
+  g.add(seam);
+ }else if(o.fault){const mark=box(g,.14,.025,.6,0,.04,-.72,c.red);mark.rotation.y=.47;const a=rod(g,[-.34,.18,-.45],[.32,.18,-.45],.033,c.red);a.material.emissive.setHex(0x8f120d);}
  return g;
 }
 export function environment(room){let g=new THREE.Group(),interior=!['airfield','road','harbor','pool','energy','construction','zoo','city'].includes(room),floor=room==='pool'||room==='harbor'?0x306b83:interior?0x81919b:room==='airfield'||room==='energy'||room==='zoo'?0x68866a:0x53616a;box(g,30,.18,30,0,-.1,0,floor);

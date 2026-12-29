@@ -1,0 +1,78 @@
+[
+  {
+    "device": "desktop",
+    "model": "wheel",
+    "canvasSize": [
+      754,
+      466
+    ],
+    "pixelsChanged": 237,
+    "differenceBounds": [
+      369,
+      144,
+      415,
+      189
+    ],
+    "sha256": [
+      "83c0f2ac66dcb29215a72f9a3996eb934ee9dbdac01f609901274d27b2157919",
+      "b9c2122289f6c7ce1096edb59d46b7b650459eb448f665915dee293783b1d278"
+    ]
+  },
+  {
+    "device": "desktop",
+    "model": "light",
+    "canvasSize": [
+      754,
+      466
+    ],
+    "pixelsChanged": 1670,
+    "differenceBounds": [
+      338,
+      196,
+      403,
+      252
+    ],
+    "sha256": [
+      "917300c81cb7155e68f837815c55e48857314a120d525e391ded6e118cd087cb",
+      "4eb19aef0f7746fcd8f8ca34f0efe1b43e7654c3ceeeae08ca232fd319f21ea1"
+    ]
+  },
+  {
+    "device": "mobile-emulated",
+    "model": "wheel",
+    "canvasSize": [
+      364,
+      397
+    ],
+    "pixelsChanged": 203,
+    "differenceBounds": [
+      175,
+      122,
+      214,
+      161
+    ],
+    "sha256": [
+      "ffbf84129ea2c69a1b9463f38f003b6958e45edbd97f55743e7415b74ee25ac6",
+      "980c1a2251d823ecdc3037820d8a0bf4dbc912eaaa1c21db96f1992ea3c42167"
+    ]
+  },
+  {
+    "device": "mobile-emulated",
+    "model": "light",
+    "canvasSize": [
+      364,
+      397
+    ],
+    "pixelsChanged": 1290,
+    "differenceBounds": [
+      148,
+      166,
+      204,
+      215
+    ],
+    "sha256": [
+      "c370471cfbafe3b2269d6e2de7d95cdbe1611c118148c424a377d6930a5522db",
+      "64cb3f733f67fd87aa2bbe696b4738a2661832020ec976514604312758a996ac"
+    ]
+  }
+]
