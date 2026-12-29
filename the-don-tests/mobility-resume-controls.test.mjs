@@ -40,8 +40,8 @@ test('resume neutral gate preserves identity and discards held axes, shoulders a
 });
 
 function fixture(role,chapter=9,craft="deepwatch",{embedded=false,autoStart=true,recordStorage}={}){
- const ids=new Map();
- const doc={hidden:false,activeElement:null,body:{dataset:{},classList:{toggle(){}}},addEventListener(){},querySelectorAll(){return []}};
+ const ids=new Map(),motionButtons=new Map();
+ const doc={hidden:false,activeElement:null,body:{dataset:{},classList:{toggle(){}}},addEventListener(){},querySelectorAll(selector){return selector==='[data-motion]'?[...motionButtons.values()]:[]}};
  class Element {
   constructor(tag,id=''){this.tagName=tag.toUpperCase();this.id=id;this.children=[];this.dataset={};this.style={};this.attrs={};this.hidden=false;this.disabled=false;this.value='';this.textContent='';this.ownerDocument=doc}
   append(...nodes){for(const e of nodes){e.parent=this;this.children.push(e)}}
@@ -61,7 +61,8 @@ function fixture(role,chapter=9,craft="deepwatch",{embedded=false,autoStart=true
   }
   getClientRects(){return this.hidden||this.parent?.getClientRects().length===0?[]:[{}]}
   querySelector(q){return q==='[aria-pressed=true]'?this.children.find(e=>e.attrs['aria-pressed']==='true'):null}
-  addEventListener(){}
+  addEventListener(type,handler){(this.events??=new Map()).set(type,handler)}
+  emit(type,event){this.events?.get(type)?.(event)}
   focus(){doc.activeElement=this}
   blur(){doc.activeElement=null}
   click(){this.onclick?.({preventDefault(){}})}
@@ -69,6 +70,11 @@ function fixture(role,chapter=9,craft="deepwatch",{embedded=false,autoStart=true
  const html=readFileSync(new URL('../public/the-don/mobility.html',import.meta.url),'utf8');
  for(const m of html.matchAll(/<([a-z]+)[^>]*?\bid="([^"]+)"[^>]*>/g)){
   const el=new Element(m[1],m[2]);el.hidden=/\bhidden\b/.test(m[0]);ids.set(el.id,el);
+ }
+ for(const [,motion] of html.matchAll(/<button[^>]*data-motion="([^"]+)"/g)){
+  const el=new Element('button');el.dataset.motion=motion;el.captured=new Set();el.captureRequests=[];
+  el.setPointerCapture=id=>{el.captureRequests.push(id);el.captured.add(id)};
+  el.hasPointerCapture=id=>el.captured.has(id);motionButtons.set(motion,el);
  }
  const $=id=>{assert.ok(ids.has(id),'missing UI element '+id);return ids.get(id)};
  doc.getElementById=$;doc.createElement=tag=>new Element(tag);
@@ -107,7 +113,7 @@ function fixture(role,chapter=9,craft="deepwatch",{embedded=false,autoStart=true
  const set=(buttons=[],axes=[0,0])=>{pads=virtualPad(buttons,axes)};
  const snap=()=>win.TheDonMobility.snapshot();
  if(autoStart){$('start').click();tick(2);assert.equal(snap().status,'playing');assert.equal(snap().role,role);assert.equal(snap().episode,chapter);assert.equal(snap().id,craft)}
- return {$,tick,set,snap,exits,emit,storage,previewCounts:()=>[previewOpens,previewCloses],draws:()=>draws,graphics:ready=>{graphicsReady=ready},disconnect:()=>{pads=[]},setPads:next=>{pads=next}};
+ return {$,tick,set,snap,exits,emit,storage,motionButtons,previewCounts:()=>[previewOpens,previewCloses],draws:()=>draws,graphics:ready=>{graphicsReady=ready},disconnect:()=>{pads=[]},setPads:next=>{pads=next}};
 }
 const controls=s=>[s.player.x,s.player.y,s.throttle,s.auxUses];
 test('real vehicle event loop requires neutral after pause-button and controller-menu resume, without blocking normal fresh controls',()=>{
@@ -604,4 +610,47 @@ test('pinned vehicle inspection survives independent selection changes and close
   contexts++;
  }
  assert.equal(contexts,36);
+});
+
+// Pointer capture is acquired before motion begins; a failed or silently
+// rejected capture must not leave an orphaned steering/power input. Use
+// the actual registered page handlers, not only MobilityMotion in isolation.
+test('touch controls fail closed on interrupted capture and preserve concurrent deliberate controls',()=>{
+ let contexts=0;
+ for(const craft of core.FLEET)for(const role of ['don','ally'])for(let chapter=1;chapter<=9;chapter++){
+  const f=fixture(role,chapter,craft.id),{motionButtons:b}=f;
+  const more=b.get('more'),right=b.get('right');
+  const down=(control,pointerId,button=0)=>control.emit('pointerdown',{pointerId,button,preventDefault(){}});
+  const up=(control,pointerId,type='pointerup')=>{control.captured.delete(pointerId);control.emit(type,{pointerId})};
+  const originalCapture=more.setPointerCapture,initial=f.snap();
+  // Browser rejects a pointer that is no longer active. In particular,
+  // no later pointerup is required to recover from a rejected capture.
+  more.setPointerCapture=()=>{throw Object.assign(new Error('Pointer no longer active'),{name:'NotFoundError'})};
+  assert.doesNotThrow(()=>down(more,11));f.tick(3);
+  assert.equal(f.snap().throttle,initial.throttle,'failed capture cannot increase power');
+  more.setPointerCapture=()=>{};down(more,12);f.tick(3);
+  assert.equal(f.snap().throttle,initial.throttle,'silent capture rejection cannot increase power');
+  more.setPointerCapture=undefined;down(more,13);f.tick(3);
+  assert.equal(f.snap().throttle,initial.throttle,'missing capture cannot increase power');
+  more.setPointerCapture=originalCapture;
+  const beforeCapture=more.captureRequests.length;down(more,14,2);f.tick(2);
+  assert.equal(more.captureRequests.length,beforeCapture,'secondary mouse/pen buttons do not acquire motion');
+  assert.equal(f.snap().throttle,initial.throttle);
+  // Two different pointer IDs own steering and power independently.
+  down(more,15);down(right,16);f.tick(2);const moved=f.snap();
+  assert.ok(moved.throttle>initial.throttle&&moved.player.x>initial.player.x);
+  up(more,15,'pointercancel');f.tick(2);const steer=f.snap();
+  assert.equal(steer.throttle,moved.throttle);assert.ok(steer.player.x>moved.player.x);
+  up(right,16,'lostpointercapture');f.tick(2);const neutral=f.snap();
+  assert.equal(neutral.throttle,steer.throttle);assert.equal(neutral.player.x,steer.player.x);
+  f.$('pause').click();const paused=f.snap(),requests=more.captureRequests.length;
+  down(more,17);assert.equal(more.captureRequests.length,requests);
+  f.tick(2);assert.deepEqual(f.snap(),paused);
+  f.$('pause').click();f.tick(2);assert.equal(f.snap().throttle,neutral.throttle);
+  f.graphics(false);down(more,18);assert.equal(more.captureRequests.length,requests);
+  f.graphics(true);f.tick(2);assert.equal(f.snap().throttle,neutral.throttle);
+  f.emit('blur');down(more,19);assert.equal(more.captureRequests.length,requests);
+  contexts++;
+ }
+ assert.equal(contexts,594);
 });

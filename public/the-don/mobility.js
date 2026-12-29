@@ -415,7 +415,19 @@ window.addEventListener('keydown',e=>{
 });
 window.addEventListener('keyup',e=>held.keyup(e.code));
 for(const b of document.querySelectorAll('[data-motion]')){
- b.addEventListener('pointerdown',e=>{e.preventDefault();held.pointerdown(e.pointerId,b.dataset.motion,state?.status==='playing'&&renderer?.canRender());b.setPointerCapture?.(e.pointerId)});
+ b.addEventListener('pointerdown',e=>{
+  // Only acquire deliberate primary-button/touch presses during a visible
+  // course. Capture must succeed before latching motion: an interrupted
+  // pointer can throw or silently reject capture and never deliver pointerup.
+  if(e.button!==0||!visible||state?.status!=='playing'||!renderer?.canRender())return;
+  e.preventDefault();
+  try{
+   if(typeof b.setPointerCapture!=='function'||typeof b.hasPointerCapture!=='function')return;
+   b.setPointerCapture(e.pointerId);
+   if(!b.hasPointerCapture(e.pointerId))return;
+  }catch{return;}
+  held.pointerdown(e.pointerId,b.dataset.motion);
+ });
  for(const event of ['pointerup','pointercancel','lostpointercapture'])b.addEventListener(event,e=>held.pointerup(e.pointerId));
 }
 function suspendInput(){held.clear();padInput.reset();if(state?.status==='playing')pause()}
