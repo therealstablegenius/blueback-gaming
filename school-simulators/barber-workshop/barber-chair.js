@@ -1,5 +1,5 @@
 import * as T from './three.module.js';
-import {COLS,ROWS,ZONES,initial,latch,power,indexChair,liftChair,viewCrown,selectRow,zone,sweep,summary,totals,liftOffset} from './barber-chair-core.js';
+import {COLS,ROWS,ZONES,initial,latch,power,indexChair,liftChair,viewCrown,selectRow,zone,sweep,summary,totals,liftOffset,guardClearance} from './barber-chair-core.js';
 import {createBarberScene} from './barber-chair-model.js';
 const $=id=>document.getElementById(id),canvas=$('view'), low=matchMedia('(max-width:760px)').matches||matchMedia('(prefers-reduced-motion:reduce)').matches;
 let s=initial(),renderer,world,camera,model,observer,paused=false,frame=0,lastW=0,lastH=0,message='Latch the virtual cape to begin.';
@@ -13,7 +13,7 @@ function draw(){
  camera.left=-v*aspect/2;camera.right=v*aspect/2;camera.top=v/2;camera.bottom=-v/2;
  if(s.crown){camera.position.set(0,6.5,.65);camera.lookAt(0,2.1+liftOffset(s),0);}
  else{camera.position.set(0,2.8+liftOffset(s)*.4,5.8);camera.lookAt(.13,1.8+liftOffset(s)*.5,0);}
- camera.updateProjectionMatrix();model.sync(s);renderer.render(world,camera);
+ camera.updateProjectionMatrix();model.sync(s,Number($('grade').value));renderer.render(world,camera);
  Object.assign(canvas.dataset,{frames:String(++frame),drawCalls:String(renderer.info.render.calls),triangles:String(renderer.info.render.triangles),instances:String(model.hair.count),quality:low?'low':'standard'});
 }
 function sync(){
@@ -26,7 +26,7 @@ function sync(){
  $('row').value=String(s.row);$('crown').setAttribute('aria-pressed',String(s.crown));
  $('power').disabled=!s.cape||paused;$('power').textContent=s.enabled?'Tool engaged':'Tool parked';$('power').setAttribute('aria-pressed',String(s.enabled));$('status').textContent=message;
  for(let j=0;j<cellEls.length;j++){const n=s.values[i][j],k=n===z.target?'match':n>z.target?'long':'short',el=cellEls[j],r=Math.floor(j/COLS);el.className='cell '+k+(r===s.row?' active-band':'');el.textContent=k==='match'?'✓':k==='long'?'+':'−';el.title='Band '+(r+1)+', patch '+(j%COLS+1)+': '+k;el.setAttribute('aria-label',el.title);}
- Object.assign(canvas.dataset,{zone:String(i),row:String(s.row),height:String(s.height),position:String(s.position),powered:String(s.enabled),match:String(a.match),short:String(a.short)});
+ Object.assign(canvas.dataset,{zone:String(i),row:String(s.row),height:String(s.height),position:String(s.position),powered:String(s.enabled),grade:$('grade').value,guardClearance:String(guardClearance(Number($('grade').value))),match:String(a.match),short:String(a.short)});
  draw();
 }
 function dispose(){model?.dispose();if(renderer){renderer.dispose();}renderer=model=world=camera=null;lastW=lastH=0;}

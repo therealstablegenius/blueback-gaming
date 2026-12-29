@@ -1,5 +1,5 @@
 // Original Blueback mannequin reuses Dec 26 sweep geometry; indexed chair and patch model added.
-import {COLS,ROWS,ZONES,zone,liftOffset,swivelAngle} from './barber-chair-core.js';
+import {COLS,ROWS,ZONES,zone,liftOffset,swivelAngle,TUFT_HEIGHTS,CUTTER_BOX_Y,CUTTER_BOX_HEIGHT,RING_TUBE,RING_Y,guardOriginOffset} from './barber-chair-core.js';
 const TAU=Math.PI*2;
 export function surface(T,theta,phi){
   const p=new T.Vector3(.64*Math.sin(phi)*Math.sin(theta),2.16+.83*Math.cos(phi),.63*Math.sin(phi)*Math.cos(theta));
@@ -9,12 +9,12 @@ export function surface(T,theta,phi){
 export function angles(zone,f,row=.5){
   return zone===4?[(f-.5)*TAU,.08+.58*row]:[zone*Math.PI/2+(f-.5)*Math.PI/2,.67+(.83*row)];
 }
-export function clipPose(T,zone,position,row){
+export function clipPose(T,zone,position,row,grade=2){
   const [theta,phi]=angles(zone,position/100,(row+.5)/ROWS);
   const {p,normal}=surface(T,theta,phi);
   const tangent=new T.Vector3(Math.cos(theta),0,-Math.sin(theta));tangent.addScaledVector(normal,-tangent.dot(normal)).normalize();
   const third=new T.Vector3().crossVectors(tangent,normal).normalize();
-  return {position:p.addScaledVector(normal,.11),quaternion:new T.Quaternion().setFromRotationMatrix(new T.Matrix4().makeBasis(tangent,normal,third)),normal};
+  return {position:p.addScaledVector(normal,guardOriginOffset(grade)),quaternion:new T.Quaternion().setFromRotationMatrix(new T.Matrix4().makeBasis(tangent,normal,third)),normal};
 }
 export function createBarberScene(T,{low=false}={}){
   const root=new T.Group(), pivot=new T.Group(), materials=[],geometries=[]; root.add(pivot);
@@ -52,24 +52,24 @@ export function createBarberScene(T,{low=false}={}){
   const clip=new T.Group();root.add(clip);
   const body=mesh(new T.BoxGeometry(.14,.34,.17),mat(0x234e59,.42,.2),0,.17,0,clip);
   mesh(new T.BoxGeometry(.22,.055,.20),steel,0,.015,0,clip);
-  mesh(new T.BoxGeometry(.19,.03,.19),dark,0,-.02,0,clip);
+  const cutter=mesh(new T.BoxGeometry(.19,CUTTER_BOX_HEIGHT,.19),dark,0,CUTTER_BOX_Y,0,clip);
   mesh(new T.SphereGeometry(.035,12,8),mat(0xd6be77,.36,.25),0,.23,.092,clip);
-  const ring=mesh(new T.TorusGeometry(.15,.012,6,32),mat(0xffd58a,.45),0,-.085,0,clip);ring.rotation.x=Math.PI/2;
+  const ring=mesh(new T.TorusGeometry(.15,RING_TUBE,6,32),mat(0xffd58a,.45),0,RING_Y,0,clip);ring.rotation.x=Math.PI/2;
   // Target row geometry is a 12-point guide anchored to the actual scalp.
   const guideGeom=new T.BufferGeometry();guideGeom.setAttribute('position',new T.BufferAttribute(new Float32Array(COLS*3),3));
   const guide=new T.Points(guideGeom,new T.PointsMaterial({color:0xe6bc67,size:.035,depthTest:true}));
   geometries.push(guideGeom);materials.push(guide.material);pivot.add(guide);
   const temp=new T.Object3D(),up=new T.Vector3(0,1,0),previous=new Int8Array(ZONES.length*ROWS*COLS).fill(-1);
   let disposed=false,lastZone=-1,lastRow=-1;
-  function sync(s){
-    const lengths=[0,.038,.088,.15],z=zone(s);let dirty=false;
+  function sync(s,grade=2){
+    const z=zone(s);let dirty=false;
     pivot.position.y=liftOffset(s);pivot.rotation.y=swivelAngle(s);capeMesh.visible=s.cape;
     for(let i=0;i<previous.length;i++){
       const patch=i%(ROWS*COLS),zz=Math.floor(i/(ROWS*COLS)),value=s.values[zz][patch];
       if(previous[i]===value)continue;previous[i]=value;dirty=true;
-      const height=lengths[value];
+      const height=TUFT_HEIGHTS[value];
       for(let k=i*samples;k<(i+1)*samples;k++){
-        const a=anchors[k];temp.position.copy(a.p).addScaledVector(a.normal,height*.48);
+        const a=anchors[k];temp.position.copy(a.p).addScaledVector(a.normal,height*.5);
         temp.quaternion.setFromUnitVectors(up,a.normal);temp.scale.set(1,height,1);temp.updateMatrix();hair.setMatrixAt(k,temp.matrix);
       }
     }
@@ -85,11 +85,11 @@ export function createBarberScene(T,{low=false}={}){
     }
     pivot.updateMatrixWorld(true);
     if(s.enabled){
-      const pose=clipPose(T,z,s.position,s.row);
+      const pose=clipPose(T,z,s.position,s.row,grade);
       clip.position.copy(pivot.localToWorld(pose.position));clip.quaternion.copy(pivot.quaternion).multiply(pose.quaternion);
     }else{clip.position.set(1.55,1.22,.43);clip.quaternion.setFromAxisAngle(new T.Vector3(0,0,1),Math.PI/2);}
     ring.visible=s.enabled;
   }
   function dispose(){if(disposed)return;disposed=true;for(const g of new Set(geometries))g.dispose();for(const m of new Set(materials))m.dispose();hair.dispose();}
-  return {root,pivot,hair,clip,anchors,guide,ram,foot,capeMesh,sync,dispose,samples};
+  return {root,pivot,hair,clip,cutter,ring,anchors,guide,ram,foot,capeMesh,sync,dispose,samples};
 }

@@ -1,0 +1,45 @@
+# Blueback mannequin chair — grade-linked cutter clearance (reserve)
+
+2026-12-28 19:56 America/Chicago • specialist: barber academy • source parent [draft #356](https://github.com/therealstablegenius/blueback-gaming/pull/356) at `c7a9a61fe25a94332450b2616facf59e8843238e`. Main checked `26e9d8355c2e000f3901b760a326d3f97c985150`, school `194eb8022aa24a0db9316f13481be3345e9e14d1`, CDL roster `ed32a26704756eaf04a8c0181f5171a1bb3039cf`. Previous rotation [#448](https://github.com/therealstablegenius/blueback-gaming/pull/448). Exact same 27 IDs; least recently worked eligible specialist; independent read-only barber specialist reproduced defect. No deployment, no main merge, no new asset purchase, no feeds, no student data. No shared builder, normal gameplay, audio or networking changes.
+
+## Physical action and reproducible defect
+The learner indexes/lifts the original mannequin, chooses a fictional grade and band, engages the visible tool, and sweeps over discrete patches. In #356, clipPose used constant 0.11 origin offset; cutter lower face at 0.075 model units regardless of grade, while rendered cone tips were 0.98 times the nominal grade height. The displayed cutting tool therefore did not represent the simulated grade. On the parent, the new analytic pose test fails. Independent specialist confirmed the concrete source mismatch.
+
+| Fictional grade | Parent rendered tip | Parent cutter face | Absolute mismatch | Candidate target tip and face |
+|---|---:|---:|---:|---:|
+| Short | .03724 | .075 | .03776 | .038 |
+| Medium | .08624 | .075 | .01124 | .088 |
+| Long | .147 | .075 | .07200 | .150 |
+
+All quantities are **abstract authored model units**, not real-world salon specifications. Candidate uses a shared immutable grade-height lookup, centered cone geometry (base at scalp tangent anchor), grade-specific tool origin = height + lower face offset, and a ring envelope at the same tangent-plane height. The existing orthonormal normal/tangent frame remains intact. Grade selection parks tool before re-engagement; rendered pose receives the same selected grade as the deterministic contact action. No change in contact rules, row/index/lift, paths, patch count, materials, lighting or baseline artwork. No actual hair bending, strands, physical cut force, collision with all surrounding geometry, anatomy realism or tool certification claimed.
+
+## This pass evidence (connector only)
+- Source module code and exact test callbacks evaluated in fresh V8 using a minimal assertion shim; no Node runner or Three/WebGL available (execution relay failed). 4/4 new pure/analytic tests, 6/6 inherited state tests. Actual authored clipPose and surface invoked with a deliberately minimal vector/basis adapter, **not** the Three renderer/quaternion engine. 720 grade×zone×row×patch cases: max plane residual 4.611102534756203e-16, max orthonormal basis residual 4.440892098500626e-16. IEEE-754 double in abstract local units; tolerance 1e-12. Synthetic old fixed pose fails the new test. Five independent mutations caught (fixed grade, old ring, missing cutter offset, wrong normal, invalid grade accepted). See [callback-results.json](evidence/barber-guard-20261228/callback-results.json).
+- Native Three assertions added for actual Quaternion, mesh face and ring geometry, 3 grade inputs across indexed/lift/crown frames, both LODs, actual Float32 tuft matrices/base/tip. **Not executed** on this pass. No current screenshots or device measurement; paired browser harness provided, not run.
+- Earlier #356 report (not retested here): 48 Node tests, school package 63 files, desktop 1280×800 / emulated mobile 390×844 with reduced motion, SwiftShader software WebGL. Actual canvas buffers 722×528 / 364×285; reported load 282.1/414.6 ms and JS handler-return p50/p95/p99 1.7/2.8/3.3 ms desktop, 2.1/6.4/7.2 ms mobile; not end-to-end input latency or physical GPU. Prior 960/480 instances and 16016/11216 triangles, 500 ms idle 0 new draws; draw-call count unavailable. Parent screenshots and results: [exact historical evidence](https://github.com/therealstablegenius/blueback-gaming/tree/c7a9a61fe25a94332450b2616facf59e8843238e/docs/engineering/evidence/barber-chair-20261227).
+
+## Reproduce and release gate (no publish)
+With existing repo dependencies available locally, check out parent and candidate in separate worktrees. Candidate from repo root: `node --test school-simulators/barber-workshop/barber-guard.test.mjs school-simulators/barber-workshop/barber-guard-math.test.mjs school-simulators/barber-workshop/barber-chair.test.mjs`; then `node school-simulators/build.mjs` in both worktrees. Point BASELINE_PREVIEW and CANDIDATE_PREVIEW at distinct builds; run `python docs/engineering/evidence/barber-guard-20261228/paired-browser.py` (existing Playwright/Chromium only, no installs/spend required if absent). Inspect same-pose grade image pairs manually; confirm visible radial displacement, no clipping/penetration or changed state on grade selection, real geometry, focus loss, touch/keyboard and reduced-motion, local export/context recovery with parent harness; test actual mobile/GPU, audio/accessibility, full repo/Graphics and normal-game regressions. Avoid live or real wagers. No native bundle, geometry, full tests or browser passed this run.
+
+## Industry scorecard — released PC feature comparator, no purchase
+[Hairdresser Simulator, publisher Frozen Way/developer GameFormatic, Steam release March 6 2024](https://store.steampowered.com/app/1330560/Hairdresser_Simulator/) publishes styling/cutting/coloring and salon business management features. It is a genre scope reference, not a measured AAA peer. No proprietary code, art, interface or assets copied. Blueback intentionally models a smaller fictional mannequin workshop.
+
+Rubric 0 = absent/failed, 1 = basic prototype, 2 = demonstrably bounded feature, 3 = validated realistic implementation with device evidence, 4 = measured leader-level comparable performance, U = unverified. No composite score because U dominates; scores are scope-specific, not professional aptitude or certified quality.
+
+| Dimension | Candidate evidence/score | Comparator |
+|---|---|---|
+| Material fidelity, photorealism, lighting, indirect light, reflection/shadow | U: parent stylized authored PBR, unchanged; current images absent | Unverified |
+| Geometry/scale and detail, camera, effects, anatomy/animation | 2 local grade-plane model only; realistic anatomy, continuous collision, scene images U | Unverified |
+| Game-feel and interaction | 2 bounded 240-patch mechanics and selected-grade visual linkage in source/analytic model; native feel U | Below documented gameplay breadth; no measured superiority |
+| UI, navigation, onboarding, accessibility & reduced motion | U current actual devices; preserved previous controls and local routes; grade selector parks | Unverified |
+| Frame times, load, memory, input latency/scalability | U current; previous SwiftShader figures above, no real device/GPU | Unverified |
+| Audio, save/recovery, reliability | U current; existing speech/local export/recovery unchanged | Unverified |
+| Multiplayer/network | N/A offline room; no new API or network | No comparable metric |
+| Map fidelity, wagering/demo/receipts | N/A fictional school room | N/A |
+| Polish and regression safety | 2 narrow analytic verification; native/packaging/graphics/release gates blocked | Unverified |
+
+No verified outperforming/comparable commercial measurement. Prior portfolio remains 135 source/alias rows, 121 nav entries, not public game count; main index unchanged 0fd9a1d5899444dd9f100b9cefc1cfc7d4c25792. No new route. Next highest-priority gap physical browser validation; next specialist in fair cadence helicopter.
+
+## Standards, source rights, workflow and production boundary
+- [Three.js reference](https://threejs.org/docs/) (Vector3, Matrix4, Quaternion); existing package pinned 0.170.0, [r170 MIT](https://raw.githubusercontent.com/mrdoob/three.js/r170/LICENSE), no new dependencies, no asset redistribution. Vector adapter deliberately not Three. NASA [NASA-STD-7009B Change 1](https://standards.nasa.gov/node/263) public listing used as VV&A traceability guidance only, no formal compliance or physical validation. No other domains newly claimed.
+- Read exact main (24) and school/parent (25 each) workflow definitions: 26 unique blobs. Production Cloudflare push only main; Azure main/azure-**; school deploy exact school release branch; other named branches/scheduled/dispatch not invoked. PR paths do not match deployment triggers. No main push, no production uploads, no workflow dispatch. Main Cloudflare [52424200755](https://github.com/therealstablegenius/blueback-gaming/actions/runs/52424200755) and Azure [52424200824](https://github.com/therealstablegenius/blueback-gaming/actions/runs/52424200824) failed, monitor reporter 52424552261 succeeded (not gameplay proof). School prior QA failed; direct public home and school URL could not be reached by web retrieval; no live outage conclusion. All releases blocked. Do not merge this reserve into main/production; exact stacked draft to #356 only.
