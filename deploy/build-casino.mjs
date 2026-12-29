@@ -6,6 +6,7 @@ import {buildEngine} from './build-engine.mjs';
 import {writeStorePages} from './store-pages.mjs';
 import {buildSync} from 'esbuild';
 import {readdirSync,cpSync,existsSync,mkdirSync,readFileSync,rmSync,statSync,writeFileSync} from 'node:fs';
+import {stageMisfitsVox} from './stage-misfits-vox.mjs';
 import {join,resolve,dirname} from 'node:path';
 import {fileURLToPath,pathToFileURL} from 'node:url';
 const repo=resolve(dirname(fileURLToPath(import.meta.url)),'..');
@@ -79,6 +80,7 @@ function assemble(out) {
   if(!preservedOpening)floorHtml=floorHtml.replace('poster="hrm-seal-poster.jpg"','poster="/media/opening-poster.webp"').replace('src="hrm-opening.mp4"','src="/media/blueback-opening.mp4"');
   rmSync(out,{recursive:true,force:true});mkdirSync(out,{recursive:true});
   cpSync(rootPublic,out,{recursive:true});
+  stageMisfitsVox(repo,out); // only new title routes load this shared speech package
   buildSync({entryPoints:[join(repo,'graphics/table.js')],bundle:true,minify:true,format:'iife',target:'es2022',logOverride:{'import-is-undefined':'error'},outfile:join(out,'blueback3d.js')});
   cpSync(join(repo,'graphics/THREE-LICENSE.txt'),join(out,'THREE-LICENSE.txt'));
   const target=join(out,'casino-floor');mkdirSync(target);
