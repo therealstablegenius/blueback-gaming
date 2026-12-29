@@ -38,9 +38,9 @@ figcaption{font-size:.95rem;margin:.65rem 0}.big{font-size:1.3rem;font-weight:75
 <fieldset aria-describedby="setupHelp">
 <legend>Nominal reference controls</legend>
 <div class="controls">
-<label for="paper">Paper<select id="paper" disabled><option value="">Select paper</option><option value="same-sheet">Same sheet</option><option value="different-sheet">Different sheet</option></select></label>
-<label for="gap">Support gap<select id="gap" disabled><option value="">Select gap</option><option value="8">8 model units</option><option value="10">10 model units</option><option value="12">12 model units</option></select></label>
-<label for="placement">Counter placement<select id="placement" disabled><option value="">Select placement</option><option value="center">Center</option><option value="edge">Edge</option></select></label>
+<label for="paper">Paper<select id="paper" disabled><option value="" disabled>Select paper</option><option value="same-sheet">Same sheet</option><option value="different-sheet">Different sheet</option></select></label>
+<label for="gap">Support gap<select id="gap" disabled><option value="" disabled>Select gap</option><option value="8">8 model units</option><option value="10">10 model units</option><option value="12">12 model units</option></select></label>
+<label for="placement">Counter placement<select id="placement" disabled><option value="" disabled>Select placement</option><option value="center">Center</option><option value="edge">Edge</option></select></label>
 </div>
 <p class="sub">Reference: same sheet, gap 10 model units, center placement. Matching controls unlock the supplied record; changed conditions cannot generate another value.</p>
 </fieldset>
@@ -108,7 +108,15 @@ function render(){
   else for(const rec of s.ledger){const tr=document.createElement('tr');cell(tr,designName(rec.shape));cell(tr,rec.trial);cell(tr,rec.count);by('ledger').append(tr)}
   by('reference').disabled=!engine.report().ready;if(!engine.report().ready){by('results').hidden=true;by('results').replaceChildren()}
 }
-function send(action){const r=engine.dispatch(action);feedback(r.message,r.ok);render()}
+function send(action){
+ const before=document.activeElement,r=engine.dispatch(action);feedback(r.message,r.ok);render();
+ // A keyboard-activated control must not strand focus when the new state disables it.
+ if(r.ok&&before?.disabled){
+  const stage=engine.snapshot().active?.stage;
+  const next=stage==='prepare'?'paper':stage==='loading'?'add':stage==='ready'?'record':engine.report().ready?'reference':'shape';
+  by(next).focus();
+ }
+}
 by('selectTrial').addEventListener('click',()=>send({type:'select',shape:by('shape').value,trial:Number(by('trial').value)}));
 for(const key of controls)by(key).addEventListener('change',()=>send({type:'configure',key,value:key==='gap'?Number(by(key).value):by(key).value}));
 for(const id of ['discard','begin','add','record','reset'])by(id).addEventListener('click',()=>send({type:id}));
