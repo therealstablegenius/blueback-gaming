@@ -1,0 +1,230 @@
+{
+  "asOf": "2026-12-28T22:07:00-06:00",
+  "main": "26e9d8355c2e000f3901b760a326d3f97c985150",
+  "sourceDoc": "https://wcc.sc.egov.usda.gov/nwcc/site?sitenum=415",
+  "reportExcerpt": {
+    "date": "2026-12-28",
+    "reportAsOf": "2026-12-28T21:00:03Z",
+    "class": "indexed public daily provisional report excerpt; not ingested or directly retrieved",
+    "depthIn": 17,
+    "sweIn": 3.5,
+    "flagsVerified": false,
+    "actualHttp": false
+  },
+  "directRequest": {
+    "attempts": 1,
+    "retrieved": false,
+    "CORS": "unverified",
+    "quota": "unverified",
+    "rights": "public/free documented; specific downstream reuse unverified"
+  },
+  "tests": [
+    {
+      "name": "paired synthetic daily values separate snow depth and SWE, fixed PST anchor",
+      "pass": true
+    },
+    {
+      "name": "station, host/report, exact duration and timezone are locked",
+      "pass": true
+    },
+    {
+      "name": "explicit fixture shape rejects unknown or missing envelope fields",
+      "pass": true
+    },
+    {
+      "name": "original report clock cannot be refreshed by reviewing it again",
+      "pass": true
+    },
+    {
+      "name": "inclusive receipt/report age policy boundaries",
+      "pass": true
+    },
+    {
+      "name": "invalid and future date / outside seven-day window",
+      "pass": true
+    },
+    {
+      "name": "all relevant dates and values remain same pair even unordered",
+      "pass": true
+    },
+    {
+      "name": "latest incomplete day cannot be filled from previous day",
+      "pass": true
+    },
+    {
+      "name": "no duplicate element on a date even if identical",
+      "pass": true
+    },
+    {
+      "name": "newer flagged values block older complete pair",
+      "pass": true
+    },
+    {
+      "name": "unknown fields, units, other station, forecast or period denied",
+      "pass": true
+    },
+    {
+      "name": "missing, strings, NaN, negative and broad overflow rejected, not converted",
+      "pass": true
+    },
+    {
+      "name": "explicit zero snow and SWE accepted; inconsistent water/depth denied",
+      "pass": true
+    },
+    {
+      "name": "previous-day delay and exact 48-hour expiry independent of receipt",
+      "pass": true
+    },
+    {
+      "name": "leap day, year rollover and fixed PST through DST dates",
+      "pass": true
+    },
+    {
+      "name": "row count bound and invalid clock fail closed",
+      "pass": true
+    },
+    {
+      "name": "input untouched and result has no raw rows or route influence",
+      "pass": true
+    },
+    {
+      "name": "five-year calendar sweep retains fixed PST date anchor, including leap and DST boundaries",
+      "pass": true
+    }
+  ],
+  "mutants": [
+    {
+      "name": "allow actual envelope",
+      "detected": true,
+      "failed": [
+        "station, host/report, exact duration and timezone are locked"
+      ]
+    },
+    {
+      "name": "future time guard",
+      "detected": true,
+      "failed": [
+        "original report clock cannot be refreshed by reviewing it again"
+      ]
+    },
+    {
+      "name": "age of report removed",
+      "detected": true,
+      "failed": [
+        "original report clock cannot be refreshed by reviewing it again"
+      ]
+    },
+    {
+      "name": "accept any station",
+      "detected": true,
+      "failed": [
+        "unknown fields, units, other station, forecast or period denied"
+      ]
+    },
+    {
+      "name": "unit guard",
+      "detected": true,
+      "failed": [
+        "unknown fields, units, other station, forecast or period denied"
+      ]
+    },
+    {
+      "name": "quality absent",
+      "detected": true,
+      "failed": [
+        "newer flagged values block older complete pair"
+      ]
+    },
+    {
+      "name": "duplicate date",
+      "detected": true,
+      "failed": [
+        "no duplicate element on a date even if identical"
+      ]
+    },
+    {
+      "name": "newest-day fallback",
+      "detected": true,
+      "failed": [
+        "all relevant dates and values remain same pair even unordered",
+        "latest incomplete day cannot be filled from previous day",
+        "newer flagged values block older complete pair"
+      ]
+    },
+    {
+      "name": "DST shifted anchor",
+      "detected": true,
+      "failed": [
+        "paired synthetic daily values separate snow depth and SWE, fixed PST anchor",
+        "leap day, year rollover and fixed PST through DST dates"
+      ]
+    },
+    {
+      "name": "expiry removed",
+      "detected": true,
+      "failed": [
+        "previous-day delay and exact 48-hour expiry independent of receipt"
+      ]
+    },
+    {
+      "name": "pair consistency removed",
+      "detected": true,
+      "failed": [
+        "explicit zero snow and SWE accepted; inconsistent water/depth denied"
+      ]
+    },
+    {
+      "name": "actual eligibility",
+      "detected": true,
+      "failed": [
+        "paired synthetic daily values separate snow depth and SWE, fixed PST anchor",
+        "station, host/report, exact duration and timezone are locked",
+        "explicit fixture shape rejects unknown or missing envelope fields",
+        "original report clock cannot be refreshed by reviewing it again",
+        "invalid and future date / outside seven-day window",
+        "latest incomplete day cannot be filled from previous day",
+        "no duplicate element on a date even if identical",
+        "newer flagged values block older complete pair",
+        "unknown fields, units, other station, forecast or period denied",
+        "missing, strings, NaN, negative and broad overflow rejected, not converted",
+        "explicit zero snow and SWE accepted; inconsistent water/depth denied",
+        "previous-day delay and exact 48-hour expiry independent of receipt",
+        "row count bound and invalid clock fail closed"
+      ]
+    }
+  ],
+  "calendar": {
+    "count": 1827,
+    "failures": 0,
+    "first": "2024-01-01",
+    "last": "2028-12-31"
+  },
+  "method": "isolated V8 exact authored callbacks, minimal assert adapter; not Node/browser",
+  "flight": {
+    "scheduleCandidates": 2,
+    "candidateSourceCalls": 0,
+    "assessedObservations": 0,
+    "eligible": 0,
+    "reason": "sole-poller quota ledger unavailable; no raw identifiers retained"
+  },
+  "rail": {
+    "inquiriesDraft": 2,
+    "matchingSent": 0,
+    "replies": 0,
+    "verifiedAccess": false
+  },
+  "native": "unavailable; no full build or current actual browser/device",
+  "workflow": {
+    "count": 24,
+    "productionTriggerMatch": false
+  },
+  "mainCloudflare": 52424200755,
+  "mainAzure": 52424200824,
+  "liveMonitor": {
+    "run": 52442508957,
+    "httpPass": 22,
+    "httpTotal": 34,
+    "browser": "skipped"
+  },
+  "release": "reserve only"
+}
