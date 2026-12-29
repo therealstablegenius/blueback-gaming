@@ -1,0 +1,47 @@
+name: SimKit tug bollard reserve QA
+on:
+  pull_request:
+    branches: ['reserve/tug-berth-alignment-20261228']
+    paths:
+      - '.github/workflows/simkit-tug-bollard-reserve.yml'
+      - 'school-simulators/tug-bollard.test.mjs'
+      - 'school-simulators/tug-bollard-browser.mjs'
+      - 'axiom0-casino/floor/practice3d-core.js'
+      - 'axiom0-casino/floor/practice3d-models.js'
+permissions:
+  contents: read
+jobs:
+  isolated:
+    if: github.head_ref == 'reserve/tug-bollard-sweep-20261229'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 18
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: ${{ github.event.pull_request.head.sha }}
+          fetch-depth: 2
+          persist-credentials: false
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 24
+      - run: npm install --no-audit --no-fund
+      - name: Exact source, real model geometry and other room checks
+        run: |
+          if [ ! -e axiom0-casino/floor/three.module.js ]; then ln -s ../../node_modules/three/build/three.module.js axiom0-casino/floor/three.module.js; fi
+          node --preserve-symlinks --test school-simulators/tug-clearance.test.mjs school-simulators/tug-berth.test.mjs school-simulators/tug-bollard.test.mjs school-simulators/immersive.test.mjs
+      - run: npm install --no-save --package-lock=false playwright
+      - run: npx playwright install --with-deps chromium
+      - name: Build isolated school preview and exact parent runtime comparison
+        run: |
+          node school-simulators/build.mjs
+          cp -a dist-school-preview baseline-preview
+          git show HEAD^:axiom0-casino/floor/practice3d-core.js > baseline-preview/casino-floor/practice3d-core.js
+          git show HEAD^:axiom0-casino/floor/practice3d-models.js > baseline-preview/casino-floor/practice3d-models.js
+      - name: Offline desktop keyboard and mobile touch comparison
+        run: node school-simulators/tug-bollard-browser.mjs
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: tug-bollard-reserve-evidence
+          path: tug-bollard-evidence
+          if-no-files-found: ignore

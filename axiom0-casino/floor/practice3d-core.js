@@ -34,6 +34,11 @@ const record=(r,e)=>{r.actions.push({step:r.step,...e});if(r.actions.length>1000
 const TUG_RADIUS = TUG_BERTH.radius;
 const TUG_HALF_SEGMENT = TUG_BERTH.halfAxis;
 const BUOY_RADIUS = 0.46;
+// Exact fictional harbor cylinders already drawn by practice3d-models.js.
+// Heights overlap the waterline hull; use conservative plan-space disks only.
+export const HARBOR_BOLLARDS = Object.freeze(
+ [-11,-7,-3,1,5,9].map(z=>Object.freeze({x:10.5,z,radius:.17,height:.6,y:.3}))
+);
 const SWEEP_SPACING = 0.12;
 
 function tugContact(objects, start, end) {
@@ -54,6 +59,15 @@ function tugContact(objects, start, end) {
   const hullRadius = TUG_RADIUS + padding;
   if (centerX + Math.abs(axisX) * TUG_HALF_SEGMENT + hullRadius >= 10.5) return 'East quay';
   if (centerZ - Math.abs(axisZ) * TUG_HALF_SEGMENT - hullRadius <= -11) return 'North quay';
+  // The fixed quay cylinders protrude into the practice water surface; their
+  // centers are not run objects, so they were absent from the old collision list.
+  for (const bollard of HARBOR_BOLLARDS) {
+   const dx = bollard.x - centerX;
+   const dz = bollard.z - centerZ;
+   const along = clamp(dx * axisX + dz * axisZ, -TUG_HALF_SEGMENT, TUG_HALF_SEGMENT);
+   if (Math.hypot(dx - along * axisX, dz - along * axisZ) <= hullRadius + bollard.radius)
+    return 'East quay bollard';
+  }
   for (const buoy of buoys) {
    const dx = buoy.x - centerX;
    const dz = buoy.z - centerZ;
