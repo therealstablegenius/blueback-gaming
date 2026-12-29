@@ -138,3 +138,7 @@ Full current 59-door inventory, inherited non-door/casino coverage and current e
 
 [Current rotating inventory](realism-evidence/2026-12-28-don-cleated-crates/coverage.md) preserves independent EKG and other reserve checkpoints and records a dedicated Don scene update. Original grounded cleated wood crates replace primitive floating boxes without moving the seeded props; three asset tiers, shared geometry and procedural grain, 124 scoped Node tests, 29 waveform checks, four paired actual loopback desktop/touch browser cases. [Measured evidence and before/after captures](realism-evidence/2026-12-28-don-cleated-crates/README.md). Existing 201 missing original recordings still outstanding. No release authorization; HOLD.
 
+
+## 2026-12-29 — dedicated Don grouped narration handoff
+
+[Current 60-door rotation and evidence](realism-evidence/2026-12-29-don-caption-handoff/coverage.md) records the current inventory, existing reserve work, and a bounded inter-clip caption ownership repair in a child feature branch. Scoped deterministic baseline 2/5 → 5/5 new cases; 124/124 → 129/129 total Node cases; 29/29 existing original MP3 waveform checks. Actual browser launch unavailable locally; paired desktop/touch workflow staged. No map, shared engine, assets, saves or production writes; release HOLD.

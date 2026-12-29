@@ -61,7 +61,7 @@ function toggleGameplayCamera(){if(!['playing','paused'].includes(screen)||inspe
  const view=world.gameplayView==='close'?'wide':'close';input.fire=false;input.aim=null;world.setGameplayView(view,state);
  const b=$('gameplay-camera');b.textContent=view==='close'?'Wide view':'Close view';b.setAttribute('aria-pressed',String(view==='wide'));
 }
-function togglePause(){if(screen==='playing'){playingBeforePause=true;captions.suspend(performance.now(),{keepActive:narration.isPlayingGameplayCaption(captions.active?.text)});screen='paused';narration.pause();keys.clear();input.fire=false;$('pause').textContent='Resume';$('inspect-character').hidden=false;caption('Paused. Select Resume to continue.',120)}else if(screen==='paused'){closeInspection();$('inspect-character').hidden=true;screen='playing';narration.resume();$('pause').textContent='Pause';last=performance.now();restorePlayingCaption()}}
+function togglePause(){if(screen==='playing'){playingBeforePause=true;captions.suspend(performance.now(),{keepActive:narration.holdsGameplayCaption(captions.active?.text)});screen='paused';narration.pause();keys.clear();input.fire=false;$('pause').textContent='Resume';$('inspect-character').hidden=false;caption('Paused. Select Resume to continue.',120)}else if(screen==='paused'){closeInspection();$('inspect-character').hidden=true;screen='playing';narration.resume();$('pause').textContent='Pause';last=performance.now();restorePlayingCaption()}}
 function doInteraction(){
  if(screen!=='playing'||interact(state))return;
  const line=nextCharacterLine(character,state,{manual:true});
@@ -99,7 +99,7 @@ function updateGameplayCaption(t){
  const advisory='Stay near your partner. Use your protective field.';
  const events=state.events.splice(0),important=events.filter(message=>message!==advisory);
  if(important.length){caption(important.join(' · '));return}
- if(!captions.expired(t)||narration.isPlayingGameplayCaption(captions.active?.text))return;
+ if(!captions.expired(t)||narration.holdsGameplayCaption(captions.active?.text))return;
  const line=nextCharacterLine(character,state);
  if(line){caption(line,5,character.lastContext);return}
  if(events.includes(advisory)){caption(advisory);return}
