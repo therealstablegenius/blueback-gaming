@@ -34,6 +34,11 @@ async function exercise(browser,mobile){
    document.addEventListener('webglcontextlost',()=>window.audit.lost++,true);
    document.addEventListener('webglcontextrestored',()=>window.audit.restored++,true);
    if(window.speechSynthesis)speechSynthesis.speak=()=>window.audit.narration++;
+   // Capture intermediate blobs from the actual export handler without triggering
+   // dozens of OS download events. Real initial and final downloads stay required.
+   const createURL=URL.createObjectURL,click=HTMLAnchorElement.prototype.click;
+   URL.createObjectURL=function(blob){if(window.audit.captureOnly)window.audit.blob=blob;return createURL.call(this,blob);};
+   HTMLAnchorElement.prototype.click=function(){if(window.audit.captureOnly&&this.download==='blueback-metacognition-practice.json')return;return click.apply(this,arguments);};
    let prior;function measure(t){if(prior!==undefined&&window.audit.frames.length<180)window.audit.frames.push(t-prior);prior=t;requestAnimationFrame(measure);}requestAnimationFrame(measure);
   });
   const page=await context.newPage();
@@ -49,14 +54,19 @@ async function exercise(browser,mobile){
   const act=async()=>{if(mobile)await activate('#action');else{await page.locator('#view').focus();await page.keyboard.press('Enter');}};
   const move=dir=>activate('[data-move="'+dir+'"]');
   const select=id=>page.locator('#object').selectOption(id);
-  const log=async()=>{const [file]=await Promise.all([page.waitForEvent('download'),activate('#export')]);assert.equal(file.suggestedFilename(),'blueback-metacognition-practice.json');const j=JSON.parse(await readFile(await file.path(),'utf8'));assert.equal(j.lab,'metacognition');assert.equal(j.trainingOnly,true);assert.deepEqual(Object.keys(j).sort(),['lab','paper','run','trainingOnly']);assert.equal(j.paper,null);return j.run;};
+  const log=async(real=false)=>{
+   let j;
+   if(real){const [file]=await Promise.all([page.waitForEvent('download'),activate('#export')]);assert.equal(file.suggestedFilename(),'blueback-metacognition-practice.json');j=JSON.parse(await readFile(await file.path(),'utf8'));}
+   else j=await page.evaluate(async()=>{window.audit.captureOnly=true;window.audit.blob=null;try{document.querySelector('#export').click();if(!window.audit.blob)throw Error('Export handler produced no blob');return JSON.parse(await window.audit.blob.text());}finally{window.audit.captureOnly=false;window.audit.blob=null;}});
+   assert.equal(j.lab,'metacognition');assert.equal(j.trainingOnly,true);assert.deepEqual(Object.keys(j).sort(),['lab','paper','run','trainingOnly']);assert.equal(j.paper,null);return j.run;
+  };
   const geom=await page.evaluate(async()=>{
    const [{model},THREE,{LABS}]=await Promise.all([import('/simulation-lab/practice3d-models.js'),import('/simulation-lab/three.module.js'),import('/simulation-lab/practice3d-specs.js')]);
    const cube=LABS.metacognition.objects.find(o=>o.id==='observation'),board=LABS.metacognition.objects.find(o=>o.id==='evidence');
    const cb=new THREE.Box3().setFromObject(model(cube)),bb=new THREE.Box3().setFromObject(model(board));return {blockBottom:cb.min.y,blockWidth:cb.max.x-cb.min.x,top:bb.max.y};
   });
   assert.ok(Math.abs(geom.blockBottom)<1e-7);assert.ok(Math.abs(geom.blockWidth-1)<1e-6);assert.ok(Math.abs(geom.top-.54)<1e-6);
-  await context.setOffline(true);await activate('#narrate');
+  await context.setOffline(true);await activate('#narrate');assert.equal((await log(true)).step,0);
   await select('claim');await act();assert.equal((await log()).step,0);
   await select('observation');await act();assert.equal((await log()).step,0);
   // Lower the low cube up to the solid board; horizontal contact cannot enter.
@@ -90,13 +100,13 @@ async function exercise(browser,mobile){
    assert.deepEqual([after.objects[id].x,after.objects[id].z],[o.x,o.z]);
    assert.equal(after.objects[id].y,.54);assert.equal(after.objects[id].placed,true);
   }
-  const complete=await log();assert.equal(complete.completed,true);assert.deepEqual(complete.actions.map(a=>a.id),['observation','claim','data']);
+  const complete=await log(true);assert.equal(complete.completed,true);assert.deepEqual(complete.actions.map(a=>a.id),['observation','claim','data']);
   await activate('#reset');const reset=await log();assert.equal(reset.step,0);assert.equal(reset.objects.observation.y,0);assert.equal(reset.objects.observation.placed,false);
   assert.deepEqual(await context.cookies(),[]);assert.equal(await page.evaluate(()=>localStorage.length+sessionStorage.length),0);
   assert.deepEqual(blocked,[]);assert.deepEqual(errors,[]);
   const audit=await page.evaluate(()=>window.audit);assert.equal(audit.narration,1);
   const frames=audit.frames.slice(10).sort((a,b)=>a-b),q=p=>frames[Math.min(frames.length-1,Math.floor(frames.length*p))];
-  const row={viewport,keyboard:!mobile,touch:mobile,physicalPlacements:3,lowBoardBlocked:true,airborneRejected:true,localExport:true,offlineAfterLoad:true,contextRecovered:true,geometry:geom,draws:audit.draws,frameSamples:frames.length,rafMs:{p50:q(.5),p95:q(.95),p99:q(.99)},externalRequests:blocked.length,storageEntries:0,narrationRequests:1};
+  const row={viewport,keyboard:!mobile,touch:mobile,physicalPlacements:3,lowBoardBlocked:true,airborneRejected:true,realLocalDownloads:2,intermediateExportBlobChecks:true,offlineAfterLoad:true,contextRecovered:true,geometry:geom,draws:audit.draws,frameSamples:frames.length,rafMs:{p50:q(.5),p95:q(.95),p99:q(.99)},externalRequests:blocked.length,storageEntries:0,narrationRequests:1};
   results.push(row);console.log('EVIDENCE_BOARD_PASS',JSON.stringify(row));
  }finally{await context.close();}
 }

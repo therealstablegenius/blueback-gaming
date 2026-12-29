@@ -13,3 +13,6 @@ Roster file has 27 entries and stale null timestamps; checked open PR and title 
 | metacognition | 2026-12-29 11:32 | school 194eb802; context QA 141e5c92 | opt-in supported blocks; paired Node/Chromium run pending | physical-device/audio/instructor review and shared repository gates remain held |
 | metacognition_ops | not worked this pass | original workflow | unchanged | next eligible rotation |
 | bodywork, consent, range, vault | not worked | explicitly restricted | unchanged | no public activation |
+
+### Initial exact-head result and repeat
+0b27e3567d2897431283159854f85546dcaaaaac / workflow 52511644620: baseline reproduced; institute SimKit 45/45, institute 8/8, immersive + worker 47/47, 63 preview assets, 28 original desktop action routes and mobile truck controls passed. Independent evidence-room browser blocked at repeated download event after prior actual JSON downloads and context restore. No proof of full room completion. Repeat changes only the harness: inspect intermediate actual export-handler blobs without dispatching OS downloads, retain actual initial/final JSON downloads on both viewports, and retain offline/fault/physics gates. The repeated browser gate remains pending at the next commit; do not count it as passed.
