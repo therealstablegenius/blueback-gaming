@@ -1,0 +1,182 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>EKG Lab | Blueback University</title>
+<meta name="theme-color" content="#081018">
+<link rel="stylesheet" href="./ekg.css">
+<link rel="stylesheet" href="./lab-voice.css">
+<script type="module" src="./ekg-bootstrap.js"></script>
+</head>
+<body>
+<header><div class="shell head">
+<a class="brand" href="https://bluebackgaming.com/institute"><svg width="36" height="36" viewBox="0 0 36 36" aria-hidden="true"><rect x="1" y="1" width="34" height="34" fill="#63ebbb" rx="9"/><path d="M4 19H11L15 9L19 27L23 15L26 19H32" fill="none" stroke="#092221" stroke-width="2.5" stroke-linejoin="round"/></svg>Blueback University</a>
+<div class="row headlinks"><a href="./anatomy.html" id="bodyLink">3D anatomy</a><a href="./howard.html?course=MED-140">Howard · Practice tests</a><a id="opLink" href="./operating-room.html">Operating Room</a></div>
+</div></header>
+<main class="shell" data-noread>
+<div class="spread hero"><div><div class="kicker">MED-140 &nbsp; / &nbsp; Cardiac monitoring</div><h1>EKG Lab</h1></div>
+<button id="narrator" aria-pressed="false">Narrator off</button></div>
+<nav class="tabs" aria-label="EKG practice" role="tablist">
+<button data-tab="monitor" role="tab">Monitor</button><button data-tab="learn" role="tab">Learn</button><button data-tab="read" role="tab">Read a strip</button><button data-tab="leads" role="tab">12-lead placement</button><button data-tab="electricity" role="tab">Heart electricity</button></nav>
+<div id="linked" hidden></div>
+<section id="monitor" class="pane" aria-labelledby="ekg-scenario-title">
+<div class="spread"><div><h2 id="ekg-scenario-title" tabindex="-1">Patient monitor</h2><div class="sub" id="ekg-unlock-notice"></div></div>
+<div class="row tools"><select id="ekg-mode-select" aria-label="Scenario mode">
+<option value="base">Base Mode</option><option value="twins">Twin patients</option><option value="stress" disabled>Stress Mode · locked</option>
+<option value="gauntlet" disabled>Gauntlet · locked</option></select>
+<button id="ekg-beep-toggle" aria-pressed="false">Beep off</button>
+<button class="primary" id="ekg-start-btn">Start scenario</button></div></div>
+<div class="monitor-screen">
+<div class="vitals" aria-label="Patient telemetry">
+<div><span>Heart rate</span><b id="ekg-hr">—</b> <small>bpm</small></div>
+<div><span>Pulse</span><b id="ekg-pulse">Unchecked</b></div>
+<div><span>Blood pressure</span><b id="ekg-bp">—</b> <small>mmHg</small></div>
+<div><span>SpO₂</span><b id="ekg-spo2">—</b></div>
+</div>
+<div class="signal-label"><span id="signal-status">Reference strip</span><span id="time">00:00</span></div>
+<div class="graph" id="ekg-canvas-wrap">
+<canvas id="ekg-canvas" aria-label="Simulated ECG tracing"></canvas>
+<button id="caliper-a" data-label="C1" role="slider" class="caliper" aria-label="First caliper"></button>
+<button id="caliper-b" data-label="C2" role="slider" class="caliper" aria-label="Second caliper"></button>
+</div>
+<div class="spread strip-meta"><span id="ekg-calibration"></span><strong id="ekg-caliper-readout"></strong></div>
+</div>
+<div class="cue"><b id="cueLabel">Patient assessment</b><p id="ekg-cue">Start a scenario, check the pulse and decide what the team should do next.</p></div>
+<div class="actions" role="group" aria-label="Clinical interventions">
+<button data-action="check_pulse" disabled>Check pulse</button><button data-action="keep_watching" disabled>Keep watching</button><button data-action="start_cpr" disabled>Start CPR</button><button data-action="defibrillate" disabled>Defibrillate</button><button data-action="call_it_in" disabled>Call it in</button></div>
+<div id="ekg-debrief" tabindex="-1" hidden><h3 id="outcome"></h3><p id="reason"></p><div id="replay"></div><div id="leak"></div>
+<details><summary>Decision timeline</summary><ol id="timeline"></ol><button id="review-strip">Review original strip</button></details></div>
+<div class="spread stats"><span>Session score &nbsp;<b id="ekg-score">0 / 0</b></span><span>Overall mastery &nbsp;<b id="ekg-mastery">0 / 13</b></span><span id="stress-progress"></span></div>
+<details id="history"><summary>Practice history</summary><div id="history-list"></div></details>
+<details id="instructor"><summary>Instructor case builder</summary>
+<form id="author"><p>Use fictional details only. Choose a clinical template to keep the vital signs and scoring consistent. Instructor cases are practice only.</p>
+<div class="fields"><label>Title<input required maxlength="64" name="title"></label><label>Clinical template<select name="template" id="template"></select></label></div>
+<label>Opening context<textarea required name="context" maxlength="360" placeholder="A visitor arrives at the clinic after walking up two flights of stairs."></textarea></label>
+<div class="row"><button class="primary">Save case</button><button type="button" id="export">Export cases</button><label class="file">Import JSON<input type="file" id="import" accept=".json,application/json"></label></div>
+</form><p id="author-status"></p><div id="custom"></div></details>
+</section>
+<section id="learn" class="pane" hidden>
+<div class="spread"><h2>Rhythm library</h2><div class="row"><select id="lsel" aria-label="Choose a rhythm"></select><button id="lcal" aria-pressed="false">Calipers</button></div></div>
+<p><button id="openCycle">Follow the electrical signal through one beat</button></p>
+<div class="graph paper"><canvas id="lstrip" aria-label="Learning strip"></canvas></div><div class="spread strip-meta"><span id="lscale"></span><strong id="lmeas"></strong></div>
+<div class="cue"><h3 id="lname"></h3><p id="lnotes"></p><p id="lmeasures"></p></div>
+<p>Each small box is 40 ms. Five small boxes make 200 ms. The reference pulse at the left is 1 mV high and 200 ms wide. Use two points on the strip or move either caliper with the arrow keys.</p>
+<p>For a regular rhythm, divide 300 by the number of large boxes between R waves. For an irregular rhythm, count the complexes in the visible strip and multiply by 60 divided by the strip duration in seconds.</p>
+</section>
+<section id="read" class="pane" hidden>
+<div class="spread"><h2 id="qnum">Strip 1</h2><span id="qtally"></span><button id="qcal" aria-pressed="false">Calipers</button></div>
+<div class="graph paper"><canvas id="qstrip" aria-label="Unknown rhythm"></canvas></div>
+<div class="spread strip-meta"><span id="qscale"></span><strong id="qmeas"></strong></div>
+<p class="sub">Read five features, then identify the rhythm. For isolated ectopy, grade the underlying P, PR and QRS. Enter 0 if there are no QRS complexes.</p>
+<form id="five"><div class="fields">
+<label>1 · Rate (bpm)<input id="qrate" name="hr" type="number" min="0" max="300" required></label>
+<label>2 · Regularity<select name="regularity" required></select></label>
+<label>3 · P waves<select name="pWavePresent" required></select></label>
+<label>4 · PR interval<select name="prCategory" required></select></label>
+<label>5 · QRS duration<select name="qrsCategory" required></select></label>
+<label>Rhythm<select name="rhythmId" required></select></label>
+</div><div class="row"><button id="qgrade" class="primary">Grade strip</button><button type="button" id="qshow">Show answers</button><button type="button" id="qnext" disabled>Next strip</button></div></form>
+<p id="qfeedback" tabindex="-1"></p>
+</section>
+<section id="leads" class="pane" hidden>
+<div class="spread"><h2>12-lead placement</h2><strong id="lscore"></strong></div>
+<p><button id="openPads">Why each electrode goes here</button> <span class="sub">Opening the guide after your first drop makes this attempt assisted.</span></p>
+<p id="leadHint">Place ten electrodes. Drag or select an electrode, then tap the patient. With a keyboard, select one, move with the arrows and press Enter. Hold Shift for larger steps.</p>
+<div class="placement">
+<svg id="torso" viewBox="0 0 100 100" tabindex="0" aria-label="Patient facing you. Patient right is on your left." aria-describedby="leadHint">
+<defs><linearGradient id="skin"><stop stop-color="#996143"/><stop offset=".46" stop-color="#d8a77f"/><stop offset="1" stop-color="#a36749"/></linearGradient></defs>
+<g fill="url(#skin)" stroke="#865331" stroke-width=".5">
+<path d="M42 4L42 8Q40 11 25 13Q14 14 12 25L5 61Q4 67 10 67L16 61L21 29L21 52Q24 60 22 68L28 72L48 72L50 69L52 72L72 72L78 68Q76 60 79 52V29L84 61L90 67Q96 67 95 61L88 25Q86 14 75 13Q60 11 58 8L58 4"/>
+<path d="M25 78Q27 85 28 96L41 96L43 78M57 78L59 96L72 96L75 78"/>
+</g>
+<g fill="none" stroke="#714630" stroke-width=".55"><path d="M28 17Q38 13 48 19H52Q62 13 72 17M47 19L48 46L50 49L52 46L53 19"/><path id="ribs"/></g>
+<path d="M65 15V53M72 18V53M79 28V53" fill="none" stroke="#613e32" stroke-width=".36" stroke-dasharray="1.2 1"/>
+<g fill="#d1e3f0" font-size="3.2" font-weight="600"><text x="4" y="6">Patient R</text><text x="96" y="6" text-anchor="end">Patient L</text><text x="50" y="75.8" text-anchor="middle" font-size="2.8">Lower legs · detail</text></g>
+<g id="placed"></g><g id="targets"></g><g id="cursor" stroke="#fff" stroke-width=".6" fill="none" visibility="hidden"><circle r="3"/><path d="M-5 0H5M0 -5V5"/></g>
+</svg>
+<div><div id="tray" aria-label="Electrodes"></div><p id="lposition" role="status"></p>
+<div class="row"><button id="lgrade" class="primary">Check placement</button><button id="lreset">Start over</button><button id="lshow">Show answers</button></div>
+<p class="sub">Full credit for an accurate drop, 60 points for a near miss. Revealing answers ends this attempt.</p>
+<div id="lfeedback" tabindex="-1"></div></div>
+</div>
+</section>
+<section id="electricity" class="pane" hidden>
+<div class="spread"><h2>Heart electricity</h2><button id="speakLesson">Read this section aloud</button></div>
+<div class="row chapters" role="group" aria-label="Lesson chapters">
+<button data-lesson="pads">1 · Ten electrodes</button><button data-lesson="axis">2 · Twelve views</button>
+<button data-lesson="cycle">3 · One heartbeat</button><button data-lesson="cell">4 · Inside a cell</button></div>
+<div id="pads" data-page>
+<div class="lessonSplit">
+<div id="padMap"></div>
+<div>
+<div class="kicker">Resting adult EKG &nbsp; / &nbsp; Patient facing you</div>
+<h3>Why does each tab go there?</h3>
+<p>An electrode is the adhesive tab touching the skin. A lead is a voltage comparison. Standard positions give us a consistent viewpoint so we can compare recordings. The patient’s right is on your left.</p>
+<div class="lessonButtons" id="padSwitch" role="group" aria-label="Choose an electrode"></div>
+<div class="cue"><h3 id="padTitle"></h3><p id="padWhere"></p><p id="padWhy"></p></div>
+<p id="padTip"></p>
+<button id="practicePads" class="primary">Practice placement</button>
+</div></div>
+<p class="sub">The body drawing is schematic. On a person, identify the actual rib spaces and chest landmarks. Keep the sites on the chest wall, under breast tissue when it overlies a site. Follow local supervision, privacy and consent procedures.</p>
+</div>
+<div id="axis" data-page hidden>
+<h3>How can the same beat look different?</h3>
+<p>Three measuring limb electrodes give six frontal views. The right leg helps reduce interference. Each chest electrode compares its voltage with the average of the right arm, left arm and left leg signals. Those six views look across the horizontal plane.</p>
+<div class="lessonSplit">
+<div>
+<svg viewBox="0 0 320 282" id="compass" role="img" aria-label="Frontal lead axes viewed facing the patient. The gold arrow represents the direction of depolarization.">
+<circle cx="160" cy="140" r="106" fill="#08141f" stroke="#395065"/>
+<g id="leadLines"></g>
+<g id="electricVector" fill="#ffc767"><path d="M158 137H233V130L253 140 233 150V143H158Z"/><circle cx="160" cy="140" r="6"/></g></svg>
+<label for="electricAngle">Depolarization direction <strong id="angleText"></strong></label>
+<input type="range" id="electricAngle" min="-180" max="180" step="5" value="60">
+</div>
+<div><p>Choose a view, then rotate the gold arrow. A wave of depolarization traveling toward a lead’s positive pole makes an upward deflection. Away makes a downward deflection. At right angles, very little of that vector is recorded.</p>
+<div id="axisSwitch" class="row" role="group" aria-label="Frontal lead"></div>
+<div class="cue"><h3 id="axisTitle"></h3><p id="axisWhy"></p>
+<svg viewBox="0 0 300 94" role="img" aria-label="Relative signal for this instant of ventricular activation"><path d="M0 47H300" stroke="#7890a2" stroke-dasharray="4 3"/><path id="projection" stroke="#65edbc" stroke-width="3" fill="none"/></svg>
+<strong id="axisEffect"></strong></div>
+<p>Try +60° in II, aVR and aVL. The arrow stays fixed as the view changes. This is one instant of activation, drawn at a relative scale. A real QRS sums many changing vectors.</p></div></div>
+</div>
+<div id="cycle" data-page hidden>
+<div class="spread"><h3>One beat in lead II</h3><span class="sub">Illustration · 75 bpm · 800 ms</span></div>
+<svg id="beatLesson" viewBox="0 0 800 210" role="img" aria-label="Schematic lead II strip, with P, Q, R, S and T waves. Choose a part below to highlight its timing.">
+<defs><pattern id="electroGrid" width="40" height="40" patternUnits="userSpaceOnUse"><path d="M40 0H0V40" stroke="#284153" fill="none"/></pattern></defs>
+<rect width="800" height="210" fill="url(#electroGrid)"/>
+<rect id="phaseLight" y="0" height="210" fill="#ffc767" opacity=".18"/>
+<path d="M0 126H60C82 126 83 99 110 99S141 126 160 126H220L231 141 254 32 276 161 300 126H420C470 126 474 75 515 75S563 126 600 126H800" stroke="#65edbc" fill="none" stroke-linejoin="round" stroke-width="3.7"/>
+<g fill="#f1f8ff" text-anchor="middle" font-size="24" font-weight="700"><text x="110" y="80">P</text><text x="218" y="173">Q</text><text x="254" y="25">R</text><text x="280" y="191">S</text><text x="360" y="108">ST</text><text x="515" y="56">T</text><text x="693" y="107">TP</text></g></svg>
+<div id="beatSwitch" class="row" role="group" aria-label="Select part of the beat"></div>
+<div class="cue"><div class="kicker" id="beatTime"></div><h3 id="beatTitle"></h3><p id="beatBody"></p><p id="beatIon"></p></div>
+<p id="beatRead"></p>
+<div class="row"><button id="advanceBeat">Next part</button><button id="seeCell">Explore the cell</button></div>
+</div>
+<div id="cell" data-page hidden>
+<h3>From a change in voltage to a pulse</h3>
+<p>Heart muscle cells use sodium, potassium and calcium ions. The surface EKG combines activity across the heart. The curve below shows the voltage across the membrane of one working ventricular cell. The two curves have different shapes and scales.</p>
+<div class="lessonSplit">
+<div><svg viewBox="0 0 420 265" id="membrane" role="img" aria-label="Ventricular cell action potential. From rest at about minus 90 millivolts to the sodium upstroke, a notch, a calcium plateau and potassium recovery.">
+<path d="M54 20V226H402M54 65H402" stroke="#526879" stroke-dasharray="3 4" fill="none"/>
+<rect id="cellLight" y="16" height="212" fill="#ffc767" opacity=".15"/>
+<path d="M54 210H97L104 26Q111 59 126 56C190 54 238 49 265 83S284 210 344 210H401" stroke="#65edbc" fill="none" stroke-width="3"/>
+<g fill="#c6e2f4" font-size="15"><text x="5" y="30">+25</text><text x="25" y="70">0</text><text x="7" y="216">−90</text><text x="5" y="130">mV</text><text x="71" y="191">4</text><text x="81" y="106">0</text><text x="119" y="40">1</text><text x="183" y="38">2</text><text x="303" y="134">3</text><text x="369" y="190">4</text><text x="180" y="250">Time →</text></g></svg>
+<p class="sub">Ventricular phases 4 → 0 → 1 → 2 → 3 → 4. Pacemaker cells have a different curve. All voltages here are illustrative.</p></div>
+<div><div class="row" id="cellSwitch" role="group" aria-label="Cell processes"></div>
+<div class="cue"><h3 id="cellTitle"></h3><p id="cellBody"></p></div></div></div>
+</div>
+<div class="row"><button id="lessonNext">Next chapter</button><button id="testTwins">Try twin patients</button></div>
+<details><summary>Clinical sources and further reading</summary>
+<ul>
+<li><a href="https://admin.rightdecisions.scot.nhs.uk/nhs-borders-clinical-guidelines/cardiology/12-lead-ecg/">NHS Borders · 12-lead ECG placement</a></li>
+<li><a href="https://www.merckmanuals.com/professional/cardiovascular-disorders/cardiovascular-tests-and-procedures/electrocardiography">Merck Manual · Leads, intervals and waveforms</a></li>
+<li><a href="https://openstax.org/books/anatomy-and-physiology-2e/pages/19-2-cardiac-muscle-and-electrical-activity">OpenStax · Cardiac muscle and electrical activity</a></li>
+<li><a href="https://www.ncbi.nlm.nih.gov/books/NBK526089/">NCBI Bookshelf · Cardiac physiology</a></li>
+<li><a href="https://pmc.ncbi.nlm.nih.gov/articles/PMC7963133/">European Society of Cardiology · Calcium handling and contractility</a></li>
+<li><a href="https://pmc.ncbi.nlm.nih.gov/articles/PMC10685096/">Electrocardiographic lead reversals</a></li>
+</ul></details>
+</section>
+<div id="transcript"></div>
+<div id="ekg-announcer" class="sr-only" aria-live="polite" aria-atomic="true"></div>
+<footer><span>Simulation only. In an emergency, call 911 and follow your training.</span><span id="storage">Progress stays on this device</span></footer>
+</main></body></html>

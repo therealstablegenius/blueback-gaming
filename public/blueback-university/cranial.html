@@ -1,0 +1,36 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Blueback University Surgical Simulator</title>
+
+
+<link href="./cranial.css" rel="stylesheet"><link href="./lab-voice.css" rel="stylesheet"></head><body><div id="app">
+<header><a id="launchOr" href="./operating-room.html">OR menu</a><svg viewBox="0 0 40 34" fill="none" stroke="#7fd4ff" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M20 5c-3-4-9-3-10 1-5 0-7 6-4 9-4 3-2 10 3 10 1 5 8 6 11 2 3 4 10 3 11-2 5 0 7-7 3-10 3-3 1-9-4-9-1-4-7-5-10-1zM20 5v22M10 13c3 0 5 1 5 4M30 13c-3 0-5 1-5 4M9 22c2-2 4-2 6 0M31 22c-2-2-4-2-6 0"/></svg>
+<div><h1>Neurosurgery: parietotemporal craniotomy</h1><div id="crumb"></div></div><div id="score">OSATS-style score <b id="sp1">--</b> &nbsp;Time <b id="clk">00:00</b></div></header>
+<aside class="side l"><div id="howardBox"><p id="caseLabel"></p><button id="speak">Narrator off</button> <a href="./howard.html?course=MED-220">Howard</a><div id="transcript"></div><div id="say" class="sr-only" aria-live="polite"></div><small>Illustrative simulation only. Assistance and autopilot are recorded.</small></div><section class="pan"><h2>Simulated patient vitals</h2><div class="row"><span>HR</span><b id="hr">74 bpm</b></div><canvas id="ecg" height="64"></canvas><div class="big"><div><span>BP</span><b id="bp">122/78</b></div><div><span>SpO₂</span><b id="sp">98%</b></div></div><div class="row"><span>Blood loss</span><b id="bl"></b></div><div class="row"><span>ETCO₂</span><b id="et"></b></div></section>
+<section class="pan"><h2>Force and motion</h2><div class="row"><span>Input</span><b id="src">Mouse</b></div><div class="row"><span>Normal force</span><b id="nf"></b></div><div class="row"><span>Shear force</span><b id="sf"></b></div><div class="row"><span>Tissue tear risk</span><b id="tr"></b></div><div class="row"><span>Tremor index</span><b id="ti"></b></div><div class="row"><span>Path economy</span><b id="pe"></b></div><div class="row"><span>Path length</span><b id="pl"></b></div><div class="row"><span>Motion jerk</span><b id="mj"></b></div><canvas id="scope" height="96"></canvas></section>
+<section class="pan"><h2>Recording, 240 Hz</h2><div class="row"><span>Frames</span><b id="fr"></b></div><div class="btns" data-preset="bb3"><button id="nd">Save NDJSON</button><button id="js">Save JSON</button></div></section></aside>
+<main id="view"><canvas id="stage" aria-label="3D operating field"></canvas><svg id="lead"><path id="lp" fill="none" stroke="#cfe6f2" stroke-width="1.3"/></svg><div class="tag" id="tf">Force<b></b></div><div class="tag" id="td">Depth<b></b></div><div id="goal"></div><div id="toast" role="status"></div><div id="load">Building the patient and rigging the arms</div></main>
+<aside class="side r"><section class="pan"><div id="tools"></div></section><section class="pan"><h2>Procedure checkpoints</h2><ol id="steps"></ol></section><section class="pan" id="navp"><h2>Simulated hazard map</h2><small>MMA · meningeal branch. TS / SS · venous sinuses. EC · functional margin.</small><p id="zoneInfo"></p><svg id="nav" viewBox="-12 -11.5 26 20" data-preset="bb4"></svg></section></aside>
+<footer><div id="force"><span id="guard" data-bb-band="1"></span><span id="fl"></span><div id="track"><div id="band"></div><input type="range" id="lv" min="0" max="100" value="48" aria-label="Hand force"></div><b id="fv" data-preset="bb5"></b></div>
+<div class="btns"><button id="auto" aria-pressed="false">Autopilot</button><button id="micro" aria-pressed="false">Microscope</button><button id="bones" aria-pressed="false">Show rig</button><button id="snd" aria-pressed="false">Sound</button><button id="sys">Systems</button><button id="new">Restart</button></div></footer>
+</div>
+<dialog id="dsys" aria-label="Systems"><h2>Instructor and systems</h2><div class="in">
+<fieldset id="assignments"><legend>Instructor assignment</legend>
+<label>Case <select id="case"></select></label>
+<label>Seed <input id="seed" value="1989" maxlength="64" required></label>
+<label>Timed event <select id="fault"></select></label>
+<label>After active seconds <input id="after" type="number" min="5" max="600" value="25" required></label>
+<button id="apply">Start new case</button> <button id="assign">Copy assignment link</button> <button id="inject">Inject event now</button>
+<input aria-label="Assignment URL" id="share" readonly hidden>
+<p>All variants use the same seven access stages with illustrative thickness, adhesion and bleeding changes. No lesion removal, patient-specific anatomy or validated safety settings. The 12-second response window is a game rule.</p>
+<label><input id="pad" type="checkbox"> Use standard gamepad right trigger for force while pressing on the field</label>
+<details><summary>WebHID force input</summary>
+<p>Read-only joystick or multi-axis input. Select a device with an unsigned 8-bit force channel and confirm its report mapping.</p>
+<label>Report ID <input id="hidReport" type="number" min="0" max="255" value="0"></label>
+<label>Byte offset <input type="number" id="hidByte" min="0" max="255" value="0"></label>
+<button id="linkHid">Connect / disconnect controller</button></details><p role="status" id="deviceState"></p>
+</fieldset><div class="lanes" id="lanes"></div><p>Power-up self-test</p><div class="lanes" id="bit" data-preset="bb6"></div>
+<label><input type="checkbox" id="atr" checked>Tremor filter (4.5 Hz low-pass)</label><label><input type="checkbox" id="acl" checked>Drill auto-clutch at breakthrough</label><label><input type="checkbox" id="ahi" checked>Guide ring</label><label>Patient skin tone <select id="tone" data-preset="bb7"><option value="0">Deep</option><option value="1" selected>Brown</option><option value="2">Medium</option><option value="3">Light</option></select></label>
+<p data-preset="bb8">Break something and watch the controller cope:</p><div class="btns"><button id="fenc">Drift encoder B</button><button id="flnk">Drop control link</button><button id="fclr">Clear faults</button></div><p data-preset="bb9"><button data-x>Close</button></p></div></dialog>
+<dialog id="ddeb" aria-label="Debrief"><h2>Debrief</h2><div class="in" id="deb"></div><div class="in" id="review" data-bb-scrubber></div></dialog>
+<div id="emergency" hidden><strong id="crisis" role="status"></strong> <button id="respond">Call simulation team</button></div><script type="module" src="./cranial.js"></script></body></html>
