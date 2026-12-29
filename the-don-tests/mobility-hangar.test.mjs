@@ -105,3 +105,57 @@ test('fleet search intersects domain, sort and fictional support metadata',()=>{
  assert.deepEqual(ids(orderedFleet({query:'  '})),ids(FLEET));
  assert.deepEqual(ids(orderedFleet({query:'nonexistent vehicle 999'})),[]);
 });
+
+test('unchanged fleet ordering keeps mounted controls and updates only changed record labels',()=>{
+ let created=0,replaced=0,labelWrites=0,focus=null,oldCalls=0,newCalls=[];
+ const doc={createElement(tag){
+  created++;let text='';
+  return {tag,dataset:{},attributes:{},children:[],setAttribute(k,v){this.attributes[k]=v},getAttribute(k){return this.attributes[k]},append(...nodes){this.children.push(...nodes)},
+   set textContent(v){if(this.className==='fleet-record')labelWrites++;text=v},get textContent(){return text},focus(){focus=this}};
+ }};
+ const host={ownerDocument:doc,children:[],replaceChildren(){replaced++;if(this.children.includes(focus))focus=null;this.children=[]},append(...nodes){this.children.push(...nodes)}};
+ const record=(id)=>host.children.find(b=>b.dataset.craft===id).children.find(c=>c.className==='fleet-record');
+ const initial=normalizeGarden({courses:{zephyr:0}});
+ renderFleetList(host,orderedFleet({profile:initial}),'zephyr',()=>oldCalls++,initial);
+ const rows=[...host.children],beforeCreated=created,beforeReplaced=replaced,beforeWrites=labelWrites;
+ assert.equal(rows.length,FLEET.length);
+ const active=rows.find(b=>b.dataset.craft==='cairn');active.focus();
+ const next=normalizeGarden({courses:{zephyr:0,cairn:4,puffer:5},support:{cairn:0,puffer:3}});
+ renderFleetList(host,orderedFleet({profile:next}),'cairn',id=>newCalls.push(id),next);
+ assert.equal(created,beforeCreated,'unchanged membership allocates no DOM elements');
+ assert.equal(replaced,beforeReplaced,'unchanged membership avoids detach/rebuild');
+ assert.equal(focus,active,'focused controller/keyboard control remains mounted');
+ assert.ok(host.children.every((b,i)=>b===rows[i]),'all rows retain identity');
+ assert.equal(labelWrites-beforeWrites,2,'only two changed records update text');
+ assert.equal(record('zephyr').textContent,'Best rings 0/5');
+ assert.equal(record('cairn').textContent,'Best rings 4/5 · Support 0/5');
+ assert.equal(record('puffer').textContent,'Best rings 5/5 · Support 3/5');
+ assert.equal(active.attributes['aria-pressed'],'true');
+ assert.equal(rows.find(b=>b.dataset.craft==='zephyr').attributes['aria-pressed'],'false');
+ active.onclick();assert.equal(oldCalls,0);assert.deepEqual(newCalls,['cairn']);
+ const count=labelWrites;
+ renderFleetList(host,orderedFleet({profile:next}),'cairn',()=>{},next);
+ assert.equal(labelWrites,count,'unchanged snapshot writes no record text');
+ const reset=normalizeGarden({});
+ renderFleetList(host,orderedFleet({profile:reset}),'cairn',()=>{},reset);
+ assert.equal(record('cairn').textContent,'No available course record');
+ assert.equal(focus,active);assert.equal(created,beforeCreated);
+});
+
+test('fleet row reuse invalidates on reorder, filter, profile-shape or external DOM changes',()=>{
+ let rebuilt=0;
+ const doc={createElement:tag=>({tag,dataset:{},attributes:{},children:[],setAttribute(k,v){this.attributes[k]=v},getAttribute(k){return this.attributes[k]},append(...nodes){this.children.push(...nodes)}})};
+ const host={ownerDocument:doc,children:[],replaceChildren(){rebuilt++;this.children=[]},append(...nodes){this.children.push(...nodes)}};
+ const profile=normalizeGarden({});
+ const render=(crafts,records=profile)=>renderFleetList(host,crafts,'zephyr',()=>{},records);
+ const original=orderedFleet(),paced=orderedFleet({order:'pace'}),caves=orderedFleet({embedded:true});
+ render(original);assert.equal(rebuilt,1);
+ render(paced);assert.equal(rebuilt,2);assert.deepEqual(host.children.map(b=>b.dataset.craft),paced.map(c=>c.id));
+ render(caves);assert.equal(rebuilt,3);assert.deepEqual(host.children.map(b=>b.dataset.craft),caves.map(c=>c.id));
+ render(caves);assert.equal(rebuilt,3);
+ render(caves,null);assert.equal(rebuilt,4);assert.ok(host.children.every(b=>!b.children.some(c=>c.className==='fleet-record')));
+ render(caves);assert.equal(rebuilt,5);assert.ok(host.children.every(b=>b.children.some(c=>c.className==='fleet-record')));
+ host.children.reverse();render(caves);assert.equal(rebuilt,6);assert.deepEqual(host.children.map(b=>b.dataset.craft),caves.map(c=>c.id));
+ render([]);assert.equal(rebuilt,7);assert.equal(host.children.length,0);
+ render([]);assert.equal(rebuilt,7);
+});

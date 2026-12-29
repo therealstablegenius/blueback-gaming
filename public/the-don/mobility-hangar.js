@@ -90,8 +90,33 @@ export function renderFleetComparison(body,view){
   row.append(name,a,b);body.append(row);
  }
 }
+// Same ordered results may receive newer course records without changing their
+// identity. Keep those native controls mounted (including keyboard/controller
+// focus), update only changed labels, and avoid reallocating their DOM trees.
+// A changed membership/order or profile-presence still rebuilds as before.
+const fleetRows=new WeakMap();
+function fleetRecordLabel(craft,profile){
+ const record=fleetRecord(craft,profile);
+ return !record.attempted?'No available course record':
+  'Best rings '+record.rings+'/5'+(record.relief?' · Support '+(record.support===null?'not recorded':record.support+'/5'):'');
+}
 export function renderFleetList(host,crafts,chosen,onSelect,profile){
- const doc=host.ownerDocument;
+ const previous=fleetRows.get(host),withRecords=Boolean(profile);
+ if(previous&&previous.withRecords===withRecords&&previous.rows.length===crafts.length&&
+  host.children.length===crafts.length&&previous.rows.every((row,index)=>row.craft===crafts[index]&&row.button===host.children[index])){
+  for(const {craft,button,label} of previous.rows){
+   const pressed=String(craft.id===chosen);
+   if(button.getAttribute?.('aria-pressed')!==pressed)button.setAttribute('aria-pressed',pressed);
+   if(label){
+    const text=fleetRecordLabel(craft,profile);
+    if(label.textContent!==text)label.textContent=text;
+   }
+   // Use the latest selection callback, not the one from an earlier view.
+   button.onclick=()=>onSelect(craft.id);
+  }
+  return;
+ }
+ const doc=host.ownerDocument,rows=[];
  host.replaceChildren();
  for(const craft of crafts){
   const button=doc.createElement('button'),name=doc.createElement('strong'),station=doc.createElement('small'),stats=doc.createElement('small');
@@ -103,14 +128,13 @@ export function renderFleetList(host,crafts,chosen,onSelect,profile){
   button.append(name,station,stats);
   const relief=reliefInfo(craft.id);
   if(relief){const support=doc.createElement('small');support.className='fleet-support';support.textContent=relief[2];button.append(support)}
-  if(profile){
-   const record=fleetRecord(craft,profile),label=doc.createElement('small');
-   label.className='fleet-record';
-   label.textContent=!record.attempted?'No available course record':
-    'Best rings '+record.rings+'/5'+(record.relief?' · Support '+(record.support===null?'not recorded':record.support+'/5'):'');
-   button.append(label);
+  let label=null;
+  if(withRecords){
+   label=doc.createElement('small');label.className='fleet-record';
+   label.textContent=fleetRecordLabel(craft,profile);button.append(label);
   }
   button.onclick=()=>onSelect(craft.id);
-  host.append(button);
+  host.append(button);rows.push({craft,button,label});
  }
+ fleetRows.set(host,{withRecords,rows});
 }
