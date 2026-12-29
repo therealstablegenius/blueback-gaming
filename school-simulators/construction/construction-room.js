@@ -1,5 +1,6 @@
 import * as THREE from './three.module.js';
 import {model} from './practice3d-models.js';
+import {makeTrolley} from './construction-rig.js';
 import {DT,M,createRun,command,insertBarrier,canInsert,step,eligible,record,gap,report,dropSignal,sensorAge,sensorStatus} from './construction-core.js';
 const $=s=>document.querySelector(s),canvas=$('#view'),reduced=matchMedia('(prefers-reduced-motion: reduce)');
 const controls=['advance','reverse','brake','fault','dropSignal','record','reset','export','overview','detail'].map(x=>$('#'+x));
@@ -21,7 +22,6 @@ function ui(){
 }
 const mat=(color,roughness=.65,metalness=.12)=>new THREE.MeshStandardMaterial({color,roughness,metalness});
 function box(parent,w,h,d,x,y,z,m){const o=new THREE.Mesh(new THREE.BoxGeometry(w,h,d),m);o.position.set(x,y,z);parent.add(o);return o;}
-function cyl(parent,r,len,x,y,z,m){const o=new THREE.Mesh(new THREE.CylinderGeometry(r,r,len,20),m);o.position.set(x,y,z);o.rotation.x=Math.PI/2;parent.add(o);return o;}
 function build(){
  scene=new THREE.Scene();scene.background=new THREE.Color(0xb0c0c2);camera=new THREE.PerspectiveCamera(40,1,.05,80);
  renderer=new THREE.WebGLRenderer({canvas,antialias:true,powerPreference:'low-power'});renderer.setPixelRatio(Math.min(devicePixelRatio,1.5));renderer.outputColorSpace=THREE.SRGBColorSpace;renderer.toneMapping=THREE.ACESFilmicToneMapping;renderer.toneMappingExposure=1.08;
@@ -32,19 +32,7 @@ function build(){
  for(let z of [-.34,.34]){box(scene,7.12,.06,.085,-.05,.06,z,rail);for(let x=-3.4;x<=3.4;x+=.4)box(scene,.065,.035,.18,x,.025,z,black);}
  for(let x=-3;x<=3;x+=.25)box(scene,.015,.015,.15,x,.014,.84,black);
  for(let x of [-3.54,3.44])box(scene,.12,.36,.96,x,.18,0,orange);
- cart=new THREE.Group();scene.add(cart);cart.position.x=s.x;
- box(cart,.90,.105,.79,0,.35,0,deck);box(cart,.83,.035,.7,0,.42,0,rail);
- for(let x of [-.395,.395])box(cart,.11,.14,.80,x,.37,0,orange);
- for(let x of [-.28,.28]){
-  cyl(cart,.055,.80,x,.23,0,rail);
-  for(let z of [-.34,.34]){const pivot=new THREE.Group();pivot.position.set(x,.23,z);cart.add(pivot);
-   cyl(pivot,M.wheelR,.11,0,0,0,black);cyl(pivot,.085,.12,0,0,0,rail);box(pivot,.022,.19,.128,0,0,0,orange);wheels.push(pivot);}
- }
- // Original simplified sensor pod; beam is a symbolic signal, not measured range.
- box(cart,.105,.15,.22,.43,.48,0,black);box(cart,.036,.105,.15,.492,.48,0,rail);
- sensorLens=mat(0x65d7ac,.24,.2);sensorLens.emissive.setHex(0x258c62);sensorLens.emissiveIntensity=.55;
- box(cart,.022,.062,.105,.515,.48,0,sensorLens);
- sensorBeam=box(cart,.52,.026,.032,.78,.48,0,new THREE.MeshBasicMaterial({color:0x6ae1b7,transparent:true,opacity:.7,depthWrite:false}));
+ ({cart,wheels,sensorLens,sensorBeam}=makeTrolley(THREE,{black,deck,rail,orange}));scene.add(cart);cart.position.x=s.x;
  // Original assets retained as non-interactive site context and obstacle.
  const scaffold=model({model:'scaffold'});scaffold.scale.setScalar(.54);scaffold.position.set(-2.2,0,-1.5);scene.add(scaffold);
  const crate=model({model:'crate'});crate.scale.setScalar(.5);crate.position.set(2.7,0,-1.5);scene.add(crate);
