@@ -1,0 +1,22 @@
+{
+  "deterministic_byte_equal_generated_outputs": 9,
+  "feature_relation_replays": 2,
+  "focused_tests": 8,
+  "initial_comparison_note": "First compare accidentally included a live-only evidence file, intentionally unavailable in offline replay; corrected scope, all generated outputs match. New summary adds two count fields; previous fields exactly equal.",
+  "generated_hashes": {
+    "missouri-summary.json": "355a274430445231ba9afac989d25fefb255f74a89c2bffa75470ef7d2dd8b44",
+    "topology-holds.jsonl.gz": "9ceffb7310338057cfe71a4ae1e2c98d2c485d81cdef906532a801f457a38d64",
+    "i70-exact-source-adjacencies.jsonl.gz": "c90f353fcc07f4863ac7ba00fec9c85a3a3982ee02ff20043341e318bf2eb890",
+    "29510-regional-held.jsonl.gz": "9ceffb7310338057cfe71a4ae1e2c98d2c485d81cdef906532a801f457a38d64",
+    "29510-regional-edges.jsonl.gz": "aef6f0f1c346f4d3fc43a4c86a4ab8e02b20dacaa727e8caea6fbb39c84b4306",
+    "29095-regional-held.jsonl.gz": "9ceffb7310338057cfe71a4ae1e2c98d2c485d81cdef906532a801f457a38d64",
+    "29095-regional-edges.jsonl.gz": "ba31fa08ab6b0f68f360df26535a21ce9f635946d8bf4cbcdb51aa31682ab556",
+    "london-summary.json": "a23a77ee34931ee9563df55921022297ba9bff31ced35102c029cb7fddcd8505",
+    "london-directional-offset-review.jsonl.gz": "44ea4cebb2f8fd61c94c3098e086a4210b24f6a216a46ce7e22d9e6660e78ae8"
+  },
+  "versions": {
+    "pyshp": "2.3.1",
+    "shapely": "2.0.7",
+    "pyproj": "3.7.0"
+  }
+}
