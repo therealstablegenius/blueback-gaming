@@ -1,0 +1,3 @@
+# London v110 reverse centerline diagnostic
+
+Base 0de1b22e08a82f660b7c8807d7bea73c56a80009. Prior v109 #509 tested only outbound walking. This independent disposable offline Chromium pass reverses each of six exact OSM/BBBike source seams, verifies real movement, HUD street and WGS84 marker, nearest mapped junction name/order/distance, and central minimap player marker. No game code or boundaries changed. Browser emulation not physical device; not legal routing, sidewalk, deck elevation or survey certification. A separate read-only HTTP GET job records build identity and map shell accessibility, never plays online. Keep draft in reserve; no new street IDs. Evidence is exact-head workflow artifacts; do not claim pass until complete.

@@ -1,0 +1,61 @@
+name: London v110 reverse centerline return diagnostic (reserve only)
+on:
+  pull_request:
+    paths:
+      - 'deploy/test-london-v110-return.mjs'
+      - '.github/workflows/street-london-v110-return.yml'
+permissions:
+  contents: read
+jobs:
+  production-get:
+    if: github.head_ref == 'reserve/street-london-v110-return-20261229'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 4
+    steps:
+      - name: Read-only current production identity and map shells
+        run: |
+          mkdir -p production-evidence
+          for endpoint in health build.json kc-3d casino-floor/truth-ave.html; do
+            dest="${endpoint//\//_}"
+            curl -LsS --retry 2 --retry-delay 2 --connect-timeout 8 --max-time 25 -w '%{http_code} %{content_type}\n' -o "production-evidence/$dest" "https://bluebackgaming.com/$endpoint" | tee "production-evidence/$dest.status"
+          done
+          cat production-evidence/build.json.status
+          head -c 1000 production-evidence/build.json
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: street-v110-read-only-production
+          path: production-evidence/
+          retention-days: 14
+  return:
+    if: github.head_ref == 'reserve/street-london-v110-return-20261229'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 25
+    strategy:
+      fail-fast: false
+      max-parallel: 3
+      matrix:
+        case: [0,1,2,3,4,5]
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: ${{ github.event.pull_request.head.sha }}
+          persist-credentials: false
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 24
+      - run: npm install --no-audit --no-fund
+      - run: npm run build:casino
+      - run: npm ci --prefix engine/axiom && cd engine/axiom && npx playwright install --with-deps chromium
+      - name: Real offline keyboard and touchscreen character movement, no external requests
+        env:
+          PLAYWRIGHT_MODULE: file://${{ github.workspace }}/engine/axiom/node_modules/playwright/index.mjs
+          BRIDGE_CASE_INDEX: ${{ matrix.case }}
+          EVIDENCE_DIR: london-v110-return-evidence
+        run: node deploy/test-london-v110-return.mjs
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: london-v110-return-case-${{ matrix.case }}
+          path: london-v110-return-evidence/
+          retention-days: 14
