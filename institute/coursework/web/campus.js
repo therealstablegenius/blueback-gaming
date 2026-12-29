@@ -1,5 +1,7 @@
 import { studyPass, publicSite } from './bu-study-pass.js';
 import { studyView } from './bu-study-view.js';
+// Public formative definitions are included by buildCampus in the existing asset.
+const algebraCourse='XCR-201';
 
 const passes = studyPass(catalog.directory);
 const studyLink = (id, saved = passes.read().pass?.courses) => saved?.[id]
@@ -137,7 +139,8 @@ function practiceCenter(id){
     };
     $('practice-search').oninput=draw;box.querySelector('[name=practice-track]').onchange=draw;draw();return;
   }
-  view('<a href="#practice">← All practice tests</a> '+(passes.read().pass?.courses[id]?link('study/'+id,'Return to class'):'')+header(c.id+' · ungraded public practice',c.title)+'<section class="focus"><p>'+esc(c.preview)+'</p><p>Answer all five questions. Choose a confidence level before checking your score. This is practice only; it never affects your course grade.</p></section>'+
+  const deep=id===algebraCourse?'<section aria-label="Extended algebra practice"><h2>Deep practice · diagnose, solve and verify</h2><p>Two optional six-item forms with a separate applied capstone. No score or course credit is recorded.</p><div class="row">'+link('practice/'+id+'/deep-a','Start Form A')+link('practice/'+id+'/deep-b','Start Form B')+'</div></section>':'';
+  view('<a href="#practice">← All practice tests</a> '+(passes.read().pass?.courses[id]?link('study/'+id,'Return to class'):'')+header(c.id+' · ungraded public practice',c.title)+'<section class="focus"><p>'+esc(c.preview)+'</p><p>Answer all five questions. Choose a confidence level before checking your score. This is practice only; it never affects your course grade.</p></section>'+deep+
     form('public-practice',qs.map((q,i)=>'<fieldset><legend>'+ (i+1)+'. '+esc(q.q)+'</legend>'+q.choices.map((choice,j)=>'<label><input required type="radio" name="q'+i+'" value="'+j+'"> '+esc(choice)+'</label>').join('')+action('speak','Read aloud')+'</fieldset>').join('')+
       select('confidence','How many answers do you expect to get right?',[['','Choose a prediction'],...Array.from({length:6},(_,i)=>[String(i),i+' of 5'])],'').replace('<select','<select required'),'Check practice answers',c.id));
 }
@@ -152,6 +155,39 @@ function practiceResult(id,data){
     '<section class="focus" role="status"><p>'+ (score>=80?'Practice target met.':'Review the explanations and try again.')+'</p><p>Your prediction: '+prediction+' of 5. Actual: '+correct+' of 5. '+(prediction===correct?'Your prediction matched.':prediction>correct?'Review the questions you were most confident about.':'You did better than you expected.')+'</p></section>'+
     result.map((x,i)=>'<section><h2>'+ (i+1)+'. '+(x.ok?'Correct':'Review')+'</h2><p>'+esc(x.q.q)+'</p><p>Your answer: '+esc(x.chosen)+'</p><p><b>Correct answer:</b> '+esc(x.q.choices[x.q.a])+'</p><p>'+esc(x.q.why)+'</p></section>').join('')+
     '<div class="row">'+action('practice-retry','Retry practice',id)+link((passes.read().pass?.courses[id]?'study/':'course/')+id,'Review course')+link('practice','All practice tests')+'</div>');
+  window.scrollTo(0,0);$('content').focus({preventScroll:true});
+}
+// XCR-201 deep practice: public, session-only results; never route to api().
+let algebraSpeechGeneration=0;
+const algebraAudio=()=>'<div class="row">'+action('algebra-speak','Read aloud')+action('algebra-stop','Stop narration')+'<span data-algebra-audio-status role="status" aria-live="polite"></span></div>';
+const algebraFormRoute=formId=>'practice/'+algebraPractice.course+'/deep-'+formId.toLowerCase();
+function algebraPage(formId){
+  algebraSpeechGeneration++;window.speechSynthesis?.cancel();
+  const items=Object.hasOwn(algebraPractice.forms,formId)?algebraPractice.forms[formId]:null,c=catalog.directory.find(x=>x.id===algebraPractice.course);
+  if(!items||!c)return practiceCenter(algebraPractice.course);
+  view(link('practice/'+c.id,'Return to five starter checks')+' '+header(c.id+' · optional formative practice','Metacognitive algebra · Form '+formId)+
+    '<section class="focus"><p>'+esc(algebraPractice.level)+'</p><p><b>Prerequisites:</b> '+esc(algebraPractice.prerequisites)+'</p><h2>Learning outcomes</h2><ol>'+algebraPractice.outcomes.map(o=>'<li>'+esc(o)+'</li>').join('')+'</ol><p>Try all six items. Practice target: at least 5 correct, with both critical checks (1 and 5) correct in the same attempt. No grades, account, credit or personal data are recorded. Each form covers related skills; difficulty and equivalence are not validated.</p></section>'+
+    '<section><h2>Worked review and narration transcript</h2><p>'+esc(algebraPractice.review)+'</p>'+algebraAudio()+'<details><summary>Study references</summary><ul>'+algebraPractice.sources.map(([label,url])=>'<li><a href="'+esc(url)+'" target="_blank" rel="noopener noreferrer">'+esc(label)+'</a></li>').join('')+'</ul><p>These are design references, not endorsements or certificates of full standards attainment.</p></details></section>'+
+    form('algebra-practice',select('prediction','Optional prediction: how many of six will you get right?',[['','Skip prediction'],...Array.from({length:7},(_,i)=>[String(i),i+' of 6'])],'')+
+      items.map((q,i)=>'<fieldset><legend>'+(i+1)+'. '+esc(q.q)+(q.critical?' (critical check)':'')+'</legend>'+q.choices.map((choice,j)=>'<label><input required type="radio" name="a'+i+'" value="'+j+'"> '+esc(choice)+'</label>').join('')+algebraAudio()+'</fieldset>').join(''),'Check this attempt',c.id+':'+formId)+
+    '<p>'+link(algebraFormRoute(formId==='A'?'B':'A'),'Switch to the other form (start afresh)')+'</p>');
+}
+function algebraResult(formId,data){
+  const items=Object.hasOwn(algebraPractice.forms,formId)?algebraPractice.forms[formId]:null;
+  if(!items)return practiceCenter(algebraPractice.course);
+  const answers=items.map((_,i)=>typeof data['a'+i]==='string'&&/^[0-3]$/.test(data['a'+i])?Number(data['a'+i]):null);
+  const prediction=data.prediction===''?null:typeof data.prediction==='string'&&/^[0-6]$/.test(data.prediction)?Number(data.prediction):NaN;
+  const result=scoreAlgebraPractice(formId,answers,prediction);
+  if(!result)return message('Complete all six items with valid choices before checking. Prediction may be skipped.');
+  algebraSpeechGeneration++;window.speechSynthesis?.cancel();
+  const next=formId==='A'?'B':'A',cap=algebraPractice.capstone;
+  const calibration=result.prediction===null?'You skipped the optional prediction.':('Predicted '+result.prediction+' of 6; observed '+result.correct+' of 6. '+(result.gap===0?'Prediction matched this attempt.':result.gap>0?'Review the skills you overestimated on this attempt.':'You answered more correctly than predicted on this attempt.'));
+  view(header('Formative practice · no official grade',result.correct+' of 6 correct')+
+    '<section class="focus" role="status" aria-live="polite"><p><b>'+(result.mastered?'Practice target met.':'Practice target not yet met.')+'</b> '+(result.critical?'Both critical checks passed.':'Review critical checks 1 and 5; total score alone cannot satisfy the target.')+'</p><p>'+esc(calibration)+'</p><p>Feedback is shown below each question. This single unvalidated attempt does not measure your overall ability.</p></section>'+
+    result.review.map((x,i)=>'<section><h2>'+(i+1)+'. '+(x.correct?'Correct':'Review')+(x.item.critical?' · critical':'')+'</h2><p>'+esc(x.item.q)+'</p><p>Your answer: '+esc(x.chosen)+'</p><p><b>Correct answer:</b> '+esc(x.item.choices[x.item.a])+'</p><p>'+esc(x.item.why)+'</p></section>').join('')+
+    '<section><h2>Applied capstone · optional self-check</h2><p>'+esc(cap.prompt)+'</p><details><summary>Compare with a worked solution after you try</summary><p>'+esc(cap.sample)+'</p></details><p>Rate each criterion: 0 incorrect or missing; 1 partial; 2 correct and reproducible. Target: 8 of 10 or more, with criteria 2 and 4 both at 2. This is private self-evaluation, not an instructor grade.</p>'+
+    form('algebra-capstone',cap.criteria.map((criterion,i)=>select('r'+i,(i+1)+'. '+criterion,[['','Choose a rating'],['0','0 · Incorrect or missing'],['1','1 · Partial'],['2','2 · Complete and correct']],'').replace('<select','<select required')).join(''),'Check my rubric')+'<p id="algebra-capstone-result" role="status" aria-live="polite"></p></section>'+
+    '<div class="row">'+action('algebra-retry','Retry Form '+formId,formId)+link(algebraFormRoute(next),'Try Form '+next)+link('practice/'+algebraPractice.course,'Return to starter checks')+'</div>');
   window.scrollTo(0,0);$('content').focus({preventScroll:true});
 }
 async function exam(c,n,diagnostic){
@@ -781,7 +817,7 @@ async function render(){
         }
       } catch {}
     }
-    else if(page==='practice')practiceCenter(id);
+    else if(page==='practice'){if(id===algebraCourse&&['deep-a','deep-b'].includes(sub))algebraPage(sub==='deep-a'?'A':'B');else practiceCenter(id);}
     else if(['test','diagnostic'].includes(page)&&course(id))await exam(course(id),n,page==='diagnostic');
     else if(page==='admin'&&admin()){const d=await api('admin/desk');if(n===turn)desk(d)}
     else if(page==='records')records();
@@ -818,6 +854,23 @@ box.addEventListener('click',async event=>{
     return;
   }
   if(act==='practice-retry'){practiceCenter(id);$('content').focus({preventScroll:true});return;}
+  if(act==='algebra-retry'){if(['A','B'].includes(id))algebraPage(id);$('content').focus({preventScroll:true});return;}
+  if(act==='algebra-speak'||act==='algebra-stop'){
+    const group=button.closest('fieldset,section'),status=group?.querySelector('[data-algebra-audio-status]'),speech=window.speechSynthesis;
+    if(!status)return;
+    if(!speech||!window.SpeechSynthesisUtterance){status.textContent='Speech is unavailable. Read the text above.';return;}
+    const generation=++algebraSpeechGeneration;speech.cancel();
+    box.querySelectorAll('[data-algebra-audio-status]').forEach(el=>el.textContent='');
+    if(act==='algebra-stop'){status.textContent='Narration stopped.';return;}
+    const voice=speech.getVoices().find(v=>v.localService&&/^en(?:$|[-_])/i.test(v.lang));
+    if(!voice){status.textContent='No local English voice is available. Read the text above.';return;}
+    const words=Array.from(group.querySelectorAll('legend,label,p')).filter(e=>!e.closest('details')).map(e=>e.innerText).join('. ');
+    const utterance=new SpeechSynthesisUtterance(words);utterance.voice=voice;utterance.lang=voice.lang;
+    status.textContent='Narration requested. To stop, use Stop narration.';
+    utterance.onend=()=>{if(generation===algebraSpeechGeneration)status.textContent='Narration finished.';};
+    utterance.onerror=()=>{if(generation===algebraSpeechGeneration)status.textContent='Narration unavailable. Read the text above.';};
+    speech.speak(utterance);return;
+  }
   if(act==='print')return window.print();
   if(act==='restart'){requested='';return signin()}
   if(act==='reply'){$('reply').innerHTML='Replying to #'+Number(id)+' <input type="hidden" name="reply" value="'+Number(id)+'"> '+action('clear','Cancel');box.querySelector('textarea').focus();return}
@@ -841,6 +894,13 @@ box.addEventListener('submit',async event=>{
   event.preventDefault();
   const node=event.target,{kind,ref}=node.dataset, data=Object.fromEntries(new FormData(node)),[id,sub]=ref.split(':');
   if(kind==='public-practice')return practiceResult(id,data);
+  if(kind==='algebra-practice')return algebraResult(sub,data);
+  if(kind==='algebra-capstone'){
+    const ratings=Array.from({length:5},(_,i)=>typeof data['r'+i]==='string'&&/^[0-2]$/.test(data['r'+i])?Number(data['r'+i]):null);
+    const result=scoreAlgebraCapstone(ratings);
+    $('algebra-capstone-result').textContent=result?result.total+' of 10. '+(result.target?'Self-check target met.':'Review the rubric and revise; criteria 2 and 4 are required.'):'Choose a valid rating for each criterion.';
+    return;
+  }
   const button=node.querySelector('button:not([type=button])');if(button.disabled)return;
   button.disabled=true;
   try{

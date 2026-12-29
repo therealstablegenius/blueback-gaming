@@ -9,7 +9,9 @@ export function buildCampus(out,host=process.env.AZURE_HOST){
   const web=name=>new URL('./web/'+name,import.meta.url);
   const origin=/^blueback-[a-z0-9-]+\.[a-z0-9-]+\.cloudapp\.azure\.com$/.test(host||'')?'https://'+host:'';
   const data=JSON.stringify({tracks,directory,publicPractice,origin});
-  writeFileSync(join(out,'bu-campus.js'),'const catalog = '+data+';\n'+readFileSync(web('campus.js'),'utf8'));
+  // Append only the public formative module to the existing allowlisted campus asset.
+  // Keep its source independently testable; no new root asset or server route.
+  writeFileSync(join(out,'bu-campus.js'),'const catalog = '+data+';\n'+readFileSync(web('metacognitive-algebra.mjs'),'utf8')+'\n'+readFileSync(web('campus.js'),'utf8'));
   copyFileSync(web('campus.css'),join(out,'bu-campus.css'));
   copyFileSync(web('campus.html'),join(out,'university-directory.html'));
   // Both pages use the same public course IDs. Keep the main page light:
