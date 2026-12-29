@@ -5,6 +5,14 @@ export const HINGE=Object.freeze([0,1.22,-3.4]);
 export const CONTACTS=Object.freeze([[-.98,0,-1.87],[.98,0,-1.87],[-.98,0,-.8],[.98,0,-.8],[-1.05,0,6.98],[1.05,0,6.98]].map(Object.freeze));
 export const HULL=Object.freeze([CONTACTS[0],CONTACTS[1],CONTACTS[5],CONTACTS[4]]);
 export const EPS=1e-9;
+// Original cargo box and floor extents from buildDumpRig, in bed-local mesh units.
+export const BED_FLOOR_Y=.12+.23/2;
+const CARGO_Y=.50,CARGO_HALF_HEIGHT=.68/2,CARGO_Z=3.05;
+export function payloadGeometry(payload){
+ if(!Number.isFinite(payload)||payload<0||payload>1)throw new RangeError('Relative payload must be in [0,1]');
+ const scaleY=Math.max(.02,payload), translateY=BED_FLOOR_Y-(CARGO_Y-CARGO_HALF_HEIGHT)*scaleY;
+ return {scaleY,translateY,bottomY:BED_FLOOR_Y,centerY:translateY+CARGO_Y*scaleY,topY:translateY+(CARGO_Y+CARGO_HALF_HEIGHT)*scaleY};
+}
 const clamp=(v,a,b)=>Math.min(b,Math.max(a,v));
 function bounded(p){if(!p||!Object.keys(initial()).every(k=>Number.isFinite(p[k])))throw new RangeError('Finite illustrative controls required');return {bed:clamp(p.bed,0,1),tilt:clamp(p.tilt,-1,1),offset:clamp(p.offset,-1,1),payload:clamp(p.payload,0,1)};}
 export function initial(){return {bed:0,tilt:0,offset:0,payload:1};}
@@ -20,9 +28,10 @@ export function supportMargin(p){if(!Array.isArray(p)||p.length!==3||!p.every(Nu
 export function relation(m){if(!Number.isFinite(m))throw new RangeError('Invalid margin');return m>EPS?'inside':m< -EPS?'outside':'boundary';}
 export function evaluate(input){
  const v=bounded(input),a=.78*v.bed,r=.70*v.tilt,x=.50*v.offset;
- const components=[{weight:4,point:[0,1.15,2.7]},{weight:1.3,point:rotateBed([0,.74,3.12],a)},{weight:4.5*v.payload,point:rotateBed([x,.5*Math.max(.02,v.payload),3.05],a)}];
+ const payloadShape=payloadGeometry(v.payload),cargoCenter=rotateBed([x,payloadShape.centerY,CARGO_Z],a),cargoBottom=rotateBed([x,payloadShape.bottomY,CARGO_Z],a);
+ const components=[{weight:4,point:[0,1.15,2.7]},{weight:1.3,point:rotateBed([0,.74,3.12],a)},{weight:4.5*v.payload,point:cargoCenter}];
  const center=centroid(components),projection=projectOnPlatform(center,r),margin=supportMargin(projection);
- return {controls:v,angle:a,roll:r,loadX:x,center,projection,worldCenter:worldPoint(center,r),worldProjection:worldPoint(projection,r),margin,relation:relation(margin)};
+ return {controls:v,angle:a,roll:r,loadX:x,payloadShape,cargoCenter,worldCargoCenter:worldPoint(cargoCenter,r),worldCargoBottom:worldPoint(cargoBottom,r),center,projection,worldCenter:worldPoint(center,r),worldProjection:worldPoint(projection,r),margin,relation:relation(margin)};
 }
 const rates={bed:.55,tilt:.8,offset:1.2,payload:1.1};
 export function step(state,target){const s=bounded(state),t=bounded(target);for(const k of Object.keys(s)){const d=t[k]-s[k],n=rates[k]*DT;s[k]=Math.abs(d)<=n?t[k]:s[k]+Math.sign(d)*n;}return s;}

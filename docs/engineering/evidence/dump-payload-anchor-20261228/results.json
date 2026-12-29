@@ -1,0 +1,203 @@
+{
+  "testEngine": "V8 isolated callbacks, Node/Three/Playwright not available",
+  "results": [
+    {
+      "name": "flat centered geometry has projection directly below center",
+      "status": "pass"
+    },
+    {
+      "name": "existing articulated hinge transform matches Three axis rotation",
+      "status": "not run: Three unavailable"
+    },
+    {
+      "name": "all six illustrative wheel centers lie in the contact hull or on edges",
+      "status": "pass"
+    },
+    {
+      "name": "weight average and empty payload have exact invariants",
+      "status": "pass"
+    },
+    {
+      "name": "raised body moves fictional mass center upward and rearward",
+      "status": "pass"
+    },
+    {
+      "name": "offset and slope sign reflect mirrored geometry",
+      "status": "pass"
+    },
+    {
+      "name": "gravity line is vertical in world and projection intersects rolled plane",
+      "status": "pass"
+    },
+    {
+      "name": "analytic downhill sign and geometric boundary at hull corner",
+      "status": "pass"
+    },
+    {
+      "name": "exaggerated fictional bench case produces outside geometry not dynamic rollover",
+      "status": "pass"
+    },
+    {
+      "name": "non-finite state, invalid projection and mass fail closed",
+      "status": "pass"
+    },
+    {
+      "name": "finite controls clamp and mixed states remain bounded and finite",
+      "status": "pass"
+    },
+    {
+      "name": "fixed step clock produces identical states at 30/60/120 display Hz",
+      "status": "pass"
+    },
+    {
+      "name": "state settles at exact targets and does not accumulate mutation",
+      "status": "pass"
+    },
+    {
+      "name": "long stalls bounded, invalid elapsed ignored",
+      "status": "pass"
+    },
+    {
+      "name": "partial cargo stays seated on the original floor across all 101 control levels",
+      "status": "pass"
+    },
+    {
+      "name": "cargo center and bottom match independent nested transforms over 10201 poses",
+      "status": "pass"
+    },
+    {
+      "name": "zero cargo has no center-of-gravity influence even at minimum visual scale",
+      "status": "pass"
+    }
+  ],
+  "stats": {
+    "beforeBelowFloor": 47,
+    "beforeTopBelow": 28,
+    "afterBelowFloor": 0,
+    "afterTopBelow": 0,
+    "afterAnchorMax": 5.551115123125783e-17,
+    "worldResidualMax": 8.881784197001252e-16,
+    "poses": 10201
+  },
+  "mutants": [
+    {
+      "name": "drop floor translation",
+      "failed": [
+        "partial cargo stays seated on the original floor across all 101 control levels",
+        "cargo center and bottom match independent nested transforms over 10201 poses"
+      ]
+    },
+    {
+      "name": "use old center",
+      "failed": [
+        "cargo center and bottom match independent nested transforms over 10201 poses"
+      ]
+    },
+    {
+      "name": "wrong half height",
+      "failed": [
+        "partial cargo stays seated on the original floor across all 101 control levels",
+        "cargo center and bottom match independent nested transforms over 10201 poses"
+      ]
+    },
+    {
+      "name": "omit cargo weight",
+      "failed": [
+        "cargo center and bottom match independent nested transforms over 10201 poses"
+      ]
+    }
+  ],
+  "parsed": [
+    [
+      "school-simulators/dump-stability/dump-stability-model.js",
+      "parsed"
+    ],
+    [
+      "school-simulators/dump-stability/dump-stability.js",
+      "parsed"
+    ],
+    [
+      "school-simulators/dump-stability.test.mjs",
+      "parsed"
+    ],
+    [
+      "school-simulators/dump-stability-browser.mjs",
+      "parsed"
+    ]
+  ],
+  "priorQuarter": {
+    "top": 0.21,
+    "center": 0.125
+  },
+  "newQuarter": {
+    "scaleY": 0.25,
+    "translateY": 0.195,
+    "bottomY": 0.235,
+    "centerY": 0.32,
+    "topY": 0.405
+  },
+  "priorExistingTests": [
+    {
+      "name": "flat centered geometry has projection directly below center",
+      "status": "pass"
+    },
+    {
+      "name": "existing articulated hinge transform matches Three axis rotation",
+      "status": "not run: Three unavailable"
+    },
+    {
+      "name": "all six illustrative wheel centers lie in the contact hull or on edges",
+      "status": "pass"
+    },
+    {
+      "name": "weight average and empty payload have exact invariants",
+      "status": "pass"
+    },
+    {
+      "name": "raised body moves fictional mass center upward and rearward",
+      "status": "pass"
+    },
+    {
+      "name": "offset and slope sign reflect mirrored geometry",
+      "status": "pass"
+    },
+    {
+      "name": "gravity line is vertical in world and projection intersects rolled plane",
+      "status": "pass"
+    },
+    {
+      "name": "analytic downhill sign and geometric boundary at hull corner",
+      "status": "pass"
+    },
+    {
+      "name": "exaggerated fictional bench case produces outside geometry not dynamic rollover",
+      "status": "pass"
+    },
+    {
+      "name": "non-finite state, invalid projection and mass fail closed",
+      "status": "pass"
+    },
+    {
+      "name": "finite controls clamp and mixed states remain bounded and finite",
+      "status": "pass"
+    },
+    {
+      "name": "fixed step clock produces identical states at 30/60/120 display Hz",
+      "status": "pass"
+    },
+    {
+      "name": "state settles at exact targets and does not accumulate mutation",
+      "status": "pass"
+    },
+    {
+      "name": "long stalls bounded, invalid elapsed ignored",
+      "status": "pass"
+    }
+  ],
+  "stamp": "2026-12-28T22:55:00-06:00",
+  "baseMain": "26e9d8355c2e000f3901b760a326d3f97c985150",
+  "baseSchool": "194eb8022aa24a0db9316f13481be3345e9e14d1",
+  "parent": "57ca21761c5f88557bba25873694bf28d281ce66",
+  "independentReview": "101 levels x 101 poses, 47 old centers and 28 old tops below floor incl. hidden zero; corrected no below-floor counts; independent world-center residual 8.88e-16 model units.",
+  "nativeExecutor": "unavailable (Noise relay handshake); no actual WebGL/browser/Node run"
+}
