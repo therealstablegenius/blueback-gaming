@@ -142,3 +142,7 @@ Full current 59-door inventory, inherited non-door/casino coverage and current e
 ## 2026-12-29 — dedicated Don grouped narration handoff
 
 [Current 60-door rotation and evidence](realism-evidence/2026-12-29-don-caption-handoff/coverage.md) records the current inventory, existing reserve work, and a bounded inter-clip caption ownership repair in a child feature branch. Scoped deterministic baseline 2/5 → 5/5 new cases; 124/124 → 129/129 total Node cases; 29/29 existing original MP3 waveform checks. Actual browser launch unavailable locally; paired desktop/touch workflow staged. No map, shared engine, assets, saves or production writes; release HOLD.
+
+## 2026-12-29 — dedicated Don caption-only status
+
+[Current 60-door rotation](realism-evidence/2026-12-29-don-caption-status/coverage.md) carries independent Dungeon gait and other reserve work; [evidence](realism-evidence/2026-12-29-don-caption-status/README.md) records 201 false audio faults → 0, 132/132 native tests, 29/29 original waveform checks. Dedicated branch unchanged, stacked on #584; local browser unavailable, reserve browser CI requested. No map or release changes.

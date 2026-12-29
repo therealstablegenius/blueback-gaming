@@ -1,0 +1,9 @@
+✔ cap follows the articulated head; other character silhouettes keep prior topology (213.319285ms)
+ℹ tests 132
+ℹ suites 0
+ℹ pass 132
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 24374.416531
