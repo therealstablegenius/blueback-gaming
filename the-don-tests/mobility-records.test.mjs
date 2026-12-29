@@ -256,3 +256,57 @@ test('every vehicle class acknowledges its saved best; replay after a reset pres
   assert.equal(a.calls.length,2);
  }
 });
+
+
+test('saving a course best preserves newer Garden fields, unknown craft IDs and unrelated raw values',()=>{
+ const a=fixture(),raw={courses:{zephyr:2,newCraft:7,deepwatch:4.75},support:{newCraft:6},
+  visited:['mess','future-garden'],meals:5,futureProfile:{version:3,flags:['keep']}};
+ a.bag.set(GARDEN_KEY,JSON.stringify(raw));
+ const records=createMobilityRecords(()=>a.storage);
+ const result=records.complete('cairn',4,3);
+ assert.equal(result.persistent,true);
+ assert.deepEqual(result.profile.courses,{zephyr:2,cairn:4,deepwatch:4});
+ assert.deepEqual(JSON.parse(a.bag.get(GARDEN_KEY)),{...raw,courses:{...raw.courses,cairn:4},support:{...raw.support,cairn:3}});
+ assert.equal(a.calls.length,1);
+});
+
+test('retry patches only pending scores into the latest raw Garden record',()=>{
+ const a=fixture();let denied=true;
+ const storage={getItem:a.storage.getItem,setItem:(key,value)=>{if(denied)throw Error('Quota');a.storage.setItem(key,value)}};
+ a.bag.set(GARDEN_KEY,JSON.stringify({futureProfile:{generation:1},courses:{futureCraft:2}}));
+ const records=createMobilityRecords(()=>storage);
+ assert.equal(records.complete('silt',3,2).persistent,false);
+ const latest={futureProfile:{generation:2},courses:{futureCraft:9,zephyr:5,silt:4},support:{futureCraft:8,silt:1},visited:['future-garden']};
+ a.bag.set(GARDEN_KEY,JSON.stringify(latest));denied=false;
+ const result=records.retry();
+ assert.equal(result.persistent,true);
+ assert.deepEqual(result.profile.courses,{zephyr:5,silt:4});
+ assert.deepEqual(JSON.parse(a.bag.get(GARDEN_KEY)),{...latest,support:{...latest.support,silt:2}});
+ assert.equal(a.calls.length,1);
+ records.retry();assert.equal(a.calls.length,1);
+});
+
+test('malformed affected group prevents a partial relief save; correction enables retry',()=>{
+ for(const invalid of [null,[],7,'future-shape']){
+  const a=fixture(),raw={courses:{zephyr:2},support:invalid,extension:{keep:true}};
+  a.bag.set(GARDEN_KEY,JSON.stringify(raw));
+  const records=createMobilityRecords(()=>a.storage);
+  const result=records.complete('cairn',4,3);
+  assert.equal(result.persistent,false);assert.equal(result.profile.courses.cairn,4);assert.equal(result.profile.support.cairn,3);
+  assert.equal(a.bag.get(GARDEN_KEY),JSON.stringify(raw));assert.equal(a.calls.length,0);
+  const repaired={...raw,support:{newCraft:6}};
+  a.bag.set(GARDEN_KEY,JSON.stringify(repaired));
+  assert.equal(records.retry().persistent,true);
+  assert.deepEqual(JSON.parse(a.bag.get(GARDEN_KEY)),{...repaired,courses:{...repaired.courses,cairn:4},support:{...repaired.support,cairn:3}});
+  assert.equal(a.calls.length,1);
+ }
+});
+
+test('unaffected opaque group is not rewritten by a non-relief course record',()=>{
+ const a=fixture(),raw={support:['future-format'],futureProfile:{keep:true}};
+ a.bag.set(GARDEN_KEY,JSON.stringify(raw));
+ const records=createMobilityRecords(()=>a.storage);
+ assert.equal(records.complete('zephyr',0).persistent,true);
+ assert.deepEqual(JSON.parse(a.bag.get(GARDEN_KEY)),{...raw,courses:{zephyr:0}});
+ assert.equal(a.calls.length,1);
+});

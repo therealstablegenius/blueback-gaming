@@ -9,6 +9,25 @@ const merge=(base,session)=>{
  }
  return next;
 };
+// Keep the raw record from the successful read. An older hangar only owns
+// its pending craft bests, not new Garden fields, newer fleet entries or
+// unrelated stored values. Normalization is for rendering and scoring only.
+const isRecord=value=>value!==null&&typeof value==='object'&&!Array.isArray(value);
+function patchPending(raw,base,profile,session){
+ const next={...raw};
+ for(const group of ['courses','support']){
+  const changed=Object.keys(session[group]).filter(id=>
+   !Object.hasOwn(base[group],id)||base[group][id]!==profile[group][id]);
+  if(!changed.length)continue;
+  // A future or corrupt container cannot be merged safely. Retain both
+  // pending course and support bests rather than saving only one half.
+  if(Object.hasOwn(raw,group)&&!isRecord(raw[group]))throw Error('Invalid Garden '+group+' record');
+  const entries={...raw[group]};
+  for(const id of changed)entries[id]=profile[group][id];
+  next[group]=entries;
+ }
+ return next;
+}
 const matches=(base,next)=>['courses','support'].every(group=>
  Object.entries(next[group]).every(([id,score])=>Object.hasOwn(base[group],id)&&base[group][id]===score));
 
@@ -32,10 +51,10 @@ export function createMobilityRecords(getStorage){
   // Do not write if reading/decoding fails: the old Garden may still exist.
   try{
    const storage=getStorage(),raw=storage.getItem(GARDEN_KEY),value=raw==null?{}:JSON.parse(raw);
-   if(value===null||typeof value!=='object'||Array.isArray(value))throw Error('Invalid Garden record');
+   if(!isRecord(value))throw Error('Invalid Garden record');
    lastReadable=normalizeGarden(value);
    acknowledge(lastReadable);
-   return {storage,base:lastReadable};
+   return {storage,base:lastReadable,raw:value};
   }catch{
    // Read-only fallback: keep already observed scores visible during a
    // temporary denial or corrupt read. The next successful read replaces
@@ -57,11 +76,11 @@ export function createMobilityRecords(getStorage){
  // Explicit recovery uses only a fresh authoritative read. It never writes
  // the fallback snapshot, and a successful read with no pending best is a no-op.
  function retry(){
-  const {storage,base}=access(),profile=merge(base,session);
+  const {storage,base,raw}=access(),profile=merge(base,session);
   let persistent=!!storage&&matches(base,profile);
   if(storage&&!persistent){
    try{
-    storage.setItem(GARDEN_KEY,JSON.stringify(profile));persistent=true;
+    storage.setItem(GARDEN_KEY,JSON.stringify(patchPending(raw,base,profile,session)));persistent=true;
     // Preserve a detached read-only fallback for temporary storage denial,
     // but never carry successfully saved scores into a later persistent write.
     lastReadable=normalizeGarden(profile);
