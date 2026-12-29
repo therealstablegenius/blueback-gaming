@@ -15,7 +15,11 @@ function run(read, assert) {
   const digitalUrls=new Set(digital.entries.map(r=>r.url));
   const currentLedger=JSON.parse(read('docs/civic-map/sources/civic-district3-careers-national-gis-20261229.json'));
   const currentUrls=new Set(currentLedger.entries.map(r=>r.url));
-  const currentCandidate=Function(strip(source)+';return RESOURCES')();
+  const full=Function(strip(source)+';return RESOURCES')();
+  const schools=JSON.parse(read('docs/civic-map/sources/civic-bluford-schools-20261229.json'));
+  const newSchoolURLs=new Set(schools.entries.map(r=>r.url));
+  const stop=schools.existing_stop;
+  const currentCandidate=full.filter(r=>!newSchoolURLs.has(r.url)).map(r=>r.url===stop.source.url?{...r,description:r.description.replace(stop.label,'')}:r);
   const newestCandidate=currentCandidate.filter(r=>!currentUrls.has(r.url));
   const completeCandidate=newestCandidate.filter(r=>!digitalUrls.has(r.url));
   const candidate=completeCandidate.filter(r=>!pacificURLs.has(r.url));
@@ -135,6 +139,17 @@ function run(read, assert) {
   for(const r of currentLedger.held)assert(!currentCandidate.some(x=>x.url===r.url));
   for(const q of [...newestCandidate.map(r=>r.name),'','GIS','career','library','housing',...aliases])assert.deepEqual(find(currentCandidate,q).filter(x=>!currentUrls.has(x[0])),find(newestCandidate,q),'prior directory changed '+q);
   for(const q of aliases)assert.equal(find(currentCandidate,q).length,actualDistrictMatches+1);
-  return {total:currentCandidate.length,newLinksThisPass:currentUrls.size,currentDistrictMatchesThisPass:actualDistrictMatches+1,digitalLinks:digitalUrls.size,digitalDistrictMatches:actualDistrictMatches,pacificLinks:pacificURLs.size,previousTotal:candidate.length,newLinks:newURLs.size,prior:allCurrent.length,qualifiedLinks:qualifiedUrls.size,currentDistrictMatches:46,latest:latest.length,newestLinks:newestURLs.size,latestDistrictMatches:45,extended:extended.length,libraryLinks:extraUrls.size,extendedDistrictMatches:45,final:final.length,deltaTitles:deltaUrls.size,finalDistrictMatches:44,complete:complete.length,expansionTitles:expansionUrls.size,resources:resources.length,gisTitles,gisControls,priorReserveLinks:urls.size,newWaterLinks:waterUrls.size,districtAliases:aliases.length,districtResults:first.length,parkMetadata:parks.size,titles,controls,waterTitles,waterControls};
+  assert.equal(full.length,418);
+  for(const a of aliases){
+    const matches=find(full,a).map(x=>x[0]);
+    assert.equal(matches.length,49);
+    assert(matches.includes(stop.source.url));
+    assert.deepEqual(matches.filter(x=>x!==stop.source.url),find(currentCandidate,a).map(x=>x[0]));
+  }
+  for(const r of schools.entries){
+    assert(r.publisher_http.ok&&r.terms_http.ok&&r.publisher_http.status===200&&r.terms_http.status===200);
+    assert.deepEqual(find(full,r.name).filter(x=>x[0]===r.url),[[r.url,'_blank','noopener noreferrer']]);
+  }
+  return {total:full.length,schoolAndLibraryLinks:newSchoolURLs.size,districtMatchesWithBluford:49,newLinksThisPass:currentUrls.size,currentDistrictMatchesThisPass:actualDistrictMatches+1,digitalLinks:digitalUrls.size,digitalDistrictMatches:actualDistrictMatches,pacificLinks:pacificURLs.size,previousTotal:candidate.length,newLinks:newURLs.size,prior:allCurrent.length,qualifiedLinks:qualifiedUrls.size,currentDistrictMatches:46,latest:latest.length,newestLinks:newestURLs.size,latestDistrictMatches:45,extended:extended.length,libraryLinks:extraUrls.size,extendedDistrictMatches:45,final:final.length,deltaTitles:deltaUrls.size,finalDistrictMatches:44,complete:complete.length,expansionTitles:expansionUrls.size,resources:resources.length,gisTitles,gisControls,priorReserveLinks:urls.size,newWaterLinks:waterUrls.size,districtAliases:aliases.length,districtResults:first.length,parkMetadata:parks.size,titles,controls,waterTitles,waterControls};
 }
 console.log(JSON.stringify(run(path=>readFileSync(path,'utf8'),assert),null,2));

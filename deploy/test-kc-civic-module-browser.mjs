@@ -5,11 +5,11 @@ import {MachineCore} from '../src/machine.ts';
 import {localServer,openStore} from '../local.mjs';
 const {chromium}=await import(process.env.PLAYWRIGHT_MODULE||'playwright');
 const out=process.argv[2]||'civic-i70-component-evidence';mkdirSync(out,{recursive:true});
-const ledgerNames=['civic-district3-transit-housing-reserve-20261228','civic-midwest-water-reserve-20261228','civic-i70-gis-reserve-20261228','civic-brush-creek-regional-gis-reserve-20261228','civic-parade-park-national-landmarks-reserve-20261228','civic-library-midwest-gis-reserve-2026-12-29','civic-boulevards-upper-midwest-reserve-20261229','civic-library-housing-national-gis-20261229','civic-home-repair-west-south-gis-20261229','civic-district3-amenities-pacific-gis-20261229','civic-district3-digital-access-national-gis-20261229','civic-district3-careers-national-gis-20261229'];
+const ledgerNames=['civic-district3-transit-housing-reserve-20261228','civic-midwest-water-reserve-20261228','civic-i70-gis-reserve-20261228','civic-brush-creek-regional-gis-reserve-20261228','civic-parade-park-national-landmarks-reserve-20261228','civic-library-midwest-gis-reserve-2026-12-29','civic-boulevards-upper-midwest-reserve-20261229','civic-library-housing-national-gis-20261229','civic-home-repair-west-south-gis-20261229','civic-district3-amenities-pacific-gis-20261229','civic-district3-digital-access-national-gis-20261229','civic-district3-careers-national-gis-20261229','civic-bluford-schools-20261229'];
 const entries=ledgerNames.flatMap(n=>JSON.parse(readFileSync('docs/civic-map/sources/'+n+'.json')).entries);
-const additional=['civic-district3-digital-access-national-gis-20261229','civic-district3-careers-national-gis-20261229'].flatMap(k=>JSON.parse(readFileSync('docs/civic-map/sources/'+k+'.json')).entries);
+const additional=['civic-district3-digital-access-national-gis-20261229','civic-district3-careers-national-gis-20261229','civic-bluford-schools-20261229'].flatMap(k=>JSON.parse(readFileSync('docs/civic-map/sources/'+k+'.json')).entries);
 const newCount=134+additional.length,totalCount=393+additional.length;
-const districtCount=46+additional.filter(r=>r.category==='City / regional'&&/district 3/i.test(r.name+' '+r.description)).length;
+const districtCount=47+additional.filter(r=>r.category==='City / regional'&&/district 3/i.test(r.name+' '+r.description)).length;
 const gisCount=34+additional.filter(r=>r.category==='State / regional GIS').length;
 assert.equal(entries.length,newCount);
 const server=localServer(new MachineCore(openStore()),{assetsDir:'dist-casino'});
@@ -32,8 +32,9 @@ try{
   const box=await dialog.boundingBox();assert.ok(box.width<=page.viewportSize().width+1&&box.height<=page.viewportSize().height+1,'dialog overflows viewport');
   const search=dialog.getByRole('searchbox',{name:'Search public resources'});
   for(const r of entries){await search.fill(r.name);const a=dialog.getByRole('link',{name:r.name,exact:true});assert.equal(await a.count(),1);assert.equal(await a.getAttribute('href'),r.url);assert.equal(await a.getAttribute('rel'),'noopener noreferrer');assert.equal(await a.getAttribute('target'),'_blank');}
+  await ctx.setOffline(true);
   let expected;for(const q of ['District 3','Council District 3','Third District','Third Council District','3rd District','3rd Council District','  3rD   CoUnCiL District   ']){
-   await search.fill(q);const actual=await dialog.locator('.civic-links a').evaluateAll(a=>a.map(x=>x.href));assert.equal(actual.length,districtCount);if(expected)assert.deepEqual(actual,expected);else expected=actual;
+   await search.fill(q);const actual=await dialog.locator('.civic-links a').evaluateAll(a=>a.map(x=>x.href));assert.equal(actual.length,districtCount);assert(actual.includes('https://kclibrary.org/locations/bluford'));if(expected)assert.deepEqual(actual,expected);else expected=actual;
   }
   await search.fill('not a real public resource zz999');assert.ok(await dialog.getByText('No matching resources.').isVisible());
   await search.fill('State / regional GIS');assert.equal(await dialog.locator('.civic-links li').count(),gisCount);
