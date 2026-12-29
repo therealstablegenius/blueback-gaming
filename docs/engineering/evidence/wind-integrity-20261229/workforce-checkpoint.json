@@ -1,0 +1,20 @@
+{
+  "schema": "blueback-simkit-independent-checkpoint-v1",
+  "workstream": "wind-turbine",
+  "date": "2026-12-29",
+  "schoolBase": "194eb8022aa24a0db9316f13481be3345e9e14d1",
+  "trainingReserve": "ed32a26704756eaf04a8c0181f5171a1bb3039cf",
+  "stackedBase": "bfe33c6bd39a3451d6806bee6ac649a0db3ad9db",
+  "state": "qa-v8-pass-native-browser-pending",
+  "executed": [
+    "Exact-source parent +1 J false credit reproduction",
+    "Exact-source 24 paired variable synthetic schedules at 60/120/240 Hz, 223296 total integration steps, 192 corrupted states rejected, maximum residual 7.683e-10 J",
+    "20 original + candidate test callbacks via V8 assertion adapter; 271390 assertions, no failures"
+  ],
+  "remaining": [
+    "native Node and packaged actual Chromium keyboard/touch workflow",
+    "physical GPU/phone/audio and instructor/reference review",
+    "full shared gates and ordinary gameplay regression"
+  ],
+  "nextAction": "Inspect exact dedicated CI; hold no deployment. Rotate next to blacksmith."
+}

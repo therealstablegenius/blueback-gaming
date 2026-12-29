@@ -1,0 +1,50 @@
+name: SimKit wind integrity reserve verification
+on:
+  pull_request:
+    branches: ['reserve/wind-rotor-latch-20261228']
+    paths:
+      - '.github/workflows/simkit-wind-integrity-reserve.yml'
+      - 'school-simulators/wind-integrity*.mjs'
+      - 'school-simulators/wind-integrity*.py'
+      - 'school-simulators/wind-turbine/**'
+permissions:
+  contents: read
+jobs:
+  wind:
+    if: github.head_ref == 'reserve/simkit-wind-integrity-20261229'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 24
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: ${{ github.event.pull_request.head.sha }}
+          persist-credentials: false
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 24
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: npm install --no-audit --no-fund
+      - name: Native exact wind model and action-room tests
+        run: node --test school-simulators/wind-room.test.mjs school-simulators/wind-latch.test.mjs school-simulators/wind-integrity.test.mjs school-simulators/immersive.test.mjs
+      - name: School and Institute regression (isolated source)
+        if: success() || failure()
+        run: node --test school-simulators/*.test.mjs institute/test/*.test.mjs
+      - name: School-only packaged preview
+        if: success() || failure()
+        run: node school-simulators/build.mjs
+      - name: Actual Chromium setup
+        if: success() || failure()
+        run: |
+          python -m pip install playwright==1.55.0
+          python -m playwright install --with-deps chromium
+      - name: Desktop keyboard and mobile touch offline package, single-field fault and recovery
+        if: success() || failure()
+        run: python school-simulators/wind-integrity-browser.py
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: wind-integrity-reserve-evidence
+          path: wind-integrity-evidence
+          if-no-files-found: ignore
