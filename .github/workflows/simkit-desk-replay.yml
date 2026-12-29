@@ -1,0 +1,62 @@
+name: Fictional accountability desk replay and WebGL recovery
+on:
+  pull_request:
+    paths:
+      - 'school-simulators/corrections/**'
+      - 'school-simulators/corrections-replay*'
+      - '.github/workflows/simkit-desk-replay.yml'
+permissions:
+  contents: read
+jobs:
+  desk:
+    if: github.head_ref == 'reserve/simkit-desk-replay-20261229'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: ${{ github.event.pull_request.head.sha }}
+          fetch-depth: 6
+          persist-credentials: false
+      - uses: actions/setup-node@v4
+        with: {node-version: 24}
+      - run: npm install --no-audit --no-fund
+      - name: Verify exact parent loses outcome after 40 pauses
+        run: |
+          git show 13e7999a5913293074c721a430ad08852b357a12:school-simulators/corrections/accountability-core.js > /tmp/parent.mjs
+          node --input-type=module <<'JS'
+          import * as C from '/tmp/parent.mjs';
+          import assert from 'node:assert/strict';
+          const s=C.create('complete');C.act(s,'toReview');
+          for(let i=0;i<40;i++){C.act(s,'pause');C.act(s,'resume');}
+          while(C.tick(s)){}
+          C.act(s,'inspect');C.act(s,'sendSummary');while(C.tick(s)){}
+          C.act(s,'ack');C.act(s,'record');
+          const r=C.report(s);assert.equal(r.fixedTicks,240);
+          assert(!r.events.some(x=>x.action==='record'));console.log('BASELINE_TRUNCATED',r.droppedEvents,r.events.at(-1));
+          JS
+      - name: Build offline and test room replay and control ownership
+        run: |
+          node school-simulators/build.mjs
+          cp -r dist-school-preview desk-parent
+          for f in accountability-core.js accountability.js; do
+            git show 13e7999a5913293074c721a430ad08852b357a12:school-simulators/corrections/$f > desk-parent/casino-floor/$f
+          done
+          node --test school-simulators/corrections*.test.mjs
+      - name: Institute and shared room regressions
+        if: success() || failure()
+        run: |
+          npm --prefix institute run test:simkit
+          npm --prefix institute test
+          node --test school-simulators/worker.test.mjs school-simulators/immersive.test.mjs
+      - name: Paired local browser and WebGL evidence
+        if: success() || failure()
+        run: |
+          pip install playwright
+          python -m playwright install --with-deps chromium
+          python school-simulators/corrections-replay-browser.py
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: simulated-desk-replay
+          path: desk-replay-evidence
