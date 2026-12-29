@@ -1,0 +1,232 @@
+{
+  "engine": "V8 isolated exact callbacks; Node CLI/browser unavailable",
+  "results": [
+    {
+      "name": "fixed public KC anchor, no player coordinates, never observational or eligible",
+      "status": "pass"
+    },
+    {
+      "name": "standard civil date local midnight and leap/year rollover independent of host TZ",
+      "status": "pass"
+    },
+    {
+      "name": "request accepts only canonical calendar dates and fixed standard zone",
+      "status": "pass"
+    },
+    {
+      "name": "exact endpoint and synthetic receipt only; no HTTP or provider-data activation",
+      "status": "pass"
+    },
+    {
+      "name": "media type strict",
+      "status": "pass"
+    },
+    {
+      "name": "bounded receipt and no previous-day carryover even when recently received",
+      "status": "pass"
+    },
+    {
+      "name": "error body, unknown version or wrong feature type fail closed",
+      "status": "pass"
+    },
+    {
+      "name": "fixed longitude-first point and zero-height contract",
+      "status": "pass"
+    },
+    {
+      "name": "date and explicit fixed standard offset/DST cannot be substituted",
+      "status": "pass"
+    },
+    {
+      "name": "missing rows or mixed Moon rows rejected",
+      "status": "pass"
+    },
+    {
+      "name": "duplicate identities rejected and order-independent decoding",
+      "status": "pass"
+    },
+    {
+      "name": "null/polar, malformed time and 24:00 rejected",
+      "status": "pass"
+    },
+    {
+      "name": "chronology and broad nonphysical or incomplete daylight bounds",
+      "status": "pass"
+    },
+    {
+      "name": "classifies only synthetic bands; every event minute is uncertain",
+      "status": "pass"
+    },
+    {
+      "name": "exact threshold: uncertainty excludes adjacent whole minute, no clock rounding drift",
+      "status": "pass"
+    },
+    {
+      "name": "DST switch dates stay fixed standard time: never local daylight-saving clock",
+      "status": "pass"
+    },
+    {
+      "name": "receipt metadata and payload not mutated during review",
+      "status": "pass"
+    },
+    {
+      "name": "malformed input rejects without throwing",
+      "status": "pass"
+    },
+    {
+      "name": "five-year calendar boundary sweep covers 7304 fixed standard-date cases",
+      "status": "pass"
+    },
+    {
+      "name": "all 1440 minute-midpoint bands match independent ordered fixture intervals",
+      "status": "pass"
+    }
+  ],
+  "dateCases": 7304,
+  "dateFailures": 0,
+  "minuteCases": 1440,
+  "minuteFailures": 0,
+  "mutants": [
+    {
+      "name": "ignore midnight zone",
+      "changed": true,
+      "failures": [
+        "standard civil date local midnight and leap/year rollover independent of host TZ",
+        "bounded receipt and no previous-day carryover even when recently received",
+        "classifies only synthetic bands; every event minute is uncertain",
+        "five-year calendar boundary sweep covers 7304 fixed standard-date cases",
+        "all 1440 minute-midpoint bands match independent ordered fixture intervals"
+      ]
+    },
+    {
+      "name": "allow actual provider fixture",
+      "changed": true,
+      "failures": [
+        "exact endpoint and synthetic receipt only; no HTTP or provider-data activation"
+      ]
+    },
+    {
+      "name": "allow HTTP non-200",
+      "changed": true,
+      "failures": [
+        "exact endpoint and synthetic receipt only; no HTTP or provider-data activation"
+      ]
+    },
+    {
+      "name": "ignore receipt expiry",
+      "changed": true,
+      "failures": [
+        "bounded receipt and no previous-day carryover even when recently received"
+      ]
+    },
+    {
+      "name": "allow stale prior day",
+      "changed": true,
+      "failures": [
+        "bounded receipt and no previous-day carryover even when recently received"
+      ]
+    },
+    {
+      "name": "ignore geometry",
+      "changed": true,
+      "failures": [
+        "fixed longitude-first point and zero-height contract"
+      ]
+    },
+    {
+      "name": "accept DST",
+      "changed": true,
+      "failures": [
+        "date and explicit fixed standard offset/DST cannot be substituted"
+      ]
+    },
+    {
+      "name": "allow duplicate event",
+      "changed": true,
+      "failures": [
+        "duplicate identities rejected and order-independent decoding"
+      ]
+    },
+    {
+      "name": "ignore order",
+      "changed": true,
+      "failures": [
+        "chronology and broad nonphysical or incomplete daylight bounds"
+      ]
+    },
+    {
+      "name": "skip plausibility",
+      "changed": true,
+      "failures": [
+        "chronology and broad nonphysical or incomplete daylight bounds"
+      ]
+    },
+    {
+      "name": "claim actual",
+      "changed": true,
+      "failures": [
+        "fixed public KC anchor, no player coordinates, never observational or eligible",
+        "exact endpoint and synthetic receipt only; no HTTP or provider-data activation",
+        "media type strict",
+        "bounded receipt and no previous-day carryover even when recently received",
+        "error body, unknown version or wrong feature type fail closed",
+        "fixed longitude-first point and zero-height contract",
+        "date and explicit fixed standard offset/DST cannot be substituted",
+        "missing rows or mixed Moon rows rejected",
+        "duplicate identities rejected and order-independent decoding",
+        "null/polar, malformed time and 24:00 rejected",
+        "chronology and broad nonphysical or incomplete daylight bounds"
+      ]
+    },
+    {
+      "name": "enable sim",
+      "changed": true,
+      "failures": [
+        "fixed public KC anchor, no player coordinates, never observational or eligible",
+        "exact endpoint and synthetic receipt only; no HTTP or provider-data activation",
+        "media type strict",
+        "bounded receipt and no previous-day carryover even when recently received",
+        "error body, unknown version or wrong feature type fail closed",
+        "fixed longitude-first point and zero-height contract",
+        "date and explicit fixed standard offset/DST cannot be substituted",
+        "missing rows or mixed Moon rows rejected",
+        "duplicate identities rejected and order-independent decoding",
+        "null/polar, malformed time and 24:00 rejected",
+        "chronology and broad nonphysical or incomplete daylight bounds"
+      ]
+    },
+    {
+      "name": "ignore boundary uncertainty",
+      "changed": true,
+      "failures": [
+        "classifies only synthetic bands; every event minute is uncertain",
+        "exact threshold: uncertainty excludes adjacent whole minute, no clock rounding drift",
+        "all 1440 minute-midpoint bands match independent ordered fixture intervals"
+      ]
+    }
+  ],
+  "observedAt": "2026-12-28T23:08:00-06:00",
+  "base": "26e9d8355c2e000f3901b760a326d3f97c985150",
+  "sourceApi": "USNO public fixed-date day product; direct retrieval inaccessible; synthetic fixture only",
+  "scheduleReview": {
+    "scope": "MCI separate",
+    "corroboratedScheduledCommercialServices": 2,
+    "directAircraftProviderCalls": 0,
+    "directRailProviderCalls": 0,
+    "eligibleObservations": 0,
+    "rejectionReasons": [
+      "exact current operating callsign not independently verified",
+      "existing sole-poller/transport status hold not reconciled"
+    ],
+    "sourceClass": "scheduled only"
+  },
+  "gmail": {
+    "drafts": 2,
+    "sentFound": 0,
+    "replyFound": 0,
+    "issuedCredentialsVerified": 0
+  },
+  "workflowDefinitions": 24,
+  "fullBuild": "not run",
+  "browser": "not run"
+}
