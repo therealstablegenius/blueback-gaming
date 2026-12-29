@@ -1,0 +1,407 @@
+{
+  "baseline": {
+    "main": "0de1b22e08a82f660b7c8807d7bea73c56a80009",
+    "pckBlob": "c5517f176ce1a39903724767927d8e7d75a6c2b2",
+    "originalSource": "3929f35c29e4c1d148c9821a36c068039f0c657a",
+    "standaloneSource": "3893406ecd32cf0febae190e0c0fbdcbf0a73b1f"
+  },
+  "pack": {
+    "version": "4.3.0",
+    "format": 2,
+    "packBytes": 70256,
+    "fileBase": 3600,
+    "directoryEnd": 3600,
+    "payloadBytes": 66341,
+    "entries": [
+      {
+        "path": "res://.godot/exported/133200997/export-722abad6c0bef75698049a9250d89b8b-main_alley.scn",
+        "start": 9504,
+        "size": 635,
+        "md5": "f27009e9defb1d31a37ebc65b8f04e0c"
+      },
+      {
+        "path": "res://.godot/exported/133200997/export-81ba78311f48b89ea919b1190bba7f02-parent_stash_zone.scn",
+        "start": 10144,
+        "size": 4160,
+        "md5": "f930fcad0ddf5f74b3ab48fbc5af8e4a"
+      },
+      {
+        "path": "res://.godot/exported/133200997/export-a8a040643e76909a2818d642059140a0-dungeon_fail.scn",
+        "start": 8192,
+        "size": 640,
+        "md5": "6818c27fda7818a226890eaafc93af00"
+      },
+      {
+        "path": "res://.godot/exported/133200997/export-c696ac5c3f07e8d3ab2ff2a4be486f29-dealer_patrol.scn",
+        "start": 4128,
+        "size": 4059,
+        "md5": "d4e399926d8e54df173f75c26b46b777"
+      },
+      {
+        "path": "res://.godot/exported/133200997/export-cf8ca04bb0b7b6974f1210deb8c3b582-jail_screen.scn",
+        "start": 8832,
+        "size": 667,
+        "md5": "7d49783db27e9614f8c7a2eba7e416ca"
+      },
+      {
+        "path": "res://.godot/exported/133200997/export-d25c56b6a046dffaa72ebd9a9d7f257f-player_hooligan.scn",
+        "start": 14304,
+        "size": 4480,
+        "md5": "5f128cfed97a5d5cbdeaa2163a4fdaa4"
+      },
+      {
+        "path": "res://.godot/exported/133200997/export-eb2970159b1230eb9ca372aafb9c43a9-stash_node.scn",
+        "start": 18784,
+        "size": 4042,
+        "md5": "b6ed9df11fb561d1855a01d923198572"
+      },
+      {
+        "path": "res://.godot/global_script_class_cache.cfg",
+        "start": 69648,
+        "size": 27,
+        "md5": "9984d0a0b5388a08ddd4387e247d50da"
+      },
+      {
+        "path": "res://addons/dev_kit/hk_debug.gd.remap",
+        "start": 68160,
+        "size": 50,
+        "md5": "8f76dd98112b121e8b44989ddb3dccbc"
+      },
+      {
+        "path": "res://addons/dev_kit/hk_debug.gdc",
+        "start": 3600,
+        "size": 521,
+        "md5": "1602af2ff30dfa4b5b5d259edae0c76c"
+      },
+      {
+        "path": "res://game-metadata.json",
+        "start": 63008,
+        "size": 5143,
+        "md5": "8f76426714cf76589a4a255712f0b746"
+      },
+      {
+        "path": "res://project.binary",
+        "start": 69680,
+        "size": 569,
+        "md5": "93f361049c3bc96b94a935c4b5fbfa45"
+      },
+      {
+        "path": "res://scenes/dealer_patrol.tscn.remap",
+        "start": 68224,
+        "size": 106,
+        "md5": "8bc63599f563bfd94629b3785a100aa6"
+      },
+      {
+        "path": "res://scenes/dungeon_fail.tscn.remap",
+        "start": 68336,
+        "size": 105,
+        "md5": "fd99af1ebe2723d7e1a93ec962b9873e"
+      },
+      {
+        "path": "res://scenes/jail_screen.tscn.remap",
+        "start": 68448,
+        "size": 104,
+        "md5": "c58312159fba65ef8351f3f8e8579a9b"
+      },
+      {
+        "path": "res://scenes/main_alley.tscn.remap",
+        "start": 68560,
+        "size": 103,
+        "md5": "bd581e5ade9b5358ff87ee0b080f4a8c"
+      },
+      {
+        "path": "res://scenes/parent_stash_zone.tscn.remap",
+        "start": 68672,
+        "size": 110,
+        "md5": "3721c5479b68aa71ccca089eb17d7351"
+      },
+      {
+        "path": "res://scenes/player_hooligan.tscn.remap",
+        "start": 68784,
+        "size": 108,
+        "md5": "eb4911fde59aeb7924ef9aba3d1ef649"
+      },
+      {
+        "path": "res://scenes/stash_node.tscn.remap",
+        "start": 68896,
+        "size": 103,
+        "md5": "28facdb8b43afbecbd5157ec5fbc2ae2"
+      },
+      {
+        "path": "res://scripts/dealer_ai.gd.remap",
+        "start": 69008,
+        "size": 44,
+        "md5": "7a20b1e44af64df4d4e37a7dc05c597d"
+      },
+      {
+        "path": "res://scripts/dealer_ai.gdc",
+        "start": 22832,
+        "size": 1986,
+        "md5": "6e4423db02dfaf9ea481dba0e8448312"
+      },
+      {
+        "path": "res://scripts/dungeon_controller.gd.remap",
+        "start": 69056,
+        "size": 53,
+        "md5": "b5e74ff43cc05ac86a3915ba8882a6c1"
+      },
+      {
+        "path": "res://scripts/dungeon_controller.gdc",
+        "start": 24832,
+        "size": 2513,
+        "md5": "fa5fc55b744a81adf86c542fd9b8dce1"
+      },
+      {
+        "path": "res://scripts/hk_campaign_spec.gd.remap",
+        "start": 69120,
+        "size": 51,
+        "md5": "21e446cf7f0b236e894ad06acee95651"
+      },
+      {
+        "path": "res://scripts/hk_campaign_spec.gdc",
+        "start": 27360,
+        "size": 3737,
+        "md5": "f63f4c2e2a1460f700cb01174460a6e7"
+      },
+      {
+        "path": "res://scripts/hk_cast_visual.gd.remap",
+        "start": 69184,
+        "size": 49,
+        "md5": "e8b35a3c1a9828cca9f916626ff62e07"
+      },
+      {
+        "path": "res://scripts/hk_cast_visual.gdc",
+        "start": 31104,
+        "size": 1035,
+        "md5": "08554ee4393b3e40357254883060244b"
+      },
+      {
+        "path": "res://scripts/hk_game_state.gd.remap",
+        "start": 69248,
+        "size": 48,
+        "md5": "2bb05c22e3051f259fb06ebdaa27e21f"
+      },
+      {
+        "path": "res://scripts/hk_game_state.gdc",
+        "start": 32144,
+        "size": 7420,
+        "md5": "169bb7ef32fe93df59915bc85021cb14"
+      },
+      {
+        "path": "res://scripts/hk_objective_marker.gd.remap",
+        "start": 69296,
+        "size": 54,
+        "md5": "94c827c1d617f20ae320b7fbdbcf1a3f"
+      },
+      {
+        "path": "res://scripts/hk_objective_marker.gdc",
+        "start": 39568,
+        "size": 2259,
+        "md5": "3608d4c4a39049afe541ac1b251b0646"
+      },
+      {
+        "path": "res://scripts/hooligan_controller.gd.remap",
+        "start": 69360,
+        "size": 54,
+        "md5": "8420bfbf12c15ea967292360b4c29af4"
+      },
+      {
+        "path": "res://scripts/hooligan_controller.gdc",
+        "start": 41840,
+        "size": 2995,
+        "md5": "b11f95c3ac5e3ed7686a22f260738ebe"
+      },
+      {
+        "path": "res://scripts/main_alley.gd.remap",
+        "start": 69424,
+        "size": 45,
+        "md5": "49aee6201dc333cb18b6f7d4f071c616"
+      },
+      {
+        "path": "res://scripts/main_alley.gdc",
+        "start": 44848,
+        "size": 16339,
+        "md5": "aebc3b39ae4faf4aa54a5f3535763748"
+      },
+      {
+        "path": "res://scripts/safe_spot_bank.gd.remap",
+        "start": 69472,
+        "size": 49,
+        "md5": "07ac8e964819e3507a7ff0c2acb8d824"
+      },
+      {
+        "path": "res://scripts/safe_spot_bank.gdc",
+        "start": 61200,
+        "size": 264,
+        "md5": "f35ec9a4b4dfbd2ee876955c0a8bb032"
+      },
+      {
+        "path": "res://scripts/squad_follower.gd.remap",
+        "start": 69536,
+        "size": 49,
+        "md5": "598b6bd7530305d672c91771c713efd4"
+      },
+      {
+        "path": "res://scripts/squad_follower.gdc",
+        "start": 61472,
+        "size": 797,
+        "md5": "9831e34977f860e6586d2c5cefcfb7e9"
+      },
+      {
+        "path": "res://scripts/stash_node.gd.remap",
+        "start": 69600,
+        "size": 45,
+        "md5": "bde05c527916a0c2bedfbf72db53a3c6"
+      },
+      {
+        "path": "res://scripts/stash_node.gdc",
+        "start": 62272,
+        "size": 723,
+        "md5": "94b6a04e4d61fd5a53fea4d54bc6031b"
+      }
+    ],
+    "remaps": [
+      {
+        "path": "res://addons/dev_kit/hk_debug.gd.remap",
+        "target": "res://addons/dev_kit/hk_debug.gdc"
+      },
+      {
+        "path": "res://scenes/dealer_patrol.tscn.remap",
+        "target": "res://.godot/exported/133200997/export-c696ac5c3f07e8d3ab2ff2a4be486f29-dealer_patrol.scn"
+      },
+      {
+        "path": "res://scenes/dungeon_fail.tscn.remap",
+        "target": "res://.godot/exported/133200997/export-a8a040643e76909a2818d642059140a0-dungeon_fail.scn"
+      },
+      {
+        "path": "res://scenes/jail_screen.tscn.remap",
+        "target": "res://.godot/exported/133200997/export-cf8ca04bb0b7b6974f1210deb8c3b582-jail_screen.scn"
+      },
+      {
+        "path": "res://scenes/main_alley.tscn.remap",
+        "target": "res://.godot/exported/133200997/export-722abad6c0bef75698049a9250d89b8b-main_alley.scn"
+      },
+      {
+        "path": "res://scenes/parent_stash_zone.tscn.remap",
+        "target": "res://.godot/exported/133200997/export-81ba78311f48b89ea919b1190bba7f02-parent_stash_zone.scn"
+      },
+      {
+        "path": "res://scenes/player_hooligan.tscn.remap",
+        "target": "res://.godot/exported/133200997/export-d25c56b6a046dffaa72ebd9a9d7f257f-player_hooligan.scn"
+      },
+      {
+        "path": "res://scenes/stash_node.tscn.remap",
+        "target": "res://.godot/exported/133200997/export-eb2970159b1230eb9ca372aafb9c43a9-stash_node.scn"
+      },
+      {
+        "path": "res://scripts/dealer_ai.gd.remap",
+        "target": "res://scripts/dealer_ai.gdc"
+      },
+      {
+        "path": "res://scripts/dungeon_controller.gd.remap",
+        "target": "res://scripts/dungeon_controller.gdc"
+      },
+      {
+        "path": "res://scripts/hk_campaign_spec.gd.remap",
+        "target": "res://scripts/hk_campaign_spec.gdc"
+      },
+      {
+        "path": "res://scripts/hk_cast_visual.gd.remap",
+        "target": "res://scripts/hk_cast_visual.gdc"
+      },
+      {
+        "path": "res://scripts/hk_game_state.gd.remap",
+        "target": "res://scripts/hk_game_state.gdc"
+      },
+      {
+        "path": "res://scripts/hk_objective_marker.gd.remap",
+        "target": "res://scripts/hk_objective_marker.gdc"
+      },
+      {
+        "path": "res://scripts/hooligan_controller.gd.remap",
+        "target": "res://scripts/hooligan_controller.gdc"
+      },
+      {
+        "path": "res://scripts/main_alley.gd.remap",
+        "target": "res://scripts/main_alley.gdc"
+      },
+      {
+        "path": "res://scripts/safe_spot_bank.gd.remap",
+        "target": "res://scripts/safe_spot_bank.gdc"
+      },
+      {
+        "path": "res://scripts/squad_follower.gd.remap",
+        "target": "res://scripts/squad_follower.gdc"
+      },
+      {
+        "path": "res://scripts/stash_node.gd.remap",
+        "target": "res://scripts/stash_node.gdc"
+      }
+    ]
+  },
+  "negativeTests": [
+    [
+      "truncated header",
+      true,
+      "Error: Truncated header"
+    ],
+    [
+      "truncated payload",
+      true,
+      "Error: Unsupported flags or invalid range: res://project.binary"
+    ],
+    [
+      "wrong magic",
+      true,
+      "Error: Not Godot PCK v2"
+    ],
+    [
+      "encrypted flag",
+      true,
+      "Error: Expected unencrypted standalone Godot 4.3 pack"
+    ],
+    [
+      "bad path length",
+      true,
+      "Error: Invalid path or directory length"
+    ],
+    [
+      "modified payload",
+      true,
+      "Error: MD5 mismatch: res://.godot/exported/133200997/export-722abad6c0bef75698049a9250d89b8b-main_alley.scn"
+    ],
+    [
+      "invalid file offset",
+      true,
+      "Error: Unsafe 64-bit length"
+    ]
+  ],
+  "sourceComparison": {
+    "manifestRows": 26,
+    "sourceExact": 26,
+    "standaloneExact": 25,
+    "mismatches": [
+      [
+        "README.md",
+        true,
+        false
+      ]
+    ],
+    "embeddedMetadataEquals": true,
+    "remapResolved": 19,
+    "remaps": 19,
+    "compiledScripts": 12,
+    "compiledScenes": 7,
+    "assetResources": 0,
+    "sourcePathsInPack": 19,
+    "sourceCommit": "3893406ecd32cf0febae190e0c0fbdcbf0a73b1f",
+    "standaloneCommit": "3893406ecd32cf0febae190e0c0fbdcbf0a73b1f"
+  },
+  "existingAudioCI": {
+    "head": "c6c9b5f1d22a16205ebef63987e53e2bf7ba5218",
+    "run": 52469569981,
+    "reportedPassLines": 105,
+    "conclusion": "success",
+    "scope": "existing hosted CI; not rerun"
+  }
+}
