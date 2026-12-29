@@ -1,0 +1,7 @@
+# 2026-12-28 v105 acquisition result (CST)
+
+Exact workflow 96dccaeca6c8822afbb6a4a64c79c1f0d0278bcb: https://github.com/therealstablegenius/blueback-gaming/actions/runs/52447713654. 41 remaining US state/DC PLACE archives acquired, 22,588 distinct accepted GEOIDs, 166 held geometry records, 10,867,059 vertices; all 41 archive and generated output SHA-256 comparisons repeated offline. With v104 10 state archives: 51/51 states/DC acquired and 31,905 accepted GEOIDs; prior 10 did not receive new ring topology check. No runtime maps/street identities or playable boundary change. See manifest for source and license. Artifacts expire 2027-01-12T04:23:39Z; retain manifests and reproduce via source scripts.
+
+I-70 independent diagnostic #473, exact commit e69083b98d592127105172bd07dfd5b3f346bff5, successful run https://github.com/therealstablegenius/blueback-gaming/actions/runs/52447976695: 1002/1002 matching nearest TIGER IDs; 462 within 0.01 m, 540 held, max 0.0526212 m discrepancy. Current public MoDOT directional geometry 2 objects, east 1,341 and west 1,378 segments; 457 of 1,002 references unflagged in this bounded screen, 0 activated spawns. Current MoDOT raw data not republished; redistribution terms not established. See #473 artifact. No tolerance relaxation, no road-route or drive safety claim.
+
+Canonical main v76 remains 9,581 source-backed playable-area identities; 419 to 10,000 and 10,419 to 20,000. Main deployment gates failed; all evidence remains reserve. London controls check is a separate job; result not presumed.
