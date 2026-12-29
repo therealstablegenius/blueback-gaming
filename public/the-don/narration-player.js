@@ -22,10 +22,13 @@ export function parseNarrationManifest(value){
 // until the media has future data. Test doubles without readyState are allowed.
 const mediaCanAdvance=a=>!!(a&&a.paused!==true&&a.ended!==true&&!a.seeking
  &&(typeof a.readyState!=='number'||a.readyState>=3));
+// A natural transition between already-owned grouped clips may take a frame
+// or two to start on slower devices. Never let a pending start hold a caption indefinitely.
+const HANDOFF_GRACE_MS=1000;
 export class NarrationPlayer{
- constructor({makeAudio,onStatus=()=>{},enabled=true}){
-  this.makeAudio=makeAudio;this.onStatus=onStatus;this.enabled=enabled;this.clips=new Map();
-  this.pending=[];this.waiting=[];this.loading=false;this.active=null;this.activeFile=null;this.generation=0;this.playAttempt=0;this.started=false;this.problem='';this.paused=false;this.gameplayCaption=null;
+ constructor({makeAudio,onStatus=()=>{},enabled=true,now=()=>performance.now()}){
+  this.makeAudio=makeAudio;this.onStatus=onStatus;this.now=now;this.enabled=enabled;this.clips=new Map();
+  this.pending=[];this.waiting=[];this.loading=false;this.active=null;this.activeFile=null;this.generation=0;this.playAttempt=0;this.started=false;this.problem='';this.paused=false;this.gameplayCaption=null;this.handoffUntil=0;this.handoffRemaining=0;
  }
  status(){return {available:this.clips.size,loading:this.loading,enabled:this.enabled,playing:this.started&&!this.paused&&mediaCanAdvance(this.active),problem:this.problem};}
  notify(){this.onStatus(this.status());}
@@ -47,7 +50,7 @@ export class NarrationPlayer{
  }
  setEnabled(value){this.enabled=!!value;if(!this.enabled)this.stop();this.notify();}
  stop(){
-  this.generation++;this.playAttempt++;this.started=false;this.pending=[];this.waiting=[];this.paused=false;this.gameplayCaption=null;
+  this.generation++;this.playAttempt++;this.started=false;this.pending=[];this.waiting=[];this.paused=false;this.gameplayCaption=null;this.handoffUntil=0;this.handoffRemaining=0;
   const active=this.active;this.active=null;this.activeFile=null;
   if(active){active.onended=null;active.onerror=null;try{active.pause();active.currentTime=0;}catch{}}
   this.problem='';this.notify();
@@ -92,6 +95,14 @@ export class NarrationPlayer{
     &&mediaCanAdvance(a));
  }
 
+ // A pending natural handoff can keep the exact visible group alive, without
+ // claiming audio is advancing or driving the facial expression. Initial
+ // unstarted cues, later buffering, expired handoffs and stale text cannot hold.
+ holdsGameplayCaption(message){
+  return this.isPlayingGameplayCaption(message)||!!(message&&message===this.gameplayCaption
+   &&this.active&&!this.started&&!this.paused&&this.handoffUntil>this.now());
+ }
+
  // Only the exact currently displayed fictional Don caption may move his lips.
  // Narrator clips, stale captions, paused/buffering/ended audio, and unmatched
  // roles must never drive the companion's face.
@@ -107,20 +118,21 @@ export class NarrationPlayer{
   return this.isSpeakingCaption(message)?speechEnvelope(this.activeFile,this.active.currentTime):0;
  }
 
- next(){
+ next(handoff=false){
   if(this.active||this.paused||!this.pending.length){this.notify();return;}
   const file=this.pending.shift(),generation=this.generation;
   let audio;
   try{audio=this.makeAudio(file);}catch{this.problem='Audio unavailable';this.pending=[];this.notify();return;}
   this.active=audio;this.activeFile=file;this.problem='';
+  this.handoffUntil=handoff&&this.gameplayCaption!==null?this.now()+HANDOFF_GRACE_MS:0;this.handoffRemaining=0;
   const current=()=>this.generation===generation&&this.active===audio;
-  audio.onended=()=>{if(!current())return;this.playAttempt++;this.started=false;this.active=null;this.activeFile=null;this.next();};
+  audio.onended=()=>{if(!current())return;this.playAttempt++;this.started=false;this.active=null;this.activeFile=null;this.next(true);};
   audio.onerror=()=>this.failPlayback(audio,generation);
   this.startPlayback(audio,generation);
  }
  failPlayback(audio,generation){
   if(this.generation!==generation||this.active!==audio)return;
-  this.playAttempt++;this.started=false;this.active=null;this.activeFile=null;this.pending=[];
+  this.playAttempt++;this.started=false;this.active=null;this.activeFile=null;this.pending=[];this.handoffUntil=0;this.handoffRemaining=0;
   audio.onended=null;audio.onerror=null;
   try{audio.pause();}catch{}
   this.problem='Playback blocked or recording unavailable';this.notify();
@@ -133,7 +145,7 @@ export class NarrationPlayer{
   const current=()=>this.generation===generation&&this.active===audio
     &&attempt===this.playAttempt&&!this.paused;
   this.started=false;
-  const started=()=>{if(current()){this.started=true;this.notify();}};
+  const started=()=>{if(current()){this.started=true;this.handoffUntil=0;this.handoffRemaining=0;this.notify();}};
   const failed=()=>{if(current())this.failPlayback(audio,generation);};
   try{
    const play=audio.play();
@@ -144,13 +156,15 @@ export class NarrationPlayer{
   }catch{failed();}
  }
  pause(){
-  this.paused=true;this.playAttempt++;this.started=false;
+  if(!this.paused)this.handoffRemaining=Math.max(0,this.handoffUntil-this.now());
+  this.handoffUntil=0;this.paused=true;this.playAttempt++;this.started=false;
   try{this.active?.pause();}catch{}this.notify();
  }
  resume(){
   if(!this.paused)return;
   this.paused=false;
   if(!this.active){this.next();return;}
+  this.handoffUntil=this.handoffRemaining>0?this.now()+this.handoffRemaining:0;this.handoffRemaining=0;
   this.startPlayback(this.active,this.generation);
  }
 }

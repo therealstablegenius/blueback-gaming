@@ -1,0 +1,67 @@
+name: DON grouped narration handoff reserve evidence
+on:
+  pull_request:
+    branches: [the-don-production]
+    paths:
+      - 'public/the-don/narration-player.js'
+      - 'public/the-don/game.js'
+      - 'the-don-tests/caption-handoff.test.mjs'
+      - 'the-don-tests/caption_handoff_browser.py'
+      - '.github/workflows/don-caption-handoff-reserve.yml'
+permissions:
+  contents: read
+jobs:
+  paired:
+    if: github.head_ref == 'reserve/don-caption-handoff-20261229'
+    runs-on: ubuntu-latest
+    timeout-minutes: 25
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: ${{ github.event.pull_request.head.sha }}
+          fetch-depth: 2
+          persist-credentials: false
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '24'
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: Setup pinned renderer and runtime dependencies for local test only
+        run: |
+          npm install --prefix "$RUNNER_TEMP/don-deps" --ignore-scripts --no-audit --no-fund --no-save three@0.170.0
+          mkdir -p public/casino-floor
+          cp "$RUNNER_TEMP/don-deps/node_modules/three/build/three.module.js" public/casino-floor/
+          cp axiom0-casino/floor/game-input.js public/casino-floor/
+          python -m pip install playwright==1.62.0
+          python -m playwright install --with-deps chromium
+      - name: Reproduce exact parent failure, then verify candidate native suite
+        run: |
+          mkdir -p "$RUNNER_TEMP/don-evidence" "$RUNNER_TEMP/don-before" "$RUNNER_TEMP/don-after"
+          for phase in before after; do
+            cp -a public/the-don public/casino-floor "$RUNNER_TEMP/don-$phase/"
+          done
+          for path in public/the-don/game.js public/the-don/narration-player.js; do
+            git show HEAD^:"$path" > "$RUNNER_TEMP/don-before/the-don/$(basename "$path")"
+            cp "$RUNNER_TEMP/don-before/the-don/$(basename "$path")" "$path"
+          done
+          set +e
+          node --test the-don-tests/caption-handoff.test.mjs > "$RUNNER_TEMP/don-evidence/before.txt" 2>&1
+          code=$?
+          set -e
+          for path in public/the-don/game.js public/the-don/narration-player.js; do
+            git show HEAD:"$path" > "$path"
+          done
+          cat "$RUNNER_TEMP/don-evidence/before.txt"
+          test "$code" -eq 1
+          grep -F 'fail 3' "$RUNNER_TEMP/don-evidence/before.txt"
+          node --test the-don-tests/*.test.mjs | tee "$RUNNER_TEMP/don-evidence/after.txt"
+          python the-don-tests/verify_reconciled_audio.py | tee "$RUNNER_TEMP/don-evidence/waveforms.txt"
+      - name: Paired actual playable WebGL and media desktop and touch
+        run: |
+          python the-don-tests/caption_handoff_browser.py --before "$RUNNER_TEMP/don-before" --after "$RUNNER_TEMP/don-after" --output "$RUNNER_TEMP/don-evidence"
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: don-caption-handoff-evidence
+          path: ${{ runner.temp }}/don-evidence/
