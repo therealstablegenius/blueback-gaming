@@ -407,23 +407,52 @@ export function addressIndex(list, cell = 40) {
   return { count: list.length, near(x, z, r) { const out = []; for (let i = Math.floor((x - r) / cell); i <= Math.floor((x + r) / cell); i++) for (let j = Math.floor((z - r) / cell); j <= Math.floor((z + r) / cell); j++) for (const g of cells.get(i + ':' + j) || []) { const d = Math.hypot(g.x - x, g.z - z); if (d <= r) out.push({ ...g, d }); } return out.sort((a, b) => a.d - b.d); } };
 }
 
-/** Loads tiles a few at a time, nearest first, and remembers them. A failed tile rests for 30 s. */
+/** Loads tiles a few at a time, nearest first, and remembers them. A failed tile rests for 30 s.
+ *  Perf pass (2026-12-28): six fetches in flight instead of four (a cold tile is a
+ *  multi-second server build of seven federal queries, so pipe width is what keeps
+ *  Drive and Fly fed); eviction drops the tile FARTHEST from the player's centre
+ *  instead of the oldest-loaded, which could evict the tile under the player on a
+ *  long drive; and raw tile JSON persists in Cache Storage, so a tile fetched once
+ *  never pays the server build again on this device - repeat visits, backtracking
+ *  and return trips into the expansion cities stream from local cache. The tile
+ *  data is static and versioned (v:1); any cache failure degrades to the network. */
 export class TileStore {
-  constructor(toMeters, { base = '/api/kc/tile/', parallel = 4, keep = 120, fetcher = (u) => fetch(u) } = {}) { Object.assign(this, { toMeters, base, parallel, keep, fetcher }); this.tiles = new Map(); this.jobs = new Map(); this.rest = new Map(); this.queue = []; this.active = 0; }
+  constructor(toMeters, { base = '/api/kc/tile/', parallel = 6, keep = 120, fetcher = (u) => fetch(u) } = {}) { Object.assign(this, { toMeters, base, parallel, keep, fetcher }); this.tiles = new Map(); this.jobs = new Map(); this.rest = new Map(); this.queue = []; this.active = 0; this.focusAt = null;
+    this.pcache = null;
+    if (typeof caches !== 'undefined') { try { this.pcache = caches.open('kc-tiles-v1'); this.pcache.catch(() => { this.pcache = null; }); } catch { this.pcache = null; } }
+  }
   get(c, r) { return this.tiles.get(c + ',' + r); }
   load(c, r) {
     const k = c + ',' + r; if (this.tiles.has(k)) return Promise.resolve(this.tiles.get(k)); if (this.jobs.has(k)) return this.jobs.get(k);
     if (!onGrid(c, r) || (this.rest.get(k) || 0) > Date.now()) return Promise.resolve(null);
+    if (!this.focusAt) this.focusAt = { c, r }; // focus() owns the centre from here on; load() only seeds it
     const p = new Promise((done) => this.queue.push({ c, r, k, done })); this.jobs.set(k, p); this.pump(); return p;
   }
   /** Drop queued work the player has already left behind. */
-  focus(c, r, n) { this.queue = this.queue.filter((q) => { const far = Math.max(Math.abs(q.c - c), Math.abs(q.r - r)) > n; if (far) { this.jobs.delete(q.k); q.done(null); } return !far; }); }
+  focus(c, r, n) { this.focusAt = { c, r }; this.queue = this.queue.filter((q) => { const far = Math.max(Math.abs(q.c - c), Math.abs(q.r - r)) > n; if (far) { this.jobs.delete(q.k); q.done(null); } return !far; }); }
+  /** Evict the remembered tile farthest from the player's centre - never the centre tile itself. */
+  evict() {
+    const f = this.focusAt; if (!f) { this.tiles.delete(this.tiles.keys().next().value); return; }
+    let worst = null, wd = 0;
+    for (const k of this.tiles.keys()) { const i = k.indexOf(','), d = Math.max(Math.abs(Number(k.slice(0, i)) - f.c), Math.abs(Number(k.slice(i + 1)) - f.r)); if (d > wd) { wd = d; worst = k; } }
+    this.tiles.delete(worst || this.tiles.keys().next().value);
+  }
+  /** Raw tile JSON: local persistent cache first, network second, network result stored. */
+  async rawTile(url, skipCache = false) {
+    const cache = !skipCache && this.pcache ? await this.pcache.catch(() => null) : null;
+    if (cache) { try { const hit = await cache.match(url); if (hit) return { raw: await hit.json(), cache, fromCache: true }; } catch { /* fall through to the network */ } }
+    const res = await this.fetcher(url); if (!res.ok) throw Error('HTTP ' + res.status); const raw = await res.json();
+    if (cache && raw && raw.v === 1) { try { cache.put(url, new Response(JSON.stringify(raw), { headers: { 'Content-Type': 'application/json' } })); } catch { /* persistence is best-effort */ } }
+    return { raw, cache, fromCache: false };
+  }
   async pump() {
     while (this.active < this.parallel && this.queue.length) {
       const q = this.queue.shift(); this.active++;
       (async () => {
         let t = null;
-        try { const res = await this.fetcher(this.base + q.c + '/' + q.r); if (!res.ok) throw Error('HTTP ' + res.status); const raw = await res.json(); if (raw.v !== 1) throw Error('tile version'); t = decodeTile(raw, this.toMeters); t.made = fillAddresses(t); t.index = addressIndex(t.addresses); this.tiles.set(q.k, t); if (this.tiles.size > this.keep) this.tiles.delete(this.tiles.keys().next().value); }
+        try { const url = this.base + q.c + '/' + q.r; let got = await this.rawTile(url);
+          if ((!got.raw || got.raw.v !== 1) && got.fromCache) { if (got.cache) { try { await got.cache.delete(url); } catch { /* ignore */ } } got = await this.rawTile(url, true); }
+          const raw = got.raw; if (!raw || raw.v !== 1) throw Error('tile version'); t = decodeTile(raw, this.toMeters); t.made = fillAddresses(t); t.index = addressIndex(t.addresses); this.tiles.set(q.k, t); if (this.tiles.size > this.keep) this.evict(); }
         catch { this.rest.set(q.k, Date.now() + 30000); }
         this.jobs.delete(q.k); this.active--; q.done(t); this.pump();
       })();
