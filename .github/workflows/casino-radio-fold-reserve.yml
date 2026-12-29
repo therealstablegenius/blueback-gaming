@@ -1,0 +1,56 @@
+name: Casino radio fold and audio reserve QA
+on:
+  pull_request:
+    paths:
+      - '.github/workflows/casino-radio-fold-reserve.yml'
+      - 'test-radio-dock.mjs'
+      - 'deploy/check-audio.py'
+permissions:
+  contents: read
+jobs:
+  verify:
+    if: github.head_ref == 'reserve/casino-radio-fold-regression-20261229'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 35
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: ${{ github.event.pull_request.head.sha }}
+          persist-credentials: false
+          fetch-depth: 2
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 24
+      - run: npm install --no-audit --no-fund
+      - name: Reproduce stale assertions from main
+        run: |
+          set -o pipefail
+          git show 0de1b22e08a82f660b7c8807d7bea73c56a80009:test-radio-dock.mjs > .previous-radio-dock.mjs
+          trap 'rm -f .previous-radio-dock.mjs' EXIT
+          if node --test .previous-radio-dock.mjs > "$RUNNER_TEMP/old-radio-tests.log" 2>&1; then
+            cat "$RUNNER_TEMP/old-radio-tests.log"
+            exit 1
+          fi
+          cat "$RUNNER_TEMP/old-radio-tests.log"
+          grep -q 'must not create iframe' "$RUNNER_TEMP/old-radio-tests.log"
+      - name: Revised offline radio contract
+        run: node --test test-radio-dock.mjs
+      - name: Root regression
+        if: success() || failure()
+        run: npm test
+      - name: Release regression
+        if: success() || failure()
+        run: npm run test:release
+      - name: SaaS regression
+        if: success() || failure()
+        run: npm run test:saas
+      - name: Casino build
+        id: build
+        if: success() || failure()
+        run: npm run build:casino
+      - name: Browser audio test on disposable loopback
+        if: (success() || failure()) && steps.build.outcome == 'success'
+        run: |
+          python3 -m pip install playwright
+          python3 -m playwright install --with-deps chromium
+          python3 deploy/check-audio.py

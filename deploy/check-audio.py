@@ -175,6 +175,19 @@ def check_welcome_signal(browser, origin):
     print("Audio diagnostic · blocked clip rejects ready chime, restored recording detected")
 
 
+def expect_radio_folded(dock, music):
+    """Folded controls stay out of the way while the media element stays mounted."""
+    expect(dock).to_have_class(re.compile(r"\bsx8-fold\b"))
+    expect(music).to_have_attribute("aria-expanded", "false")
+    expect(dock.locator(".sx8-h")).to_be_hidden()
+    expect(dock.locator(".sx8-c")).to_be_hidden()
+    assert dock.evaluate("""el => {
+        const rect = el.getBoundingClientRect();
+        return rect.width <= 8 && rect.height <= 8
+            && getComputedStyle(el).pointerEvents === 'none';
+    }"""), "Folded radio should not obstruct gameplay"
+
+
 def check_radio_master(browser, origin):
     """The station's independent mixer must obey the casino's saved master mute."""
     if not origin.startswith("http://127.0.0.1:"):
@@ -195,11 +208,11 @@ def check_radio_master(browser, origin):
     try:
         page.goto(origin + "/casino-floor/#/studio", wait_until="domcontentloaded")
         station = page.locator("#sx8-boombox")
-        music = page.get_by_role("button", name="Open music controls")
+        music = page.locator(".sx8-anchor")
         switch = page.get_by_role("switch", name="Radio", exact=True)
         pad = page.locator("#pads button").first
         master = page.locator("#studioSoundBtn")
-        expect(station).to_be_hidden()
+        expect_radio_folded(station, music)
         expect(music).to_be_visible()
 
         def assert_silent():
@@ -225,7 +238,7 @@ def check_radio_master(browser, origin):
         assert_silent()
         expect(switch).to_have_attribute("aria-checked", "true")
         page.reload(wait_until="domcontentloaded")
-        expect(station).to_be_hidden()
+        expect_radio_folded(station, music)
         pad.tap()
         assert_silent()
         music.tap()
@@ -264,8 +277,7 @@ def check_table_radio_layout(browser, origin):
             expect(page.locator("#room-play")).to_be_visible()
             dock = page.locator("#sx8-boombox")
             music = page.locator(".sx8-anchor")
-            expect(dock).to_be_hidden()
-            expect(dock.locator("iframe")).to_have_count(0)
+            expect_radio_folded(dock, music)
             action = page.locator("#game-controls").get_by_role("button", name="Stand pat")
             expect(action).to_be_enabled()
             # Focus is automatic for an active table. Both layouts must be usable.
@@ -277,9 +289,18 @@ def check_table_radio_layout(browser, origin):
             with page.expect_response(lambda r: "/action" in r.url and r.request.method == "POST") as response:
                 activate(action)
             assert response.value.ok
-            # Preserve the radio's power and volume controls in the dock.
+            # The provider stays blocked. Track the element's identity through fold.
+            frame = dock.locator("iframe")
+            expect(frame).to_have_count(1)
+            frame.evaluate("frame => { window.foldCheckFrame = frame; }")
             activate(music)
-            expect(dock.locator("iframe")).to_be_visible()
+            expect(music).to_have_attribute("aria-expanded", "true")
+            expect(frame).to_be_visible()
+            activate(music)
+            expect_radio_folded(dock, music)
+            assert frame.evaluate("frame => frame === window.foldCheckFrame"), "Folding replaced the player"
+            activate(action, trial=True)
+            activate(music)
             switch = page.get_by_role("switch", name="Radio", exact=True)
             activate(switch)
             expect(switch).to_have_attribute("aria-checked", "false")
@@ -287,7 +308,7 @@ def check_table_radio_layout(browser, origin):
             expect(switch).to_have_attribute("aria-checked", "true")
             expect(page.get_by_role("slider", name="Radio volume")).to_be_enabled()
             activate(music)
-            expect(dock).to_be_hidden()
+            expect_radio_folded(dock, music)
         finally:
             page.close()
         print(f"{w}x{h} · radio on, table action reachable in focus and restore")
