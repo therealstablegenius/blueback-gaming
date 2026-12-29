@@ -42,7 +42,7 @@ export function projectWorkforce(w) {
     applicants: Object.values(w.workers).filter(p=>p.application===role).length
   }])), unemployed: Object.values(w.workers).filter(p=>p.job===null).length };
 }
-export function assertWorkforce(w, balances) {
+export function assertWorkforce(w, balances, rentByWorker = {}) {
   const int = n => Number.isSafeInteger(n) && n >= 0;
   if (!exact(w.workers,WORKER_IDS) || !int(w.wagesPaid) || !int(w.day) || w.day > MAX_DAY) throw new Error('Workforce identity invariant violated');
   let wages=0;
@@ -57,7 +57,7 @@ export function assertWorkforce(w, balances) {
         ![p.lastPaidDay,p.shiftsPaid,p.wagesEarned].every(int) || p.lastPaidDay > w.day ||
         p.shiftsPaid > p.lastPaidDay || (p.shiftsPaid===0)!==(p.lastPaidDay===0) ||
         p.wagesEarned < p.shiftsPaid*JOBS.clerk.wage || p.wagesEarned > p.shiftsPaid*JOBS.lead.wage ||
-        (balances[acct(id)] ?? 0) !== p.wagesEarned) throw new Error('Worker/wage invariant violated');
+        (balances[acct(id)] ?? 0) + (rentByWorker[id] ?? 0) !== p.wagesEarned) throw new Error('Worker/wage invariant violated');
     wages += p.wagesEarned;
   }
   if (wages!==w.wagesPaid || Object.keys(JOBS).some(role=>occupancy(w,role)>JOBS[role].capacity) ||

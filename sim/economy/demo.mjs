@@ -51,3 +51,39 @@ assert.equal(final.budgetReconciliation,0);
 assert.equal(final.sanitationReconciliation,0);
 console.log(JSON.stringify({label:'FICTIONAL UTILITIES CAPACITY DEMO — not a real network or actual service conditions',
  outage:outage.utility,recovery:recovered.utility,cleared:cleared.utility,snapshot:final},null,2));
+
+const h=new EconomyPilot('kc-housing-demo');
+const a='pilot-worker-a', b='pilot-worker-b';
+const action=(id,kind,fields={})=>h.execute({id,kind,...fields});
+function success(id,kind,fields={}){const r=action(id,kind,fields);assert.equal(r.status,'committed');return r;}
+success('a-apply','applyJob',{workerId:a,role:'clerk'});
+success('a-hire','hire',{workerId:a,role:'clerk'});
+success('a-wage','workShift',{workerId:a,day:1});
+success('a-training','completeTraining',{workerId:a,training:'retail-lead'});
+success('a-lead','applyJob',{workerId:a,role:'lead'});
+success('a-promote','promote',{workerId:a});
+success('b-apply','applyJob',{workerId:b,role:'clerk'});
+success('b-hire','hire',{workerId:b,role:'clerk'});
+success('b-wage','workShift',{workerId:b,day:1});
+success('housing-day','openHousingDay',{day:1});
+success('request-a','requestHousing',{workerId:a,type:'affordable'});
+success('request-b','requestHousing',{workerId:b,type:'affordable'});
+const demand=h.snapshot().housing.byType.affordable;
+success('rent-a','leaseHousing',{workerId:a});
+const shortage=action('rent-b-denied','leaseHousing',{workerId:b});
+assert.equal(shortage.reason,'NO_HOUSING_VACANCY');
+success('capital','capitalizeHousing');
+const development=success('build','developHousing');
+assert.strictEqual(h.execute(development.command),development);
+assert.strictEqual(h.execute(shortage.command),shortage);
+success('rent-b-fresh','leaseHousing',{workerId:b});
+const hh=h.snapshot();
+assert.equal(hh.housing.rentCollected,80);
+assert.equal(hh.housing.operatorBalance,280);
+assert.equal(hh.housing.byType.affordable.unfilledDemand,0);
+assert.equal(hh.totalCredits,22000);
+assert.equal(hh.totalUnits,100);
+assert.equal(hh.budgetReconciliation,0);
+console.log(JSON.stringify({label:'OFFLINE FICTIONAL HOUSING — toy units, invented prices, no real properties or tenancy',
+ initialDemand:demand,shortage:shortage.reason,development:development.housing,after:hh.housing,
+ creditTotal:hh.totalCredits,goodsTotal:hh.totalUnits,budgetReconciliation:hh.budgetReconciliation},null,2));
