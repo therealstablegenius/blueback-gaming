@@ -1,0 +1,17 @@
+{
+  "originalSourceCommit": "3893406ecd32cf0febae190e0c0fbdcbf0a73b1f",
+  "testedReserveTree": "cda43e3724b939543bec28a9faf26b5c8aa55b7732df1febd93ce49c66442b44",
+  "testedReserveZip": "76bab2e011fd4345f9b7e23a01f8e6a38a681d718ff076bdbec87510bcf9b6b2",
+  "engine": "Godot 4.3.stable.official.77dcf97d8",
+  "releaseMode": "3D gameplay preview",
+  "wasmOriginalBytes": 35376909,
+  "wasmOriginalSha256": "fe5cebc590758c10bc4469be5a591e28edbde5ec8f458f21baeb83db50d028b9",
+  "wasmPacked": true,
+  "pckSha256": "d4cf7247c790321eea752de2d407165085a7a8a7e4009ccc78ba1f7f8a839c49",
+  "sourceGitCommitOfRevamp": null,
+  "physicalMobileVerified": false,
+  "fullCampaignVerified": false,
+  "narrationIntegrated": false,
+  "originalPreviewPreserved": true,
+  "buildTransport": "same bytes as tested PCK and WASM; separate boot scripts, gzipped WASM, map attribution and licence notices"
+}
