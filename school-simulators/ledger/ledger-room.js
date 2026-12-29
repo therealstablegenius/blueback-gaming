@@ -1,6 +1,7 @@
 import * as THREE from './three.module.js';
 import {model} from './practice3d-models.js';
 import * as C from './ledger-room-core.js';
+import {TRACK,buildRailAssembly,attachSliderShoe} from './ledger-rail-support.js';
 const $=id=>document.getElementById(id),canvas=$('view'),reduce=matchMedia('(prefers-reduced-motion: reduce)');
 const ids=['scenario','reset','transferA','transferB','pause','resume','audit','quarantine','restore','record','export'];
 const peers=['A','B'],rack={},cartridge={},slots={},buttons={},hits=[];
@@ -29,17 +30,13 @@ function build(){
   plate(scene,.75,.27,x,2.25,.25,'REPLICA '+id);
   slots[id]=[];
   for(let i=0;i<4;i++){const led=box(scene,.16,.09,.035,x-.36,.38+i*.29,.225,mat(0x556770,.4,.16));slots[id].push(led)}
-  // Geometry is a classroom rail model, centered exactly on the documented path.
-  box(scene,.53,.10,C.MODEL.rackZ-C.MODEL.dockZ+.30,x,1.00,(p.z+d.z)/2,dark);
-  box(scene,.10,.055,C.MODEL.rackZ-C.MODEL.dockZ+.30,x,1.075,(p.z+d.z)/2,rail);
-  box(scene,Math.abs(p.x-d.x)+.30,.10,.53,(p.x+d.x)/2,1.00,d.z,dark);
-  box(scene,Math.abs(p.x-d.x)+.30,.055,.10,(p.x+d.x)/2,1.075,d.z,rail);
-  box(scene,.45,1.00,.31,x,.50,d.z,accent);
-  box(scene,.60,.10,.48,d.x,1.00,d.z,metal);
+  // Existing guides and reader plate, now supported at all three stations.
+  scene.add(buildRailAssembly(id,{dark,rail,metal,accent}).group);
   const item=new THREE.Group();item.position.set(p.x,p.y,p.z);
-  const body=box(item,C.MODEL.cartridgeWidth,.18,C.MODEL.cartridgeDepth,0,0,0,mat(id==='A'?0x3d8ea0:0xc89d56,.42,.35));
+  const body=box(item,C.MODEL.cartridgeWidth,TRACK.bodyH,C.MODEL.cartridgeDepth,0,0,0,mat(id==='A'?0x3d8ea0:0xc89d56,.42,.35));
   body.userData.action='transfer'+id;plate(body,.455,.24,0,.092,0,id,true);
   for(let j=-1;j<=1;j++)box(item,.05,.035,.09,j*.10,.091,.11,metal);
+  attachSliderShoe(item,rail);
   scene.add(item);cartridge[id]=item;hits.push(body);
  }
  // Reuse the original console mesh, with a generated audit display rather than its mock bars.

@@ -1,0 +1,56 @@
+name: SimKit ledger rail support reserve QA
+on:
+  pull_request:
+    branches: ['reserve/simkit-ledger-integrity-20261228']
+    paths:
+      - '.github/workflows/simkit-ledger-rail-support.yml'
+      - 'school-simulators/ledger/**'
+      - 'school-simulators/ledger-rail*'
+      - 'school-simulators/build.mjs'
+permissions:
+  contents: read
+jobs:
+  offline-school-qa:
+    if: github.head_ref == 'reserve/simkit-ledger-rail-support-20261229'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 18
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: ${{ github.event.pull_request.head.sha }}
+          fetch-depth: 3
+          persist-credentials: false
+      - run: git merge-base --is-ancestor 23288c55f501479b25a3906a238d63354a21d9cf HEAD
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 24
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: npm install --no-audit --no-fund
+      - run: node school-simulators/build.mjs
+      - name: Native ledger and real Three geometry
+        run: node --test school-simulators/ledger-rail.test.mjs school-simulators/ledger-room.test.mjs
+      - name: School and Institute regression
+        if: success() || failure()
+        run: node --test school-simulators/*.test.mjs institute/test/*.test.mjs
+      - name: Exact parent preview and isolated candidate
+        if: success() || failure()
+        run: |
+          node school-simulators/build.mjs
+          mkdir -p ledger-parent
+          cp -a dist-school-preview ledger-parent/dist-school-preview
+          git show 23288c55f501479b25a3906a238d63354a21d9cf:school-simulators/ledger/ledger-room.js > ledger-parent/dist-school-preview/casino-floor/ledger-room.js
+          rm -f ledger-parent/dist-school-preview/casino-floor/ledger-rail-support.js
+      - name: Paired offline actual WebGL and interaction
+        if: success() || failure()
+        run: |
+          python -m pip install playwright
+          python -m playwright install --with-deps chromium
+          python school-simulators/ledger-rail-browser.py
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: ledger-rail-paired-evidence
+          path: ledger-rail-evidence/
+          if-no-files-found: warn
