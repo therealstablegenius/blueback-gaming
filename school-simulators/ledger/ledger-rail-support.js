@@ -23,7 +23,7 @@ export function buildRailAssembly(id,materials){
  // without the earlier turn pedestal penetrating .05 model units into its deck.
  const posts=[
   box(group,'rack-end-support',.36,deckBottom,.24,x,deckBottom/2,p.z-.15,materials.accent),
-  box(group,'turn-support',.45,deckBottom,.31,x,deckBottom/2,z,materials.accent),
+  box(group,'turn-support',.45,deckBottom,.28,x,deckBottom/2,z,materials.accent),
   box(group,'reader-end-support',.36,deckBottom,.30,q.x,deckBottom/2,z,materials.accent)
  ];
  return {group,decks,guides,reader,posts};

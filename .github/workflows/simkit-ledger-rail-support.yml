@@ -18,9 +18,9 @@ jobs:
       - uses: actions/checkout@v4
         with:
           ref: ${{ github.event.pull_request.head.sha }}
-          fetch-depth: 2
+          fetch-depth: 3
           persist-credentials: false
-      - run: test "$(git rev-parse HEAD^)" = 23288c55f501479b25a3906a238d63354a21d9cf
+      - run: git merge-base --is-ancestor 23288c55f501479b25a3906a238d63354a21d9cf HEAD
       - uses: actions/setup-node@v4
         with:
           node-version: 24

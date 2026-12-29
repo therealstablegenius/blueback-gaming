@@ -592,16 +592,16 @@
     {
       "id": "blockchain",
       "lastWorkerPass": "2026-12-29T09:56:00-06:00",
-      "state": "Reserve candidate: original rail shoe fills .0075 modeled gap; three supported stations per peer, no receipt/position changes; native/browser CI pending. No Q&A, ordinary game or production changes.",
-      "blockers": "Exact CI, actual phone GPU/AT/audio/instructor review/full ordinary-game/Universe integration not yet verified. Original guide corner overlap/rack fascia insertion remains separate; no validated loads/mechanics.",
-      "next": "Inspect paired native and browser results, verify actual context fail-closed, compare receipts. Later separately model rack insertion aperture and non-overlapping rail junction.",
+      "state": "Reserve candidate first CI: 21/22 targeted, 122/123 combined; desktop and mobile-emulated paired WebGL passed. Narrow turn support by .03 model units to seat fully; exact rerun pending.",
+      "blockers": "Final exact-head CI, actual phone GPU/AT/audio/instructor review/full ordinary-game/Universe integration remain unverified. Original guide corner overlap and rack fascia remain.",
+      "next": "Verify dimension fix with exact native and paired browser CI, then independently address original rack fascia/corner overlap.",
       "specialist": "Blockchain and ledger specialist",
       "candidateGameIntegrations": "Universe finance rooms",
       "priorRosterBaseline": "interactive prototype",
       "standards": {
         "physics": {
           "status": "partial",
-          "note": "Fictional 60 Hz path unchanged, 114 ticks each. Original rails with .0075 gap, proposed shoe nominal zero contact gap and six grounded posts. Independent source audit; actual Three Box3 2234 samples scheduled. No solver/load/real hardware validation."
+          "note": "Original .0075 cartridge gap eliminated at 2234 Three Box3 samples; first CI turn post exceeded longitudinal deck end by .005. Reduced depth .31 to .28; rerun pending. No physical loads or real hardware validation."
         },
         "spatial": {
           "status": "not applicable",
@@ -613,7 +613,7 @@
         },
         "syntheticSensorRender": {
           "status": "partial",
-          "note": "Original Three r170 procedural models and materials. Shoe and three posts per rail, four net new support posts plus two shoes. Paired software WebGL and original audit controls pending. No OSI/ANARI/EMVA."
+          "note": "First candidate rendered in actual SwiftShader WebGL, desktop and mobile reduced motion, same 228-tick receipts, screenshots; six net static meshes. Final dimension rerun pending."
         },
         "agents": {
           "status": "not applicable",
@@ -629,7 +629,7 @@
         },
         "hardware": {
           "status": "partial",
-          "note": "Six net static meshes, no extra per-frame loop or state mutation, existing 60 Hz ticks; candidate software rAF pending, actual frame/memory/GC/input unverified."
+          "note": "First paired Chromium 161 SwiftShader, idle 16.7 ms p50/p95, active p99 desktop parent 50 ms candidate 33.3 ms (single 60-interval run); mobile 16.8 ms both. No physical GPU, memory or input-latency inference."
         }
       },
       "ordinaryGameIntegration": "Universe finance candidate only; unverified",
