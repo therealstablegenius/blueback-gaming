@@ -1,15 +1,16 @@
 name: KC map stability offline browser evidence
 on:
   pull_request:
-    branches: [main]
+    branches: [reserve/kc-map-stability-browser-20261229-0849]
     paths:
+      - 'axiom0-casino/floor/kc-3d.css'
       - 'deploy/check-kc-map-stability.mjs'
       - '.github/workflows/kc-map-stability-offline.yml'
 permissions:
   contents: read
 jobs:
   map-fixture:
-    if: github.head_ref == 'reserve/kc-map-stability-browser-20261229-0849'
+    if: github.head_ref == 'reserve/kc-map-mobile-mode-clearance-20261229-0856'
     runs-on: ubuntu-24.04
     timeout-minutes: 18
     steps:
@@ -17,12 +18,13 @@ jobs:
         with:
           ref: ${{ github.event.pull_request.head.sha }}
           persist-credentials: false
-          fetch-depth: 2
-      - name: Confirm exact validated source and test-only scope
+          fetch-depth: 3
+      - name: Pin exact original source and diagnostic parent
         run: |
-          test "$(git rev-parse HEAD^)" = ae35d3e95b35d56969e3403bc2101511ec133dbc
+          test "$(git rev-parse HEAD^)" = 69fca16b656f4dfff31dffb11779816bc6380745
+          test "$(git rev-parse HEAD^^)" = ae35d3e95b35d56969e3403bc2101511ec133dbc
           git diff --name-only HEAD^ HEAD | sort
-          test "$(git diff --name-only HEAD^ HEAD | wc -l)" -eq 3
+          test "$(git diff --name-only HEAD^ HEAD | wc -l)" -eq 4
       - uses: actions/setup-node@v4
         with:
           node-version: '24'
@@ -31,10 +33,22 @@ jobs:
         working-directory: engine/axiom
       - run: npm run build:casino
       - run: node --check deploy/check-kc-map-stability.mjs
-      - run: node deploy/check-kc-map-stability.mjs
+      - name: Paired exact parent and candidate (only stylesheet differs)
+        run: |
+          cp dist-casino/casino-floor/kc-3d.css /tmp/kc-candidate.css
+          git show ae35d3e95b35d56969e3403bc2101511ec133dbc:axiom0-casino/floor/kc-3d.css > dist-casino/casino-floor/kc-3d.css
+          sha256sum dist-casino/casino-floor/kc-3d.css /tmp/kc-candidate.css
+          set +e
+          KC_MAP_VARIANT=baseline node deploy/check-kc-map-stability.mjs
+          before=$?
+          cp /tmp/kc-candidate.css dist-casino/casino-floor/kc-3d.css
+          KC_MAP_VARIANT=candidate node deploy/check-kc-map-stability.mjs
+          after=$?
+          set -e
+          test "$before" -eq 0 && test "$after" -eq 0
       - uses: actions/upload-artifact@v4
         if: always()
         with:
-          name: kc-map-stability-evidence
+          name: kc-map-mobile-clearance-paired
           path: kc-map-stability-evidence/
           if-no-files-found: warn
