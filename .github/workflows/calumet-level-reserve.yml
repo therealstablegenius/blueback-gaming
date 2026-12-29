@@ -1,0 +1,33 @@
+name: Calumet Harbor fixed gauge reserve QA
+on:
+  pull_request:
+    branches: [main]
+    paths:
+      - '.github/workflows/calumet-level-reserve.yml'
+      - 'deploy/experiments/calumet-level-*.mjs'
+      - 'docs/mobility/calumet-level-review-2026-12-29.md'
+permissions:
+  contents: read
+jobs:
+  offline-fixtures:
+    if: github.head_ref == 'reserve/calumet-level-review-20261229'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: ${{ github.event.pull_request.head.sha }}
+          persist-credentials: false
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 24
+      - name: UTC native synthetic checks
+        env:
+          TZ: UTC
+        run: node --test deploy/experiments/calumet-level-review.test.mjs
+      - name: Chicago native synthetic checks
+        env:
+          TZ: America/Chicago
+        run: node --test deploy/experiments/calumet-level-review.test.mjs
+      - name: Behavioral negative controls
+        run: node deploy/experiments/calumet-level-mutations.mjs
