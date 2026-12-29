@@ -1,0 +1,27 @@
+import test from 'node:test';
+import assert from 'node:assert/strict';
+import {candidateRequest,qualifyHourlyNO2,HOUR_MS,PROPOSED_REFRESH_MS} from './london-my1-hourly-no2.mjs';
+const N=Date.parse('2026-12-29T08:04:00Z'),R=N-1000;
+const row=(over={})=>({site:'MY1',species:'NO2',interval:'hourly',kind:'measurement',
+ periodStart:'2026-12-29T07:00:00Z',quality:'P',unit:'ug/m3',value:'27.5',...over});
+const fixture=(rows=[row()],over={})=>({fixture:true,source:candidateRequest(R).url,httpStatus:200,receivedAtMs:R,nowMs:N,rows,...over});
+const held=(x,reason)=>{const r=qualifyHourlyNO2(x);assert.equal(r.status,'HELD');assert.equal(r.reason,reason);assert.equal(r.concentration,null);assert.equal(r.liveEligible,false);assert.equal(r.cacheEligible,false)};
+test('fixed two-day UTC request without player location',()=>{const a=candidateRequest(R);assert.equal(a.start,'2026-12-28');assert.equal(a.end,'2026-12-30');assert.equal(a.windowEndMs-a.windowStartMs,48*HOUR_MS);assert.match(a.url,/SiteCode=MY1\/SpeciesCode=NO2/);assert.equal(PROPOSED_REFRESH_MS,1800000)});
+test('GMT December and summer UTC window arithmetic',()=>{const a=candidateRequest(Date.parse('2026-07-01T00:00:00Z'));assert.equal(a.start,'2026-06-30');assert.equal(a.end,'2026-07-02')});
+test('hourly interval end has correct age, provisional explicit',()=>{const r=qualifyHourlyNO2(fixture());assert.equal(r.status,'FIXTURE_CURRENT');assert.equal(r.concentration,27.5);assert.equal(r.quality,'P');assert.equal(r.periodEndMs-r.periodStartMs,HOUR_MS);assert.equal(r.ageMs,240000);assert.equal(r.liveEligible,false);assert.equal(r.cacheEligible,false)});
+test('ratified zero kept distinct from missing',()=>{const a=qualifyHourlyNO2(fixture([row({quality:'R',value:'0'})]));assert.equal(a.concentration,0);assert.equal(a.quality,'R')});
+test('fixture guard',()=>held(fixture(undefined,{fixture:false}),'fixture-only'));
+test('source exact and HTTP success required',()=>{for(const over of [{source:'https://wrong.example/'},{httpStatus:429},{httpStatus:503}])held(fixture(undefined,over),'source-or-http')});
+test('future receipt and invalid clock held',()=>{held(fixture(undefined,{nowMs:R-1}),'clock');held(fixture(undefined,{receivedAtMs:NaN}),'clock')});
+test('bounded nonempty batch',()=>{for(const rows of [[],Array(49).fill(row()),null])held(fixture(rows),'batch-bound')});
+test('no other road, species, averages or forecast accepted',()=>{for(const change of [{site:'OTHER'},{species:'PM25'},{interval:'daily'},{kind:'forecast'},{kind:undefined}])held(fixture([row(change)]),'scope-or-kind')});
+test('GMT whole-hour and real calendar required',()=>{for(const periodStart of ['2026-12-29T07:15:00Z','2026-12-29T07:00:00+01:00','2026-02-30T07:00:00Z','2026-12-27T07:00:00Z',undefined,'2026-12-29T09:00:00Z'])held(fixture([row({periodStart})]),'observation-time')});
+test('duplicated hour held even if identical',()=>held(fixture([row(),row()]),'ambiguous-duplicate'));
+test('unordered rows choose newest completed hour',()=>{const a=row({periodStart:'2026-12-29T06:00:00Z',value:'9'});for(const rows of [[a,row()],[row(),a]])assert.equal(qualifyHourlyNO2(fixture(rows)).concentration,27.5)});
+test('unfinished hour never promoted, completed previous remains explicit',()=>{const current=row({periodStart:'2026-12-29T08:00:00Z',value:'99'});const a=qualifyHourlyNO2(fixture([current,row()]));assert.equal(a.concentration,27.5);assert.equal(a.incompleteCount,1);held(fixture([current]),'no-complete-hour')});
+test('hour ending after receipt cannot be promoted by later app clock',()=>{const rec=Date.parse('2026-12-29T07:59:59Z');held(fixture([row()],{receivedAtMs:rec,source:candidateRequest(rec).url}),'no-complete-hour')});
+test('original period age not receipt or latest revision',()=>{const a=qualifyHourlyNO2(fixture([row({periodStart:'2026-12-29T04:00:00Z',modifiedAt:'2026-12-29T08:03:59Z'})]));assert.equal(a.status,'STALE');assert.equal(a.concentration,null);assert.equal(a.ageMs,11040000)});
+test('receipt expiration separately',()=>{const now=R+1800001;const a=qualifyHourlyNO2(fixture([row()],{nowMs:now}));assert.equal(a.status,'STALE');assert.equal(a.concentration,null)});
+test('newest invalid not masked by older valid',()=>{const older=row({periodStart:'2026-12-29T06:00:00Z',value:'2'});for(const [change,why] of [[{quality:null},'quality-unverified'],[{unit:'ppb'},'unit-unverified'],[{value:null},'missing-or-invalid-value']])held(fixture([older,row(change)]),why)});
+test('invalid numeric and huge values held',()=>{for(const value of [undefined,-1,'-0.1','NaN','Infinity','1e4',' 1','00',''])held(fixture([row({value})]),'missing-or-invalid-value');held(fixture([row({value:'1000001'})]),'fixture-envelope')});
+test('result carries no raw batch, routes or health advice',()=>{const r=qualifyHourlyNO2(fixture([row({geometry:[1,2],personal:'fixture'})]));assert.deepEqual(Object.keys(r).sort(),['status','reason','sourceClass','liveEligible','cacheEligible','concentration','unit','quality','periodStartMs','periodEndMs','ageMs','incompleteCount'].sort())});

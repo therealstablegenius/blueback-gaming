@@ -1,0 +1,159 @@
+{
+  "date": "2026-12-29",
+  "base": "958da5fbdb6e71c58cf9a2c241d584d047e04043",
+  "method": "synchronous V8 ESM import/export stripping and minimal strict assertions; native execution unavailable",
+  "tests": [
+    {
+      "name": "fixed two-day UTC request without player location",
+      "pass": true
+    },
+    {
+      "name": "GMT December and summer UTC window arithmetic",
+      "pass": true
+    },
+    {
+      "name": "hourly interval end has correct age, provisional explicit",
+      "pass": true
+    },
+    {
+      "name": "ratified zero kept distinct from missing",
+      "pass": true
+    },
+    {
+      "name": "fixture guard",
+      "pass": true
+    },
+    {
+      "name": "source exact and HTTP success required",
+      "pass": true
+    },
+    {
+      "name": "future receipt and invalid clock held",
+      "pass": true
+    },
+    {
+      "name": "bounded nonempty batch",
+      "pass": true
+    },
+    {
+      "name": "no other road, species, averages or forecast accepted",
+      "pass": true
+    },
+    {
+      "name": "GMT whole-hour and real calendar required",
+      "pass": true
+    },
+    {
+      "name": "duplicated hour held even if identical",
+      "pass": true
+    },
+    {
+      "name": "unordered rows choose newest completed hour",
+      "pass": true
+    },
+    {
+      "name": "unfinished hour never promoted, completed previous remains explicit",
+      "pass": true
+    },
+    {
+      "name": "hour ending after receipt cannot be promoted by later app clock",
+      "pass": true
+    },
+    {
+      "name": "original period age not receipt or latest revision",
+      "pass": true
+    },
+    {
+      "name": "receipt expiration separately",
+      "pass": true
+    },
+    {
+      "name": "newest invalid not masked by older valid",
+      "pass": true
+    },
+    {
+      "name": "invalid numeric and huge values held",
+      "pass": true
+    },
+    {
+      "name": "result carries no raw batch, routes or health advice",
+      "pass": true
+    }
+  ],
+  "mutations": [
+    {
+      "name": "unfinished hour promoted",
+      "rejected": true,
+      "failed": [
+        "unfinished hour never promoted, completed previous remains explicit",
+        "hour ending after receipt cannot be promoted by later app clock"
+      ]
+    },
+    {
+      "name": "receipt replaces source age",
+      "rejected": true,
+      "failed": [
+        "hourly interval end has correct age, provisional explicit",
+        "original period age not receipt or latest revision"
+      ]
+    },
+    {
+      "name": "source scope loosened",
+      "rejected": true,
+      "failed": [
+        "no other road, species, averages or forecast accepted"
+      ]
+    },
+    {
+      "name": "duplicates accepted",
+      "rejected": true,
+      "failed": [
+        "duplicated hour held even if identical"
+      ]
+    },
+    {
+      "name": "quality check removed",
+      "rejected": true,
+      "failed": [
+        "newest invalid not masked by older valid"
+      ]
+    },
+    {
+      "name": "source kind check removed",
+      "rejected": true,
+      "failed": [
+        "no other road, species, averages or forecast accepted"
+      ]
+    },
+    {
+      "name": "live eligible",
+      "rejected": true,
+      "failed": [
+        "hourly interval end has correct age, provisional explicit",
+        "fixture guard",
+        "source exact and HTTP success required",
+        "future receipt and invalid clock held",
+        "bounded nonempty batch",
+        "no other road, species, averages or forecast accepted",
+        "GMT whole-hour and real calendar required",
+        "duplicated hour held even if identical",
+        "unfinished hour never promoted, completed previous remains explicit",
+        "hour ending after receipt cannot be promoted by later app clock",
+        "newest invalid not masked by older valid",
+        "invalid numeric and huge values held"
+      ]
+    },
+    {
+      "name": "newest selection broken",
+      "rejected": true,
+      "failed": [
+        "unordered rows choose newest completed hour",
+        "newest invalid not masked by older valid"
+      ]
+    }
+  ],
+  "actualProvider": false,
+  "network": false,
+  "production": false,
+  "liveEligible": false
+}
