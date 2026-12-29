@@ -1,0 +1,38 @@
+// Civic reserve directory DOM-free regression. Run from repository root.
+import assert from 'node:assert/strict';
+import {readFileSync} from 'node:fs';
+function run(read, assert) {
+  const ledger=JSON.parse(read('docs/civic-map/sources/civic-district3-transit-housing-reserve-20261228.json'));
+  const source=read('axiom0-casino/floor/kc-civic-data.js');
+  const logic=read('axiom0-casino/floor/kc-civic.js');
+  const strip=s=>s.replace(/^import .*;\s*$/gm,'').replace(/^export /gm,'');
+  const entries=Function(strip(source)+';return RESOURCES')();
+  const urls=new Set(ledger.entries.map(r=>r.url));
+  const parks=new Set(ledger.existing_park_metadata.map(r=>r.url));
+  assert(entries.length===324&&urls.size===65,'unexpected directory counts');
+  assert(new Set(entries.map(r=>r.url.toLowerCase().replace(/\/$/,''))).size===entries.length,'duplicate link');
+  const old=entries.filter(r=>!urls.has(r.url)).map(r=>parks.has(r.url)?{...r,description:r.description.replace(/; Council District 3 \(publisher reference\)$/,'')}:r);
+  assert(old.length===259);
+  class Node {constructor(tag){this.tagName=tag;this.children=[];this.textContent=''} append(...n){this.children.push(...n)} replaceChildren(...n){this.children=n} get childElementCount(){return this.children.length}}
+  const doc={createElement:tag=>new Node(tag)};
+  function find(rows,query){
+    const CivicMap=Function('RESOURCES','document',strip(logic)+';return CivicMap')(rows,doc);
+    const obj=Object.create(CivicMap.prototype);obj.results=new Node('div');obj.list(query);
+    const walk=[obj.results],out=[];while(walk.length){const n=walk.shift();if(n.tagName==='a')out.push([n.href,n.target,n.rel]);walk.unshift(...n.children)}return out;
+  }
+  const baseline=query=>{const q=query.trim().toLowerCase();const out=[];for(const group of [...new Set(old.map(r=>r.group))])for(const r of old.filter(r=>r.group===group&&(r.group+' '+r.name+' '+r.description).toLowerCase().includes(q)))out.push(r.url);return out;};
+  const aliases=['District 3','Council District 3','Third District','Third Council District','3rd District','3rd Council District','  3rD   CoUnCiL District   '];
+  const first=find(entries,aliases[0]).map(r=>r[0]);assert(first.length===37);assert([...parks].every(u=>first.includes(u)));
+  for(const alias of aliases)assert(JSON.stringify(find(entries,alias).map(r=>r[0]))===JSON.stringify(first),'inconsistent district alias');
+  let titles=0,controls=0;
+  for(const r of ledger.entries){assert(find(entries,r.name).filter(x=>x[0]===r.url&&x[1]==='_blank'&&x[2]==='noopener noreferrer').length===1,'missing link or unsafe anchor '+r.url);titles++}
+  for(const q of [...old.map(r=>r.name),'public','Census','KC Parks','HUD','RideKC','Housing','public health','jobs','closure','federal','','District 30','District 31','Third Districtwide']){
+    if(aliases.some(a=>a.trim().toLowerCase()===q.trim().toLowerCase()))continue;
+    assert(JSON.stringify(baseline(q))===JSON.stringify(find(entries,q).filter(x=>!urls.has(x[0])).map(x=>x[0])),'existing result changed '+q);controls++;
+  }
+  const synthetic=[...entries,{group:'City / regional',name:'District 30',description:'',url:'https://example.invalid/30'},{group:'City / regional',name:'District 31',description:'',url:'https://example.invalid/31'},{group:'City / regional',name:'Third Districtwide',description:'',url:'https://example.invalid/third'},{group:'Federal',name:'District 3',description:'',url:'https://example.invalid/federal'}];
+  assert(!find(synthetic,'3rd Council District').some(r=>r[0].startsWith('https://example.invalid/')));
+  assert(find(entries,'RideKC route').length===14&&find(entries,'HUD housing directory').length===51);
+  return {resources:entries.length,newReserveLinks:urls.size,districtAliases:aliases.length,districtResults:first.length,parkMetadata:parks.size,titles,controls};
+}
+console.log(JSON.stringify(run(path=>readFileSync(path,'utf8'),assert),null,2));
