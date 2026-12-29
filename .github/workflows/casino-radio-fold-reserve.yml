@@ -17,15 +17,21 @@ jobs:
         with:
           ref: ${{ github.event.pull_request.head.sha }}
           persist-credentials: false
-          fetch-depth: 2
       - uses: actions/setup-node@v4
         with:
           node-version: 24
       - run: npm install --no-audit --no-fund
+      - uses: actions/checkout@v4
+        with:
+          ref: 0de1b22e08a82f660b7c8807d7bea73c56a80009
+          path: main-test-source
+          persist-credentials: false
+          sparse-checkout: test-radio-dock.mjs
+          sparse-checkout-cone-mode: false
       - name: Reproduce stale assertions from main
         run: |
           set -o pipefail
-          git show 0de1b22e08a82f660b7c8807d7bea73c56a80009:test-radio-dock.mjs > .previous-radio-dock.mjs
+          cp main-test-source/test-radio-dock.mjs .previous-radio-dock.mjs
           trap 'rm -f .previous-radio-dock.mjs' EXIT
           if node --test .previous-radio-dock.mjs > "$RUNNER_TEMP/old-radio-tests.log" 2>&1; then
             cat "$RUNNER_TEMP/old-radio-tests.log"
@@ -38,6 +44,9 @@ jobs:
       - name: Root regression
         if: success() || failure()
         run: npm test
+      - name: Assemble the release test fixtures
+        if: success() || failure()
+        run: npm run build:casino
       - name: Release regression
         if: success() || failure()
         run: npm run test:release
