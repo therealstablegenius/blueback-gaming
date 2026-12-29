@@ -28,7 +28,10 @@ with sync_playwright() as w:
    p.goto(url+'/simulation-lab/');p.locator('a[href="/simulation-lab/workshop.html"]').first.click()
    p.wait_for_function("document.querySelector('#graphics').textContent==='3D workspace ready'")
    view=p.locator('#view')
-   def enabled(id):p.wait_for_function("(id)=>!document.querySelector(id).disabled",arg=id)
+   def enabled(id):
+    try:p.wait_for_function("(id)=>!document.querySelector(id).disabled",arg=id,timeout=30000)
+    except Exception:
+     print('FAILED',label,id,{k:p.locator('#'+k).inner_text() for k in ['feedback','ticks','completed','reserve','b0','b1','carriage']},flush=True);shot('failed-'+id[1:]);raise
    def press(id):
     if mobile:p.locator(id).tap()
     else:p.locator(id).focus();p.keyboard.press('Space')
@@ -59,13 +62,17 @@ with sync_playwright() as w:
     mesh(A);enabled('#bay0');dx,dy=absolute(D);p.mouse.move(dx,dy);p.mouse.down();press('#B')
     dx,dy=absolute(D);p.mouse.move(dx,dy);p.mouse.up()
     bad=not p.locator('#pause').is_disabled();cases['changed-intent']=bad;assert bad==before,(label,selected());reset()
-   shot('cancelled-station')
+   shot('cancelled-station');print(label,'negative gesture cases',json.dumps(cases),flush=True)
    mesh(A);enabled('#bay0');mesh(D);enabled('#pause');press('#pause');shot('paused-transfer')
    frozen=p.locator('#ticks').inner_text();p.wait_for_timeout(250);assert p.locator('#ticks').inner_text()==frozen
    assert p.locator('#B').is_disabled()
    press('#resume');press('#B');enabled('#bay1');press('#pause');assert p.locator('#bay1').is_disabled()
-   press('#resume');press('#bay1');enabled('#repair');shot('fault');press('#repair')
-   enabled('#C');press('#C');enabled('#bay0');press('#bay0');enabled('#export')
+   press('#resume');enabled('#bay1');press('#bay1')
+   enabled('#repair');p.wait_for_function("document.querySelector('#completed').textContent==='1 / 3'");shot('fault');enabled('#repair');press('#repair')
+   p.wait_for_function("document.querySelector('#reserve').textContent!=='available'")
+   print(label,'repair accepted',flush=True)
+   enabled('#C');press('#C');enabled('#bay0');press('#bay0')
+   print(label,'C dispatch accepted',flush=True);enabled('#export')
    with p.expect_download() as dl:press('#export')
    record=json.loads(Path(dl.value.path()).read_text());assert record['completed']==['A','B','C'] and record['recoveries']==1
    shot('verified');assert p.evaluate('document.documentElement.scrollWidth<=innerWidth+1')

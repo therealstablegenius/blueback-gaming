@@ -1441,8 +1441,8 @@
     {
       "id": "metacognition_ops",
       "lastWorkerPass": "2026-12-29T10:50:00-06:00",
-      "state": "Exact #423 orphan/right/secondary/unowned/cancelled pointerup mutations independently reproduced. Candidate owned primary same mesh/release, bound intent and lifecycle cancellation. Local native 25/25, paired build/WebGL pending.",
-      "blockers": "Exact isolated CI, physical hardware/audio/AT, real crane capacity, repair pace/calibration, ordinary game integration not verified; context loss remains fail closed.",
+      "state": "Exact #423 orphan/right/secondary/unowned/cancelled pointerup mutations independently reproduced. Candidate owned primary same mesh/release, bound intent and lifecycle cancellation. Local native 25/25, paired build/WebGL pending. First exact-head CI school build passed, 25/25 targeted and 126/126 combined; browser first run timed out in parent completion flow after fault stage, instrumented stabilization rerun pending.",
+      "blockers": "Exact isolated CI, physical hardware/audio/AT, real crane capacity, repair pace/calibration, ordinary game integration not verified; context loss remains fail closed. Parent harness awaits stable A delivery before repair; no confirmed runtime diagnosis until rerun.",
       "next": "Inspect paired actual Chromium and full isolated suite. Later investigate repair traversal pacing with authored units and no real capacity claim.",
       "specialist": "Metacognition: Operational Reasoning specialist",
       "candidateGameIntegrations": "University, suitable games",
