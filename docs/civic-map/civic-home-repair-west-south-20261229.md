@@ -1,0 +1,3 @@
+# KC home repair and Western/Southern GIS civic catalog — reserve qualification only
+
+Main inspected 0de1b22e08a82f660b7c8807d7bea73c56a80009; parent #511 380 candidate links, one prior publisher recheck held (Montana timeout). 12 nonduplicate official publisher links reviewed (municipal housing/neighborhood and five-state/DC GIS), only candidates until exact bounded direct publisher/title/terms gate succeeds. Prior timeout rechecked separately. No data imports, geolocation, private information, eligibility guarantees, reservations, fees, road geometry, navigation or map stop additions. No deployment. Prior root/release/audio and KC-3D unmodified boot gates remain held; new candidate integration requires independent verification.
