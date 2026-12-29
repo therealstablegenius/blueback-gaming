@@ -1,0 +1,33 @@
+name: KC hourly UV forecast reserve QA
+on:
+  pull_request:
+    branches: [main]
+    paths:
+      - '.github/workflows/kc-uv-forecast-reserve.yml'
+      - 'deploy/experiments/kc-uv-forecast-*.mjs'
+      - 'docs/mobility/kc-uv-forecast-review-2026-12-29.md'
+permissions:
+  contents: read
+jobs:
+  offline-fixtures:
+    if: github.head_ref == 'reserve/kc-uv-forecast-review-20261229'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: ${{ github.event.pull_request.head.sha }}
+          persist-credentials: false
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 24
+      - name: UTC synthetic fixtures
+        env:
+          TZ: UTC
+        run: node --test deploy/experiments/kc-uv-forecast-review.test.mjs
+      - name: Nonlocal timezone synthetic fixtures
+        env:
+          TZ: Asia/Tokyo
+        run: node --test deploy/experiments/kc-uv-forecast-review.test.mjs
+      - name: Behavioral negative controls
+        run: node deploy/experiments/kc-uv-forecast-mutations.mjs
