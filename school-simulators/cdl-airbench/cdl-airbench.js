@@ -1,5 +1,5 @@
 import * as THREE from './three.module.js';
-import {initial,tick,clock,balance} from './cdl-airbench-model.js';
+import {initial,tick,clock,balance,ACTUATOR,actuatorPose} from './cdl-airbench-model.js';
 const $=id=>document.getElementById(id);const all=s=>Array.from(document.querySelectorAll(s));
 let state=initial(),cmd={pedal:0,supply:false,fault:-1},paused=false,disposed=false,view='overview';const accumulator=clock();
 const reduced=matchMedia('(prefers-reduced-motion: reduce)');paused=reduced.matches;let renderer,contextLost=false;
@@ -30,7 +30,9 @@ if(renderer){
  }
  const labels=[];
  function mark(txt,x,y,z,color){let l=label(txt,color);l.s.position.set(x,y,z);labels.push(l);l.s.userData.label=txt;return l.s;}
- const circuit=[];
+ const circuit=[],aSpec=ACTUATOR;
+ const pin=(p,x,y,z,length)=>{const o=cyl(.022,length,bright,p,x,y,z);o.rotation.x=Math.PI/2;return o;};
+ const barPose=(o,x1,y1,x2,y2)=>{o.position.x=(x1+x2)/2;o.position.y=(y1+y2)/2;o.rotation.z=Math.atan2(y2-y1,x2-x1);};
  for(let i=0;i<2;i++){
   const x=i?1.85:-1.85,m=i?amber:cyan,group=new THREE.Group();scene.add(group);group.position.set(x,1.48,-.75);
   const tank=cyl(.42,1.8,m,group,0,0,0);tank.rotation.z=Math.PI/2;tank.userData.view=i?'b':'a';targets.push(tank);
@@ -40,13 +42,24 @@ if(renderer){
   const face=cyl(.19,.015,bright,scene,x,2.02,-.19);face.rotation.x=Math.PI/2;
   const needle=new THREE.Group();needle.position.set(x,2.02,-.17);scene.add(needle);box(.025,.16,.018,red,needle,0,.065,0);cyl(.025,.02,dark,needle,0,0,0).rotation.x=Math.PI/2;
   tube([[x-.63,1.93,-.75],[x-.63,2.23,-.75],[x-1.12,2.15,-.4],[x-1.12,1.15,.2],[x-.8,1.15,.53]],.044,m);
-  const chamber=new THREE.Group();chamber.position.set(x,1.22,.68);scene.add(chamber);const housing=cyl(.29,.55,steel,chamber,-.45,0,0);housing.rotation.z=Math.PI/2;housing.userData.view='actuator';targets.push(housing);
-  const flange=cyl(.33,.08,dark,chamber,-.19,0,0);flange.rotation.z=Math.PI/2;
-  const rod=cyl(.075,.62,bright,chamber,.09,0,0);rod.rotation.z=Math.PI/2;const linkage=box(.13,.48,.17,amber,chamber,.52,-.04,0);linkage.geometry.translate(0,-.18,0);
+  const chamber=new THREE.Group();chamber.position.set(x,1.22,.68);scene.add(chamber);const housing=cyl(.29,aSpec.housingLength,steel,chamber,aSpec.housingCenter,0,0);housing.rotation.z=Math.PI/2;housing.userData.view='actuator';targets.push(housing);
+  // Annular guide face: opaque housing remains an exterior schematic.
+  const hf=aSpec.flangeLength/2;
+  const flange=mesh(new THREE.LatheGeometry([[.085,-hf],[.33,-hf],[.33,hf],[.085,hf],[.085,-hf]].map(([r,y])=>new THREE.Vector2(r,y)),32),dark,chamber,aSpec.flangeCenter,0,0);flange.rotation.z=Math.PI/2;
+  const rod=cyl(.075,aSpec.rodLength,bright,chamber,aSpec.rodTip0-aSpec.rodLength/2,0,0);rod.rotation.z=Math.PI/2;
+  // Both bars have fixed authored lengths. A grounded pivot and three visible
+  // cross-pins show the closed assembly rather than an unanchored rotation.
+  box(.11,.08,.20,dark,chamber,aSpec.pivotX,-.24,.10);
+  pin(chamber,aSpec.pivotX,aSpec.pivotY,.12,.18);
+  const rocker=box(aSpec.rockerLength,.045,.05,amber,chamber,0,0,.15);
+  const coupler=box(aSpec.couplerLength,.045,.04,bright,chamber,0,0,.09);
+  const slidePin=pin(chamber,aSpec.rodTip0,0,.085,.24);
+  const elbowPin=pin(chamber,0,0,.12,.18);
+  const pose={};
   const disc=cyl(.37,.095,steel,chamber,.85,-.08,0);disc.rotation.z=Math.PI/2;for(let j=0;j<8;j++){const a=j*Math.PI/4;cyl(.027,.11,dark,chamber,.91,-.08+Math.sin(a)*.23,Math.cos(a)*.23).rotation.z=Math.PI/2;}
   const jaw=box(.12,.26,.37,rubber,chamber,.73,.12,0);const leak=mesh(new THREE.TorusGeometry(.135,.025,8,24),red,scene,x-.63,2.13,-.75);leak.rotation.x=Math.PI/2;leak.visible=false;
   mark('CIRCUIT '+(i?'B':'A'),x,2.58,-.77,i?'#ffc479':'#a0eaf4'); 
-  circuit.push({needle,rod,linkage,jaw,leak});
+  circuit.push({needle,rod,rocker,coupler,slidePin,elbowPin,pose,jaw,leak});
  }
  // Spring indicator is a distinct schematic moving helical coil on B only.
  const springGroup=new THREE.Group();springGroup.position.set(1.29,1.31,1.15);scene.add(springGroup);
@@ -65,7 +78,7 @@ if(renderer){
  all('[data-fault]').forEach(b=>b.onclick=()=>{cmd.fault=+b.dataset.fault;updateControls();setStatus();});
  $('reset').onclick=()=>{state=initial();cmd={pedal:0,supply:false,fault:-1};paused=reduced.matches;accumulator.reset();$('pedal').value='0';updateControls();setStatus();};
  $('export').onclick=()=>{const blob=new Blob([JSON.stringify({schema:'blueback-fictional-airbench-1',units:'normalized',state,imbalance:[balance(state,0),balance(state,1)]},null,2)],{type:'application/json'});const url=URL.createObjectURL(blob);const a=document.createElement('a');a.href=url;a.download='blueback-airbench-snapshot.json';a.click();setTimeout(()=>URL.revokeObjectURL(url),1000);};
- function renderModel(){for(let i=0;i<2;i++){const p=state.charge[i],t=state.travel[i],c=circuit[i];c.needle.rotation.z=(.5-p)*Math.PI*1.4;c.rod.position.x=.09+t*.24;c.linkage.rotation.z=-t*.75;c.jaw.position.y=.12-t*.09;c.leak.visible=state.fault===i;$(['a','b'][i]).value=percent(p);$(['ma','mb'][i]).value=p; $(['ta','tb'][i]).value=percent(t);}springDisplay.scale.x=1-.58*state.spring;$('spring').value=percent(state.spring);}
+ function renderModel(){for(let i=0;i<2;i++){const p=state.charge[i],t=state.travel[i],c=circuit[i];c.needle.rotation.z=(.5-p)*Math.PI*1.4;const pose=actuatorPose(t,c.pose);c.rod.position.x=pose.rodX;barPose(c.rocker,pose.pivotX,pose.pivotY,pose.pinX,pose.pinY);barPose(c.coupler,pose.tipX,0,pose.pinX,pose.pinY);c.slidePin.position.x=pose.tipX;c.elbowPin.position.x=pose.pinX;c.elbowPin.position.y=pose.pinY;c.jaw.position.y=.12-t*.09;c.leak.visible=state.fault===i;$(['a','b'][i]).value=percent(p);$(['ma','mb'][i]).value=p; $(['ta','tb'][i]).value=percent(t);}springDisplay.scale.x=1-.58*state.spring;$('spring').value=percent(state.spring);}
  function frame(now){if(disposed)return;const delta=lastFrame?(now-lastFrame)/1000:0;lastFrame=now;if(delta>0&&frames.length<600)frames.push(delta*1000);
   if(!paused&&!document.hidden&&!contextLost)accumulator.step(delta,()=>{state=tick(state,cmd);});
   if(!contextLost){renderModel();renderer.render(scene,camera);renders++;}requestAnimationFrame(frame);}
@@ -75,6 +88,6 @@ if(renderer){
  reduced.addEventListener('change',()=>{if(reduced.matches){paused=true;accumulator.reset();updateControls();setStatus();}});
  addEventListener('pagehide',e=>{if(!e.persisted)stop();});document.addEventListener('visibilitychange',()=>{accumulator.reset();lastFrame=0;});
  // Local test instrumentation only; no identifiers, network, or persistent capture.
- if(new URLSearchParams(location.search).has('qa'))Object.defineProperty(window,'__airbenchQA',{value:()=>({state:structuredClone(state),renders,frames:frames.slice(),view,paused,reduced:reduced.matches,three:THREE.REVISION,renderer:renderer.getContext().getParameter(renderer.getContext().RENDERER),drawCalls:renderer.info.render.calls,triangles:renderer.info.render.triangles,hitPoint:(()=>{const v=targets[0].getWorldPosition(new THREE.Vector3()).project(camera),r=renderer.domElement.getBoundingClientRect();return {x:r.left+(v.x+1)*r.width/2,y:r.top+(1-v.y)*r.height/2};})()})});
+ if(new URLSearchParams(location.search).has('qa'))Object.defineProperty(window,'__airbenchQA',{value:()=>({state:structuredClone(state),renders,frames:frames.slice(),view,paused,reduced:reduced.matches,three:THREE.REVISION,renderer:renderer.getContext().getParameter(renderer.getContext().RENDERER),drawCalls:renderer.info.render.calls,triangles:renderer.info.render.triangles,linkage:circuit.map(c=>({rodX:c.rod.position.x,rodLength:c.rod.geometry.parameters.height,slideX:c.slidePin.position.x,elbow:[c.elbowPin.position.x,c.elbowPin.position.y],rocker:[c.rocker.position.x,c.rocker.position.y,c.rocker.rotation.z,c.rocker.geometry.parameters.width],coupler:[c.coupler.position.x,c.coupler.position.y,c.coupler.rotation.z,c.coupler.geometry.parameters.width]})),hitPoint:(()=>{const v=targets[0].getWorldPosition(new THREE.Vector3()).project(camera),r=renderer.domElement.getBoundingClientRect();return {x:r.left+(v.x+1)*r.width/2,y:r.top+(1-v.y)*r.height/2};})()})});
  updateControls();setStatus();requestAnimationFrame(frame);
 }
