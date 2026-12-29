@@ -63,6 +63,63 @@ p2={'type':'MultiPolygon','coordinates':[[square],[other,hole]]}
 assert topology_signature(p1)!=topology_signature(p2)
 print('COUSUB_TOPOLOGY_SELFTEST cyclic/reverse accepted; reordered edges and reassigned hole rejected',flush=True)
 
+# Compare ordered source rings at the original 1e-8 degree tolerance.
+# Sorting all vertices by exact float x then y may pair unrelated points after
+# sub-nanodegree rounding flips nearly equal x order. Do not weaken the tolerance.
+def ring_error(a,b,transform=None):
+    a=[tuple(p[:2]) for p in a]; b=[tuple(p[:2]) for p in b]
+    if transform:
+        xx,yy=transform.transform([p[0] for p in a],[p[1] for p in a]);a=list(zip(xx,yy))
+    def dist(x,y):return max(abs(x[0]-y[0]),abs(x[1]-y[1]))
+    if len(a)!=len(b) or len(a)<4 or dist(a[0],a[-1])>1e-8 or dist(b[0],b[-1])>1e-8:return None
+    if not all(math.isfinite(v) for p in a+b for v in p):return None
+    a=a[:-1];b=b[:-1];n=len(a)
+    for i,p in enumerate(a):
+        if dist(p,b[0])>1e-8:continue
+        for d in (1,-1):
+            maxerr=0.0
+            for j,q in enumerate(b):
+                err=dist(a[(i+d*j)%n],q)
+                if err>1e-8:break
+                maxerr=max(maxerr,err)
+            else:return maxerr
+    return None
+
+def matching_error(a,b,matcher):
+    # Retain actual rings and their grouping; duplicates cannot satisfy two members.
+    if len(a)!=len(b):return None
+    remaining=list(b);err=0.
+    for x in a:
+        for i,y in enumerate(remaining):
+            e=matcher(x,y)
+            if e is not None:
+                remaining.pop(i);err=max(err,e);break
+        else:return None
+    return err
+
+def ordered_geometry_error(a,b,tr=None):
+    def polygons(g):
+        return [g['coordinates']] if g['type']=='Polygon' else g['coordinates'] if g['type']=='MultiPolygon' else []
+    pa,pb=polygons(a),polygons(b)
+    if not pa or not pb:return None
+    def part(p,q):
+        if not p or not q:return None
+        shell=ring_error(p[0],q[0],tr)
+        holes=matching_error(p[1:],q[1:],lambda x,y:ring_error(x,y,tr))
+        return None if shell is None or holes is None else max(shell,holes)
+    return matching_error(pa,pb,part)
+
+# Reproduce the exact-sort pairing failure under sub-nanodegree x jitter.
+near=[(0.0000000001,0),(0.0000000002,3),(3,3),(3,0),(0.0000000001,0)]
+rounded=[(0.0000000003,0),(0.0000000001,3),(3,3),(3,0),(0.0000000003,0)]
+assert max(max(abs(x-u),abs(y-v)) for (x,y),(u,v) in zip(sorted(near),sorted(rounded)))>1
+assert ring_error(near,rounded)<1e-8
+assert ring_error(near,rounded[::-1])<1e-8
+assert ring_error(square,scramble) is None
+far=[(x+2e-8,y) for x,y in square];assert ring_error(square,far) is None
+assert ordered_geometry_error(p1,p2) is None
+print('COUSUB_ORDERED_TOLERANCE_SELFTEST near-tie jitter reproduced; ordered vertex matching, closure, hole grouping and tolerance controls passed',flush=True)
+
 def dump(p, obj):
     tmp = p.with_suffix(p.suffix + '.partial')
     tmp.write_text(json.dumps(obj, indent=2, sort_keys=True) + '\n')
@@ -140,7 +197,7 @@ def build(meta):
     subprocess.run(['ogr2ogr','-f','GeoJSON','-t_srs','EPSG:4326','-lco','RFC7946=YES','-lco','COORDINATE_PRECISION=9',
                     str(intermediate),'/vsizip/'+str(p)+'/'+stem+'.shp'],check=True,timeout=300)
     features=json.loads(intermediate.read_text())['features']
-    counts=Counter(); holds=Counter(); accepted=[]; seen=set(); route_hits=set(); diagnostics=[]
+    counts=Counter(); holds=Counter(); accepted=[]; seen=set(); route_hits=set(); diagnostics=[]; max_ordered_error=0.0
     def hold(reason, **detail):
         holds[reason]+=1
         diagnostics.append(dict(geoid=id,reason=reason,**detail))
@@ -170,15 +227,17 @@ def build(meta):
                 a,ar,ap=coords(row.shape.__geo_interface__); b,br,bp=coords(f['geometry'])
             except (ValueError,TypeError,AttributeError,KeyError):
                 hold('nonpolygon_or_nonfinite');continue
-            # RFC7946 may reverse ring winding, not add/remove source edges.
-            ax,ay=tr.transform([v[0] for v in a],[v[1] for v in a]); aa=sorted(zip(ax,ay)); bb=sorted(b)
-            if ar!=br or ap!=bp or len(aa)!=len(bb) or any(max(abs(x-u),abs(y-v))>1e-8 for (x,y),(u,v) in zip(aa,bb)):
-                hold('source_geometry_mismatch', source_points=len(aa), gdal_points=len(bb), source_parts=ap,gdal_parts=bp,source_ring_lengths=ar,gdal_ring_lengths=br, max_sorted_pair_diff_deg=max((max(abs(x-u),abs(y-v)) for (x,y),(u,v) in zip(aa,bb)), default=None));continue
-            try:
-                if topology_signature(row.shape.__geo_interface__,tr)!=topology_signature(f['geometry']):
-                    hold('ring_topology_mismatch',source_points=len(a),gdal_points=len(b),max_sorted_pair_diff_deg=max((max(abs(x-u),abs(y-v)) for (x,y),(u,v) in zip(aa,bb)),default=None));continue
-            except (ValueError,TypeError,IndexError):
-                hold('ring_topology_mismatch',source_points=len(a),gdal_points=len(b),max_sorted_pair_diff_deg=max((max(abs(x-u),abs(y-v)) for (x,y),(u,v) in zip(aa,bb)),default=None));continue
+            # Preserve every source vertex and ring/part count; compare paired ordered
+            # coordinates rather than lexicographic float sort/quantized signature.
+            aa=sorted(a);bb=sorted(b)
+            if ar!=br or ap!=bp or len(a)!=len(b):
+                hold('source_geometry_count_mismatch',source_points=len(a),gdal_points=len(b),source_parts=ap,gdal_parts=bp);continue
+            try:err=ordered_geometry_error(row.shape.__geo_interface__,f['geometry'],tr)
+            except (ValueError,TypeError,IndexError,KeyError):
+                err=None
+            if err is None:
+                hold('ordered_geometry_mismatch',source_points=len(a),gdal_points=len(b));continue
+            max_ordered_error=max(max_ordered_error,err)
             if any(not (-180<=x<=180 and -90<=y<=90) for x,y in bb):
                 hold('outside_wgs84');continue
             geom=shape(f['geometry'])
@@ -194,7 +253,7 @@ def build(meta):
                     if geom.covers(point): route_hits.add(i)
     if counts['raw_features']!=len(features) or counts['raw_features']!=counts['accepted_features']+sum(holds.values()):
         raise ValueError('source/converted count mismatch '+st)
-    dump(out/(st+'-diagnostic.json'),{'source_sha256':meta['sha256'],'counts':dict(counts),'holds':dict(holds),'held_features':diagnostics})
+    dump(out/(st+'-diagnostic.json'),{'source_sha256':meta['sha256'],'counts':dict(counts),'holds':dict(holds),'held_features':diagnostics,'max_ordered_vertex_error_deg':max_ordered_error})
     if not accepted:
         intermediate.unlink()
         return dict(stats,geometry_status='held',reason='no accepted polygon geometry',counts=dict(counts),holds=dict(holds),diagnostic=st+'-diagnostic.json',runtime_mapped=0,gameplay_verified=0,new_playable_streets=0)
@@ -207,7 +266,7 @@ def build(meta):
     tmp_target.replace(target)
     intermediate.unlink()
     return dict(stats,source_crs='EPSG:4269',output_crs='EPSG:4326',geometry_status='reference-only',
-                counts=dict(counts),holds=dict(holds),distinct_accepted_geoids=len(accepted),
+                counts=dict(counts),holds=dict(holds),max_ordered_vertex_error_deg=max_ordered_error,distinct_accepted_geoids=len(accepted),
                 output=target.name,output_sha256=sha(target),i70_reference_checkpoints_covered=len(route_hits),
                 runtime_mapped=0,gameplay_verified=0,new_playable_streets=0)
 results=[]
