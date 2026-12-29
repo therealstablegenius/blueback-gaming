@@ -1,0 +1,169 @@
+{
+  "head": "2aa1d743569ecb0082b68a746a154d8cfb7dbff6",
+  "total": 9581,
+  "aliases": 731,
+  "byCity": {
+    "ldn": {
+      "n": 976,
+      "frames": [
+        "ldn"
+      ],
+      "missingEvidence": 0,
+      "coordinates": 976,
+      "maxRoundtripDeg": 1.3877787807814457e-17,
+      "referenceFrameXYCompared": 976,
+      "maxStoredReferenceOffsetM": 0.012328633545576778,
+      "offsetOverPoint1M": 0,
+      "offsetOver1M": 0,
+      "offsetOver10M": 0,
+      "firstOffsetOver1M": []
+    },
+    "kc": {
+      "n": 7672,
+      "frames": [
+        "kc",
+        "Date Night on the Paseo / pnl",
+        "She Devil / car",
+        "Date Night on the Paseo / paseo",
+        "Date Night on the Paseo / plaza",
+        "She Devil / bike",
+        "She Devil / truck",
+        "kc-live"
+      ],
+      "missingEvidence": 0,
+      "coordinates": 7672,
+      "maxRoundtripDeg": 0,
+      "referenceFrameXYCompared": 4323,
+      "maxStoredReferenceOffsetM": 0.010025957015908549,
+      "offsetOverPoint1M": 0,
+      "offsetOver1M": 0,
+      "offsetOver10M": 0,
+      "firstOffsetOver1M": [],
+      "kcLiveReferenceXYCompared": 3260,
+      "kcLiveMaxOffsetM": 0.07100535422750352,
+      "kcLiveOffsetOverPoint1M": 0,
+      "kcLiveOffsetOver1M": 0
+    },
+    "stl": {
+      "n": 168,
+      "frames": [
+        "stl",
+        "stl-night3-carter",
+        "stl-night2-compton",
+        "stl-night-4",
+        "stl-night-6",
+        "stl-night-7"
+      ],
+      "missingEvidence": 0,
+      "coordinates": 168,
+      "maxRoundtripDeg": 0,
+      "referenceFrameXYCompared": 155,
+      "maxStoredReferenceOffsetM": 0.012371931971074201,
+      "offsetOverPoint1M": 0,
+      "offsetOver1M": 0,
+      "offsetOver10M": 0,
+      "firstOffsetOver1M": []
+    },
+    "como": {
+      "n": 149,
+      "frames": [
+        "como"
+      ],
+      "missingEvidence": 0,
+      "coordinates": 149,
+      "maxRoundtripDeg": 0,
+      "referenceFrameXYCompared": 149,
+      "maxStoredReferenceOffsetM": 0.012153494039833453,
+      "offsetOverPoint1M": 0,
+      "offsetOver1M": 0,
+      "offsetOver10M": 0,
+      "firstOffsetOver1M": []
+    },
+    "jc": {
+      "n": 115,
+      "frames": [
+        "jc"
+      ],
+      "missingEvidence": 0,
+      "coordinates": 115,
+      "maxRoundtripDeg": 0,
+      "referenceFrameXYCompared": 115,
+      "maxStoredReferenceOffsetM": 0.010521972888862956,
+      "offsetOverPoint1M": 0,
+      "offsetOver1M": 0,
+      "offsetOver10M": 0,
+      "firstOffsetOver1M": []
+    },
+    "anc": {
+      "n": 61,
+      "frames": [
+        "anc"
+      ],
+      "missingEvidence": 0,
+      "coordinates": 61,
+      "maxRoundtripDeg": 0,
+      "referenceFrameXYCompared": 61,
+      "maxStoredReferenceOffsetM": 0.006453541102124376,
+      "offsetOverPoint1M": 0,
+      "offsetOver1M": 0,
+      "offsetOver10M": 0,
+      "firstOffsetOver1M": []
+    },
+    "cpt": {
+      "n": 224,
+      "frames": [
+        "cpt"
+      ],
+      "missingEvidence": 0,
+      "coordinates": 224,
+      "maxRoundtripDeg": 0,
+      "referenceFrameXYCompared": 224,
+      "maxStoredReferenceOffsetM": 0.01376212854145518,
+      "offsetOverPoint1M": 0,
+      "offsetOver1M": 0,
+      "offsetOver10M": 0,
+      "firstOffsetOver1M": []
+    },
+    "dxb": {
+      "n": 132,
+      "frames": [
+        "dxb"
+      ],
+      "missingEvidence": 0,
+      "coordinates": 132,
+      "maxRoundtripDeg": 0,
+      "referenceFrameXYCompared": 132,
+      "maxStoredReferenceOffsetM": 0.011266774624244138,
+      "offsetOverPoint1M": 0,
+      "offsetOver1M": 0,
+      "offsetOver10M": 0,
+      "firstOffsetOver1M": []
+    },
+    "tyo": {
+      "n": 83,
+      "frames": [
+        "tyo"
+      ],
+      "missingEvidence": 0,
+      "coordinates": 83,
+      "maxRoundtripDeg": 0,
+      "referenceFrameXYCompared": 83,
+      "maxStoredReferenceOffsetM": 0.012600614711587386,
+      "offsetOverPoint1M": 0,
+      "offsetOver1M": 0,
+      "offsetOver10M": 0,
+      "firstOffsetOver1M": []
+    },
+    "i70": {
+      "n": 1,
+      "frames": [
+        "i70"
+      ],
+      "missingEvidence": 0,
+      "routeSamples": 1002,
+      "maxEndpointErrorDeg": 0,
+      "maxMidpointErrorDeg": 0
+    }
+  },
+  "scope": "Read-only canonical ID and runtime projection math from exact source. Stored reference offsets only frame==city and numeric XY. Not independent field survey, grade, driving or live geometry checks. KC-live separately checked using identical KCMO anchor verified in tools/street-atlas/build-kc-live-inventory.mjs."
+}

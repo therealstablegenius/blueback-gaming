@@ -1,0 +1,28 @@
+name: Street v107 current-main canonical inventory replay
+on:
+  pull_request:
+    paths:
+      - 'tools/street-atlas/check-v107-current-inventory.mjs'
+      - '.github/workflows/street-v107-inventory-reserve.yml'
+permissions:
+  contents: read
+jobs:
+  replay:
+    if: github.head_ref == 'reserve/street-v107-current-main-inventory-audit-20261229'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: ${{ github.event.pull_request.head.sha }}
+          persist-credentials: false
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 24
+      - run: node tools/street-atlas/check-v107-current-inventory.mjs street-v107-inventory-evidence
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: current-main-street-inventory-v107
+          path: street-v107-inventory-evidence/
+          retention-days: 14
