@@ -650,3 +650,46 @@ export const missions = [
     "transcript": "Consider a gentle walk: lungs exchange gases, the heart circulates blood, muscles move bones, nerves coordinate movement and hormones help adjust energy use. Each system has its own contribution. Understanding those connections is the beginning of thinking like a clinician."
   }
 ];
+
+// Faculty handoff: MED-120, existing DA-09 (extends, does not add a mission).
+export const circulationLesson = Object.freeze({
+ id:'BBU-LESSON-MED-120-W1-W8-01',version:'0.1.0-reserve',
+ level:'Grades 6–8 · 30 minutes · prerequisite: basic cells, organs and breathing concepts',
+ outcomes:[
+  'Identify the four chambers and distinguish receiving from pumping.',
+  'Trace a complete pulmonary and systemic circulation cycle in order.',
+  'Classify arteries and veins by direction relative to the heart.',
+  'Explain the direction of oxygen and carbon dioxide exchange at lungs and tissues.',
+  'Use model observations to explain how two body systems interact and name one limitation.'
+ ],
+ sections:[
+  'The heart, vessels and blood form the circulatory system. Groups of muscle cells make heart muscle tissue; coordinated contractions move blood. The lungs supply oxygen and remove carbon dioxide through thin layers at the air sacs and capillaries. Cells, tissues and organs work together rather than acting independently.',
+  'The two upper chambers, the right and left atria, primarily receive returning blood. The two lower chambers, the ventricles, pump it onward. Here, right and left mean the person’s own sides. Valves help prevent backflow. Arteries lead away from the heart, veins return toward it, and the tiny capillaries are exchange sites. Oxygen level does not define an artery or vein.',
+  'Trace normal circulation: right atrium → tricuspid valve → right ventricle → pulmonary valve → pulmonary trunk and arteries → lung capillaries → pulmonary veins → left atrium → mitral valve → left ventricle → aortic valve → aorta and systemic arteries → tissue capillaries → systemic veins and venae cavae → right atrium. At lungs, oxygen enters blood from air and carbon dioxide moves from blood into air. At tissues, cells receive oxygen and release carbon dioxide into blood. The token is never consumed.',
+  'Worked example: start at the left atrium with relatively oxygen-richer blood. Move through the left ventricle and systemic arteries to tissue capillaries: the label becomes relatively oxygen-poorer. Return through systemic veins to the right atrium, then right ventricle. At lung capillaries the label becomes richer, and pulmonary veins return the same token to the left atrium. That is one complete linked cycle. Real blood is not blue; the moving marker’s label and two red shades show relative differences, never exact oxygen amounts. Neutral pipes show connections, not oxygen level. At each capillary node the label describes the marker after exchange.',
+  'Lab: open the circulation model. Start at the right atrium, select or inspect a destination and move the token along the connected route. Observe both exchange regions. Trace two cycles, checking the token count and return point. This six-node model omits vessel branches, valves as separate objects, blood pressure, timing, saturation, measurement and individual physiology. It illustrates relationships, not diagnosis or actual heart performance.'
+ ],
+ transcript:'Welcome to the circulation lab. The heart moves blood through a connected network. The lungs and heart work together to supply oxygen to tissues and remove carbon dioxide. Four chambers are named right atrium, right ventricle, left atrium and left ventricle. Follow returning blood from the right atrium through a valve to the right ventricle, then toward the lungs through pulmonary arteries. At lung capillaries oxygen enters blood, and carbon dioxide moves into air sacs. Pulmonary veins return the oxygen-richer blood to the left atrium. The left ventricle sends it through the aorta toward tissues. There, oxygen leaves blood for tissues and tissues release carbon dioxide. Systemic veins bring relatively oxygen-poorer blood back to the right atrium. Arteries lead away from the heart, veins return toward it. Follow arrows and labels, not color. Trace two complete cycles with one token, and explain where the respiratory and circulatory systems interact. This is a simplified route model, not a measurement of how a person’s heart works.',
+ sources:[
+  ['NIH/NHLBI · Blood flow','https://www.nhlbi.nih.gov/health/heart/blood-flow'],
+  ['NIH/NHLBI · Heart anatomy','https://www.nhlbi.nih.gov/health/heart/anatomy'],
+  ['NIH/NHLBI · Respiratory system','https://www.nhlbi.nih.gov/health/lungs/respiratory-system'],
+  ['NGSS MS-LS1-3 · partial alignment, not endorsement','https://www.nextgenscience.org/pe/ms-ls1-3-molecules-organisms-structures-and-processes']
+ ],
+ items:[
+  {outcome:1,q:'A learner labels both atria as pumps that send blood out through the great arteries. What correction fits normal circulation?',a:['Atria contain no blood.','Ventricles only collect blood from veins.','Atria receive returning blood; ventricles send it onward to lungs or body.','Both ventricles send blood to the lungs.'],key:2,why:'Atria primarily receive blood; ventricles pump it onward. Review the arrows entering and leaving each chamber.'},
+  {outcome:2,q:'Which section of a model shows correctly ordered flow?',a:['Left atrium → mitral valve → left ventricle → aortic valve → aorta','Left atrium → right ventricle → aorta','Aorta → left ventricle → left atrium','Body → pulmonary artery → left atrium'],key:0,why:'The mitral valve leads into the left ventricle; the aortic valve leads into the aorta. Trace those three boundaries.'},
+  {outcome:3,critical:true,q:'A vessel leaves the right ventricle carrying relatively oxygen-poorer blood toward the lungs. What name fits and why?',a:['Vein, because oxygen is low.','Vein, because it reaches lungs.','Capillary, because it carries blood.','Pulmonary artery, because it carries blood away from the heart.'],key:3,why:'An artery carries blood away from the heart. Compare the opposite direction of pulmonary veins.'},
+  {outcome:4,critical:true,q:'At normal lung gas exchange, which pair of directions is correct?',a:['Oxygen blood to air; carbon dioxide air to blood.','Oxygen air to blood; carbon dioxide blood to air.','Both gases only air to blood.','Neither gas crosses between regions.'],key:1,why:'Oxygen enters blood from air; carbon dioxide leaves blood for air. Draw both labeled arrows.'},
+  {outcome:4,q:'A token is relatively oxygen-richer when it enters a typical body tissue capillary region. What should happen to its label on exit?',a:['Stays richer because no exchange happens.','Becomes completely oxygen-free.','Becomes relatively oxygen-poorer because tissues receive oxygen.','Disappears because cells consume all blood.'],key:2,why:'Oxygen delivery changes the qualitative label but does not consume the token. Distinguish gas exchange from blood movement.'},
+  {outcome:2,q:'Which model fix restores continuity from lungs to systemic circulation?',a:['Connect pulmonary veins to the left atrium, then left ventricle.','Connect pulmonary veins to the right atrium, then right ventricle.','Connect lung capillaries directly to aorta.','Send pulmonary veins backward toward lungs.'],key:0,why:'Blood returns from the lungs to the left atrium and then the left ventricle. Retrace the route before body outflow.'},
+  {outcome:5,q:'What claim can this route model support?',a:['It measures a person’s actual blood pressure.','It diagnoses heart disease.','It certifies clinical duties.','It illustrates how respiratory and circulatory systems connect to transport and exchange gases.'],key:3,why:'The model demonstrates relationships, not measured human physiology. Name one omitted variable, such as pressure or timing.'}
+ ],
+ capstone:'Build an accessible route map with four chambers, lungs, tissues, named pulmonary and systemic vessels, directional arrows and relative oxygen labels. Demonstrate a full cycle with one token; explain two observations supporting the interaction between systems and one model limitation. Score each criterion 0 (incorrect/missing), 1 (partly correct), 2 (complete/correct): R1 four chambers; R2 continuous correct arrows; R3 vessel directions and oxygen labels; R4 gas exchange and honest limitation; R5 evidence-based explanation. Target 8/10 AND R2 and R4 both 2. Revise missing criteria. This is practice feedback, not a credential.'
+});
+export function scoreCirculationPractice(answers){
+ const items=circulationLesson.items;
+ if(!Array.isArray(answers)||answers.length!==items.length||!items.every((item,i)=>Number.isInteger(answers[i])&&answers[i]>=0&&answers[i]<item.a.length))return {valid:false,mastered:false,correct:0};
+ const correct=items.filter((item,i)=>item.key===answers[i]).length;
+ return {valid:true,correct,mastered:correct>=6&&items.every((item,i)=>!item.critical||item.key===answers[i])};
+}
