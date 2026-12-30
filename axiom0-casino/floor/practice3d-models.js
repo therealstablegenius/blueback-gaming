@@ -90,10 +90,17 @@ export function model(o){let g=new THREE.Group(),name=o.model;
  if(o.fault){const mark=box(g,.14,.025,.6,0,.04,-.72,c.red);mark.rotation.y=.47;const a=rod(g,[-.34,.18,-.45],[.32,.18,-.45],.033,c.red);a.material.emissive.setHex(0x8f120d);}
  return g;
 }
-export function environment(room){let g=new THREE.Group(),interior=!['airfield','road','harbor','pool','energy','construction','zoo','city'].includes(room),floor=room==='pool'||room==='harbor'?0x306b83:interior?0x81919b:room==='airfield'||room==='energy'||room==='zoo'?0x68866a:0x53616a;box(g,30,.18,30,0,-.1,0,floor);
+export function environment(room){let g=new THREE.Group(),interior=!['airfield','road','harbor','pool','energy','construction','zoo','city'].includes(room),floor=room==='pool'||room==='harbor'?0x306b83:interior?0x81919b:room==='airfield'||room==='energy'||room==='zoo'?0x68866a:0x53616a;const slab=box(g,30,.18,30,0,room==='pool'?-.81:-.1,0,floor);if(room==='pool')slab.name='pool-bottom';
  if(room==='airfield'||room==='road'||room==='city'){box(g,7,.025,27,0,.01,0,0x3a4855);for(let z=-12;z<13;z+=4)box(g,.14,.03,2,0,.03,z,0xe2e7e4);}
- if(room==='pool'){for(let x of [-10,-5,0,5,10])box(g,.07,.025,26,x,.02,0,0xd4b65a);for(let x of [-14,14])box(g,1.4,.22,29,x,.03,0,c.white);}
+ if(room==='pool'){
+  // A shallow fictional display basin: the original opaque plane hid downstrokes.
+  // Leave navigation and marker height unchanged; only the visual bottom is lowered.
+  for(let x of [-10,-5,0,5,10])box(g,.07,.025,26,x,-.70,0,0xd4b65a).name='pool-lane-strip';
+  for(let x of [-14,14])box(g,1.4,.22,29,x,.03,0,c.white);
+  const water=new THREE.Mesh(new THREE.PlaneGeometry(30,30),new THREE.MeshPhysicalMaterial({color:0x60c4df,roughness:.23,transparent:true,opacity:.22,depthWrite:false,side:THREE.DoubleSide}));
+  water.name='pool-water-surface';water.rotation.x=-Math.PI/2;water.position.y=-.01;g.add(water);
+ }
  if(room==='harbor'){box(g,5,.3,28,13,0,0,c.wood);box(g,27,.3,4,0,0,-13,c.wood);for(let z=-11;z<13;z+=4)cyl(g,.17,.17,.6,10.5,.3,z,c.dark);}
  if(interior){box(g,30,3.6,.22,0,1.8,-15,0x9eb3ba);box(g,.22,3.6,30,-15,1.8,0,0xb4c5ca);for(let x=-12;x<=12;x+=6)box(g,4,.95,.06,x,2.45,-14.87,0x586f7e);if(room==='court'){table(g,5,2);g.children.slice(-5).forEach(a=>a.position.z-=12);}if(room==='salon')for(let x of [-9,0,9]){box(g,2.8,2.1,.09,x,2,-14.8,0xb8dae3);box(g,3,.15,.75,x,1,-14.4,c.wood);}if(room==='medical')for(let x of [-11,11])box(g,2.3,1.9,1.5,x,.95,-10,c.white);if(room==='finance')for(let x of [-9,-3,3,9]){box(g,4,1.6,.09,x,2.15,-14.8,c.dark);for(let i=0;i<5;i++)box(g,.35,.2+i*.16,.06,x-1.6+i*.65,1.5+i*.08,-14.72,c.teal);}}
  if(room==='zoo'||room==='construction')for(let i=-12;i<13;i+=3){box(g,.08,1.6,.08,i,.8,-13,c.dark);box(g,3,.07,.08,i,1.2,-13,c.steel);}
- g.add(new THREE.GridHelper(28,28,0x91adb2,0x8198a2));return g;}
+ const grid=new THREE.GridHelper(28,28,0x91adb2,0x8198a2);if(room==='pool')grid.position.y=-.718;g.add(grid);return g;}
