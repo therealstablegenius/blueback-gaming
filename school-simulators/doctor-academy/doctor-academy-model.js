@@ -72,3 +72,30 @@ export function circulationParts(){
  }
  return [...nodes,...pipes];
 }
+
+// DA-13: dimensionless, discrete display of net transfer directions; not a diffusion solver.
+// Bits 0 and 1 represent the individual O2 and CO2 markers' completed transfers.
+export function gasExchangeSnapshot(mask=0){
+ if(!Number.isInteger(mask)||mask<0||mask>3)throw new RangeError('Invalid gas exchange state');
+ return Object.freeze({mask,oxygen:mask&1?'blood':'air',carbonDioxide:mask&2?'air':'blood',oxygenTokens:1,carbonDioxideTokens:1,complete:mask===3});
+}
+export function gasExchangeMove(mask,gas,destination){
+ const before=gasExchangeSnapshot(mask);
+ const rule=gas==='oxygen'?{bit:1,target:'blood',label:'Oxygen'}:gas==='carbonDioxide'?{bit:2,target:'air',label:'Carbon dioxide'}:null;
+ if(!rule||!['air','blood'].includes(destination))return {state:before,accepted:false,message:'Choose a displayed gas marker and a compartment.'};
+ if(mask&rule.bit)return {state:before,accepted:false,message:rule.label+' already crossed in this model. Restart to repeat.'};
+ if(destination!==rule.target)return {state:before,accepted:false,message:rule.label+' marker stayed in its starting compartment. Inspect the net transfer directions and move it across the barrier.'};
+ return {state:gasExchangeSnapshot(mask|rule.bit),accepted:true,message:rule.label+' moved across the barrier into '+(destination==='air'?'the alveolar air space.':'capillary blood.')};
+}
+export function gasExchangeParts(mask=0){
+ const state=gasExchangeSnapshot(mask);
+ const ellipsoid=(x,y,z,rx,ry,rz,c,label)=>({x,y,z,rx,ry,rz,c,label});
+ const x=where=>where==='air'?-.84:.84;
+ return [
+  ellipsoid(-.84,0,-.26,.74,.89,.37,'#76bcb7','Alveolar air space (cutaway)'),
+  ellipsoid(.84,0,-.26,.74,.89,.37,'#b46675','Pulmonary capillary blood (cutaway)'),
+  ellipsoid(0,0,-.13,.075,.96,.35,'#e9d9ad','Thin exchange barrier (exaggerated)'),
+  ellipsoid(x(state.oxygen),.31,.35,.16,.16,.16,'#ffd56b','Oxygen marker (round)'),
+  ellipsoid(x(state.carbonDioxide),-.31,.35,.23,.12,.12,'#a5baff','Carbon dioxide marker (oval)')
+ ];
+}

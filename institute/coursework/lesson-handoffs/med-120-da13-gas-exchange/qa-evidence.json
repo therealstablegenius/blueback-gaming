@@ -1,0 +1,149 @@
+{
+  "schemaVersion": 1,
+  "version": "0.1.0-reserve",
+  "date": "2026-12-30",
+  "lane": "Doctor Academy (08:00 CST)",
+  "id": "BBU-QA-MED-120-DA13-01-20261230",
+  "lessonId": "BBU-LESSON-MED-120-DA13-01",
+  "courseId": "MED-120",
+  "existingMissionId": "DA-13",
+  "level": "grades 6–8",
+  "courseSource": {
+    "path": "institute/coursework/subjects/medicine.md",
+    "blob": "3def447a0975f44ab620f35f918d3a88194e2d23"
+  },
+  "baseAcademicCommit": "ba32c2660f13c0dc2a735b5db1c94d9cbec7d533",
+  "schoolReleaseCommit": "194eb8022aa24a0db9316f13481be3345e9e14d1",
+  "mainObserved": "fefa5cf867fc1cba7c933ef12eba965977b8c9f6",
+  "status": "held-reserve-only-local-browser-and-independent-source-QA-passed",
+  "catalog": {
+    "newCourses": 0,
+    "newDoctorMissions": 0,
+    "existingMissionRecordsPreserved": 50,
+    "fullyWrittenExpandedLessonsCandidate": 1,
+    "newOriginalSeparateFormativeItems": 6,
+    "actionLabCandidate": 1,
+    "priorDa09ExpandedLessonPreserved": true,
+    "publishedInThisRun": 0,
+    "actualLearnerActivity": "unknown; no records accessed",
+    "courseCompletion": "MED-120 remains a proposed-semester outline with existing practice; its DA-09 and DA-13 supplementary lesson candidates do not complete the semester. The 50 mission records are introductory, not 50 academically validated full lessons."
+  },
+  "academicQuality": {
+    "outcomes": 5,
+    "prerequisiteLevel": true,
+    "estimatedDurationMinutes": 25,
+    "instructionParagraphs": 5,
+    "workedExample": true,
+    "activeLearning": "inspect three structures; transfer each gas marker; reset and reverse order; explain invariant final state",
+    "sourcesReviewed": [
+      {
+        "url": "https://www.nhlbi.nih.gov/health/lungs/respiratory-system",
+        "edition": "NHLBI page updated 2022-03-24",
+        "review": "air sacs, thin walls, adjoining capillaries, normal gas transfer directions"
+      },
+      {
+        "url": "https://openstax.org/books/anatomy-and-physiology-2e/pages/22-4-gas-exchange",
+        "edition": "Anatomy and Physiology 2e, section 22.4",
+        "review": "partial pressure, diffusion, ventilation/perfusion, opposite tissue gradients"
+      },
+      {
+        "url": "https://www.nextgenscience.org/sites/default/files/evidence_statement/black_white/MS-LS1-3%20Evidence%20Statements%20June%202015%20asterisks.pdf",
+        "edition": "NGSS MS-LS1-3 evidence statement June 2015",
+        "review": "partial alignment: interacting subsystems, evidence and reasoning; not endorsement or full standard coverage"
+      }
+    ],
+    "standardsAlignment": "partial NGSS MS-LS1-3 (not endorsement)",
+    "transcript": true,
+    "speech": "local English speech only; no voice and remote-only voice rejected; full transcript fallback; actual audio playback not tested",
+    "formativeMastery": "same attempt >=5/6 AND critical items 3 and 4 correct; incomplete no mastery; session-only, corrective rationales, retry; no summative credential",
+    "capstone": "five criteria scored 0–2; >=8/10 and R2/R4 both 2; self-evaluation, not validated summative performance",
+    "clinicalReview": "not performed; introductory normal physiology, no diagnostic/clinical operation, qualified human review before clinical extension"
+  },
+  "simulation": {
+    "baseline": "DA-13 uses original lung schematic, inspection and one legacy formative check; retained",
+    "candidate": "optional cutaway of alveolar air and capillary blood with exaggerated barrier, round oxygen and oval carbon dioxide tokens; independently operate air/blood transfers, both orderings, blocked wrong/repeat actions; complete/reset; label and text reading; camera controls retained",
+    "assumptions": "dimensionless, discrete finite state, symbolic indicators for net direction only. Real transfer is concurrent. No concentration, amount, timing, measured diffusion, anatomy-scale, saturation, hemodynamics or clinical data. No physical fidelity or physical validation claimed.",
+    "data": "synthetic/session-only new actions and practice; no new storage key, API, personal data or telemetry; existing local legacy checks unchanged"
+  },
+  "evidence": {
+    "baselineNodeTests": "6/6 pass",
+    "candidateNodeTests": "9/9 pass; all 50 stable missions; four valid gas states, both transfer orders; 4,096 scoring vectors, 13 mastery combinations; malformed state/answers rejected; prior DA-09 preserved",
+    "browser": "local actual Chromium with software WebGL, pinned Three.js r170 SHA256 ce1fa418de16a19495a9f72495580e3015d7745c296d3ce0485897f902ddedfb; locally assembled isolated static preview, not full Worker build",
+    "browserPasses": [
+      "PASS: all 50 desktop missions, WebGL draws, part inspection, keyboard camera, separate practice, remediation, persistence, narration controls, no external requests. Audio playback not asserted.",
+      "PASS: DA-09 expanded lesson, 12 directed moves, blocked wrong route, rendered-token frame change, keyboard action, context loss and recovery, original model restored, separate critical-item mastery, unchanged legacy storage and no external requests.",
+      "PASS: DA-13 two action orders, invalid/repeated moves, conserved markers, changed WebGL frame, context recovery with state intact, original lungs restored, separate mastery, no new local keys or external requests.",
+      "PASS: 390px mobile layout, touch camera, inspection, circulation action and separate practice.",
+      "PASS: DA-13 390px touch actions and separate practice without horizontal overflow.",
+      "PASS: text and full one-loop interaction fallback without WebGL.",
+      "PASS: DA-13 complete two-marker action and reset with WebGL denied.",
+      "PASS: DA-13 mock narration rejects no voice and remote-only voice, selects local voice, stops; audible output untested."
+    ],
+    "independentSourceQA": "Separate faculty checked source accuracy, keys/rationales, 144 transition cases, 4,096 scoring combinations, malformed inputs, no Q&A in room, 50 unchanged mission records, local-only speech. Wording clarification heart pumps applied; exact final independent browser review below.",
+    "independentBrowserQA": "Final runtime exact independent Chromium audit exit 0. Actual rendered frame difference, native Space/Enter and keyboard select, wrong/repeated marker blocked, reset focus and completion, both transfer orders, separate practice, critical-item gate and no storage writes, 390x844 touch without horizontal overflow, forced no-WebGL complete action reset, mocked no/remote-only/local English narration, zero page errors and external requests. Final data sha256 0f2d018be8e2974d596fc450a90207b9b7d94b01b54ebc3eb68195f618946720; all other four runtime files unchanged. Independent source QA checked 144 transitions, 9 invalid-state assertions, 4,096 scoring combinations, 11 malformed vectors. Static CSS contrast sampled against WCAG-style thresholds (body 13.45:1, links 11.02:1, control border 4.64:1 vs panel, focus 10.63:1 vs panel); not full WCAG audit.",
+    "notMeasured": [
+      "audible speech",
+      "real physical mobile hardware",
+      "screen reader and complete WCAG 2.1 AA audit",
+      "qualified human clinical review",
+      "full school repository build/Azure integration",
+      "private authenticated Site source or UI",
+      "shared game map runtime, map preservation, performance p50/p95/p99 and device thermal/battery"
+    ],
+    "syntheticDemo": "Legacy browser practice simulated 1/50; independently tested new DA-13 6/6 practice target with legacy 0/50 and zero localStorage writes. These are synthetic tests, not learner records or outcomes.",
+    "reviewedAtLocal": "2026-12-30 08:10 CST",
+    "candidateNodeLogSHA256": "99ee1632a3f12dd988e91fdefbb5dedc398d2c60ac0e0d79b96b3401e3bbbf8c",
+    "candidateBrowserLogSHA256": "8e501ffe256b63bd5ab5b00eafd3b7dd4dc636290abef0c23c4bb4553ed1dfc5"
+  },
+  "release": {
+    "privateSite": "v14 active, custom access rev 1; authorized source checkout failed SSL certificate self-signed in certificate chain; no bypass; no Site write",
+    "schoolWorkflow": "historical isolated school browser passed; full school QA 52068503543 failed at npm run test:azure, integrated build/browser skipped. Worker deploy historical 52068503539 success is not candidate evidence. Academic base diverged from main/Worker. No safe release",
+    "mapFreeze": "no map expansion, acquisition, runtime, geographic data, games, production writes, merge, rollback, deploy, PR or dispatch. Exact reserve branch workflow audit no push trigger; preserve existing map and freeze",
+    "next": "independent later release review with complete school build/Azure, actual audible speech, physical device/screen-reader accessibility; reconfirm school-only path and map preservation, no release without applicable gates",
+    "engineeringEvidence": "docs/engineering/doctor-gas-exchange-vva-20261230.json"
+  },
+  "exactCandidatePins": [
+    {
+      "path": "school-simulators/doctor-academy-browser.mjs",
+      "baselineBlob": "e1ce8697a4facb11275c934c56f582bf12656a4e",
+      "candidateBlob": "099036c0dd6f095b73c71fdad197c300d572a60f",
+      "sha256": "cf0dfaf447394cf74877960ff683674793ace119b91ed1fdaf05282e00903c9c"
+    },
+    {
+      "path": "school-simulators/doctor-academy.test.mjs",
+      "baselineBlob": "cad0332c51240b023de4b55ebae1c266700e8da8",
+      "candidateBlob": "699f7e61383a277a5554ae0ce2f5e2e839d76f6b",
+      "sha256": "62d7be7025bc5be9f1f1b9d9275b997d9477dc1e125b671deeeb7bcd1eb2cb5f"
+    },
+    {
+      "path": "school-simulators/doctor-academy/doctor-academy-data.js",
+      "baselineBlob": "4e3bcf2b0e32c06526da18e1fdc35ddf3128bfe9",
+      "candidateBlob": "fe595b66c47dba9989a120808bffb7654352a1b5",
+      "sha256": "0f2d018be8e2974d596fc450a90207b9b7d94b01b54ebc3eb68195f618946720"
+    },
+    {
+      "path": "school-simulators/doctor-academy/doctor-academy-model.js",
+      "baselineBlob": "4abae2ad7ca7c0fa8aebd1f4fdfff4f4cc66b30b",
+      "candidateBlob": "3f617c5fadd8e945f468c47e04966d29e6ab8553",
+      "sha256": "a8fb2586f1882416b1429a83b5b177736d526252296547b37ef6d40048ce5e4d"
+    },
+    {
+      "path": "school-simulators/doctor-academy/doctor-academy.css",
+      "baselineBlob": "498c0f346f791203237bbb3a714a7ec1a8980ca4",
+      "candidateBlob": "6737b8b0226d132651c68735e9eadcaf980e0642",
+      "sha256": "62f0f6760e6e7bafc6c9e1deda708e69c229e9b1e56f7e6099f081feae9b384d"
+    },
+    {
+      "path": "school-simulators/doctor-academy/doctor-academy.html",
+      "baselineBlob": "6d40822b7752b56fe3295f3e363f38a8525cc1b3",
+      "candidateBlob": "2678e21a36bb75aa703a609f0ecb0cadd49f2aaf",
+      "sha256": "752554c2e3aa6499ce28eec2487f103dd250d6bbecf7340ad14e32d64b615da3"
+    },
+    {
+      "path": "school-simulators/doctor-academy/doctor-academy.js",
+      "baselineBlob": "00aa36890af1f61dcae726a614142a6a696a0bfb",
+      "candidateBlob": "ab77718a8582d93be545f1c527f49805bd69c9eb",
+      "sha256": "e3b5987d189f991fb85386f6f36b068b6aca49f0da5c8eb3c0c66d2e5d302e83"
+    }
+  ]
+}

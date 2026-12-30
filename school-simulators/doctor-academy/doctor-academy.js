@@ -1,9 +1,9 @@
 import * as THREE from './three.module.js';
-import { missions, circulationLesson, scoreCirculationPractice } from './doctor-academy-data.js';
-import { anatomyParts, circulationNodes, circulationEdges, circulationParts, circulationSnapshot, circulationMove } from './doctor-academy-model.js';
+import { missions, circulationLesson, scoreCirculationPractice, gasExchangeLesson, scoreGasExchangePractice } from './doctor-academy-data.js';
+import { anatomyParts, circulationNodes, circulationEdges, circulationParts, circulationSnapshot, circulationMove, gasExchangeSnapshot, gasExchangeMove, gasExchangeParts } from './doctor-academy-model.js';
 const $=id=>document.getElementById(id);
 const key='blueback-doctor-academy-v1';
-let circuitOpen=false,circuitStep=0,circuitToken=null;
+let circuitOpen=false,circuitStep=0,circuitToken=null,gasOpen=false,gasMask=0;
 let passed=new Set(),inspected={},index=0,mode='explore',storage=true;
 try {const saved=JSON.parse(localStorage.getItem(key)||'{}');passed=new Set((Array.isArray(saved.passed)?saved.passed:[]).filter(id=>missions.some(m=>m.id===id)));}catch{storage=false;}
 function save(){if(storage)try{localStorage.setItem(key,JSON.stringify({passed:[...passed]}));}catch{storage=false;}}
@@ -16,7 +16,7 @@ function init(){try{renderer=new THREE.WebGLRenderer({canvas:$('model'),antialia
 function draw(){if(!available||$('room').hidden)return;try{const c=$('model');const w=c.clientWidth,h=c.clientHeight;if(!w||!h)return;renderer.setSize(w,h,false);camera.aspect=w/h;camera.updateProjectionMatrix();camera.position.set(center.x+distance*Math.sin(angle)*Math.cos(elevation),center.y+distance*Math.sin(elevation),center.z+distance*Math.cos(angle)*Math.cos(elevation));camera.lookAt(center);renderer.render(scene,camera);}catch{available=false;$('renderStatus').textContent='3D unavailable. Structure list remains available.';}}
 $('model').addEventListener('webglcontextlost',e=>{e.preventDefault();available=false;$('renderStatus').textContent='3D connection lost. Continue with text or reload to retry.';});
 $('model').addEventListener('webglcontextrestored',()=>{available=true;build();});
-function build(){parts=circuitOpen?circulationParts():anatomyParts(missions[index].type);if(!available)return;
+function build(resetCamera=true){parts=gasOpen?gasExchangeParts(gasMask):circuitOpen?circulationParts():anatomyParts(missions[index].type);if(!available)return;
  for(const o of meshes){group.remove(o);o.material.dispose();}meshes=[];if(circuitToken){group.remove(circuitToken);circuitToken.material.dispose();circuitToken=null;}
  const internal=['Whole body','Nervous','Endocrine'].includes(missions[index].type);
  for(const p of parts){const shell=internal&&['#2c5263','#b9876b'].includes(p.c);const material=new THREE.MeshStandardMaterial({color:p.c,roughness:.66,transparent:shell,opacity:shell?.22:1,depthWrite:!shell});const mesh=new THREE.Mesh(p.arrow?arrowCone:p.line?cylinder:sphere,material);
@@ -24,17 +24,17 @@ function build(){parts=circuitOpen?circulationParts():anatomyParts(missions[inde
  else {mesh.position.set(p.x,p.y,p.z);mesh.scale.set(p.rx,p.ry,p.rz);}
  mesh.userData.label=p.label;meshes.push(mesh);group.add(mesh);}
  if(circuitOpen){circuitToken=new THREE.Mesh(sphere,new THREE.MeshStandardMaterial({color:0xffdf89,emissive:0x5c360c}));circuitToken.scale.setScalar(.14);group.add(circuitToken);updateCircuitToken();}
- const bounds=new THREE.Box3().setFromObject(group);bounds.getCenter(center);const size=bounds.getSize(new THREE.Vector3());distance=Math.max(size.x,size.y,size.z)*1.85;angle=.25;elevation=.1;
+ const bounds=new THREE.Box3().setFromObject(group);bounds.getCenter(center);const size=bounds.getSize(new THREE.Vector3());if(resetCamera){distance=Math.max(size.x,size.y,size.z)*1.85;angle=.25;elevation=.1;}
  $('renderStatus').textContent='Interactive schematic model · select or inspect a structure.';draw();}
 function highlight(label){for(const mesh of meshes)mesh.material.emissive.set(mesh.userData.label===label?0x385f52:0x000000);draw();}
 let speechGeneration=0;
-function stop(){speechGeneration++;if('speechSynthesis' in window)window.speechSynthesis.cancel();$('speech').textContent='';$('circulationSpeech').textContent='';}
-function load(i){stop();circuitOpen=false;circuitStep=0;index=Math.min(missions.length-1,Math.max(0,i));const m=missions[index];$('mission').value=index;$('title').textContent=m.id+' · '+m.title;$('fact').textContent=m.lesson;$('transcript').textContent=m.transcript;$('prev').disabled=index===0;$('next').disabled=index===missions.length-1;build();refreshParts();
- const expanded=m.id==='DA-09';$('circulationLesson').hidden=!expanded;$('circulationControls').hidden=!expanded;$('circulationPractice').hidden=!expanded;resetExtended();syncCircuitControls();
+function stop(){speechGeneration++;if('speechSynthesis' in window)window.speechSynthesis.cancel();$('speech').textContent='';$('circulationSpeech').textContent='';$('gasSpeech').textContent='';}
+function load(i){stop();circuitOpen=false;circuitStep=0;gasOpen=false;gasMask=0;index=Math.min(missions.length-1,Math.max(0,i));const m=missions[index];$('mission').value=index;$('title').textContent=m.id+' · '+m.title;$('fact').textContent=m.lesson;$('transcript').textContent=m.transcript;$('prev').disabled=index===0;$('next').disabled=index===missions.length-1;build();refreshParts();
+ const expanded=m.id==='DA-09';$('circulationLesson').hidden=!expanded;$('circulationControls').hidden=!expanded;$('circulationPractice').hidden=!expanded;resetExtended();syncCircuitControls();const gasExpanded=m.id==='DA-13';$('gasLesson').hidden=!gasExpanded;$('gasControls').hidden=!gasExpanded;$('gasPractice').hidden=!gasExpanded;resetGasPractice();syncGasControls();
  $('question').textContent=m.question;$('feedback').textContent='';$('choices').replaceChildren();
  const answers=[...m.distractors];answers.splice(index%3,0,m.correct);for(const a of answers){const l=document.createElement('label'),r=document.createElement('input');r.type='radio';r.name='answer';r.value=a;l.append(r,document.createTextNode(a));$('choices').append(l);}progress();}
 function refreshParts(){const m=missions[index];const labels=[...new Set(parts.map(p=>p.label).filter(Boolean))];$('part').replaceChildren(...labels.map(s=>option(s,s)));$('parts').replaceChildren(...labels.map(s=>{const li=document.createElement('li');li.textContent=s;return li;}));$('result').textContent='';$('coverage').textContent=(inspected[inspectionKey()]?.size||0)+' of '+labels.length+' labeled structures inspected in this session';$('inspect').disabled=!labels.length;highlight('');}
-function inspectionKey(){return missions[index].id+(circuitOpen?':circulation':'');}
+function inspectionKey(){return missions[index].id+(gasOpen?':gas-exchange':circuitOpen?':circulation':'');}
 function inspect(label){if(!label)return;const m=missions[index];$('part').value=label;highlight(label);(inspected[inspectionKey()]??=new Set()).add(label);$('result').textContent='Inspected: '+label+'. Compare its location with the other labeled structures.';$('coverage').textContent=inspected[inspectionKey()].size+' of '+$('part').options.length+' labeled structures inspected in this session';}
 $('inspect').onclick=() =>inspect($('part').value);$('part').onchange=()=>highlight($('part').value);
 $('mission').onchange=()=>load(Number($('mission').value));$('prev').onclick=()=>load(index-1);$('next').onclick=()=>load(index+1);
@@ -105,5 +105,51 @@ $('circulationScore').onclick=()=>{
  if(!result.valid){$('circulationScoreStatus').textContent='Complete all 7 items before scoring.';circulationLesson.items.forEach((_,i)=>$('circulationItemFeedback'+i).textContent='');return;}
  circulationLesson.items.forEach((item,i)=>$('circulationItemFeedback'+i).textContent=(answers[i]===item.key?'Correct. ':'Review. ')+item.why);
  $('circulationScoreStatus').textContent=result.correct+' of 7 correct. '+(result.mastered?'Practice target met.':'Practice target not yet met; review and retry.')+' Item-by-item explanations are shown below each question.';
+};
+// DA-13 has a distinct action room and separate session-only formative practice.
+function syncGasControls(){
+ $('gasToggle').setAttribute('aria-pressed',String(gasOpen));
+ $('gasToggle').textContent=gasOpen?'Return to original lung model':'Open exchange cutaway';
+ $('gasActions').hidden=!gasOpen;
+ if(!gasOpen)return;
+ const state=gasExchangeSnapshot(gasMask),where=v=>v==='air'?'alveolar air':'capillary blood';
+ $('gasReading').textContent='Oxygen: '+where(state.oxygen)+' · Carbon dioxide: '+where(state.carbonDioxide)+' · Markers: 1 oxygen and 1 carbon dioxide'+(state.complete?' · Both net directions demonstrated.':'');
+ const done=state.complete;
+ $('gasToAir').disabled=done;$('gasToBlood').disabled=done;
+}
+$('gasToggle').onclick=()=>{if(missions[index].id!=='DA-13')return;gasOpen=!gasOpen;gasMask=0;$('gasMarker').value='oxygen';$('gasFeedback').textContent='';build();refreshParts();syncGasControls();};
+function moveGas(destination){
+ if(!gasOpen)return;
+ const result=gasExchangeMove(gasMask,$('gasMarker').value,destination);gasMask=result.state.mask;
+ if(result.accepted){build(false);highlight($('part').value);}
+ $('gasFeedback').textContent=result.message;syncGasControls();
+ if(result.state.complete)$('gasReset').focus();
+}
+$('gasToAir').onclick=()=>moveGas('air');$('gasToBlood').onclick=()=>moveGas('blood');
+$('gasReset').onclick=()=>{if(!gasOpen)return;gasMask=0;$('gasMarker').value='oxygen';build(false);highlight($('part').value);$('gasFeedback').textContent='Both markers returned to their starting compartments.';syncGasControls();};
+$('gasLevel').textContent=gasExchangeLesson.level;
+gasExchangeLesson.outcomes.forEach(x=>appendText($('gasOutcomes'),'li',x));
+gasExchangeLesson.sections.forEach(x=>appendText($('gasInstruction'),'p',x));
+$('gasTranscript').textContent=gasExchangeLesson.transcript;
+gasExchangeLesson.sources.forEach(([label,url])=>{const li=appendText($('gasSources'),'li',''),a=appendText(li,'a',label);a.href=url;a.target='_blank';a.rel='noopener noreferrer';});
+$('gasCapstone').textContent=gasExchangeLesson.capstone;
+$('gasNarrate').onclick=()=>narrateText(gasExchangeLesson.transcript,'gasSpeech',true);
+$('gasStop').onclick=()=>{stop();$('gasSpeech').textContent='Narration stopped.';};
+for(const [i,item] of gasExchangeLesson.items.entries()){
+ const fs=appendText($('gasQuestions'),'fieldset','');
+ appendText(fs,'legend',(i+1)+'. '+item.q);
+ for(const [j,answer] of item.a.entries()){const label=appendText(fs,'label',''),input=document.createElement('input');input.type='radio';input.name='gas-answer-'+i;input.value=String(j);label.append(input,document.createTextNode(answer));}
+ const feedback=appendText(fs,'p','');feedback.id='gasItemFeedback'+i;fs.setAttribute('aria-describedby',feedback.id);
+}
+function resetGasPractice(){
+ $('gasQuestions').querySelectorAll('input').forEach(input=>input.checked=false);
+ gasExchangeLesson.items.forEach((_,i)=>$('gasItemFeedback'+i).textContent='');$('gasScoreStatus').textContent='';
+}
+$('gasScore').onclick=()=>{
+ const answers=gasExchangeLesson.items.map((_,i)=>{const input=$('gasQuestions').querySelector('input[name="gas-answer-'+i+'"]:checked');return input?Number(input.value):null;});
+ const result=scoreGasExchangePractice(answers);
+ if(!result.valid){$('gasScoreStatus').textContent='Complete all 6 items before scoring.';gasExchangeLesson.items.forEach((_,i)=>$('gasItemFeedback'+i).textContent='');return;}
+ gasExchangeLesson.items.forEach((item,i)=>$('gasItemFeedback'+i).textContent=(answers[i]===item.key?'Correct. ':'Review. ')+item.why);
+ $('gasScoreStatus').textContent=result.correct+' of 6 correct. '+(result.mastered?'Practice target met.':'Practice target not yet met; review and retry.')+' Item-by-item explanations follow each question.';
 };
 init();load(0);if('ResizeObserver' in window)new ResizeObserver(draw).observe($('model'));

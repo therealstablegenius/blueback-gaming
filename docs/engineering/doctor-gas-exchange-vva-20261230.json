@@ -1,0 +1,152 @@
+{
+  "schemaVersion": 1,
+  "version": "0.1.0-reserve",
+  "date": "2026-12-30",
+  "simulator": "Doctor Academy DA-13 alveolar exchange cutaway",
+  "facultyLane": "Doctor Academy",
+  "owner": "academic integration / physician educator review pending where relevant",
+  "scope": "One age-appropriate normal physiology supplemental lesson; not a specialist roster rotation, no new map asset.",
+  "rosterCheckpoint": {
+    "rosterBlob": "927ea09da8e57ee3effa2e38229b0258406c94c3",
+    "integrationGuideBlob": "26ffb56c323894461d870da78a8bb2129434a5b9",
+    "workstreams": 27,
+    "latestSpecialistMatrixPR": 670,
+    "head": "084de2e9fb4d8ececc89c66d6cb232401751b96d",
+    "nextEligibleSpecialist": "corrections",
+    "status": "unchanged; independent Doctor Academy lane only"
+  },
+  "academicEvidence": "institute/coursework/lesson-handoffs/med-120-da13-gas-exchange/qa-evidence.json",
+  "verification": {
+    "requirements": [
+      "Original model and 50 mission IDs preserved",
+      "Both symbolic transfer directions; order-independent terminal state",
+      "Invalid/repeated actions fail closed; markers conserved",
+      "Text fallback and keyboard/touch action",
+      "Separate formative practice, valid critical mastery and no new persisted data",
+      "Narration local-only with transcript"
+    ],
+    "baseline": "original DA-13 lungs model and one short practice item; baseline 6 tests passed",
+    "model": "finite deterministic mask 0–3 with two bits (not numerical solver); input enum and dimensionless geometry fixed; no time integration/pseudo rates, reset to mask 0; not biological validation",
+    "numericalPolicy": "bounded integer state; exact transitions conserved one token per gas; no floats for task state. Render transform floats are visual only.",
+    "validation": "Source content checked against NHLBI/OpenStax; exhaustive symbolic state and assessment tests; engineering model not validated against biological measurement.",
+    "uncertainty": "No true geometry, diffusion rate, measurement, medical inference, relative amounts or quantitative accuracy. No convergence, clinical, or physical fidelity claims.",
+    "performance": "No frame-time percentiles, latency or memory budgets measured; browser draws/frame change/context restore only.",
+    "softwareDependency": {
+      "threeJs": "r170 / 0.170.0 (MIT) exact pre-existing locally pinned vendor source",
+      "sha256": "ce1fa418de16a19495a9f72495580e3015d7745c296d3ce0485897f902ddedfb",
+      "newLibraries": 0
+    },
+    "testEvidence": "9/9 Node regressions and eight browser result groups passed on final candidate. Independent final browser audit also passed (separate faculty). See academic evidence for actual limits and exact source pins."
+  },
+  "protocolCoverage": [
+    {
+      "domain": "1 multi-domain physics",
+      "status": "not applicable to this bounded qualitative model",
+      "revisionLicense": "No standard or solver adopted; no revision/license claim",
+      "implementation": "symbolic independent gas transfer, not LBM/SPH/other diffusion solver",
+      "tests": "state and direction, no physical convergence",
+      "next": "if quantitative model proposed, licensed/reference diffusion model and expert review"
+    },
+    {
+      "domain": "2 planetary spatial interchange",
+      "status": "not applicable",
+      "revisionLicense": "none adopted",
+      "implementation": "existing dimensionless Three.js schematic; no maps, geographic assets, interchange claim",
+      "tests": "finite geometry",
+      "next": "asset provenance and scale only if realistic assets authorized"
+    },
+    {
+      "domain": "3 distributed state/time",
+      "status": "not applicable",
+      "revisionLicense": "none adopted",
+      "implementation": "local-only, no network, not DDS/HLA/DIS",
+      "tests": "exact replay/order invariance",
+      "next": "no distributed student data without explicit authorization"
+    },
+    {
+      "domain": "4 synthetic sensors/render",
+      "status": "partial for schematic rendering only",
+      "revisionLicense": "existing Three.js 0.170.0 MIT; no ASAM OSI/ANARI/EMVA/PBRT conformance or specific implementation",
+      "implementation": "WebGL rendered labeled cutaway and token location",
+      "tests": "frame changes and loss/recovery; no sensor calibration",
+      "next": "measure frame-time and context behavior on real devices"
+    },
+    {
+      "domain": "5 autonomous agents",
+      "status": "not applicable",
+      "revisionLicense": "none adopted",
+      "implementation": "no NPCs, LLM, navigation or memory",
+      "tests": "no new network or records",
+      "next": "none in this lab"
+    },
+    {
+      "domain": "6 atmosphere/weather/ocean",
+      "status": "not applicable",
+      "revisionLicense": "none adopted",
+      "implementation": "no environmental feeds/models",
+      "tests": "not applicable",
+      "next": "none in this lab"
+    },
+    {
+      "domain": "7 VV&A",
+      "status": "researched and partial evidence practices; no compliance claim",
+      "revisionLicense": "NASA-STD-7009B dated 2024-03-05, official publicly accessible reference, not incorporated code/license; https://standards.nasa.gov/standard/nasa/nasa-std-7009",
+      "implementation": "requirements, assumptions, source pedigree, limitations, exact code pins, independent local QA; no NASA review/approval",
+      "tests": "see versioned academic evidence",
+      "next": "specific intended-use acceptance gates, later independent release validation; clinical review and validation before clinical/quantitative extension"
+    },
+    {
+      "domain": "8 hypercode/hardware",
+      "status": "partial",
+      "revisionLicense": "no MISRA/POT compliance, no library adoption",
+      "implementation": "bounded discrete integer transitions; existing renderer with disposable materials; no concurrency/fixed-point claim",
+      "tests": "exhaustive masks, local WebGL and context recovery",
+      "next": "desktop/mobile p50/p95/p99 frame and input latency, memory, physical hardware recovery"
+    }
+  ],
+  "releaseGate": "HOLD. No deploy, no map modifications, no production changes. See academic evidence for blockers.",
+  "exactCandidatePins": [
+    {
+      "path": "school-simulators/doctor-academy-browser.mjs",
+      "baselineBlob": "e1ce8697a4facb11275c934c56f582bf12656a4e",
+      "candidateBlob": "099036c0dd6f095b73c71fdad197c300d572a60f",
+      "sha256": "cf0dfaf447394cf74877960ff683674793ace119b91ed1fdaf05282e00903c9c"
+    },
+    {
+      "path": "school-simulators/doctor-academy.test.mjs",
+      "baselineBlob": "cad0332c51240b023de4b55ebae1c266700e8da8",
+      "candidateBlob": "699f7e61383a277a5554ae0ce2f5e2e839d76f6b",
+      "sha256": "62d7be7025bc5be9f1f1b9d9275b997d9477dc1e125b671deeeb7bcd1eb2cb5f"
+    },
+    {
+      "path": "school-simulators/doctor-academy/doctor-academy-data.js",
+      "baselineBlob": "4e3bcf2b0e32c06526da18e1fdc35ddf3128bfe9",
+      "candidateBlob": "fe595b66c47dba9989a120808bffb7654352a1b5",
+      "sha256": "0f2d018be8e2974d596fc450a90207b9b7d94b01b54ebc3eb68195f618946720"
+    },
+    {
+      "path": "school-simulators/doctor-academy/doctor-academy-model.js",
+      "baselineBlob": "4abae2ad7ca7c0fa8aebd1f4fdfff4f4cc66b30b",
+      "candidateBlob": "3f617c5fadd8e945f468c47e04966d29e6ab8553",
+      "sha256": "a8fb2586f1882416b1429a83b5b177736d526252296547b37ef6d40048ce5e4d"
+    },
+    {
+      "path": "school-simulators/doctor-academy/doctor-academy.css",
+      "baselineBlob": "498c0f346f791203237bbb3a714a7ec1a8980ca4",
+      "candidateBlob": "6737b8b0226d132651c68735e9eadcaf980e0642",
+      "sha256": "62f0f6760e6e7bafc6c9e1deda708e69c229e9b1e56f7e6099f081feae9b384d"
+    },
+    {
+      "path": "school-simulators/doctor-academy/doctor-academy.html",
+      "baselineBlob": "6d40822b7752b56fe3295f3e363f38a8525cc1b3",
+      "candidateBlob": "2678e21a36bb75aa703a609f0ecb0cadd49f2aaf",
+      "sha256": "752554c2e3aa6499ce28eec2487f103dd250d6bbecf7340ad14e32d64b615da3"
+    },
+    {
+      "path": "school-simulators/doctor-academy/doctor-academy.js",
+      "baselineBlob": "00aa36890af1f61dcae726a614142a6a696a0bfb",
+      "candidateBlob": "ab77718a8582d93be545f1c527f49805bd69c9eb",
+      "sha256": "e3b5987d189f991fb85386f6f36b068b6aca49f0da5c8eb3c0c66d2e5d302e83"
+    }
+  ]
+}

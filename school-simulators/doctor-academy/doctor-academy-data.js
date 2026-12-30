@@ -693,3 +693,44 @@ export function scoreCirculationPractice(answers){
  const correct=items.filter((item,i)=>item.key===answers[i]).length;
  return {valid:true,correct,mastered:correct>=6&&items.every((item,i)=>!item.critical||item.key===answers[i])};
 }
+
+// Faculty handoff: MED-120, existing DA-13. Extended formative work, not a new course.
+export const gasExchangeLesson=Object.freeze({
+ id:'BBU-LESSON-MED-120-DA13-01',version:'0.1.0-reserve',
+ level:'Grades 6–8 · 25 minutes · prerequisite: cells, lungs, blood and DA-09 circulation concepts',
+ outcomes:[
+  'Locate alveolar air, pulmonary capillary blood and the thin barrier between them.',
+  'Distinguish ventilation, blood flow and diffusion in normal lung function.',
+  'Demonstrate the net directions of oxygen and carbon dioxide transfer at the lungs.',
+  'Track both conserved symbolic markers and explain why their counts are not physiological measurements.',
+  'Explain, using observations, how lungs and circulation work together.'
+ ],
+ sections:[
+  'When we breathe in, air travels through the trachea, bronchi and smaller airways to tiny air sacs called alveoli. A network of capillaries surrounds the alveoli. Air and blood remain in separate spaces. Their thin adjoining walls create a short distance for gas exchange, and many alveoli provide a large surface area. Ventilation moves air into and out of the lungs. Blood flow brings blood to and from the exchange surface.',
+  'Gas exchange is diffusion: gas particles move randomly, with net movement down their own partial-pressure difference. Partial pressure describes the contribution of a particular gas to pressure in a mixture. Under usual healthy resting conditions, oxygen has a higher partial pressure in alveolar air than in arriving pulmonary capillary blood, so net oxygen transfer is into blood. Carbon dioxide has a higher partial pressure in arriving blood than in alveolar air, so net transfer is into air; exhalation carries it out. Neither gas needs a person to push it across the wall.',
+  'The heart sends relatively oxygen-poorer blood to the lungs through pulmonary arteries. After exchange, pulmonary veins return relatively oxygen-richer blood toward the heart, which pumps it to the body. At body tissues, the typical net directions differ: oxygen goes from blood toward cells, and carbon dioxide from tissues toward blood. Blood never becomes air, and oxygen is not transformed into carbon dioxide at the lung barrier.',
+  'Worked example: imagine just one round oxygen marker in the air space and one oval carbon dioxide marker in the blood space. Move oxygen into capillary blood, then move carbon dioxide into alveolar air. Each marker is still present, but its compartment changes. Reverse the order after reset: you get the same final display. In real lungs both net transfers occur concurrently; the two control actions show separate directions, not a real sequence.',
+  'Lab: open the exchange cutaway, inspect the three structure labels, choose a gas marker and operate the compartment transfer controls. Compare the before and after positions and the written reading. Complete both transfers, reset and repeat in the opposite order. Then describe why ventilation alone cannot transport oxygen around the body. The cutaway, marker size, colors, barrier width and coordinates are symbolic, not to scale. The model does not represent molecular counts, ratios, saturation, partial-pressure values, diffusion rates, breaths, symptoms or diagnosis.'
+ ],
+ transcript:'Welcome to the gas exchange lab. In the lungs, tiny air sacs called alveoli sit next to small blood vessels called capillaries. Their thin walls and large combined surface area help gases diffuse. Ventilation moves air; blood flow moves blood. Oxygen and carbon dioxide each diffuse according to their own partial-pressure difference. Under usual conditions, net oxygen movement is from alveolar air into pulmonary capillary blood. Net carbon dioxide movement is from blood into alveolar air, and breathing out removes it. The heart pumps oxygen-richer blood toward body tissues after lung exchange. Inspect the air space, the exchange barrier and the capillary. Choose the round oxygen marker and move it into blood. Choose the oval carbon dioxide marker and move it into air. Both markers remain present. Reset and try the other order. Actual lung gas exchanges occur concurrently, and nobody manually moves gas through the barrier. This model shows directions only, not molecular counts, exchange rate, oxygen saturation or a medical measurement.',
+ sources:[
+  ['NIH/NHLBI · Respiratory system (updated March 24, 2022)','https://www.nhlbi.nih.gov/health/lungs/respiratory-system'],
+  ['OpenStax Anatomy and Physiology 2e · 22.4 Gas Exchange (advanced reading)','https://openstax.org/books/anatomy-and-physiology-2e/pages/22-4-gas-exchange'],
+  ['NGSS MS-LS1-3 · evidence statement (partial alignment, not endorsement)','https://www.nextgenscience.org/sites/default/files/evidence_statement/black_white/MS-LS1-3%20Evidence%20Statements%20June%202015%20asterisks.pdf']
+ ],
+ items:[
+  {outcome:1,q:'A drawing shows an air sac beside a pulmonary capillary. Where should the exchange barrier appear?',a:['Inside the trachea only.','Between alveolar air and capillary blood.','In a tooth.','At the outer skin.'],key:1,why:'The air and blood spaces remain separate; gases diffuse across their thin adjoining walls.'},
+  {outcome:2,q:'Which description separates three processes correctly?',a:['Ventilation moves blood; diffusion moves air through the trachea.','Blood flow happens only inside air sacs.','Ventilation, blood flow and diffusion are names for the same process.','Ventilation moves air, circulation moves blood, and diffusion transfers gases across the barrier.'],key:3,why:'Review the three processes. The movement of air and blood supports gas exchange but is not itself diffusion.'},
+  {outcome:3,critical:true,q:'At typical lung exchange, what are the two net transfer directions?',a:['Oxygen air to blood; carbon dioxide blood to air.','Oxygen blood to air; carbon dioxide air to blood.','Both gases blood to air.','Both gases air to blood.'],key:0,why:'Compare the two compartment labels and trace each gas independently; the net directions are opposite.'},
+  {outcome:4,critical:true,q:'After both marker transfers, what can you conclude about the model?',a:['The amount of oxygen in a real person is exactly one molecule.','Oxygen changed into carbon dioxide.','Each of the two symbolic markers remains; its changed location illustrates direction only.','All gas exchange stops permanently.'],key:2,why:'The model conserves its symbolic markers, not the actual amounts of gases in a person. Reset and repeat in the opposite order.'},
+  {outcome:2,q:'Why can thin adjoining walls and many air sacs support gas exchange?',a:['They let blood and air mix into one liquid.','They create short diffusion distances and a large exchange surface.','They stop blood from flowing.','They remove the need for diffusion.'],key:1,why:'Thin walls reduce distance across the barrier; many alveoli increase total surface area. These features support diffusion.'},
+  {outcome:5,q:'A model shows oxygen reaching lung capillary blood but not body tissues. What connection is missing?',a:['Teeth sending oxygen directly to muscles.','Air sacs transporting blood into the airway.','A second lung outside the body.','Blood returning toward the heart and circulating to the body.'],key:3,why:'The respiratory system supplies oxygen to blood, and the circulatory system transports it toward tissues. Trace the linked route.'}
+ ],
+ capstone:'Draw or describe an alveolus, adjoining capillary and barrier; label both net gas arrows. Use observations from the two transfer orders as evidence. Explain how ventilation and circulation keep exchange connected to body tissues and identify one model limitation. Score each criterion 0 missing/incorrect, 1 partial, 2 complete/correct: R1 three structures; R2 both net directions; R3 distinct ventilation, blood flow and diffusion; R4 same endpoint in both orders and explicit real concurrency/model limitation; R5 sourced explanation of linked systems. Target at least 8/10 and full credit on R2 and R4; revise any missing criterion. Self-study practice, not a medical qualification.'
+});
+export function scoreGasExchangePractice(answers){
+ const items=gasExchangeLesson.items;
+ if(!Array.isArray(answers)||answers.length!==items.length||!items.every((item,i)=>Number.isInteger(answers[i])&&answers[i]>=0&&answers[i]<item.a.length))return {valid:false,correct:0,mastered:false};
+ const correct=items.filter((item,i)=>item.key===answers[i]).length;
+ return {valid:true,correct,mastered:correct>=5&&items.every((item,i)=>!item.critical||item.key===answers[i])};
+}

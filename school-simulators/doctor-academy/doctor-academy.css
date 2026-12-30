@@ -7,3 +7,10 @@
 #circulationQuestions input{flex:none}
 #circulationQuestions fieldset{min-width:0}
 #circulationQuestions legend{overflow-wrap:anywhere}
+
+/* DA-13 cutaway actions and separate formative practice. */
+#gasControls{margin-top:1rem;padding-top:1rem;border-top:1px solid #6496a7}
+#gasQuestions label{display:flex;align-items:center;gap:12px;min-height:44px;padding:8px;cursor:pointer}
+#gasQuestions input{flex:none}
+#gasQuestions fieldset{min-width:0}
+#gasQuestions legend{overflow-wrap:anywhere}

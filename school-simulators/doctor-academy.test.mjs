@@ -47,3 +47,50 @@ test('7-question formative mastery is fail-closed and critical items required in
  assert.equal(passed,16);
  for(const answers of [[],null,[...keys,1],keys.map((x,i)=>i===2?null:x),keys.map((x,i)=>i===2?4:x),Array(7),keys.map((x,i)=>i===2?'3':x)])assert.deepEqual(scoreCirculationPractice(answers),{valid:false,mastered:false,correct:0});
 });
+
+import {gasExchangeSnapshot,gasExchangeMove,gasExchangeParts} from './doctor-academy/doctor-academy-model.js';
+import {gasExchangeLesson,scoreGasExchangePractice} from './doctor-academy/doctor-academy-data.js';
+test('DA-13 transfer has four reachable states, order independence, fail-closed moves and marker conservation',()=>{
+ const states=[['air','blood'],['blood','blood'],['air','air'],['blood','air']];
+ for(let mask=0;mask<4;mask++){
+  const snap=gasExchangeSnapshot(mask);
+  assert.deepEqual([snap.oxygen,snap.carbonDioxide],states[mask]);
+  assert.equal(snap.complete,mask===3);
+  for(const gas of ['oxygen','carbonDioxide','other',null])for(const destination of ['air','blood','other',undefined]){
+   const bit=gas==='oxygen'?1:gas==='carbonDioxide'?2:0;
+   const expected=bit>0&&!(mask&bit)&&destination===(bit===1?'blood':'air');
+   const r=gasExchangeMove(mask,gas,destination);
+   assert.equal(r.accepted,expected);assert.equal(r.state.mask,expected?mask|bit:mask);
+   assert.equal(r.state.oxygenTokens,1);assert.equal(r.state.carbonDioxideTokens,1);
+  }
+ }
+ for(const [first,second] of [[['oxygen','blood'],['carbonDioxide','air']],[['carbonDioxide','air'],['oxygen','blood']]]){
+  assert.deepEqual(gasExchangeMove(gasExchangeMove(0,...first).state.mask,...second).state,gasExchangeSnapshot(3));
+ }
+ for(const bad of [-1,4,1.5,Infinity,NaN,'1',null])assert.throws(()=>gasExchangeSnapshot(bad),RangeError);
+});
+test('DA-13 cutaway geometry is finite, labels stable, two shapes and fixed anatomy preserved',()=>{
+ const start=gasExchangeParts(),labels=start.map(p=>p.label);
+ assert.equal(labels.length,5);assert.equal(new Set(labels).size,5);
+ for(let mask=0;mask<4;mask++){
+  const parts=gasExchangeParts(mask);
+  assert.deepEqual(parts.map(x=>x.label),labels);assert.deepEqual(parts.slice(0,3),start.slice(0,3));
+  assert.equal(Math.sign(parts[3].x),mask&1?1:-1);
+  assert.equal(Math.sign(parts[4].x),mask&2?-1:1);
+  assert.equal(parts[3].rx,parts[3].ry);assert(parts[4].rx>parts[4].ry);
+  for(const p of parts){assert([p.x,p.y,p.z].every(Number.isFinite));assert([p.rx,p.ry,p.rz].every(x=>Number.isFinite(x)&&x>0));}
+ }
+ assert.equal(missions[12].id,'DA-13');assert.equal(missions[12].type,'Lungs');assert(anatomyParts('Lungs').some(p=>p.label==='Trachea'));
+});
+test('DA-13 six-item formative mastery gates both critical answers in same valid attempt',()=>{
+ const keys=[1,3,0,2,1,3];assert.deepEqual(gasExchangeLesson.items.map(x=>x.key),keys);
+ assert.equal(gasExchangeLesson.id,'BBU-LESSON-MED-120-DA13-01');assert.equal(gasExchangeLesson.outcomes.length,5);
+ assert.equal(gasExchangeLesson.sources.length,3);
+ let master=0;
+ for(let code=0;code<4**6;code++){
+  const a=keys.map((_,i)=>Math.floor(code/4**i)%4),correct=a.filter((v,i)=>v===keys[i]).length,mastered=correct>=5&&a[2]===keys[2]&&a[3]===keys[3];
+  assert.deepEqual(scoreGasExchangePractice(a),{valid:true,correct,mastered});master+=Number(mastered);
+ }
+ assert.equal(master,13);
+ for(const a of [null,[],Array(6),[...keys,0],keys.map((v,i)=>i===2?null:v),keys.map((v,i)=>i===2?'0':v),keys.map((v,i)=>i===2?4:v)])assert.deepEqual(scoreGasExchangePractice(a),{valid:false,correct:0,mastered:false});
+});
