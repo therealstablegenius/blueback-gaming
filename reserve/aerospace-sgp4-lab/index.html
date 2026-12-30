@@ -1,0 +1,18 @@
+<!doctype html>
+<html lang="en">
+<head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<link rel="icon" href="data:,"><title>Blueback | Orbital Mechanics Sandbox</title><link rel="stylesheet" href="./lab.css"></head>
+<body><main>
+<header><p>Blueback Aerospace · isolated education lab</p><h1>Orbital Mechanics Sandbox</h1><p>Two fictional classroom trajectories. Compare a two-body model with the SGP4 model. No actual satellites, real tracking, or geographic data.</p></header>
+<section aria-label="Controls">
+<label for="preset">Fictional vehicle</label>
+<select id="preset"><option value="low">Low orbit</option><option value="high">High orbit</option></select>
+<div class="buttons" role="group" aria-label="Orbital model"><button id="analytic" aria-pressed="true">Two-body</button><button id="sgp4" aria-pressed="false">SGP4</button></div>
+<label for="elapsed">Elapsed simulated time</label><input type="range" id="elapsed" min="0" max="360" step="1" value="0">
+<div class="buttons"><button id="previous">−10 min</button><button id="next">+10 min</button><button id="reset">Reset</button></div>
+</section>
+<figure><canvas id="plot" width="900" height="480" aria-label="Orthographic schematic of the fictional orbit around a featureless reference sphere; numeric state below."></canvas><figcaption>Fixed inertial projection, not a geographic scene. The sphere is a size reference.</figcaption></figure>
+<dl><div><dt>Elapsed</dt><dd id="time">—</dd></div><div><dt>Distance from center</dt><dd id="radius">—</dd></div><div><dt>Model difference</dt><dd id="delta">—</dd></div><div><dt>SGP4 inertial speed</dt><dd id="speed">—</dd></div></dl>
+<p id="status" role="status">Loading local math…</p>
+</main><script type="module" src="./lab.js"></script>
+</body></html>

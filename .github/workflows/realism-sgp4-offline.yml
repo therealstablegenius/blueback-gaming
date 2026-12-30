@@ -1,0 +1,33 @@
+name: Reserve civilian orbital lab evidence
+on:
+  push:
+    branches: ['realism/aerospace-sgp4-offline-20261230-0247']
+permissions:
+  contents: read
+jobs:
+  isolated-math-and-browser:
+    runs-on: ubuntu-latest
+    timeout-minutes: 12
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          sparse-checkout: |
+            reserve/aerospace-sgp4-lab
+          persist-credentials: false
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '24'
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: node --test reserve/aerospace-sgp4-lab/test/orbit.test.mjs
+      - run: python -m pip install playwright==1.57.0
+      - run: python -m playwright install --with-deps chromium
+      - run: |
+          mkdir -p /tmp/sgp4-evidence
+          node reserve/aerospace-sgp4-lab/test/benchmark.mjs > /tmp/sgp4-evidence/native-metrics.json
+          python reserve/aerospace-sgp4-lab/test/browser.py /tmp/sgp4-evidence
+      - uses: actions/upload-artifact@v4
+        with:
+          name: sgp4-local-only-evidence
+          path: /tmp/sgp4-evidence/
