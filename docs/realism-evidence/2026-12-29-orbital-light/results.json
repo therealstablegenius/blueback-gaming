@@ -1,0 +1,89 @@
+{
+  "checks": 24183,
+  "groups": [
+    "exact clear, total, annular and equal-radius contact limits",
+    "12,012 finite bounded monotone values across radius ratios",
+    "independent area quadrature for 60 intersecting-disc cases",
+    "stable near tangency, clear ordering, scales and rigid rotations",
+    "invalid unit/domain or ambiguous geometry rejects"
+  ],
+  "mutants": [
+    [
+      "never eclipse",
+      true,
+      "Error: expected 1 close to 0 ± 1e-10"
+    ],
+    [
+      "reversed fraction",
+      true,
+      "Error: expected 0.39100221895577075 close to 0.6089977810442294 ± 1e-10"
+    ],
+    [
+      "rear blocks",
+      true,
+      "Error: expected 0 close to 1 ± 1e-10"
+    ],
+    [
+      "wrong angular separation",
+      true,
+      "Error: expected 1 close to 0 ± 1e-10"
+    ],
+    [
+      "omit metric ordering",
+      true,
+      "Error: expected exception"
+    ],
+    [
+      "disable stability fallback",
+      true,
+      "Error: expected 0.14241037026963277 close to 0 ± 0.0001"
+    ]
+  ],
+  "fictionalSamples": [
+    [
+      0,
+      {
+        "fraction": 0,
+        "luminousRadius": 0.004600016222821141,
+        "blockerRadius": 0.1001674211615598,
+        "separation": 0
+      }
+    ],
+    [
+      5.5,
+      {
+        "fraction": 0.017034196239672172,
+        "luminousRadius": 0.004600016222821141,
+        "blockerRadius": 0.1001674211615598,
+        "separation": 0.09599310885968812
+      }
+    ],
+    [
+      5.739,
+      {
+        "fraction": 0.5044611941194346,
+        "luminousRadius": 0.004600016222821141,
+        "blockerRadius": 0.1001674211615598,
+        "separation": 0.10016444577195457
+      }
+    ],
+    [
+      6,
+      {
+        "fraction": 0.999381511353735,
+        "luminousRadius": 0.004600016222821141,
+        "blockerRadius": 0.1001674211615598,
+        "separation": 0.10471975511965977
+      }
+    ],
+    [
+      10,
+      {
+        "fraction": 1,
+        "luminousRadius": 0.004600016222821141,
+        "blockerRadius": 0.1001674211615598,
+        "separation": 0.17453292519943295
+      }
+    ]
+  ]
+}
