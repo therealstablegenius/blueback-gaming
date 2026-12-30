@@ -2,6 +2,7 @@ import { studyPass, publicSite } from './bu-study-pass.js';
 import { studyView } from './bu-study-view.js';
 // Public formative definitions are included by buildCampus in the existing asset.
 const algebraCourse='XCR-201';
+const careerCourse='CORE-140',careerRoute='resources/CORE-140/spreadsheet';
 
 const passes = studyPass(catalog.directory);
 const studyLink = (id, saved = passes.read().pass?.courses) => saved?.[id]
@@ -109,6 +110,7 @@ async function lesson(c,n){
     (required.length?'<p>Prerequisites · '+required.map(id=>'<a href="#course/'+id+'">'+id+(me?.completed.includes(id)?' ✓':'')+'</a>').join(' · ')+'</p>':'')+
     '<p>'+esc(c.preview)+'</p><p>'+(isProject?'Three reviewed milestones':'Nine weekly assessments and one five-question test')+' · 80% on every step. '+(c.credit?'Extra credit never replaces a required pass.':'')+'</p>'+
     labs.filter(x=>x[2]===c.id).map(([label,url])=>'<a class="btn alt" href="'+url+'" target="_blank" rel="noopener">'+esc(label)+' ↗</a> ').join('')+
+    (c.id===careerCourse?link(careerRoute,'Spreadsheet work sample')+' ':'')+
     (!isProject?link('practice/'+c.id,'Practice test')+' ':'')+(!me?(!isProject?studyLink(c.id)+' ':'')+link('signin','Sign in for graded work'):!open?'Locked · Complete your prerequisites or contact advising.':'')+
     (data?'<p>'+ (admin()?'Staff sandbox · No credit recorded':passed?'All required assessments passed':(data.week-1)+' passed · Next requirement is '+esc(data.checks[data.week-1]?.label))+'</p>':'')+
     (diagnostic?link('diagnostic/'+c.id,'Request placement for applied experience'):'')+
@@ -139,8 +141,9 @@ function practiceCenter(id){
     };
     $('practice-search').oninput=draw;box.querySelector('[name=practice-track]').onchange=draw;draw();return;
   }
+  const careerExtension=id===careerCourse?'<section><h2>Applied career practice</h2><p>Build and audit a fictional stockroom sheet before taking these five starter checks.</p>'+link(careerRoute,'Open spreadsheet work sample')+'</section>':'';
   const deep=id===algebraCourse?'<section aria-label="Extended algebra practice"><h2>Deep practice · diagnose, solve and verify</h2><p>Two optional six-item forms with a separate applied capstone. No score or course credit is recorded.</p><div class="row">'+link('practice/'+id+'/deep-a','Start Form A')+link('practice/'+id+'/deep-b','Start Form B')+'</div></section>':'';
-  view('<a href="#practice">← All practice tests</a> '+(passes.read().pass?.courses[id]?link('study/'+id,'Return to class'):'')+header(c.id+' · ungraded public practice',c.title)+'<section class="focus"><p>'+esc(c.preview)+'</p><p>Answer all five questions. Choose a confidence level before checking your score. This is practice only; it never affects your course grade.</p></section>'+deep+
+  view('<a href="#practice">← All practice tests</a> '+(passes.read().pass?.courses[id]?link('study/'+id,'Return to class'):'')+header(c.id+' · ungraded public practice',c.title)+'<section class="focus"><p>'+esc(c.preview)+'</p><p>Answer all five questions. Choose a confidence level before checking your score. This is practice only; it never affects your course grade.</p></section>'+deep+careerExtension+
     form('public-practice',qs.map((q,i)=>'<fieldset><legend>'+ (i+1)+'. '+esc(q.q)+'</legend>'+q.choices.map((choice,j)=>'<label><input required type="radio" name="q'+i+'" value="'+j+'"> '+esc(choice)+'</label>').join('')+action('speak','Read aloud')+'</fieldset>').join('')+
       select('confidence','How many answers do you expect to get right?',[['','Choose a prediction'],...Array.from({length:6},(_,i)=>[String(i),i+' of 5'])],'').replace('<select','<select required'),'Check practice answers',c.id));
 }
@@ -696,8 +699,89 @@ function services(data){
     (!me?link('signin','Sign in for private support'):admin()?'':form('support',select('topic','Request type',topics.map(t=>[t,t]))+area('What help do you need? Omit private records and medical details.'),'Send to faculty'))+
     data.map(t=>'<section><h3>'+esc(t.topic)+' · '+esc(t.alias||date(t.at))+'</h3><p>'+esc(t.body)+'</p><p>'+esc(t.response||'Waiting for a reply')+'</p>'+(admin()?form('admin/respond',area('Reply',1600,'response'),'Send response',t.id):'')+'</section>').join(''));
 }
+// CORE-140 applied learning, outside all simulator rooms and Azure grading.
+let careerWork=newSpreadsheetWork(),careerSpeechGeneration=0;
+const careerAudio=()=>'<div class="row">'+action('career-speak','Read this section')+action('career-stop','Stop narration')+'<span data-career-audio role="status" aria-live="polite"></span></div>';
+const careerTable=(rows,caption)=>'<table><caption>'+esc(caption)+'</caption><thead><tr><th scope="col">Item ID</th><th scope="col">Item</th><th scope="col">Count (units)</th></tr></thead><tbody>'+rows.map(r=>'<tr><th scope="row">'+esc(r.id)+'</th><td>'+esc(r.item)+'</td><td>'+esc(r.count)+'</td></tr>').join('')+'</tbody></table>';
+const careerNum=(name,label)=>field(name,label,'number','min="0" max="999" step="1" inputmode="numeric"');
+const careerReadInt=v=>typeof v==='string'&&/^[0-9]{1,3}$/.test(v)?Number(v):NaN;
+function careerPage(){
+ careerWork=newSpreadsheetWork();careerSpeechGeneration++;window.speechSynthesis?.cancel();
+ const l=careerSpreadsheet;
+ view(link('resources','Career center')+' '+link('course/'+careerCourse,'CORE-140 course')+header(careerCourse+' · open applied lesson',l.title)+
+ '<section class="focus"><p>'+esc(l.level)+'</p><p><b>Prerequisites:</b> '+esc(l.prerequisites)+'</p><h2>Learning outcomes</h2><ol>'+l.outcomes.map(o=>'<li>'+esc(o)+'</li>').join('')+'</ol><p>Use the built-in fictional table or paper. No account, personal information, external spreadsheet or official grade is required. All inputs reset when you leave or refresh.</p></section>'+
+ l.sections.map(section=>'<section><h2>'+esc(section.title)+'</h2><div data-career-transcript><p>'+esc(section.body)+'</p></div>'+careerAudio()+'</section>').join('')+
+ '<section><h2>Hands-on workbench</h2><p>Source version <b>Stock-v1</b> (read only)</p>'+careerTable(l.original,'Original fictional stockroom records')+
+ '<p>'+esc(l.recount.source)+'</p><div id="career-workbench"></div><p id="career-work-status" role="status" aria-live="polite" tabindex="-1"></p>'+action('career-reset','Reset work sample')+'</section>'+
+ '<section><h2>Separate formative check</h2><p>Try after the hands-on task. Target: 4 of 5 plus both critical checks. This is ungraded practice; errors receive a repair suggestion and you can retry without limit.</p><div id="career-check"></div></section>'+
+ '<section><h2>Applied capstone & interview rehearsal</h2><p>'+esc(l.capstone.prompt)+'</p><details><summary>Compare a sample response after you try</summary><p>'+esc(l.capstone.sample)+'</p></details><p>Rate your own fictional work: 0 = missing or incorrect; 1 = partial; 2 = correct and reproducible. Target: 8/10 and criteria 2 and 4 both at 2. Keep any notes offline.</p>'+form('career-rubric',l.capstone.criteria.map((c,i)=>select('cr'+i,(i+1)+'. '+esc(c),[['','Choose rating'],['0','0 · Missing or incorrect'],['1','1 · Partial'],['2','2 · Complete and correct']],'').replace('<select','<select required')).join(''),'Check capstone rubric')+'<p id="career-rubric-status" role="status" aria-live="polite"></p></section>'+
+ '<section><h2>Source notes and career connections</h2><ul>'+l.sources.map(([label,url])=>'<li><a href="'+esc(url)+'" target="_blank" rel="noopener noreferrer">'+esc(label)+'</a></li>').join('')+'</ul><p>Occupational examples are information, not certification, hiring guarantees or a substitute for an employer’s requirements. The work sample uses no actual inventory or employer records.</p>'+link('practice/'+careerCourse,'Return to CORE-140 starter practice')+'</section>');
+ careerDraw();careerCheckDraw();
+}
+function careerDraw(){
+ const container=$('career-workbench'),s=careerWork;if(!container)return;
+ let html='<h3>Working copy · '+(s.stage==='original'?'not created':'Stock-v2')+'</h3>';
+ if(s.rows)html+=careerTable(s.rows,'Working copy records');
+ if(s.stage==='original')html+=action('career-copy','Create working copy');
+ if(['copy','corrected','sorted'].includes(s.stage))html+='<div class="row">'+action('career-sort','Sort complete rows: low to high','ascending')+action('career-sort','Sort complete rows: high to low','descending')+'</div>';
+ if(s.stage==='copy')html+='<p>Before editing, predict the new total. '+(s.prediction===null?'':'Your prediction: '+s.prediction+'.')+'</p>'+
+ form('career-work',careerNum('prediction','Predicted revised total (units)'),'Record prediction','CORE-140:predict')+
+ form('career-work',select('item','Record ID to correct',[['','Select item'],...careerSpreadsheet.original.map(r=>[r.id,r.id+' · '+r.item])],'').replace('<select','<select required')+careerNum('count','Recount value (units)'),'Apply correction to copy','CORE-140:correct');
+ if(s.stage==='corrected')html+='<p>Now sort complete corrected records. Verify the ID and label move along with the count.</p>';
+ if(s.stage==='sorted')html+=form('career-work',careerNum('total','Corrected total (units)')+careerNum('average','Corrected average (units per item row)'),'Verify handoff','CORE-140:verify');
+ if(s.stage==='verified')html+='<h3>Verified fictional work sample</h3><p>'+esc(spreadsheetHandoff(s))+'</p><p>Prediction '+s.prediction+'; observed 44. Explain the difference and why sorting counts alone could hide a record error.</p>';
+ container.innerHTML=html;
+}
+function careerChange(type,value){
+ const result=spreadsheetAction(careerWork,type,value);careerWork=result.state;
+ if(result.ok){careerDraw();const next=$('career-workbench').querySelector(type==='copy'?'input[name=prediction]':type==='predict'?'select[name=item]':type==='correct'?'button[data-act=career-sort]':type==='sort'&&careerWork.stage==='sorted'?'input[name=total]':'button[data-act=career-sort]');if(next)next.focus({preventScroll:true});}
+ $('career-work-status').textContent=result.message;
+ if(result.ok&&careerWork.stage==='verified')$('career-work-status').focus({preventScroll:true});
+}
+function careerSubmit(sub,data){
+ if(sub==='predict')return careerChange('predict',careerReadInt(data.prediction));
+ if(sub==='correct')return careerChange('correct',{id:data.item,count:careerReadInt(data.count)});
+ if(sub==='verify')return careerChange('verify',{total:careerReadInt(data.total),average:careerReadInt(data.average)});
+}
+function careerClick(act,value,button){
+ if(act==='career-copy')return careerChange('copy');
+ if(act==='career-sort')return careerChange('sort',value);
+ if(act==='career-reset'){careerWork=newSpreadsheetWork();careerDraw();$('career-workbench').querySelector('button').focus({preventScroll:true});$('career-work-status').textContent='Work sample reset. Original unchanged.';return;}
+ if(act==='career-retry')return careerCheckDraw(true);
+ if(!['career-speak','career-stop'].includes(act))return;
+ const section=button.closest('section'),status=section?.querySelector('[data-career-audio]'),speech=window.speechSynthesis;
+ if(!status)return;
+ if(!speech||!window.SpeechSynthesisUtterance){status.textContent='Speech unavailable. The full transcript is above.';return;}
+ const generation=++careerSpeechGeneration;speech.cancel();box.querySelectorAll('[data-career-audio]').forEach(el=>el.textContent='');
+ if(act==='career-stop'){status.textContent='Narration stopped.';return;}
+ const voice=speech.getVoices().find(v=>v.localService&&/^en(?:$|[-_])/i.test(v.lang));
+ if(!voice){status.textContent='No local English voice available. The full transcript is above.';return;}
+ const utterance=new SpeechSynthesisUtterance(section.querySelector('[data-career-transcript]').innerText);utterance.voice=voice;utterance.lang=voice.lang;
+ status.textContent='Narration requested. Use Stop narration to stop.';
+ utterance.onend=()=>{if(generation===careerSpeechGeneration)status.textContent='Narration finished.';};
+ utterance.onerror=()=>{if(generation===careerSpeechGeneration)status.textContent='Narration unavailable. The full transcript is above.';};
+ speech.speak(utterance);
+}
+function careerCheckDraw(focus=false){
+ const el=$('career-check');if(!el)return;
+ el.innerHTML=form('career-check',careerSpreadsheet.questions.map((q,i)=>'<fieldset><legend>'+(i+1)+'. '+esc(q.q)+(q.critical?' (critical check)':'')+'</legend>'+q.choices.map((c,j)=>'<label><input required type="radio" name="cq'+i+'" value="'+j+'"> '+esc(c)+'</label>').join('')+'</fieldset>').join(''),'Check answers')+'<p id="career-check-status" role="status"></p>';
+ if(focus)el.querySelector('input').focus({preventScroll:true});
+}
+function careerCheck(data){
+ const answers=careerSpreadsheet.questions.map((q,i)=>typeof data['cq'+i]==='string'&&/^[0-3]$/.test(data['cq'+i])?Number(data['cq'+i]):null);
+ const result=scoreCareerCheck(answers);if(!result){$('career-check-status').textContent='Answer all five items before checking.';return;}
+ $('career-check').innerHTML='<h3 tabindex="-1" id="career-check-result">'+result.correct+' of 5 correct</h3><p role="status">'+(result.mastered?'Practice target met.':'Practice target not met; review feedback, including both critical checks.')+'</p>'+
+ result.review.map((x,i)=>'<p><b>'+(i+1)+'. '+(x.correct?'Correct':'Review')+'</b> '+esc(x.item.q)+'<br>Your answer: '+esc(x.chosen)+'<br>Correct answer: '+esc(x.item.choices[x.item.a])+'<br>'+esc(x.item.why)+'</p>').join('')+action('career-retry','Retry formative check');
+ $('career-check-result').focus({preventScroll:true});
+}
+function careerRubric(data){
+ const ratings=Array.from({length:5},(_,i)=>typeof data['cr'+i]==='string'&&/^[0-2]$/.test(data['cr'+i])?Number(data['cr'+i]):null);
+ const result=scoreCareerRubric(ratings);$('career-rubric-status').textContent=result?result.total+' of 10. '+(result.target?'Self-check target met.':'Revise; criteria 2 and 4 must both be complete.'):'Choose all five ratings.';
+}
+
 function resources(){
   view(header('From the Third District to your neighborhood','Career & learning center')+
+    '<section><h2>Spreadsheet work sample · CORE-140</h2><p>Create a working copy, correct a fictional stockroom count, sort records and check a handoff.</p>'+link(careerRoute,'Open spreadsheet work sample')+'</section>'+
     '<section class="focus"><h2>Make your project useful locally</h2><p>Pick a transit stop, library or training center on a public map. Compare two routes to an evening class by time and cost. Recommend one change that helps people who work late. Include a source, a limitation and a one-page sample for an interview. Keep home addresses out of your work.</p></section><div class="grid">'+[
       ['Kansas City districts','Map the area you hope to serve.','https://www.kcmo.gov/city-hall/kcmo-council-districts-map'],
       ['Kansas City Job Center','Explore the Full Employment Council on Paseo.','https://jobs.mo.gov/job-centers/kansas-city-full-employment-council-paseo'],
@@ -794,9 +878,10 @@ async function session(){
   me=info?await api('me').catch(()=>null):null;
 }
 async function render(){
-  clearInterval(timer);window.speechSynthesis?.cancel();
+  clearInterval(timer);careerSpeechGeneration++;window.speechSynthesis?.cancel();
   const n=++turn;
   let [page,id,sub]=(location.hash.slice(1)||'directory').split('/');
+  if(page!=='resources'||id!==careerCourse||sub!=='spreadsheet')careerWork=newSpreadsheetWork();
   if(['test','diagnostic','groups','records','admin'].includes(page)&&!me)page='signin';
   const items=[['directory','Courses'],['study','My Courses'],['practice','Practice tests'],['labs','Simulation labs'],['goals','Capstones'],['records','Gradebook'],['calendar','Calendar'],['groups','Groups & chat'],['tv','Blueback TV'],['resources','Career center'],['support','Support']];
   if(admin())items.push(['admin','Admin desk']);
@@ -825,7 +910,7 @@ async function render(){
     else if(page==='support'){const d=me?await api('support'):[];if(n===turn)services(d)}
     else if(page==='calendar')await calendar(n);
     else if(page==='tv')television();
-    else if(page==='resources')resources();
+    else if(page==='resources'){if(id===careerCourse&&sub==='spreadsheet')careerPage();else resources();}
     else if(page==='labs')simulations(id);
     else if(page==='goals')goals();
     else if(page==='signin'&&!me)signin();
@@ -853,6 +938,7 @@ box.addEventListener('click',async event=>{
     catch(e){message(e.message)}
     return;
   }
+  if(act.startsWith('career-'))return careerClick(act,value,button);
   if(act==='practice-retry'){practiceCenter(id);$('content').focus({preventScroll:true});return;}
   if(act==='algebra-retry'){if(['A','B'].includes(id))algebraPage(id);$('content').focus({preventScroll:true});return;}
   if(act==='algebra-speak'||act==='algebra-stop'){
@@ -893,6 +979,9 @@ box.addEventListener('click',async event=>{
 box.addEventListener('submit',async event=>{
   event.preventDefault();
   const node=event.target,{kind,ref}=node.dataset, data=Object.fromEntries(new FormData(node)),[id,sub]=ref.split(':');
+  if(kind==='career-work')return careerSubmit(sub,data);
+  if(kind==='career-check')return careerCheck(data);
+  if(kind==='career-rubric')return careerRubric(data);
   if(kind==='public-practice')return practiceResult(id,data);
   if(kind==='algebra-practice')return algebraResult(sub,data);
   if(kind==='algebra-capstone'){
