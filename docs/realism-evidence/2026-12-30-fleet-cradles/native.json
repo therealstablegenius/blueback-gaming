@@ -1,0 +1,58 @@
+{
+  "three": "170",
+  "originalTrianglesRetained": 1014,
+  "newTriangles": 192,
+  "vertices": [
+    1870,
+    2254
+  ],
+  "rippleSha256": "8078e84fe00b84c76ca977a269db33ee25810d6d68c583c5bd4f81df3b8ea987",
+  "before": {
+    "contacts": 864,
+    "unsupported": 864,
+    "base": 0,
+    "top": 0,
+    "originalRoofAndBoat": 864,
+    "maxAirGap": 0.11999988555908292,
+    "minBaseOverlap": null,
+    "minTopOverlap": null,
+    "profiles": [
+      {
+        "compact": false,
+        "meshes": 3,
+        "triangles": 1014,
+        "material": "MeshStandardMaterial"
+      },
+      {
+        "compact": true,
+        "meshes": 3,
+        "triangles": 1014,
+        "material": "MeshLambertMaterial"
+      }
+    ]
+  },
+  "after": {
+    "contacts": 864,
+    "unsupported": 0,
+    "base": 864,
+    "top": 864,
+    "originalRoofAndBoat": 864,
+    "maxAirGap": 0,
+    "minBaseOverlap": 0.014999866485594815,
+    "minTopOverlap": 0.015000343322753906,
+    "profiles": [
+      {
+        "compact": false,
+        "meshes": 3,
+        "triangles": 1206,
+        "material": "MeshStandardMaterial"
+      },
+      {
+        "compact": true,
+        "meshes": 3,
+        "triangles": 1206,
+        "material": "MeshLambertMaterial"
+      }
+    ]
+  }
+}
