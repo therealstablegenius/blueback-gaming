@@ -1,0 +1,35 @@
+✔ missing critical receipt trace survives bounded control chatter (89.392563ms)
+✔ complete critical receipt trace survives bounded control chatter (6.366676ms)
+✔ invalid or incomplete outcomes cannot create a verified export (0.953397ms)
+✔ press is not a model action and valid release is single-use (4.121332ms)
+✔ orphan, right, secondary, invalid pointer and disabled target rejected (2.636925ms)
+✔ same pointer, target and action must all match (0.405231ms)
+✔ 10 CSS pixel radial threshold exact, diagonal and far release reject (1.97683ms)
+✔ drag out then back never restores the canceled press (0.276687ms)
+✔ interrupt owner only, reset, and overlapping pointer down fail closed (3.682089ms)
+✔ non-primary owner release cancels, not commits (0.293192ms)
+✔ actual handler: orphan primary or secondary pointerup does not transfer (3.185852ms)
+✔ actual handler: normal two-step gesture transfers once, no action on down (7.532132ms)
+✔ actual handler: cancel on drag, cancel, capture loss, leave or blur (5.25499ms)
+✔ actual handler: disabled review on down cannot become legal on release after dock (0.339943ms)
+✔ actual handler: native action during press cancels old station action (0.227523ms)
+✔ actual handler: intervening invalid native dispatch clears pending press (0.153361ms)
+✔ actual handler: context loss prevents completion and export eligibility (0.259882ms)
+✔ actual interactive handlers preserve full fictional missing-marker replay (48.249012ms)
+✔ no redraw or raycast work from orphan move/release; held feedback clears (0.300613ms)
+✔ bounds, fixed transfer time and original folder station separation (28.69899ms)
+✔ cannot operate wrong station or send premature private packet (4.192619ms)
+✔ pause halts exact state; resume continues without double transfer (12.834594ms)
+✔ incomplete packet rejected, repair only at intake and review required again (2.437665ms)
+✔ separate summary transfer, stationary private record and outcome export allowlist (0.631682ms)
+✔ fault recovery deterministic, verified 480 ticks with no private transfer to response (5.159157ms)
+✔ bounded action log with drop count; determinism under pause cycling (3.048906ms)
+✔ isolated packaging and UI controls, legacy route still separate (0.475306ms)
+ℹ tests 27
+ℹ suites 0
+ℹ pass 27
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 683.570664

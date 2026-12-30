@@ -1,0 +1,201 @@
+✔ 38 distinct narrated decision stations, full coverage of combination and cab areas (2.291523ms)
+✔ all correct required before highway; wrong and absent decisions fail (0.564681ms)
+✔ tab storage round trip, invalid data and denial (1.722095ms)
+✔ three distinct westbound route starts (0.403108ms)
+✔ exit gate rejects unsafe speeds lanes impacts and route errors (0.64403ms)
+✔ city rig longitudinal footprint and heavy handling configuration (5.320028ms)
+✔ six scripted cab checks: initial, progression, and final fault readings (0.574266ms)
+✖ school-only entrypoint, accessible controls and independent inspection preserved (6.429028ms)
+✔ uses actual SHA-256 and explicitly fails without crypto (62.358109ms)
+✔ pending buy reserves but only validated commits settle fees (43.644232ms)
+✔ rejects invalid quantity, overspending, and selling beyond projected holdings (1.733131ms)
+✔ toy mode, links and metadata retained when later mode changes (31.63901ms)
+✔ tampering changes actual payload, flags hash mismatch, freezes commits and restore clears it (157.352026ms)
+✔ validates chain link and proof target independently of payload (97.031734ms)
+✔ bounded nonce failure retains pending orders and unlocks the model (31.788789ms)
+✔ concurrent commit and reset cannot interleave (172.384438ms)
+✔ deterministic bounded two-peer demo selects longer verified branch (33.945488ms)
+✔ longer tampered branch is rejected by recomputed hash before length selection (12.825194ms)
+✔ equal valid heights hold tie independent of presentation order (13.424768ms)
+✔ fork validator rejects altered links and nonmatching proof modes (18.693042ms)
+✔ dump inspection and fault manifests have distinct stations (1.652971ms)
+✔ dump gate blocks work outside designated zone and travel with body up (9.474699ms)
+✔ law school requires correct decisions in all three fictional tracks (1.356535ms)
+✔ every swim set counts exact target yards and lengths with no runaway (15.198634ms)
+✔ paper replay deterministic and invalid orders rejected without cash mutation (2.009748ms)
+✔ paper risk includes entire position and gaps fill at opening minus friction (0.523228ms)
+✔ barber gate requires consent, sanitation, wash, section, exact tools and all zones (0.604581ms)
+✔ 17 distinct specialty tracks, valid station records and answers (54.290869ms)
+✔ first attempt is immutable; no duplicate scoring; Brier matches outcomes (2.58768ms)
+✖ school directory, build and routes include specialty and blockchain labs (0.899055ms)
+✖ public track module excludes all four restricted tracks and matches original allowed content (19.99863ms)
+✔ guided and challenge runs shuffle stable original indices and preserve first-attempt score through review (0.572463ms)
+✔ all 27 workstreams have named owners, routes and bounded next tasks (0.490429ms)
+✔ 34 new advanced decisions contain evidence, competing choices and explanation (0.25214ms)
+✔ all rigs retain the 38 guided stations and add full repeated trailer and dolly stations (4.398068ms)
+✔ nominal trailer lengths, dolly count and increasing envelope (0.727326ms)
+✔ fault scenarios contain healthy and fault cases, and are deterministic per seed (2.630394ms)
+✔ event bus, registry and scenario enforce decisions; focus cannot pass (1.41387ms)
+✔ telemetry has bounded event log, dwell and CSV export (1.395673ms)
+✔ fixed timestep yields consistent number of simulation updates (0.469397ms)
+✔ yard straight-line articulated chain stays aligned (all configurations), brakes stop (14.777429ms)
+✔ yard collision counted once and articulated turning maintains finite poses (3.895281ms)
+✔ flight virtual envelope and attitude controls and ATC frame matching (1.757469ms)
+✔ frontends reuse authorized Blueback asset and shared SimKit modules (3.040632ms)
+✔ school telemetry is local and existing games are not required for school launch (1.326659ms)
+✔ missing critical receipt trace survives bounded control chatter (82.791762ms)
+✔ complete critical receipt trace survives bounded control chatter (16.294929ms)
+✔ invalid or incomplete outcomes cannot create a verified export (0.248614ms)
+{"n":361,"hover":0,"penetrating":0,"maxAbsGap":0,"maxPenetration":0,"minOverlapX":0.8910000157356261,"minOverlapZ":0.052000001072883606,"report":{"trainingOnly":true,"synthetic":true,"exercise":"service-accountability","scenario":"missing","review":"verified","summaryAcknowledged":true,"repaired":true,"privateRecordRemainedAtReview":true,"fixedTicks":480,"droppedEvents":0,"events":[{"tick":0,"action":"toReview"},{"tick":120,"action":"packetDocked"},{"tick":120,"action":"inspect"},{"tick":120,"action":"returnPacket"},{"tick":240,"action":"packetDocked"},{"tick":240,"action":"repair"},{"tick":240,"action":"toReview"},{"tick":360,"action":"packetDocked"},{"tick":360,"action":"inspect"},{"tick":360,"action":"sendSummary"},{"tick":480,"action":"summaryDocked"},{"tick":480,"action":"ack"},{"tick":480,"action":"record"}]},"packetChildren":9,"summaryChildren":3}
+✔ actual original packet base contacts rear guide throughout three fixed-step transfers (5.946903ms)
+✔ every visible component clears the original guards and divider at sampled poses (1.120979ms)
+✔ existing separate summary pose, original meshes and fictional audit semantics remain intact (0.210757ms)
+✔ press is not a model action and valid release is single-use (1.659712ms)
+✔ orphan, right, secondary, invalid pointer and disabled target rejected (0.276436ms)
+✔ same pointer, target and action must all match (0.270808ms)
+✔ 10 CSS pixel radial threshold exact, diagonal and far release reject (0.209696ms)
+✔ drag out then back never restores the canceled press (0.158589ms)
+✔ interrupt owner only, reset, and overlapping pointer down fail closed (0.169846ms)
+✔ non-primary owner release cancels, not commits (0.153902ms)
+✔ actual handler: orphan primary or secondary pointerup does not transfer (7.450538ms)
+✔ actual handler: normal two-step gesture transfers once, no action on down (0.839285ms)
+✔ actual handler: cancel on drag, cancel, capture loss, leave or blur (9.426867ms)
+✔ actual handler: disabled review on down cannot become legal on release after dock (0.277388ms)
+✔ actual handler: native action during press cancels old station action (0.272801ms)
+✔ actual handler: intervening invalid native dispatch clears pending press (0.13923ms)
+✔ actual handler: context loss prevents completion and export eligibility (4.863865ms)
+✔ actual interactive handlers preserve full fictional missing-marker replay (2.763034ms)
+✔ no redraw or raycast work from orphan move/release; held feedback clears (2.480858ms)
+✔ bounds, fixed transfer time and original folder station separation (10.280534ms)
+✔ cannot operate wrong station or send premature private packet (2.426668ms)
+✔ pause halts exact state; resume continues without double transfer (2.615642ms)
+✔ incomplete packet rejected, repair only at intake and review required again (0.349907ms)
+✔ separate summary transfer, stationary private record and outcome export allowlist (0.766364ms)
+✔ fault recovery deterministic, verified 480 ticks with no private transfer to response (0.448726ms)
+✔ bounded action log with drop count; determinism under pause cycling (1.192072ms)
+✔ isolated packaging and UI controls, legacy route still separate (0.742729ms)
+✔ 50 complete introductory mission records and unique stable IDs (1.683728ms)
+✔ every mission has finite 3D geometry, multiple labeled structures and usable dimensions (11.251747ms)
+✔ hypothalamus is schematically superior to pituitary and both superior to thyroid (0.235835ms)
+✔ Physical workflow aircraft (2.755212ms)
+✔ Physical workflow yard (0.407254ms)
+✔ Physical workflow cdl (0.187532ms)
+✔ Physical workflow atc (0.492853ms)
+✔ Physical workflow dump (0.386192ms)
+✔ Physical workflow law (0.128043ms)
+✔ Physical workflow swim (0.120852ms)
+✔ Physical workflow broker (0.094282ms)
+✔ Physical workflow barber (0.346853ms)
+✔ Physical workflow blockchain (0.191569ms)
+✔ Physical workflow aircraft-engine (0.241323ms)
+✔ Physical workflow helicopter (0.161393ms)
+✔ Physical workflow airplane-preflight (0.061633ms)
+✔ Physical workflow tugboat (0.087261ms)
+✔ Physical workflow maritime-duo (0.056114ms)
+✔ Physical workflow forklift (0.108264ms)
+✔ Physical workflow wind-turbine (0.084617ms)
+✔ Physical workflow blacksmith (0.148153ms)
+✔ Physical workflow construction (0.098378ms)
+✔ Physical workflow zoo (0.070777ms)
+✔ Physical workflow corrections (0.055864ms)
+✔ Physical workflow metacognition (0.122164ms)
+✔ Physical workflow metacognition_ops (0.080862ms)
+✔ Physical workflow anatomy (0.118228ms)
+✔ Physical workflow ekg (0.709779ms)
+✔ Physical workflow surgery (0.177778ms)
+✔ Physical workflow osats (0.11276ms)
+✔ Physical workflow city (0.193852ms)
+✔ Physical workflow diesel (0.108363ms)
+✔ Physical workflow riverboat (0.104738ms)
+✔ Physical workflow skyrun (0.434816ms)
+✔ Physical workflow courtroom (0.167442ms)
+✔ single real articulated movement and braking (3.168074ms)
+✔ doubles real articulated movement and braking (2.849745ms)
+✔ triples real articulated movement and braking (4.095352ms)
+✔ helicopter lifts, turns, translates and lands (2.373397ms)
+✔ fixed wing responds to pitch and bank (1.661734ms)
+✔ blocked obstacle contact and incorrect physical placements do not award credit (0.240032ms)
+✔ legacy links preserve the simulator and query string (5.503654ms)
+✔ canonical root and simulator asset map only to isolated assets (4.606753ms)
+✔ restricted tracks and source modules unavailable; no write API (2.232535ms)
+✔ only the school HTML gets the simulator navigation script; existing school scripts unchanged (2.150401ms)
+✖ configuration overlays only intended school routes, not game or APIs (1.487262ms)
+✔ hands-on simulations become primary paths; Q&A routes redirect to action-based simulations (1.829177ms)
+✔ Doctor Academy HTML opts out of edge transforms without affecting other rooms (0.712003ms)
+ℹ tests 123
+ℹ suites 0
+ℹ pass 119
+ℹ fail 4
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 1187.605553
+
+✖ failing tests:
+
+test at institute/test/cdl-school.test.mjs:41:1
+✖ school-only entrypoint, accessible controls and independent inspection preserved (6.429028ms)
+  Error: ENOENT: no such file or directory, open '<checkout>/candidate/institute/coursework/web/campus.js'
+      at readFileSync (node:fs:487:20)
+      at read (file://<checkout>/candidate/institute/test/cdl-school.test.mjs:4:15)
+      at TestContext.<anonymous> (file://<checkout>/candidate/institute/test/cdl-school.test.mjs:46:15)
+      at Test.runInAsyncScope (node:internal/test_runner/test:882:14)
+      at Test.run (node:internal/test_runner/test:1432:25)
+      at Test.processPendingSubtests (node:internal/test_runner/test:1004:18)
+      at Test.postRun (node:internal/test_runner/test:1572:19)
+      at Test.run (node:internal/test_runner/test:1497:12)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:1004:7) {
+    errno: -2,
+    code: 'ENOENT',
+    syscall: 'open',
+    path: '<checkout>/candidate/institute/coursework/web/campus.js'
+  }
+
+test at institute/test/simkit-specialty.test.mjs:22:1
+✖ school directory, build and routes include specialty and blockchain labs (0.899055ms)
+  Error: ENOENT: no such file or directory, open '<checkout>/candidate/institute/coursework/web/campus.js'
+      at readFileSync (node:fs:487:20)
+      at read (file://<checkout>/candidate/institute/test/simkit-specialty.test.mjs:23:16)
+      at TestContext.<anonymous> (file://<checkout>/candidate/institute/test/simkit-specialty.test.mjs:25:10)
+      at Test.runInAsyncScope (node:internal/test_runner/test:882:14)
+      at Test.run (node:internal/test_runner/test:1432:25)
+      at Test.processPendingSubtests (node:internal/test_runner/test:1004:18)
+      at Test.postRun (node:internal/test_runner/test:1572:19)
+      at Test.run (node:internal/test_runner/test:1497:12)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:1004:7) {
+    errno: -2,
+    code: 'ENOENT',
+    syscall: 'open',
+    path: '<checkout>/candidate/institute/coursework/web/campus.js'
+  }
+
+test at institute/test/simkit-specialty.test.mjs:27:1
+✖ public track module excludes all four restricted tracks and matches original allowed content (19.99863ms)
+  Error: ENOENT: no such file or directory, open '<checkout>/candidate/deploy/build-casino.mjs'
+      at readFileSync (node:fs:487:20)
+      at TestContext.<anonymous> (file://<checkout>/candidate/institute/test/simkit-specialty.test.mjs:32:14)
+      at async Test.run (node:internal/test_runner/test:1439:7)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:1004:7) {
+    errno: -2,
+    code: 'ENOENT',
+    syscall: 'open',
+    path: '<checkout>/candidate/deploy/build-casino.mjs'
+  }
+
+test at school-simulators/worker.test.mjs:34:1
+✖ configuration overlays only intended school routes, not game or APIs (1.487262ms)
+  Error: ENOENT: no such file or directory, open '<checkout>/candidate/wrangler.school-simulators.jsonc'
+      at Object.openSync (node:fs:625:18)
+      at readFileSync (node:fs:491:35)
+      at TestContext.<anonymous> (file://<checkout>/candidate/school-simulators/worker.test.mjs:35:26)
+      at Test.runInAsyncScope (node:internal/test_runner/test:882:14)
+      at Test.run (node:internal/test_runner/test:1432:25)
+      at Test.processPendingSubtests (node:internal/test_runner/test:1004:18)
+      at Test.postRun (node:internal/test_runner/test:1572:19)
+      at Test.run (node:internal/test_runner/test:1497:12)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:1004:7) {
+    errno: -2,
+    code: 'ENOENT',
+    syscall: 'open',
+    path: '<checkout>/candidate/wrangler.school-simulators.jsonc'
+  }
