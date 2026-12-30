@@ -1,0 +1,54 @@
+{"n":361,"hover":361,"penetrating":328,"maxAbsGap":0.022100000810623133,"maxPenetration":0.00010000243484975524,"minOverlapX":0.8910000157356261,"minOverlapZ":0.052000001072883606,"report":{"trainingOnly":true,"synthetic":true,"exercise":"service-accountability","scenario":"missing","review":"verified","summaryAcknowledged":true,"repaired":true,"privateRecordRemainedAtReview":true,"fixedTicks":480,"droppedEvents":0,"events":[{"tick":0,"action":"toReview"},{"tick":120,"action":"packetDocked"},{"tick":120,"action":"inspect"},{"tick":120,"action":"returnPacket"},{"tick":240,"action":"packetDocked"},{"tick":240,"action":"repair"},{"tick":240,"action":"toReview"},{"tick":360,"action":"packetDocked"},{"tick":360,"action":"inspect"},{"tick":360,"action":"sendSummary"},{"tick":480,"action":"summaryDocked"},{"tick":480,"action":"ack"},{"tick":480,"action":"record"}]},"packetChildren":9,"summaryChildren":3}
+✖ actual original packet base contacts rear guide throughout three fixed-step transfers (2.385435ms)
+✖ every visible component clears the original guards and divider at sampled poses (0.392051ms)
+✔ existing separate summary pose, original meshes and fictional audit semantics remain intact (0.189035ms)
+ℹ tests 3
+ℹ suites 0
+ℹ pass 1
+ℹ fail 2
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 373.383379
+
+✖ failing tests:
+
+test at school-simulators/corrections-packet-contact.test.mjs:50:1
+✖ actual original packet base contacts rear guide throughout three fixed-step transfers (2.385435ms)
+  AssertionError [ERR_ASSERTION]: Expected values to be strictly equal:
+  
+  361 !== 0
+  
+      at TestContext.<anonymous> (file://<checkout>/candidate/school-simulators/corrections-packet-contact.test.mjs:50:133)
+      at Test.runInAsyncScope (node:internal/test_runner/test:882:14)
+      at Test.run (node:internal/test_runner/test:1432:25)
+      at Test.start (node:internal/test_runner/test:1292:17)
+      at startSubtestAfterBootstrap (node:internal/test_runner/harness:358:17) {
+    generatedMessage: true,
+    code: 'ERR_ASSERTION',
+    actual: 361,
+    expected: 0,
+    operator: 'strictEqual',
+    diff: 'simple'
+  }
+
+test at school-simulators/corrections-packet-contact.test.mjs:51:1
+✖ every visible component clears the original guards and divider at sampled poses (0.392051ms)
+  AssertionError [ERR_ASSERTION]: Expected values to be strictly equal:
+  
+  328 !== 0
+  
+      at TestContext.<anonymous> (file://<checkout>/candidate/school-simulators/corrections-packet-contact.test.mjs:51:100)
+      at Test.runInAsyncScope (node:internal/test_runner/test:882:14)
+      at Test.run (node:internal/test_runner/test:1432:25)
+      at Test.processPendingSubtests (node:internal/test_runner/test:1004:18)
+      at Test.postRun (node:internal/test_runner/test:1572:19)
+      at Test.run (node:internal/test_runner/test:1497:12)
+      at async startSubtestAfterBootstrap (node:internal/test_runner/harness:358:3) {
+    generatedMessage: true,
+    code: 'ERR_ASSERTION',
+    actual: 328,
+    expected: 0,
+    operator: 'strictEqual',
+    diff: 'simple'
+  }

@@ -1,0 +1,12 @@
+{"n":361,"hover":0,"penetrating":0,"maxAbsGap":0,"maxPenetration":0,"minOverlapX":0.8910000157356261,"minOverlapZ":0.052000001072883606,"report":{"trainingOnly":true,"synthetic":true,"exercise":"service-accountability","scenario":"missing","review":"verified","summaryAcknowledged":true,"repaired":true,"privateRecordRemainedAtReview":true,"fixedTicks":480,"droppedEvents":0,"events":[{"tick":0,"action":"toReview"},{"tick":120,"action":"packetDocked"},{"tick":120,"action":"inspect"},{"tick":120,"action":"returnPacket"},{"tick":240,"action":"packetDocked"},{"tick":240,"action":"repair"},{"tick":240,"action":"toReview"},{"tick":360,"action":"packetDocked"},{"tick":360,"action":"inspect"},{"tick":360,"action":"sendSummary"},{"tick":480,"action":"summaryDocked"},{"tick":480,"action":"ack"},{"tick":480,"action":"record"}]},"packetChildren":9,"summaryChildren":3}
+✔ actual original packet base contacts rear guide throughout three fixed-step transfers (0.810691ms)
+✔ every visible component clears the original guards and divider at sampled poses (0.131478ms)
+✔ existing separate summary pose, original meshes and fictional audit semantics remain intact (0.125109ms)
+ℹ tests 3
+ℹ suites 0
+ℹ pass 3
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 351.266621

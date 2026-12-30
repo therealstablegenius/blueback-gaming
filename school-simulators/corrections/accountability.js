@@ -5,7 +5,7 @@ const $=id=>document.getElementById(id),canvas=$('view'),reduce=matchMedia('(pre
 const actions=['toReview','inspect','returnPacket','repair','sendSummary','ack','pause','resume','record'];
 const instruction='At intake, transfer the sealed fictional request. Review it independently. Return an incomplete packet, attach the missing marker, and review again. Send only the separate summary, then acknowledge receipt and record the outcome.';
 const xPos=C.MODEL.positions,buttons={},hits=[],stationPress=C.createStationPress();
-let renderer,scene,camera,observer,packet,summary,s=null,ready=false,dirty=true,last=0,acc=0,frame=0,active=!document.hidden;
+let renderer,scene,camera,observer,packet,summary,packetRideY,s=null,ready=false,dirty=true,last=0,acc=0,frame=0,active=!document.hidden;
 function label(g,title,x,y,z,w=1.74,h=.38){
  const c=document.createElement('canvas');c.width=512;c.height=112;const ctx=c.getContext('2d');
  ctx.fillStyle='#152d3b';ctx.fillRect(0,0,512,112);ctx.strokeStyle='#769daa';ctx.lineWidth=5;ctx.strokeRect(3,3,506,106);ctx.fillStyle='#e6f3f5';ctx.font='bold 39px system-ui';ctx.textAlign='center';ctx.textBaseline='middle';ctx.fillText(title,256,56,470);
@@ -32,10 +32,13 @@ function make(){
   key(station,x,.73);
  }
  // Separate rear request path and front summary path, not a security boundary.
- for(const z of [-.22,.36])box(scene,6.25,.035,.052,0,1.45,z,0x708a91);
+ const rearGuide=box(scene,6.25,.035,.052,0,1.45,-.22,0x708a91);
+ box(scene,6.25,.035,.052,0,1.45,.36,0x708a91);
  const away=box(scene,.045,.55,.70,1.08,1.72,-.48,0x315263);away.material.roughness=.85;
  packet=model({model:'folder'});packet.scale.setScalar(.66);scene.add(packet);
  box(packet,1.18,.045,.77,0,.265,0,0x9b745a);const seal=box(packet,.25,.04,.19,.38,.31,.08,0x4e9d89);seal.userData.marker=true;
+ // Seat the original scaled folder on the actual rear guide, once at scene creation.
+ packetRideY=new THREE.Box3().setFromObject(rearGuide,true).max.y-new THREE.Box3().setFromObject(packet,true).min.y;
  summary=new THREE.Group();box(summary,.74,.07,.40,0,.045,0,0xe6e5d4);box(summary,.48,.025,.035,0,.09,-.09,0x4b827a);box(summary,.36,.025,.035,-.05,.09,.03,0x4b827a);scene.add(summary);scene.traverse(o=>{if(o.isMesh&&o.material.isMeshStandardMaterial){o.receiveShadow=true;o.castShadow=true}});
  observer=new ResizeObserver(()=>{dirty=true;draw()});observer.observe(canvas);
 }
@@ -52,7 +55,8 @@ function draw(){
 function visuals(){
  if(!s)return;
  const x=C.position(s,'packet'),y=C.position(s,'summary');
- packet.position.set(x,1.45,-.22);packet.children.find(o=>o.userData.marker).visible=s.complete;
+ // A .001 model-unit lateral offset clears the original rear guard lip.
+ packet.position.set(x,packetRideY,-.219);packet.children.find(o=>o.userData.marker).visible=s.complete;
  summary.visible=y!==null;summary.position.set(y??0,1.47,.36);
  for(const [st,key] of Object.entries(buttons)){const ok=!!stationAction(st);key.material.color.setHex(ok?0x4ca594:0x364651);key.material.emissive.setHex(ok?(stationPress.station===st?0x346454:0x12372b):0);}
  dirty=true;
