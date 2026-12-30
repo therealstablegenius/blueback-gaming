@@ -1,0 +1,51 @@
+metrics {"count":160,"intersect":90,"tableGap":0.007499978356063419,"layerGap":0.0020000096410512924,"supportDrift":0.012772716728315592,"offTable":0,"bookOverlap":0,"triangles":1920,"instances":1}
+✖ same layer blocks have no solid intersections; stay on tabletop and clear the open book (1.434061ms)
+✖ all base and upper blocks maintain physical contact plus aligned support (0.170287ms)
+✔ same 160-instance budget, original PBR material and geometry, stable refill and shrink (36.440096ms)
+ℹ tests 3
+ℹ suites 0
+ℹ pass 1
+ℹ fail 2
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 464.607619
+
+✖ failing tests:
+
+test at candidate/tests/badly-book-props/props.test.mjs:58:1
+✖ same layer blocks have no solid intersections; stay on tabletop and clear the open book (1.434061ms)
+  AssertionError [ERR_ASSERTION]: Expected values to be strictly equal:
+  
+  90 !== 0
+  
+      at TestContext.<anonymous> (file:///workspace/scratch/7725cf22ab8b/candidate/tests/badly-book-props/props.test.mjs:59:10)
+      at Test.runInAsyncScope (node:internal/test_runner/test:882:14)
+      at Test.run (node:internal/test_runner/test:1432:25)
+      at Test.start (node:internal/test_runner/test:1292:17)
+      at startSubtestAfterBootstrap (node:internal/test_runner/harness:358:17) {
+    generatedMessage: true,
+    code: 'ERR_ASSERTION',
+    actual: 90,
+    expected: 0,
+    operator: 'strictEqual',
+    diff: 'simple'
+  }
+
+test at candidate/tests/badly-book-props/props.test.mjs:63:1
+✖ all base and upper blocks maintain physical contact plus aligned support (0.170287ms)
+  AssertionError [ERR_ASSERTION]: 0.007499978356063419
+      at TestContext.<anonymous> (file:///workspace/scratch/7725cf22ab8b/candidate/tests/badly-book-props/props.test.mjs:64:10)
+      at Test.runInAsyncScope (node:internal/test_runner/test:882:14)
+      at Test.run (node:internal/test_runner/test:1432:25)
+      at Test.processPendingSubtests (node:internal/test_runner/test:1004:18)
+      at Test.postRun (node:internal/test_runner/test:1572:19)
+      at Test.run (node:internal/test_runner/test:1497:12)
+      at async startSubtestAfterBootstrap (node:internal/test_runner/harness:358:3) {
+    generatedMessage: false,
+    code: 'ERR_ASSERTION',
+    actual: false,
+    expected: true,
+    operator: '==',
+    diff: 'simple'
+  }

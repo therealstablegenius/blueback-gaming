@@ -1,0 +1,112 @@
+{
+  "base": "83e91f298e34b46bf66fc766ebf29ec47a37cd3d",
+  "source": "exact GitHub Contents UTF-8 bytes, local git hash-object matched returned hashes",
+  "three": "0.170.0; root-pinned cached npm package used locally",
+  "files": [
+    {
+      "path": "axiom0-casino/floor/badly-broken.js",
+      "beforeGitBlob": "3f08b271abddc19318c24202622f4478003f40bb",
+      "candidateGitBlob": "bc9892e823f4f4146a84eb947a2a992e9efd2d25"
+    },
+    {
+      "path": "axiom0-casino/floor/badly-core.js",
+      "beforeGitBlob": "f5919c6dca1e23603ae10ec384d74768e54168a9",
+      "candidateGitBlob": "f5919c6dca1e23603ae10ec384d74768e54168a9"
+    },
+    {
+      "path": "axiom0-casino/floor/badly-broken.html",
+      "beforeGitBlob": "d22eb5b5d23aab1e3b935fa9de08dec13aa6499a",
+      "candidateGitBlob": "d22eb5b5d23aab1e3b935fa9de08dec13aa6499a"
+    },
+    {
+      "path": "axiom0-casino/floor/badly-broken.css",
+      "beforeGitBlob": "ba2b3ab7ed2618ee3b17f4accd5fa4d935968e2d",
+      "candidateGitBlob": "ba2b3ab7ed2618ee3b17f4accd5fa4d935968e2d"
+    },
+    {
+      "path": "axiom0-casino/floor/ales-circle.css",
+      "beforeGitBlob": "a1e7ea166d8c5d1f908153d3de0c13cf44a86989",
+      "candidateGitBlob": "a1e7ea166d8c5d1f908153d3de0c13cf44a86989"
+    },
+    {
+      "path": "axiom0-casino/floor/walk-kit.css",
+      "beforeGitBlob": "3365852edb51e930a5fe57ddba7ab3871c70f809",
+      "candidateGitBlob": "3365852edb51e930a5fe57ddba7ab3871c70f809"
+    },
+    {
+      "path": "axiom0-casino/floor/story-kit.js",
+      "beforeGitBlob": "80989a23618e9406441ebeb668beda7ac15d987a",
+      "candidateGitBlob": "80989a23618e9406441ebeb668beda7ac15d987a"
+    },
+    {
+      "path": "axiom0-casino/floor/story-voice.js",
+      "beforeGitBlob": "43cfbf1e4c3178b6c608041e9c6aa78bcc8f3980",
+      "candidateGitBlob": "43cfbf1e4c3178b6c608041e9c6aa78bcc8f3980"
+    },
+    {
+      "path": "axiom0-casino/floor/walk-kit.js",
+      "beforeGitBlob": "dc9bf3332161244efafc8c4e6ee6f47f38d87518",
+      "candidateGitBlob": "dc9bf3332161244efafc8c4e6ee6f47f38d87518"
+    },
+    {
+      "path": "axiom0-casino/floor/ales-core.js",
+      "beforeGitBlob": "1f743a72a7b56e746d0fa67f0ef31f67d3a0832d",
+      "candidateGitBlob": "1f743a72a7b56e746d0fa67f0ef31f67d3a0832d"
+    },
+    {
+      "path": "axiom0-casino/floor/ales-models.js",
+      "beforeGitBlob": "1215b8dd327c5d39fe8370f8d7c66a81863e8081",
+      "candidateGitBlob": "1215b8dd327c5d39fe8370f8d7c66a81863e8081"
+    },
+    {
+      "path": "axiom0-casino/floor/noir-models.js",
+      "beforeGitBlob": "d92be7814b195e1f30938a95151e358175ec741b",
+      "candidateGitBlob": "d92be7814b195e1f30938a95151e358175ec741b"
+    },
+    {
+      "path": "axiom0-casino/floor/motor-pool.js",
+      "beforeGitBlob": "1ccf52151d3c2ad0f9b59886e985e42b3989e116",
+      "candidateGitBlob": "1ccf52151d3c2ad0f9b59886e985e42b3989e116"
+    },
+    {
+      "path": "axiom0-casino/floor/truth-ave-humans.js",
+      "beforeGitBlob": "15fef2ee2b4e7b633adc85ffbe0aad881670bb3f",
+      "candidateGitBlob": "15fef2ee2b4e7b633adc85ffbe0aad881670bb3f"
+    },
+    {
+      "path": "axiom0-casino/floor/badly-lines.js",
+      "beforeGitBlob": "8056ea263480276ada63d04a8cb87a9e3f6a87c9",
+      "candidateGitBlob": "8056ea263480276ada63d04a8cb87a9e3f6a87c9"
+    },
+    {
+      "path": "axiom0-casino/floor/kc-tour-lines.js",
+      "beforeGitBlob": "a80d7eee4f6a820749ca0189e04b092fd506f5d9",
+      "candidateGitBlob": "a80d7eee4f6a820749ca0189e04b092fd506f5d9"
+    },
+    {
+      "path": "axiom0-casino/floor/i70-fleet.js",
+      "beforeGitBlob": "085372ec0f841055499e7d022f4af438afc6b60a",
+      "candidateGitBlob": "085372ec0f841055499e7d022f4af438afc6b60a"
+    },
+    {
+      "path": "axiom0-casino/floor/i70-bike.js",
+      "beforeGitBlob": "b6a32046591ab5168ff3f509421875ac6ea974fa",
+      "candidateGitBlob": "b6a32046591ab5168ff3f509421875ac6ea974fa"
+    },
+    {
+      "path": "axiom0-casino/floor/i70-vehicle.js",
+      "beforeGitBlob": "10b978d0328bde035ce31d9b6c713b7b755920d0",
+      "candidateGitBlob": "10b978d0328bde035ce31d9b6c713b7b755920d0"
+    },
+    {
+      "path": "test-badly.mjs",
+      "beforeGitBlob": "6e069feb25111e0951bd6dd7a2b45533525ccc2f",
+      "candidateGitBlob": "6e069feb25111e0951bd6dd7a2b45533525ccc2f"
+    },
+    {
+      "path": "deploy/badly-lines.mjs",
+      "beforeGitBlob": "0081040fa6102d51dacdcf597a1e73c1aac987d9",
+      "candidateGitBlob": "0081040fa6102d51dacdcf597a1e73c1aac987d9"
+    }
+  ]
+}
