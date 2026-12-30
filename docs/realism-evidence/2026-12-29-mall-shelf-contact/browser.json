@@ -1,0 +1,102 @@
+[
+  {
+    "variant": "before",
+    "touch": false,
+    "movement": 0.41999999999999993,
+    "assetCamera": {
+      "supportTotal": 200,
+      "supportActive": 16,
+      "products": 3600,
+      "drawCalls": 117,
+      "triangles": 72130,
+      "camera": [
+        11,
+        1.45,
+        -2.5,
+        -0.08,
+        0
+      ],
+      "webgl": "WebGL 2.0 (OpenGL ES 3.0 Chromium)"
+    },
+    "receipt": 1,
+    "level": 2,
+    "pageErrors": [],
+    "httpErrors": [],
+    "external": []
+  },
+  {
+    "variant": "after",
+    "touch": false,
+    "movement": 0.25236784203767737,
+    "assetCamera": {
+      "supportTotal": 200,
+      "supportActive": 80,
+      "products": 3600,
+      "drawCalls": 117,
+      "triangles": 72898,
+      "camera": [
+        11,
+        1.45,
+        -2.5,
+        -0.08,
+        0
+      ],
+      "webgl": "WebGL 2.0 (OpenGL ES 3.0 Chromium)"
+    },
+    "receipt": 1,
+    "level": 2,
+    "pageErrors": [],
+    "httpErrors": [],
+    "external": []
+  },
+  {
+    "variant": "before",
+    "touch": true,
+    "movement": 0.8399999999999999,
+    "assetCamera": {
+      "supportTotal": 0,
+      "supportActive": 0,
+      "products": 3600,
+      "drawCalls": 81,
+      "triangles": 64544,
+      "camera": [
+        11,
+        1.45,
+        -2.5,
+        -0.08,
+        0
+      ],
+      "webgl": "WebGL 2.0 (OpenGL ES 3.0 Chromium)"
+    },
+    "receipt": 1,
+    "level": 2,
+    "pageErrors": [],
+    "httpErrors": [],
+    "external": []
+  },
+  {
+    "variant": "after",
+    "touch": true,
+    "movement": 0.7001400000000002,
+    "assetCamera": {
+      "supportTotal": 200,
+      "supportActive": 80,
+      "products": 3600,
+      "drawCalls": 81,
+      "triangles": 65504,
+      "camera": [
+        11,
+        1.45,
+        -2.5,
+        -0.08,
+        0
+      ],
+      "webgl": "WebGL 2.0 (OpenGL ES 3.0 Chromium)"
+    },
+    "receipt": 1,
+    "level": 2,
+    "pageErrors": [],
+    "httpErrors": [],
+    "external": []
+  }
+]
