@@ -78,6 +78,10 @@ try:
                 action=lambda loc: loc.tap() if device=='touch' else loc.click()
                 action(page.locator('#resume'))
                 page.wait_for_function("window.Badly.g.chapter===4 && !document.querySelector('#talk').hidden && !document.querySelector('#veil').classList.contains('on')",timeout=120000)
+                # Desktop's existing skin-rig async upgrade is part of this exact scene.
+                rigs=page.evaluate("""async () => {const a=[];Badly.W.scene.traverse(o=>{if(o.userData.humanReady)a.push(o.userData.humanReady);});return Promise.all(a);}""")
+                if device=='desktop': assert rigs and all(rigs),rigs
+                assert all(rigs),rigs
                 page.wait_for_timeout(300)
                 initial=page.evaluate(read)
                 assert initial['chapter']==4 and initial['count']==99 and initial['cash']==9 and initial['save']==4,initial
@@ -99,7 +103,7 @@ try:
                 assert updated['chapter']==4 and updated['save']==4,updated
                 if phase=='after': assert updated['gap']<1e-6 and updated['upperGap']<1e-6,updated
                 assert not errors and not external and not failed,{'errors':errors,'external':external,'failed':failed}
-                result={'phase':phase,'device':device,'browser':browser.version,'start':initial,'refill':updated,'detail':close,'errors':errors,'external':external,'httpErrors':failed}
+                result={'phase':phase,'device':device,'browser':browser.version,'humanReady':rigs,'start':initial,'refill':updated,'detail':close,'errors':errors,'external':external,'httpErrors':failed}
                 results.append(result);print(json.dumps(result),flush=True);context.close()
         browser.close()
     for device in ('desktop','touch'):
