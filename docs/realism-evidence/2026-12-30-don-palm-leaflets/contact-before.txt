@@ -1,0 +1,54 @@
+✖ high palm leaflet bases contact the actual triangulated rachis (56.420252ms)
+ℹ {"tier":"high","witnesses":448,"detached":448,"maxGapModelUnits":0.009970088478803488,"drawObjects":2,"triangles":2968,"trunkVertices":398,"foliageVertices":2656,"tolerance":0.000002}
+✖ mobile palm leaflet bases contact the actual triangulated rachis (5.710427ms)
+ℹ {"tier":"mobile","witnesses":180,"detached":180,"maxGapModelUnits":0.02260648109572363,"drawObjects":2,"triangles":1184,"trunkVertices":154,"foliageVertices":1080,"tolerance":0.000002}
+ℹ tests 2
+ℹ suites 0
+ℹ pass 0
+ℹ fail 2
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 527.764484
+
+✖ failing tests:
+
+test at the-don-tests/palm-leaflet-contact.test.mjs:7:58
+✖ high palm leaflet bases contact the actual triangulated rachis (56.420252ms)
+  AssertionError [ERR_ASSERTION]: every leaflet base must lie on a rendered rachis triangle
+  
+  448 !== 0
+  
+      at TestContext.<anonymous> (file:///workspace/scratch/beb7fefba721/baseline/the-don-tests/palm-leaflet-contact.test.mjs:28:9)
+      at Test.runInAsyncScope (node:internal/test_runner/test:882:14)
+      at Test.run (node:internal/test_runner/test:1432:25)
+      at Test.start (node:internal/test_runner/test:1292:17)
+      at startSubtestAfterBootstrap (node:internal/test_runner/harness:358:17) {
+    generatedMessage: false,
+    code: 'ERR_ASSERTION',
+    actual: 448,
+    expected: 0,
+    operator: 'strictEqual',
+    diff: 'simple'
+  }
+
+test at the-don-tests/palm-leaflet-contact.test.mjs:7:58
+✖ mobile palm leaflet bases contact the actual triangulated rachis (5.710427ms)
+  AssertionError [ERR_ASSERTION]: every leaflet base must lie on a rendered rachis triangle
+  
+  180 !== 0
+  
+      at TestContext.<anonymous> (file:///workspace/scratch/beb7fefba721/baseline/the-don-tests/palm-leaflet-contact.test.mjs:28:9)
+      at Test.runInAsyncScope (node:internal/test_runner/test:882:14)
+      at Test.run (node:internal/test_runner/test:1432:25)
+      at Test.processPendingSubtests (node:internal/test_runner/test:1004:18)
+      at Test.postRun (node:internal/test_runner/test:1572:19)
+      at Test.run (node:internal/test_runner/test:1497:12)
+      at async startSubtestAfterBootstrap (node:internal/test_runner/harness:358:3) {
+    generatedMessage: false,
+    code: 'ERR_ASSERTION',
+    actual: 180,
+    expected: 0,
+    operator: 'strictEqual',
+    diff: 'simple'
+  }

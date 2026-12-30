@@ -69,9 +69,11 @@ export function buildPalm({x=0,z=0,low=false}={}){
   anchors.push(start.toArray());
   const curve=t=>start.clone().addScaledVector(dir,length*t).add(v(0,arch*Math.sin(Math.PI*t*.83)-drop*t*t,0));
   const c=young.clone().lerp(older,upper?.1:mid?.45:.70);
+  // Use the sampled, rendered rachis as the attachment surface.
+  const rachis=Array.from({length:cfg.segments+1},(_,j)=>curve(j/cfg.segments));
   let prev;
   for(let j=0;j<=cfg.segments;j++){
-   const t=j/cfg.segments,p=curve(t),w=.029*(1-t)+.003;
+   const t=j/cfg.segments,p=rachis[j],w=.029*(1-t)+.003;
    const a=leaf.point(p.clone().addScaledVector(side,-w),midrib),b=leaf.point(p.clone().addScaledVector(side,w),midrib);
    if(prev){leaf.tri(prev[0],prev[1],a);leaf.tri(prev[1],b,a)}
    prev=[a,b];
@@ -79,7 +81,8 @@ export function buildPalm({x=0,z=0,low=false}={}){
   // Paired tapered folded leaflets. Every leaflet base lies on the actual
   // rachis, with a raised crease and downward-curving distal tip.
   for(let j=0;j<cfg.pairs;j++){
-   const t=.20+.75*(j+.5)/cfg.pairs,base=curve(t);
+   const t=.20+.75*(j+.5)/cfg.pairs,segment=t*cfg.segments,k=Math.floor(segment);
+   const base=rachis[k].clone().lerp(rachis[k+1],segment-k);
    const reach=(.16+.43*Math.sin(Math.PI*(t-.10)/.95))*(1-.22*(upper?1:0));
    for(const sign of [-1,1]){
     const edge=side.clone().multiplyScalar(sign);
