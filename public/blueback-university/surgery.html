@@ -69,8 +69,16 @@
 <div class="filters"><label>Framing<select id="framing"></select></label><label>Variant<select id="variant"></select></label></div>
 <div class="row"><button id="earlier">← Previous</button><button id="later">Next →</button><button id="random">Random point</button></div></div>
 <div class="panel dark"><span class="over" id="pointId"></span><h2 id="pointTitle"></h2><p id="pointText"></p>
-<div class="row"><button class="mint" id="speakPoint">Read aloud</button><a id="pointPlay" class="button glass" href="#catalogue">Practice case</a></div></div></div>
-<div class="panel"><h2>Recorded lessons</h2><p>130 supplied recordings cover seven procedures. The guided craniotomy room has ten additional voice clips. Other scripts use the voice on your device.</p>
+<p class="voice-note" id="audioSource"></p>
+<div class="row"><button class="mint" id="speakPoint">Read aloud</button><button id="nextVoice">Next recording</button><a id="pointPlay" class="button glass" href="#catalogue">Practice case</a></div>
+<div id="howardSound" hidden><audio id="howardPlayer" controls preload="none" aria-label="Instructor Howard recording"></audio>
+<details><summary>Recording transcript</summary><p id="spokenText"></p></details></div></div></div>
+<section class="panel bb-voice" aria-label="Recorded audio on this device">
+<div><p class="over">Blueback voice library</p><h2><span id="voiceCount">140</span> of 1,000,000 clips</h2>
+<p id="voiceBreakdown"></p><p>Import a Blueback Howard ZIP directly. Keep your files for other devices.</p></div>
+<div><input hidden type="file" accept=".zip,application/zip" multiple id="voiceImports" aria-label="Choose a recording pack">
+<button class="primary" id="importVoice">Add recording packs</button><p id="voiceNotice" role="status"></p></div></section>
+<div class="panel"><h2>Original recordings</h2><p>These 130 original recordings cover seven procedures. The guided craniotomy room contains ten more. Choose a numbered teaching point above for Howard’s new recordings.</p>
 <div class="filters"><select aria-label="Recorded procedure" id="voiceCase"></select><select id="clip" aria-label="Recording"></select><button id="playClip" class="primary">Play recording</button></div>
 <audio id="playback" preload="none" controls aria-label="Teaching narration"></audio><p id="words"></p></div>
 </section>

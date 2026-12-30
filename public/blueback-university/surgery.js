@@ -3,6 +3,8 @@ import {charts,types,pointNumber,pointByNumber,count} from './surgery-catalog.js
 import {ProcedureSim,RUNNER_TOOLS as tools,TP_FRAMINGS,TP_STATES,composePoint} from './surgery-engine.js';
 import {recordSkillEvent} from './blueback-sim-addon.js';
 
+import {starter,starterAudio} from './surgery-howard.js';
+import {createCollection,ORIGINAL} from './surgery-packs.js';
 const $=id=>document.getElementById(id);
 const put=(id,text)=>$(id).textContent=text;
 const add=(p,tag,text,cls='')=>{const n=document.createElement(tag);n.className=cls;n.textContent=text;p.append(n);return n;};
@@ -18,7 +20,7 @@ function note(msg){
  put('status',msg);clearTimeout(noteTimer);noteTimer=setTimeout(()=>put('status',''),5000);
 }
 function silence(){
- ++playing; $('playback').pause(); globalThis.speechSynthesis?.cancel();
+ ++playing; $('playback').pause(); $('howardPlayer').pause(); globalThis.speechSynthesis?.cancel();
  $('listen').setAttribute('aria-pressed','false');
 }
 function say(words,btn){
@@ -88,11 +90,12 @@ on('playClip',async()=>{
   track.src=pack.default[c.file];await track.play();
  }catch{if(id===trackRequest){note('Recording unavailable. Trying your device voice.');say($('words').textContent);}}
 });
-track.onplay=()=>globalThis.speechSynthesis?.cancel();
+track.onplay=()=>{globalThis.speechSynthesis?.cancel();$('howardPlayer').pause()};
 function stepList(){
  const c=cases.find(c=>c.id===$('pCase').value);fill('pStep',c.steps);
 }
 function showPoint(n){
+ refreshHoward(n);
  const p=point=pointByNumber(n);$('serial').value=n;$('pCase').value=p.procedure;stepList();$('pStep').value=p.step;
  const j=Math.floor((n-1)/804);$('state').value=TP_STATES[j%4];$('framing').value=TP_FRAMINGS[Math.floor(j/4)%4];
  $('type').value=types[Math.floor(j/16)%8];$('variant').value=String(Math.floor(j/128));
@@ -112,7 +115,80 @@ $('jump').onsubmit=e=>{e.preventDefault();move(+$('serial').value)};
 $('pCase').onchange=()=>{stepList();adapt()};
 for(const k of ['pStep','type','state','framing','variant'])$(k).onchange=adapt;
 on('earlier',()=>move(+$('serial').value-1));on('later',()=>move(+$('serial').value+1));
-on('random',()=>move(1+Math.floor(Math.random()*count)));on('speakPoint',()=>say(point.narration));
+on('random',()=>move(1+Math.floor(Math.random()*count)));
+const collection=createCollection(starter,starterAudio);
+const howard=$('howardPlayer');
+let objectURL=null,recordingId=0,selectedAudio=0;
+howard.onplay=()=>{track.pause();globalThis.speechSynthesis?.cancel()};
+function updateTotal(){
+ const total=collection.count();
+ put('voiceCount',total.toLocaleString('en-US'));
+ put('voiceBreakdown',ORIGINAL+' original clips and '+(total-ORIGINAL).toLocaleString('en-US')+' Howard recordings available in this browser.');
+}
+function clearPlayer(){
+  howard.pause();howard.removeAttribute('src');howard.load();
+  if(objectURL){URL.revokeObjectURL(objectURL);objectURL=null}
+  $('howardSound').hidden=true;
+}
+function refreshHoward(n){
+ selectedAudio=n;recordingId++;clearPlayer();
+ const available=collection.has(n);
+ put('audioSource',available?'Recorded by the Blueback voice engine · Instructor Howard':'Device voice · No recording loaded for this point.');
+ put('speakPoint',available?'Play Howard':'Read aloud');
+}
+collection.ready.then(()=>{
+ updateTotal();
+ if(selectedAudio&&!howard.currentSrc)refreshHoward(selectedAudio);
+});
+on('nextVoice',()=>move(collection.next(selectedAudio)));
+on('speakPoint',async()=>{
+ const n=selectedAudio;
+ if(!collection.has(n)){say(point.narration);return}
+ silence();
+ const session=playing,ticket=++recordingId;
+ try{
+  const item=await collection.get(n);
+  if(ticket!==recordingId||session!==playing)return;
+  const src=await item.source();
+  if(ticket!==recordingId||session!==playing){if(src.startsWith('blob:'))URL.revokeObjectURL(src);return}
+  clearPlayer();
+  if(src.startsWith('blob:'))objectURL=src;
+  howard.src=src;
+  put('spokenText',item.text);
+  $('howardSound').hidden=false;await howard.play();
+ }catch(e){
+  if(ticket!==recordingId||session!==playing)return;
+  if(e.name==='NotAllowedError'){note('Press play on the audio controls.');return}
+  clearPlayer();note('Recording unavailable. Using device speech for this point.');say(point.narration);
+ }
+});
+on('importVoice',()=>$('voiceImports').click());
+$('voiceImports').onchange=async()=>{
+ const files=[...$('voiceImports').files];
+ $('voiceImports').value='';if(!files.length)return;
+ $('importVoice').disabled=true;
+ let added=0,reused=0,temporary=0;
+ try{
+  const decoder=new OfflineAudioContext(1,1,24000);
+  for(const [i,file] of files.entries()){
+   put('voiceNotice','Checking pack '+(i+1)+' of '+files.length+'…');
+   const result=await collection.add(file,async raw=>{
+    const decoded=await decoder.decodeAudioData(raw);
+    if(decoded.numberOfChannels!==1||!decoded.getChannelData(0).some(x=>Math.abs(x)>.01))throw Error('Missing or silent audio.');
+    return decoded.duration;
+   });
+   if(result==='duplicate')reused++;else added++;
+   if(result==='temporary')temporary++;
+   updateTotal();
+  }
+  put('voiceNotice','Added '+added+' packs. Already available '+reused+'. '+(temporary?'Storage unavailable. Reload the ZIP next session.':''));
+ }catch(e){put('voiceNotice','Stopped after adding '+added+' packs. '+e.message)}
+ finally{
+  $('importVoice').disabled=false;
+  if(selectedAudio&&howard.paused)refreshHoward(selectedAudio);
+ }
+};
+
 
 let sim,active=false,assisted=false,logged=false,request=0,last=0,acc=0,runSeed=1989,began=false,frozen=false;
 const canvas=$('field'),ctx=canvas.getContext('2d');
