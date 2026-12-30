@@ -1,0 +1,67 @@
+name: Badly Broken tabletop props reserve QA
+on:
+  pull_request:
+    branches: [main]
+    paths:
+      - 'axiom0-casino/floor/badly-broken.js'
+      - 'tests/badly-book-props/**'
+      - '.github/workflows/badly-book-props-reserve.yml'
+permissions:
+  contents: read
+jobs:
+  qa:
+    if: github.head_ref == 'realism/badly-book-props-20261229-1947'
+    runs-on: ubuntu-latest
+    timeout-minutes: 25
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: ${{ github.event.pull_request.head.sha }}
+          fetch-depth: 3
+          persist-credentials: false
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '24'
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: Setup pinned local renderer and exact base
+        run: |
+          git merge-base --is-ancestor 83e91f298e34b46bf66fc766ebf29ec47a37cd3d HEAD
+          npm install --prefix "$RUNNER_TEMP/badly-deps" --ignore-scripts --no-audit --no-fund --no-save three@0.170.0 esbuild@0.25.12
+          ln -s "$RUNNER_TEMP/badly-deps/node_modules" node_modules
+          mkdir -p "$RUNNER_TEMP/badly-fixture"/{before,after} "$RUNNER_TEMP/badly-evidence"
+          # Same existing glTF entry and exact pinned bundler as deploy/build-casino.mjs.
+          node_modules/.bin/esbuild axiom0-casino/floor/gltf-src.js --bundle --minify --format=esm --target=es2022 --external:three --outfile="$RUNNER_TEMP/gltf.js"
+          sed -i 's@from"three"@from"./three.module.js"@g' "$RUNNER_TEMP/gltf.js"
+          ! grep -q 'from"three"' "$RUNNER_TEMP/gltf.js"
+          for phase in before after; do
+            for f in badly-broken.js badly-core.js badly-lines.js badly-broken.html badly-broken.css walk-kit.js walk-kit.css story-kit.js story-voice.js kc-tour-lines.js ales-core.js ales-models.js ales-circle.css noir-models.js motor-pool.js truth-ave-humans.js i70-fleet.js i70-bike.js i70-car.js i70-light.js i70-vehicle.js; do
+              cp "axiom0-casino/floor/$f" "$RUNNER_TEMP/badly-fixture/$phase/"
+            done
+            cp node_modules/three/build/three.module.js "$RUNNER_TEMP/badly-fixture/$phase/"
+            cp "$RUNNER_TEMP/gltf.js" "$RUNNER_TEMP/badly-fixture/$phase/"
+            mkdir -p "$RUNNER_TEMP/badly-fixture/$phase/kc3d"
+            cp axiom0-casino/floor/kc3d/humans.js axiom0-casino/floor/kc3d/human_*.glb.gz axiom0-casino/floor/kc3d/human_*.webp "$RUNNER_TEMP/badly-fixture/$phase/kc3d/"
+          done
+          git show 83e91f298e34b46bf66fc766ebf29ec47a37cd3d:axiom0-casino/floor/badly-broken.js > "$RUNNER_TEMP/badly-fixture/before/badly-broken.js"
+          python -m pip install playwright==1.62.0
+          python -m playwright install --with-deps chromium
+      - name: Native exact-source geometry and original game suite
+        run: |
+          set -o pipefail
+          set +e
+          BADLY_SOURCE="$RUNNER_TEMP/badly-fixture/before/badly-broken.js" node --test tests/badly-book-props/props.test.mjs > "$RUNNER_TEMP/badly-evidence/native-before.txt" 2>&1
+          code=$?
+          set -e
+          cat "$RUNNER_TEMP/badly-evidence/native-before.txt"
+          test "$code" -eq 1
+          grep -F '"intersect":90' "$RUNNER_TEMP/badly-evidence/native-before.txt"
+          node --test tests/badly-book-props/props.test.mjs test-badly.mjs | tee "$RUNNER_TEMP/badly-evidence/native-after.txt"
+      - name: Paired actual chapter resume and refill on desktop and touch
+        run: python tests/badly-book-props/paired_browser.py --fixture "$RUNNER_TEMP/badly-fixture" --output "$RUNNER_TEMP/badly-evidence"
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: badly-book-props-reserve-evidence
+          path: ${{ runner.temp }}/badly-evidence/

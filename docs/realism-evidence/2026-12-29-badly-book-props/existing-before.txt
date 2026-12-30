@@ -1,0 +1,16 @@
+✔ a thousand cues, a hundred for each module, no two the same (26.664532ms)
+✔ the cook: minding it is clean, ignoring it is not, and the fly stops the clock (70.399938ms)
+✔ the light: stopping or cover hides you, running in the open does not (7.673849ms)
+✔ roadblocks always leave a way through (2.327457ms)
+✔ all four endings can be reached, by the choices they describe (1.85135ms)
+✔ the words teach nothing and borrow nothing (1.125416ms)
+✔ every written line has a voice, a recording, and nobody else's voice (52.907988ms)
+✔ voices take turns: a card waits for a warning, a warning never talks over a card, and Go on cuts the line (27.308862ms)
+ℹ tests 8
+ℹ suites 0
+ℹ pass 8
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 560.49316
