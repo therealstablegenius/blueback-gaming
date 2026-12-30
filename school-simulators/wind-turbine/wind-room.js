@@ -37,6 +37,13 @@ function build(){
   blade.material.roughness=.43;
  }
  const hub=new THREE.Mesh(new THREE.SphereGeometry(.30,24,16),mat(0xbbc6c8,.34,.3));hub.scale.z=.7;hub.position.z=-.10;rotor.add(hub);
+ // Original miniature model linkage: roof/nacelle front lies +.12 along rotor-local z.
+ // The hub ends at +.11; seat a rotating shaft in the existing hub and meet the
+ // stationary face. An independent stationary collar has an open radial bore.
+ const shaft=new THREE.Mesh(new THREE.CylinderGeometry(.09,.09,.075,24),mat(0x65737b,.31,.55));
+ shaft.name='wind-rotating-shaft';shaft.rotation.x=Math.PI/2;shaft.position.z=.0825;rotor.add(shaft);
+ const collar=new THREE.Mesh(new THREE.TorusGeometry(.135,.012,10,28),mat(0x394b55,.43,.38));
+ collar.name='wind-stationary-collar';collar.position.copy(rotor.position);collar.position.z+=.126;turbine.add(collar);
  box(5.6,.20,3.5,0,.0,0,mat(0x69777e,.85));
  box(1.35,.13,1.35,-.48,.13,0,mat(0x364b54,.52,.25));
  for(let x=-2.5;x<=2.5;x+=.5)box(.024,.014,3.1,x,.111,0,mat(0x9caeb0,.8));
