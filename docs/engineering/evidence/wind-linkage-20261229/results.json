@@ -1,0 +1,99 @@
+{
+  "asOf": "2026-12-29T18:51:00-06:00",
+  "parent": "e2ae9d11cda8268bd14c5e648e473d369e444d8b",
+  "node": "24.24.0",
+  "three": "0.170.0",
+  "mode": "CPU real Three authored scene geometry; WebGL constructor stub; no physical validation",
+  "files": {
+    "school-simulators/wind-turbine/wind-room.js": {
+      "parent": "b79930c0dbe2722356f391b69038ca179f356317",
+      "candidate": "e548e907cdb942ede5fd477daf26bd03f10462a7"
+    },
+    "school-simulators/wind-turbine/wind-core.js": {
+      "parent": "ad0bffd62b76048e58e43eefe4389aa55a885df8",
+      "candidate": "ad0bffd62b76048e58e43eefe4389aa55a885df8"
+    },
+    "school-simulators/wind-room.test.mjs": {
+      "parent": "988060fec00f5516a6b44a0eaf4138c020830507",
+      "candidate": "988060fec00f5516a6b44a0eaf4138c020830507"
+    },
+    "school-simulators/wind-latch.test.mjs": {
+      "parent": "c97d15562163b94a9ad05cff5d1227b213c605c5",
+      "candidate": "c97d15562163b94a9ad05cff5d1227b213c605c5"
+    },
+    "school-simulators/wind-integrity.test.mjs": {
+      "parent": "aee0951d3d26f2f90f83edb07f9ff4faf6f3fc92",
+      "candidate": "aee0951d3d26f2f90f83edb07f9ff4faf6f3fc92"
+    },
+    "axiom0-casino/floor/practice3d-models.js": {
+      "parent": "2ada4b5fd540d12ae01ef2dfb5de2cf9986a468d",
+      "candidate": "2ada4b5fd540d12ae01ef2dfb5de2cf9986a468d"
+    },
+    "axiom0-casino/floor/motor-pool.js": {
+      "parent": "1ccf52151d3c2ad0f9b59886e985e42b3989e116",
+      "candidate": "1ccf52151d3c2ad0f9b59886e985e42b3989e116"
+    },
+    "axiom0-casino/floor/cdl-rig-view.js": {
+      "parent": "99a37c6e3f8945096e9f9ebe5f3479d46ad3075b",
+      "candidate": "99a37c6e3f8945096e9f9ebe5f3479d46ad3075b"
+    },
+    "axiom0-casino/floor/i70-fleet.js": {
+      "parent": "085372ec0f841055499e7d022f4af438afc6b60a",
+      "candidate": "085372ec0f841055499e7d022f4af438afc6b60a"
+    },
+    "axiom0-casino/floor/i70-bike.js": {
+      "parent": "b6a32046591ab5168ff3f509421875ac6ea974fa",
+      "candidate": "b6a32046591ab5168ff3f509421875ac6ea974fa"
+    },
+    "axiom0-casino/floor/i70-car.js": {
+      "parent": "b74a8ee7c1451fe4ce5c48f9906b49171db9fff1",
+      "candidate": "b74a8ee7c1451fe4ce5c48f9906b49171db9fff1"
+    },
+    "axiom0-casino/floor/i70-light.js": {
+      "parent": "106176cbae4e43fd6f0f5ef58e958403e82189d6",
+      "candidate": "106176cbae4e43fd6f0f5ef58e958403e82189d6"
+    },
+    "axiom0-casino/floor/i70-vehicle.js": {
+      "parent": "10b978d0328bde035ce31d9b6c713b7b755920d0",
+      "candidate": "10b978d0328bde035ce31d9b6c713b7b755920d0"
+    },
+    "axiom0-casino/floor/cdl-training-core.js": {
+      "parent": "fd1964eb1b9b18fc8a762ce619b9b006dea29ffd",
+      "candidate": "fd1964eb1b9b18fc8a762ce619b9b006dea29ffd"
+    }
+  },
+  "testFile": "f28f153c447e9cddb90c0afa6c52111c78a9fabd",
+  "existingParent": 20,
+  "negativeParentPass": 0,
+  "negativeParentFail": 2,
+  "candidatePass": 22,
+  "candidateFail": 0,
+  "candidateRepeat": 2,
+  "metrics": {
+    "BASELINE": {
+      "three": "170",
+      "face": -0.2613430230890125,
+      "hubBack": -0.26569872594788374,
+      "gap": 0.004355702858871213,
+      "bladeClearance": 0.03506350969446115
+    },
+    "CONTACT": {
+      "front": -0.2940108899412484,
+      "back": -0.26134301205512184,
+      "faceResidual": -1.1033890690015369e-08,
+      "seated": 74
+    },
+    "SWEEP": {
+      "phases": 720,
+      "maxResidual": 1.1033890690015369e-08,
+      "minBladeClearance": 0.03506350969446115,
+      "minHubCollar": 0.0019981038267513074,
+      "minRadial": 0.014373862583343465
+    }
+  },
+  "toleranceSceneUnits": 1e-07,
+  "independentReview": "independently confirmed baseline gap and residual; no hardware claims",
+  "browser": "pending read-only PR CI: local launcher has no executable",
+  "build": "pending exact isolated package and full school/Institute regressions",
+  "release": "HOLD; no map or production write"
+}

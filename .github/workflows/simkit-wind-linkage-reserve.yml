@@ -1,0 +1,79 @@
+name: SimKit wind linkage reserve verification
+on:
+  pull_request:
+    branches: ['reserve/simkit-wind-integrity-20261229']
+    paths:
+      - 'school-simulators/wind-turbine/**'
+      - 'school-simulators/wind-linkage.test.mjs'
+      - 'school-simulators/wind-integrity-browser.py'
+      - '.github/workflows/simkit-wind-linkage-reserve.yml'
+permissions:
+  contents: read
+jobs:
+  paired:
+    if: github.head_ref == 'reserve/simkit-wind-linkage-20261229'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 26
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: ${{ github.event.pull_request.head.sha }}
+          persist-credentials: false
+          path: candidate
+      - uses: actions/checkout@v4
+        with:
+          ref: e2ae9d11cda8268bd14c5e648e473d369e444d8b
+          persist-credentials: false
+          path: parent
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 24
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: |
+          cd candidate
+          npm install --no-audit --no-fund
+          ln -s "$PWD/node_modules" ../parent/node_modules
+      - name: Exact geometry baseline must fail; candidate and unchanged model tests must pass
+        run: |
+          cp candidate/school-simulators/wind-linkage.test.mjs parent/school-simulators/
+          cd parent
+          node --test school-simulators/wind-room.test.mjs school-simulators/wind-latch.test.mjs school-simulators/wind-integrity.test.mjs
+          if node --test school-simulators/wind-linkage.test.mjs > ../parent-linkage.log 2>&1; then
+            cat ../parent-linkage.log; exit 1
+          fi
+          cat ../parent-linkage.log
+          grep -F 'rotating physical display bridge is absent' ../parent-linkage.log
+          cd ../candidate
+          cmp school-simulators/wind-turbine/wind-core.js ../parent/school-simulators/wind-turbine/wind-core.js
+          node --test school-simulators/wind-room.test.mjs school-simulators/wind-latch.test.mjs school-simulators/wind-integrity.test.mjs school-simulators/wind-linkage.test.mjs | tee ../candidate-linkage.log
+        shell: bash
+      - name: School and Institute regression
+        working-directory: candidate
+        run: node --test school-simulators/*.test.mjs institute/test/*.test.mjs
+      - name: Isolated exact school previews (not shared production)
+        if: success() || failure()
+        run: |
+          (cd parent && node school-simulators/build.mjs)
+          (cd candidate && node school-simulators/build.mjs)
+      - name: Software Chromium setup
+        if: success() || failure()
+        run: |
+          python -m pip install playwright==1.55.0
+          python -m playwright install --with-deps chromium
+      - name: Paired real desktop and touch-emulated rendering, controls, loss and fresh reload
+        if: success() || failure()
+        run: |
+          (cd parent && python ../candidate/school-simulators/wind-integrity-browser.py)
+          (cd candidate && python school-simulators/wind-integrity-browser.py)
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: wind-linkage-paired-evidence
+          path: |
+            parent-linkage.log
+            candidate-linkage.log
+            parent/wind-integrity-evidence
+            candidate/wind-integrity-evidence
+          if-no-files-found: ignore
