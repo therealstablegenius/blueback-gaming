@@ -1,0 +1,123 @@
+{
+  "parent": "7be77ddfe73895fea2e49f4839e5aa6fffdee00c",
+  "main": "d4c045bf766241eda33f7eeb719efb189fb69fcb",
+  "school": "194eb8022aa24a0db9316f13481be3345e9e14d1",
+  "baselineNative": {
+    "pass": 71,
+    "fail": 0,
+    "skip": 0
+  },
+  "candidateNative": {
+    "pass": 73,
+    "fail": 0,
+    "skip": 0
+  },
+  "newRegressionOnParent": {
+    "pass": 1,
+    "fail": 1
+  },
+  "scopedBuild": {
+    "files": 65,
+    "rooms": 23,
+    "bonus": 5,
+    "parent": "pass",
+    "candidate": "pass"
+  },
+  "runtime": "Node 24.24.0; Three r170; Chromium 158.0.8127.0 software SwiftShader on AMD EPYC 9V74 virtualized host",
+  "geometry": {
+    "samples": 101,
+    "railChecks": 202,
+    "beforeDisconnected": 42,
+    "afterDisconnected": 0,
+    "beforeMinYOverlap": -0.1900000042,
+    "afterMinYOverlap": 0.0850000435,
+    "legacyMeshSnapshotEqual": true,
+    "modelBoundsMaxDelta": 4.7683716e-08,
+    "unit": "authored local model units; no physical validation"
+  },
+  "browser": [
+    {
+      "profile": "desktop",
+      "browser": "158.0.8127.0",
+      "viewport": {
+        "width": 1280,
+        "height": 800
+      },
+      "renderer": {
+        "renderer": "ANGLE (Google, Vulkan 1.3.0 (SwiftShader Device (Subzero) (0x0000C0DE)), SwiftShader driver)",
+        "width": 882,
+        "height": 432
+      },
+      "beforeRafMs": {
+        "p50": 16.699999999999818,
+        "p95": 33.40000000000009,
+        "p99": 1716.6000000000004
+      },
+      "afterRafMs": {
+        "p50": 16.699999999999818,
+        "p95": 100,
+        "p99": 1533.3000000000002
+      },
+      "rafSampleCount": 45,
+      "complete": true,
+      "pickupAndDepositNoSnap": true,
+      "collisionPoseHeld": true,
+      "noOverflow": true,
+      "errors": [],
+      "external": [],
+      "reducedMotion": false,
+      "contextRecovery": "reload resets exercise; no state restoration claim"
+    },
+    {
+      "profile": "touch",
+      "browser": "158.0.8127.0",
+      "viewport": {
+        "width": 390,
+        "height": 844
+      },
+      "renderer": {
+        "renderer": "ANGLE (Google, Vulkan 1.3.0 (SwiftShader Device (Subzero) (0x0000C0DE)), SwiftShader driver)",
+        "width": 364,
+        "height": 396
+      },
+      "beforeRafMs": {
+        "p50": 16.699999999999818,
+        "p95": 66.60000000000014,
+        "p99": 2583.2
+      },
+      "afterRafMs": {
+        "p50": 16.699999999999818,
+        "p95": 83.29999999999995,
+        "p99": 1183.4
+      },
+      "rafSampleCount": 45,
+      "complete": true,
+      "pickupAndDepositNoSnap": true,
+      "collisionPoseHeld": true,
+      "noOverflow": true,
+      "errors": [],
+      "external": [],
+      "reducedMotion": true
+    }
+  ],
+  "screenshotSha256": {
+    "desktop-after.png": "54d1b53c14746724b362be129540e502671994191443c4f1326ee3cd716f6cc4",
+    "desktop-before.png": "78a8842d7f1baace13ccc794f7e10333011ec32635c60890f3bf9942bb89ba5f",
+    "desktop-raised.png": "c2ff7b9f550d628d53587ae984a349509800324274c9e35fb90a9d630e9510bf",
+    "touch-after.png": "11c1afe11f2b6c79e3d18952f700dda7158d6c4163ca2a58e51336c06dd655ad",
+    "touch-before.png": "9056f17eda8f3bc3888e8662abefe2cf9cb89e189cccedba96fb87e37e0c3475",
+    "touch-raised.png": "7f4c7dab9d3f34405fd915b500875b57926fa0aa30f42a4d6f9da7a6b16b5c6e"
+  },
+  "liveReadOnly": {
+    "manifestCommit": "d4c045bf766241eda33f7eeb719efb189fb69fcb",
+    "fingerprint": "810ed54b1e6b02b0fd1cc080708ec390f32be0f33b944ea831507dc6dfd9b2de",
+    "existingKCSession": "Public safety panel Simulation ready; not a fresh boot or actual route movement",
+    "monitorRun": 52706322699,
+    "httpPassed": 22,
+    "httpTotal": 34,
+    "browserPassed": 0,
+    "browserTotal": 5,
+    "walkTimeoutSeconds": 90,
+    "noLiveWrites": true
+  }
+}

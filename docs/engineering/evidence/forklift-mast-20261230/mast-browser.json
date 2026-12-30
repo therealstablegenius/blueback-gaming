@@ -1,0 +1,65 @@
+[
+  {
+    "profile": "desktop",
+    "browser": "158.0.8127.0",
+    "viewport": {
+      "width": 1280,
+      "height": 800
+    },
+    "renderer": {
+      "renderer": "ANGLE (Google, Vulkan 1.3.0 (SwiftShader Device (Subzero) (0x0000C0DE)), SwiftShader driver)",
+      "width": 882,
+      "height": 432
+    },
+    "beforeRafMs": {
+      "p50": 16.699999999999818,
+      "p95": 33.40000000000009,
+      "p99": 1716.6000000000004
+    },
+    "afterRafMs": {
+      "p50": 16.699999999999818,
+      "p95": 100,
+      "p99": 1533.3000000000002
+    },
+    "rafSampleCount": 45,
+    "complete": true,
+    "pickupAndDepositNoSnap": true,
+    "collisionPoseHeld": true,
+    "noOverflow": true,
+    "errors": [],
+    "external": [],
+    "reducedMotion": false,
+    "contextRecovery": "reload resets exercise; no state restoration claim"
+  },
+  {
+    "profile": "touch",
+    "browser": "158.0.8127.0",
+    "viewport": {
+      "width": 390,
+      "height": 844
+    },
+    "renderer": {
+      "renderer": "ANGLE (Google, Vulkan 1.3.0 (SwiftShader Device (Subzero) (0x0000C0DE)), SwiftShader driver)",
+      "width": 364,
+      "height": 396
+    },
+    "beforeRafMs": {
+      "p50": 16.699999999999818,
+      "p95": 66.60000000000014,
+      "p99": 2583.2
+    },
+    "afterRafMs": {
+      "p50": 16.699999999999818,
+      "p95": 83.29999999999995,
+      "p99": 1183.4
+    },
+    "rafSampleCount": 45,
+    "complete": true,
+    "pickupAndDepositNoSnap": true,
+    "collisionPoseHeld": true,
+    "noOverflow": true,
+    "errors": [],
+    "external": [],
+    "reducedMotion": true
+  }
+]
