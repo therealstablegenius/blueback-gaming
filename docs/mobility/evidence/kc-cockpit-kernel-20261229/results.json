@@ -1,0 +1,98 @@
+{
+  "schema": "blueback-cockpit-kernel-regression-v1",
+  "asOf": "2026-12-29T18:09:00-06:00",
+  "scope": "Read-only local real KernelTrack and core under two fictional bounded command fixtures, not map/game integration, physical aircraft, production or browser",
+  "node": "24.24.0",
+  "baseline": {
+    "commit": "17c869756485cfce62cd3eb61dd69b3d745c3d18",
+    "kc-flight.js": "f45cd13e8a7e3a15f7119e1ce2691b94c3086b49",
+    "aerospace-core.js": "1fa6b8ef8793a380fac7e3a21d4ce60dce9ba4dd",
+    "expectedFirstStepFailures": 2,
+    "message": "TypeError: c.step is not a function"
+  },
+  "current": {
+    "commit": "19f041ec242dbd4e5087467e7bcc2085ce7c3ba4",
+    "kc-flight.js": "24a5ea442f989ba76c2d60d9e7d52c01312a538d",
+    "aerospace-core.js": "cdc9e55fc51da36771dab033a05cbf3027731c1f",
+    "sourceMotionDecoder": "b3d1cfded4d0d88a074a997fba37d68a50ec3aa6",
+    "existingNativeTestCount": 14,
+    "newTestsPassed": 4,
+    "newTestsRuns": 3,
+    "stepsPerRun": 960,
+    "maxAllowedVelocityErrorMS": 1e-09,
+    "sameTraceAcrossRuns": true,
+    "profiles": [
+      {
+        "profile": "ducted-craft-mass",
+        "stepsPerReplay": 240,
+        "replays": 2,
+        "summary": {
+          "checks": 240,
+          "maxSpeedError": 1.4210854715202004e-14,
+          "maxPoseError": 0,
+          "initial": {
+            "worldMS": 51.473870292052965,
+            "groundMS": 50.00722637658721,
+            "airRelativeMS": 50.654430255516495
+          },
+          "last": {
+            "worldMS": 51.89098836222345,
+            "groundMS": 50.50380054176264,
+            "airRelativeMS": 51.05736458286303
+          }
+        },
+        "traceSHA256": "91559af0fbafcaba697f12b0be1c8aebdb51172f2a2852370c27aa4740882b35"
+      },
+      {
+        "profile": "tour-paraglider-mass",
+        "stepsPerReplay": 240,
+        "replays": 2,
+        "summary": {
+          "checks": 240,
+          "maxSpeedError": 3.552713678800501e-15,
+          "maxPoseError": 0,
+          "initial": {
+            "worldMS": 13.63175081749117,
+            "groundMS": 13.608249832391778,
+            "airRelativeMS": 13.71631538128092
+          },
+          "last": {
+            "worldMS": 14.14469753981216,
+            "groundMS": 14.103262053381721,
+            "airRelativeMS": 14.151076791539799
+          }
+        },
+        "traceSHA256": "6a65058a79ced49a22a9a9bc99199ba1ee7c4fa15520ee5a787a2247d3af236a"
+      }
+    ]
+  },
+  "liveReadOnly": {
+    "manifestCommit": "99c7c2ab761716e2eb500532ba01c4ca1746db77",
+    "health": "ok DEMO_ONLY",
+    "kmkcAir": {
+      "state": "NOT_CONFIGURED",
+      "source": "OBSERVED",
+      "tracks": 0
+    },
+    "kcRail": {
+      "state": "NOT_CONFIGURED",
+      "source": "NONE",
+      "tracks": 0
+    },
+    "fullMapBoot": "not checked this pass; independent 17:07 initial desktop only",
+    "releaseGates": "blocked"
+  },
+  "providerQualification": {
+    "publicScheduledServicesCorroborated": 2,
+    "scope": "MCI schedule only, not position, separate from KMKC",
+    "directAircraftProviderCalls": 0,
+    "directRailProviderCalls": 0,
+    "eligibleCurrentObservations": 0,
+    "privacySourceFreshnessAltitude": "unverified; sole-poller HOLD",
+    "providerDrafts": 2,
+    "sentMatchingInquiry": 0,
+    "inboundMatchingReply": 0,
+    "costIncurredUSD": 0
+  },
+  "businessMetrics": "unknown; no engagement or revenue claims"
+}
