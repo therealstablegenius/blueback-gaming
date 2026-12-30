@@ -1,0 +1,502 @@
+{
+  "parent": "9575411e3d764c80a89860ff350e3d53624ad6f5",
+  "method": "Local direct-room paired disposable loopback, exact source/module dependencies and pinned r170, real Chromium 158 SwiftShader software rendering, AMD EPYC 9V74 host reported; no real GPU or phone; 60 RAF intervals each sequential phase",
+  "profiles": [
+    {
+      "profile": "desktop",
+      "browser": "158.0.8127.0",
+      "viewport": {
+        "width": 1280,
+        "height": 800
+      },
+      "baselineRenderer": {
+        "name": "ANGLE (Google, Vulkan 1.3.0 (SwiftShader Device (Subzero) (0x0000C0DE)), SwiftShader driver)",
+        "width": 760,
+        "height": 480
+      },
+      "baselineTrack": {
+        "ties": 36,
+        "rails": 2,
+        "deckGaps": [
+          0.007500000521540644,
+          0.007500000521540644
+        ],
+        "railGaps": [
+          -0.012499999403953556,
+          -0.012499999403953556
+        ],
+        "wheelGaps": [
+          7.450581818169155e-11,
+          7.450581818169155e-11,
+          7.450581818169155e-11,
+          7.450581818169155e-11
+        ],
+        "railY": 0.08999999932944774,
+        "segments": 20,
+        "meshes": 139,
+        "triangles": 2852,
+        "rotation": -0.0
+      },
+      "candidateTrack": {
+        "ties": 36,
+        "rails": 2,
+        "deckGaps": [
+          9.313225746154785e-10,
+          9.313225746154785e-10
+        ],
+        "railGaps": [
+          1.0058283789193823e-09,
+          1.0058283789193823e-09
+        ],
+        "wheelGaps": [
+          7.450581818169155e-11,
+          7.450581818169155e-11,
+          7.450581818169155e-11,
+          7.450581818169155e-11
+        ],
+        "railY": 0.08999999932944774,
+        "segments": 64,
+        "meshes": 139,
+        "triangles": 3556,
+        "rotation": -0.0
+      },
+      "baselineRolling": {
+        "ties": 36,
+        "rails": 2,
+        "deckGaps": [
+          0.007500000521540644,
+          0.007500000521540644
+        ],
+        "railGaps": [
+          -0.012499999403953556,
+          -0.012499999403953556
+        ],
+        "wheelGaps": [
+          0.0011680430872554604,
+          0.0011680430872554604,
+          0.0011680430872554604,
+          0.0011680430872554604
+        ],
+        "railY": 0.08999999932944774,
+        "segments": 20,
+        "meshes": 139,
+        "triangles": 2852,
+        "rotation": -15.892857142857114
+      },
+      "candidateRolling": {
+        "ties": 36,
+        "rails": 2,
+        "deckGaps": [
+          9.313225746154785e-10,
+          9.313225746154785e-10
+        ],
+        "railGaps": [
+          1.0058283789193823e-09,
+          1.0058283789193823e-09
+        ],
+        "wheelGaps": [
+          9.187295599843992e-06,
+          9.187295599843992e-06,
+          9.187295599843992e-06,
+          9.187295599843992e-06
+        ],
+        "railY": 0.08999999932944774,
+        "segments": 64,
+        "meshes": 139,
+        "triangles": 3556,
+        "rotation": -15.892857142857114
+      },
+      "baselineSolid": {
+        "cartMinX": -0.4511904758924565,
+        "cartMaxX": 0.4488095237499157,
+        "barrierMinX": 0.659999995328942,
+        "barrierMaxX": 1.140000004671058,
+        "solidClearanceM": 0.21119047157902637,
+        "modelGapM": 0.2111904761904797,
+        "positionM": -0.0011904761904796887,
+        "guardContact": false
+      },
+      "candidateSolid": {
+        "cartMinX": -0.4511904758924565,
+        "cartMaxX": 0.4488095237499157,
+        "barrierMinX": 0.659999995328942,
+        "barrierMaxX": 1.140000004671058,
+        "solidClearanceM": 0.21119047157902637,
+        "modelGapM": 0.2111904761904797,
+        "positionM": -0.0011904761904796887,
+        "guardContact": false
+      },
+      "renderer": {
+        "name": "ANGLE (Google, Vulkan 1.3.0 (SwiftShader Device (Subzero) (0x0000C0DE)), SwiftShader driver)",
+        "width": 760,
+        "height": 480
+      },
+      "baselineIdleRafMs": [
+        16.7,
+        16.8,
+        450
+      ],
+      "baselineActiveRafMs": [
+        33.3,
+        83.4,
+        133.3
+      ],
+      "candidateIdleRafMs": [
+        16.7,
+        16.7,
+        33.3
+      ],
+      "candidateActiveRafMs": [
+        33.4,
+        66.7,
+        116.7
+      ],
+      "sampleCount": 60,
+      "percentiles": [
+        "p50",
+        "p95",
+        "p99"
+      ],
+      "restDropout": {
+        "trainingOnly": true,
+        "model": "fictional tabletop trolley v2",
+        "ticks": 16,
+        "simulatedSeconds": 0.26666666666666666,
+        "sensor": {
+          "source": "SYNTHETIC",
+          "status": "SYNTHETIC STALE",
+          "sequence": 0,
+          "measurementTimeS": 0,
+          "deliveryTimeS": 0,
+          "ageS": 0.26666666666666666,
+          "lastGapM": null,
+          "dropTimeS": 0,
+          "latchTimeS": 0.24999999999999997,
+          "latchPositionM": -3
+        },
+        "faultReason": "sensor-stale",
+        "positionM": -3,
+        "velocityMps": 0,
+        "signedTravelM": 0,
+        "barrier": false,
+        "clearanceM": null,
+        "interlock": true,
+        "guardContact": false,
+        "complete": false
+      },
+      "movingDropout": {
+        "trainingOnly": true,
+        "model": "fictional tabletop trolley v2",
+        "ticks": 134,
+        "simulatedSeconds": 2.2333333333333303,
+        "sensor": {
+          "source": "SYNTHETIC",
+          "status": "SYNTHETIC STALE",
+          "sequence": 75,
+          "measurementTimeS": 1.2500000000000004,
+          "deliveryTimeS": 1.2500000000000004,
+          "ageS": 0.9833333333333298,
+          "lastGapM": null,
+          "dropTimeS": 1.2500000000000004,
+          "latchTimeS": 1.4999999999999996,
+          "latchPositionM": -2.1250000000000013
+        },
+        "faultReason": "sensor-stale",
+        "positionM": -1.767857142857144,
+        "velocityMps": 0,
+        "signedTravelM": 1.2321428571428579,
+        "barrier": false,
+        "clearanceM": null,
+        "interlock": true,
+        "guardContact": false,
+        "complete": false
+      },
+      "nominal": {
+        "trainingOnly": true,
+        "model": "fictional tabletop trolley v2",
+        "ticks": 361,
+        "simulatedSeconds": 6.016666666666651,
+        "sensor": {
+          "source": "SYNTHETIC",
+          "status": "SYNTHETIC FRESH",
+          "sequence": 361,
+          "measurementTimeS": 6.016666666666651,
+          "deliveryTimeS": 6.016666666666651,
+          "ageS": 0,
+          "lastGapM": null,
+          "dropTimeS": null,
+          "latchTimeS": null,
+          "latchPositionM": null
+        },
+        "faultReason": null,
+        "positionM": 1.9988095238095192,
+        "velocityMps": 0,
+        "signedTravelM": 4.998809523809513,
+        "barrier": false,
+        "clearanceM": null,
+        "interlock": false,
+        "guardContact": false,
+        "complete": true
+      },
+      "contextLossBlocked": true,
+      "simulatedBlur": true,
+      "errors": [],
+      "external": []
+    },
+    {
+      "profile": "mobile-reduced-motion",
+      "browser": "158.0.8127.0",
+      "viewport": {
+        "width": 390,
+        "height": 844
+      },
+      "baselineRenderer": {
+        "name": "ANGLE (Google, Vulkan 1.3.0 (SwiftShader Device (Subzero) (0x0000C0DE)), SwiftShader driver)",
+        "width": 364,
+        "height": 315
+      },
+      "baselineTrack": {
+        "ties": 36,
+        "rails": 2,
+        "deckGaps": [
+          0.007500000521540644,
+          0.007500000521540644
+        ],
+        "railGaps": [
+          -0.012499999403953556,
+          -0.012499999403953556
+        ],
+        "wheelGaps": [
+          7.450581818169155e-11,
+          7.450581818169155e-11,
+          7.450581818169155e-11,
+          7.450581818169155e-11
+        ],
+        "railY": 0.08999999932944774,
+        "segments": 20,
+        "meshes": 139,
+        "triangles": 2852,
+        "rotation": -0.0
+      },
+      "candidateTrack": {
+        "ties": 36,
+        "rails": 2,
+        "deckGaps": [
+          9.313225746154785e-10,
+          9.313225746154785e-10
+        ],
+        "railGaps": [
+          1.0058283789193823e-09,
+          1.0058283789193823e-09
+        ],
+        "wheelGaps": [
+          7.450581818169155e-11,
+          7.450581818169155e-11,
+          7.450581818169155e-11,
+          7.450581818169155e-11
+        ],
+        "railY": 0.08999999932944774,
+        "segments": 64,
+        "meshes": 139,
+        "triangles": 3556,
+        "rotation": -0.0
+      },
+      "baselineRolling": {
+        "ties": 36,
+        "rails": 2,
+        "deckGaps": [
+          0.007500000521540644,
+          0.007500000521540644
+        ],
+        "railGaps": [
+          -0.012499999403953556,
+          -0.012499999403953556
+        ],
+        "wheelGaps": [
+          0.0004760707520067575,
+          0.0004760707520067575,
+          0.0004760707520067575,
+          0.0004760707520067575
+        ],
+        "railY": 0.08999999932944774,
+        "segments": 20,
+        "meshes": 139,
+        "triangles": 2852,
+        "rotation": -9.821428571428564
+      },
+      "candidateRolling": {
+        "ties": 36,
+        "rails": 2,
+        "deckGaps": [
+          9.313225746154785e-10,
+          9.313225746154785e-10
+        ],
+        "railGaps": [
+          1.0058283789193823e-09,
+          1.0058283789193823e-09
+        ],
+        "wheelGaps": [
+          1.0616889783765515e-05,
+          1.0616889783765515e-05,
+          1.0616889783765515e-05,
+          1.0616889783765515e-05
+        ],
+        "railY": 0.08999999932944774,
+        "segments": 64,
+        "meshes": 139,
+        "triangles": 3556,
+        "rotation": -6.3690476190476195
+      },
+      "baselineSolid": {
+        "cartMinX": -0.4511904758924565,
+        "cartMaxX": 0.4488095237499157,
+        "barrierMinX": 0.659999995328942,
+        "barrierMaxX": 1.140000004671058,
+        "solidClearanceM": 0.21119047157902637,
+        "modelGapM": 0.2111904761904797,
+        "positionM": -0.0011904761904796887,
+        "guardContact": false
+      },
+      "candidateSolid": {
+        "cartMinX": -0.4511904758924565,
+        "cartMaxX": 0.4488095237499157,
+        "barrierMinX": 0.659999995328942,
+        "barrierMaxX": 1.140000004671058,
+        "solidClearanceM": 0.21119047157902637,
+        "modelGapM": 0.2111904761904797,
+        "positionM": -0.0011904761904796887,
+        "guardContact": false
+      },
+      "renderer": {
+        "name": "ANGLE (Google, Vulkan 1.3.0 (SwiftShader Device (Subzero) (0x0000C0DE)), SwiftShader driver)",
+        "width": 364,
+        "height": 315
+      },
+      "baselineIdleRafMs": [
+        16.7,
+        33.3,
+        316.7
+      ],
+      "baselineActiveRafMs": [
+        16.7,
+        49.9,
+        416.6
+      ],
+      "candidateIdleRafMs": [
+        16.7,
+        16.7,
+        16.8
+      ],
+      "candidateActiveRafMs": [
+        16.7,
+        16.7,
+        16.8
+      ],
+      "sampleCount": 60,
+      "percentiles": [
+        "p50",
+        "p95",
+        "p99"
+      ],
+      "restDropout": {
+        "trainingOnly": true,
+        "model": "fictional tabletop trolley v2",
+        "ticks": 15,
+        "simulatedSeconds": 0.24999999999999997,
+        "sensor": {
+          "source": "SYNTHETIC",
+          "status": "SYNTHETIC STALE",
+          "sequence": 0,
+          "measurementTimeS": 0,
+          "deliveryTimeS": 0,
+          "ageS": 0.24999999999999997,
+          "lastGapM": null,
+          "dropTimeS": 0,
+          "latchTimeS": 0.24999999999999997,
+          "latchPositionM": -3
+        },
+        "faultReason": "sensor-stale",
+        "positionM": -3,
+        "velocityMps": 0,
+        "signedTravelM": 0,
+        "barrier": false,
+        "clearanceM": null,
+        "interlock": true,
+        "guardContact": false,
+        "complete": false
+      },
+      "movingDropout": {
+        "trainingOnly": true,
+        "model": "fictional tabletop trolley v2",
+        "ticks": 145,
+        "simulatedSeconds": 2.416666666666663,
+        "sensor": {
+          "source": "SYNTHETIC",
+          "status": "SYNTHETIC STALE",
+          "sequence": 87,
+          "measurementTimeS": 1.4499999999999997,
+          "deliveryTimeS": 1.4499999999999997,
+          "ageS": 0.9666666666666632,
+          "lastGapM": null,
+          "dropTimeS": 1.4499999999999997,
+          "latchTimeS": 1.6999999999999988,
+          "latchPositionM": -1.925000000000002
+        },
+        "faultReason": "sensor-stale",
+        "positionM": -1.5678571428571446,
+        "velocityMps": 0,
+        "signedTravelM": 1.4321428571428576,
+        "barrier": false,
+        "clearanceM": null,
+        "interlock": true,
+        "guardContact": false,
+        "complete": false
+      },
+      "nominal": {
+        "trainingOnly": true,
+        "model": "fictional tabletop trolley v2",
+        "ticks": 367,
+        "simulatedSeconds": 6.11666666666665,
+        "sensor": {
+          "source": "SYNTHETIC",
+          "status": "SYNTHETIC FRESH",
+          "sequence": 367,
+          "measurementTimeS": 6.11666666666665,
+          "deliveryTimeS": 6.11666666666665,
+          "ageS": 0,
+          "lastGapM": null,
+          "dropTimeS": null,
+          "latchTimeS": null,
+          "latchPositionM": null
+        },
+        "faultReason": null,
+        "positionM": 2.132142857142852,
+        "velocityMps": 0,
+        "signedTravelM": 5.132142857142846,
+        "barrier": false,
+        "clearanceM": null,
+        "interlock": false,
+        "guardContact": false,
+        "complete": true
+      },
+      "contextLossBlocked": true,
+      "simulatedBlur": true,
+      "errors": [],
+      "external": []
+    }
+  ],
+  "noWebGL": "NO WEBGL PASS: motion, record, dropout, export disabled",
+  "screenshots": [
+    "desktop-baseline-barrier.jpg",
+    "desktop-baseline.jpg",
+    "desktop-candidate-barrier.jpg",
+    "desktop-candidate-clean.jpg",
+    "desktop-candidate-stale.jpg",
+    "mobile-no-webgl.jpg",
+    "mobile-reduced-motion-baseline-barrier.jpg",
+    "mobile-reduced-motion-baseline.jpg",
+    "mobile-reduced-motion-candidate-barrier.jpg",
+    "mobile-reduced-motion-candidate-clean.jpg",
+    "mobile-reduced-motion-candidate-stale.jpg"
+  ]
+}
