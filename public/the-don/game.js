@@ -42,7 +42,13 @@ function caption(msg,dur=4,context=null){
  // Keep a verified spoken caption visible for its measured recording length.
  // Mission/recovery events can still replace it immediately under the existing priority.
  const voiced=screen==='playing'&&narrationEnabled?narration.captionPlaybackDuration(msg):0;
- paintCaption(captions.show(msg,Math.max(dur,voiced?voiced+.15:0),context,performance.now()));
+ const now=performance.now();
+ // An identical new occurrence can arrive in the expiry frame, before
+ // updateGameplayCaption clears the previous owner. Release only an expired,
+ // unheld occurrence; never restart audible speech or a natural clip handoff.
+ if(screen==='playing'&&captions.active?.text===msg&&captions.expired(now)&&!narration.holdsGameplayCaption(msg))
+  narration.clearGameplayCaption();
+ paintCaption(captions.show(msg,Math.max(dur,voiced?voiced+.15:0),context,now));
  if(screen==='playing')narration.presentGameplayCaption(msg)
 }
 function restorePlayingCaption(){

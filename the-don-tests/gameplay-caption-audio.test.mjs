@@ -26,7 +26,7 @@ function fixture({loading=false}={}){
   ${section('function paintCaption','function launch')}
   ${section('function updateGameplayCaption','let hudTime')}
   return {caption,restorePlayingCaption,advance:ms=>{now+=ms;updateGameplayCaption(now)},
-   event:msg=>{state.events.push(msg);updateGameplayCaption(now)},
+   event:(msg,elapsed=0)=>{now+=elapsed;state.events.push(msg);updateGameplayCaption(now)},
    suspend(){captions.suspend(now,{keepActive:narration.isPlayingGameplayCaption?.(captions.active?.text)});screen='paused';narration.pause()},
    resume(){screen='playing';narration.resume();restorePlayingCaption()},
    snap:()=>({now,text:element.textContent,until:captions.active?.until})};
@@ -82,4 +82,25 @@ test('gameplay duration metadata exactly matches local original recording reconc
   assert.equal(f.narration.captionPlaybackDuration(r.key.slice(8)),r.durationSeconds,r.file);
  }
  assert.equal(f.narration.captionPlaybackDuration('Unrecorded'),0);
+});
+
+// The next occurrence can arrive in the same animation frame that expires its
+// predecessor, before the normal caption cleanup removes gameplay ownership.
+test('an advisory arriving in its predecessor’s expiry frame replays the original recording once',()=>{
+ const f=fixture(),text='Stay near your partner. Use your protective field.';
+ f.caption(text);const old=f.made[0];old.finish();
+ f.event(text,6000);
+ assert.equal(f.snap().text,text);
+ assert.equal(f.made.length,2);
+ assert.equal(f.narration.activeFile,'cue-0221.mp3');
+ f.event(text);assert.equal(f.made.length,2);
+});
+test('an identical expired check-in starts fresh, but an identical still-visible or audible line does not',()=>{
+ const f=fixture();f.caption(checkin,5);const old=f.made[0];
+ old.currentTime=.48;f.event(checkin,8000); // elapsed budget, but old media is still advancing
+ assert.equal(f.made.length,1);assert.ok(f.narration.speechLevel(checkin)>0);
+ old.finish();f.event(checkin,8000);
+ assert.equal(f.made.length,2);assert.equal(f.narration.activeFile,'line-0020.mp3');
+ f.made[1].currentTime=.48;assert.ok(f.narration.speechLevel(checkin)>0);
+ f.event(checkin);assert.equal(f.made.length,2);
 });
