@@ -1,0 +1,4 @@
+parent-desktop PASS ticks 710 all 3 pallets; inbound/outbound 45; repair 60; work A120 B45+115 C100; pause frozen; zero dropped
+candidate-desktop PASS ticks 710 all 3 pallets; inbound/outbound 45; repair 60; work A120 B45+115 C100; pause frozen; zero dropped
+parent-touch-reduced PASS ticks 625 all 3 pallets; inbound/outbound 45; repair 60; work A120 B45+115 C100; pause frozen; zero dropped
+candidate-touch-reduced PASS ticks 710 all 3 pallets; inbound/outbound 45; repair 60; work A120 B45+115 C100; pause frozen; zero dropped

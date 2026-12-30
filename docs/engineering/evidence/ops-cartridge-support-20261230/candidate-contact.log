@@ -1,0 +1,12 @@
+{"stationarySamples":308,"hover":0,"maxAbsGap":2.719461766886866e-9,"maxHookGap":5.960463234089275e-10,"tools":3,"pallets":3}
+✔ both installed and both parking supports seat stationary cartridges across both repair paths (1.488222ms)
+✔ parked cartridge mesh stays outside original bay pads and guide rails (0.200822ms)
+✔ engaged hook touches actual cartridge top and original three pallets/three cartridges remain (0.305601ms)
+ℹ tests 3
+ℹ suites 0
+ℹ pass 3
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 416.213547

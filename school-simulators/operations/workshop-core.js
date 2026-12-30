@@ -38,8 +38,12 @@ const stage=id=>[positions[id],1.40,1.22],bay=i=>[positions.bays[i],1.40,-.08],d
 // Authored classroom Cartesian gantry: local +Y up, X trolley, Z bridge.
 // No real crane capacity, speeds, force, swing, collision solver or operating rules.
 export const GANTRY=Object.freeze({hookRest:3.18,hoistY:3.48,lift:0.95,palletTop:.5725,toolTop:.4575});
-export const QUARANTINE=Object.freeze([-3.25,1.43,-.02]),RESERVE=Object.freeze([3.25,1.43,-.02]);
-export const toolAt=i=>[positions.bays[i]+.70,1.43,-.35];
+// Original cartridge base is at its root. Installed tools rest on the deck
+// (1.295 + .15/2); reserve and quarantine rest on their pads (1.385 + .03/2).
+// These are authored scene units from workshop.js, not physical dimensions.
+const DECK_TOP=1.37,PAD_TOP=1.40;
+export const QUARANTINE=Object.freeze([-3.25,PAD_TOP,-.02]),RESERVE=Object.freeze([3.25,PAD_TOP,-.02]);
+export const toolAt=i=>[positions.bays[i]+.70,DECK_TOP,-.35];
 const mix=(a,b,t)=>a+(b-a)*t;
 const point=(a,b,t)=>a.map((v,i)=>mix(v,b[i],t));
 const hover=(x,z)=>[x,GANTRY.hookRest,z];
