@@ -1,0 +1,28 @@
+name: KC WSSI forecast synthetic reserve QA
+on:
+  pull_request:
+    branches: [main]
+    paths:
+      - 'deploy/experiments/kc-wssi-review*'
+      - '.github/workflows/kc-wssi-review-reserve.yml'
+permissions:
+  contents: read
+jobs:
+  fixture-only:
+    if: github.head_ref == 'reserve/kc-wssi-review-20261229'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: ${{ github.event.pull_request.head.sha }}
+          persist-credentials: false
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 24
+      - run: |
+          node --version
+          git rev-parse HEAD
+          TZ=UTC node --test deploy/experiments/kc-wssi-review.test.mjs
+          TZ=America/Chicago node --test deploy/experiments/kc-wssi-review.test.mjs
+          node deploy/experiments/kc-wssi-review-mutations.mjs
