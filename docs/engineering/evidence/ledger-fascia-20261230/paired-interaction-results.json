@@ -1,0 +1,678 @@
+[
+  {
+    "variant": "parent",
+    "profile": "desktop",
+    "browser": "158.0.8127.0",
+    "viewport": {
+      "width": 1280,
+      "height": 800
+    },
+    "renderer": "ANGLE (Google, Vulkan 1.3.0 (SwiftShader Device (Subzero) (0x0000C0DE)), SwiftShader driver)",
+    "dpr": 1,
+    "idleRafMs": [
+      16.7,
+      16.8,
+      1649.9
+    ],
+    "sampleCount": 60,
+    "activeTransferRafMs": {
+      "n": 34,
+      "percentiles": [
+        50,
+        249.9,
+        266.6
+      ]
+    },
+    "actualWebGL": true,
+    "raycastCartridgesAndVerify": true,
+    "pauseVerified": true,
+    "tieHoldVerified": true,
+    "contextLossBlockedExport": true,
+    "record": {
+      "trainingOnly": true,
+      "synthetic": true,
+      "scenario": "tampered",
+      "model": {
+        "stepSeconds": 0.016666666666666666,
+        "transferModelUnitsPerSecond": 1.5,
+        "railLengthModelUnits": 2.85
+      },
+      "ticks": 228,
+      "initialAudit": {
+        "winner": "A",
+        "reason": "Only this branch passes validation.",
+        "peers": {
+          "A": {
+            "label": "A",
+            "valid": true,
+            "height": 2,
+            "tip": "04a3186f0755bba2337df8dfffdb15f53a5f20e661ea74b3ce0c115487c3c5ae",
+            "errors": [],
+            "balance": {
+              "cash": 979936,
+              "units": 2,
+              "fees": 22
+            }
+          },
+          "B": {
+            "label": "B",
+            "valid": false,
+            "height": 3,
+            "tip": "046f68f39e6fc07104e5fe7fe15f65dc3167fbdb474beb25de4636578f0bd775",
+            "errors": [
+              {
+                "index": 1,
+                "reason": "Recomputed SHA-256 mismatch"
+              },
+              {
+                "index": 2,
+                "reason": "Invalid ledger transaction or sequence"
+              },
+              {
+                "index": 3,
+                "reason": "Invalid ledger transaction or sequence"
+              }
+            ],
+            "balance": null
+          }
+        }
+      },
+      "finalAudit": {
+        "winner": "B",
+        "reason": "Greater valid block count at the same toy proof target.",
+        "peers": {
+          "A": {
+            "label": "A",
+            "valid": true,
+            "height": 2,
+            "tip": "04a3186f0755bba2337df8dfffdb15f53a5f20e661ea74b3ce0c115487c3c5ae",
+            "errors": [],
+            "balance": {
+              "cash": 979936,
+              "units": 2,
+              "fees": 22
+            }
+          },
+          "B": {
+            "label": "B",
+            "valid": true,
+            "height": 3,
+            "tip": "046f68f39e6fc07104e5fe7fe15f65dc3167fbdb474beb25de4636578f0bd775",
+            "errors": [],
+            "balance": {
+              "cash": 939781,
+              "units": 6,
+              "fees": 63
+            }
+          }
+        }
+      },
+      "restored": true,
+      "droppedEvents": 0,
+      "events": [
+        {
+          "tick": 0,
+          "type": "transfer",
+          "peer": "A"
+        },
+        {
+          "tick": 15,
+          "type": "pause"
+        },
+        {
+          "tick": 15,
+          "type": "resume"
+        },
+        {
+          "tick": 114,
+          "type": "docked",
+          "peer": "A"
+        },
+        {
+          "tick": 114,
+          "type": "transfer",
+          "peer": "B"
+        },
+        {
+          "tick": 228,
+          "type": "docked",
+          "peer": "B"
+        },
+        {
+          "tick": 228,
+          "type": "audit",
+          "winner": "A",
+          "validA": true,
+          "validB": false
+        },
+        {
+          "tick": 228,
+          "type": "quarantine",
+          "peer": "B"
+        },
+        {
+          "tick": 228,
+          "type": "restore",
+          "peer": "B"
+        },
+        {
+          "tick": 228,
+          "type": "audit",
+          "winner": "B",
+          "validA": true,
+          "validB": true
+        },
+        {
+          "tick": 228,
+          "type": "record",
+          "result": "B"
+        }
+      ]
+    },
+    "errors": [],
+    "external": []
+  },
+  {
+    "variant": "parent",
+    "profile": "mobile-reduced-motion",
+    "browser": "158.0.8127.0",
+    "viewport": {
+      "width": 390,
+      "height": 844
+    },
+    "renderer": "ANGLE (Google, Vulkan 1.3.0 (SwiftShader Device (Subzero) (0x0000C0DE)), SwiftShader driver)",
+    "dpr": 1,
+    "idleRafMs": [
+      16.7,
+      16.8,
+      183.3
+    ],
+    "sampleCount": 60,
+    "activeTransferRafMs": {
+      "n": 60,
+      "percentiles": [
+        16.7,
+        16.7,
+        166.7
+      ]
+    },
+    "actualWebGL": true,
+    "raycastCartridgesAndVerify": true,
+    "pauseVerified": false,
+    "tieHoldVerified": false,
+    "contextLossBlockedExport": true,
+    "record": {
+      "trainingOnly": true,
+      "synthetic": true,
+      "scenario": "tampered",
+      "model": {
+        "stepSeconds": 0.016666666666666666,
+        "transferModelUnitsPerSecond": 1.5,
+        "railLengthModelUnits": 2.85
+      },
+      "ticks": 228,
+      "initialAudit": {
+        "winner": "A",
+        "reason": "Only this branch passes validation.",
+        "peers": {
+          "A": {
+            "label": "A",
+            "valid": true,
+            "height": 2,
+            "tip": "04a3186f0755bba2337df8dfffdb15f53a5f20e661ea74b3ce0c115487c3c5ae",
+            "errors": [],
+            "balance": {
+              "cash": 979936,
+              "units": 2,
+              "fees": 22
+            }
+          },
+          "B": {
+            "label": "B",
+            "valid": false,
+            "height": 3,
+            "tip": "046f68f39e6fc07104e5fe7fe15f65dc3167fbdb474beb25de4636578f0bd775",
+            "errors": [
+              {
+                "index": 1,
+                "reason": "Recomputed SHA-256 mismatch"
+              },
+              {
+                "index": 2,
+                "reason": "Invalid ledger transaction or sequence"
+              },
+              {
+                "index": 3,
+                "reason": "Invalid ledger transaction or sequence"
+              }
+            ],
+            "balance": null
+          }
+        }
+      },
+      "finalAudit": {
+        "winner": "B",
+        "reason": "Greater valid block count at the same toy proof target.",
+        "peers": {
+          "A": {
+            "label": "A",
+            "valid": true,
+            "height": 2,
+            "tip": "04a3186f0755bba2337df8dfffdb15f53a5f20e661ea74b3ce0c115487c3c5ae",
+            "errors": [],
+            "balance": {
+              "cash": 979936,
+              "units": 2,
+              "fees": 22
+            }
+          },
+          "B": {
+            "label": "B",
+            "valid": true,
+            "height": 3,
+            "tip": "046f68f39e6fc07104e5fe7fe15f65dc3167fbdb474beb25de4636578f0bd775",
+            "errors": [],
+            "balance": {
+              "cash": 939781,
+              "units": 6,
+              "fees": 63
+            }
+          }
+        }
+      },
+      "restored": true,
+      "droppedEvents": 0,
+      "events": [
+        {
+          "tick": 0,
+          "type": "transfer",
+          "peer": "A"
+        },
+        {
+          "tick": 114,
+          "type": "docked",
+          "peer": "A"
+        },
+        {
+          "tick": 114,
+          "type": "transfer",
+          "peer": "B"
+        },
+        {
+          "tick": 228,
+          "type": "docked",
+          "peer": "B"
+        },
+        {
+          "tick": 228,
+          "type": "audit",
+          "winner": "A",
+          "validA": true,
+          "validB": false
+        },
+        {
+          "tick": 228,
+          "type": "quarantine",
+          "peer": "B"
+        },
+        {
+          "tick": 228,
+          "type": "restore",
+          "peer": "B"
+        },
+        {
+          "tick": 228,
+          "type": "audit",
+          "winner": "B",
+          "validA": true,
+          "validB": true
+        },
+        {
+          "tick": 228,
+          "type": "record",
+          "result": "B"
+        }
+      ]
+    },
+    "errors": [],
+    "external": []
+  },
+  {
+    "variant": "candidate",
+    "profile": "desktop",
+    "browser": "158.0.8127.0",
+    "viewport": {
+      "width": 1280,
+      "height": 800
+    },
+    "renderer": "ANGLE (Google, Vulkan 1.3.0 (SwiftShader Device (Subzero) (0x0000C0DE)), SwiftShader driver)",
+    "dpr": 1,
+    "idleRafMs": [
+      16.7,
+      16.8,
+      16.8
+    ],
+    "sampleCount": 60,
+    "activeTransferRafMs": {
+      "n": 25,
+      "percentiles": [
+        66.7,
+        149.9,
+        183.4
+      ]
+    },
+    "actualWebGL": true,
+    "raycastCartridgesAndVerify": true,
+    "pauseVerified": true,
+    "tieHoldVerified": true,
+    "contextLossBlockedExport": true,
+    "record": {
+      "trainingOnly": true,
+      "synthetic": true,
+      "scenario": "tampered",
+      "model": {
+        "stepSeconds": 0.016666666666666666,
+        "transferModelUnitsPerSecond": 1.5,
+        "railLengthModelUnits": 2.85
+      },
+      "ticks": 228,
+      "initialAudit": {
+        "winner": "A",
+        "reason": "Only this branch passes validation.",
+        "peers": {
+          "A": {
+            "label": "A",
+            "valid": true,
+            "height": 2,
+            "tip": "04a3186f0755bba2337df8dfffdb15f53a5f20e661ea74b3ce0c115487c3c5ae",
+            "errors": [],
+            "balance": {
+              "cash": 979936,
+              "units": 2,
+              "fees": 22
+            }
+          },
+          "B": {
+            "label": "B",
+            "valid": false,
+            "height": 3,
+            "tip": "046f68f39e6fc07104e5fe7fe15f65dc3167fbdb474beb25de4636578f0bd775",
+            "errors": [
+              {
+                "index": 1,
+                "reason": "Recomputed SHA-256 mismatch"
+              },
+              {
+                "index": 2,
+                "reason": "Invalid ledger transaction or sequence"
+              },
+              {
+                "index": 3,
+                "reason": "Invalid ledger transaction or sequence"
+              }
+            ],
+            "balance": null
+          }
+        }
+      },
+      "finalAudit": {
+        "winner": "B",
+        "reason": "Greater valid block count at the same toy proof target.",
+        "peers": {
+          "A": {
+            "label": "A",
+            "valid": true,
+            "height": 2,
+            "tip": "04a3186f0755bba2337df8dfffdb15f53a5f20e661ea74b3ce0c115487c3c5ae",
+            "errors": [],
+            "balance": {
+              "cash": 979936,
+              "units": 2,
+              "fees": 22
+            }
+          },
+          "B": {
+            "label": "B",
+            "valid": true,
+            "height": 3,
+            "tip": "046f68f39e6fc07104e5fe7fe15f65dc3167fbdb474beb25de4636578f0bd775",
+            "errors": [],
+            "balance": {
+              "cash": 939781,
+              "units": 6,
+              "fees": 63
+            }
+          }
+        }
+      },
+      "restored": true,
+      "droppedEvents": 0,
+      "events": [
+        {
+          "tick": 0,
+          "type": "transfer",
+          "peer": "A"
+        },
+        {
+          "tick": 15,
+          "type": "pause"
+        },
+        {
+          "tick": 15,
+          "type": "resume"
+        },
+        {
+          "tick": 114,
+          "type": "docked",
+          "peer": "A"
+        },
+        {
+          "tick": 114,
+          "type": "transfer",
+          "peer": "B"
+        },
+        {
+          "tick": 228,
+          "type": "docked",
+          "peer": "B"
+        },
+        {
+          "tick": 228,
+          "type": "audit",
+          "winner": "A",
+          "validA": true,
+          "validB": false
+        },
+        {
+          "tick": 228,
+          "type": "quarantine",
+          "peer": "B"
+        },
+        {
+          "tick": 228,
+          "type": "restore",
+          "peer": "B"
+        },
+        {
+          "tick": 228,
+          "type": "audit",
+          "winner": "B",
+          "validA": true,
+          "validB": true
+        },
+        {
+          "tick": 228,
+          "type": "record",
+          "result": "B"
+        }
+      ]
+    },
+    "errors": [],
+    "external": []
+  },
+  {
+    "variant": "candidate",
+    "profile": "mobile-reduced-motion",
+    "browser": "158.0.8127.0",
+    "viewport": {
+      "width": 390,
+      "height": 844
+    },
+    "renderer": "ANGLE (Google, Vulkan 1.3.0 (SwiftShader Device (Subzero) (0x0000C0DE)), SwiftShader driver)",
+    "dpr": 1,
+    "idleRafMs": [
+      16.7,
+      33.4,
+      216.7
+    ],
+    "sampleCount": 60,
+    "activeTransferRafMs": {
+      "n": 60,
+      "percentiles": [
+        16.7,
+        16.8,
+        116.7
+      ]
+    },
+    "actualWebGL": true,
+    "raycastCartridgesAndVerify": true,
+    "pauseVerified": false,
+    "tieHoldVerified": false,
+    "contextLossBlockedExport": true,
+    "record": {
+      "trainingOnly": true,
+      "synthetic": true,
+      "scenario": "tampered",
+      "model": {
+        "stepSeconds": 0.016666666666666666,
+        "transferModelUnitsPerSecond": 1.5,
+        "railLengthModelUnits": 2.85
+      },
+      "ticks": 228,
+      "initialAudit": {
+        "winner": "A",
+        "reason": "Only this branch passes validation.",
+        "peers": {
+          "A": {
+            "label": "A",
+            "valid": true,
+            "height": 2,
+            "tip": "04a3186f0755bba2337df8dfffdb15f53a5f20e661ea74b3ce0c115487c3c5ae",
+            "errors": [],
+            "balance": {
+              "cash": 979936,
+              "units": 2,
+              "fees": 22
+            }
+          },
+          "B": {
+            "label": "B",
+            "valid": false,
+            "height": 3,
+            "tip": "046f68f39e6fc07104e5fe7fe15f65dc3167fbdb474beb25de4636578f0bd775",
+            "errors": [
+              {
+                "index": 1,
+                "reason": "Recomputed SHA-256 mismatch"
+              },
+              {
+                "index": 2,
+                "reason": "Invalid ledger transaction or sequence"
+              },
+              {
+                "index": 3,
+                "reason": "Invalid ledger transaction or sequence"
+              }
+            ],
+            "balance": null
+          }
+        }
+      },
+      "finalAudit": {
+        "winner": "B",
+        "reason": "Greater valid block count at the same toy proof target.",
+        "peers": {
+          "A": {
+            "label": "A",
+            "valid": true,
+            "height": 2,
+            "tip": "04a3186f0755bba2337df8dfffdb15f53a5f20e661ea74b3ce0c115487c3c5ae",
+            "errors": [],
+            "balance": {
+              "cash": 979936,
+              "units": 2,
+              "fees": 22
+            }
+          },
+          "B": {
+            "label": "B",
+            "valid": true,
+            "height": 3,
+            "tip": "046f68f39e6fc07104e5fe7fe15f65dc3167fbdb474beb25de4636578f0bd775",
+            "errors": [],
+            "balance": {
+              "cash": 939781,
+              "units": 6,
+              "fees": 63
+            }
+          }
+        }
+      },
+      "restored": true,
+      "droppedEvents": 0,
+      "events": [
+        {
+          "tick": 0,
+          "type": "transfer",
+          "peer": "A"
+        },
+        {
+          "tick": 114,
+          "type": "docked",
+          "peer": "A"
+        },
+        {
+          "tick": 114,
+          "type": "transfer",
+          "peer": "B"
+        },
+        {
+          "tick": 228,
+          "type": "docked",
+          "peer": "B"
+        },
+        {
+          "tick": 228,
+          "type": "audit",
+          "winner": "A",
+          "validA": true,
+          "validB": false
+        },
+        {
+          "tick": 228,
+          "type": "quarantine",
+          "peer": "B"
+        },
+        {
+          "tick": 228,
+          "type": "restore",
+          "peer": "B"
+        },
+        {
+          "tick": 228,
+          "type": "audit",
+          "winner": "B",
+          "validA": true,
+          "validB": true
+        },
+        {
+          "tick": 228,
+          "type": "record",
+          "result": "B"
+        }
+      ]
+    },
+    "errors": [],
+    "external": []
+  }
+]

@@ -1,0 +1,162 @@
+[
+  {
+    "side": "parent",
+    "profile": "desktop",
+    "viewport": {
+      "width": 1280,
+      "height": 800
+    },
+    "browser": "158.0.8127.0",
+    "dpr": 1,
+    "pageErrors": [],
+    "nonLoopback": [],
+    "samples": 2234,
+    "cartridgeHits": 36,
+    "deckHits": 2,
+    "guideHits": 2,
+    "ledHits": 0,
+    "minClearance": -0.045000001341104545,
+    "racks": [
+      {
+        "id": "A",
+        "z": 0.7,
+        "labelRelative": -0.44999999999999996,
+        "ledRelative": -0.475,
+        "base": -4.768371586472142e-08,
+        "visibleSolids": 8
+      },
+      {
+        "id": "B",
+        "z": 0.7,
+        "labelRelative": -0.44999999999999996,
+        "ledRelative": -0.475,
+        "base": -4.768371586472142e-08,
+        "visibleSolids": 8
+      }
+    ],
+    "drawCalls": 83,
+    "triangles": 896,
+    "renderer": "ANGLE (Google, Vulkan 1.3.0 (SwiftShader Device (Subzero) (0x0000C0DE)), SwiftShader driver)",
+    "webgl": "WebGL 2.0 (OpenGL ES 3.0 Chromium)"
+  },
+  {
+    "side": "parent",
+    "profile": "touch-reduced",
+    "viewport": {
+      "width": 390,
+      "height": 844
+    },
+    "browser": "158.0.8127.0",
+    "dpr": 1,
+    "pageErrors": [],
+    "nonLoopback": [],
+    "samples": 2234,
+    "cartridgeHits": 36,
+    "deckHits": 2,
+    "guideHits": 2,
+    "ledHits": 0,
+    "minClearance": -0.045000001341104545,
+    "racks": [
+      {
+        "id": "A",
+        "z": 0.7,
+        "labelRelative": -0.44999999999999996,
+        "ledRelative": -0.475,
+        "base": -4.768371586472142e-08,
+        "visibleSolids": 8
+      },
+      {
+        "id": "B",
+        "z": 0.7,
+        "labelRelative": -0.44999999999999996,
+        "ledRelative": -0.475,
+        "base": -4.768371586472142e-08,
+        "visibleSolids": 8
+      }
+    ],
+    "drawCalls": 83,
+    "triangles": 896,
+    "renderer": "ANGLE (Google, Vulkan 1.3.0 (SwiftShader Device (Subzero) (0x0000C0DE)), SwiftShader driver)",
+    "webgl": "WebGL 2.0 (OpenGL ES 3.0 Chromium)"
+  },
+  {
+    "side": "candidate",
+    "profile": "desktop",
+    "viewport": {
+      "width": 1280,
+      "height": 800
+    },
+    "browser": "158.0.8127.0",
+    "dpr": 1,
+    "pageErrors": [],
+    "nonLoopback": [],
+    "samples": 2234,
+    "cartridgeHits": 0,
+    "deckHits": 0,
+    "guideHits": 0,
+    "ledHits": 0,
+    "minClearance": 0.004999998658895499,
+    "racks": [
+      {
+        "id": "A",
+        "z": 0.75,
+        "labelRelative": -0.45,
+        "ledRelative": -0.475,
+        "base": -4.768371586472142e-08,
+        "visibleSolids": 8
+      },
+      {
+        "id": "B",
+        "z": 0.75,
+        "labelRelative": -0.45,
+        "ledRelative": -0.475,
+        "base": -4.768371586472142e-08,
+        "visibleSolids": 8
+      }
+    ],
+    "drawCalls": 83,
+    "triangles": 896,
+    "renderer": "ANGLE (Google, Vulkan 1.3.0 (SwiftShader Device (Subzero) (0x0000C0DE)), SwiftShader driver)",
+    "webgl": "WebGL 2.0 (OpenGL ES 3.0 Chromium)"
+  },
+  {
+    "side": "candidate",
+    "profile": "touch-reduced",
+    "viewport": {
+      "width": 390,
+      "height": 844
+    },
+    "browser": "158.0.8127.0",
+    "dpr": 1,
+    "pageErrors": [],
+    "nonLoopback": [],
+    "samples": 2234,
+    "cartridgeHits": 0,
+    "deckHits": 0,
+    "guideHits": 0,
+    "ledHits": 0,
+    "minClearance": 0.004999998658895499,
+    "racks": [
+      {
+        "id": "A",
+        "z": 0.75,
+        "labelRelative": -0.45,
+        "ledRelative": -0.475,
+        "base": -4.768371586472142e-08,
+        "visibleSolids": 8
+      },
+      {
+        "id": "B",
+        "z": 0.75,
+        "labelRelative": -0.45,
+        "ledRelative": -0.475,
+        "base": -4.768371586472142e-08,
+        "visibleSolids": 8
+      }
+    ],
+    "drawCalls": 83,
+    "triangles": 896,
+    "renderer": "ANGLE (Google, Vulkan 1.3.0 (SwiftShader Device (Subzero) (0x0000C0DE)), SwiftShader driver)",
+    "webgl": "WebGL 2.0 (OpenGL ES 3.0 Chromium)"
+  }
+]
