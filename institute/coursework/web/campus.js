@@ -112,6 +112,7 @@ async function lesson(c,n){
     '<p>'+esc(c.preview)+'</p><p>'+(isProject?'Three reviewed milestones':'Nine weekly assessments and one five-question test')+' · 80% on every step. '+(c.credit?'Extra credit never replaces a required pass.':'')+'</p>'+
     labs.filter(x=>x[2]===c.id).map(([label,url])=>'<a class="btn alt" href="'+url+'" target="_blank" rel="noopener">'+esc(label)+' ↗</a> ').join('')+
     (c.id===careerCourse?link(careerRoute,'Spreadsheet work sample')+' ':'')+
+    (c.id===bridgeCourse?link(bridgeRoute,'Bridge evidence lesson')+' ':'')+
     (!isProject?link('practice/'+c.id,'Practice test')+' ':'')+(!me?(!isProject?studyLink(c.id)+' ':'')+link('signin','Sign in for graded work'):!open?'Locked · Complete your prerequisites or contact advising.':'')+
     (data?'<p>'+ (admin()?'Staff sandbox · No credit recorded':passed?'All required assessments passed':(data.week-1)+' passed · Next requirement is '+esc(data.checks[data.week-1]?.label))+'</p>':'')+
     (diagnostic?link('diagnostic/'+c.id,'Request placement for applied experience'):'')+
@@ -142,9 +143,10 @@ function practiceCenter(id){
     };
     $('practice-search').oninput=draw;box.querySelector('[name=practice-track]').onchange=draw;draw();return;
   }
+  const bridgeExtension=id===bridgeCourse?'<section><h2>STEM evidence studio</h2><p>Replay six supplied records, compare their statistics, then use the separate transfer check.</p>'+link(bridgeRoute,'Open bridge evidence lesson')+' '+link(bridgePracticeRoute,'Open seven-item transfer practice')+'</section>':'';
   const careerExtension=id===careerCourse?'<section><h2>Applied career practice</h2><p>Build and audit a fictional stockroom sheet before taking these five starter checks.</p>'+link(careerRoute,'Open spreadsheet work sample')+'</section>':'';
   const deep=id===algebraCourse?'<section aria-label="Extended algebra practice"><h2>Deep practice · diagnose, solve and verify</h2><p>Two optional six-item forms with a separate applied capstone. No score or course credit is recorded.</p><div class="row">'+link('practice/'+id+'/deep-a','Start Form A')+link('practice/'+id+'/deep-b','Start Form B')+'</div></section>':'';
-  view('<a href="#practice">← All practice tests</a> '+(passes.read().pass?.courses[id]?link('study/'+id,'Return to class'):'')+header(c.id+' · ungraded public practice',c.title)+'<section class="focus"><p>'+esc(c.preview)+'</p><p>Answer all five questions. Choose a confidence level before checking your score. This is practice only; it never affects your course grade.</p></section>'+deep+careerExtension+
+  view('<a href="#practice">← All practice tests</a> '+(passes.read().pass?.courses[id]?link('study/'+id,'Return to class'):'')+header(c.id+' · ungraded public practice',c.title)+'<section class="focus"><p>'+esc(c.preview)+'</p><p>Answer all five questions. Choose a confidence level before checking your score. This is practice only; it never affects your course grade.</p></section>'+deep+careerExtension+bridgeExtension+
     form('public-practice',qs.map((q,i)=>'<fieldset><legend>'+ (i+1)+'. '+esc(q.q)+'</legend>'+q.choices.map((choice,j)=>'<label><input required type="radio" name="q'+i+'" value="'+j+'"> '+esc(choice)+'</label>').join('')+action('speak','Read aloud')+'</fieldset>').join('')+
       select('confidence','How many answers do you expect to get right?',[['','Choose a prediction'],...Array.from({length:6},(_,i)=>[String(i),i+' of 5'])],'').replace('<select','<select required'),'Check practice answers',c.id));
 }
@@ -879,7 +881,7 @@ async function session(){
   me=info?await api('me').catch(()=>null):null;
 }
 async function render(focusOnSameRoute=false){
-  clearInterval(timer);careerSpeechGeneration++;window.speechSynthesis?.cancel();
+  leaveBridge();clearInterval(timer);careerSpeechGeneration++;window.speechSynthesis?.cancel();
   const n=++turn;
   let [page,id,sub]=(location.hash.slice(1)||'directory').split('/');
   if(page!=='resources'||id!==careerCourse||sub!=='spreadsheet')careerWork=newSpreadsheetWork();
@@ -903,7 +905,7 @@ async function render(focusOnSameRoute=false){
         }
       } catch {}
     }
-    else if(page==='practice'){if(id===algebraCourse&&['deep-a','deep-b'].includes(sub))algebraPage(sub==='deep-a'?'A':'B');else practiceCenter(id);}
+    else if(page==='practice'){if(id===algebraCourse&&['deep-a','deep-b'].includes(sub))algebraPage(sub==='deep-a'?'A':'B');else if(id===bridgeCourse&&sub==='bridge-check')bridgePracticePage();else practiceCenter(id);}
     else if(['test','diagnostic'].includes(page)&&course(id))await exam(course(id),n,page==='diagnostic');
     else if(page==='admin'&&admin()){const d=await api('admin/desk');if(n===turn)desk(d)}
     else if(page==='records')records();
@@ -911,7 +913,7 @@ async function render(focusOnSameRoute=false){
     else if(page==='support'){const d=me?await api('support'):[];if(n===turn)services(d)}
     else if(page==='calendar')await calendar(n);
     else if(page==='tv')television();
-    else if(page==='resources'){if(id===careerCourse&&sub==='spreadsheet')careerPage();else resources();}
+    else if(page==='resources'){if(id===careerCourse&&sub==='spreadsheet')careerPage();else if(id===bridgeCourse&&sub==='bridge-evidence')bridgePage();else resources();}
     else if(page==='labs')simulations(id);
     else if(page==='goals')goals();
     else if(page==='signin'&&!me)signin();
@@ -940,6 +942,7 @@ box.addEventListener('click',async event=>{
     return;
   }
   if(act.startsWith('career-'))return careerClick(act,value,button);
+  if(act==='bridge-retry'){bridgePracticePage();$('content').focus({preventScroll:true});return;}
   if(act==='practice-retry'){practiceCenter(id);$('content').focus({preventScroll:true});return;}
   if(act==='algebra-retry'){if(['A','B'].includes(id))algebraPage(id);$('content').focus({preventScroll:true});return;}
   if(act==='algebra-speak'||act==='algebra-stop'){
@@ -980,6 +983,7 @@ box.addEventListener('click',async event=>{
 box.addEventListener('submit',async event=>{
   event.preventDefault();
   const node=event.target,{kind,ref}=node.dataset, data=Object.fromEntries(new FormData(node)),[id,sub]=ref.split(':');
+  if(kind==='bridge-transfer'||kind==='bridge-rubric')return bridgeSubmit(kind,data);
   if(kind==='career-work')return careerSubmit(sub,data);
   if(kind==='career-check')return careerCheck(data);
   if(kind==='career-rubric')return careerRubric(data);
@@ -1040,5 +1044,6 @@ document.querySelector('a.skip[href="#content"]').addEventListener('click',event
   main.scrollIntoView({block:'start'});
 });
 window.addEventListener('hashchange',render);
+window.addEventListener('pagehide',leaveBridge);
 window.addEventListener('pageshow',event=>{if(event.persisted){me=null;view('');session().then(render)}});
 session().then(render);

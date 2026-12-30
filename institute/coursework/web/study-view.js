@@ -83,6 +83,7 @@ export function studyView({ box, directory, passes, labs, trackName, esc, link, 
         <p><strong>Class added to your private pass.</strong> ${remember?'Saved in this browser.':'Download your pass before you close this tab.'}</p>
         <div class="row">${action('pass-download','Download pass')} ${link('practice/'+id,'Practice test')}</div>
         <h2>Your case</h2><p>${esc(c.preview)}</p>
+        ${c.id==='YTH-310'?'<p>'+link('resources/YTH-310/bridge-evidence','Bridge evidence lesson')+' '+link('practice/YTH-310/bridge-check','Transfer practice')+'</p>':''}
         ${labs.filter(x=>x[2]===id).map(([label,url,,goal])=>`<p><a href="${esc(url)}">${esc(label)}</a> · ${esc(goal)}</p>`).join('')}
         <p class="muted">Use your own notes for these exercises. Check off each step as you finish. This checklist is separate from grades and certificates.</p>
         <progress aria-label="Self-study progress" max="${c.topics.length}" value="${done.length}"></progress>
