@@ -84,6 +84,9 @@ export function createMansion({ renderer, herName = 'Simone', loadSave, patchSav
   box(G, 0.2, 3.6, 0.2, M(0x9ca3af, { metalness: 0.7 }), 0, 1.8, -0.5); box(G, 0.2, 0.2, 1.2, M(0x9ca3af, { metalness: 0.7 }), 0, 3.5, 0.1);
   const bb = box(G, 1.8, 1.05, 0.06, glassM, 0, 3.5, 0.75); void bb; box(G, 0.59, 0.45, 0.07, new THREE.MeshBasicMaterial({ color: 0xffffff, wireframe: true }), 0, 3.3, 0.77);
   const rim = new THREE.Mesh(new THREE.TorusGeometry(0.23, 0.02, 8, 32), M(0xea580c, { metalness: 0.5 })); rim.rotation.x = Math.PI / 2; rim.position.set(0, HOOPS.rimY, HOOPS.rimZ); G.add(rim);
+  // Original fictional gym: seat the rim to the backboard without changing its scoring aperture.
+  // Board front z=.78; mount spans .77–.98, crossing the rear torus while leaving 10 mm to its inner edge.
+  box(G, 0.12, 0.04, 0.21, rim.material, 0, HOOPS.rimY, 0.875).name = 'paseo-rim-mount';
   const net = new THREE.Mesh(new THREE.CylinderGeometry(0.23, 0.14, 0.42, 12, 1, true), new THREE.MeshBasicMaterial({ color: 0xffffff, wireframe: true })); net.position.set(0, HOOPS.rimY - 0.21, HOOPS.rimZ); G.add(net);
   const banner = label('HOWARD · UNDEFEATED AT HOME', 9, 1.0, '#ffd36b', '#111827'); banner.position.set(0, 6.4, -0.7); G.add(banner);
   const board = label('HOME 0 · YOU 0', 5, 1.2, '#ef4444', '#0b0b0e'); board.position.set(-8.0, 5.2, 6); board.rotation.y = Math.PI / 2; G.add(board);

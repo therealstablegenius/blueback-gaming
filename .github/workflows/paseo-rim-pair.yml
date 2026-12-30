@@ -1,0 +1,84 @@
+name: Reserve Paseo original hoop contact QA
+on:
+  pull_request:
+    paths:
+      - 'axiom0-casino/floor/paseo-mansion.js'
+      - 'deploy/test-paseo-rim-mount.mjs'
+      - 'deploy/paseo-rim-mount-pair.mjs'
+      - '.github/workflows/paseo-rim-pair.yml'
+permissions:
+  contents: read
+concurrency:
+  group: paseo-rim-pair-${{ github.ref }}
+  cancel-in-progress: true
+jobs:
+  paired:
+    if: github.head_ref == 'realism/paseo-rim-mount-20261230-0647'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 18
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: ${{ github.event.pull_request.head.sha }}
+          fetch-depth: 1
+          persist-credentials: false
+          sparse-checkout-cone-mode: false
+          sparse-checkout: |
+            axiom0-casino/floor/paseo-mansion.js
+            axiom0-casino/floor/paseo-core.js
+            axiom0-casino/floor/aero-models.js
+            axiom0-casino/floor/truth-ave-humans.js
+            axiom0-casino/floor/kc-sky.js
+            axiom0-casino/floor/kc-ground.js
+            axiom0-casino/floor/i70-snow.js
+            axiom0-casino/floor/paseo.css
+            public/media/dealer-howard.jpg
+            deploy/test-paseo-rim-mount.mjs
+            deploy/paseo-rim-mount-pair.mjs
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 24
+      - name: Stage exact parent and isolated runtime
+        shell: bash
+        run: |
+          set -euo pipefail
+          BASE=fefa5cf867fc1cba7c933ef12eba965977b8c9f6
+          git fetch --no-tags --depth=1 origin "$BASE"
+          A="$RUNNER_TEMP/paseo-before"; B="$RUNNER_TEMP/paseo-after"
+          mkdir -p "$A" "$B" "$RUNNER_TEMP/paseo-evidence"
+          for file in paseo-mansion.js paseo-core.js aero-models.js truth-ave-humans.js kc-sky.js kc-ground.js i70-snow.js paseo.css; do
+            git show "$BASE:axiom0-casino/floor/$file" > "$A/$file"
+            cp "axiom0-casino/floor/$file" "$B/$file"
+            if [ "$file" != paseo-mansion.js ]; then cmp "$A/$file" "$B/$file"; fi
+          done
+          git show "$BASE:public/media/dealer-howard.jpg" > "$A/dealer-howard.jpg"
+          cp public/media/dealer-howard.jpg "$B/dealer-howard.jpg"
+          cmp "$A/dealer-howard.jpg" "$B/dealer-howard.jpg"
+          test "$(git hash-object "$A/dealer-howard.jpg")" = 907ecc116211f9ea25ead2b5252c4317be5fd499
+          test "$(git hash-object "$A/paseo-mansion.js")" = d1aea09913264ecad11b3c75b9c75063f79a33f3
+          printf '{"type":"module"}\n' > "$A/package.json"
+          cp "$A/package.json" "$B/package.json"
+          node --check "$B/paseo-mansion.js"
+          node deploy/test-paseo-rim-mount.mjs "$A" "$B" | tee "$RUNNER_TEMP/paseo-evidence/native.json"
+      - name: Install pinned visual QA dependencies
+        shell: bash
+        run: |
+          set -euo pipefail
+          mkdir -p "$RUNNER_TEMP/paseo-deps"
+          npm install --prefix "$RUNNER_TEMP/paseo-deps" --no-audit --no-fund --ignore-scripts --no-save three@0.170.0 playwright@1.56.1
+          "$RUNNER_TEMP/paseo-deps/node_modules/.bin/playwright" install --with-deps chromium
+      - name: Actual isolated original mansion scene (desktop and touch)
+        shell: bash
+        run: |
+          set -euo pipefail
+          export PLAYWRIGHT_ENTRY="$RUNNER_TEMP/paseo-deps/node_modules/playwright/index.mjs"
+          export THREE_BUILD="$RUNNER_TEMP/paseo-deps/node_modules/three/build"
+          node deploy/paseo-rim-mount-pair.mjs "$RUNNER_TEMP/paseo-before" "$RUNNER_TEMP/paseo-after" "$RUNNER_TEMP/paseo-evidence"
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: paseo-rim-contact-pair
+          path: |
+            ${{ runner.temp }}/paseo-evidence/*.json
+            ${{ runner.temp }}/paseo-evidence/*/*.png
+          if-no-files-found: error
