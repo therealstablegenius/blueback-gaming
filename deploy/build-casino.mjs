@@ -18,6 +18,8 @@ floorFiles.push('homes.html','homes.js','homes.css','homes-core.js','homes-list.
 
 // School-only SimKit applications; no restricted track source in public assets.
 floorFiles.push('barber-school.html','barber-school.js','blockchain-school.html','blockchain-school.js','broker-school.html','broker-school.js','cdl-rig-view.js','cdl-school.css','cdl-school.html','cdl-school.js','cdl-training-core.js','dump-school.html','dump-school.js','flight-school.html','law-school.html','law-school.js','simkit-aviation.js','simkit-barber.js','simkit-blockchain.js','simkit-broker.js','simkit-calibration.js','simkit-core.js','simkit-court-view.js','simkit-dump.js','simkit-dynamics.js','simkit-lab.css','simkit-lab.js','simkit-law.js','simkit-public-tracks.js','simkit-swim.js','specialty-school.html','specialty-school.js','swim-school.html','swim-school.js');
+// Required static and dynamic imports of existing courtroom and airport modules.
+floorFiles.push('court-cases.js','court-people.js','court-offences.js','kmkc-scenarios.js');
 const i70ExitIndex=floorFiles.indexOf('i70-exits.js');
 if(i70ExitIndex<0) throw new Error('i70-exits.js missing from casino floor build');
 floorFiles.splice(i70ExitIndex + 1, 0, 'i70-route.js', 'i70-scenery.js', 'i70-buildings.js', 'i70-car.js', 'i70-vehicle.js', 'i70-bike.js', 'i70-fleet.js', 'i70-trees.js', 'i70-towers.js', 'i70-sun.js', 'i70-light.js', 'i70-skyline.js', 'i70-downtown.js', 'i70-season.js', 'i70-snow.js', 'i70-snowfall.js');
