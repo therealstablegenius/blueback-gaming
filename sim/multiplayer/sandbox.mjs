@@ -16,6 +16,7 @@ export const SEATS = Object.freeze(['visitor-a', 'visitor-b']);
 const ROOM = 'kc-fictional-sandbox-v1';
 const MAX_CELL = 7, MAX_RECEIPTS = 32, MAX_REPORTS_PER_SEAT = 8, MAX_BODY = 1024;
 const SESSION_MS = 5 * 60_000;
+export const MODERATOR_SESSION_MS = 5 * 60_000;
 export const REPORT_RETENTION_MS = 7 * 24 * 60 * 60_000;
 const reportId = () => randomBytes(16).toString('hex');
 const validReportId = id => typeof id==='string' && /^[a-f0-9]{32}$/.test(id);
@@ -226,6 +227,7 @@ export async function startSandbox({directory,credentials,moderatorSecret,now=()
   const moderatorHash=moderatorSecret===undefined?null:hash(moderatorSecret);
   const store=openStore(directory,now);
   const sessions=new Map(), quotas=new Map();
+  let moderatorSession=null;
   function charge(key, max=limit) {
     const tick=Math.floor(now()/windowMs), old=quotas.get(key);
     const q=old&&old.tick===tick?old:{tick,count:0};
@@ -249,9 +251,29 @@ export async function startSandbox({directory,credentials,moderatorSecret,now=()
   function moderatorAuth(req) {
     if(!moderatorHash) fail(404,'not_found');
     const h=req.headers.authorization;
-    if(typeof h!=='string'||!/^Bearer [A-Za-z0-9_-]{43}$/.test(h)||!timingSafeEqual(moderatorHash,hash(h.slice(7)))) {
+    const time=now();
+    // An expired lease cannot become valid again if the trusted clock moves back.
+    // An invalid or backwards clock revokes the active reviewer before any access.
+    if(moderatorSession && (!Number.isSafeInteger(time)||time<moderatorSession.lastSeen||time>=moderatorSession.expires)) {
+      moderatorSession=null;
+    }
+    if(!moderatorSession||typeof h!=='string'||!/^Bearer [A-Za-z0-9_-]{43}$/.test(h)
+      ||!timingSafeEqual(moderatorSession.hash,hash(h.slice(7)))) {
       charge('bad-moderator-auth');fail(401,'unauthorized');
     }
+    moderatorSession.lastSeen=time;
+    return moderatorSession;
+  }
+  function loginModerator(body) {
+    if(!exact(body,['secret'])||typeof body.secret!=='string'||!secretPattern.test(body.secret)
+      ||!timingSafeEqual(moderatorHash,hash(body.secret)))fail(401,'unauthorized');
+    const time=reportTime(now);
+    if(time>Number.MAX_SAFE_INTEGER-MODERATOR_SESSION_MS)fail(503,'moderation_clock_unavailable');
+    const token=newSecret(),expires=time+MODERATOR_SESSION_MS;
+    // One active reviewer session in this two-seat development process.
+    // Rotate only after a successful capability check; never persist the token.
+    moderatorSession={hash:hash(token),expires,lastSeen:time};
+    return {token,expires};
   }
   function purgeExpiredReports() {
     const time=reportTime(now);
@@ -309,13 +331,29 @@ export async function startSandbox({directory,credentials,moderatorSecret,now=()
         sessions.set(b.seat,{hash:hash(token),expires,voice:newVoicePreference()});
         return send(res,200,{token,expires,snapshot:snapshot(b.seat)});
       }
-      // Optional trusted loopback capability, deliberately not a player seat.
-      // No privilege grant, sanctions, account access or real staff identity.
-      if(req.url==='/moderation/reports'||req.url==='/moderation/close') {
-        moderatorAuth(req);charge('moderator');
+      // Independent native loopback reviewer: the configured capability is
+      // only a bootstrap secret, never a bearer token for review/closure.
+      if(['/moderation/session','/moderation/reports','/moderation/close','/moderation/disconnect'].includes(req.url)) {
+        if(!moderatorHash)fail(404,'not_found');
+        if(req.method==='POST'&&req.url==='/moderation/session'){
+          charge('moderator-login');
+          return send(res,200,loginModerator(await jsonBody(req)));
+        }
+        const session=moderatorAuth(req);
+        // Revocation remains available even after the reviewer exhausts its
+        // ordinary request quota. An invalid token cannot revoke a newer lease.
+        if(req.method==='POST'&&req.url==='/moderation/disconnect'){
+          moderatorSession=null;
+          return send(res,200,{disconnected:true});
+        }
+        charge('moderator');
         if(req.method==='GET'&&req.url==='/moderation/reports')return send(res,200,reviewReports());
         if(req.method==='POST'&&req.url==='/moderation/close'){
-          const b=await jsonBody(req);moderatorAuth(req);return send(res,200,closeReport(b));
+          const b=await jsonBody(req);
+          // Recheck the very same session after asynchronous request-body read.
+          // A rotation, expiry or revocation during upload cannot close a report.
+          if(moderatorAuth(req)!==session)fail(401,'unauthorized');
+          return send(res,200,closeReport(b));
         }
         fail(404,'not_found');
       }
