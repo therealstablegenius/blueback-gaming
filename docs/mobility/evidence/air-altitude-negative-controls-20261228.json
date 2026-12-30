@@ -1,0 +1,52 @@
+[
+  {
+    "mutant": "ellipsoid-minus-to-plus",
+    "exit": 1,
+    "failed_tests": [
+      "\u2716 consistent-negative-undulation (2.227747ms)",
+      "\u2716 consistent-positive-undulation (0.23244ms)",
+      "\u2716 wrong-geoid-sign (0.25845ms)",
+      "\u2716 mock overly trusting normalized boundary is rejected and reports counts only (1.492769ms)",
+      "\u2716 mock completely rejecting boundary is not a passing oracle (0.366683ms)",
+      "\u2716 consistent-negative-undulation (2.227747ms)",
+      "\u2716 consistent-positive-undulation (0.23244ms)",
+      "\u2716 wrong-geoid-sign (0.25845ms)"
+    ]
+  },
+  {
+    "mutant": "accept-wrong-datum",
+    "exit": 1,
+    "failed_tests": [
+      "\u2716 wrong-horizontal-datum (0.826826ms)",
+      "\u2716 mock overly trusting normalized boundary is rejected and reports counts only (1.489355ms)",
+      "\u2716 mock completely rejecting boundary is not a passing oracle (0.25904ms)",
+      "\u2716 wrong-horizontal-datum (0.826826ms)",
+      "\u2716 mock overly trusting normalized boundary is rejected and reports counts only (1.489355ms)",
+      "\u2716 mock completely rejecting boundary is not a passing oracle (0.25904ms)"
+    ]
+  },
+  {
+    "mutant": "ignore-pressure-type",
+    "exit": 1,
+    "failed_tests": [
+      "\u2716 pressure-relabel-as-msl (0.909861ms)",
+      "\u2716 mock overly trusting normalized boundary is rejected and reports counts only (1.525078ms)",
+      "\u2716 mock completely rejecting boundary is not a passing oracle (0.222565ms)",
+      "\u2716 pressure-relabel-as-msl (0.909861ms)",
+      "\u2716 mock overly trusting normalized boundary is rejected and reports counts only (1.525078ms)",
+      "\u2716 mock completely rejecting boundary is not a passing oracle (0.222565ms)"
+    ]
+  },
+  {
+    "mutant": "ignore-position-restamp",
+    "exit": 1,
+    "failed_tests": [
+      "\u2716 position-restamp (0.766836ms)",
+      "\u2716 mock overly trusting normalized boundary is rejected and reports counts only (1.243093ms)",
+      "\u2716 mock completely rejecting boundary is not a passing oracle (0.210507ms)",
+      "\u2716 position-restamp (0.766836ms)",
+      "\u2716 mock overly trusting normalized boundary is rejected and reports counts only (1.243093ms)",
+      "\u2716 mock completely rejecting boundary is not a passing oracle (0.210507ms)"
+    ]
+  }
+]
