@@ -1,0 +1,6 @@
+desktop-before PASS movement 1.14 m, book triangles 12
+desktop-after PASS movement 1.14 m, book triangles 48
+touch-before PASS movement 1.14 m, book triangles 12
+touch-after PASS movement 1.14 m, book triangles 48
+desktop paired state (position within 1e-12m) and camera equality PASS; draw calls 8 triangles 66 -> 102
+touch paired state (position within 1e-12m) and camera equality PASS; draw calls 6 triangles 52 -> 88
