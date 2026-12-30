@@ -25,6 +25,9 @@ jobs:
             /axiom0-casino/floor/kc-voice.js
             /axiom0-casino/floor/walk-kit.*
             /axiom0-casino/floor/kc-kit.js
+            /axiom0-casino/floor/kc3d/industrial_concrete_*.webp
+            /axiom0-casino/floor/kc3d/limestone_*.webp
+            /axiom0-casino/floor/kc3d/dark_metal_*.webp
             /axiom0-casino/floor/truth-ave-humans.js
             /axiom0-casino/floor/estate-horses.js
             /axiom0-casino/floor/truth-ave-musclecar.js
@@ -47,6 +50,9 @@ jobs:
             /axiom0-casino/floor/kc-voice.js
             /axiom0-casino/floor/walk-kit.*
             /axiom0-casino/floor/kc-kit.js
+            /axiom0-casino/floor/kc3d/industrial_concrete_*.webp
+            /axiom0-casino/floor/kc3d/limestone_*.webp
+            /axiom0-casino/floor/kc3d/dark_metal_*.webp
             /axiom0-casino/floor/truth-ave-humans.js
             /axiom0-casino/floor/estate-horses.js
             /axiom0-casino/floor/truth-ave-musclecar.js
@@ -75,7 +81,7 @@ jobs:
             cp "$three" "$d/axiom0-casino/floor/three.module.js"
             cp candidate/tests/realism/queen-wing-fixture.html "$d/axiom0-casino/floor/wing-fixture.html"
           done
-          for f in baseline/axiom0-casino/floor/*.js baseline/axiom0-casino/floor/*.css baseline/axiom0-casino/floor/*.html baseline/axiom0-casino/floor/queen-voice/*.mp3; do
+          for f in baseline/axiom0-casino/floor/*.js baseline/axiom0-casino/floor/*.css baseline/axiom0-casino/floor/*.html baseline/axiom0-casino/floor/queen-voice/*.mp3 baseline/axiom0-casino/floor/kc3d/*.webp; do
             if [ "${f##*/}" != queen-gear.js ]; then cmp "$f" "candidate/${f#baseline/}"; fi
           done
       - name: Native checks on both exact source snapshots
