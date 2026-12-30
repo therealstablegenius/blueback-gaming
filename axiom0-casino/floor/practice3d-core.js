@@ -181,3 +181,31 @@ export function validateSpec(spec){
  }
  return true;
 }
+
+// Tug-only classroom input clock. 100 ms preserves the original nominal
+// 60 Hz hold rate (10 increments/s); at most two increments after a stall.
+// Distances remain arbitrary model units, not validated vessel dynamics.
+export class TugHoldClock {
+ constructor(){this.sources=new Map();this.clock=null;this.carry=0;}
+ directions(){return new Set(this.sources.values());}
+ clear(){this.sources.clear();this.clock=null;this.carry=0;}
+ rebase(now){this.clock=this.sources.size?now:null;this.carry=0;}
+ press(source,dir,now){
+  if(this.sources.has(source))return false;
+  const already=this.directions().has(dir);this.sources.set(source,dir);
+  if(!already)this.rebase(now);
+  return true;
+ }
+ release(source,now){
+  const dir=this.sources.get(source);if(!this.sources.delete(source))return;
+  if(!this.directions().has(dir))this.rebase(now);
+ }
+ advance(now,step){
+  if(!this.sources.size||!Number.isFinite(now)||this.clock===null||now<this.clock)return 0;
+  this.carry=Math.min(200,this.carry+now-this.clock);this.clock=now;
+  const ticks=Math.min(2,Math.floor((this.carry+1e-8)/100));
+  this.carry=Math.max(0,this.carry-ticks*100);
+  for(let i=0;i<ticks;i++)for(const dir of this.directions())step(dir);
+  return ticks;
+ }
+}

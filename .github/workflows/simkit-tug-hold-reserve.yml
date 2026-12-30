@@ -1,0 +1,48 @@
+name: SimKit tug hold reserve QA
+on:
+  pull_request:
+    branches: ['reserve/tug-bollard-sweep-20261229']
+    paths:
+      - '.github/workflows/simkit-tug-hold-reserve.yml'
+      - 'school-simulators/tug-hold-*.mjs'
+      - 'axiom0-casino/floor/practice3d-core.js'
+      - 'axiom0-casino/floor/practice3d.js'
+permissions:
+  contents: read
+jobs:
+  isolated:
+    if: github.head_ref == 'reserve/tug-hold-clock-20261229'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: ${{ github.event.pull_request.head.sha }}
+          fetch-depth: 12
+          persist-credentials: false
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 24
+      - run: npm install --no-audit --no-fund
+      - name: New exact hold-fixture and existing geometry/other-room checks
+        run: |
+          test ! -e axiom0-casino/floor/package.json
+          printf '%s\n' '{"type":"module"}' > axiom0-casino/floor/package.json
+          if [ ! -e axiom0-casino/floor/three.module.js ]; then ln -s ../../node_modules/three/build/three.module.js axiom0-casino/floor/three.module.js; fi
+          node --preserve-symlinks --test school-simulators/tug-hold-clock.test.mjs school-simulators/tug-clearance.test.mjs school-simulators/tug-berth.test.mjs school-simulators/tug-bollard.test.mjs school-simulators/immersive.test.mjs
+      - run: npm install --no-save --package-lock=false playwright
+      - run: npx playwright install --with-deps chromium
+      - name: Build isolated school preview and pin exact parent runtime
+        run: |
+          node school-simulators/build.mjs
+          cp -a dist-school-preview baseline-preview
+          git show 857a0c619efa999a745fff7355490a33c95fab25:axiom0-casino/floor/practice3d-core.js > baseline-preview/casino-floor/practice3d-core.js
+          git show 857a0c619efa999a745fff7355490a33c95fab25:axiom0-casino/floor/practice3d.js > baseline-preview/casino-floor/practice3d.js
+      - name: Offline desktop keyboard and mobile-emulated touch pair
+        run: node school-simulators/tug-hold-browser.mjs
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: tug-hold-reserve-evidence
+          path: tug-hold-evidence
+          if-no-files-found: ignore
