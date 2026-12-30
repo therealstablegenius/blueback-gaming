@@ -68,3 +68,34 @@ body:has(.sx8-dock-tr) .head{padding-right:106px}
 #electricity .lessonButtons button{padding-inline:3px}
 #electricity ul{line-height:2;padding-left:20px}
 @media(max-width:735px){.lessonSplit{grid-template-columns:1fr;gap:8px}#exampleTorso{max-height:280px}#electricity #membrane{max-height:200px}.tabs{column-gap:10px}#electricity .chapters{display:grid;grid-template-columns:repeat(2,minmax(0,1fr))}#electricity .chapters button{padding:6px}.tabs button:last-child{grid-column:1/-1}}
+#troponin>h3{font-size:22px;margin-top:4px}
+#troponin .tnLinks{gap:4px 15px;margin-block:10px}
+#troponin .tnLinks a{display:flex;align-items:center;min-height:48px;color:var(--mint);font-weight:600}
+#troponin table{width:100%;border-collapse:collapse;text-align:left}
+#troponin thead th{font-size:13px;color:var(--muted);font-weight:600}
+#troponin tbody th{color:var(--mint);white-space:nowrap}
+#troponin th,#troponin td{padding:11px 15px 11px 0;vertical-align:top;border-bottom:1px solid var(--line)}
+#troponin td:nth-child(2){width:27%}
+#troponin h4{font-size:15px;margin:0}
+#troponin .tnList>div{display:grid;grid-template-columns:23% 1fr;gap:20px;padding:14px 0;border-bottom:1px solid var(--line)}
+#troponin .tnList p{margin:0}
+.tnProteins,.tnGrid,.tnChoices{display:grid;gap:14px;align-items:start}
+.tnProteins{grid-template-columns:repeat(3,minmax(0,1fr));align-items:stretch}
+.tnGrid{grid-template-columns:1fr 1.1fr;gap:24px}
+.tnGrid svg{margin:12px 0}
+.tnChoices{gap:6px;margin-top:9px}
+.tnChoices button{text-align:left}
+#tnSafety{border-left:3px solid var(--gold);padding-left:11px}
+#electricity #tnSafety{max-width:none;margin-top:15px}
+#troponin #troponinPages{border-bottom:1px solid var(--line);padding-bottom:12px}
+@media(max-width:750px){
+  .tnProteins,.tnGrid,#troponin .tnList>div{grid-template-columns:1fr;gap:5px}
+  #troponin .tnProteins .cue{margin:2px 0}
+  #troponin table,#troponin tbody,#troponin tbody tr{display:block}
+  #troponin thead{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
+  #troponin tbody th,#troponin tbody td:nth-child(n){display:block;width:100%;border:0;padding:2px 0}
+  #troponin tbody tr{padding:8px 0;border-bottom:1px solid var(--line)}
+  #troponin tbody td:nth-child(2){font-weight:600}
+  #troponin #troponinPages{display:grid;grid-template-columns:1fr 1fr}
+  #electricity .chapters button:last-child{grid-column:1/-1}
+}

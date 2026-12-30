@@ -12,7 +12,7 @@
 <body>
 <header><div class="shell head">
 <a class="brand" href="https://bluebackgaming.com/institute"><svg width="36" height="36" viewBox="0 0 36 36" aria-hidden="true"><rect x="1" y="1" width="34" height="34" fill="#63ebbb" rx="9"/><path d="M4 19H11L15 9L19 27L23 15L26 19H32" fill="none" stroke="#092221" stroke-width="2.5" stroke-linejoin="round"/></svg>Blueback University</a>
-<div class="row headlinks"><a href="./anatomy.html" id="bodyLink">3D anatomy</a><a href="./howard.html?course=MED-140">Howard · Practice tests</a><a id="opLink" href="./operating-room.html">Operating Room</a></div>
+<div class="row headlinks"><a href="./anatomy.html" id="bodyLink">3D anatomy</a><a href="./howard.html?course=MED-140">Howard · Practice tests</a><a id="opLink" href="./operating-room.html">Operating Room</a><a href="./surgery.html">Surgical Simulator</a></div>
 </div></header>
 <main class="shell" data-noread>
 <div class="spread hero"><div><div class="kicker">MED-140 &nbsp; / &nbsp; Cardiac monitoring</div><h1>EKG Lab</h1></div>
@@ -48,6 +48,7 @@
 <div id="ekg-debrief" tabindex="-1" hidden><h3 id="outcome"></h3><p id="reason"></p><div id="replay"></div><div id="leak"></div>
 <details><summary>Decision timeline</summary><ol id="timeline"></ol><button id="review-strip">Review original strip</button></details></div>
 <div class="spread stats"><span>Session score &nbsp;<b id="ekg-score">0 / 0</b></span><span>Overall mastery &nbsp;<b id="ekg-mastery">0 / 13</b></span><span id="stress-progress"></span></div>
+<div class="row"><button type="button" data-open-troponin>Compare EKG and troponin findings</button><span class="sub">Five practice patients · No course credit</span></div>
 <details id="history"><summary>Practice history</summary><div id="history-list"></div></details>
 <details id="instructor"><summary>Instructor case builder</summary>
 <form id="author"><p>Use fictional details only. Choose a clinical template to keep the vital signs and scoring consistent. Instructor cases are practice only.</p>
@@ -58,7 +59,7 @@
 </section>
 <section id="learn" class="pane" hidden>
 <div class="spread"><h2>Rhythm library</h2><div class="row"><select id="lsel" aria-label="Choose a rhythm"></select><button id="lcal" aria-pressed="false">Calipers</button></div></div>
-<p><button id="openCycle">Follow the electrical signal through one beat</button></p>
+<p class="row"><button id="openCycle">Follow the electrical signal through one beat</button><button type="button" data-open-troponin>Troponin tests and patient cases</button></p>
 <div class="graph paper"><canvas id="lstrip" aria-label="Learning strip"></canvas></div><div class="spread strip-meta"><span id="lscale"></span><strong id="lmeas"></strong></div>
 <div class="cue"><h3 id="lname"></h3><p id="lnotes"></p><p id="lmeasures"></p></div>
 <p>Each small box is 40 ms. Five small boxes make 200 ms. The reference pulse at the left is 1 mV high and 200 ms wide. Use two points on the strip or move either caliper with the arrow keys.</p>
@@ -105,7 +106,7 @@
 <div class="spread"><h2>Heart electricity</h2><button id="speakLesson">Read this section aloud</button></div>
 <div class="row chapters" role="group" aria-label="Lesson chapters">
 <button data-lesson="pads">1 · Ten electrodes</button><button data-lesson="axis">2 · Twelve views</button>
-<button data-lesson="cycle">3 · One heartbeat</button><button data-lesson="cell">4 · Inside a cell</button></div>
+<button data-lesson="cycle">3 · One heartbeat</button><button data-lesson="cell">4 · Inside a cell</button><button data-lesson="troponin">5 · Troponin tests</button></div>
 <div id="pads" data-page>
 <div class="lessonSplit">
 <div id="padMap"></div>
@@ -164,6 +165,16 @@
 <p class="sub">Ventricular phases 4 → 0 → 1 → 2 → 3 → 4. Pacemaker cells have a different curve. All voltages here are illustrative.</p></div>
 <div><div class="row" id="cellSwitch" role="group" aria-label="Cell processes"></div>
 <div class="cue"><h3 id="cellTitle"></h3><p id="cellBody"></p></div></div></div>
+</div>
+<div id="troponin" data-page hidden>
+<div class="kicker">MED-140 &nbsp; / &nbsp; Blood tests</div>
+<h3>What does a troponin result tell us?</h3>
+<p id="tnIntro"></p>
+<div class="spread tnLinks"><a download="Troponin-Study-Guide.pdf" href="./troponin-study-guide.pdf">Download study guide (PDF, 2 pages)</a><button type="button" id="tnReturn">Return to monitor</button></div>
+<div id="troponinPages" class="row" role="group" aria-label="Troponin topics"></div>
+<div id="troponinContent"></div>
+<p id="tnSafety" class="sub"></p>
+<details><summary>Troponin sources and laboratory guidance</summary><ul id="tnReferences"></ul></details>
 </div>
 <div class="row"><button id="lessonNext">Next chapter</button><button id="testTwins">Try twin patients</button></div>
 <details><summary>Clinical sources and further reading</summary>

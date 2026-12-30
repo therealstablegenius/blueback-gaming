@@ -1,0 +1,91 @@
+<!doctype html>
+<html lang="en"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Surgical Simulator · Blueback University</title>
+<link rel="stylesheet" href="./surgery.css">
+<script type="module" src="./surgery.js"></script>
+</head><body>
+<a class="skip" href="#main">Skip to practice</a>
+<header><div class="wrap bar">
+<a href="#catalogue" class="brand"><svg viewBox="0 0 40 40" width="36" height="36" aria-hidden="true"><rect width="40" height="40" rx="11" fill="#0d6c63"/><path d="M5 22h7l4-10 6 17 4-10 3 3h6" fill="none" stroke="#fff" stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5"/></svg>Blueback University</a>
+<nav aria-label="Simulation center"><a href="#catalogue">Procedures</a><a href="#points">Teaching points</a><a href="#reviews">My practice</a><a href="#labs">Other labs</a></nav>
+</div></header>
+<main id="main" class="wrap" tabindex="-1">
+<section id="catalogue">
+<div class="pageTitle"><div><p class="over">School of health sciences</p><h1>Surgical Simulator</h1></div><button id="listen" aria-pressed="false"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M3 10h4l5-5v14l-5-5H3zM16 8q4 4 0 8M19 5q7 7 0 14"/></svg>Listen to orientation</button></div>
+<div class="feature">
+<div class="featureText"><p class="over">Featured case &nbsp; / &nbsp; Cardiothoracic</p>
+<h2>Coronary artery<br>bypass grafting</h2>
+<p>Explore a single graft in the 3D room, or practice the sequence on an instrument chart. Compare your decisions with the EKG and troponin lesson.</p>
+<div class="row"><a class="button mint" href="./surgery-3d.html?procedure=cabg">Enter 3D room &nbsp; ↗</a><a class="button glass" href="#chart/cabg">Try chart drill</a></div>
+</div>
+<div class="plate"><div class="rings"></div><img src="./surgery-heart.webp" alt="Front view of a three-dimensional heart model with coronary vessels"><span>01 &nbsp; / &nbsp; ANTERIOR</span></div>
+</div>
+<div class="paths">
+<a href="./surgery-focus.html"><b>01</b><span>Guided craniotomy<small>Four variants · Recorded narration</small></span><i>↗</i></a>
+<a href="./ekg.html#troponin"><b>02</b><span>EKG &amp; troponin<small>Compare five patient reports</small></span><i>↗</i></a>
+<a href="./anatomy.html?structure=left_ventricle"><b>03</b><span>Anatomy in 3D<small>Explore the left ventricle</small></span><i>↗</i></a>
+</div>
+<section class="shelf" aria-labelledby="libraryHeading">
+<div class="row between"><h2 id="libraryHeading">Procedure library</h2><div class="switch" role="group" aria-label="Procedure mode"><button id="rooms" aria-pressed="true">3D room · 56</button><button id="charts" aria-pressed="false">Chart drills · 160</button></div></div>
+<div class="filters"><input id="query" type="search" aria-label="Search procedures" placeholder="Search procedures or specialties"><select id="specialty" aria-label="Specialty"></select><label class="pin">Seed <input id="seed" type="number" min="1" max="999999999" value="1989"></label></div>
+<p id="matches" class="muted" role="status"></p>
+<div id="results" class="results"></div>
+<div class="row pager"><button id="prev">← Previous</button><span id="page"></span><button id="next">Next →</button></div>
+</section>
+</section>
+<section id="chart" hidden>
+<div class="pageTitle"><div><a href="#catalogue" class="crumb">← Procedure library</a><h1 id="chartTitle"></h1></div><button id="reset">Restart drill</button></div>
+<p class="note">Simulated exercise. All values and zones are teaching estimates. This chart does not represent surgical anatomy.</p>
+<div class="workspace">
+<div class="instrument">
+<div class="vitals"><span>Heart rate <strong id="hr">—</strong></span><span>MAP <strong id="map">—</strong></span><span>SpO₂ <strong id="oxygen">—</strong></span><span>Loss <strong id="loss">—</strong></span><span>Time <strong id="time">0 s</strong></span></div>
+<canvas id="field" width="800" height="530" tabindex="0" aria-label="Simulation field. Arrow keys position the tip. Hold space to apply." aria-describedby="position"></canvas>
+<p id="position"></p>
+<div class="row"><button id="run" class="mint">Begin drill</button><button id="inject">Trigger complication</button><button id="finish">Debrief</button></div>
+<p id="alert" role="status"></p>
+</div>
+<aside class="panel">
+<p class="over" id="stepNumber"></p><h2 id="stepName"></h2><p id="goal"></p>
+<progress id="progress" value="0" max="1" aria-label="Step progress"></progress>
+<label>Instrument<select id="tool"></select></label>
+<label>Input level <output id="level"></output><input id="amount" type="range" step=".01" min="0"></label>
+<p id="band" class="note"></p>
+<button id="respond" hidden>Resolve simulated airway event</button>
+<p id="guide">Choose the requested instrument. Move the tip to the green zone, then hold the mouse, touch or spacebar. Release before repositioning. Avoid striped areas.</p>
+<div class="row"><button id="coach">Read step aloud</button><button id="hint">Teaching point</button></div>
+<p id="advice" role="status"></p>
+</aside></div>
+<details class="panel"><summary>Step sequence and simulated hazards</summary><ol id="sequence"></ol><p id="zones"></p></details>
+</section>
+<section id="points" hidden>
+<div class="pageTitle"><div><p class="over">Instructor Howard · Script library</p><h1>Teaching points</h1></div><a class="button" href="#catalogue">Procedure library</a></div>
+<p>Browse 1,000,000 numbered script variations covering 804 steps. The same idea can appear in several contexts. Each number recalls the same script.</p>
+<div class="workspace">
+<div class="panel">
+<form id="jump" class="row"><label>Point number<input type="number" id="serial" min="1" max="1000000" value="1" required></label><button class="primary">Open</button></form>
+<div class="filters"><label>Procedure<select id="pCase"></select></label><label>Step<select id="pStep"></select></label></div>
+<div class="filters"><label>Topic<select id="type"></select></label><label>Situation<select id="state"></select></label></div>
+<div class="filters"><label>Framing<select id="framing"></select></label><label>Variant<select id="variant"></select></label></div>
+<div class="row"><button id="earlier">← Previous</button><button id="later">Next →</button><button id="random">Random point</button></div></div>
+<div class="panel dark"><span class="over" id="pointId"></span><h2 id="pointTitle"></h2><p id="pointText"></p>
+<div class="row"><button class="mint" id="speakPoint">Read aloud</button><a id="pointPlay" class="button glass" href="#catalogue">Practice case</a></div></div></div>
+<div class="panel"><h2>Recorded lessons</h2><p>130 supplied recordings cover seven procedures. The guided craniotomy room has ten additional voice clips. Other scripts use the voice on your device.</p>
+<div class="filters"><select aria-label="Recorded procedure" id="voiceCase"></select><select id="clip" aria-label="Recording"></select><button id="playClip" class="primary">Play recording</button></div>
+<audio id="playback" preload="none" controls aria-label="Teaching narration"></audio><p id="words"></p></div>
+</section>
+<section id="reviews" hidden><div class="pageTitle"><h1>My practice</h1><a href="#catalogue" class="button">Find a procedure</a></div><p>Chart results stay on this device. Assisted and incomplete runs are marked separately. The 3D rooms keep their own review histories.</p><div class="panel" id="history"></div></section>
+<section id="labs" hidden><div class="pageTitle"><h1>Other labs</h1></div>
+<div class="results" id="links">
+<a href="./ekg.html#monitor">EKG monitor <i>↗</i><small>Rhythm, pulse and decision review</small></a>
+<a href="./ekg.html#troponin">Troponin tests <i>↗</i><small>Five cases and a printable guide</small></a>
+<a href="./anatomy.html">Anatomy in 3D <i>↗</i><small>Eight systems and landmark drills</small></a>
+<a href="./operating-room.html">Operating Room <i>↗</i><small>Original tissue and specialty exercises</small></a>
+<a href="./cranial.html">Cranial lab <i>↗</i><small>Original seeded operative exercise</small></a>
+<a href="./howard.html">Instructor Howard <i>↗</i><small>Practice tests and assessment review</small></a>
+</div></section>
+<div id="status" role="status"></div>
+</main>
+<footer class="wrap">Educational simulation only. No clinical validation or course credit. Use fictional data.<br>Heart rendering adapted from BodyParts3D, © The Database Center for Life Science, <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a>.</footer>
+<dialog id="review"><div class="row between"><h2>Practice debrief</h2><button id="dismiss">Close</button></div><div id="report"></div><div class="row"><button id="save" class="primary">Export NDJSON</button><button id="retry">Practice again</button><a class="button" href="./ekg.html#troponin">Review troponin</a></div></dialog>
+</body></html>

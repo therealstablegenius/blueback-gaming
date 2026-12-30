@@ -1,0 +1,32 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Blueback University Surgical Simulator — v2</title>
+<meta name="description" content="An interactive 3D surgical simulator for a parietotemporal craniotomy. The learner uses eight instruments to find landmarks, cut the scalp, seal bleeders, raise a flap, drill burr holes and lift a bone flap, with live force, depth and vitals readouts. Dark operating-room cockpit look with robot arms, an autopilot, telemetry recording and a scored debrief. A medical training game and physics demo.">
+
+<link rel="stylesheet" href="./surgery-focus.css"></head><body><div id="app">
+<header><a class="suiteHome" href="./surgery.html">‹ Labs</a>
+<div><h1>3D cranial practice</h1><div id="crumb"></div></div><label data-skin="0">Case <select id="case" data-skin="1"><option value="standard">Standard parietotemporal</option><option value="sdh">Subdural hematoma evacuation</option><option value="meningioma">Meningioma resection</option><option value="pediatric">Pediatric thin-skull</option></select></label>
+<div id="score">OSATS-style score <b id="sc">--</b> &nbsp;Time <b id="clk">00:00</b></div></header>
+<aside class="side l"><section class="pan"><h2>Simulated patient vitals</h2><div class="row"><span>HR</span><b id="hr">74 bpm</b></div><canvas id="ecgc" height="64"></canvas><div class="big"><div><span>BP</span><b id="bp">122/78</b></div><div><span>SpO₂</span><b id="sp">98%</b></div></div><div class="row"><span>Blood loss</span><b id="vb"></b></div>
+<div class="small" id="teach" data-skin="2">Teaching points appear here as the operation teaches them.</div><div class="row"><span>ETCO₂</span><b id="et"></b></div><div class="row"><span>MAP</span><b id="map"></b></div>
+<div class="row"><span>Anesthesia</span><b id="anes" data-skin="3"></b></div>
+<div class="btns" data-skin="4"><button id="fluids">Fluids 500 mL</button><button id="pressor">Pressor</button></div>
+<div class="row"><span>Depth</span><input type="range" id="depth" min="0.8" max="1.2" step="0.01" value="1" data-skin="5" aria-label="Anesthetic depth"></div></section>
+<section class="pan"><h2>Force and motion</h2><div class="row"><span>Input</span><b id="src">Mouse</b></div><div class="row"><span>Normal force</span><b id="nf"></b></div><div class="row"><span>Shear force</span><b id="ts"></b></div><div class="row"><span>Tissue tear risk</span><b id="tr"></b></div><div class="row"><span>Tremor index</span><b id="ti"></b></div><div class="row"><span>Path economy</span><b id="pe"></b></div><div class="row"><span>Path length</span><b id="pl"></b></div><div class="row"><span>Motion jerk</span><b id="mj"></b></div><canvas id="fosc" height="96"></canvas></section>
+<section class="pan"><h2>Recording, 240 Hz</h2><div class="row"><span>Frames</span><b id="fr"></b></div><div class="btns" data-skin="4"><button id="nd">Save NDJSON</button><button id="js">Save JSON</button></div></section></aside>
+<main id="view"><canvas id="stage" aria-label="3D operating field"></canvas><svg id="lead"><path id="lp" fill="none" stroke="#cfe6f2" stroke-width="1.3"/></svg><div class="tag" id="tf">Force<b></b></div><div class="tag" id="td">Depth<b></b></div><div id="goal"></div><div id="toast" role="status"></div><div id="load">Building the patient and rigging the arms</div></main>
+<aside class="side r"><section class="pan"><div id="tools"></div></section><section class="pan"><h2>Procedure checkpoints</h2><ol id="steps"></ol></section><section class="pan" id="navp"><h2>Navigation</h2><svg id="rad" viewBox="-12 -11.5 26 20" data-skin="6"></svg></section></aside>
+<footer><div id="force"><span id="fl"></span><div id="track"><div id="band"></div><input type="range" id="fsl" min="0" max="100" value="48" aria-label="Hand force"></div><b id="fv" data-skin="7"></b></div>
+<div class="btns"><button id="auto" aria-pressed="false">Autopilot</button><button id="micro" aria-pressed="false">Microscope</button><button id="bones" aria-pressed="false">Show rig</button><button id="snd" aria-pressed="false">Sound</button><button id="brace" aria-pressed="false">Brace hand</button><button id="narr" aria-pressed="false">Narration</button><button id="sys">Systems</button><button id="new">Restart</button></div></footer>
+</div>
+<dialog id="dsys" aria-label="Systems"><h2>Flight systems</h2><div class="in"><div class="lanes" id="lanes"></div><p>Power-up self-test</p><div class="lanes" id="bit" data-skin="8"></div>
+<label><input type="checkbox" id="atr" checked>Tremor filter (4.5 Hz low-pass)</label><label><input type="checkbox" id="acl" checked>Drill auto-clutch at breakthrough</label><label><input type="checkbox" id="ahi" checked>Guide ring</label><label>Patient skin tone <select id="tone" data-skin="1"><option value="0">Deep</option><option value="1" selected>Brown</option><option value="2">Medium</option><option value="3">Light</option></select></label>
+<p data-skin="9">Break something and watch the controller cope:</p><div class="btns"><button id="fenc">Drift encoder B</button><button id="flnk">Drop control link</button><button id="fclr">Clear faults</button></div>
+<p data-skin="10">Or break the patient, and manage it:</p><div class="btns"><button id="fsin">Venous sinus tear</button><button id="ficp">Brain swelling / ICP spike</button><button id="fdura">Dura nick</button></div>
+<p data-skin="10">Physical input:</p><div class="btns"><button id="hid">Connect WebHID force device</button></div>
+<p data-skin="10">Instructor compare — two exported logs side by side:</p>
+<div class="btns"><label data-skin="0">A <input type="file" id="cmpA" accept=".ndjson,.json"></label><label data-skin="0">B <input type="file" id="cmpB" accept=".ndjson,.json"></label><button id="cmpGo">Compare</button></div><div id="cmpOut"></div><p data-skin="11"><button data-x>Close</button></p></div></dialog>
+<dialog id="ddeb" aria-label="Debrief"><h2>Debrief</h2><div class="in" id="deb"></div></dialog>
+
+<script type="module" src="./surgery-focus.js"></script>
+</body></html>

@@ -51,7 +51,12 @@ export function liveVoice(button,region) {
       status.textContent='Voice unavailable. Read the transcript.';details.open=true;return;
     }
     const batch=serial;
-    const spoken=text.textContent.replace(/Ca²⁺/g,'calcium, two plus').replace(/\b(RA|LA|LL|RL|SA|ATP|ST|QT|TP)\b/g,t=>t.split('').join(' '))
+    const spoken=text.textContent
+      .replace(/hs-cTnI/g,'high sensitivity cardiac troponin I').replace(/hs-cTnT/g,'high sensitivity cardiac troponin T')
+      .replace(/cTnI/g,'cardiac troponin I').replace(/cTnT/g,'cardiac troponin T')
+      .replace(/ng\/mL/g,'nanograms per milliliter').replace(/ng\/L/g,'nanograms per liter')
+      .replace(/\b(\d+)–(\d+) hours/g,'$1 to $2 hours').replace(/STEMI/g,'S T elevation heart attack').replace(/911/g,'nine one one')
+      .replace(/Ca²⁺/g,'calcium, two plus').replace(/\b(RA|LA|LL|RL|SA|ATP|ST|QT|TP)\b/g,t=>t.split('').join(' '))
       .replace(/\baV([RLF])\b/g,'augmented V $1').replace(/\bV([1-6])\b/g,'V $1').replace(/SpO₂/g,'oxygen saturation').replace(/\bbpm\b/g,'beats per minute')
       .replace(/\bQRS\b/g,'Q R S').replace(/\bPR\b/g,'P R').replace(/\bAV\b/g,'A V').replace(/\bEKG\b/g,'E K G')
       .replace(/\bVF\b/g,'V F').replace(/\bVT\b/g,'V T').replace(/\bLAD\b/g,'L A D').replace(/\bCPR\b/g,'C P R');

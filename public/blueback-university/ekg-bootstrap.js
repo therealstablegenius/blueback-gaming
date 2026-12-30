@@ -160,7 +160,11 @@ const tabs=[...document.querySelectorAll('[data-tab]')];
 const electricity=mountElectricity(voice,leads);
 $('openPads').onclick=()=>electricity.to('pads');
 $('openCycle').onclick=()=>electricity.to('cycle');
+for(const b of document.querySelectorAll('[data-open-troponin]'))b.onclick=()=>electricity.to('troponin');
+$('tnReturn').onclick=()=>{$('tab-monitor').click();$('tab-monitor').focus();};
 function openTab(id,update=true) {
+  const labReport=id==='troponin';
+  if(labReport)id='electricity';
   if(!tabs.some(b=>b.dataset.tab===id))id='monitor';
   voice.stop();leads.cancel();
   for(const b of tabs) {
@@ -171,9 +175,9 @@ function openTab(id,update=true) {
   kit.setVisible(id==='monitor');
   if(id==='monitor')voice.say(lastSnap.lastDebrief?$('reason').textContent:$('ekg-cue').textContent+(lastSnap.scenario?vitalsText():''));
   if(id==='leads')leads.open();
-  if(id==='electricity')electricity.open();
+  if(id==='electricity')electricity.open(labReport?'troponin':update?undefined:'pads',update);
   practice.open(id);
-  if(update)try{history.replaceState(null,'','#'+id);}catch{}
+  if(update&&id!=='electricity')try{history.replaceState(null,'','#'+id);}catch{}
 }
 tabs.forEach((b,i)=>{
   b.onclick=()=>openTab(b.dataset.tab);

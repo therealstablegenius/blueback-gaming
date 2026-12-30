@@ -1,3 +1,4 @@
+import {mountTroponin} from './ekg-troponin.js';
 import {LEAD_TARGETS} from './ekg-kit.js';
 
 // Positions, grading and teaching share the same landmark table.
@@ -82,7 +83,8 @@ function buttons(container,labels,onChange){
 export function mountElectricity(voice,leads){
   const chapters=[...document.querySelectorAll('[data-lesson]')];
   let current='pads',beat=0,axis=1,selected='RA';
-  const speech=()=>[...$(current).querySelectorAll('h3,p,strong:not(label strong)')].map(e=>e.textContent).join(' ');
+  const troponin=mountTroponin(voice);
+  const speech=()=>current==='troponin'?troponin.describe():[...$(current).querySelectorAll('h3,p,strong:not(label strong)')].map(e=>e.textContent).join(' ');
   const announce=()=>voice.say(speech());
   const map=$('torso').cloneNode(true);
   map.id='exampleTorso';map.removeAttribute('tabindex');map.removeAttribute('aria-describedby');map.setAttribute('role','img');
@@ -141,14 +143,15 @@ export function mountElectricity(voice,leads){
     put('cellTitle',CELLS[i][0]);put('cellBody',CELLS[i][1]);
     if(talk)voice.say(CELLS[i].join('. '));
   });
-  function open(id=current){
+  function open(id=current,update=true){
     current=id;
+    if(update)try{history.replaceState(null,'',id==='troponin'?'#troponin':'#electricity');}catch{}
     chapters.forEach(b=>{
       const on=b.dataset.lesson===id;
       b.setAttribute('aria-pressed',String(on));$(b.dataset.lesson).hidden=!on;
     });
     if(id==='pads')leads.guide();
-    put('lessonNext',id==='cell'?'Back to electrodes':'Next chapter');
+    put('lessonNext',id==='troponin'?'Back to electrodes':'Next chapter');
     put('testTwins',$('ekg-start-btn').disabled?'Return to active patient':'Try twin patients');
     announce();
   }

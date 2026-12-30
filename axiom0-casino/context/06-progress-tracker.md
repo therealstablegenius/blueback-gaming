@@ -1,5 +1,10 @@
 # 06 — Progress Tracker
 
+## 2026-12-29 — MED-140 troponin study links (tested locally)
+
+- Added links from EKG Learn and Monitor to the narrated chapter, five ungraded cases and two-page study guide. The original simulator stays open. Connected the lab to the Surgical Simulator under public/blueback-university.
+- Verified both links and patient continuity in Chromium. The guide matched the source PDF. The 51 project tests, demo and 24 lab tests passed. Public deployment is tracked separately.
+
 ## 2026-12-28 — Slaughterhouse 9 paired with Slaughterhaus 8 in the Misfits Theater gallery (built + verified locally; deploy blocked by a parallel lane)
 
 - Howard's direction: Slaughterhaus 8 and Slaughterhouse 9 together in the gallery. Scope: theater placement only — a Slaughterhouse 9 world-card immediately after Slaughterhaus 8's card in the floor gallery (`floor/index.html`), paired in the lobby Misfits Theatre "Misfits originals" listing (`public/index.html`), linking to the real game at /slaughterhouse9/. The Slaughterhouse 9 game itself is not touched, moved, or rebuilt; story-engine SHELF already registers it after slaughterhaus-8 and slaughterhaus-8 already hands off with `next: 'slaughterhouse-9'`. No new files, so no build-casino floorFiles change. The Gay Area is not touched.
