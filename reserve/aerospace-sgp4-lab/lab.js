@@ -14,7 +14,10 @@ function draw(){
   const sec=+$('elapsed').value*60, s=orbit.sample(sec), ref=twoBodyReference(id,sec);
   const point=model==='sgp4'?s.positionM:ref, px=canvas.width/2, py=canvas.height/2,
     scale=canvas.height*.41/(id==='low'?7.4e6:43e6);
-  const project=v=>[px+scale*(v.x*.94-v.z*.342),py-scale*(v.y*.92+v.z*.368)];
+  const yaw=20*Math.PI/180,pitch=22*Math.PI/180,cy=Math.cos(yaw),sy=Math.sin(yaw),cp=Math.cos(pitch),sp=Math.sin(pitch);
+  // Orthonormal camera rows: the spherical size reference and trajectory use the same metric scale.
+  const basis=[[cy,0,-sy],[sp*sy,cp,sp*cy]];
+  const project=v=>[px+scale*(basis[0][0]*v.x+basis[0][2]*v.z),py-scale*(basis[1][0]*v.x+basis[1][1]*v.y+basis[1][2]*v.z)];
   g.clearRect(0,0,canvas.width,canvas.height);g.fillStyle='#09182a';g.fillRect(0,0,canvas.width,canvas.height);
   g.strokeStyle='#233b52';g.lineWidth=1;g.beginPath();g.moveTo(24,py);g.lineTo(canvas.width-24,py);g.moveTo(px,24);g.lineTo(px,canvas.height-24);g.stroke();
   const sphere=Math.max(2,6378135*scale);g.fillStyle='#253e54';g.beginPath();g.arc(px,py,sphere,0,2*Math.PI);g.fill();g.strokeStyle='#6486a0';g.stroke();
@@ -29,7 +32,7 @@ function draw(){
   $('delta').textContent=fmt(diff(s.positionM,ref)/1000,3)+' km';$('speed').textContent=fmt(radius(s.velocityMps)/1000,3)+' km/s';
   $('analytic').setAttribute('aria-pressed',String(model==='analytic'));$('sgp4').setAttribute('aria-pressed',String(model==='sgp4'));
   $('status').textContent=PRESETS[id].label+' · '+(s.frame)+' · educational only';
-  state={id,model,sec,position:point,scale,projection:[px,py],differenceM:diff(s.positionM,ref)};
+  state={id,model,sec,position:point,scale,projection:[px,py],basis,differenceM:diff(s.positionM,ref)};
 }
 function choose(kind){model=kind;draw()}
 $('preset').addEventListener('change',()=>{id=$('preset').value;orbit=createEducationalOrbit(id);buildTrail();draw()});

@@ -44,9 +44,12 @@ with sync_playwright() as p:
 for name in ['desktop','touch']:
     a,b=[r for r in results if r['viewport']==name]
     for field in ['low','high']:
-        for prop in ['projection','scale','sec','differenceM']:
+        for prop in ['projection','basis','scale','sec','differenceM']:
             assert a[field][prop]==b[field][prop],(name,field,prop)
         assert a[field]['position']!=b[field]['position']
+        u,v=a[field]['basis']
+        assert abs(sum(x*x for x in u)-1)<1e-12 and abs(sum(x*x for x in v)-1)<1e-12
+        assert abs(sum(x*y for x,y in zip(u,v)))<1e-12
 (out/'browser.json').write_text(json.dumps(results,indent=2)+'\n')
 print('4/4 local-only paired Playwright workflows; desktop and touch, 8 screenshots')
 server.shutdown()
