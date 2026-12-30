@@ -116,6 +116,8 @@ export function createAssetPreview({panel,host,title,turn,quality,stats,close},{
     const previous=renderer;renderer=null;
     if(previous){
       cleanup(()=>win?.removeEventListener?.('blur',interruptDrag));
+      cleanup(()=>win?.removeEventListener?.('pagehide',interruptDrag));
+      cleanup(()=>doc?.removeEventListener?.('freeze',interruptDrag));
       cleanup(()=>doc?.removeEventListener?.('visibilitychange',visibilityChanged));
       const canvas=previous.domElement;
       if(canvas){
@@ -187,8 +189,11 @@ export function createAssetPreview({panel,host,title,turn,quality,stats,close},{
     canvas.addEventListener('webglcontextrestored',contextRestored);
     host.append(canvas);
     // The retained static preview owns these only for its renderer's lifetime.
-    // App switches or browser blur must not leave a drag armed on return.
+    // App switches, back/forward cache entry, or a frozen page must not
+    // leave a drag armed on return. Keep the pose and renderer in place.
     win?.addEventListener?.('blur',interruptDrag);
+    win?.addEventListener?.('pagehide',interruptDrag);
+    doc?.addEventListener?.('freeze',interruptDrag);
     doc?.addEventListener?.('visibilitychange',visibilityChanged);
   }
   function reveal(trigger){

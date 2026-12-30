@@ -539,7 +539,7 @@ test('interrupted model disposal on a selection change abandons the shared conte
 
 test('all equipment and fleet previews cancel interrupted drags, reject stale movement and release lifecycle listeners',()=>{
  const h=harness(),doc=h.doc,win=doc.defaultView;
- const modes=['blur','hidden','capture-reassigned','capture-query-threw','capture-query-missing'];
+ const modes=['blur','hidden','pagehide','freeze','capture-reassigned','capture-query-threw','capture-query-missing'];
  for(const {id} of ARSENAL){
   h.preview.show(id,h.trigger());ready(h,id);
   const r=h.renderers.at(-1),c=r.domElement,p=h.view.panel;
@@ -550,6 +550,8 @@ test('all equipment and fleet previews cancel interrupted drags, reject stale mo
    send(c,'pointermove',21,136);
    const draws=r.draws,camera=r.camera,heading=p.dataset.rotation;
    if(mode==='blur')win.dispatchEvent(new Event('blur'));
+   if(mode==='pagehide')win.dispatchEvent(new Event('pagehide'));
+   if(mode==='freeze')doc.dispatchEvent(new Event('freeze'));
    if(mode==='hidden'){doc.hidden=true;doc.dispatchEvent(new Event('visibilitychange'));}
    // The platform can revoke capture without delivering its cancellation
    // event yet, or throw while answering the capture query.
@@ -577,9 +579,13 @@ test('all equipment and fleet previews cancel interrupted drags, reject stale mo
   }
   // Only the currently retained preview context owns these listeners.
   assert.equal(getEventListeners(win,'blur').length,1,id);
+  assert.equal(getEventListeners(win,'pagehide').length,1,id);
+  assert.equal(getEventListeners(doc,'freeze').length,1,id);
   assert.equal(getEventListeners(doc,'visibilitychange').length,1,id);
   h.preview.close();
   assert.equal(getEventListeners(win,'blur').length,0,id);
+  assert.equal(getEventListeners(win,'pagehide').length,0,id);
+  assert.equal(getEventListeners(doc,'freeze').length,0,id);
   assert.equal(getEventListeners(doc,'visibilitychange').length,0,id);
   assert.equal(r.disposals,1,id);assert.equal(r.losses,1,id);
  }
