@@ -1,0 +1,33 @@
+name: Civilian probe array reserve evidence
+on:
+  pull_request:
+    paths:
+      - 'simkit/aerospace-sdk/probe-array/**'
+      - '.github/workflows/realism-probe-array.yml'
+permissions:
+  contents: read
+jobs:
+  paired:
+    if: github.head_ref == 'realism/probe-array-20261229-1847' && github.base_ref == 'realism/aerospace-orbital-light-20261229-0747'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 18
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: ${{ github.event.pull_request.head.sha }}
+          persist-credentials: false
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '24'
+      - run: npm ci --prefix engine/axiom --no-audit --no-fund
+      - run: |
+          for file in simkit/aerospace-sdk/probe-array/*.mjs; do node --check "$file"; done
+          node --test simkit/aerospace-sdk/orbital-light/*.test.mjs simkit/aerospace-sdk/probe-array/*.test.mjs
+      - run: engine/axiom/node_modules/.bin/playwright install --with-deps chromium
+      - run: node simkit/aerospace-sdk/probe-array/browser.mjs
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: probe-array-paired
+          path: artifacts/probe-array
+          if-no-files-found: warn
