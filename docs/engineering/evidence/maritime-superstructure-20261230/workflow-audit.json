@@ -1,0 +1,249 @@
+{
+  "byRef": [
+    {
+      "ref": "d4c045bf766241eda33f7eeb719efb189fb69fcb",
+      "count": 25
+    },
+    {
+      "ref": "194eb8022aa24a0db9316f13481be3345e9e14d1",
+      "count": 25
+    },
+    {
+      "ref": "22fa9cdf13c227aaeb992b637c160bc6a7df84f6",
+      "count": 26
+    }
+  ],
+  "checked": [
+    {
+      "path": ".github/workflows/anatomy-build.yml",
+      "sha": "b3ffc63391301558af70483e7c0d6ddb8cac3bc8",
+      "ref": "d4c045bf766241eda33f7eeb719efb189fb69fcb",
+      "trig": "on:\n  workflow_dispatch:\n    inputs:\n      mode: {description: 'probe (list the data) or build', default: 'probe'}",
+      "deployLines": [
+        "for i in 1 2 3; do git pull --rebase -q origin main && git push -q origin main && exit 0; sleep 5; done; exit 1"
+      ]
+    },
+    {
+      "path": ".github/workflows/court-audit-gate.yml",
+      "sha": "11b43dd95d5930a7e26d24828931344681c924b2",
+      "ref": "d4c045bf766241eda33f7eeb719efb189fb69fcb",
+      "trig": "on:\n  pull_request:\n    paths:\n      - \"sim/court/**\"\n      - \".github/workflows/court-audit-gate.yml\"\n      - \"package-lock.json\"\n      - \"package.json\"\n  push:\n    branches: [main]\n    paths:\n      - \"sim/court/**\"\n      - \".github/workflows/court-audit-gate.yml\"\n      - \"package-lock.json\"\n      - \"package.json\"",
+      "deployLines": []
+    },
+    {
+      "path": ".github/workflows/deploy-azure.yml",
+      "sha": "8f89adea795d554b68d193a7144aa66c1ebd32d0",
+      "ref": "d4c045bf766241eda33f7eeb719efb189fb69fcb",
+      "trig": "on:\n  push:\n    branches: [main, 'azure-**']\n  workflow_dispatch:\n",
+      "deployLines": [
+        "# container; only main deploys, and only once azure/setup.sh has been run and",
+        "run: for f in main budget voices; do az bicep build --file azure/$f.bicep --stdout > /dev/null; done",
+        "docker build -f azure/Dockerfile -t blueback:check .",
+        "docker exec check node azure/backup.mjs",
+        "python3 -m unittest discover -s azure/radio -p 'test_*.py'",
+        "docker build -f azure/radio/Dockerfile -t radio:check .",
+        "docker build -f azure/Dockerfile -t \"$IMAGE\" .",
+        "docker build -f azure/radio/Dockerfile -t \"$RADIO_IMAGE\" ."
+      ]
+    },
+    {
+      "path": ".github/workflows/deploy-casino.yml",
+      "sha": "13b0b8aec1fb606b8a7c4757243d94d3ed641f12",
+      "ref": "d4c045bf766241eda33f7eeb719efb189fb69fcb",
+      "trig": "on:\n  push:\n    branches: [main]\n  workflow_dispatch:\n",
+      "deployLines": [
+        "name: Deploy casino (bluebackgaming worker)"
+      ]
+    },
+    {
+      "path": ".github/workflows/graphics-aerospace-npc.yml",
+      "sha": "b12ed6ed86a1d6f95edc9d1e88e63fe1ceef1363",
+      "ref": "d4c045bf766241eda33f7eeb719efb189fb69fcb",
+      "trig": "on:\n  pull_request:\n    paths:\n      - 'axiom0-casino/floor/npc-aerospace-core.js'\n      - 'axiom0-casino/floor/kc-air-npcs.js'\n      - 'axiom0-casino/floor/kc-3d.js'\n      - 'axiom0-casino/floor/kc-3d.html'\n      - 'deploy/check-kc-air-npcs.mjs'\n      - '.github/workflows/graphics-aerospace-npc.yml'",
+      "deployLines": []
+    },
+    {
+      "path": ".github/workflows/graphics-bullet-cab.yml",
+      "sha": "9d4060084b9c85c66b54759131eee8ccc0f1d47c",
+      "ref": "d4c045bf766241eda33f7eeb719efb189fb69fcb",
+      "trig": "on:\n  pull_request:\n    paths:\n      - 'axiom0-casino/floor/bullet-cab.js'\n      - 'deploy/bullet-cab-paired.mjs'\n      - '.github/workflows/graphics-bullet-cab.yml'",
+      "deployLines": []
+    },
+    {
+      "path": ".github/workflows/graphics-domino-inspect.yml",
+      "sha": "aa402b827251de76e7f66a8a88dd323211a6db27",
+      "ref": "d4c045bf766241eda33f7eeb719efb189fb69fcb",
+      "trig": "on:\n  pull_request:\n    paths:\n      - 'public/room.js'\n      - 'public/room.css'\n      - 'deploy/domino-inspect-pair.mjs'\n      - '.github/workflows/graphics-domino-inspect.yml'",
+      "deployLines": []
+    },
+    {
+      "path": ".github/workflows/graphics-doobe-classroom.yml",
+      "sha": "b23b6e14a8df923534b71fe0dc5e7163d7223843",
+      "ref": "d4c045bf766241eda33f7eeb719efb189fb69fcb",
+      "trig": "on:\n  pull_request:\n    paths:\n      - 'axiom0-casino/floor/story-engine.js'\n      - 'axiom0-casino/floor/doobeflunkin.html'\n      - 'axiom0-casino/floor/misfits.css'\n      - 'deploy/check-doobe-classroom.mjs'\n      - '.github/workflows/graphics-doobe-classroom.yml'",
+      "deployLines": []
+    },
+    {
+      "path": ".github/workflows/graphics-floor-domino.yml",
+      "sha": "90b368982dc91363e562cad2076cf7e3a426afcf",
+      "ref": "d4c045bf766241eda33f7eeb719efb189fb69fcb",
+      "trig": "on:\n  pull_request:\n    paths:\n      - 'axiom0-casino/floor/dominoes.js'\n      - 'axiom0-casino/floor/floor.css'\n      - 'deploy/check-floor-domino-*.mjs'\n      - '.github/workflows/graphics-floor-domino.yml'",
+      "deployLines": []
+    },
+    {
+      "path": ".github/workflows/graphics-gate.yml",
+      "sha": "afa7e9edd0c9dcd845a972ec73f5eb068baaf02d",
+      "ref": "d4c045bf766241eda33f7eeb719efb189fb69fcb",
+      "trig": "on:\n  pull_request:\n    paths:\n      - 'engine/axiom/**'\n      - 'assets/photoreal/**'\n      - 'axiom0-casino/floor/kc3d/*.glb'\n      - '.github/workflows/graphics-gate.yml'\n  workflow_dispatch:\n",
+      "deployLines": []
+    },
+    {
+      "path": ".github/workflows/graphics-i70-focus.yml",
+      "sha": "9d4edad576834d0174773690b7c9385691b56de6",
+      "ref": "d4c045bf766241eda33f7eeb719efb189fb69fcb",
+      "trig": "on:\n  pull_request:\n    paths:\n      - 'axiom0-casino/floor/i70.js'\n      - 'deploy/test-i70-focus.mjs'\n      - 'deploy/i70-focus-pair.mjs'\n      - '.github/workflows/graphics-i70-focus.yml'",
+      "deployLines": []
+    },
+    {
+      "path": ".github/workflows/graphics-i70-road-wear.yml",
+      "sha": "a620e38030de9ee5afc628d57fdcceb09b11d00c",
+      "ref": "d4c045bf766241eda33f7eeb719efb189fb69fcb",
+      "trig": "on:\n  pull_request:\n    paths:\n      - 'axiom0-casino/floor/i70.js'\n      - 'deploy/check-i70-road-wear.mjs'\n      - '.github/workflows/graphics-i70-road-wear.yml'",
+      "deployLines": []
+    },
+    {
+      "path": ".github/workflows/graphics-live.yml",
+      "sha": "7368d73599b081af0e7db90e55d18ea04b60a140",
+      "ref": "d4c045bf766241eda33f7eeb719efb189fb69fcb",
+      "trig": "on:\n  pull_request:\n    paths:\n      - 'axiom0-casino/floor/**'\n      - 'engine/axiom/**'\n      - 'deploy/build-*.mjs'\n      - 'deploy/basis-csp.mjs'\n      - 'src/site-assets.ts'\n      - 'local.mjs'\n      - 'package.json'\n      - '.github/workflows/graphics-live.yml'\n  workflow_dispatch:\n",
+      "deployLines": []
+    },
+    {
+      "path": ".github/workflows/graphics-truth-modal.yml",
+      "sha": "79309a307b72a4bfe2f2fb69eb84157d7c5556f2",
+      "ref": "d4c045bf766241eda33f7eeb719efb189fb69fcb",
+      "trig": "on:\n  pull_request:\n    paths:\n      - 'axiom0-casino/floor/truth-ave.*'\n      - 'axiom0-casino/floor/sexchun8.js'\n      - 'deploy/check-truth-modal-priority.mjs'\n      - '.github/workflows/graphics-truth-modal.yml'",
+      "deployLines": []
+    },
+    {
+      "path": ".github/workflows/homes-worker.yml",
+      "sha": "0378bad464f202c505f68e24993bf690616f1ef3",
+      "ref": "d4c045bf766241eda33f7eeb719efb189fb69fcb",
+      "trig": "on:\n  schedule:\n    - cron: '17 * * * *'   # every hour, all day, every day\n  workflow_dispatch:\n    inputs:\n      force: { description: 'Load the drop even if it is unchanged or much smaller', type: boolean, default: false }",
+      "deployLines": []
+    },
+    {
+      "path": ".github/workflows/in-the-margin.yml",
+      "sha": "ad9f3ffa8037b94481afdf2cd391468e7bbc87bd",
+      "ref": "d4c045bf766241eda33f7eeb719efb189fb69fcb",
+      "trig": "on:\n  push:\n    branches: [main]\n    paths: ['in-the-margin/**', '.github/workflows/in-the-margin.yml']\n  schedule:\n    - cron: '17 11 * * *'   # 5:17 AM Central (6:17 in summer)\n  workflow_dispatch:",
+      "deployLines": [
+        "for i in 1 2 3; do git pull --rebase origin main && git push origin HEAD:main && exit 0; sleep 8; done; exit 1",
+        "run: npx --yes wrangler@4 deploy --config in-the-margin/wrangler.jsonc",
+        "run: npx --yes wrangler@4 deploy --config in-the-margin/wrangler.jsonc && sleep 30 && URL=\"$LIVE\" node in-the-margin/tests/play.mjs shots-live"
+      ]
+    },
+    {
+      "path": ".github/workflows/kc-municipal-release.yml",
+      "sha": "0c88bcf067af0cabcf0b2632590ea341eaf32d46",
+      "ref": "d4c045bf766241eda33f7eeb719efb189fb69fcb",
+      "trig": "on:\n  pull_request:\n    paths:\n      - 'axiom0-casino/floor/kc-*.js'\n      - 'axiom0-casino/floor/kc-*.html'\n      - 'axiom0-casino/floor/kc-*.css'\n      - 'axiom0-casino/floor/public-safety-manager.js'\n      - 'axiom0-casino/floor/courtroom.js'\n      - 'axiom0-casino/floor/underground-store.js'\n      - 'axiom0-casino/floor/prison-sim.js'\n      - 'test-kc-map.mjs'\n      - 'test-public-safety-manager.mjs'\n      - 'deploy/build-casino.mjs'\n      - '.github/workflows/kc-municipal-release.yml'",
+      "deployLines": []
+    },
+    {
+      "path": ".github/workflows/london-gauge.yml",
+      "sha": "60e468263b51494354a56257ab5864f7ecf59d15",
+      "ref": "d4c045bf766241eda33f7eeb719efb189fb69fcb",
+      "trig": "on:\n  pull_request:\n    paths:\n      - 'axiom0-casino/floor/live-feeds.js'\n      - 'deploy/test-london-gauge.mjs'\n      - 'deploy/check-london-gauge.mjs'\n      - 'deploy/check-anchorage-gauge.mjs'\n      - 'deploy/check-stl-gauge.mjs'\n      - '.github/workflows/london-gauge.yml'",
+      "deployLines": []
+    },
+    {
+      "path": ".github/workflows/map-worker.yml",
+      "sha": "9d29c694fd84960affbc27a524c3b67b81aa7daf",
+      "ref": "d4c045bf766241eda33f7eeb719efb189fb69fcb",
+      "trig": "on:\n  schedule:\n    - cron: '41 4 * * *'   # 10:41 PM Central (11:41 PM in summer), before the night's episodes are made\n  workflow_dispatch:\n    inputs:\n      count: { description: 'How many places', default: '8' }\n      only: { description: 'Or just these ids, with commas', default: '' }",
+      "deployLines": [
+        "for i in 1 2 3; do git pull --rebase origin main && git push origin HEAD:main && exit 0; sleep 10; done"
+      ]
+    },
+    {
+      "path": ".github/workflows/misfits-two-preview-gate.yml",
+      "sha": "4b98ccb92a69f8317a8720513dd77cfc14f74d81",
+      "ref": "d4c045bf766241eda33f7eeb719efb189fb69fcb",
+      "trig": "on:\n  push:\n    branches: ['release/misfits-two-preview-games-20261229']\n  workflow_dispatch:",
+      "deployLines": [
+        "git push origin HEAD:refs/heads/release/misfits-two-preview-games-20261229"
+      ]
+    },
+    {
+      "path": ".github/workflows/monitor.yml",
+      "sha": "cba2aa988240025d6a5998c5a45479cda78239a1",
+      "ref": "d4c045bf766241eda33f7eeb719efb189fb69fcb",
+      "trig": "on:\n  schedule:\n    - cron: '*/10 * * * *'\n    - cron: '7 * * * *'   # hourly: real-browser game boot test\n  workflow_run:\n    workflows: ['Deploy casino (bluebackgaming worker)']\n    types: [completed]\n  workflow_dispatch:\n",
+      "deployLines": [
+        "workflows: ['Deploy casino (bluebackgaming worker)']"
+      ]
+    },
+    {
+      "path": ".github/workflows/reserve-voices.yml",
+      "sha": "6569ba03851a0ffcc8c3866dcbc92c8ab866fcae",
+      "ref": "d4c045bf766241eda33f7eeb719efb189fb69fcb",
+      "trig": "on:\n  push:\n    branches: [main]\n    paths: ['reserve/**', '.github/workflows/reserve-voices.yml']\n  workflow_dispatch:",
+      "deployLines": [
+        "# Puts every reserve recording in Azure, and records any that don't exist yet. Does nothing until azure/voices.sh has been run.",
+        "- uses: azure/login@v2",
+        "- uses: azure/login@v2   # again: recording can outlast the first sign-in"
+      ]
+    },
+    {
+      "path": ".github/workflows/scream-release-gate.yml",
+      "sha": "351c73f4fb08966c709e56db1b0a2cd1450455eb",
+      "ref": "d4c045bf766241eda33f7eeb719efb189fb69fcb",
+      "trig": "on:\n  pull_request:\n    paths:\n      - 'public/no-one-can-hear-you-scream/**'\n      - 'tests/no-one-can-hear-you-scream/**'\n      - '.github/workflows/scream-release-gate.yml'",
+      "deployLines": []
+    },
+    {
+      "path": ".github/workflows/the-don-release-gate.yml",
+      "sha": "c6595d8d89a6e383b2e1029f70438503de25ab36",
+      "ref": "d4c045bf766241eda33f7eeb719efb189fb69fcb",
+      "trig": "on:\n  push:\n    branches: [the-don-release]",
+      "deployLines": []
+    },
+    {
+      "path": ".github/workflows/voice-worker.yml",
+      "sha": "d6973fbcb17abd0307ced6890545eca5500da073",
+      "ref": "d4c045bf766241eda33f7eeb719efb189fb69fcb",
+      "trig": "on:\n  schedule:\n    - cron: '23 9 * * *'   # 3:23 AM Central\n  workflow_dispatch:\n  push:\n    branches: [voices]     # record there first, so nothing goes live half voiced",
+      "deployLines": [
+        "for i in 1 2 3; do git pull -q --rebase origin \"$GITHUB_REF_NAME\" && git push -q origin \"HEAD:$GITHUB_REF_NAME\" && exit 0; sleep 10; done"
+      ]
+    },
+    {
+      "path": ".github/workflows/deploy-school-simulators.yml",
+      "sha": "25fae7765145b69fc54f83b65105bcc43c7f72fa",
+      "ref": "194eb8022aa24a0db9316f13481be3345e9e14d1",
+      "trig": "on:\n  push:\n    branches: ['school/simulation-laboratory-rooms-20261226']\n    paths:\n      - 'school-simulators/**'\n      - 'wrangler.school-simulators*.jsonc'\n      - '.github/workflows/deploy-school-simulators.yml'\n  workflow_dispatch:",
+      "deployLines": [
+        "- name: Deploy isolated Worker and school-specific routes only",
+        "npx wrangler deploy --config wrangler.school-simulators.jsonc"
+      ]
+    },
+    {
+      "path": ".github/workflows/school-simkit-qa.yml",
+      "sha": "10b0e408788e184c597e02beb274d55576df7dd6",
+      "ref": "194eb8022aa24a0db9316f13481be3345e9e14d1",
+      "trig": "on:\n  push:\n    branches: ['school/simulation-laboratory-rooms-20261226']\n  pull_request:\n    paths:\n      - 'institute/**'\n      - 'axiom0-casino/floor/*-school.*'\n      - 'axiom0-casino/floor/simkit-*'\n      - 'deploy/build-casino.mjs'\n      - 'src/site-assets.ts'",
+      "deployLines": []
+    },
+    {
+      "path": ".github/workflows/maritime-duo-recovery-reserve.yml",
+      "sha": "c184455b1ca08346e150c03d3b04a59ad7bc8247",
+      "ref": "22fa9cdf13c227aaeb992b637c160bc6a7df84f6",
+      "trig": "on:\n  pull_request:\n    paths:\n      - 'school-simulators/maritime-duo/**'\n      - 'school-simulators/maritime-duo.test.mjs'\n      - 'school-simulators/maritime-duo-recovery.py'\n      - '.github/workflows/maritime-duo-recovery-reserve.yml'",
+      "deployLines": []
+    }
+  ],
+  "branch": "reserve/simkit-maritime-superstructure-20261230",
+  "base": "reserve/simkit-maritime-duo-recovery-20261229",
+  "result": "The inspected push triggers specify main, azure-**, the named school release, specific named release/voices branches; none match the new reserve branch. A scoped inherited pull_request workflow is test-only and guarded for the original #493 head. Scheduled/manual workflows are not invoked. External deployment configuration is not independently verified; no workflow dispatch or production ref changes."
+}
