@@ -1,0 +1,286 @@
+{
+  "review_date": "2026-12-29",
+  "scope": "Offline source discovery only; no additional civic link, stop, data or runtime activation",
+  "current_main": "a17914d6b1c4fc7dc78e980da99390e6ba3d6b2b",
+  "prior_candidate": "817b06bffa48eee6132d97f6be7ec7663bbc2c9e",
+  "entries": [
+    {
+      "name": "KCPL Refugee & Immigrant Services",
+      "description": "Public library education and referral directory; not immigration advice or individual eligibility.",
+      "geographic_extent": "Kansas City Public Library service area",
+      "source_id": "kclibrary.org/rise",
+      "publisher": "Kansas City Public Library",
+      "source_date": "Undated publisher page; reviewed 2026-12-29",
+      "review_date": "2026-12-29",
+      "crs": "N/A directory link; actual CRS unverified until layer acquisition",
+      "url": "https://kclibrary.org/rise",
+      "publisher_http": {
+        "url": "https://kclibrary.org/rise",
+        "status": 200,
+        "final_url": "https://kclibrary.org/rise",
+        "content_type": "text/html; charset=UTF-8",
+        "bytes": 158710,
+        "sha256": "b8d344a0563c96d6d4eb1bfdc22b74bef055661f3ef405d145aeebf61aad2bb1",
+        "title": "Refugee & Immigrant Services | Kansas City Public Library"
+      },
+      "terms_url": "https://kclibrary.org/policies",
+      "terms_http": {
+        "url": "https://kclibrary.org/policies",
+        "status": 200,
+        "final_url": "https://kclibrary.org/policies",
+        "content_type": "text/html; charset=UTF-8",
+        "bytes": 135644,
+        "sha256": "5e31ede03d55c437b13ec77527178ec1b121caacd8d520a195473f5eafb49d07",
+        "title": "Policies | Kansas City Public Library"
+      },
+      "terms_summary": "Library policies available HTTP 200. Link only; no grant of permission to copy page content or patron records inferred.",
+      "status": "source-discovered / catalog-only, held outside integrated menu pending stability evidence",
+      "integrated": false,
+      "geometry_ready": false,
+      "gameplay_verified": false,
+      "imported_records": 0
+    },
+    {
+      "name": "KCPL Assistive Technology",
+      "description": "Public adaptive computer technology information; confirm local equipment and access.",
+      "geographic_extent": "Kansas City Public Library service area",
+      "source_id": "kclibrary.org/services/technology/assistive",
+      "publisher": "Kansas City Public Library",
+      "source_date": "Undated publisher page; reviewed 2026-12-29",
+      "review_date": "2026-12-29",
+      "crs": "N/A directory link; actual CRS unverified until layer acquisition",
+      "url": "https://kclibrary.org/services/technology/assistive",
+      "publisher_http": {
+        "url": "https://kclibrary.org/services/technology/assistive",
+        "status": 200,
+        "final_url": "https://kclibrary.org/services/technology/assistive",
+        "content_type": "text/html; charset=UTF-8",
+        "bytes": 129092,
+        "sha256": "91f4633e242fd4b9c1f90a493497d85077c5d7522a2c3060ca3d6cf46aa71a99",
+        "title": "Assistive Technology | Kansas City Public Library"
+      },
+      "terms_url": "https://kclibrary.org/policies",
+      "terms_http": {
+        "url": "https://kclibrary.org/policies",
+        "status": 200,
+        "final_url": "https://kclibrary.org/policies",
+        "content_type": "text/html; charset=UTF-8",
+        "bytes": 135644,
+        "sha256": "5e31ede03d55c437b13ec77527178ec1b121caacd8d520a195473f5eafb49d07",
+        "title": "Policies | Kansas City Public Library"
+      },
+      "terms_summary": "Library policies available HTTP 200. Link only; no grant of permission to copy page content or patron records inferred.",
+      "status": "source-discovered / catalog-only, held outside integrated menu pending stability evidence",
+      "integrated": false,
+      "geometry_ready": false,
+      "gameplay_verified": false,
+      "imported_records": 0
+    },
+    {
+      "name": "KCPL Street Sheets",
+      "description": "Publisher community-resource directory; confirm program conditions directly.",
+      "geographic_extent": "Kansas City Public Library service area",
+      "source_id": "kclibrary.org/street-sheets",
+      "publisher": "Kansas City Public Library",
+      "source_date": "Undated publisher page; reviewed 2026-12-29",
+      "review_date": "2026-12-29",
+      "crs": "N/A directory link; actual CRS unverified until layer acquisition",
+      "url": "https://kclibrary.org/street-sheets",
+      "publisher_http": {
+        "url": "https://kclibrary.org/street-sheets",
+        "status": 200,
+        "final_url": "https://kclibrary.org/street-sheets",
+        "content_type": "text/html; charset=UTF-8",
+        "bytes": 161715,
+        "sha256": "5970331e8b62d7a539240f11a278662a4ceb7cc9e5ddd434e5fdced28fc65eed",
+        "title": "Street Sheets | Kansas City Public Library"
+      },
+      "terms_url": "https://kclibrary.org/policies",
+      "terms_http": {
+        "url": "https://kclibrary.org/policies",
+        "status": 200,
+        "final_url": "https://kclibrary.org/policies",
+        "content_type": "text/html; charset=UTF-8",
+        "bytes": 135644,
+        "sha256": "5e31ede03d55c437b13ec77527178ec1b121caacd8d520a195473f5eafb49d07",
+        "title": "Policies | Kansas City Public Library"
+      },
+      "terms_summary": "Library policies available HTTP 200. Link only; no grant of permission to copy page content or patron records inferred.",
+      "status": "source-discovered / catalog-only, held outside integrated menu pending stability evidence",
+      "integrated": false,
+      "geometry_ready": false,
+      "gameplay_verified": false,
+      "imported_records": 0
+    },
+    {
+      "name": "Connecticut Geodata Portal",
+      "description": "Statewide state agency and partner GIS catalog, source-specific metadata and rights needed.",
+      "geographic_extent": "Connecticut statewide",
+      "source_id": "geodata.ct.gov (catalog, not a dataset ID)",
+      "publisher": "Connecticut GIS Office",
+      "source_date": "Undated publisher page; reviewed 2026-12-29",
+      "review_date": "2026-12-29",
+      "crs": "N/A directory link; actual CRS unverified until layer acquisition",
+      "url": "https://geodata.ct.gov/",
+      "publisher_http": {
+        "url": "https://geodata.ct.gov/",
+        "status": 200,
+        "final_url": "https://geodata.ct.gov/",
+        "content_type": "text/html; charset=utf-8",
+        "bytes": 95731,
+        "sha256": "7a6026100e7d952800579d21bc71e62a616498d2626494fb1ff5b7714be2291a",
+        "title": "CT Geodata Portal"
+      },
+      "terms_url": "https://geodata.ct.gov/pages/terms-of-use",
+      "terms_http": {
+        "url": "https://geodata.ct.gov/pages/terms-of-use",
+        "status": 200,
+        "final_url": "https://geodata.ct.gov/pages/terms-of-use",
+        "content_type": "text/html; charset=utf-8",
+        "bytes": 95749,
+        "sha256": "df58a43f2ad2aa11052f04c376997c132e5513b0348d4418542b1f1c1f0e3d49",
+        "title": "Terms of Use"
+      },
+      "terms_summary": "Portal terms were accessible HTTP 200 but direct HTML is an app shell; indexed official terms describe as-is provision without accuracy/fitness warranties. Layer-specific rights still unverified; no layer acquisition.",
+      "status": "source-discovered / catalog-only, held outside integrated menu pending stability evidence",
+      "integrated": false,
+      "geometry_ready": false,
+      "gameplay_verified": false,
+      "imported_records": 0
+    },
+    {
+      "name": "Connecticut GIS Office",
+      "description": "Statewide GIS office and policy discovery; no actual data layer imported.",
+      "geographic_extent": "Connecticut statewide",
+      "source_id": "portal.ct.gov/datapolicy/gis-office",
+      "publisher": "Connecticut GIS Office",
+      "source_date": "Undated publisher page; reviewed 2026-12-29",
+      "review_date": "2026-12-29",
+      "crs": "N/A directory link; actual CRS unverified until layer acquisition",
+      "url": "https://portal.ct.gov/datapolicy/gis-office",
+      "publisher_http": {
+        "url": "https://portal.ct.gov/datapolicy/gis-office",
+        "status": 200,
+        "final_url": "https://portal.ct.gov/datapolicy/gis-office",
+        "content_type": "text/html; charset=utf-8",
+        "bytes": 80981,
+        "sha256": "f95fb9c84f1b397935a34c2d58a9a4da4c0c98c48e0eb632383e80a57f71f67a",
+        "title": "GIS Officesearch"
+      },
+      "terms_url": "https://geodata.ct.gov/pages/terms-of-use",
+      "terms_http": {
+        "url": "https://geodata.ct.gov/pages/terms-of-use",
+        "status": 200,
+        "final_url": "https://geodata.ct.gov/pages/terms-of-use",
+        "content_type": "text/html; charset=utf-8",
+        "bytes": 95749,
+        "sha256": "df58a43f2ad2aa11052f04c376997c132e5513b0348d4418542b1f1c1f0e3d49",
+        "title": "Terms of Use"
+      },
+      "terms_summary": "Portal terms were accessible HTTP 200 but direct HTML is an app shell; indexed official terms describe as-is provision without accuracy/fitness warranties. Layer-specific rights still unverified; no layer acquisition.",
+      "status": "source-discovered / catalog-only, held outside integrated menu pending stability evidence",
+      "integrated": false,
+      "geometry_ready": false,
+      "gameplay_verified": false,
+      "imported_records": 0
+    }
+  ],
+  "branch_evidence": {
+    "url": "https://kclibrary.org/locations/north-east",
+    "status": 200,
+    "final_url": "https://kclibrary.org/locations/north-east",
+    "content_type": "text/html; charset=UTF-8",
+    "bytes": 154459,
+    "sha256": "942fb0b85ae63c999c252003dde4f2d2c7bfe09c46759c94a0234d64c8b70cb1",
+    "title": "North-East Branch | Kansas City Public Library",
+    "relevant_links": [
+      {
+        "label": "Technology Services",
+        "url": "https://kclibrary.org/services/technology"
+      },
+      {
+        "label": "Free Notary",
+        "url": "https://kclibrary.org/services/notary"
+      },
+      {
+        "label": "Technology Services",
+        "url": "https://kclibrary.org/services/technology"
+      },
+      {
+        "label": "Refugee & Immigrant Services",
+        "url": "https://kclibrary.org/rise"
+      },
+      {
+        "label": "Technology Skills Training",
+        "url": "https://kclibrary.org/techaccess"
+      },
+      {
+        "label": "Accessibility",
+        "url": "https://kclibrary.org/accessibility"
+      },
+      {
+        "label": "Technology Skills Training",
+        "url": "https://kclibrary.org/techaccess"
+      },
+      {
+        "label": "Voter Information",
+        "url": "https://kclibrary.org/learning/civic-engagement/voting"
+      },
+      {
+        "label": "Notary by Appointment",
+        "url": "https://kclibrary.org/services/notary"
+      },
+      {
+        "label": "Refugee & Immigrant Services",
+        "url": "https://kclibrary.org/rise"
+      },
+      {
+        "label": "Technology Assistance",
+        "url": "https://kclibrary.org/techaccess/learn/tech-help"
+      },
+      {
+        "label": "Voter Registration",
+        "url": "https://kclibrary.org/reference/legal-government/vote"
+      },
+      {
+        "label": "Assistive Technology",
+        "url": "https://kclibrary.org/services/technology/assistive"
+      },
+      {
+        "label": "Accessibility at the Library",
+        "url": "https://kclibrary.org/accessibility#ne"
+      },
+      {
+        "label": "Resource Pamphlet",
+        "url": "https://kclibrary.org/street-sheets#location"
+      },
+      {
+        "label": "Accessibility at the Library",
+        "url": "https://kclibrary.org/accessibility"
+      }
+    ]
+  },
+  "held": [
+    {
+      "url": "https://kclibrary.org/reference/legal-government/vote",
+      "publisher_http": {
+        "url": "https://kclibrary.org/reference/legal-government/vote",
+        "status": 200,
+        "final_url": "https://kclibrary.org/learning/civic-engagement/voting?RD-reference%2Flegal-government%2Fvote=",
+        "content_type": "text/html; charset=UTF-8",
+        "bytes": 147251,
+        "sha256": "2bf1b08ef09c10b71dbfb6592cdf51b972e97544b209fb28bf65152e1f915ea7",
+        "title": "Voting | Kansas City Public Library"
+      },
+      "reason": "Redirect to canonical voting page; do not double count aliases. Not integrated."
+    }
+  ],
+  "totals": {
+    "source_discovered": 5,
+    "integrated_additions": 0,
+    "imported_records": 0,
+    "geometry_ready": 0,
+    "gameplay_verified": 0
+  },
+  "candidate_validation_parent": "6e25daa0a3c5783b670fb4c859d1d3e78f225d8e"
+}
