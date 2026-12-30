@@ -1,0 +1,45 @@
+name: Holler original stray paw contact reserve
+on:
+  pull_request:
+    paths:
+      - 'public/the-holler/art.js'
+      - 'tests/realism/holler-stray-*'
+      - '.github/workflows/realism-holler-stray.yml'
+permissions:
+  contents: read
+jobs:
+  paired:
+    if: github.head_ref == 'realism/holler-stray-paws-20261230-0547'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: ${{ github.event.pull_request.head.sha }}
+          fetch-depth: 2
+          persist-credentials: false
+          sparse-checkout: |
+            public/the-holler
+            tests/realism
+            engine/axiom
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '24'
+      - name: Exact pre-change native regression
+        run: |
+          set -e
+          BASE=3be3b59f5f2dd58678b4255958af1a94ae36e1b4
+          mkdir -p /tmp/holler-baseline/public
+          cp -a public/the-holler /tmp/holler-baseline/public/
+          git show "$BASE:public/the-holler/art.js" >/tmp/holler-baseline/public/the-holler/art.js
+          node --check public/the-holler/art.js
+          HOLLER_BASELINE=/tmp/holler-baseline node --test tests/realism/holler-stray-native.mjs
+      - run: npm ci --prefix engine/axiom --no-audit --no-fund
+      - run: engine/axiom/node_modules/.bin/playwright install --with-deps chromium
+      - run: node tests/realism/holler-stray-browser.mjs
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: holler-stray-paired
+          path: artifacts/holler-stray
+          if-no-files-found: warn
