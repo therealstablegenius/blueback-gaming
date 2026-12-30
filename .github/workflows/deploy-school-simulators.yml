@@ -35,6 +35,10 @@ jobs:
           node school-simulators/build.mjs
           node school-simulators/immersive-browser.mjs
           node school-simulators/doctor-academy-browser.mjs
+      - name: Verify engine gallery and fail-closed graphics recovery
+        run: |
+          node --test school-simulators/engine-workshop/*.test.mjs
+          CHECK_BUILT_GALLERY=1 node school-simulators/engine-workshop/engine-workshop-fallback-browser.mjs
       - name: Deploy isolated Worker and school-specific routes only
         env:
           CLOUDFLARE_API_TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN }}

@@ -6,7 +6,7 @@ for(const file of ['doctor-academy.html','doctor-academy.css','doctor-academy.js
 for(const file of ['engine-workshop.html','engine-workshop.css','engine-workshop.js','engine-workshop-model.js','engine-workshop-core.js'])copyFileSync('school-simulators/engine-workshop/'+file,dir+'/'+file);
 const roster=JSON.parse(readFileSync('institute/SIMKIT-WORKFORCE.json','utf8')).workstreams;
 const groups=[
- ['Aviation & aerospace',[['aircraft','Fixed-wing flight simulator'],['atc','Air traffic control · 3D traffic'],['aircraft-engine','Aircraft engine inspection'],['helicopter','Helicopter flight simulator'],['airplane-preflight','Aircraft walkaround']]],
+ ['Aviation & aerospace',[['aircraft','Fixed-wing flight simulator'],['atc','Air traffic control · 3D traffic'],['aircraft-engine','Aircraft engine cutaway workshop'],['helicopter','Helicopter flight simulator'],['airplane-preflight','Aircraft walkaround']]],
  ['Transportation & equipment',[['cdl','Commercial vehicle walkaround'],['yard','Triple-bottom driving simulator'],['dump','Dump truck and heavy equipment'],['forklift','Forklift academy']]],
  ['Maritime operations',[['tugboat','Tugboat harbor decisions'],['maritime-duo','Cruise and cargo bridge']]],
  ['Engineering & trades',[['wind-turbine','Wind turbine safety'],['blacksmith','Decorative metalwork'],['construction','Construction safety'],['barber','Barber academy']]],
