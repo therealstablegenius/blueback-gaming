@@ -19,7 +19,7 @@ jobs:
       - uses: actions/checkout@v4
         with:
           ref: ${{ github.event.pull_request.head.sha }}
-          fetch-depth: 2
+          fetch-depth: 3
           persist-credentials: false
       - uses: actions/setup-node@v4
         with:
@@ -29,7 +29,10 @@ jobs:
           python-version: '3.12'
       - name: Setup exact renderer and offline browser fixture
         run: |
-          test "$(git rev-parse HEAD^)" = a5ef388a00f772129be0f70a0bfd03ecaf65e541
+          git merge-base --is-ancestor a5ef388a00f772129be0f70a0bfd03ecaf65e541 HEAD
+          git diff --quiet d31d73a6d1556a01aeb742e607e958502be52933 HEAD -- public/the-don/game.js public/the-don/narration-player.js
+          if ! command -v ffmpeg >/dev/null; then sudo apt-get update && sudo apt-get install -y ffmpeg; fi
+          ffmpeg -version | head -n 1
           npm install --prefix "$RUNNER_TEMP/don-deps" --ignore-scripts --no-audit --no-fund --no-save three@0.170.0
           mkdir -p public/casino-floor
           cp "$RUNNER_TEMP/don-deps/node_modules/three/build/three.module.js" public/casino-floor/
@@ -44,7 +47,7 @@ jobs:
             cp -a public/the-don public/casino-floor "$RUNNER_TEMP/don-$phase/"
           done
           for path in public/the-don/game.js public/the-don/narration-player.js; do
-            git show HEAD^:"$path" > "$RUNNER_TEMP/don-before/the-don/$(basename "$path")"
+            git show a5ef388a00f772129be0f70a0bfd03ecaf65e541:"$path" > "$RUNNER_TEMP/don-before/the-don/$(basename "$path")"
             cp "$RUNNER_TEMP/don-before/the-don/$(basename "$path")" "$path"
           done
           set +e
