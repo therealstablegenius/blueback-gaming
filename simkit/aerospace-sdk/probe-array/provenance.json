@@ -1,0 +1,19 @@
+{
+  "asset": "blueback-fictional-probe-array",
+  "origin": "Original procedural generic Blueback artwork; reserve branch only",
+  "parent": "de95905aad976884da5a41657d2bcf4ab7adb92c",
+  "sources": [
+    {"url":"https://www.nasa.gov/smallsat-institute/sst-soa/power-subsystems/","use":"conceptual reference only, no imported source assets"},
+    {"url":"https://science.nasa.gov/learn/basics-of-space-flight/chapter11-3/","use":"conceptual reference only, no imported source assets"}
+  ],
+  "thirdPartyNew": [],
+  "existingDependency": {"name":"three","version":"0.170.0","spdx":"MIT","integrity":"sha512-FQK+LEpYc0fBD+J8g6oSEyyNzjp+Q7Ks1C568WWaoMRLW+TkNNWmenWeGgJjV105Gd+p/2ql1ZcjYvNiPZBhuQ=="},
+  "existingAlgorithm": {"name":"Astronomy Engine disc excerpt","version":"2.1.19","spdx":"MIT","notice":"../orbital-light/vendor/LICENSE","provenance":"../orbital-light/vendor/upstream-provenance.json"},
+  "units": "m",
+  "wingtipSpan": 4.33,
+  "cells": 64,
+  "cellAreaM2": 1.368432,
+  "textures": [],
+  "collision": "not provided, visual inspection asset only",
+  "trademarkOrEndorsement": "none; no actual model copied"
+}
