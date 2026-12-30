@@ -3,7 +3,7 @@
 export const SITE_REDIRECTS: Record<string,string> = {
   '/hooligan-kc-3d':'/hooligan-kc-3d/index.html','/hooligan-kc-3d/':'/hooligan-kc-3d/index.html',
   '/what-the-mind-cannot-3d':'/what-the-mind-cannot-3d/index.html','/what-the-mind-cannot-3d/':'/what-the-mind-cannot-3d/index.html',
-  '/misfits/number-one-fan':'/misfits/number-one-fan/index.html','/misfits/number-one-fan/':'/misfits/number-one-fan/index.html',
+  '/misfits/number-one-fan':'/misfits/number-one-fan/index.html','/misfits/number-one-fan/':'/misfits/number-one-fan/index.html','/africa':'/africa/index.html','/africa/':'/africa/index.html',
   '/hooligan-kc':'/hooligan-kc/index.html','/hooligan-kc/':'/hooligan-kc/index.html',
   '/what-the-mind-cannot':'/what-the-mind-cannot/index.html','/what-the-mind-cannot/':'/what-the-mind-cannot/index.html',
   '/night-shift-on-the-river':'/night-shift-on-the-river/index.html','/night-shift-on-the-river/':'/night-shift-on-the-river/index.html',
@@ -81,6 +81,7 @@ export function sitePagePolicy(path: string): string | undefined {
   if(path==='/hooligan-kc/index.html'||path==='/hooligan-kc-3d/index.html')return "default-src 'self'; script-src 'self' 'wasm-unsafe-eval'; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob:; media-src 'self' blob:; connect-src 'self' blob:; worker-src 'self' blob:; object-src 'none'; frame-src 'none'; frame-ancestors 'none'; base-uri 'none'; form-action 'none'";
   if(path==='/what-the-mind-cannot/index.html'||path==='/what-the-mind-cannot-3d/index.html')return "default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob:; media-src 'self' blob:; connect-src 'self'; object-src 'none'; frame-src 'none'; frame-ancestors 'none'; base-uri 'none'; form-action 'none'";
   if(path==='/misfits/number-one-fan/index.html')return "default-src 'self'; script-src 'self' https://cdnjs.cloudflare.com https://www.youtube.com; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob:; media-src 'self' blob: https:; connect-src 'self' https: blob:; frame-src https://www.youtube-nocookie.com https://www.youtube.com; object-src 'none'; frame-ancestors 'none'; base-uri 'none'; form-action 'none'; worker-src 'self' blob:";
+  if(path==='/africa/index.html')return "default-src 'self'; script-src 'self' https://esm.sh 'wasm-unsafe-eval'; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob: https:; media-src 'self' blob: https:; connect-src 'self' https://esm.sh https://api.gbif.org https://raw.githubusercontent.com https://www.gstatic.com https:; font-src 'self' data: https:; worker-src 'self' blob:; object-src 'none'; frame-ancestors 'none'; base-uri 'none'; form-action 'none'";
   if(path==='/night-shift-on-the-river/index.html'||path==='/night-shift-on-the-river/classic.html')return "default-src 'self'; script-src 'self'; style-src 'self'; img-src 'self' data:; connect-src 'self'; object-src 'none'; frame-src 'none'; frame-ancestors 'none'; base-uri 'none'; form-action 'none'";
   if(path==='/the-holler/index.html')return DON;
   if(path==='/hells-half-acre/index.html')return DON;
