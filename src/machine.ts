@@ -45,8 +45,9 @@ function reply(data:any,status=200,headers:Record<string,string>={}){return new 
 export class MachineCore{
  private radioInbox?:RadioQueue;
  radio(){return this.radioInbox??=new RadioQueue(this.db);}
- db:Store; adminKey:string|undefined; oracle:OracleConfig; oracleAccount:string; casino:Casino; stage:StageQueue; cityScreen:CityScreen;
- constructor(db:Store,adminKey?:string,oracle:OracleConfig={}){
+ db:Store; adminKey:string|undefined; oracle:OracleConfig; oracleAccount:string; casino:Casino; stage:StageQueue; cityScreen:CityScreen; mediaBucket?:any;
+ constructor(db:Store,adminKey?:string,oracle:OracleConfig={},mediaBucket?:any){
+  this.mediaBucket=mediaBucket;
   this.db=db;this.adminKey=typeof adminKey==='string'&&adminKey.length>=32?adminKey:undefined;
   this.oracleAccount=oracle.account||ORACLE_ACCOUNT;
   this.oracle={...oracle};
@@ -83,7 +84,7 @@ export class MachineCore{
   ];
   for(const statement of [...schema,...NODE_SCHEMA])this.db.exec(statement);
   this.db.exec('INSERT OR IGNORE INTO machine_funds VALUES(1,0,?,0,0,0)',INITIAL_RESERVE);
-  this.casino=new Casino(this.db,(bucket,max)=>this.limit(bucket,max));
+  this.casino=new Casino(this.db,(bucket,max)=>this.limit(bucket,max),this.mediaBucket);
   this.stage=new StageQueue(this.db);
   this.cityScreen=new CityScreen(this.db);
   this.db.tx(()=>{const initial=JSON.stringify(DEFAULT_SETTINGS),t=NOW();

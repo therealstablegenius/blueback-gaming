@@ -19,7 +19,7 @@ import {Sh9Hub} from './sh9-hub.ts';
 import {DragHub} from './drag-hub.ts';
 import {TourHub} from './tour-hub.ts';
 import {ChessHall} from './chess.ts';
-type Env={GOOGLE_TILES_KEY?:string,HOMES?:{get:(key:string,type?:any)=>Promise<any>},KMKC_FEED_ENABLED?:string,KMKC_FEED_URL?:string,KMKC_FEED_TOKEN?:string,KMKC_FEED_ATTRIBUTION?:string,KC_RAIL_MODE?:string,KC_RAIL_URL?:string,KC_RAIL_TOKEN?:string,KC_RAIL_ATTRIBUTION?:string,AI?:{run:(m:string,o:any)=>Promise<any>},OLLAMA?:Fetcher,OLLAMA_MODEL?:string,ASSETS:Fetcher,MACHINE:DurableObjectNamespace<Machine>,MODE:string,SAAS_REQUIRED?:string,TENANT_HOSTS?:string,TENANT_SECRETS?:string,ADMIN_API_KEY?:string,ORACLE_READ_KEY?:string,ORACLE_SIGNING_KEY?:string,ORACLE_PEER_WALLET_ADDRESS?:string};
+type Env={GOOGLE_TILES_KEY?:string,HOMES?:{get:(key:string,type?:any)=>Promise<any>},KMKC_FEED_ENABLED?:string,KMKC_FEED_URL?:string,KMKC_FEED_TOKEN?:string,KMKC_FEED_ATTRIBUTION?:string,KC_RAIL_MODE?:string,KC_RAIL_URL?:string,KC_RAIL_TOKEN?:string,KC_RAIL_ATTRIBUTION?:string,AI?:{run:(m:string,o:any)=>Promise<any>},OLLAMA?:Fetcher,OLLAMA_MODEL?:string,ASSETS:Fetcher,MACHINE:DurableObjectNamespace<Machine>,MODE:string,SAAS_REQUIRED?:string,TENANT_HOSTS?:string,TENANT_SECRETS?:string,ADMIN_API_KEY?:string,ORACLE_READ_KEY?:string,ORACLE_SIGNING_KEY?:string,ORACLE_PEER_WALLET_ADDRESS?:string,PREMIUM_MEDIA?:any};
 const ROUTES=new Set(['/api/radio/queue','/api/admin/radio/queue','/slaughterhouse9/ws','/drag/ws','/tour/ws','/cabinet-settings','/progressive-display','/demo/session','/balance','/game-rules','/machine-math','/activity','/payouts','/fairness/commitment','/spin','/demo/deposit','/request-payout','/create-checkout-session','/webhook','/deposit','/live/payout','/api/oracle/events','/api/oracle/heartbeat','/api/admin/audit','/api/admin/sweep-rake','/api/admin/settings','/api/admin/status','/api/admin/fleet','/api/admin/fleet/enroll','/api/admin/fleet/command','/api/admin/fleet/report','/fleet/pair','/fleet/heartbeat','/api/stage/queue','/api/admin/stage/queue','/api/city-screen','/api/admin/city-screen','/world/ws','/truth-ave/ws','/arena/ws','/truth-ave/opening','/limits','/reality-check']);
 export class Machine extends DurableObject<Env>{
  core:MachineCore;
@@ -37,8 +37,8 @@ export class Machine extends DurableObject<Env>{
     const secret=secrets.get(tenant.id);
     // SaaS credentials are scoped to each tenant; missing keys disable
     // privileged endpoints rather than fall back to a global admin key.
-    this.core=new MachineCore(store,secret?.adminKey,{readKey:secret?.oracleReadKey,signingKey:secret?.oracleSigningKey,account:tenantOracleAccount(tenant.id)});
-  }else this.core=new MachineCore(store,env.ADMIN_API_KEY,{readKey:env.ORACLE_READ_KEY,signingKey:env.ORACLE_SIGNING_KEY,peerWalletAddress:env.ORACLE_PEER_WALLET_ADDRESS});
+    this.core=new MachineCore(store,secret?.adminKey,{readKey:secret?.oracleReadKey,signingKey:secret?.oracleSigningKey,account:tenantOracleAccount(tenant.id)},env.PREMIUM_MEDIA);
+  }else this.core=new MachineCore(store,env.ADMIN_API_KEY,{readKey:env.ORACLE_READ_KEY,signingKey:env.ORACLE_SIGNING_KEY,peerWalletAddress:env.ORACLE_PEER_WALLET_ADDRESS},env.PREMIUM_MEDIA);
   if(env.OLLAMA&&env.OLLAMA_MODEL){this.core.casino.welcome=hostSelector(env.OLLAMA,env.OLLAMA_MODEL);this.core.casino.opening=openingSelector(env.OLLAMA,env.OLLAMA_MODEL);}
  }
  async fetch(request:Request){
