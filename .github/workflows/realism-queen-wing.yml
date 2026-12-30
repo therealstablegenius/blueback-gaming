@@ -1,0 +1,104 @@
+name: Queen wing contact paired reserve evidence
+on:
+  pull_request:
+    paths:
+      - 'axiom0-casino/floor/queen-gear.js'
+      - 'tests/realism/queen-wing-*'
+      - '.github/workflows/realism-queen-wing.yml'
+permissions:
+  contents: read
+jobs:
+  pair:
+    if: github.head_ref == 'realism/queen-wing-contact-20261230-0447'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 25
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: d4c045bf766241eda33f7eeb719efb189fb69fcb
+          path: baseline
+          persist-credentials: false
+          sparse-checkout-cone-mode: false
+          sparse-checkout: |
+            /axiom0-casino/floor/queen-*
+            /axiom0-casino/floor/queen.*
+            /axiom0-casino/floor/kc-voice.js
+            /axiom0-casino/floor/walk-kit.*
+            /axiom0-casino/floor/kc-kit.js
+            /axiom0-casino/floor/truth-ave-humans.js
+            /axiom0-casino/floor/estate-horses.js
+            /axiom0-casino/floor/truth-ave-musclecar.js
+            /axiom0-casino/floor/estate-equine.js
+            /axiom0-casino/floor/bb-speech.js
+            /axiom0-casino/floor/kc-tour-lines.js
+            /axiom0-casino/floor/bb-store.js
+            /deploy/queen-lines.mjs
+            /package.json
+            /test-queen.mjs
+      - uses: actions/checkout@v4
+        with:
+          ref: ${{ github.event.pull_request.head.sha }}
+          path: candidate
+          persist-credentials: false
+          sparse-checkout-cone-mode: false
+          sparse-checkout: |
+            /axiom0-casino/floor/queen-*
+            /axiom0-casino/floor/queen.*
+            /axiom0-casino/floor/kc-voice.js
+            /axiom0-casino/floor/walk-kit.*
+            /axiom0-casino/floor/kc-kit.js
+            /axiom0-casino/floor/truth-ave-humans.js
+            /axiom0-casino/floor/estate-horses.js
+            /axiom0-casino/floor/truth-ave-musclecar.js
+            /axiom0-casino/floor/estate-equine.js
+            /axiom0-casino/floor/bb-speech.js
+            /axiom0-casino/floor/kc-tour-lines.js
+            /axiom0-casino/floor/bb-store.js
+            /deploy/queen-lines.mjs
+            /package.json
+            /test-queen.mjs
+            /tests/realism/queen-wing-*
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 24
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: Pin existing Three distribution and prepare exact source pair
+        run: |
+          set -euo pipefail
+          mkdir -p evidence "$RUNNER_TEMP/queen-deps"
+          npm install --prefix "$RUNNER_TEMP/queen-deps" --ignore-scripts --no-audit --no-fund three@0.170.0
+          three="$RUNNER_TEMP/queen-deps/node_modules/three/build/three.module.js"
+          test "$(git hash-object "$three")" = 6bc781491ae24ffd29ee22c8f019cdb67c2c61b7
+          for d in baseline candidate; do
+            cp "$three" "$d/axiom0-casino/floor/three.module.js"
+            cp candidate/tests/realism/queen-wing-fixture.html "$d/axiom0-casino/floor/wing-fixture.html"
+          done
+          for f in baseline/axiom0-casino/floor/*.js baseline/axiom0-casino/floor/*.css baseline/axiom0-casino/floor/*.html baseline/axiom0-casino/floor/queen-voice/*.mp3; do
+            if [ "${f##*/}" != queen-gear.js ]; then cmp "$f" "candidate/${f#baseline/}"; fi
+          done
+      - name: Native checks on both exact source snapshots
+        run: |
+          set -euo pipefail
+          (cd baseline && node --test test-queen.mjs) | tee evidence/queen-before.log
+          (cd candidate && node --test test-queen.mjs) | tee evidence/queen-after.log
+          set +e
+          (cd baseline && node --test ../candidate/tests/realism/queen-wing-contact.mjs) > evidence/native-before.log 2>&1
+          rc=$?
+          set -e
+          test "$rc" = 1
+          grep -Eq 'fail 4|fail 4$' evidence/native-before.log
+          grep -Eq 'pass 2|pass 2$' evidence/native-before.log
+          (cd candidate && node --test tests/realism/queen-wing-contact.mjs) | tee evidence/native-after.log
+      - name: Install software rendering browser
+        run: |
+          python -m pip install playwright==1.56.0
+          python -m playwright install --with-deps chromium
+      - name: Matched camera and actual isolated source game desktop/touch
+        run: python candidate/tests/realism/queen-wing-browser.py
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: queen-wing-pair-evidence
+          path: evidence/

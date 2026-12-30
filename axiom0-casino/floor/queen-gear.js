@@ -22,8 +22,47 @@ export class QueenGear {
   draw(k) { const p = this.bow.string.geometry.attributes.position; p.setXYZ(1, 0, 0.02, -0.15 - k * 0.42); p.needsUpdate = true; this.bow.arrow.position.z = -k * 0.42; this.bow.arrow.visible = k > 0.02; }
   /** A small arched wing on lines from the shoulders. */
   makeWing(low) {
-    const root = new THREE.Group(), pivot = new THREE.Group(); pivot.position.set(0, 0.14, 0); root.add(pivot); const span = 4.6, chord = 1.35, top = (x) => 2.7 - (x / (span / 2)) ** 2 * 0.72, sheet = (w, d, z0, m, nx, nz, lift) => { const g = new THREE.PlaneGeometry(w, d, nx, nz); g.rotateX(-Math.PI / 2); const p = g.attributes.position; for (let i = 0; i < p.count; i++) { const x = p.getX(i), z = p.getZ(i); p.setY(i, top(x) + Math.cos(z / d * Math.PI) * lift + Math.abs(Math.sin(x * 5.4)) * 0.035); p.setZ(i, z + z0); } g.computeVertexNormals(); return this.mesh(pivot, g, m, 0, 0, 0); };
-    sheet(span, chord, 0, this.m.cloth, low ? 20 : 44, 6, 0.13); sheet(span * 0.98, 0.2, chord * 0.46, this.m.trim, 30, 1, 0.02); const pts = []; for (const x of [-1.9, -1.2, -0.5, 0.5, 1.2, 1.9]) for (const z of [0.4, -0.4]) pts.push(V(x < 0 ? -0.16 : 0.16, 0, 0), V(x, top(x), z)); const lines = new THREE.LineSegments(new THREE.BufferGeometry().setFromPoints(pts), new THREE.LineBasicMaterial({ color: 0xd8dee9, transparent: true, opacity: 0.75 })); lines.frustumCulled = false; pivot.add(lines); pivot.visible = false; return { root, pivot };
+    const root = new THREE.Group(), pivot = new THREE.Group();
+    pivot.position.set(0, 0.14, 0); root.add(pivot);
+    const span = 4.6, chord = 1.35, nx = low ? 20 : 44, nz = 6;
+    const top = (x) => 2.7 - (x / (span / 2)) ** 2 * 0.72;
+    const surface = (x, z) => top(x) + Math.cos(z / chord * Math.PI) * 0.13 + Math.abs(Math.sin(x * 5.4)) * 0.035;
+    const g = new THREE.PlaneGeometry(span, chord, nx, nz);
+    g.rotateX(-Math.PI / 2);
+    const p = g.attributes.position, idx = g.index;
+    for (let i = 0; i < p.count; i++) p.setY(i, surface(p.getX(i), p.getZ(i)));
+    g.computeVertexNormals();
+    // The trailing row is the gold fabric itself, not another sheet that
+    // can intersect the canopy or hang unsupported beyond its edge.
+    const band = nx * 6;
+    g.clearGroups();
+    g.addGroup(0, idx.count - band, 0);
+    g.addGroup(idx.count - band, band, 1);
+    this.mesh(pivot, g, [this.m.cloth, this.m.trim], 0, 0, 0);
+
+    // Intersect the actual tessellated canopy once at construction. Analytic
+    // arch height alone misses the camber/ripples, and differs at each LOD.
+    // All queries are in pivot-local space; the existing animation moves
+    // the fabric and both line ends together without per-frame raycasts.
+    const ray = new THREE.Ray(V(0, 4, 0), V(0, -1, 0));
+    const a = V(), b = V(), c = V(), hit = V();
+    const contact = (x, z) => {
+      ray.origin.set(x, 4, z);
+      for (let i = 0; i < idx.count; i += 3) {
+        a.fromBufferAttribute(p, idx.getX(i));
+        b.fromBufferAttribute(p, idx.getX(i + 1));
+        c.fromBufferAttribute(p, idx.getX(i + 2));
+        if (ray.intersectTriangle(a, b, c, false, hit)) return hit.y;
+      }
+      return surface(x, z);
+    };
+    const pts = [];
+    for (const x of [-1.9, -1.2, -0.5, 0.5, 1.2, 1.9]) {
+      for (const z of [0.4, -0.4]) pts.push(V(x < 0 ? -0.16 : 0.16, 0, 0), V(x, contact(x, z), z));
+    }
+    const lines = new THREE.LineSegments(new THREE.BufferGeometry().setFromPoints(pts), new THREE.LineBasicMaterial({ color: 0xd8dee9, transparent: true, opacity: 0.75 }));
+    lines.frustumCulled = false; pivot.add(lines); pivot.visible = false;
+    return { root, pivot };
   }
   /** s: { aim, bow, draw, glide, speed }. */
   update(dt, s) {
