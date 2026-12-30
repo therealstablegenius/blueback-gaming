@@ -1,0 +1,39 @@
+name: Black Salt Mile 47 reserve evidence
+on:
+  pull_request:
+    paths:
+      - 'axiom0-casino/floor/black-salt.js'
+      - 'tests/realism/salt-mile-*'
+      - '.github/workflows/realism-salt-mile-light.yml'
+permissions:
+  contents: read
+jobs:
+  paired:
+    if: github.event.pull_request.head.ref == 'realism/salt-mile-light-20261229-1047'
+    runs-on: ubuntu-latest
+    timeout-minutes: 22
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: ${{ github.event.pull_request.head.sha }}
+          fetch-depth: 8
+          persist-credentials: false
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 24
+      - name: Scope and rules
+        run: |
+          git cat-file -e a17914d6b1c4fc7dc78e980da99390e6ba3d6b2b
+          git diff --exit-code a17914d6b1c4fc7dc78e980da99390e6ba3d6b2b -- axiom0-casino/floor/salt-core.js axiom0-casino/floor/noir-models.js axiom0-casino/floor/story-kit.js axiom0-casino/floor/walk-kit.js
+          node --input-type=module --check < axiom0-casino/floor/black-salt.js
+          node --test test-salt.mjs tests/realism/salt-mile-light.test.mjs
+      - run: npm ci --prefix engine/axiom --no-audit --no-fund
+      - run: engine/axiom/node_modules/.bin/playwright install --with-deps chromium
+      - name: Actual source page desktop / emulated touch, same camera and light states
+        run: node tests/realism/salt-mile-browser.mjs salt-evidence
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: salt-mile-paired-evidence
+          path: salt-evidence
+          if-no-files-found: warn

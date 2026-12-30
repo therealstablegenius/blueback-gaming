@@ -149,9 +149,32 @@ B[3] = async () => {
 
 /* ================ PART THREE ================ */
 const taken = (m) => { debt.memories = debt.memories.filter((q) => q !== m); };
+
+// Mile 47 is a fictional road. Keep the existing pole/arm proportions but give
+// the clue one physical source: a housed lens that goes dark with its light.
+function mileLamp() {
+  const pole = new THREE.Group();
+  N.rod(pole, [0, 0, 0], [0, 6, 0], 0.07, N.MATS.black);
+  N.rod(pole, [0, 6, 0], [1.4, 6.3, 0], 0.05, N.MATS.black);
+  N.put(pole, N.box(0.32, 0.08, 0.32), N.MATS.steel, 0, 0.04, 0);
+  N.put(pole, N.box(0.54, 0.13, 0.28), N.MATS.steel, 1.5, 6.355, 0);
+  const lens = N.put(pole, N.box(0.5, 0.1, 0.24),
+    N.std(0xc7b69b, 0.52, { metalness: 0, emissive: 0xffd596, emissiveIntensity: 0.85 }),
+    1.5, 6.24, 0);
+  const bulb = new THREE.PointLight(0xffb866, 40, 26, 1.4);
+  bulb.position.copy(lens.position); bulb.position.y -= 0.065;
+  pole.add(bulb);
+  return { pole, lens, bulb };
+}
+function lightMile(lamp, on) {
+  lamp.bulb.intensity = on ? 40 : 0;
+  lamp.lens.material.emissiveIntensity = on ? 0.85 : 0;
+  lamp.lens.material.color.setHex(on ? 0xc7b69b : 0x33373a);
+}
+
 D[0] = async () => {
-  act(0, 'Mile 47'); weather({ ...ROAD, thick: 0.0088, amb: 1.7 }, true); const room = cabin(), u = room.userData, w = g.w = { x: 1.6, z: 0, yaw: 0, v: 21 }, L = g.loop = new C.Loop(rnd), P = C.MILE, sets = [1, 0, -1, -2].map((k) => { const q = new THREE.Group(), h = at(N.house(false), -24, 0, -130, 1.2), nag = at(horse(), 17, 0, -205, 1.9), boards = [N.sign(['EAGLE STOP', 'TRUCK PLAZA', 'CLOSED']), N.sign(['EAGLE STOP', 'RAY DIXON', 'CLOSED'])].map((b) => at(b, 11.5, 0, -285, -0.25)), ms = [N.sign(['MILE', '47'], { w: 1.1, h: 1.3, bg: '#1f5a3a', fg: '#eef4ea', post: 1.1 }), N.sign(['MILE', '74'], { w: 1.1, h: 1.3, bg: '#1f5a3a', fg: '#eef4ea', post: 1.1 })].map((b) => at(b, 6.2, 0, -66)), lamp = at(N.streetLamp(), -6, 0, -330), bulb = new THREE.PointLight(0xffb866, 40, 26, 1.4), ex = at(N.sign(['EXIT 47'], { w: 3.4, h: 1.1, bg: '#1f5a3a', fg: '#eef4ea', post: 2.4 }), 9.6, 0, -372), ramp = new THREE.Mesh(new THREE.PlaneGeometry(5, 64), new THREE.MeshStandardMaterial({ color: 0x3a3c40, roughness: 0.5 })); bulb.position.set(-4.4, 6, -330); ramp.rotation.x = -Math.PI / 2; ramp.rotation.z = -0.1; ramp.position.set(6.4, 0.025, -394); q.add(h, nag, ...boards, ...ms, lamp, bulb, ex, ramp); q.position.z = k * P; q.userData = { h, nag, boards, ms, bulb }; return q; });
-  u.rider = N.passenger('cody', { over: { jacket: 0x3a3d3a, top: 0x3a3d3a } }); room.add(u.rider); u.belt.visible = true; const dress = (c) => { const id = c?.id; for (const { userData: q } of sets) { q.h.userData.window.material.color.setHex(id === 'house' ? 0xffc65e : 0x0c0e12); q.nag.visible = id === 'horse'; q.boards[0].visible = id !== 'board'; q.boards[1].visible = id === 'board'; q.ms[0].visible = id !== 'marker'; q.ms[1].visible = id === 'marker'; q.bulb.intensity = id === 'lamp' ? 0 : 40; } u.belt.visible = id !== 'belt'; }; dress(L.next());
+  act(0, 'Mile 47'); weather({ ...ROAD, thick: 0.0088, amb: 1.7 }, true); const room = cabin(), u = room.userData, w = g.w = { x: 1.6, z: 0, yaw: 0, v: 21 }, L = g.loop = new C.Loop(rnd), P = C.MILE, sets = [1, 0, -1, -2].map((k) => { const q = new THREE.Group(), h = at(N.house(false), -24, 0, -130, 1.2), nag = at(horse(), 17, 0, -205, 1.9), boards = [N.sign(['EAGLE STOP', 'TRUCK PLAZA', 'CLOSED']), N.sign(['EAGLE STOP', 'RAY DIXON', 'CLOSED'])].map((b) => at(b, 11.5, 0, -285, -0.25)), ms = [N.sign(['MILE', '47'], { w: 1.1, h: 1.3, bg: '#1f5a3a', fg: '#eef4ea', post: 1.1 }), N.sign(['MILE', '74'], { w: 1.1, h: 1.3, bg: '#1f5a3a', fg: '#eef4ea', post: 1.1 })].map((b) => at(b, 6.2, 0, -66)), lighting = mileLamp(), lamp = at(lighting.pole, -6, 0, -330), ex = at(N.sign(['EXIT 47'], { w: 3.4, h: 1.1, bg: '#1f5a3a', fg: '#eef4ea', post: 2.4 }), 9.6, 0, -372), ramp = new THREE.Mesh(new THREE.PlaneGeometry(5, 64), new THREE.MeshStandardMaterial({ color: 0x3a3c40, roughness: 0.5 })); ramp.rotation.x = -Math.PI / 2; ramp.rotation.z = -0.1; ramp.position.set(6.4, 0.025, -394); q.add(h, nag, ...boards, ...ms, lamp, ex, ramp); q.position.z = k * P; q.userData = { h, nag, boards, ms, bulb: lighting.bulb, lighting }; return q; });
+  u.rider = N.passenger('cody', { over: { jacket: 0x3a3d3a, top: 0x3a3d3a } }); room.add(u.rider); u.belt.visible = true; const dress = (c) => { const id = c?.id; for (const { userData: q } of sets) { q.h.userData.window.material.color.setHex(id === 'house' ? 0xffc65e : 0x0c0e12); q.nag.visible = id === 'horse'; q.boards[0].visible = id !== 'board'; q.boards[1].visible = id === 'board'; q.ms[0].visible = id !== 'marker'; q.ms[1].visible = id === 'marker'; lightMile(q.lighting, id !== 'lamp'); } u.belt.visible = id !== 'belt'; }; dress(L.next());
   stage(room, road(P + 60, -P * 2 - 60, 8), posts(P, -P * 2, 5.2), ...sets, woods(130, beside(P, -P * 2, 26, 50)), grass(2600, beside(P, -P * 2, 4.8, 18))); g.fresh = true; let call = null, asked = false; g.fogged = () => { if (rnd() < 0.5) u.fog.write(['47', 'YOU MISSED IT', 'AGAIN', 'WHO IS DRIVING'][Math.floor(rnd() * 4)]); };
   g.mode = { update(dt) { ride(room, w, dt, { half: 6.6, pull: 0.55 }); if (w.z < -398 && !asked) { asked = true; call = w.x > 3.6 ? 'took' : 'stayed'; } if (w.z < -P) { w.z += P; asked = false; } sitIn(room, w, dt); goal('47 mph'); } }; await fade(async () => {}); await talk(C.THREE_.loop); extra(SHOW); plain(C.THREE_.rule, 8);
   for (;;) { await until(() => call); const took = call === 'took', was = L.change, r = L.decide(took); call = null; if (r === 'out') break; const next = () => dress(L.next()); if (took) { await fade(async () => { next(); w.z = -8; w.x = 1.6; w.yaw = 0; asked = false; }); } else next(); if (r === 'right') plain(C.THREE_.right[Math.min(2, L.right - 1)], 4); else if (r === 'wrong') plain(C.THREE_.wrong, 6); else if (r === 'missed') { plain(was.say + ' You drove past it.', 5); debt.add({ baron: 0.04 }); } } extra(); await talk(C.THREE_.out);
