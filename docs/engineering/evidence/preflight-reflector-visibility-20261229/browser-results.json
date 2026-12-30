@@ -1,0 +1,178 @@
+{
+  "checks": [
+    {
+      "profile": "desktop",
+      "variant": "baseline",
+      "viewport": {
+        "width": 1280,
+        "height": 800
+      },
+      "dpr": 1,
+      "browser": "158.0.8127.0",
+      "renderer": "ANGLE (Google, Vulkan 1.3.0 (SwiftShader Device (Subzero) (0x0000C0DE)), SwiftShader driver)",
+      "nominal": {
+        "result": "SIM reading 1.47 m \u00b7 geometric reference 1.47 m \u00b7 reflector offset 0 mm",
+        "records": "A nominal: 1.47 m",
+        "metrics": {
+          "calls": 47,
+          "triangles": 2250,
+          "width": 845,
+          "height": 440
+        }
+      },
+      "aim1": "SIM reading 1.47 m \u00b7 geometric reference 1.47 m \u00b7 reflector offset -31 mm",
+      "high": {
+        "result": "SIM reading 1.47 m \u00b7 geometric reference 1.47 m \u00b7 reflector offset -0 mm",
+        "metrics": {
+          "calls": 29,
+          "triangles": 1698,
+          "width": 845,
+          "height": 440
+        }
+      },
+      "missing": "Board missing: no reading.",
+      "recordsBeforeLoss": "A nominal: 1.47 m | A bias: 1.72 m | B nominal: 1.47 m | C nominal: unavailable",
+      "submitSampleCount": 33,
+      "submitP50P95P99ms": [
+        5.6,
+        67.9,
+        152.3
+      ],
+      "contextLoss": "blocked actions; reload restarted session",
+      "errors": [],
+      "externalRequests": [],
+      "httpErrors": []
+    },
+    {
+      "profile": "desktop",
+      "variant": "candidate",
+      "viewport": {
+        "width": 1280,
+        "height": 800
+      },
+      "dpr": 1,
+      "browser": "158.0.8127.0",
+      "renderer": "ANGLE (Google, Vulkan 1.3.0 (SwiftShader Device (Subzero) (0x0000C0DE)), SwiftShader driver)",
+      "nominal": {
+        "result": "SIM reading 1.47 m \u00b7 geometric reference 1.47 m \u00b7 reflector offset 0 mm",
+        "records": "A nominal: 1.47 m",
+        "metrics": {
+          "calls": 47,
+          "triangles": 2250,
+          "width": 845,
+          "height": 440
+        }
+      },
+      "aim1": "SIM reading 1.47 m \u00b7 geometric reference 1.47 m \u00b7 reflector offset -31 mm",
+      "high": {
+        "result": "SIM reading 1.47 m \u00b7 geometric reference 1.47 m \u00b7 reflector offset -0 mm",
+        "metrics": {
+          "calls": 29,
+          "triangles": 1698,
+          "width": 845,
+          "height": 440
+        }
+      },
+      "missing": "Board missing: no reading.",
+      "recordsBeforeLoss": "A nominal: 1.47 m | A bias: 1.72 m | B nominal: 1.47 m | C nominal: unavailable",
+      "submitSampleCount": 33,
+      "submitP50P95P99ms": [
+        3.9,
+        23.8,
+        27.7
+      ],
+      "contextLoss": "blocked actions; reload restarted session",
+      "errors": [],
+      "externalRequests": [],
+      "httpErrors": []
+    },
+    {
+      "profile": "mobile-reduced-motion",
+      "variant": "baseline",
+      "viewport": {
+        "width": 390,
+        "height": 844
+      },
+      "dpr": 1,
+      "browser": "158.0.8127.0",
+      "renderer": "ANGLE (Google, Vulkan 1.3.0 (SwiftShader Device (Subzero) (0x0000C0DE)), SwiftShader driver)",
+      "nominal": {
+        "result": "SIM reading 1.47 m \u00b7 geometric reference 1.47 m \u00b7 reflector offset 0 mm",
+        "records": "A nominal: 1.47 m",
+        "metrics": {
+          "calls": 44,
+          "triangles": 2214,
+          "width": 356,
+          "height": 340
+        }
+      },
+      "aim1": "SIM reading 1.47 m \u00b7 geometric reference 1.47 m \u00b7 reflector offset -31 mm",
+      "high": {
+        "result": "SIM reading 1.47 m \u00b7 geometric reference 1.47 m \u00b7 reflector offset -0 mm",
+        "metrics": {
+          "calls": 24,
+          "triangles": 1638,
+          "width": 356,
+          "height": 340
+        }
+      },
+      "missing": "Board missing: no reading.",
+      "recordsBeforeLoss": "A nominal: 1.47 m | A bias: 1.72 m | B nominal: 1.47 m | C nominal: unavailable",
+      "submitSampleCount": 33,
+      "submitP50P95P99ms": [
+        2.3,
+        13.7,
+        16.8
+      ],
+      "contextLoss": "blocked actions; reload restarted session",
+      "errors": [],
+      "externalRequests": [],
+      "httpErrors": []
+    },
+    {
+      "profile": "mobile-reduced-motion",
+      "variant": "candidate",
+      "viewport": {
+        "width": 390,
+        "height": 844
+      },
+      "dpr": 1,
+      "browser": "158.0.8127.0",
+      "renderer": "ANGLE (Google, Vulkan 1.3.0 (SwiftShader Device (Subzero) (0x0000C0DE)), SwiftShader driver)",
+      "nominal": {
+        "result": "SIM reading 1.47 m \u00b7 geometric reference 1.47 m \u00b7 reflector offset 0 mm",
+        "records": "A nominal: 1.47 m",
+        "metrics": {
+          "calls": 44,
+          "triangles": 2214,
+          "width": 356,
+          "height": 340
+        }
+      },
+      "aim1": "SIM reading 1.47 m \u00b7 geometric reference 1.47 m \u00b7 reflector offset -31 mm",
+      "high": {
+        "result": "SIM reading 1.47 m \u00b7 geometric reference 1.47 m \u00b7 reflector offset -0 mm",
+        "metrics": {
+          "calls": 24,
+          "triangles": 1638,
+          "width": 356,
+          "height": 340
+        }
+      },
+      "missing": "Board missing: no reading.",
+      "recordsBeforeLoss": "A nominal: 1.47 m | A bias: 1.72 m | B nominal: 1.47 m | C nominal: unavailable",
+      "submitSampleCount": 33,
+      "submitP50P95P99ms": [
+        4.6,
+        47.2,
+        110.8
+      ],
+      "contextLoss": "blocked actions; reload restarted session",
+      "errors": [],
+      "externalRequests": [],
+      "httpErrors": []
+    }
+  ],
+  "noWebGL": "candidate disables physical controls",
+  "pairedParity": "passed"
+}
