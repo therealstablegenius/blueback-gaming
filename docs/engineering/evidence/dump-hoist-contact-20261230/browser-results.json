@@ -1,0 +1,350 @@
+[
+  {
+    "variant": "baseline",
+    "profile": "desktop",
+    "boot_ms": 3272.050291998312,
+    "canvas": {
+      "x": 21,
+      "y": 246,
+      "width": 884,
+      "height": 600
+    },
+    "flat": {
+      "state": {
+        "bed": 0,
+        "tilt": 0,
+        "offset": 0,
+        "payload": 1
+      },
+      "drawCalls": 94,
+      "triangles": 10264,
+      "three": "170",
+      "ticks": 0,
+      "draws": 2,
+      "hoist": null
+    },
+    "short": {
+      "state": {
+        "bed": 0.03,
+        "tilt": 0,
+        "offset": 0,
+        "payload": 1
+      },
+      "drawCalls": 94,
+      "triangles": 10264,
+      "three": "170",
+      "ticks": 8,
+      "draws": 10,
+      "hoist": null
+    },
+    "raised": {
+      "state": {
+        "bed": 1,
+        "tilt": 1,
+        "offset": -1,
+        "payload": 1
+      },
+      "drawCalls": 94,
+      "triangles": 10264,
+      "three": "170",
+      "ticks": 249,
+      "draws": 72,
+      "hoist": null
+    },
+    "reset": {
+      "state": {
+        "bed": 0,
+        "tilt": 0,
+        "offset": 0,
+        "payload": 1
+      },
+      "drawCalls": 94,
+      "triangles": 10264,
+      "three": "170",
+      "ticks": 0,
+      "draws": 108,
+      "hoist": null
+    },
+    "activeFrameIntervalsMs": {
+      "count": 103,
+      "p50": 33.29999999999927,
+      "p95": 383.3000000000011,
+      "p99": 649.8999999999978
+    },
+    "contextRestoredPaused": true,
+    "export": true,
+    "errors": [],
+    "http": [],
+    "failed": [],
+    "external": []
+  },
+  {
+    "variant": "baseline",
+    "profile": "mobile",
+    "boot_ms": 1040.6956619990524,
+    "canvas": {
+      "x": 13,
+      "y": 21,
+      "width": 364,
+      "height": 320
+    },
+    "flat": {
+      "state": {
+        "bed": 0,
+        "tilt": 0,
+        "offset": 0,
+        "payload": 1
+      },
+      "drawCalls": 94,
+      "triangles": 10264,
+      "three": "170",
+      "ticks": 0,
+      "draws": 2,
+      "hoist": null
+    },
+    "short": {
+      "state": {
+        "bed": 0.02,
+        "tilt": 0,
+        "offset": 0,
+        "payload": 1
+      },
+      "drawCalls": 94,
+      "triangles": 10264,
+      "three": "170",
+      "ticks": 0,
+      "draws": 3,
+      "hoist": null
+    },
+    "raised": {
+      "state": {
+        "bed": 0.99,
+        "tilt": 0.99,
+        "offset": -0.99,
+        "payload": 1
+      },
+      "drawCalls": 94,
+      "triangles": 10264,
+      "three": "170",
+      "ticks": 0,
+      "draws": 5,
+      "hoist": null
+    },
+    "reset": {
+      "state": {
+        "bed": 0,
+        "tilt": 0,
+        "offset": 0,
+        "payload": 1
+      },
+      "drawCalls": 94,
+      "triangles": 10264,
+      "three": "170",
+      "ticks": 0,
+      "draws": 11,
+      "hoist": null
+    },
+    "activeFrameIntervalsMs": {
+      "count": 0,
+      "p50": null,
+      "p95": null,
+      "p99": null
+    },
+    "contextRestoredPaused": true,
+    "export": true,
+    "errors": [],
+    "http": [],
+    "failed": [],
+    "external": []
+  },
+  {
+    "variant": "candidate",
+    "profile": "desktop",
+    "boot_ms": 385.9877279974171,
+    "canvas": {
+      "x": 21,
+      "y": 246,
+      "width": 884,
+      "height": 600
+    },
+    "flat": {
+      "state": {
+        "bed": 0,
+        "tilt": 0,
+        "offset": 0,
+        "payload": 1
+      },
+      "drawCalls": 94,
+      "triangles": 10264,
+      "three": "170",
+      "ticks": 0,
+      "draws": 2,
+      "hoist": {
+        "endpointError": 0,
+        "overlap": 0.0799999999999999,
+        "length": 0.4632493928760187
+      }
+    },
+    "short": {
+      "state": {
+        "bed": 0.03,
+        "tilt": 0,
+        "offset": 0,
+        "payload": 1
+      },
+      "drawCalls": 94,
+      "triangles": 10264,
+      "three": "170",
+      "ticks": 10,
+      "draws": 8,
+      "hoist": {
+        "endpointError": 0,
+        "overlap": 0.08000000000000033,
+        "length": 0.5583898073145421
+      }
+    },
+    "raised": {
+      "state": {
+        "bed": 1,
+        "tilt": 1,
+        "offset": -1,
+        "payload": 1
+      },
+      "drawCalls": 94,
+      "triangles": 10264,
+      "three": "170",
+      "ticks": 249,
+      "draws": 73,
+      "hoist": {
+        "endpointError": 9.992007221626409e-16,
+        "overlap": 0.34999999999999976,
+        "length": 3.9220755082072234
+      }
+    },
+    "reset": {
+      "state": {
+        "bed": 0,
+        "tilt": 0,
+        "offset": 0,
+        "payload": 1
+      },
+      "drawCalls": 94,
+      "triangles": 10264,
+      "three": "170",
+      "ticks": 0,
+      "draws": 107,
+      "hoist": {
+        "endpointError": 0,
+        "overlap": 0.0799999999999999,
+        "length": 0.4632493928760187
+      }
+    },
+    "activeFrameIntervalsMs": {
+      "count": 102,
+      "p50": 16.700000000000728,
+      "p95": 350.0999999999999,
+      "p99": 433.3000000000002
+    },
+    "contextRestoredPaused": true,
+    "export": true,
+    "errors": [],
+    "http": [],
+    "failed": [],
+    "external": []
+  },
+  {
+    "variant": "candidate",
+    "profile": "mobile",
+    "boot_ms": 971.0991089959862,
+    "canvas": {
+      "x": 13,
+      "y": 21,
+      "width": 364,
+      "height": 320
+    },
+    "flat": {
+      "state": {
+        "bed": 0,
+        "tilt": 0,
+        "offset": 0,
+        "payload": 1
+      },
+      "drawCalls": 94,
+      "triangles": 10264,
+      "three": "170",
+      "ticks": 0,
+      "draws": 2,
+      "hoist": {
+        "endpointError": 0,
+        "overlap": 0.0799999999999999,
+        "length": 0.4632493928760187
+      }
+    },
+    "short": {
+      "state": {
+        "bed": 0.02,
+        "tilt": 0,
+        "offset": 0,
+        "payload": 1
+      },
+      "drawCalls": 94,
+      "triangles": 10264,
+      "three": "170",
+      "ticks": 0,
+      "draws": 3,
+      "hoist": {
+        "endpointError": 9.155133597044475e-16,
+        "overlap": 0.07999999999999996,
+        "length": 0.5260700727646879
+      }
+    },
+    "raised": {
+      "state": {
+        "bed": 0.99,
+        "tilt": 0.99,
+        "offset": -0.99,
+        "payload": 1
+      },
+      "drawCalls": 94,
+      "triangles": 10264,
+      "three": "170",
+      "ticks": 0,
+      "draws": 6,
+      "hoist": {
+        "endpointError": 8.95090418262362e-16,
+        "overlap": 0.3499999999999998,
+        "length": 3.8889772812300807
+      }
+    },
+    "reset": {
+      "state": {
+        "bed": 0,
+        "tilt": 0,
+        "offset": 0,
+        "payload": 1
+      },
+      "drawCalls": 94,
+      "triangles": 10264,
+      "three": "170",
+      "ticks": 0,
+      "draws": 11,
+      "hoist": {
+        "endpointError": 0,
+        "overlap": 0.0799999999999999,
+        "length": 0.4632493928760187
+      }
+    },
+    "activeFrameIntervalsMs": {
+      "count": 0,
+      "p50": null,
+      "p95": null,
+      "p99": null
+    },
+    "contextRestoredPaused": true,
+    "export": true,
+    "errors": [],
+    "http": [],
+    "failed": [],
+    "external": []
+  }
+]

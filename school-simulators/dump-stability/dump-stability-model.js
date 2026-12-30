@@ -8,6 +8,15 @@ export const EPS=1e-9;
 // Original cargo box and floor extents from buildDumpRig, in bed-local mesh units.
 export const BED_FLOOR_Y=.12+.23/2;
 const CARGO_Y=.50,CARGO_HALF_HEIGHT=.68/2,CARGO_Z=3.05;
+// Original unit-height inner cylinder must terminate at the bed anchor even
+// when the fully lowered anchor is shorter than the nominal rod start.
+export function seatShortHoist(rig){
+ const {ramOuter,ramInner}=rig.userData,L=ramOuter.scale.y;
+ if(L>=.68)return; // Original extended geometry remains byte-for-byte unchanged.
+ const start=Math.min(.6,Math.max(0,L-.08));
+ ramInner.position.y=(start+L)/2;
+ ramInner.scale.y=L-start;
+}
 export function payloadGeometry(payload){
  if(!Number.isFinite(payload)||payload<0||payload>1)throw new RangeError('Relative payload must be in [0,1]');
  const scaleY=Math.max(.02,payload), translateY=BED_FLOOR_Y-(CARGO_Y-CARGO_HALF_HEIGHT)*scaleY;
