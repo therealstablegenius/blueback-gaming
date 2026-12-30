@@ -1,0 +1,9 @@
+{"mode": "desktop", "version": "before", "ok": false, "exception": "Page.goto: net::ERR_CONNECTION_REFUSED at http://127.0.0.1:8877/before/axiom0-casino/floor/drag.html?kit=off\nCall log:\n  - navigating to \"http://127.0.0.1:8877/before/axiom0-casino/floor/drag.html?kit=off\", waiting until \"load\"\n", "pageErrors": [], "httpErrors": [], "externalBlocked": []}
+{"mode": "desktop", "version": "after", "ok": false, "exception": "Page.goto: net::ERR_CONNECTION_REFUSED at http://127.0.0.1:8877/after/axiom0-casino/floor/drag.html?kit=off\nCall log:\n  - navigating to \"http://127.0.0.1:8877/after/axiom0-casino/floor/drag.html?kit=off\", waiting until \"load\"\n", "pageErrors": [], "httpErrors": [], "externalBlocked": []}
+{"mode": "touch", "version": "before", "ok": false, "exception": "Page.goto: net::ERR_CONNECTION_REFUSED at http://127.0.0.1:8877/before/axiom0-casino/floor/drag.html?kit=off&quality=low\nCall log:\n  - navigating to \"http://127.0.0.1:8877/before/axiom0-casino/floor/drag.html?kit=off&quality=low\", waiting until \"load\"\n", "pageErrors": [], "httpErrors": [], "externalBlocked": []}
+{"mode": "touch", "version": "after", "ok": false, "exception": "Page.goto: net::ERR_CONNECTION_REFUSED at http://127.0.0.1:8877/after/axiom0-casino/floor/drag.html?kit=off&quality=low\nCall log:\n  - navigating to \"http://127.0.0.1:8877/after/axiom0-casino/floor/drag.html?kit=off&quality=low\", waiting until \"load\"\n", "pageErrors": [], "httpErrors": [], "externalBlocked": []}
+Traceback (most recent call last):
+  File "/tmp/drag-realism-1247/evidence/browser-pair.py", line 61, in <module>
+    assert len(results)==4 and all(r['ok']and not r['pageErrors'] and not r['httpErrors'] and not r['externalBlocked'] for r in results)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError

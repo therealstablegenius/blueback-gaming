@@ -1,0 +1,320 @@
+[
+  {
+    "mode": "desktop",
+    "version": "before",
+    "geometry": {
+      "rev": "170",
+      "webgl2": true,
+      "instances": 47,
+      "batchTriangles": 564,
+      "drawCalls": 50,
+      "triangles": 296142,
+      "beamToFaceY": 0.12499981522560155,
+      "panelDepth": null,
+      "faceOffset": null,
+      "supports": [],
+      "sign": [
+        0,
+        9.6,
+        402.036,
+        13.6,
+        2.65
+      ]
+    },
+    "capture": {
+      "camera": [
+        10,
+        11.5,
+        378.336
+      ],
+      "fov": 36,
+      "aspect": 1.6,
+      "calls": 8,
+      "triangles": 290226
+    },
+    "green": {
+      "t": 0.1221361861564172,
+      "light": true,
+      "me": null
+    },
+    "launch": {
+      "left": 0.1221361861564172,
+      "button": "GO"
+    },
+    "preShift": {
+      "gear": 0,
+      "s": 21.25408010421908,
+      "rpm": 0.9834202937252947
+    },
+    "postShift": {
+      "gear": 1,
+      "s": 22.489250919237445,
+      "burst": true,
+      "button": "SHIFT"
+    },
+    "finish": {
+      "finished": true,
+      "dist": 466.30808593106,
+      "time": 10.407491503372414,
+      "seen": true,
+      "result": "You win.",
+      "save": {
+        "rung": 1,
+        "car": "orbiter",
+        "best": {
+          "orbiter": 10.407491503372414
+        },
+        "name": ""
+      }
+    },
+    "menuReturn": true,
+    "ok": true,
+    "pageErrors": [],
+    "httpErrors": [],
+    "externalBlocked": []
+  },
+  {
+    "mode": "desktop",
+    "version": "after",
+    "geometry": {
+      "rev": "170",
+      "webgl2": true,
+      "instances": 50,
+      "batchTriangles": 600,
+      "drawCalls": 50,
+      "triangles": 296178,
+      "beamToFaceY": 0.12499981522560155,
+      "panelDepth": 0.11999999731779099,
+      "faceOffset": 0.001991944700478143,
+      "supports": [
+        {
+          "x": -5.900000095367432,
+          "beam": 0.1100003719329834,
+          "panel": 0.08499947190284729
+        },
+        {
+          "x": 5.900000095367432,
+          "beam": 0.1100003719329834,
+          "panel": 0.08499947190284729
+        }
+      ],
+      "sign": [
+        0,
+        9.6,
+        402.036,
+        13.6,
+        2.65
+      ]
+    },
+    "capture": {
+      "camera": [
+        10,
+        11.5,
+        378.336
+      ],
+      "fov": 36,
+      "aspect": 1.6,
+      "calls": 8,
+      "triangles": 290262
+    },
+    "green": {
+      "t": 0.1221361861564172,
+      "light": true,
+      "me": null
+    },
+    "launch": {
+      "left": 0.1221361861564172,
+      "button": "GO"
+    },
+    "preShift": {
+      "gear": 0,
+      "s": 21.25408010421908,
+      "rpm": 0.9834202937252947
+    },
+    "postShift": {
+      "gear": 1,
+      "s": 22.489250919237445,
+      "burst": true,
+      "button": "SHIFT"
+    },
+    "finish": {
+      "finished": true,
+      "dist": 466.30808593106,
+      "time": 10.407491503372414,
+      "seen": true,
+      "result": "You win.",
+      "save": {
+        "rung": 1,
+        "car": "orbiter",
+        "best": {
+          "orbiter": 10.407491503372414
+        },
+        "name": ""
+      }
+    },
+    "menuReturn": true,
+    "ok": true,
+    "pageErrors": [],
+    "httpErrors": [],
+    "externalBlocked": []
+  },
+  {
+    "mode": "touch",
+    "version": "before",
+    "geometry": {
+      "rev": "170",
+      "webgl2": true,
+      "instances": 47,
+      "batchTriangles": 564,
+      "drawCalls": 49,
+      "triangles": 87360,
+      "beamToFaceY": 0.12499981522560155,
+      "panelDepth": null,
+      "faceOffset": null,
+      "supports": [],
+      "sign": [
+        0,
+        9.6,
+        402.036,
+        13.6,
+        2.65
+      ]
+    },
+    "capture": {
+      "camera": [
+        10,
+        11.5,
+        362.336
+      ],
+      "fov": 42,
+      "aspect": 0.515,
+      "calls": 8,
+      "triangles": 81446
+    },
+    "green": {
+      "t": 0.10487965652718635,
+      "light": true,
+      "me": null
+    },
+    "launch": {
+      "left": 0.10487965652718635,
+      "button": "GO"
+    },
+    "preShift": {
+      "gear": 0,
+      "s": 21.25408010421908,
+      "rpm": 0.9834202937252947
+    },
+    "postShift": {
+      "gear": 1,
+      "s": 22.489250919237445,
+      "burst": true,
+      "button": "SHIFT"
+    },
+    "finish": {
+      "finished": true,
+      "dist": 468.6042348891507,
+      "time": 10.407491503372414,
+      "seen": true,
+      "result": "You win.",
+      "save": {
+        "rung": 1,
+        "car": "orbiter",
+        "best": {
+          "orbiter": 10.407491503372414
+        },
+        "name": ""
+      }
+    },
+    "menuReturn": true,
+    "ok": true,
+    "pageErrors": [],
+    "httpErrors": [],
+    "externalBlocked": []
+  },
+  {
+    "mode": "touch",
+    "version": "after",
+    "geometry": {
+      "rev": "170",
+      "webgl2": true,
+      "instances": 50,
+      "batchTriangles": 600,
+      "drawCalls": 49,
+      "triangles": 87396,
+      "beamToFaceY": 0.12499981522560155,
+      "panelDepth": 0.11999999731779099,
+      "faceOffset": 0.001991944700478143,
+      "supports": [
+        {
+          "x": -5.900000095367432,
+          "beam": 0.1100003719329834,
+          "panel": 0.08499947190284729
+        },
+        {
+          "x": 5.900000095367432,
+          "beam": 0.1100003719329834,
+          "panel": 0.08499947190284729
+        }
+      ],
+      "sign": [
+        0,
+        9.6,
+        402.036,
+        13.6,
+        2.65
+      ]
+    },
+    "capture": {
+      "camera": [
+        10,
+        11.5,
+        362.336
+      ],
+      "fov": 42,
+      "aspect": 0.515,
+      "calls": 8,
+      "triangles": 81482
+    },
+    "green": {
+      "t": 0.10487965652718635,
+      "light": true,
+      "me": null
+    },
+    "launch": {
+      "left": 0.10487965652718635,
+      "button": "GO"
+    },
+    "preShift": {
+      "gear": 0,
+      "s": 21.25408010421908,
+      "rpm": 0.9834202937252947
+    },
+    "postShift": {
+      "gear": 1,
+      "s": 22.489250919237445,
+      "burst": true,
+      "button": "SHIFT"
+    },
+    "finish": {
+      "finished": true,
+      "dist": 468.6042348891507,
+      "time": 10.407491503372414,
+      "seen": true,
+      "result": "You win.",
+      "save": {
+        "rung": 1,
+        "car": "orbiter",
+        "best": {
+          "orbiter": 10.407491503372414
+        },
+        "name": ""
+      }
+    },
+    "menuReturn": true,
+    "ok": true,
+    "pageErrors": [],
+    "httpErrors": [],
+    "externalBlocked": []
+  }
+]

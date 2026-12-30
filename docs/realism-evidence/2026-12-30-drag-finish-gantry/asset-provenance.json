@@ -1,0 +1,14 @@
+{
+  "id": "drag-fictional-finish-display-housing-v1",
+  "game": "Drag Howard Against the World",
+  "source": "Original procedural augmentation of existing authorized Blueback 3D source geometry.",
+  "referenceOnly": "https://www.fhwa.dot.gov/bridge/signinspection.pdf#page=63",
+  "rights": "No third-party image, geometry, texture, model, or CAD acquired, embedded, or redistributed. Existing published Three.js MIT r170 retained. No new dependencies.",
+  "units": "metres",
+  "dimensions": {"housing": [13.6, 2.65, 0.12], "bracket": [0.18, 0.32, 0.2], "bracketCount": 2, "faceRenderOffset": 0.002},
+  "material": {"class": "MeshStandardMaterial", "albedoHex": "#4a4456", "roughness": 0.6, "metalness": 0, "maps": null},
+  "tiers": {"high": {"addedTriangles": 36}, "medium": {"addedTriangles": 36}, "mobile": {"addedTriangles": 36}},
+  "compression": "Not applicable; existing instanced box geometry; no new textures.",
+  "collision": "Visual only; existing crossbeam underside and game lane geometry unchanged.",
+  "limits": "Original artistic dimensions, not surveyed or load-engineered. No real-world accuracy claim."
+}

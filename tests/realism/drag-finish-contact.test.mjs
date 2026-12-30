@@ -1,0 +1,27 @@
+import test from 'node:test';
+import assert from 'node:assert/strict';
+import {readFileSync} from 'node:fs';
+import * as D from '../../src/drag-core.mjs';
+const THREE = await import('three').catch(() => import('../../axiom0-casino/floor/three.module.js'));
+const src = readFileSync(new URL('../../axiom0-casino/floor/drag.js', import.meta.url), 'utf8');
+const kit = readFileSync(new URL('../../axiom0-casino/floor/walk-kit.js', import.meta.url), 'utf8');
+const boxes = Function('THREE', kit.slice(kit.indexOf('export function boxes('), kit.indexOf('export { THREE };')).replace('export function boxes','function boxes')+'\nreturn boxes;')(THREE);
+const start = src.indexOf('const lines = [], posts = [], glow = [];');
+const end = src.indexOf('const town = boxes(', start);
+const fragment = src.slice(start,end).replace(/}\s*$/,'');
+const scene = new THREE.Scene();
+Function('D','THREE','scene','std','boxes',fragment)(D,THREE,scene,(color,roughness)=>new THREE.MeshStandardMaterial({color,roughness}),boxes);
+const [lineBatch,postBatch,lightBatch] = scene.children;
+const rows=[];const mat=new THREE.Matrix4();const origBox=new THREE.Box3(new THREE.Vector3(-.5,-.5,-.5),new THREE.Vector3(.5,.5,.5));
+for(let i=0;i<postBatch.count;i++){postBatch.getMatrixAt(i,mat);rows.push(origBox.clone().applyMatrix4(mat));}
+const pos=b=>b.getCenter(new THREE.Vector3()); const dim=b=>b.getSize(new THREE.Vector3());
+const near=(x,y)=>Math.abs(x-y)<1e-4;
+const beam=rows.find(b=>near(pos(b).y,7.8)&&near(dim(b).x,14.4));
+const panel=rows.find(b=>near(pos(b).y,9.6)&&near(dim(b).x,13.6));
+const supports=rows.filter(b=>near(pos(b).y,8.2)&&near(dim(b).x,.18));
+const overlap=(a,b)=>Math.min(...['x','y','z'].map(k=>Math.min(a.max[k],b.max[k])-Math.max(a.min[k],b.min[k])));
+test('existing gantry and all three original material batches preserved',()=>{assert.equal(scene.children.length,3);assert.ok([lineBatch,postBatch,lightBatch].every(x=>x.isInstancedMesh));assert.ok(beam);assert.equal(postBatch.material.roughness,.6);assert.equal(rows.filter(b=>near(pos(b).y,4)&&near(pos(b).z,D.QUARTER)&&near(Math.abs(pos(b).x),7)).length,2);});
+test('existing front face retains exact placement and seated backing',()=>{assert.match(src,/new THREE\.PlaneGeometry\(13\.6, 2\.65\)/);assert.match(src,/sign\.position\.set\(0, 9\.6, D\.QUARTER - 0\.3\)/);assert.ok(panel,'finish sign has no physical housing');assert.ok(near(dim(panel).z,.12));assert.ok(near(panel.min.z-(D.QUARTER-.3),.002));});
+test('two independent support paths join original crossbeam and housing',()=>{assert.equal(supports.length,2);for(const b of supports){assert.ok(overlap(b,beam)>.04);assert.ok(overlap(b,panel)>.04);assert.ok(b.min.z>D.QUARTER-.3);assert.ok(b.min.y>8);}});
+test('original crossbeam clearance and instance budget',()=>{assert.ok(near(beam.min.y,7.45));assert.equal(postBatch.count,50);assert.equal(postBatch.geometry.index.count/3*postBatch.count,600);});
+console.log(JSON.stringify({instances:postBatch.count,triangles:postBatch.geometry.index.count/3*postBatch.count,drawBatches:scene.children.length,beamToFaceY:9.6-2.65/2-beam.max.y,panelDepth:panel?dim(panel).z:null,mounts:supports.map(b=>({x:pos(b).x,beamOverlap:overlap(b,beam),panelOverlap:panel?overlap(b,panel):null}))}));

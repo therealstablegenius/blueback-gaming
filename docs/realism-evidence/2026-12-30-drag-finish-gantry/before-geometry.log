@@ -1,0 +1,75 @@
+{"instances":47,"triangles":564,"drawBatches":3,"beamToFaceY":0.12499981522560155,"panelDepth":null,"mounts":[]}
+✔ existing gantry and all three original material batches preserved (3.12515ms)
+✖ existing front face retains exact placement and seated backing (2.281955ms)
+✖ two independent support paths join original crossbeam and housing (0.602298ms)
+✖ original crossbeam clearance and instance budget (0.666975ms)
+ℹ tests 4
+ℹ suites 0
+ℹ pass 1
+ℹ fail 3
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 429.954311
+
+✖ failing tests:
+
+test at tests/realism/drag-finish-contact.test.mjs:24:1
+✖ existing front face retains exact placement and seated backing (2.281955ms)
+  AssertionError [ERR_ASSERTION]: finish sign has no physical housing
+      at TestContext.<anonymous> (file:///tmp/drag-realism-1247/before/tests/realism/drag-finish-contact.test.mjs:24:214)
+      at Test.runInAsyncScope (node:internal/test_runner/test:882:14)
+      at Test.run (node:internal/test_runner/test:1432:25)
+      at Test.processPendingSubtests (node:internal/test_runner/test:1004:18)
+      at Test.postRun (node:internal/test_runner/test:1572:19)
+      at Test.run (node:internal/test_runner/test:1497:12)
+      at async startSubtestAfterBootstrap (node:internal/test_runner/harness:358:3) {
+    generatedMessage: false,
+    code: 'ERR_ASSERTION',
+    actual: undefined,
+    expected: true,
+    operator: '==',
+    diff: 'simple'
+  }
+
+test at tests/realism/drag-finish-contact.test.mjs:25:1
+✖ two independent support paths join original crossbeam and housing (0.602298ms)
+  AssertionError [ERR_ASSERTION]: Expected values to be strictly equal:
+  
+  0 !== 2
+  
+      at TestContext.<anonymous> (file:///tmp/drag-realism-1247/before/tests/realism/drag-finish-contact.test.mjs:25:86)
+      at Test.runInAsyncScope (node:internal/test_runner/test:882:14)
+      at Test.run (node:internal/test_runner/test:1432:25)
+      at Test.processPendingSubtests (node:internal/test_runner/test:1004:18)
+      at Test.postRun (node:internal/test_runner/test:1572:19)
+      at Test.run (node:internal/test_runner/test:1497:12)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:1004:7) {
+    generatedMessage: true,
+    code: 'ERR_ASSERTION',
+    actual: 0,
+    expected: 2,
+    operator: 'strictEqual',
+    diff: 'simple'
+  }
+
+test at tests/realism/drag-finish-contact.test.mjs:26:1
+✖ original crossbeam clearance and instance budget (0.666975ms)
+  AssertionError [ERR_ASSERTION]: Expected values to be strictly equal:
+  
+  47 !== 50
+  
+      at TestContext.<anonymous> (file:///tmp/drag-realism-1247/before/tests/realism/drag-finish-contact.test.mjs:26:102)
+      at Test.runInAsyncScope (node:internal/test_runner/test:882:14)
+      at Test.run (node:internal/test_runner/test:1432:25)
+      at Test.processPendingSubtests (node:internal/test_runner/test:1004:18)
+      at Test.postRun (node:internal/test_runner/test:1572:19)
+      at Test.run (node:internal/test_runner/test:1497:12)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:1004:7) {
+    generatedMessage: true,
+    code: 'ERR_ASSERTION',
+    actual: 47,
+    expected: 50,
+    operator: 'strictEqual',
+    diff: 'simple'
+  }
