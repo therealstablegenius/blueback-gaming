@@ -59,7 +59,39 @@ export function makeWorld(lvl,positions){
   if(theme==='basement'){for(let z=-15;z<18;z+=7){B(3,.85,1.4,-7,.42,z,m.wood,true);B(2,2.4,.45,10,1.2,z,m.wood,true);pipe(-10,z);}}
   if(theme==='cistern'||theme==='church'){const w=mat(theme==='church'?0x211c38:0x193a30,.16,.45);for(const x of [-7,7]){B(4,.06,34,x,.035,0,w);for(let z=-15;z<17;z+=4)plank(x,z,3.8,1.6);}if(theme==='church'){for(let z=-12;z<15;z+=5)for(const x of [-4,4]){B(2,.45,.7,x,.47,z,m.wood,true);B(2,.85,.15,x,.8,z+.3,m.wood);}B(5,1.05,2,0,.53,-15,m.wall,true);}}
   if(theme==='tunnel'){for(const x of [-1.3,1.3])B(.15,.09,39,x,.06,0,m.iron);for(let z=-19;z<19;z+=1.7)B(3.4,.08,.35,0,.05,z,m.wood);for(const z of [-15,-4,8]){pipe(-8,z);pipe(8,z);}}
-  if(theme==='gallery'){for(const x of [-8.5,8.5])for(const z of [-12,-3,8]){B(2.8,2.6,.7,x,1.3,z,m.wood,true);for(let j=0;j<4;j++){B(2.6,.08,.8,x,.4+j*.65,z,m.dark);for(let i=0;i<4;i++)C(.16,.36,x-1+i*.65,.65+j*.65,z+.5,m.glass);}}}
+  if(theme==='gallery'){
+   // Original open shelving, unchanged 2.8 × 2.6 × .7 m collision envelopes.
+   // Generic half-gallon-scale jars; one instanced body and lid batch for all six cases.
+   const bodyGeometry=new THREE.LatheGeometry([
+    [0,0],[.049,0],[.057,.009],[.057,.175],[.052,.19],[.042,.206],[.042,.22],[0,.22]
+   ].map(([r,y])=>new THREE.Vector2(r,y)),12);
+   const lidGeometry=new THREE.CylinderGeometry(.043,.043,.012,12);
+   const jars=new THREE.InstancedMesh(bodyGeometry,m.glass,96);
+   const lids=new THREE.InstancedMesh(lidGeometry,m.brass,96);
+   jars.name='gallery-jar-bodies';lids.name='gallery-jar-lids';
+   const matrix=new THREE.Matrix4();let instance=0;
+   for(const x of [-8.5,8.5])for(const z of [-12,-3,8]){
+    obstacles.push({x,z,w:2.8,d:.7,h:2.6});
+    const piece=(name,w,h,d,px,py,pz,material=m.wood)=>{
+     const mesh=B(w,h,d,x+px,py,z+pz,material);mesh.name='gallery-'+name;return mesh;
+    };
+    piece('back',2.8,2.6,.08,0,1.3,-.31);
+    for(const side of [-1,1])piece('side',.10,2.6,.62,side*1.35,1.3,.04);
+    piece('base',2.6,.10,.62,0,.05,.04);
+    piece('top',2.6,.10,.62,0,2.55,.04);
+    for(let j=0;j<4;j++){
+     const y=.35+j*.58,top=y+.04;
+     piece('shelf',2.6,.08,.62,0,y,.04,m.dark);
+     for(let i=0;i<4;i++){
+      const px=x-1+i*.65,pz=z+.17;
+      jars.setMatrixAt(instance,matrix.makeTranslation(px,top,pz));
+      lids.setMatrixAt(instance,matrix.makeTranslation(px,top+.226,pz));
+      instance++;
+     }
+    }
+   }
+   for(const batch of [jars,lids]){batch.instanceMatrix.needsUpdate=true;batch.computeBoundingSphere();group.add(batch);}
+  }
   if(theme==='boiler'||theme==='foundry'){for(const x of [-7.8,7.8])for(const z of [-13,-4,10]){C(1.35,3.7,x,1.85,z,m.iron);obstacles.push({x,z,w:2.7,d:2.7,h:3.7});const p=C(.56,1.2,x,4,z,m.brass);moving.push(p);C(.3,3,x+1.5,2,z,m.brass);}}
   if(theme==='sanctum'){for(const x of [-7,7])for(const z of [-12,1,12]){B(2.1,.12,1,x,.85,z,m.iron,true);for(const ox of [-.8,.8])B(.13,.8,.13,x+ox,.4,z,m.iron);B(1,.65,.52,x,1.7,z+.8,m.dark);B(.85,.4,.05,x,1.7,z+1.08,glow);}sign('RESTRICTED / OBSERVATION',0,3.6,-19.7,'#89b9ce');}
  }
@@ -71,4 +103,4 @@ export function makeWorld(lvl,positions){
  const pg=new THREE.BufferGeometry();pg.setAttribute('position',new THREE.BufferAttribute(arr,3));const gas=new THREE.Points(pg,new THREE.PointsMaterial({color:lvl.gasColor,size:.075,transparent:true,opacity:.25,depthWrite:false}));group.add(gas);
  return {group,obstacles,markers,gas,moving,lights};
 }
-export function disposeWorld(world){if(!world)return;const mats=new Set(),geos=new Set(),textures=new Set();world.group.traverse(o=>{if(o.geometry&&!Array.from(geom.values()).includes(o.geometry))geos.add(o.geometry);if(o.material){mats.add(o.material);if(o.material.map)textures.add(o.material.map);}});geos.forEach(g=>g.dispose());mats.forEach(m=>m.dispose());textures.forEach(t=>t.dispose());}
+export function disposeWorld(world){if(!world)return;const mats=new Set(),geos=new Set(),textures=new Set();world.group.traverse(o=>{if(o.isInstancedMesh)o.dispose();if(o.geometry&&!Array.from(geom.values()).includes(o.geometry))geos.add(o.geometry);if(o.material){mats.add(o.material);if(o.material.map)textures.add(o.material.map);}});geos.forEach(g=>g.dispose());mats.forEach(m=>m.dispose());textures.forEach(t=>t.dispose());}
