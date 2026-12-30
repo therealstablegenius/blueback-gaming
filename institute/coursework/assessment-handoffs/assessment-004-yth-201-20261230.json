@@ -1,0 +1,158 @@
+{
+  "schemaVersion": 1,
+  "id": "BBU-ASMT-004-YTH-201",
+  "version": "0.1.0-reserve",
+  "asOf": "2026-12-30 (Kansas City CST 12:00–15:59 assessment rotation)",
+  "courseId": "YTH-201",
+  "courseTitle": "Study Smart",
+  "level": "ages 11–13; 20–25 minutes; signed numbers, absolute value and mean prerequisite",
+  "status": "formative content implemented in nondeploying academic reserve; not a complete course, standardized exam, summative grade, or credentials; release held",
+  "scope": {
+    "parent": "ebe08b76a056cc120b0dcdf4ce7a61230b2bc906",
+    "branch": "school/assessment-lab-20261230-1200",
+    "existingCoursePlanBlob": "3ce51f22b3956d28a018e803472f26446ceb0ae1",
+    "routes": [
+      "#practice/YTH-201/calibration-a",
+      "#practice/YTH-201/calibration-b"
+    ],
+    "newCourses": 0,
+    "newSTEMGames": 0,
+    "newDoctorAcademyParts": 0,
+    "existingPublicStarterBanks": 67,
+    "existingStarterItems": 335,
+    "additionalFormativeItems": 12,
+    "additionalForms": 2,
+    "workedReview": 1,
+    "offlinePaperOrOralCapstone": 1,
+    "formalSummativeExamsAdded": 0,
+    "newRecordedNarration": 0,
+    "actualStudentOutcomes": "unknown; synthetic checks only"
+  },
+  "quality": {
+    "outcomes": "six explicit objectives mapped one-to-one per form; prerequisites and level; five substantive review paragraphs; worked arithmetic/cancellation example; optional count prediction locked before items appear; all item rationales and targeted remediation; alternate unvalidated form; capstone sample and five criterion self-rubric",
+    "mastery": "at least 5/6 and both critical items 1 and 5 in same attempt; capstone target >=8/10 and maximum on criteria 2 and 4; no score/grade recorded, no inference of durable mastery",
+    "privacy": "no added network, storage, identity or telemetry API; transient in-memory assessment including alternate form/retry and pagehide cancellation, no answers retained; existing study-pass flow unchanged; no centralized records",
+    "accessibility": "semantic native labels, fieldsets, radio/select and buttons, scoped visible focus, 44px choice rows, responsive controls, status messages, text transcript; optional device-local voice only (not recording queue); targeted contrast verified, not full WCAG conformance",
+    "limitations": "not psychometrically calibrated or proven equivalent forms; no human learner reliability evidence, no claim of education accreditation; instructor/student piloting and full screen-reader/device checks pending"
+  },
+  "sources": [
+    {
+      "title": "IES What Works Clearinghouse: Organizing Instruction and Study to Improve Student Learning",
+      "url": "https://ies.ed.gov/ncee/wwc/PracticeGuide/1",
+      "edition": "September 2007 practice guide",
+      "verification": "reviewed official guide this run",
+      "applicability": "recommendation 1 spacing moderate evidence; 5b quizzes/re-exposure strong; 6a,b judgments of learning and targeted restudy low evidence; no guarantee for the exercise or exact timing"
+    },
+    {
+      "title": "Common Core Grade 6 Number System",
+      "url": "https://www.thecorestandards.org/Math/Content/6/NS/",
+      "applicability": "partial alignment 6.NS.C.5, 6.NS.C.7c–d; no claim of full standard compliance"
+    },
+    {
+      "title": "Common Core Grade 6 Statistics and Probability",
+      "url": "https://www.thecorestandards.org/Math/Content/6/SP/",
+      "applicability": "partial numeric summary alignment 6.SP.B.5a–c; mean absolute prediction error is not mean absolute deviation about a distribution center"
+    }
+  ],
+  "evidence": {
+    "baselineUnit": "38/38 pass",
+    "candidateUnit": "43/43 pass; 5 new",
+    "moduleExhaustive": "8192 response vectors; 13 passing vectors per form; 57344 numeric prediction cases plus skipped prediction; 243 rubric vectors (10 pass); malformed/partial response failures",
+    "independentQA": "all 12 answer keys, rationales, worked review/capstone and source alignment checked; 65,536 answer x optional prediction vectors including null, 243 rubric vectors, 38 malformed response/prediction vectors, targeted contrast checks",
+    "candidateSHA256": {
+      "institute/coursework/build.mjs": "82b5a216302af6beae882e83a3f34dc22414233e203d68f18381bbba3e6214cd",
+      "institute/coursework/web/campus.css": "56af04d2f43f0747f1c6864af464e54675cded567fcdfda1e8bc77bc16d85c20",
+      "institute/coursework/web/campus.js": "62d0e2a71da020decd218576b9952fe848394c34e435d6ea387467387b979bd0",
+      "institute/coursework/web/study-smart.mjs": "0506d2e251381f043aab423973ac37b1ff3deb43534563e83d4d5064a550ca5a",
+      "institute/coursework/web/study-smart-view.js": "76f4705c99e10aa198db1197fd50dfc59c6be15a108de4f136bcaa2d06b6097c",
+      "institute/coursework/test/study-smart.test.mjs": "4940f2920984fa0b1efb2c190b72f186ff16ef53caf45ba0c2c3cd05651c25c9",
+      "institute/coursework/test/study-smart-browser.mjs": "bf3c47f5542a6d8c8cac0e90f8f8ad609a6cedd9e968085ca4c77aea7ac531d2"
+    },
+    "browser": {
+      "environment": "real isolated Chromium with generated exact campus assets and intercepted synthetic origin; no production requests",
+      "sequentialSuites": {
+        "study-smart": [
+          "PASS desktop: catalog starter preservation, prediction locked before questions, incomplete rejection, critical gate, all rationales, rubric, reset and both forms; no storage/network/page errors.",
+          "PASS 390px mobile-emulated touch: direct link, six selections, result and no horizontal overflow.",
+          "PASS keyboard: native prediction, radio and submit, zero gap, abandon resets state and focus.",
+          "PASS mocked speech: no/remote-only voice rejected, local voice used, stop and route cleanup; actual audible output unverified."
+        ],
+        "metacognitive-algebra": [
+          "PASS desktop: 67-course navigation, unchanged XCR-201 starter, deep A/B, incomplete rejection, critical mastery, prediction, rubric, retry reset, no API/storage/network writes.",
+          "PASS 390px touch-emulated: controls, no overflow, six selections, narration stop/fallback and result; physical-device audio is not asserted.",
+          "PASS keyboard: native select, six radio selections, submit and result focus. Full WCAG/screen-reader audit not asserted.",
+          "PASS direct deep link using existing root asset allowlist only; no extra module or server route needed."
+        ],
+        "career-spreadsheet": [
+          "PASS desktop: career-center entry, actual row actions, invalid sequence/correction/total rejection, exact preserved source, five-item gate, retry and capstone.",
+          "PASS 390px touch-emulated: complete work sample, no page overflow, narration stop/text fallback. Physical-device speech not asserted.",
+          "PASS keyboard: course entry, controls, inputs, result focus without pointer. Screen reader and full WCAG conformance not asserted.",
+          "PASS starter-practice entry/return and state reset; existing root allowlist only; no API, external requests, storage or JavaScript errors."
+        ],
+        "bridge-campus": [
+          "PASS desktop keyboard: course entry, blocked unmatched setup, all 6 trials/focus/3D counter DOM, reference math, separate 7-item critical gate, retry and rubric, original starter retained, route reset.",
+          "PASS 320px touch emulation + reduced motion: complete replay, exact counters, table, reset, separate check and reflow; no physical-device/audio assertion.",
+          "PASS 390px touch emulation + reduced motion: complete replay, exact counters, table, reset, separate check and reflow; no physical-device/audio assertion."
+        ],
+        "campus-navigation": [
+          "PASS 1200px: keyboard bypass retains actual workbench state and unsaved inputs, normal practice answer, main focus/next Tab; nav and page reflow.",
+          "PASS 320px: keyboard bypass retains actual workbench state and unsaved inputs, normal practice answer, main focus/next Tab; nav and page reflow.",
+          "PASS 390px: keyboard bypass retains actual workbench state and unsaved inputs, normal practice answer, main focus/next Tab; nav and page reflow.",
+          "PASS public enrollment and local pass at 390px: consent gate, no personal fields, session-only checkmarks, core test, same-route restore/focus and merge; no API/network writes. Landing media excluded."
+        ]
+      },
+      "totalPassGroups": 19,
+      "limitations": "actual phone/tablet hardware, audible output, real BFCache navigation, full WCAG 2.1 AA, embedded media and integrated production build not verified; no map browser/runtime check performed in assessment lane."
+    },
+    "independentExactFinalQA": {
+      "status": "PASS",
+      "campusSHA256": "62d0e2a71da020decd218576b9952fe848394c34e435d6ea387467387b979bd0",
+      "afterSequentialSuites": true,
+      "cases": "65,536 scoring vectors (including optional prediction), 26 mastered answer vectors; 38 malformed input combinations + 4 invalid forms; 243 rubric vectors (10 pass) and 6 malformed rubrics; desktop and 390px touch-emulated, no overflow, lock/critical miss/retry/alternate/capstone, local-only mock narration; synthetic pagehide/pageshow restore clears attempt, rejects stale submit and stops mock speech; zero page errors or attempted external/API requests",
+      "limitations": "independent academic/software review, not clinical or accredited; no actual hardware voice, physical phone, real BFCache or full WCAG conformance."
+    },
+    "syntaxAndDiff": "node --check pass for four changed JS/MJS modules/build; git diff --cached --check pass; exact 8 coursework-only paths."
+  },
+  "release": {
+    "privateSites": {
+      "project": "appgprj_6b2e0c32cf38819186ececd7fb128e30",
+      "observedVersion": 15,
+      "accessRevision": 1,
+      "visibility": "custom/private; unchanged",
+      "blocker": "authorized Sites source credential-helper TLS certificate chain failure; no bypass; no site edit or publish"
+    },
+    "main": "08e82d6cbec3a6f16bcf2fc258635a3d43bd9f50",
+    "independentWorker": "194eb8022aa24a0db9316f13481be3345e9e14d1",
+    "scopeAudit": "reserve parent 29 ahead / 0 behind independent Worker; 43 ahead / 228 behind shared main, 124 differences including 61 outside school; root generated campus asset not served by established isolated school Worker route; cannot release from shared branch",
+    "openBuildRepairPR": 677,
+    "sharedMainWorkflowFailures": [
+      52801544806,
+      52801544757
+    ],
+    "sharedBuildBlocker": "missing HyperAerospaceCore/ISA exports; no overlap or repair attempted",
+    "schoolQA": {
+      "run": 52795179510,
+      "azureJob": 163418324438,
+      "unitResult": "53/54 integrated tests, court-3d expected 200 actual 401, integrated build/browser skipped",
+      "isolatedBrowserJob": 163418324888,
+      "result": "passed on prior candidate only; not proof of full release"
+    },
+    "branchTriggerAudit": "27 distinct workflow definitions across main/independent Worker/Doctor/CDL/build-fix refs; no matching trigger for exact new reserve branch; no PR or dispatch",
+    "mapFreeze": "no edits to maps, geometry, coverage, layers, boundaries, shared game/runtime, build workflow, or deployments; no new map data/acquisition including offline packages"
+  },
+  "workforce": {
+    "rosterCount": 27,
+    "rosterBlob": "927ea09d (prefix)",
+    "simkitDocBlob": "26ffb56c (prefix)",
+    "engineeringCoverageCheckpoint": {
+      "pr": 681,
+      "head": "97f3faca4c8a863ded2cac9c0f23568b1611979a",
+      "path": "docs/engineering/simulation-standards-coverage-20261230-1147-tug.json",
+      "blob": "fafc65472c8d3658de214acf76ded6a23be2b2fe",
+      "matrix": "27 x 8; 23 public candidates, 4 held",
+      "nextEligible": "aircraft-engine"
+    },
+    "specApplicability": "assessment-only math and study skills, outside 3D simulator rooms; no new physics, spatial, sensor, agent, weather, protocol or hardware implementation; no conformance or measured physical validation claimed; separate simulator roster pass unaltered"
+  },
+  "next": "Maintain separate assessment route; verify deployment source access/TLS through approved workflow, independent release path and full release gates; screen reader and physical device/audio, actual BFCache across supported browsers, student/instructor piloting without PII; no publishing until verified independent school-only scope and map protections."
+}

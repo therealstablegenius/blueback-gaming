@@ -146,7 +146,8 @@ function practiceCenter(id){
   const bridgeExtension=id===bridgeCourse?'<section><h2>STEM evidence studio</h2><p>Replay six supplied records, compare their statistics, then use the separate transfer check.</p>'+link(bridgeRoute,'Open bridge evidence lesson')+' '+link(bridgePracticeRoute,'Open seven-item transfer practice')+'</section>':'';
   const careerExtension=id===careerCourse?'<section><h2>Applied career practice</h2><p>Build and audit a fictional stockroom sheet before taking these five starter checks.</p>'+link(careerRoute,'Open spreadsheet work sample')+'</section>':'';
   const deep=id===algebraCourse?'<section aria-label="Extended algebra practice"><h2>Deep practice · diagnose, solve and verify</h2><p>Two optional six-item forms with a separate applied capstone. No score or course credit is recorded.</p><div class="row">'+link('practice/'+id+'/deep-a','Start Form A')+link('practice/'+id+'/deep-b','Start Form B')+'</div></section>':'';
-  view('<a href="#practice">← All practice tests</a> '+(passes.read().pass?.courses[id]?link('study/'+id,'Return to class'):'')+header(c.id+' · ungraded public practice',c.title)+'<section class="focus"><p>'+esc(c.preview)+'</p><p>Answer all five questions. Choose a confidence level before checking your score. This is practice only; it never affects your course grade.</p></section>'+deep+careerExtension+bridgeExtension+
+  const smart=id===studySmartCourse?'<section aria-label="Extended Study Smart practice"><h2>Study Smart · predict, check and revise</h2><p>Two optional six-item checks with a worked review, locked pre-question prediction and applied self-check. No score or course credit is recorded.</p><div class="row">'+link(studySmartRoute('A'),'Start Study Smart Form A')+link(studySmartRoute('B'),'Start Study Smart Form B')+'</div></section>':'';
+  view('<a href="#practice">← All practice tests</a> '+(passes.read().pass?.courses[id]?link('study/'+id,'Return to class'):'')+header(c.id+' · ungraded public practice',c.title)+'<section class="focus"><p>'+esc(c.preview)+'</p><p>Answer all five questions. Choose a confidence level before checking your score. This is practice only; it never affects your course grade.</p></section>'+deep+careerExtension+bridgeExtension+smart+
     form('public-practice',qs.map((q,i)=>'<fieldset><legend>'+ (i+1)+'. '+esc(q.q)+'</legend>'+q.choices.map((choice,j)=>'<label><input required type="radio" name="q'+i+'" value="'+j+'"> '+esc(choice)+'</label>').join('')+action('speak','Read aloud')+'</fieldset>').join('')+
       select('confidence','How many answers do you expect to get right?',[['','Choose a prediction'],...Array.from({length:6},(_,i)=>[String(i),i+' of 5'])],'').replace('<select','<select required'),'Check practice answers',c.id));
 }
@@ -881,7 +882,7 @@ async function session(){
   me=info?await api('me').catch(()=>null):null;
 }
 async function render(focusOnSameRoute=false){
-  leaveBridge();clearInterval(timer);careerSpeechGeneration++;window.speechSynthesis?.cancel();
+  leaveBridge();leaveStudySmart();clearInterval(timer);careerSpeechGeneration++;window.speechSynthesis?.cancel();
   const n=++turn;
   let [page,id,sub]=(location.hash.slice(1)||'directory').split('/');
   if(page!=='resources'||id!==careerCourse||sub!=='spreadsheet')careerWork=newSpreadsheetWork();
@@ -905,7 +906,7 @@ async function render(focusOnSameRoute=false){
         }
       } catch {}
     }
-    else if(page==='practice'){if(id===algebraCourse&&['deep-a','deep-b'].includes(sub))algebraPage(sub==='deep-a'?'A':'B');else if(id===bridgeCourse&&sub==='bridge-check')bridgePracticePage();else practiceCenter(id);}
+    else if(page==='practice'){if(id===algebraCourse&&['deep-a','deep-b'].includes(sub))algebraPage(sub==='deep-a'?'A':'B');else if(id===bridgeCourse&&sub==='bridge-check')bridgePracticePage();else if(id===studySmartCourse&&['calibration-a','calibration-b'].includes(sub))studySmartPage(sub==='calibration-a'?'A':'B');else practiceCenter(id);}
     else if(['test','diagnostic'].includes(page)&&course(id))await exam(course(id),n,page==='diagnostic');
     else if(page==='admin'&&admin()){const d=await api('admin/desk');if(n===turn)desk(d)}
     else if(page==='records')records();
@@ -1045,5 +1046,6 @@ document.querySelector('a.skip[href="#content"]').addEventListener('click',event
 });
 window.addEventListener('hashchange',render);
 window.addEventListener('pagehide',leaveBridge);
+window.addEventListener('pagehide',leaveStudySmart);
 window.addEventListener('pageshow',event=>{if(event.persisted){me=null;view('');session().then(render)}});
 session().then(render);
