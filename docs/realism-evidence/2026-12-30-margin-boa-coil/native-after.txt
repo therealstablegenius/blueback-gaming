@@ -1,0 +1,34 @@
+CANDIDATE {"joints":3240,"missing":0,"minConservativeLocalClearance":0.01498805631689204,"minSpan":0.3175792611203166,"maxSpan":1.7344376586240837,"triangles":13580,"bodyInstances":280,"headInstances":10,"draws":2}
+BASELINE {"joints":3240,"missing":3240,"minConservativeLocalClearance":-1.1790842178455307,"minSpan":0.35749998050680454,"maxSpan":0.3575000193194867,"triangles":13580,"bodyInstances":280,"headInstances":10,"draws":2}
+✔ all 3,240 shared coil knots are inside both actual adjacent cylinders (7.596659ms)
+✔ exact baseline reproduces disconnected coils; instance and triangle budgets stay equal (9.973622ms)
+✔ same head poses, all python transforms, player state, animal counts and coil data (51.504301ms)
+freewayrun.test.mjs — ALL PASS
+✔ candidate/in-the-margin/tests/freewayrun.test.mjs (392.87114ms)
+logic tests: ALL PASS
+✔ candidate/in-the-margin/tests/logic.test.mjs (193.571659ms)
+PASS queen branch registered in skills state
+PASS branch name present
+PASS registration persisted through _saveState
+PASS starts at tier 1
+PASS tier-1 wing sink 2.3 m/s
+PASS guru's way off by default
+PASS guru's way toggles on
+PASS crowns dedupe + sort
+PASS guru's way record reloads from store
+PASS wing glide engages on Space airborne
+PASS fall eased toward wing sink (vy=-2.30)
+PASS glide earns QUEEN XP
+PASS soft-walk engages on C
+PASS stalking earns QUEEN XP
+PASS guru's way drains stamina while moving
+ALL PASS
+✔ candidate/in-the-margin/tests/queen.test.mjs (395.066207ms)
+ℹ tests 6
+ℹ suites 0
+ℹ pass 6
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 990.153873

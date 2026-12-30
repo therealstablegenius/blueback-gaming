@@ -1,0 +1,142 @@
+[
+  {
+    "variant": "baseline",
+    "profile": "desktop",
+    "rig": {
+      "calls": 5,
+      "triangles": 42028,
+      "body": 280,
+      "heads": 10,
+      "camera": [
+        -171.16708371408458,
+        11.80100508551186,
+        -842.0452651875094
+      ],
+      "fov": 38
+    },
+    "play": {
+      "movement": 13.287456284804332,
+      "calls": 808,
+      "triangles": 820874,
+      "climbed": [
+        false,
+        false,
+        false
+      ],
+      "boas": 10,
+      "pythons": 14,
+      "screen": "screen-game",
+      "activeInput": true,
+      "released": true
+    },
+    "result": "pass",
+    "pageErrors": [],
+    "blockedExternal": [],
+    "httpFailures": []
+  },
+  {
+    "variant": "baseline",
+    "profile": "touch",
+    "rig": {
+      "calls": 5,
+      "triangles": 42028,
+      "body": 280,
+      "heads": 10,
+      "camera": [
+        -171.16708371408458,
+        11.80100508551186,
+        -842.0452651875094
+      ],
+      "fov": 55
+    },
+    "play": {
+      "movement": 9.126887805266314,
+      "calls": 533,
+      "triangles": 737826,
+      "climbed": [
+        false,
+        false,
+        false
+      ],
+      "boas": 10,
+      "pythons": 14,
+      "screen": "screen-game",
+      "activeInput": 0.6599998474121094,
+      "released": true
+    },
+    "result": "pass",
+    "pageErrors": [],
+    "blockedExternal": [],
+    "httpFailures": []
+  },
+  {
+    "variant": "candidate",
+    "profile": "desktop",
+    "rig": {
+      "calls": 5,
+      "triangles": 42028,
+      "body": 280,
+      "heads": 10,
+      "camera": [
+        -171.16708371408458,
+        11.80100508551186,
+        -842.0452651875094
+      ],
+      "fov": 38
+    },
+    "play": {
+      "movement": 13.277498640277495,
+      "calls": 808,
+      "triangles": 820874,
+      "climbed": [
+        false,
+        false,
+        false
+      ],
+      "boas": 10,
+      "pythons": 14,
+      "screen": "screen-game",
+      "activeInput": true,
+      "released": true
+    },
+    "result": "pass",
+    "pageErrors": [],
+    "blockedExternal": [],
+    "httpFailures": []
+  },
+  {
+    "variant": "candidate",
+    "profile": "touch",
+    "rig": {
+      "calls": 5,
+      "triangles": 42028,
+      "body": 280,
+      "heads": 10,
+      "camera": [
+        -171.16708371408458,
+        11.80100508551186,
+        -842.0452651875094
+      ],
+      "fov": 55
+    },
+    "play": {
+      "movement": 9.126437238992615,
+      "calls": 533,
+      "triangles": 737826,
+      "climbed": [
+        false,
+        false,
+        false
+      ],
+      "boas": 10,
+      "pythons": 14,
+      "screen": "screen-game",
+      "activeInput": 0.6599998474121094,
+      "released": true
+    },
+    "result": "pass",
+    "pageErrors": [],
+    "blockedExternal": [],
+    "httpFailures": []
+  }
+]
