@@ -1,0 +1,12 @@
+✔ tug hull straddles actual original room water surface, not an assumed zero plane (21.631192ms)
+✔ same original plan envelope fits authored conservative contact capsule at every vertex (8.683864ms)
+✔ deck, cabin, windows and stack preserve original fittings and hull/deck contact (3.872322ms)
+✔ cruise and riverboat retain their own original hull bounds and fitting count (8.196954ms)
+ℹ tests 4
+ℹ suites 0
+ℹ pass 4
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 403.394599
