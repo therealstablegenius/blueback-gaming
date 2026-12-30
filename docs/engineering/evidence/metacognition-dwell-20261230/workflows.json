@@ -1,0 +1,326 @@
+{
+  "audit": [
+    {
+      "ref": "d4c045bf766241eda33f7eeb719efb189fb69fcb",
+      "count": 25,
+      "exactMatch": true,
+      "files": [
+        {
+          "path": ".github/workflows/anatomy-build.yml",
+          "sha": "b3ffc63391301558af70483e7c0d6ddb8cac3bc8"
+        },
+        {
+          "path": ".github/workflows/court-audit-gate.yml",
+          "sha": "11b43dd95d5930a7e26d24828931344681c924b2"
+        },
+        {
+          "path": ".github/workflows/deploy-azure.yml",
+          "sha": "8f89adea795d554b68d193a7144aa66c1ebd32d0"
+        },
+        {
+          "path": ".github/workflows/deploy-casino.yml",
+          "sha": "13b0b8aec1fb606b8a7c4757243d94d3ed641f12"
+        },
+        {
+          "path": ".github/workflows/graphics-aerospace-npc.yml",
+          "sha": "b12ed6ed86a1d6f95edc9d1e88e63fe1ceef1363"
+        },
+        {
+          "path": ".github/workflows/graphics-bullet-cab.yml",
+          "sha": "9d4060084b9c85c66b54759131eee8ccc0f1d47c"
+        },
+        {
+          "path": ".github/workflows/graphics-domino-inspect.yml",
+          "sha": "aa402b827251de76e7f66a8a88dd323211a6db27"
+        },
+        {
+          "path": ".github/workflows/graphics-doobe-classroom.yml",
+          "sha": "b23b6e14a8df923534b71fe0dc5e7163d7223843"
+        },
+        {
+          "path": ".github/workflows/graphics-floor-domino.yml",
+          "sha": "90b368982dc91363e562cad2076cf7e3a426afcf"
+        },
+        {
+          "path": ".github/workflows/graphics-gate.yml",
+          "sha": "afa7e9edd0c9dcd845a972ec73f5eb068baaf02d"
+        },
+        {
+          "path": ".github/workflows/graphics-i70-focus.yml",
+          "sha": "9d4edad576834d0174773690b7c9385691b56de6"
+        },
+        {
+          "path": ".github/workflows/graphics-i70-road-wear.yml",
+          "sha": "a620e38030de9ee5afc628d57fdcceb09b11d00c"
+        },
+        {
+          "path": ".github/workflows/graphics-live.yml",
+          "sha": "7368d73599b081af0e7db90e55d18ea04b60a140"
+        },
+        {
+          "path": ".github/workflows/graphics-truth-modal.yml",
+          "sha": "79309a307b72a4bfe2f2fb69eb84157d7c5556f2"
+        },
+        {
+          "path": ".github/workflows/homes-worker.yml",
+          "sha": "0378bad464f202c505f68e24993bf690616f1ef3"
+        },
+        {
+          "path": ".github/workflows/in-the-margin.yml",
+          "sha": "ad9f3ffa8037b94481afdf2cd391468e7bbc87bd"
+        },
+        {
+          "path": ".github/workflows/kc-municipal-release.yml",
+          "sha": "0c88bcf067af0cabcf0b2632590ea341eaf32d46"
+        },
+        {
+          "path": ".github/workflows/london-gauge.yml",
+          "sha": "60e468263b51494354a56257ab5864f7ecf59d15"
+        },
+        {
+          "path": ".github/workflows/map-worker.yml",
+          "sha": "9d29c694fd84960affbc27a524c3b67b81aa7daf"
+        },
+        {
+          "path": ".github/workflows/misfits-two-preview-gate.yml",
+          "sha": "4b98ccb92a69f8317a8720513dd77cfc14f74d81"
+        },
+        {
+          "path": ".github/workflows/monitor.yml",
+          "sha": "cba2aa988240025d6a5998c5a45479cda78239a1"
+        },
+        {
+          "path": ".github/workflows/reserve-voices.yml",
+          "sha": "6569ba03851a0ffcc8c3866dcbc92c8ab866fcae"
+        },
+        {
+          "path": ".github/workflows/scream-release-gate.yml",
+          "sha": "351c73f4fb08966c709e56db1b0a2cd1450455eb"
+        },
+        {
+          "path": ".github/workflows/the-don-release-gate.yml",
+          "sha": "c6595d8d89a6e383b2e1029f70438503de25ab36"
+        },
+        {
+          "path": ".github/workflows/voice-worker.yml",
+          "sha": "d6973fbcb17abd0307ced6890545eca5500da073"
+        }
+      ]
+    },
+    {
+      "ref": "194eb8022aa24a0db9316f13481be3345e9e14d1",
+      "count": 25,
+      "exactMatch": true,
+      "files": [
+        {
+          "path": ".github/workflows/anatomy-build.yml",
+          "sha": "b3ffc63391301558af70483e7c0d6ddb8cac3bc8"
+        },
+        {
+          "path": ".github/workflows/court-audit-gate.yml",
+          "sha": "11b43dd95d5930a7e26d24828931344681c924b2"
+        },
+        {
+          "path": ".github/workflows/deploy-azure.yml",
+          "sha": "8f89adea795d554b68d193a7144aa66c1ebd32d0"
+        },
+        {
+          "path": ".github/workflows/deploy-casino.yml",
+          "sha": "13b0b8aec1fb606b8a7c4757243d94d3ed641f12"
+        },
+        {
+          "path": ".github/workflows/deploy-school-simulators.yml",
+          "sha": "25fae7765145b69fc54f83b65105bcc43c7f72fa"
+        },
+        {
+          "path": ".github/workflows/graphics-aerospace-npc.yml",
+          "sha": "b12ed6ed86a1d6f95edc9d1e88e63fe1ceef1363"
+        },
+        {
+          "path": ".github/workflows/graphics-bullet-cab.yml",
+          "sha": "9d4060084b9c85c66b54759131eee8ccc0f1d47c"
+        },
+        {
+          "path": ".github/workflows/graphics-domino-inspect.yml",
+          "sha": "aa402b827251de76e7f66a8a88dd323211a6db27"
+        },
+        {
+          "path": ".github/workflows/graphics-doobe-classroom.yml",
+          "sha": "b23b6e14a8df923534b71fe0dc5e7163d7223843"
+        },
+        {
+          "path": ".github/workflows/graphics-floor-domino.yml",
+          "sha": "90b368982dc91363e562cad2076cf7e3a426afcf"
+        },
+        {
+          "path": ".github/workflows/graphics-gate.yml",
+          "sha": "afa7e9edd0c9dcd845a972ec73f5eb068baaf02d"
+        },
+        {
+          "path": ".github/workflows/graphics-i70-focus.yml",
+          "sha": "9d4edad576834d0174773690b7c9385691b56de6"
+        },
+        {
+          "path": ".github/workflows/graphics-i70-road-wear.yml",
+          "sha": "a620e38030de9ee5afc628d57fdcceb09b11d00c"
+        },
+        {
+          "path": ".github/workflows/graphics-live.yml",
+          "sha": "7368d73599b081af0e7db90e55d18ea04b60a140"
+        },
+        {
+          "path": ".github/workflows/graphics-truth-modal.yml",
+          "sha": "79309a307b72a4bfe2f2fb69eb84157d7c5556f2"
+        },
+        {
+          "path": ".github/workflows/homes-worker.yml",
+          "sha": "0378bad464f202c505f68e24993bf690616f1ef3"
+        },
+        {
+          "path": ".github/workflows/in-the-margin.yml",
+          "sha": "ad9f3ffa8037b94481afdf2cd391468e7bbc87bd"
+        },
+        {
+          "path": ".github/workflows/kc-municipal-release.yml",
+          "sha": "0c88bcf067af0cabcf0b2632590ea341eaf32d46"
+        },
+        {
+          "path": ".github/workflows/london-gauge.yml",
+          "sha": "60e468263b51494354a56257ab5864f7ecf59d15"
+        },
+        {
+          "path": ".github/workflows/map-worker.yml",
+          "sha": "9d29c694fd84960affbc27a524c3b67b81aa7daf"
+        },
+        {
+          "path": ".github/workflows/monitor.yml",
+          "sha": "cba2aa988240025d6a5998c5a45479cda78239a1"
+        },
+        {
+          "path": ".github/workflows/reserve-voices.yml",
+          "sha": "6569ba03851a0ffcc8c3866dcbc92c8ab866fcae"
+        },
+        {
+          "path": ".github/workflows/school-simkit-qa.yml",
+          "sha": "10b0e408788e184c597e02beb274d55576df7dd6"
+        },
+        {
+          "path": ".github/workflows/the-don-release-gate.yml",
+          "sha": "c6595d8d89a6e383b2e1029f70438503de25ab36"
+        },
+        {
+          "path": ".github/workflows/voice-worker.yml",
+          "sha": "d6973fbcb17abd0307ced6890545eca5500da073"
+        }
+      ]
+    },
+    {
+      "ref": "6aa7f2729406ce446dca86d5e21cca4d48d88743",
+      "count": 25,
+      "exactMatch": true,
+      "files": [
+        {
+          "path": ".github/workflows/anatomy-build.yml",
+          "sha": "b3ffc63391301558af70483e7c0d6ddb8cac3bc8"
+        },
+        {
+          "path": ".github/workflows/court-audit-gate.yml",
+          "sha": "11b43dd95d5930a7e26d24828931344681c924b2"
+        },
+        {
+          "path": ".github/workflows/deploy-azure.yml",
+          "sha": "8f89adea795d554b68d193a7144aa66c1ebd32d0"
+        },
+        {
+          "path": ".github/workflows/deploy-casino.yml",
+          "sha": "13b0b8aec1fb606b8a7c4757243d94d3ed641f12"
+        },
+        {
+          "path": ".github/workflows/deploy-school-simulators.yml",
+          "sha": "25fae7765145b69fc54f83b65105bcc43c7f72fa"
+        },
+        {
+          "path": ".github/workflows/graphics-aerospace-npc.yml",
+          "sha": "b12ed6ed86a1d6f95edc9d1e88e63fe1ceef1363"
+        },
+        {
+          "path": ".github/workflows/graphics-bullet-cab.yml",
+          "sha": "9d4060084b9c85c66b54759131eee8ccc0f1d47c"
+        },
+        {
+          "path": ".github/workflows/graphics-domino-inspect.yml",
+          "sha": "aa402b827251de76e7f66a8a88dd323211a6db27"
+        },
+        {
+          "path": ".github/workflows/graphics-doobe-classroom.yml",
+          "sha": "b23b6e14a8df923534b71fe0dc5e7163d7223843"
+        },
+        {
+          "path": ".github/workflows/graphics-floor-domino.yml",
+          "sha": "90b368982dc91363e562cad2076cf7e3a426afcf"
+        },
+        {
+          "path": ".github/workflows/graphics-gate.yml",
+          "sha": "afa7e9edd0c9dcd845a972ec73f5eb068baaf02d"
+        },
+        {
+          "path": ".github/workflows/graphics-i70-focus.yml",
+          "sha": "9d4edad576834d0174773690b7c9385691b56de6"
+        },
+        {
+          "path": ".github/workflows/graphics-i70-road-wear.yml",
+          "sha": "a620e38030de9ee5afc628d57fdcceb09b11d00c"
+        },
+        {
+          "path": ".github/workflows/graphics-live.yml",
+          "sha": "7368d73599b081af0e7db90e55d18ea04b60a140"
+        },
+        {
+          "path": ".github/workflows/graphics-truth-modal.yml",
+          "sha": "79309a307b72a4bfe2f2fb69eb84157d7c5556f2"
+        },
+        {
+          "path": ".github/workflows/homes-worker.yml",
+          "sha": "0378bad464f202c505f68e24993bf690616f1ef3"
+        },
+        {
+          "path": ".github/workflows/in-the-margin.yml",
+          "sha": "ad9f3ffa8037b94481afdf2cd391468e7bbc87bd"
+        },
+        {
+          "path": ".github/workflows/kc-municipal-release.yml",
+          "sha": "0c88bcf067af0cabcf0b2632590ea341eaf32d46"
+        },
+        {
+          "path": ".github/workflows/london-gauge.yml",
+          "sha": "60e468263b51494354a56257ab5864f7ecf59d15"
+        },
+        {
+          "path": ".github/workflows/map-worker.yml",
+          "sha": "9d29c694fd84960affbc27a524c3b67b81aa7daf"
+        },
+        {
+          "path": ".github/workflows/monitor.yml",
+          "sha": "cba2aa988240025d6a5998c5a45479cda78239a1"
+        },
+        {
+          "path": ".github/workflows/reserve-voices.yml",
+          "sha": "6569ba03851a0ffcc8c3866dcbc92c8ab866fcae"
+        },
+        {
+          "path": ".github/workflows/school-simkit-qa.yml",
+          "sha": "10b0e408788e184c597e02beb274d55576df7dd6"
+        },
+        {
+          "path": ".github/workflows/the-don-release-gate.yml",
+          "sha": "c6595d8d89a6e383b2e1029f70438503de25ab36"
+        },
+        {
+          "path": ".github/workflows/voice-worker.yml",
+          "sha": "d6973fbcb17abd0307ced6890545eca5500da073"
+        }
+      ]
+    }
+  ],
+  "conclusion": "All 25 workflow hashes at each pinned tree match previous fully read audit. Reserve child branch names do not match main/azure-**/exact school release deploy filters; PR validation is nondeploying. Out-of-band configuration not independently verified. No workflow changes."
+}

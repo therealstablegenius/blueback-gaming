@@ -1,0 +1,427 @@
+{
+  "exactParent": "6aa7f2729406ce446dca86d5e21cca4d48d88743",
+  "school": "194eb8022aa24a0db9316f13481be3345e9e14d1",
+  "main": "d4c045bf766241eda33f7eeb719efb189fb69fcb",
+  "sourceFiles": [
+    {
+      "path": "package.json",
+      "sha": "0fbc2ec6014c967c17d52db22caeb2c1478ae559",
+      "local": true
+    },
+    {
+      "path": "wrangler.school-simulators.jsonc",
+      "sha": "dc508195bede6ad79c2d2683e519391b5170d85c",
+      "local": true
+    },
+    {
+      "path": "institute/SIMKIT-WORKFORCE.json",
+      "sha": "927ea09da8e57ee3effa2e38229b0258406c94c3",
+      "local": true
+    },
+    {
+      "path": "institute/SIMKIT.md",
+      "sha": "26ffb56c323894461d870da78a8bb2129434a5b9",
+      "local": true
+    },
+    {
+      "path": "institute/test/build-simkit-preview.mjs",
+      "sha": "6482ebadad63b957c8d5798635f03c728f83d3fd",
+      "local": true
+    },
+    {
+      "path": "school-simulators/doctor-academy.test.mjs",
+      "sha": "e80677b5998bfa9352663e954334745c7d675de9",
+      "local": true
+    },
+    {
+      "path": "school-simulators/immersive.test.mjs",
+      "sha": "797c629ea0dc50e1e4839e8c2c9b917a17aa90a6",
+      "local": true
+    },
+    {
+      "path": "school-simulators/worker.mjs",
+      "sha": "4613d3ed4de92f9364d0a9bb19e58c4dbc0d024a",
+      "local": true
+    },
+    {
+      "path": "school-simulators/worker.test.mjs",
+      "sha": "75d2d57adb5f4c2ffeaf2cd24b99d999f9597f76",
+      "local": true
+    },
+    {
+      "path": "school-simulators/doctor-academy/doctor-academy-data.js",
+      "sha": "733c009bc95707eda5ddf9b7e720debf006346f4",
+      "local": true
+    },
+    {
+      "path": "school-simulators/doctor-academy/doctor-academy-model.js",
+      "sha": "776033acfd761f73fa3a5cf8b3004896ab5fb826",
+      "local": true
+    },
+    {
+      "path": "school-simulators/doctor-academy/doctor-academy.css",
+      "sha": "797c0d48a6336211703375bfbe8206c1abcde63c",
+      "local": true
+    },
+    {
+      "path": "school-simulators/doctor-academy/doctor-academy.html",
+      "sha": "7c08e835e4e05639094d7b694a73e6e9274ed39c",
+      "local": true
+    },
+    {
+      "path": "school-simulators/doctor-academy/doctor-academy.js",
+      "sha": "cecebd25098c360c12ec986ff368321c8ba725f8",
+      "local": true
+    },
+    {
+      "path": "axiom0-casino/floor/barber-school.html",
+      "sha": "bf405d1c9b3bd52033549e3ce8a978d17652f5f2",
+      "local": true
+    },
+    {
+      "path": "axiom0-casino/floor/barber-school.js",
+      "sha": "f5a3348d0e2ec29a6bafdfee3552d55dc2ee1848",
+      "local": true
+    },
+    {
+      "path": "axiom0-casino/floor/blockchain-school.html",
+      "sha": "1aa5dd0f8bfbbe366c75f728c661bb0d442ed467",
+      "local": true
+    },
+    {
+      "path": "axiom0-casino/floor/blockchain-school.js",
+      "sha": "03403738431709f65e9b9152c9c136199c48deee",
+      "local": true
+    },
+    {
+      "path": "axiom0-casino/floor/broker-school.html",
+      "sha": "879f21771086ef8713d982cdc80de3c3dcab37cf",
+      "local": true
+    },
+    {
+      "path": "axiom0-casino/floor/broker-school.js",
+      "sha": "f7e7f70ddeac9530a782db393bfb6df68372f072",
+      "local": true
+    },
+    {
+      "path": "axiom0-casino/floor/cdl-rig-view.js",
+      "sha": "99a37c6e3f8945096e9f9ebe5f3479d46ad3075b",
+      "local": true
+    },
+    {
+      "path": "axiom0-casino/floor/cdl-school.css",
+      "sha": "5bf9137161856855ad43ea1b02716c1494977a82",
+      "local": true
+    },
+    {
+      "path": "axiom0-casino/floor/cdl-school.html",
+      "sha": "74efb36f5f7a94f7174c9df1a85d11f8393a42ea",
+      "local": true
+    },
+    {
+      "path": "axiom0-casino/floor/cdl-school.js",
+      "sha": "25f36042ae16b3e2f79d5dcd03fdccf10b36f9d2",
+      "local": true
+    },
+    {
+      "path": "axiom0-casino/floor/cdl-training-core.js",
+      "sha": "fd1964eb1b9b18fc8a762ce619b9b006dea29ffd",
+      "local": true
+    },
+    {
+      "path": "axiom0-casino/floor/dump-school.html",
+      "sha": "eb5ae66fe7dab5f4f31a07c49531cc46446ff8fa",
+      "local": true
+    },
+    {
+      "path": "axiom0-casino/floor/dump-school.js",
+      "sha": "48f8de31aec1a23689a3ef3f3f83f3a5ec1e6d29",
+      "local": true
+    },
+    {
+      "path": "axiom0-casino/floor/engine-study.css",
+      "sha": "c1885aff41a3e6910356ff107735130376edfa64",
+      "local": true
+    },
+    {
+      "path": "axiom0-casino/floor/engine-study.html",
+      "sha": "8fc7404f830abf021a1cc45ff1bf13034e3884aa",
+      "local": true
+    },
+    {
+      "path": "axiom0-casino/floor/engine-study.js",
+      "sha": "c242a5717637a754fdb09b809a195e88cf4d6dc0",
+      "local": true
+    },
+    {
+      "path": "axiom0-casino/floor/flight-school.html",
+      "sha": "b7eecf2a5073de4f1c450d583794d45692ea1202",
+      "local": true
+    },
+    {
+      "path": "axiom0-casino/floor/i70-bike.js",
+      "sha": "b6a32046591ab5168ff3f509421875ac6ea974fa",
+      "local": true
+    },
+    {
+      "path": "axiom0-casino/floor/i70-car.js",
+      "sha": "b74a8ee7c1451fe4ce5c48f9906b49171db9fff1",
+      "local": true
+    },
+    {
+      "path": "axiom0-casino/floor/i70-fleet.js",
+      "sha": "085372ec0f841055499e7d022f4af438afc6b60a",
+      "local": true
+    },
+    {
+      "path": "axiom0-casino/floor/i70-light.js",
+      "sha": "106176cbae4e43fd6f0f5ef58e958403e82189d6",
+      "local": true
+    },
+    {
+      "path": "axiom0-casino/floor/i70-vehicle.js",
+      "sha": "10b978d0328bde035ce31d9b6c713b7b755920d0",
+      "local": true
+    },
+    {
+      "path": "axiom0-casino/floor/law-school.html",
+      "sha": "e8205e4456fdb7875d25864a8c2774aae4ee8a0b",
+      "local": true
+    },
+    {
+      "path": "axiom0-casino/floor/law-school.js",
+      "sha": "f8e5863f397c2731f573a5a76a359509ef1d2a71",
+      "local": true
+    },
+    {
+      "path": "axiom0-casino/floor/motor-pool.js",
+      "sha": "1ccf52151d3c2ad0f9b59886e985e42b3989e116",
+      "local": true
+    },
+    {
+      "path": "axiom0-casino/floor/practice3d-core.js",
+      "sha": "d6ab5decea0457c1ef15b70a3248e4a7b8c64d10",
+      "local": true
+    },
+    {
+      "path": "axiom0-casino/floor/practice3d-specs.js",
+      "sha": "5fd0c58d264afa2e170de4d42a8d2eb00e0b7099",
+      "local": true
+    },
+    {
+      "path": "axiom0-casino/floor/practice3d.css",
+      "sha": "53f1add2ace67a91d2d6994f5896aa9231619caa",
+      "local": true
+    },
+    {
+      "path": "axiom0-casino/floor/practice3d.html",
+      "sha": "17242d248f09c26740ed0a076892f36a858b0f1c",
+      "local": true
+    },
+    {
+      "path": "axiom0-casino/floor/preflight-study.css",
+      "sha": "ce2cd73c323c4d668c12232efd4d328647376f3c",
+      "local": true
+    },
+    {
+      "path": "axiom0-casino/floor/preflight-study.html",
+      "sha": "8edd4eec26b7baea84dbebc4a766b8f4006e8789",
+      "local": true
+    },
+    {
+      "path": "axiom0-casino/floor/preflight-study.js",
+      "sha": "b161ac9ee579230766dcc531851b406ecd6e883f",
+      "local": true
+    },
+    {
+      "path": "axiom0-casino/floor/simkit-atc-replay-model.js",
+      "sha": "98eac1fa5d6536411e0e15046a501f988829d475",
+      "local": true
+    },
+    {
+      "path": "axiom0-casino/floor/simkit-atc-replay.css",
+      "sha": "f8b0690f75ae2a8ea271d0134ff4e952a85d03f3",
+      "local": true
+    },
+    {
+      "path": "axiom0-casino/floor/simkit-atc-replay.html",
+      "sha": "e42691f6327f0e195b516f62e5365fa7bb58797e",
+      "local": true
+    },
+    {
+      "path": "axiom0-casino/floor/simkit-atc-replay.js",
+      "sha": "7315a5608b42d98d4c1ecc5f1674d6f4d0219806",
+      "local": true
+    },
+    {
+      "path": "axiom0-casino/floor/simkit-aviation.js",
+      "sha": "45b76aa72cc9253e8ca5039a6ea976c36f77bae8",
+      "local": true
+    },
+    {
+      "path": "axiom0-casino/floor/simkit-barber.js",
+      "sha": "e03037369a27006ad1746eec56151b1c74fa18c3",
+      "local": true
+    },
+    {
+      "path": "axiom0-casino/floor/simkit-blockchain.js",
+      "sha": "ebec6855df563c8bb81f91334c4ae8f430d36100",
+      "local": true
+    },
+    {
+      "path": "axiom0-casino/floor/simkit-broker.js",
+      "sha": "be251728972720793271c198d95b4cbe04d62cff",
+      "local": true
+    },
+    {
+      "path": "axiom0-casino/floor/simkit-calibration.js",
+      "sha": "a8ad473fb3f3e92d2c0c118bd5066893a1915794",
+      "local": true
+    },
+    {
+      "path": "axiom0-casino/floor/simkit-core.js",
+      "sha": "bc6a7110e91e3f5832c8738935838a7328b84c52",
+      "local": true
+    },
+    {
+      "path": "axiom0-casino/floor/simkit-court-view.js",
+      "sha": "b96fcad81672ad0512b32564a042fb8f60f5f5e0",
+      "local": true
+    },
+    {
+      "path": "axiom0-casino/floor/simkit-dump.js",
+      "sha": "fbb796b43bd755a6faad8c6a0806a72f5559995d",
+      "local": true
+    },
+    {
+      "path": "axiom0-casino/floor/simkit-dynamics.js",
+      "sha": "c8ca8a4f630a8b06baad0020a5e86584bc74b573",
+      "local": true
+    },
+    {
+      "path": "axiom0-casino/floor/simkit-engine-inspection-view.js",
+      "sha": "497ff6744dacf05923dbe0852780d7222c2a20ec",
+      "local": true
+    },
+    {
+      "path": "axiom0-casino/floor/simkit-lab.css",
+      "sha": "7990a781aacde91c90b301cf45a9d5987994d01c",
+      "local": true
+    },
+    {
+      "path": "axiom0-casino/floor/simkit-lab.js",
+      "sha": "37d673626016c754e811813ae7a9acf5c404fc35",
+      "local": true
+    },
+    {
+      "path": "axiom0-casino/floor/simkit-law.js",
+      "sha": "4b55b6267f2a0e164c7aff15f01ec2c2a847316e",
+      "local": true
+    },
+    {
+      "path": "axiom0-casino/floor/simkit-preflight-study-view.js",
+      "sha": "0c8ca8f0a54c2c11c9c6974e0e677c341f396f72",
+      "local": true
+    },
+    {
+      "path": "axiom0-casino/floor/simkit-public-tracks.js",
+      "sha": "936311b5415322b06121f0273f4e8baf0cb2987e",
+      "local": true
+    },
+    {
+      "path": "axiom0-casino/floor/simkit-swim.js",
+      "sha": "fae376d5a01bbb73ad8e27657a321f4369e3a0db",
+      "local": true
+    },
+    {
+      "path": "axiom0-casino/floor/specialty-school.html",
+      "sha": "2614f08935422976fe54a413931703e432ac2d42",
+      "local": true
+    },
+    {
+      "path": "axiom0-casino/floor/specialty-school.js",
+      "sha": "ed90e56d9b409f8a3b77be1cc9bbe0a630074ff9",
+      "local": true
+    },
+    {
+      "path": "axiom0-casino/floor/swim-school.html",
+      "sha": "bd95f47208b3ad5894ea12ed83093487503a9f82",
+      "local": true
+    },
+    {
+      "path": "axiom0-casino/floor/swim-school.js",
+      "sha": "59c8ff5b48f26117455f8a3717814866970d3dd6",
+      "local": true
+    },
+    {
+      "path": "axiom0-casino/floor/vehicle-practice-core.js",
+      "sha": "e40d402a9dcc351fb78d0dd08afbce993a15ce68",
+      "local": true
+    },
+    {
+      "path": "axiom0-casino/floor/vehicle-practice.css",
+      "sha": "f06890d4cc59432db41188da519957bdcfad2fa0",
+      "local": true
+    },
+    {
+      "path": "axiom0-casino/floor/vehicle-practice.html",
+      "sha": "3284cea6626a3a42a0633c9c7d05323a48d80776",
+      "local": true
+    },
+    {
+      "path": "axiom0-casino/floor/vehicle-practice.js",
+      "sha": "70a9e0876381c40d010f5e9e5448139d051f97a0",
+      "local": true
+    },
+    {
+      "path": "axiom0-casino/floor/practice3d-models.js",
+      "sha": "2ada4b5fd540d12ae01ef2dfb5de2cf9986a468d",
+      "local": false
+    },
+    {
+      "path": "axiom0-casino/floor/practice3d.js",
+      "sha": "22076d0889699332db85345205c336d74e535435",
+      "local": false
+    },
+    {
+      "path": "school-simulators/metacognition/evidence-core.js",
+      "sha": "892595fe20cae2c6d2693cb5884850fb6c2b0d6c",
+      "local": false
+    },
+    {
+      "path": "school-simulators/metacognition/evidence.js",
+      "sha": "55cf7a11238fad6dfcf85418bb63027d9b711f0a",
+      "local": false
+    },
+    {
+      "path": "school-simulators/metacognition/evidence.css",
+      "sha": "0d1d23f987ed5acf41ee0341709b5af198fdcf5b",
+      "local": false
+    },
+    {
+      "path": "school-simulators/metacognition/evidence.html",
+      "sha": "514fab32a5afe8a28b1caa36877dadcc837dd8a9",
+      "local": false
+    },
+    {
+      "path": "school-simulators/metacognition.test.mjs",
+      "sha": "a9a11a98bae796f8017ff01e93dadf3dd940269c",
+      "local": false
+    },
+    {
+      "path": "school-simulators/metacognition-room-browser.py",
+      "sha": "f4955c44900f524fea8be89b67a958da0fa31679",
+      "local": false
+    },
+    {
+      "path": "school-simulators/build.mjs",
+      "sha": "4ed94e2c810da8555209828353e94a00ff3db7f1",
+      "local": false
+    }
+  ],
+  "referenceOnly": {
+    "three": "0.170.0 MIT existing dependency",
+    "node": "v24.24.0",
+    "chromium": "158.0.8127.0 SwiftShader"
+  }
+}

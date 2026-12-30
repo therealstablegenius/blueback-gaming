@@ -1,0 +1,124 @@
+✖ contact alone cannot capture; exact readiness after twelve distinct ticks per reading (9.595507ms)
+✖ opening before settled discards remaining dwell; new contact requires full interval (0.745573ms)
+✖ paused close cannot spend dwell; final contact starts fresh (0.375436ms)
+✖ clean and drift runs preserve model values and export only valid distinct synthetic sample times (0.395035ms)
+✖ failed reference discards all sample timestamps as well as sample values (1.26721ms)
+ℹ tests 5
+ℹ suites 0
+ℹ pass 0
+ℹ fail 5
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 205.698469
+
+✖ failing tests:
+
+test at school-simulators/metacognition-dwell.test.mjs:11:1
+✖ contact alone cannot capture; exact readiness after twelve distinct ticks per reading (9.595507ms)
+  AssertionError [ERR_ASSERTION]: The expression evaluated to a falsy value:
+  
+    assert(!C.act(s,'read'))
+  
+      at read (file:///tmp/gauge-0347/parent/school-simulators/metacognition-dwell.test.mjs:9:43)
+      at TestContext.<anonymous> (file:///tmp/gauge-0347/parent/school-simulators/metacognition-dwell.test.mjs:13:23)
+      at Test.runInAsyncScope (node:internal/test_runner/test:882:14)
+      at Test.run (node:internal/test_runner/test:1432:25)
+      at Test.start (node:internal/test_runner/test:1292:17)
+      at startSubtestAfterBootstrap (node:internal/test_runner/harness:358:17) {
+    generatedMessage: true,
+    code: 'ERR_ASSERTION',
+    actual: false,
+    expected: true,
+    operator: '==',
+    diff: 'simple'
+  }
+
+test at school-simulators/metacognition-dwell.test.mjs:17:1
+✖ opening before settled discards remaining dwell; new contact requires full interval (0.745573ms)
+  AssertionError [ERR_ASSERTION]: The expression evaluated to a falsy value:
+  
+    assert(C.tick(s))
+  
+      at TestContext.<anonymous> (file:///tmp/gauge-0347/parent/school-simulators/metacognition-dwell.test.mjs:18:52)
+      at Test.runInAsyncScope (node:internal/test_runner/test:882:14)
+      at Test.run (node:internal/test_runner/test:1432:25)
+      at Test.processPendingSubtests (node:internal/test_runner/test:1004:18)
+      at Test.postRun (node:internal/test_runner/test:1572:19)
+      at Test.run (node:internal/test_runner/test:1497:12)
+      at async startSubtestAfterBootstrap (node:internal/test_runner/harness:358:3) {
+    generatedMessage: true,
+    code: 'ERR_ASSERTION',
+    actual: false,
+    expected: true,
+    operator: '==',
+    diff: 'simple'
+  }
+
+test at school-simulators/metacognition-dwell.test.mjs:22:1
+✖ paused close cannot spend dwell; final contact starts fresh (0.375436ms)
+  AssertionError [ERR_ASSERTION]: The expression evaluated to a falsy value:
+  
+    assert(!C.act(s,'read'))
+  
+      at read (file:///tmp/gauge-0347/parent/school-simulators/metacognition-dwell.test.mjs:9:43)
+      at TestContext.<anonymous> (file:///tmp/gauge-0347/parent/school-simulators/metacognition-dwell.test.mjs:25:31)
+      at Test.runInAsyncScope (node:internal/test_runner/test:882:14)
+      at Test.run (node:internal/test_runner/test:1432:25)
+      at Test.processPendingSubtests (node:internal/test_runner/test:1004:18)
+      at Test.postRun (node:internal/test_runner/test:1572:19)
+      at Test.run (node:internal/test_runner/test:1497:12)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:1004:7) {
+    generatedMessage: true,
+    code: 'ERR_ASSERTION',
+    actual: false,
+    expected: true,
+    operator: '==',
+    diff: 'simple'
+  }
+
+test at school-simulators/metacognition-dwell.test.mjs:27:1
+✖ clean and drift runs preserve model values and export only valid distinct synthetic sample times (0.395035ms)
+  AssertionError [ERR_ASSERTION]: The expression evaluated to a falsy value:
+  
+    assert(!C.act(s,'read'))
+  
+      at read (file:///tmp/gauge-0347/parent/school-simulators/metacognition-dwell.test.mjs:9:43)
+      at cycle (file:///tmp/gauge-0347/parent/school-simulators/metacognition-dwell.test.mjs:10:50)
+      at TestContext.<anonymous> (file:///tmp/gauge-0347/parent/school-simulators/metacognition-dwell.test.mjs:29:56)
+      at Test.runInAsyncScope (node:internal/test_runner/test:882:14)
+      at Test.run (node:internal/test_runner/test:1432:25)
+      at Test.processPendingSubtests (node:internal/test_runner/test:1004:18)
+      at Test.postRun (node:internal/test_runner/test:1572:19)
+      at Test.run (node:internal/test_runner/test:1497:12)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:1004:7) {
+    generatedMessage: true,
+    code: 'ERR_ASSERTION',
+    actual: false,
+    expected: true,
+    operator: '==',
+    diff: 'simple'
+  }
+
+test at school-simulators/metacognition-dwell.test.mjs:40:1
+✖ failed reference discards all sample timestamps as well as sample values (1.26721ms)
+  AssertionError [ERR_ASSERTION]: The expression evaluated to a falsy value:
+  
+    assert(!C.act(s,'read'))
+  
+      at read (file:///tmp/gauge-0347/parent/school-simulators/metacognition-dwell.test.mjs:9:43)
+      at cycle (file:///tmp/gauge-0347/parent/school-simulators/metacognition-dwell.test.mjs:10:50)
+      at TestContext.<anonymous> (file:///tmp/gauge-0347/parent/school-simulators/metacognition-dwell.test.mjs:41:48)
+      at Test.runInAsyncScope (node:internal/test_runner/test:882:14)
+      at Test.run (node:internal/test_runner/test:1432:25)
+      at Test.processPendingSubtests (node:internal/test_runner/test:1004:18)
+      at Test.postRun (node:internal/test_runner/test:1572:19)
+      at Test.run (node:internal/test_runner/test:1497:12)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:1004:7) {
+    generatedMessage: true,
+    code: 'ERR_ASSERTION',
+    actual: false,
+    expected: true,
+    operator: '==',
+    diff: 'simple'
+  }
