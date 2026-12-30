@@ -1,0 +1,12 @@
+{"compact":false,"shipTriangles":1014,"shipVertices":1870,"waterTriangles":4608,"skyTriangles":440,"textureBytes":65536}
+{"compact":true,"shipTriangles":1014,"shipVertices":1870,"waterTriangles":1568,"skyTriangles":440,"textureBytes":65536}
+{"probes":990,"unsupported":0,"maxGap":0,"minOverlap":0.014999866485593927,"interfaces":{"hull/first":{"probes":210,"unsupported":0,"maxGap":0,"minOverlap":0.055408230014561966},"first/second":{"probes":210,"unsupported":0,"maxGap":0,"minOverlap":0.014999866485594815},"second/third":{"probes":210,"unsupported":0,"maxGap":0,"minOverlap":0.014999866485595703},"third/fourth":{"probes":210,"unsupported":0,"maxGap":0,"minOverlap":0.014999866485595703},"fourth/bridge":{"probes":150,"unsupported":0,"maxGap":0,"minOverlap":0.014999866485593927}}}
+✔ deploy/test-fleet-model.mjs (359.844098ms)
+ℹ tests 1
+ℹ suites 0
+ℹ pass 1
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 371.735462

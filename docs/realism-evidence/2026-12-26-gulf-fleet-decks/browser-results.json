@@ -1,0 +1,30 @@
+[
+  {
+    "rev": "before",
+    "touch": false,
+    "status": "blocked-or-failed",
+    "stage": "launch",
+    "error": "browserType.launch: Target page, context or browser has been closed | swiftshader --enable-unsafe-swiftshader --user-data-dir=/tmp/playwright_chromiumdev_profile-M4T4Dr --remote-debugging-pipe --no-startup-window\u001b[22m\n\u001b[2m  - <launched> pid=108\u001b[22m\n\u001b[2m  - [pid=108][err] /usr/bin/chromium: 9: [: 5225701376: unexpected operator\u001b[22m\n\u001b[2m  - [pid=108][err] /usr/bin/chromium: 153: exec: /usr/lib/chromium/chromium: not found\u001b[22m\n\u001b[2m  - [pid=108] <gracefully close start>\u001b[22m\n\u001b[2m  - [pid=108] <kill>\u001b[22m\n\u001b[2m  - [pid=108] <will force kill>\u001b[22m\n\u001b[2m  - [pid=108] exception while trying to kill process: Error: kill ESRCH\u001b[22m\n\u001b[2m  - [pid=108] <process did exit: exitCode=127, signal=null>\u001b[22m\n\u001b[2m  - [pid=108] starting temporary directories cleanup\u001b[22m\n\u001b[2m  - [pid=108] finished temporary directories cleanup\u001b[22m\n\u001b[2m  - [pid=108] <gracefully close end>\u001b[22m\n"
+  },
+  {
+    "rev": "before",
+    "touch": true,
+    "status": "blocked-or-failed",
+    "stage": "launch",
+    "error": "browserType.launch: Target page, context or browser has been closed | swiftshader --enable-unsafe-swiftshader --user-data-dir=/tmp/playwright_chromiumdev_profile-9833MK --remote-debugging-pipe --no-startup-window\u001b[22m\n\u001b[2m  - <launched> pid=122\u001b[22m\n\u001b[2m  - [pid=122][err] /usr/bin/chromium: 9: [: 5225701376: unexpected operator\u001b[22m\n\u001b[2m  - [pid=122][err] /usr/bin/chromium: 153: exec: /usr/lib/chromium/chromium: not found\u001b[22m\n\u001b[2m  - [pid=122] <gracefully close start>\u001b[22m\n\u001b[2m  - [pid=122] <kill>\u001b[22m\n\u001b[2m  - [pid=122] <will force kill>\u001b[22m\n\u001b[2m  - [pid=122] exception while trying to kill process: Error: kill ESRCH\u001b[22m\n\u001b[2m  - [pid=122] <process did exit: exitCode=127, signal=null>\u001b[22m\n\u001b[2m  - [pid=122] starting temporary directories cleanup\u001b[22m\n\u001b[2m  - [pid=122] finished temporary directories cleanup\u001b[22m\n\u001b[2m  - [pid=122] <gracefully close end>\u001b[22m\n"
+  },
+  {
+    "rev": "after",
+    "touch": false,
+    "status": "blocked-or-failed",
+    "stage": "launch",
+    "error": "browserType.launch: Target page, context or browser has been closed | swiftshader --enable-unsafe-swiftshader --user-data-dir=/tmp/playwright_chromiumdev_profile-KzIVRY --remote-debugging-pipe --no-startup-window\u001b[22m\n\u001b[2m  - <launched> pid=136\u001b[22m\n\u001b[2m  - [pid=136][err] /usr/bin/chromium: 9: [: 5225701376: unexpected operator\u001b[22m\n\u001b[2m  - [pid=136][err] /usr/bin/chromium: 153: exec: /usr/lib/chromium/chromium: not found\u001b[22m\n\u001b[2m  - [pid=136] <gracefully close start>\u001b[22m\n\u001b[2m  - [pid=136] <kill>\u001b[22m\n\u001b[2m  - [pid=136] <will force kill>\u001b[22m\n\u001b[2m  - [pid=136] exception while trying to kill process: Error: kill ESRCH\u001b[22m\n\u001b[2m  - [pid=136] <process did exit: exitCode=127, signal=null>\u001b[22m\n\u001b[2m  - [pid=136] starting temporary directories cleanup\u001b[22m\n\u001b[2m  - [pid=136] finished temporary directories cleanup\u001b[22m\n\u001b[2m  - [pid=136] <gracefully close end>\u001b[22m\n"
+  },
+  {
+    "rev": "after",
+    "touch": true,
+    "status": "blocked-or-failed",
+    "stage": "launch",
+    "error": "browserType.launch: Target page, context or browser has been closed | swiftshader --enable-unsafe-swiftshader --user-data-dir=/tmp/playwright_chromiumdev_profile-SvFSKa --remote-debugging-pipe --no-startup-window\u001b[22m\n\u001b[2m  - <launched> pid=150\u001b[22m\n\u001b[2m  - [pid=150][err] /usr/bin/chromium: 9: [: 5225701376: unexpected operator\u001b[22m\n\u001b[2m  - [pid=150][err] /usr/bin/chromium: 153: exec: /usr/lib/chromium/chromium: not found\u001b[22m\n\u001b[2m  - [pid=150] <gracefully close start>\u001b[22m\n\u001b[2m  - [pid=150] <kill>\u001b[22m\n\u001b[2m  - [pid=150] <will force kill>\u001b[22m\n\u001b[2m  - [pid=150] exception while trying to kill process: Error: kill ESRCH\u001b[22m\n\u001b[2m  - [pid=150] <process did exit: exitCode=127, signal=null>\u001b[22m\n\u001b[2m  - [pid=150] starting temporary directories cleanup\u001b[22m\n\u001b[2m  - [pid=150] finished temporary directories cleanup\u001b[22m\n\u001b[2m  - [pid=150] <gracefully close end>\u001b[22m\n"
+  }
+]

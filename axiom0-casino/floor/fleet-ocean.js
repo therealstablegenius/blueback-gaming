@@ -95,17 +95,26 @@ export function createFleetLinerGeometry(T) {
   }
   poly(rings[0].slice().reverse(),0x26394a);poly(rings.at(-1),0x1e384b);
   // Deckhouses with tapered bow/stern corners, visible multiple levels.
-  function deck(x0,x1,y0,y1,b0,b1,col,roof=0xc8b9a7,zOffset=0){
+  function deck(x0,x1,y0,y1,b0,b1,col,roof=0xc8b9a7,zOffset=0,supportBase=y0,supportBeam=b0){
     // counter-clockwise footprint when seen from above (right-handed, +Y).
     const c0=Math.min(.55,(x1-x0)*.24),c1=Math.min(.65,(x1-x0)*.24);
     const r=(y,b)=>[[x0+c0,y,-b],[x0,y,-b*.65],[x0,y,b*.65],[x0+c0,y,b],[x1-c1,y,b],[x1,y,b*.54],[x1,y,-b*.54],[x1-c1,y,-b]].map(([x,y,z])=>[x,y,z+zOffset]);
     const lo=r(y0,b0), hi=r(y1,b1);
     for(let j=0;j<lo.length;j++){const k=(j+1)%lo.length;quad(lo[j],lo[k],hi[k],hi[j],col);}
-    poly(hi,roof);poly(lo.slice().reverse(),col);
+    // Continue the original wall footprint down into its supporting deck.
+    // Retain the authored upper wall, window positions and roof unchanged.
+    const base=supportBase<y0?r(supportBase,supportBeam):lo;
+    if(base!==lo)for(let j=0;j<lo.length;j++){const k=(j+1)%lo.length;quad(base[j],base[k],lo[k],lo[j],col);}
+    poly(hi,roof);poly(base.slice().reverse(),col);
   }
   const tiers=[[-10.9,10.6,3.36,4.37,2.03],[-9.6,9.2,4.46,5.43,1.91],[-8.1,8.4,5.52,6.45,1.71],[-6.9,6.9,6.54,7.42,1.48]];
   for(let j=0;j<tiers.length;j++){
-    const [a,b,y0,y1,w]=tiers[j];deck(a,b,y0,y1,w,w*.99,0xe6e0d1);
+    const [a,b,y0,y1,w]=tiers[j];
+    // First tier seats below the lowest hull deck edge (3.12 - .22).
+    // Upper tiers seat 15 mm into the prior roof in model-space metres.
+    const support=(j===0?2.90:tiers[j-1][3])-.015;
+    // Taper the first skirt inboard at its base toward the narrower hull ends.
+    deck(a,b,y0,y1,w,w*.99,0xe6e0d1,0xc8b9a7,0,support,j===0?1.72:w);
     // Physical inset-looking glazing, separated with cream pilasters, warm cabin variation.
     for(const side of [-1,1]){
       const z=y=>side*(w*(1-.01*(y-y0)/(y1-y0))+.014);
@@ -120,7 +129,7 @@ export function createFleetLinerGeometry(T) {
     }
   }
   // Bridge cabin and forward bridge glazing.
-  deck(3,7.3,7.47,8.27,1.28,1.05,0xe9e2d6);
+  deck(3,7.3,7.47,8.27,1.28,1.05,0xe9e2d6,0xc8b9a7,0,tiers.at(-1)[3]-.015);
   for(const side of [-1,1]){
     const z=y=>side*(1.28-.23*(y-7.47)/.8+.016);
     const pts=[[3.7,7.84,z(7.84)],[6.65,7.84,z(7.84)],[6.65,8.13,z(8.13)],[3.7,8.13,z(8.13)]];
