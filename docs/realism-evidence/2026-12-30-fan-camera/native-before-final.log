@@ -1,0 +1,118 @@
+Scripts "build/three.js" and "build/three.min.js" are deprecated with r150+, and will be removed with r160. Please use ES Modules or alternatives: https://threejs.org/docs/index.html#manual/en/introduction/Installation
+{"label":"ordinary","n":60480,"cross":51520,"pad":54037,"close":0,"min":1.1521047614385722,"max":21.95155858375475}
+{"label":"night","n":60480,"cross":51520,"pad":54037,"close":0,"min":1.1521047614385722,"max":21.95155858375475}
+{"label":"underworld","n":60480,"cross":32844,"pad":41286,"close":0,"min":1.1521047614385722,"max":21.95155858375475}
+✔ all geometry, materials, transforms, collision bounds and dynamics count preserved (80.080738ms)
+✖ ordinary: all sampled safe standing/crawling, pitch/yaw, follow and cinematic camera lines stay clear (842.303309ms)
+✖ night: all sampled safe standing/crawling, pitch/yaw, follow and cinematic camera lines stay clear (712.770942ms)
+✖ underworld: all sampled safe standing/crawling, pitch/yaw, follow and cinematic camera lines stay clear (471.294257ms)
+✔ outside house retains identical camera position and orientation (2.570858ms)
+✖ room transition explicitly clears title-specific camera bounds (0.939137ms)
+ℹ tests 6
+ℹ suites 0
+ℹ pass 2
+ℹ fail 4
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 2128.462538
+
+✖ failing tests:
+
+test at evidence/geometry-camera.cjs:58:2
+✖ ordinary: all sampled safe standing/crawling, pitch/yaw, follow and cinematic camera lines stay clear (842.303309ms)
+  AssertionError [ERR_ASSERTION]: Expected values to be strictly equal:
+  
+  51520 !== 0
+  
+      at TestContext.<anonymous> (/workspace/scratch/7bc79ff24b67/evidence/geometry-camera.cjs:67:11)
+      at Test.runInAsyncScope (node:internal/test_runner/test:882:14)
+      at Test.run (node:internal/test_runner/test:1432:25)
+      at Test.processPendingSubtests (node:internal/test_runner/test:1004:18)
+      at Test.postRun (node:internal/test_runner/test:1572:19)
+      at Test.run (node:internal/test_runner/test:1497:12)
+      at process.processTicksAndRejections (node:internal/process/task_queues:104:5)
+      at async startSubtestAfterBootstrap (node:internal/test_runner/harness:358:3) {
+    generatedMessage: true,
+    code: 'ERR_ASSERTION',
+    actual: 51520,
+    expected: 0,
+    operator: 'strictEqual',
+    diff: 'simple'
+  }
+
+test at evidence/geometry-camera.cjs:58:2
+✖ night: all sampled safe standing/crawling, pitch/yaw, follow and cinematic camera lines stay clear (712.770942ms)
+  AssertionError [ERR_ASSERTION]: Expected values to be strictly equal:
+  
+  51520 !== 0
+  
+      at TestContext.<anonymous> (/workspace/scratch/7bc79ff24b67/evidence/geometry-camera.cjs:67:11)
+      at Test.runInAsyncScope (node:internal/test_runner/test:882:14)
+      at Test.run (node:internal/test_runner/test:1432:25)
+      at Test.processPendingSubtests (node:internal/test_runner/test:1004:18)
+      at Test.postRun (node:internal/test_runner/test:1572:19)
+      at Test.run (node:internal/test_runner/test:1497:12)
+      at process.processTicksAndRejections (node:internal/process/task_queues:104:5)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:1004:7) {
+    generatedMessage: true,
+    code: 'ERR_ASSERTION',
+    actual: 51520,
+    expected: 0,
+    operator: 'strictEqual',
+    diff: 'simple'
+  }
+
+test at evidence/geometry-camera.cjs:58:2
+✖ underworld: all sampled safe standing/crawling, pitch/yaw, follow and cinematic camera lines stay clear (471.294257ms)
+  AssertionError [ERR_ASSERTION]: Expected values to be strictly equal:
+  
+  32844 !== 0
+  
+      at TestContext.<anonymous> (/workspace/scratch/7bc79ff24b67/evidence/geometry-camera.cjs:67:11)
+      at Test.runInAsyncScope (node:internal/test_runner/test:882:14)
+      at Test.run (node:internal/test_runner/test:1432:25)
+      at Test.processPendingSubtests (node:internal/test_runner/test:1004:18)
+      at Test.postRun (node:internal/test_runner/test:1572:19)
+      at Test.run (node:internal/test_runner/test:1497:12)
+      at process.processTicksAndRejections (node:internal/process/task_queues:104:5)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:1004:7) {
+    generatedMessage: true,
+    code: 'ERR_ASSERTION',
+    actual: 32844,
+    expected: 0,
+    operator: 'strictEqual',
+    diff: 'simple'
+  }
+
+test at evidence/geometry-camera.cjs:76:1
+✖ room transition explicitly clears title-specific camera bounds (0.939137ms)
+  AssertionError [ERR_ASSERTION]: The input did not match the regular expression /houseCameraBlockers = \[\]/. Input:
+  
+  'function clearWorld() {\n' +
+    '  if (world) scene.remove(world);\n' +
+    '  world = new THREE.Group(); scene.add(world);\n' +
+    '  colliders = []; interactables = []; dynamics = [];\n' +
+    '  projectiles.forEach(p => scene.remove(p.mesh)); projectiles.length = 0;\n' +
+    '  if (player.mesh) { scene.remove(player.mesh); player.mesh = null; }\n' +
+    '  if (player.vehicleChair) { scene.remove(player.vehicleChair); player.vehicleChair = null; }\n' +
+    '  annie = null; camOverride = null; L = {};\n' +
+    '  HUD.clearMeters(); HUD.timer(false); HUD.prompt(null); HUD.hideDialogue(); HUD.pain(0);\n' +
+    '  scene.fog = null;\n' +
+    '}\n'
+  
+      at TestContext.<anonymous> (/workspace/scratch/7bc79ff24b67/evidence/geometry-camera.cjs:78:9)
+      at Test.runInAsyncScope (node:internal/test_runner/test:882:14)
+      at Test.run (node:internal/test_runner/test:1432:25)
+      at Test.processPendingSubtests (node:internal/test_runner/test:1004:18)
+      at Test.postRun (node:internal/test_runner/test:1572:19)
+      at Test.run (node:internal/test_runner/test:1497:12)
+      at process.processTicksAndRejections (node:internal/process/task_queues:104:5)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:1004:7) {
+    generatedMessage: true,
+    code: 'ERR_ASSERTION',
+    actual: 'function clearWorld() {\n  if (world) scene.remove(world);\n  world = new THREE.Group(); scene.add(world);\n  colliders = []; interactables = []; dynamics = [];\n  projectiles.forEach(p => scene.remove(p.mesh)); projectiles.length = 0;\n  if (player.mesh) { scene.remove(player.mesh); player.mesh = null; }\n  if (player.vehicleChair) { scene.remove(player.vehicleChair); player.vehicleChair = null; }\n  annie = null; camOverride = null; L = {};\n  HUD.clearMeters(); HUD.timer(false); HUD.prompt(null); HUD.hideDialogue(); HUD.pain(0);\n  scene.fog = null;\n...',
+    expected: /houseCameraBlockers = \[\]/,
+    operator: 'match',
+    diff: 'simple'
+  }

@@ -187,6 +187,8 @@ let colliders = [];         // {minX,maxX,minZ,maxZ}
 let interactables = [];     // {x,z,r,label,action,when}
 let dynamics = [];          // {update(dt,t)}
 let snowPts = null;
+// Existing house structure only; never participates in gameplay collision.
+let houseCameraBlockers = [];
 
 const MAT = {
   wallIn: new THREE.MeshStandardMaterial({ color: 0x8a6f4d, roughness: 0.95 }),
@@ -262,20 +264,26 @@ function buildHouse(parent, opt) {
   const H = opt.underworld ? 4.6 : 3;
   // floor + ceiling
   const fl = box(parent, 0, -0.05, 1, 26, 0.1, 18, opt.underworld ? MAT.black : MAT.floor, { noShadow: true }); fl.castShadow = false;
-  box(parent, 0, H + 0.05, 1, 26, 0.1, 18, MAT.dark, { noShadow: true });
+  const cameraBlock = mesh => {
+    // The house group and these boxes are static. Pad for the 0.1 m camera near plane.
+    houseCameraBlockers.push(new THREE.Box3().setFromObject(mesh).expandByScalar(0.18));
+    return mesh;
+  };
+  const houseWall = (...args) => cameraBlock(wallSeg(...args));
+  cameraBlock(box(parent, 0, H + 0.05, 1, 26, 0.1, 18, MAT.dark, { noShadow: true }));
   // perimeter walls (front wall has door gap at x[-0.8,0.8] and window gaps)
-  wallSeg(parent, -6.75, -8, 12.5, 0.3, H, wallMat); wallSeg(parent, 8.25, -8, 7.5, 0.3, H, wallMat);           // back
-  wallSeg(parent, -13, 1, 0.3, 18, H, wallMat);                                                                    // west (spare room window built below)
-  wallSeg(parent, 13, 1, 0.3, 18, H, wallMat);                                                                     // east
-  wallSeg(parent, -6.9, 10, 12.2, 0.3, H, wallMat); wallSeg(parent, 7.1, 10, 11.8, 0.3, H, wallMat);               // front segments
-  box(parent, 0, H - 0.35, 10, 1.9, 0.7, 0.3, wallMat);                                                            // lintel over front door
+  houseWall(parent, -6.75, -8, 12.5, 0.3, H, wallMat); houseWall(parent, 8.25, -8, 7.5, 0.3, H, wallMat);           // back
+  houseWall(parent, -13, 1, 0.3, 18, H, wallMat);                                                                    // west (spare room window built below)
+  houseWall(parent, 13, 1, 0.3, 18, H, wallMat);                                                                     // east
+  houseWall(parent, -6.9, 10, 12.2, 0.3, H, wallMat); houseWall(parent, 7.1, 10, 11.8, 0.3, H, wallMat);               // front segments
+  cameraBlock(box(parent, 0, H - 0.35, 10, 1.9, 0.7, 0.3, wallMat));                                                            // lintel over front door
   // interior partitions
-  wallSeg(parent, -5, -2.5, 0.3, 5, H, wallMat2); wallSeg(parent, -5, 5.5, 0.3, 5, H, wallMat2);                    // spare room east wall, door gap z[-0.5? no: gap at hallway]
-  wallSeg(parent, -8.5, 4, 7, 0.3, H, wallMat2);                                                                   // spare room south (partial: leaves shrine open west)
-  wallSeg(parent, -1, -1, 8, 0.3, H, wallMat2); wallSeg(parent, 8.5, -1, 5, 0.3, H, wallMat2);                     // hall north wall w/ pantry gap
-  wallSeg(parent, 4, 4.5, 0.3, 7, H, wallMat2);                                                                    // shrine/kitchen divider, gap at hall z~1
-  wallSeg(parent, 7, -3.5, 0.3, 5, H, wallMat2);                                                                   // pantry west wall, gap at z[-1..]
-  wallSeg(parent, -3, -6, 4, 0.3, H, wallMat2);                                                                    // bath nook
+  houseWall(parent, -5, -2.5, 0.3, 5, H, wallMat2); houseWall(parent, -5, 5.5, 0.3, 5, H, wallMat2);                    // spare room east wall, door gap z[-0.5? no: gap at hallway]
+  houseWall(parent, -8.5, 4, 7, 0.3, H, wallMat2);                                                                   // spare room south (partial: leaves shrine open west)
+  houseWall(parent, -1, -1, 8, 0.3, H, wallMat2); houseWall(parent, 8.5, -1, 5, 0.3, H, wallMat2);                     // hall north wall w/ pantry gap
+  houseWall(parent, 4, 4.5, 0.3, 7, H, wallMat2);                                                                    // shrine/kitchen divider, gap at hall z~1
+  houseWall(parent, 7, -3.5, 0.3, 5, H, wallMat2);                                                                   // pantry west wall, gap at z[-1..]
+  houseWall(parent, -3, -6, 4, 0.3, H, wallMat2);                                                                    // bath nook
   // windows (glass panes in west + front walls, snow visible)
   const winMat = opt.night ? MAT.glass : MAT.glow;
   const w1 = box(parent, -12.95, 1.7, 0.5, 0.12, 1.3, 2.2, winMat, { noShadow: true }); w1.castShadow = false;
@@ -465,6 +473,28 @@ const player = {
 };
 // camera: smooth third-person follow + level-start push-in
 const camState = { intro: 0, from: new THREE.Vector3(), active: true };
+const houseCameraRay = new THREE.Ray();
+const houseCameraHit = new THREE.Vector3();
+function clampHouseCamera(origin, desired) {
+  // Preserve street/vehicle cameras, the existing yaw, and every physical wall.
+  if (!houseCameraBlockers.length || origin.x <= -13 || origin.x >= 13 || origin.z <= -8 || origin.z >= 10) return;
+  const ray = houseCameraRay;
+  ray.origin.copy(origin);
+  ray.direction.copy(desired).sub(origin);
+  const distance = ray.direction.length();
+  if (distance < 1e-6) return;
+  ray.direction.multiplyScalar(1 / distance);
+  let allowed = distance;
+  for (const bounds of houseCameraBlockers) {
+    // If an authored spawn overlaps the padding, don't treat the exit as an obstruction.
+    if (bounds.containsPoint(origin)) continue;
+    if (ray.intersectBox(bounds, houseCameraHit)) {
+      const hit = houseCameraHit.distanceTo(origin);
+      if (hit < allowed) allowed = hit;
+    }
+  }
+  if (allowed < distance) desired.copy(origin).addScaledVector(ray.direction, Math.max(0, allowed - 0.02));
+}
 function startPushIn(fromPos) { camState.intro = 2.6; camState.from.copy(fromPos); }
 function updateCamera(dt) {
   if (!player.mesh) return;
@@ -476,6 +506,8 @@ function updateCamera(dt) {
     target.z - Math.cos(camYaw) * -back * Math.cos(camPitch) * -1);
   // camera sits behind player relative to yaw: offset = -(forward)*back where forward=(sin(camYaw)*-1...)
   ideal.set(target.x + Math.sin(camYaw) * back * Math.cos(camPitch), target.y + h, target.z + Math.cos(camYaw) * back * Math.cos(camPitch));
+  const aim = target; aim.y += 0.1;
+  clampHouseCamera(aim, ideal);
   if (camState.intro > 0) {
     camState.intro -= dt;
     const t = clamp(1 - camState.intro / 2.6, 0, 1), e = t * t * (3 - 2 * t);
@@ -483,7 +515,9 @@ function updateCamera(dt) {
   } else {
     camera.position.lerp(ideal, 1 - Math.pow(0.0001, dt));
   }
-  camera.lookAt(target.x, target.y + 0.1, target.z);
+  // A smoothed or cinematic intermediate pose may cross a wall even if the ideal is clear.
+  clampHouseCamera(aim, camera.position);
+  camera.lookAt(aim);
 }
 
 // ---------------- Annie (patrolling NPC with vision cone) ----------------
@@ -589,7 +623,7 @@ const NARR = {
 function clearWorld() {
   if (world) scene.remove(world);
   world = new THREE.Group(); scene.add(world);
-  colliders = []; interactables = []; dynamics = [];
+  colliders = []; interactables = []; dynamics = []; houseCameraBlockers = [];
   projectiles.forEach(p => scene.remove(p.mesh)); projectiles.length = 0;
   if (player.mesh) { scene.remove(player.mesh); player.mesh = null; }
   if (player.vehicleChair) { scene.remove(player.vehicleChair); player.vehicleChair = null; }
@@ -829,6 +863,8 @@ const LEVELS = [null,
     const h = buildHouseRefs(world);
     L.house = h;
     player.spawn(HOUSE.typePos.x + 0.9, HOUSE.typePos.z, -Math.PI / 2, { speed: 3.1 });
+    // Start behind the writer rather than against the adjacent partition.
+    camYaw = Math.PI / 2; camPitch = 0.32;
     player.canCrawl = true;
     annie = new Annie(world, [
       { x: 0, z: 5.5, wait: 2.6 }, { x: 0, z: 0 }, { x: 9, z: 0 }, { x: 8, z: 4.5, wait: 2.2 },

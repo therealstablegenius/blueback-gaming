@@ -1,0 +1,18 @@
+Scripts "build/three.js" and "build/three.min.js" are deprecated with r150+, and will be removed with r160. Please use ES Modules or alternatives: https://threejs.org/docs/index.html#manual/en/introduction/Installation
+{"label":"ordinary","n":60480,"cross":0,"pad":0,"close":676,"min":0.2851186753025884,"max":15.873303663689368}
+{"label":"night","n":60480,"cross":0,"pad":0,"close":676,"min":0.2851186753025884,"max":15.873303663689368}
+{"label":"underworld","n":60480,"cross":0,"pad":0,"close":675,"min":0.2851186753025884,"max":15.873303663689368}
+✔ all geometry, materials, transforms, collision bounds and dynamics count preserved (90.986548ms)
+✔ ordinary: all sampled safe standing/crawling, pitch/yaw, follow and cinematic camera lines stay clear (570.065271ms)
+✔ night: all sampled safe standing/crawling, pitch/yaw, follow and cinematic camera lines stay clear (952.656092ms)
+✔ underworld: all sampled safe standing/crawling, pitch/yaw, follow and cinematic camera lines stay clear (522.548084ms)
+✔ outside house retains identical camera position and orientation (3.535152ms)
+✔ room transition explicitly clears title-specific camera bounds (0.823141ms)
+ℹ tests 6
+ℹ suites 0
+ℹ pass 6
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 2161.901145
