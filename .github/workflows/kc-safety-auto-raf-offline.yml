@@ -1,0 +1,59 @@
+name: KC safety Auto SIM RAF offline paired validation
+on:
+  pull_request:
+    branches: [main]
+    paths:
+      - 'deploy/check-kc-safety-auto-raf.mjs'
+      - '.github/workflows/kc-safety-auto-raf-offline.yml'
+permissions:
+  contents: read
+jobs:
+  paired-flow:
+    if: github.head_ref == 'reserve/kc-safety-auto-raf-validation-20261229-1015'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: ${{ github.event.pull_request.head.sha }}
+          persist-credentials: false
+          fetch-depth: 5
+      - name: Pin source and exact independent candidate blobs
+        run: |
+          test "$(git rev-parse HEAD~4)" = ae35d3e95b35d56969e3403bc2101511ec133dbc
+          test "$(git diff --name-only HEAD~4 HEAD | sort)" = "$(printf '%s\n' .github/workflows/kc-safety-auto-raf-offline.yml axiom0-casino/floor/public-safety-manager.js deploy/check-kc-safety-auto-raf.mjs test-public-safety-manager.mjs | sort)"
+          test "$(git rev-parse HEAD:axiom0-casino/floor/public-safety-manager.js)" = 203c9e3f772d47eedbb9f1f9cb9693a3e836d4b7
+          test "$(git rev-parse HEAD:test-public-safety-manager.mjs)" = e3ef83b3ddb30842f0e224433b7461d0d9da785a
+          test "$(git rev-parse HEAD~4:axiom0-casino/floor/public-safety-manager.js)" = 61da9c9e5bbba6de2f4594beb415a10afa823ee9
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '24'
+      - run: npm install --no-audit --no-fund
+      - run: npm ci && npx playwright install --with-deps chromium
+        working-directory: engine/axiom
+      - run: node --test test-public-safety-manager.mjs
+      - run: npm run build:casino
+      - run: node --check deploy/check-kc-safety-auto-raf.mjs
+      - name: Exact baseline and #549 paired actual RAF/browser
+        run: |
+          p=dist-casino/casino-floor/public-safety-manager.js
+          test -f "$p"
+          # The assembled source must be the exact unminified source; fail closed.
+          cmp "$p" axiom0-casino/floor/public-safety-manager.js
+          cp "$p" /tmp/kc-safety-candidate.js
+          git show HEAD~4:axiom0-casino/floor/public-safety-manager.js > "$p"
+          sha256sum "$p" /tmp/kc-safety-candidate.js
+          set +e
+          KC_SAFETY_VARIANT=baseline node deploy/check-kc-safety-auto-raf.mjs
+          before=$?
+          cp /tmp/kc-safety-candidate.js "$p"
+          KC_SAFETY_VARIANT=candidate node deploy/check-kc-safety-auto-raf.mjs
+          after=$?
+          set -e
+          test "$before" -eq 0 && test "$after" -eq 0
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: kc-safety-auto-raf-paired
+          path: kc-safety-auto-raf-evidence/
+          if-no-files-found: warn
