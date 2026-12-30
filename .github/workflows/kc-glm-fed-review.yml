@@ -1,0 +1,26 @@
+name: KC GLM FED qualification (reserve only)
+on:
+  pull_request:
+    branches: [main]
+    paths:
+      - 'experiments/mobility/kc-glm-fed-qualification*.mjs'
+      - 'docs/mobility/kc-glm-fed-2026-12-29.md'
+      - '.github/workflows/kc-glm-fed-review.yml'
+permissions:
+  contents: read
+jobs:
+  qualify:
+    if: github.head_ref == 'reserve/kc-glm-fed-review-20261229'
+    runs-on: ubuntu-latest
+    timeout-minutes: 4
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+          ref: ${{ github.event.pull_request.head.sha }}
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '24'
+      - run: node --check experiments/mobility/kc-glm-fed-qualification.mjs
+      - run: node --test experiments/mobility/kc-glm-fed-qualification.test.mjs
+      - run: TZ=America/Chicago node --test experiments/mobility/kc-glm-fed-qualification.test.mjs
