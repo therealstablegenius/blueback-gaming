@@ -24,12 +24,15 @@ function build(){
  for(let x=-3;x<=3;x+=2)box(scene,1.5,.05,.03,x,2.93,2.61,metal);
  for(const id of peers){
   const p=C.position(id,0),d=C.position(id,C.distance),x=p.x;
-  const r=model({model:'server'});r.position.set(x,0,.70);scene.add(r);rack[id]=r;
+  // Seat the original rack behind the full slider (including its three metal caps).
+  // Keep the label and status lamps in the same rack-relative positions.
+  const rackZ=.75;
+  const r=model({model:'server'});r.position.set(x,0,rackZ);scene.add(r);rack[id]=r;
   // Replace the model's decorative seven LEDs with actual per-block status lamps.
   r.children.forEach(o=>{if(o.geometry?.parameters?.width===.15&&o.geometry?.parameters?.height===.07)o.visible=false});
-  plate(scene,.75,.27,x,2.25,.25,'REPLICA '+id);
+  plate(scene,.75,.27,x,2.25,rackZ-.45,'REPLICA '+id);
   slots[id]=[];
-  for(let i=0;i<4;i++){const led=box(scene,.16,.09,.035,x-.36,.38+i*.29,.225,mat(0x556770,.4,.16));slots[id].push(led)}
+  for(let i=0;i<4;i++){const led=box(scene,.16,.09,.035,x-.36,.38+i*.29,rackZ-.475,mat(0x556770,.4,.16));slots[id].push(led)}
   // Existing guides and reader plate, now supported at all three stations.
   scene.add(buildRailAssembly(id,{dark,rail,metal,accent}).group);
   const item=new THREE.Group();item.position.set(p.x,p.y,p.z);
