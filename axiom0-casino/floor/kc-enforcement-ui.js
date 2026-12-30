@@ -188,6 +188,7 @@ export class EnforcementUI {
         left.append(el('strong', null, t.id), document.createTextNode(` — ${t.violation} · ${t.department}`));
         left.append(el('br'), document.createTextNode(`Court due ${t.courtDueAt ? courtWhen(t.courtDueAt) : '—'} · ${t.points} pts${t.fleeEscalated ? ' · flee-escalated' : ''}`));
         if (t.support) left.append(el('br'), document.createTextNode(`${t.support.callsign} · ${t.support.tier} · ${t.support.netChannel}`));
+        if (t.bodycam) left.append(el('br'), document.createTextNode(`Bodycam ${t.bodycam.footageRef || 'footage'} · ${t.bodycam.officerName || 'officer'} — filed to the Chief's review queue`));
         const right = el('div', 'actions');
         const mk = (act, label) => { const b = el('button', null, label); b.type = 'button'; b.dataset.act = act; b.dataset.id = t.id; return b; };
         right.append(el('span', null, `${t.fine} cr`), mk('pay', 'Pay Now'), mk('guilty', 'Plead Guilty (−20%)'), mk('contest', 'Contest in Court'));

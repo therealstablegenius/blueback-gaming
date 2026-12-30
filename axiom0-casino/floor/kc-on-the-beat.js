@@ -57,8 +57,8 @@ const MEMORY_KEY = 'on_the_beat_npc_memory_v1';
 const SHIFT_PAY = { base: 150, warning: 25, citation: 40, zeroFlee: 30, ledgerCap: 25 };
 
 export function loadCareer() {
-  try { const p = JSON.parse(localStorage.getItem(CAREER_KEY)); if (p && typeof p.xp === 'number') return { specializationId: 'traffic', shiftsCompleted: 0, calloutsAnswered: 0, activeJurisdictionId: 'kansas_city', ...p }; } catch { /* fresh */ }
-  return { xp: 0, shiftsCompleted: 0, calloutsAnswered: 0, specializationId: 'traffic', activeJurisdictionId: 'kansas_city', unlockedJurisdictions: ['kansas_city'], promotionLog: [] };
+  try { const p = JSON.parse(localStorage.getItem(CAREER_KEY)); if (p && typeof p.xp === 'number') return { specializationId: 'traffic', shiftsCompleted: 0, calloutsAnswered: 0, activeJurisdictionId: 'kansas_city', xpBySource: {}, ...p }; } catch { /* fresh */ }
+  return { xp: 0, shiftsCompleted: 0, calloutsAnswered: 0, specializationId: 'traffic', activeJurisdictionId: 'kansas_city', unlockedJurisdictions: ['kansas_city'], promotionLog: [], xpBySource: {} };
 }
 export function saveCareer(r) { try { localStorage.setItem(CAREER_KEY, JSON.stringify(r)); } catch { /* in-memory */ } return r; }
 export function rankForXp(xp = 0) {
@@ -69,6 +69,8 @@ export function rankForXp(xp = 0) {
 function awardXp(rec, eventType) {
   const gain = XP_AWARDS[eventType] || 0; if (!gain) return { gain: 0, promoted: null };
   const before = rankForXp(rec.xp); rec.xp += gain;
+  rec.xpBySource = rec.xpBySource || {};
+  rec.xpBySource[eventType] = (rec.xpBySource[eventType] || 0) + gain;
   const unlocked = new Set(rec.unlockedJurisdictions || ['kansas_city']);
   for (const r of CAREER_RANKS) if (rec.xp >= r.minXp) for (const j of r.unlocks) unlocked.add(j);
   rec.unlockedJurisdictions = [...unlocked];
@@ -109,6 +111,13 @@ const MPH = 2.237;
 export function createOnTheBeat(host) {
   const career = loadCareer();
   let shift = null;           // active shift state
+  // Bodycam (connection pass, 2026-12-29): the premium bodycam rides the
+  // shift when its script is on the page. Every use is guarded - the shift
+  // runs exactly as before if the module is absent. Access is immediate:
+  // the camera starts with the shift, no separate step.
+  let cam = null;
+  try { cam = window.BBBodycam ? window.BBBodycam.createBodycam({}) : null; } catch { cam = null; }
+  let lastFootage = null;
   let panel = null, els = {};
   let lastTickError = null;
 
@@ -116,6 +125,11 @@ export function createOnTheBeat(host) {
   const recordEncounter = (citizen, outcome) => {
     const m = loadMemory(); const e = m[citizen.id] || { encounters: 0, warnings: 0, tickets: 0 };
     e.encounters++; if (outcome === 'WARNING') e.warnings++; if (outcome === 'TICKET') e.tickets++; e.lastAt = Date.now();
+    m[citizen.id] = e; saveMemory(m); return e;
+  };
+  const recordCallout = (citizen, info) => {
+    const m = loadMemory(); const e = m[citizen.id] || { encounters: 0, warnings: 0, tickets: 0 };
+    e.lastCallout = { bonus: info.bonus, inJurisdiction: !!info.inJurisdiction, at: Date.now() };
     m[citizen.id] = e; saveMemory(m); return e;
   };
   const openerFor = (citizen) => { const e = memOf(citizen.id); return e.tickets > 0 ? citizen.lines.rememberTicket : e.encounters > 0 ? citizen.lines.rememberWarning : citizen.lines.firstMeet; };
@@ -151,6 +165,7 @@ export function createOnTheBeat(host) {
       const b = e.target.closest('[data-otb]'); if (!b || b.disabled) return;
       const act = b.dataset.otb;
       if (act === 'close') { panel.hidden = true; }
+      else if (act === 'view') { panelView = b.dataset.v; render(); }
       else if (act === 'juris') selectJurisdiction(b.dataset.j);
       else if (act === 'spec') setSpec(b.dataset.s);
       else if (act === 'start') startShift();
@@ -185,6 +200,9 @@ export function createOnTheBeat(host) {
     shift = { jurisdictionId: jid, startedAt: Date.now(), stops: 0, warnings: 0, citations: 0, zeroFlee: 0,
       calloutsCompleted: 0, calloutBonus: 0, xpEarned: 0, hot: null, hotT: 0, state: 'PATROL',
       callout: null, calloutT: 20 + Math.random() * 20, spawnT: 6, holdT: 0, officer, roster, settled: false };
+    shift.id = 'SHF-' + shift.startedAt;
+    lastFootage = null;
+    try { const port = window.BBMemberIdentity && window.BBMemberIdentity.portraitFor ? window.BBMemberIdentity.portraitFor('officer') : null; if (cam) cam.startShift({ shiftId: shift.id, officerId: port ? port.memberId : null, officerName: officer?.name || 'Officer', jurisdictionId: jid }); } catch { /* bodycam never gates a shift */ }
     host.beginUnit(roster);
     if (jid !== 'corridor_hp') host.goToJurisdiction(jid);
     host.say(`ON THE BEAT — shift started. ${officer?.name || 'Officer'} · ${roster.department} · unit ${roster.vehicleId}. Chief Howard Rice holds the desk — every stop, complaint and review files to him. Play credits only.`);
@@ -198,7 +216,7 @@ export function createOnTheBeat(host) {
     const rank = rankForXp(career.xp);
     const enforcementPay = shift.warnings * SHIFT_PAY.warning + shift.citations * SHIFT_PAY.citation + shift.zeroFlee * SHIFT_PAY.zeroFlee;
     const total = SHIFT_PAY.base + rank.shiftPayBonus + enforcementPay + Math.round(shift.calloutBonus);
-    const summary = { id: `SHF-${Date.now()}`, jurisdictionId: shift.jurisdictionId, rankTitle: rank.title,
+    const summary = { id: shift.id || `SHF-${Date.now()}`, jurisdictionId: shift.jurisdictionId, rankTitle: rank.title,
       durationMs: Date.now() - shift.startedAt, stops: shift.stops, warnings: shift.warnings, citations: shift.citations,
       calloutsCompleted: shift.calloutsCompleted, xpEarned: shift.xpEarned,
       breakdown: { basePay: SHIFT_PAY.base, rankBonus: rank.shiftPayBonus, enforcementPay, calloutPay: Math.round(shift.calloutBonus) },
@@ -208,6 +226,18 @@ export function createOnTheBeat(host) {
     const ledger = loadLedger(); ledger.unshift(summary); try { localStorage.setItem(LEDGER_KEY, JSON.stringify(ledger.slice(0, SHIFT_PAY.ledgerCap))); } catch { /* in-memory */ }
     host.endUnit();
     host.say(`ON THE BEAT — Shift Report ${summary.id}: ${shift.stops} stops · ${shift.citations} citations · ${shift.warnings} warnings · +${total} play credits (base ${SHIFT_PAY.base} · rank +${rank.shiftPayBonus} · stops +${enforcementPay} · calls +${Math.round(shift.calloutBonus)}). Filed to Chief Howard Rice.`);
+    if (cam) {
+      const sumRef = summary;
+      cam.endShift().then((footage) => {
+        lastFootage = footage || null;
+        try {
+          const withCam = cam.attachToShiftReport ? cam.attachToShiftReport({ ...sumRef }, footage) : { ...sumRef, bodycam: footage };
+          const led = loadLedger(); const ix = led.findIndex((s) => s.id === sumRef.id);
+          if (ix >= 0) { led[ix] = withCam; try { localStorage.setItem(LEDGER_KEY, JSON.stringify(led.slice(0, SHIFT_PAY.ledgerCap))); } catch { /* in-memory */ } }
+        } catch { /* footage is garnish */ }
+        render();
+      }).catch(() => { /* bodycam never gates a shift */ });
+    }
     shift = null; render();
   }
 
@@ -226,6 +256,7 @@ export function createOnTheBeat(host) {
     const d = Math.hypot(c.x - P.x, c.z - P.z);
     if (d > 60) { host.say(`Too far for the lightbar — close to within 60 m (you are ${Math.round(d)} m out).`); return; }
     shift.hot.state = 'YIELDING'; shift.state = 'SHOULDER_INTERCEPT'; shift.holdT = 0;
+    try { if (cam) cam.markEvent('stop', { citizen: shift.hot.citizen.name }); } catch { /* garnish */ }
     host.say(`Lightbar on. ${shift.hot.citizen.name} is yielding — pull in behind and hold position. No contact: touching their car cancels the stop.`);
     render();
   }
@@ -250,10 +281,12 @@ export function createOnTheBeat(host) {
       const specMult = spec.calloutRoadClasses.includes(roadClass) ? spec.bonusMultiplier : 1;
       const bonus = Math.round(shift.callout.beat.baseShiftBonus * (inJ ? 1 : 0.65) * specMult);
       shift.calloutBonus += bonus; shift.calloutsCompleted++; career.calloutsAnswered = (career.calloutsAnswered || 0) + 1;
+      recordCallout(citizen, { bonus, inJurisdiction: inJ });
       const cx = awardXp(career, inJ ? 'calloutInJurisdiction' : 'calloutCrossJurisdiction'); shift.xpEarned += cx.gain;
       bonusNote = ` Dispatch callout cleared: +${bonus} cr shift bonus (${inJ ? 'in jurisdiction' : 'cross-jurisdiction 0.65×'}${specMult > 1 ? ` · ${spec.label} ×${specMult}` : ''}).`;
       shift.callout = null;
     }
+    try { if (cam) { cam.markEvent(isWarning ? 'warning' : 'citation', { citizen: citizen.name, violation: citation.violation }); cam.markEvent('deescalation', { citizen: citizen.name }); } } catch { /* garnish */ }
     const after = recordEncounter(citizen, citation.type);
     saveCareer(career);
     const promoted = xp.promoted || zf.promoted;
@@ -275,6 +308,7 @@ export function createOnTheBeat(host) {
   function acceptCallout() {
     if (!shift?.callout) return;
     shift.callout.accepted = true;
+    try { if (cam) cam.markEvent('callout', { citizen: shift.callout.citizen.name }); } catch { /* garnish */ }
     host.say(`Callout accepted. Watch for ${shift.callout.citizen.name} — ${shift.callout.citizen.vehicleLabel}, ${shift.callout.beat.districtHint}.`);
     render();
   }
@@ -321,8 +355,109 @@ export function createOnTheBeat(host) {
     if (Math.floor(performance.now() / 500) !== tickInner._r) { tickInner._r = Math.floor(performance.now() / 500); if (!panel.hidden) render(); }
   }
 
-  /* -------- panel rendering -------- */
-  function openPanel(section) { ensurePanel(); panel.hidden = false; render(section); }
+  /* -------- panel rendering: THREE DISTINCT VIEWS (Howard's panels fix,
+   * connection pass 2026-12-29) — the three MEMBERS entries no longer share
+   * one room: 'shift' is the game door, 'career' is the ladder itself,
+   * 'dispatch' is the live callout board. openPanel(view) picks the view;
+   * render() refreshes keep the current one. Each view reads only its own
+   * system: career view <- career record (xpBySource is tallied additively
+   * in awardXp), dispatch view <- dispatch beats + citizen memory +
+   * the shift ledger. No forked math, no new storage keys. -------- */
+  let panelView = 'shift';
+  function openPanel(section) { ensurePanel(); if (section === 'shift' || section === 'career' || section === 'dispatch') panelView = section; panel.hidden = false; render(); }
+  function viewTabs() {
+    const t = (v, label, badge) => `<button data-otb="view" data-v="${v}" ${panelView === v ? 'class="primary"' : ''}>${label} <span class="badge">${badge}</span></button>`;
+    return `<div>${t('shift', 'Shift', 'VIP')} ${t('career', 'Career Ladder', 'VIP')} ${t('dispatch', 'Dispatch', 'SEASON PASS')}</div>`;
+  }
+  function calloutCard() {
+    const co = shift?.callout; if (!co) return '';
+    const left = Math.max(0, Math.round((co.expiresAt - Date.now()) / 1000));
+    return `<div class="card"><strong>DISPATCH · ${co.netChannel} · ${co.callsign}</strong> <span class="badge">SEASON PASS</span><br>${co.beat.headline} — ${co.beat.districtHint}.<br>
+    <span class="sub">Citizen: ${co.citizen.name} · ${co.citizen.archetype} · ${co.citizen.vehicleLabel} · mood ${moodFor(co.citizen)} · ${memOf(co.citizen.id).encounters} prior encounters</span><br>
+    <span class="quote">“${openerFor(co.citizen)}”</span><br>
+    ${co.accepted ? `<span class="ok">Accepted — the next hot unit is your callout citizen.</span>` : `<button class="primary" data-otb="accept">Accept (${left}s)</button> <button data-otb="decline">Decline</button>`}</div>`;
+  }
+  function careerView(rank, pct) {
+    const src = career.xpBySource || {};
+    const SRC_LABEL = { warningIssued: 'Warnings issued', cleanCitation: 'Clean citations', zeroFleeDeescalation: 'Zero-flee de-escalations', calloutInJurisdiction: 'Callouts — in jurisdiction', calloutCrossJurisdiction: 'Callouts — cross-jurisdiction', courtUpheld: 'Court upheld' };
+    let h = `<h3>Career Ladder <span class="badge">VIP</span></h3>
+    <div class="card"><strong>${rank.title}</strong> · ${career.xp} XP · +${rank.shiftPayBonus} cr rank pay per shift · ${career.shiftsCompleted || 0} shifts · ${career.calloutsAnswered || 0} callouts answered
+    <div class="bar"><i style="width:${pct}%"></i></div>
+    <span class="sub">${rank.nextRankTitle ? `${rank.xpToNext} XP to ${rank.nextRankTitle} — unlocks ${CAREER_RANKS[rank.level + 1].unlocks.map((j) => JURIS_LABEL[j]).join(', ')}` : 'Top rank on the ladder — every jurisdiction is open to your shifts.'}</span></div>
+    <h3>XP by source</h3>`;
+    const rows = Object.keys(SRC_LABEL).filter((k) => src[k] > 0);
+    if (!rows.length) h += `<p class="sub">No XP on the books yet — work a shift: warnings, clean citations, zero-flee stops and callouts all pay XP here.</p>`;
+    for (const k of rows) h += `<div class="row"><span>${SRC_LABEL[k]} <span class="sub">(${XP_AWARDS[k]} XP each)</span></span><strong>${src[k]} XP</strong></div>`;
+    h += `<h3>Jurisdiction unlocks</h3>`;
+    for (const j of Object.keys(JURIS_LABEL)) {
+      const un = (career.unlockedJurisdictions || []).includes(j);
+      const opensAt = CAREER_RANKS.find((r) => r.unlocks.includes(j));
+      h += `<div class="row"><span>${un ? '' : '🔒 '}${JURIS_LABEL[j]}</span><span class="sub">${un ? (j === career.activeJurisdictionId ? 'active' : 'open') : `opens at ${opensAt ? opensAt.title : '—'}`}</span></div>`;
+    }
+    h += `<h3>Specialization</h3><div>`;
+    for (const t of Object.values(SPECIALIZATION_TRACKS)) h += `<button data-otb="spec" data-s="${t.id}" ${rank.level < t.minRankLevel ? 'disabled' : ''}>${t.label} ×${t.bonusMultiplier}${career.specializationId === t.id ? ' ●' : ''}</button>`;
+    h += `</div><p class="sub">Your track multiplies callout bonuses on its road classes. The ladder gates ON THE BEAT shifts only — the map itself is never locked.</p>`;
+    if ((career.promotionLog || []).length) {
+      h += `<h3>Promotions</h3>`;
+      for (const p of career.promotionLog.slice(-3).reverse()) h += `<div class="row"><span>${p.title}</span><span class="sub">${new Date(p.at).toLocaleDateString('en-US', { month: 'short', day: 'numeric' })} · at ${p.xp} XP</span></div>`;
+    }
+    return h;
+  }
+  function dispatchView() {
+    const last = loadLedger()[0];
+    let h = `<h3>Dispatch Callouts <span class="badge">SEASON PASS</span></h3>`;
+    if (shift?.callout) h += calloutCard();
+    else if (shift) h += `<p class="sub">You are on shift and the net is quiet — callouts arrive as the city calls them in. Keep patrolling.</p>`;
+    else h += `<p class="sub">Callouts ride the net while you are on shift. Start a shift from the Shift door and dispatch will put you on the call — named citizens, a response window, and the in-jurisdiction bonus.</p>`;
+    h += `<h3>Citizens on file</h3>`;
+    const filed = BEATS.map((b) => ({ citizen: b.citizen, beat: b, mem: memOf(b.citizen.id) })).filter((x) => x.mem.lastCallout || x.mem.encounters > 0);
+    if (!filed.length) h += `<p class="sub">No encounters yet. The citizens on these beats are semi-souls — statistical residents who wake on talk; the board remembers every stop.</p>`;
+    for (const x of filed) {
+      const m = x.mem;
+      h += `<div class="card"><strong>${x.citizen.name}</strong> · ${x.citizen.archetype} · ${JURIS_LABEL[x.beat.jurisdictionId]}<br>
+      <span class="sub">${m.encounters} encounter${m.encounters === 1 ? '' : 's'} · ${m.warnings} warning${m.warnings === 1 ? '' : 's'} · ${m.tickets} ticket${m.tickets === 1 ? '' : 's'}${m.lastCallout ? ` · last callout +${m.lastCallout.bonus} cr (${m.lastCallout.inJurisdiction ? 'in jurisdiction' : 'cross-jurisdiction'})` : ''}</span></div>`;
+    }
+    if (last) h += `<p class="sub">Last shift's calls: ${last.calloutsCompleted} completed · +${last.breakdown.calloutPay} cr in callout bonuses.</p>`;
+    return h;
+  }
+  function shiftView(rank, last) {
+    let h = '';
+    if (!shift) {
+      h += `<h3>Jurisdiction</h3><div>`;
+      for (const j of Object.keys(JURIS_LABEL)) {
+        const un = (career.unlockedJurisdictions || []).includes(j);
+        h += `<button data-otb="juris" data-j="${j}" ${un ? '' : 'disabled'}>${un ? '' : '🔒 '}${JURIS_LABEL[j]}${j === career.activeJurisdictionId ? ' ●' : ''}</button>`;
+      }
+      h += `</div><p style="margin-top:10px"><button class="primary" data-otb="start">Start Shift — ${JURIS_LABEL[career.activeJurisdictionId]}</button></p>
+      <p class="sub">Free patrol in your roster unit. Violators are living traffic running 9+ over; lightbar (L) starts the stop, the driver yields, hold behind them to write it up with the house engine's own fine math. Shift pay: 150 base + rank bonus + 25/warning + 40/citation + 30/zero-flee stop. Non-kinetic: no ramming, no PIT, no weapons — contact cancels the stop. Rank, XP and your specialization live on the Career Ladder door; live calls ride the Dispatch door.</p>`;
+      if (last) { h += `<div class="card"><strong>Last Shift ${last.id}</strong> · ${JURIS_LABEL[last.jurisdictionId]} · +${last.totalCredits} cr<br><span class="sub">Base ${last.breakdown.basePay} · Rank +${last.breakdown.rankBonus} · Stops +${last.breakdown.enforcementPay} · Calls +${last.breakdown.calloutPay} · ${last.stops} stops · filed to ${last.filedTo}</span></div>`;
+        if (last.bodycam) {
+          h += `<div class="card"><strong>Bodycam</strong> · ${last.bodycam.footageRef || 'footage filed'}<br><span class="sub">Filed to the Chief's review queue (Chief Howard Rice) — the footage rides this shift report.</span>`;
+          if (lastFootage && window.BBExchange) h += window.BBExchange.buildSendFormHTML({ gameId: 'on-the-beat', kind: 'bodycam' });
+          h += `</div>`;
+        }
+      }
+    } else {
+      const s = shift;
+      h += `<h3>On Shift — ${JURIS_LABEL[s.jurisdictionId]} · ${s.roster.department}</h3>
+      <p class="sub">${s.officer?.name || 'Officer'} · unit ${s.roster.vehicleId} · State: <strong>${s.state.replaceAll('_', ' ')}</strong><br>
+      Stops ${s.stops} · Citations ${s.citations} · Warnings ${s.warnings} · Callouts ${s.calloutsCompleted} · XP this shift ${s.xpEarned}</p>`;
+      try {
+        const rec = cam && cam.recIndicator ? cam.recIndicator() : null;
+        const port = window.BBMemberIdentity && window.BBMemberIdentity.portraitFor ? window.BBMemberIdentity.portraitFor('officer') : null;
+        if (rec && rec.visible) h += `<p class="sub"><span class="hot">${rec.label}</span> — bodycam rolling; the footage files to the Chief's review queue at end of shift.</p>`;
+        if (port && port.hasPhoto) h += `<p class="sub"><img src="${port.photoDataUrl}" alt="Officer portrait" style="width:44px;height:44px;object-fit:cover;border-radius:50%;border:2px solid #c9a227;vertical-align:middle"> ${port.displayName || 'Member officer'} — on duty, on camera.</p>`;
+      } catch { /* bodycam garnish */ }
+      h += calloutCard();
+      if (s.hot) {
+        const c = s.hot.car; const P = host.player(); const d = Math.round(Math.hypot(c.x - P.x, c.z - P.z));
+        h += `<div class="card"><span class="hot">HOT UNIT</span> — ${s.hot.citizen.name}, ${s.hot.citizen.vehicleLabel} · ${Math.round(s.hot.over)} mph over · ${d} m ${s.hot.state === 'YIELDING' ? '· YIELDING — pull in behind and hold' : ''}</div>
+        ${s.state === 'LIGHTBAR_LOCK' ? '<button class="primary" data-otb="lightbar">LIGHTBAR (L)</button>' : ''}`;
+      } else h += `<p class="sub">Patrolling — traffic is live; a violator will show hot shortly. Dispatch callouts arrive on the net as they come in.</p>`;
+      h += `<p><button class="danger" data-otb="end">End Shift — file report to the Chief</button></p>`;
+    }
+    return h;
+  }
   function render() {
     if (!panel) return;
     const rank = rankForXp(career.xp);
@@ -332,39 +467,15 @@ export function createOnTheBeat(host) {
     <h2>ON THE BEAT <span class="badge">VIP</span></h2>
     <p class="sub">Patrol the Living City · ${rank.title} · ${career.xp} XP · +${rank.shiftPayBonus} cr rank pay · Shifts: ${career.shiftsCompleted || 0}<br>
     Chief of Police, all jurisdictions: Howard Rice — every call, complaint and review files to the Chief's desk. Beta: open to all players, memberships not on sale. Play credits only.</p>
-    <div class="bar"><i style="width:${pct}%"></i></div>
-    <p class="sub">${rank.nextRankTitle ? `${rank.xpToNext} XP to ${rank.nextRankTitle} (unlocks ${CAREER_RANKS[rank.level + 1].unlocks.map((j) => JURIS_LABEL[j]).join(', ')})` : 'Top rank on the ladder.'}</p>`;
-    if (!shift) {
-      h += `<h3>Jurisdiction — Career Ladder <span class="badge">VIP</span></h3><div>`;
-      for (const j of Object.keys(JURIS_LABEL)) {
-        const un = (career.unlockedJurisdictions || []).includes(j);
-        h += `<button data-otb="juris" data-j="${j}" ${un ? '' : 'disabled'}>${un ? '' : '🔒 '}${JURIS_LABEL[j]}${j === career.activeJurisdictionId ? ' ●' : ''}</button>`;
-      }
-      h += `</div><h3>Specialization</h3><div>`;
-      for (const t of Object.values(SPECIALIZATION_TRACKS)) h += `<button data-otb="spec" data-s="${t.id}" ${rank.level < t.minRankLevel ? 'disabled' : ''}>${t.label}${career.specializationId === t.id ? ' ●' : ''}</button>`;
-      h += `</div><p style="margin-top:10px"><button class="primary" data-otb="start">Start Shift — ${JURIS_LABEL[career.activeJurisdictionId]}</button></p>
-      <p class="sub">Free patrol in your roster unit. Violators are living traffic running 9+ over; lightbar (L) starts the stop, the driver yields, hold behind them to write it up with the house engine's own fine math. Shift pay: 150 base + rank bonus + 25/warning + 40/citation + 30/zero-flee stop. Non-kinetic: no ramming, no PIT, no weapons — contact cancels the stop.</p>`;
-      if (last) h += `<div class="card"><strong>Last Shift ${last.id}</strong> · ${JURIS_LABEL[last.jurisdictionId]} · +${last.totalCredits} cr<br><span class="sub">Base ${last.breakdown.basePay} · Rank +${last.breakdown.rankBonus} · Stops +${last.breakdown.enforcementPay} · Calls +${last.breakdown.calloutPay} · ${last.stops} stops · filed to ${last.filedTo}</span></div>`;
-    } else {
-      const s = shift;
-      h += `<h3>On Shift — ${JURIS_LABEL[s.jurisdictionId]} · ${s.roster.department}</h3>
-      <p class="sub">${s.officer?.name || 'Officer'} · unit ${s.roster.vehicleId} · State: <strong>${s.state.replaceAll('_', ' ')}</strong><br>
-      Stops ${s.stops} · Citations ${s.citations} · Warnings ${s.warnings} · Callouts ${s.calloutsCompleted} · XP this shift ${s.xpEarned}</p>`;
-      if (s.callout) {
-        const left = Math.max(0, Math.round((s.callout.expiresAt - Date.now()) / 1000));
-        h += `<div class="card"><strong>DISPATCH · ${s.callout.netChannel} · ${s.callout.callsign}</strong> <span class="badge">SEASON PASS</span><br>${s.callout.beat.headline} — ${s.callout.beat.districtHint}.<br>
-        <span class="sub">Citizen: ${s.callout.citizen.name} · ${s.callout.citizen.archetype} · ${s.callout.citizen.vehicleLabel} · mood ${moodFor(s.callout.citizen)} · ${memOf(s.callout.citizen.id).encounters} prior encounters</span><br>
-        <span class="quote">“${openerFor(s.callout.citizen)}”</span><br>
-        ${s.callout.accepted ? `<span class="ok">Accepted — the next hot unit is your callout citizen.</span>` : `<button class="primary" data-otb="accept">Accept (${left}s)</button> <button data-otb="decline">Decline</button>`}</div>`;
-      }
-      if (s.hot) {
-        const c = s.hot.car; const P = host.player(); const d = Math.round(Math.hypot(c.x - P.x, c.z - P.z));
-        h += `<div class="card"><span class="hot">HOT UNIT</span> — ${s.hot.citizen.name}, ${s.hot.citizen.vehicleLabel} · ${Math.round(s.hot.over)} mph over · ${d} m ${s.hot.state === 'YIELDING' ? '· YIELDING — pull in behind and hold' : ''}</div>
-        ${s.state === 'LIGHTBAR_LOCK' ? '<button class="primary" data-otb="lightbar">LIGHTBAR (L)</button>' : ''}`;
-      } else h += `<p class="sub">Patrolling — traffic is live; a violator will show hot shortly. Dispatch callouts arrive on the net as they come in.</p>`;
-      h += `<p><button class="danger" data-otb="end">End Shift — file report to the Chief</button></p>`;
-    }
+    ${viewTabs()}`;
+    if (panelView === 'career') h += careerView(rank, pct);
+    else if (panelView === 'dispatch') h += dispatchView();
+    else h += shiftView(rank, last);
     panel.innerHTML = h;
+    const sf = panel.querySelector('form.bb-send-form');
+    if (sf && lastFootage && cam && window.BBExchange) {
+      try { window.BBExchange.bindSendForm(sf, window.BBExchange.exchange(), cam.sendInput(lastFootage)); } catch { /* garnish */ }
+    }
   }
 
   return { openPanel, tick, get onShift() { return !!shift; }, career, SHIFT_PAY, CAREER_RANKS, BEATS };

@@ -14,6 +14,10 @@ import { StreetPeople } from './kc-people.js';
 import { Dash } from './kc-dash.js';
 import { Traffic } from './kc-traffic.js';
 import { Police } from './kc-police.js';
+import { TruthLogisticsLayer } from './kc-truth-logistics.js'; // Truth Logistics in the living world (Howard, 2026-12-28): fleet, depots, freight board, career ladder
+import { createMarinasDesk } from './kc-marinas-desk.js'; // Blueback Marinas launch desk (connection pass, 2026-12-29)
+import { fileOffenseCopy } from './kc-offense-copy.js'; // bodycam -> court + the member's offense copy (connection pass, 2026-12-29)
+import { createLivingCodePanel } from './kc-living-code.js'; // The Living Code library (connection pass, 2026-12-29)
 import { createOnTheBeat } from './kc-on-the-beat.js'; // ON THE BEAT + Career Ladder + Dispatch Callouts (Premium Feature Agent, 2026-12-29)
 import { EnforcementUI } from './kc-enforcement-ui.js';
 import { KCAirNPCs } from './kc-air-npcs.js';
@@ -50,7 +54,8 @@ import { AerospaceBookingService } from './aerospace-booking-rental.js'; // the 
 import { SCHOOL_ENTRY, planBookingActivation, planRentalSelection } from './flight-school-menu-entry.js';
 import { FlightSchoolLogbook } from './flight-school-logbook.js'; // one book across all four schools
 import { AircraftMemory, PERSONAL_PRICES } from './flight-school-aircraft.js'; // aircraft that remember + personal aircraft
-import { lessonBoard, instructorFor, circuitFor } from './flight-school-lesson.js';
+import { lessonBoard, instructorFor, circuitFor, INSTRUCTORS, PREFLIGHT_TEACHING } from './flight-school-lesson.js';
+import { playNarration as fsNarrate } from './flight-school-narration.js'; // Flight School narration (connection pass, 2026-12-29): Ziggy's recorded voice for the desk beats
 import { buildPrecinctHQ, PRECINCT_HQ } from './kc-precinct-hq.js';
 import { groundResponse } from './kc-terrain-physics.js';
 import { newBalloon, stepBalloon } from './kc-balloon.js';
@@ -339,7 +344,9 @@ const expansionSets = buildExpansionSets(scene, geo, { shadows: !LOW }); // Chic
 const us66Sets = buildUs66Sets(scene, geo, { shadows: !LOW });
 const howidianChurch = buildHowidianChurch(scene, geo, { shadows: !LOW }); // Branch Howidian Church (Howard, 2026-12-28): his sanctuary module seated at E 18th & Prospect, charter at the lectern // Route 66 set pieces: the Santa Monica Pier and its End of the Trail sign, Cadillac Ranch, the Blue Swallow, the Blue Hole, San Felipe de Neri, the Wigwam teepees, Flagstaff's depot, Kingman's Powerhouse and locomotive
 const precinctHQ = buildPrecinctHQ(scene, geo, { shadows: !LOW }); // KCPD Headquarters (Howard, 2026-12-28): the precinct HQ at Locust & E 12th — ON THE BEAT dispatch origin, the Chief's office over the door
-const blocked = (x, z, R) => { for (const t of city.near(x, z, 30)) for (const c of t.colliders || []) { const qx = Math.max(c.minX, Math.min(x, c.maxX)), qz = Math.max(c.minZ, Math.min(z, c.maxZ)); if (Math.hypot(x - qx, z - qz) < R) return true; } for (const c of [...worldSets.colliders, ...expansionSets.colliders, ...us66Sets.colliders, ...howidianChurch.colliders, ...precinctHQ.colliders, ...flightSchoolSets.colliders]) { const qx = Math.max(c.minX, Math.min(x, c.maxX)), qz = Math.max(c.minZ, Math.min(z, c.maxZ)); if (Math.hypot(x - qx, z - qz) < R) return true; } return false; };
+const truthLogistics = new TruthLogisticsLayer(scene, { ground: (x, z) => ground(x, z), toMeters: (lat, lon) => geo.toMeters(lat, lon), toLatLon: (x, z) => geo.toLatLon(x, z), say: (t) => say(t), go: (lat, lon, label) => go(lat, lon, label), switchVehicle: (k) => switchVehicle(k), openDesk: () => { const d = $('companies'); if (!d.open) { clearInput(); d.showModal(); } } });
+truthLogistics.buildDesk(document.querySelector('[data-truth-desk]'));
+const blocked = (x, z, R) => { for (const t of city.near(x, z, 30)) for (const c of t.colliders || []) { const qx = Math.max(c.minX, Math.min(x, c.maxX)), qz = Math.max(c.minZ, Math.min(z, c.maxZ)); if (Math.hypot(x - qx, z - qz) < R) return true; } for (const c of [...worldSets.colliders, ...expansionSets.colliders, ...us66Sets.colliders, ...howidianChurch.colliders, ...precinctHQ.colliders, ...flightSchoolSets.colliders, ...truthLogistics.colliders]) { const qx = Math.max(c.minX, Math.min(x, c.maxX)), qz = Math.max(c.minZ, Math.min(z, c.maxZ)); if (Math.hypot(x - qx, z - qz) < R) return true; } return false; };
 const drive = new Drive(scene, { ground: (x, z) => ground(x, z), blocked, cars: () => traffic.cars, surface: (x, z, spec) => groundResponse(city, x, z, spec) });
 /* ---------------- Law Enforcement Engine (Howard, 2026-12-28) ----------------
    Engine core: kc-law-enforcement-engine.js · world side: kc-police.js ·
@@ -361,10 +368,16 @@ const police = new Police(scene, { ground: (x, z) => ground(x, z), traffic, toMe
   isMasterMuted: () => masterMuted,
   onBanner: (t) => enforcementUI.showBanner(t),
   onPullOver: (officer) => enforcementUI.showPullOver(officer),
-  onCitation: (c) => { enforcementUI.hidePullOver(); enforcementUI.showCitation(c); },
+  onCitation: (c) => { enforcementUI.hidePullOver(); enforcementUI.showCitation(c); try { fileOffenseCopy(c); } catch { /* the offense copy never gates a citation */ } },
   onEscaped: () => enforcementUI.hidePullOver(),
 } });
 $('record-btn').addEventListener('click', () => { clearInput(); enforcementUI.openDrawer(police.record, drawerMembers()); });
+/* ---------------- Blueback Marinas desk (connection pass, 2026-12-29) ----------------
+   The marinas' service front: pick a riverfront, travel, launch on arrival. */
+const marinasDesk = createMarinasDesk({ go: (lat, lon, label) => go(lat, lon, label), setMode: (m) => setMode(m), say: (t) => say(t), playerLatLon: () => geo.toLatLon(cam.x, cam.z) });
+/* ---------------- The Living Code (connection pass, 2026-12-29) ----------------
+   The instituted KCMO Code, readable at the Clerk's counter in City Hall. */
+const livingCodePanel = createLivingCodePanel({ member: () => { try { const port = window.BBMemberIdentity && window.BBMemberIdentity.portraitFor ? window.BBMemberIdentity.portraitFor('card') : null; return port && port.memberId ? { displayName: port.displayName, tier: 'BETA' } : null; } catch { return null; } } });
 /* ---------------- ON THE BEAT (Premium Feature Agent, 2026-12-29) ----------------
    Howard's Assignment #1 + the queued Career Ladder and Dispatch Callouts,
    as three MEMBERS offerings. Guarded by safeFeature like every optional
@@ -688,6 +701,21 @@ async function go(lat, lon, label) {
   const next = new URL(location.href); next.searchParams.set('at', lat.toFixed(5) + ',' + lon.toFixed(5)); history.replaceState(null, '', next.pathname + next.search + next.hash);
   const wait = () => { const y = ground(p.x, p.z); if (y === null) return cam.x === p.x || cam.px === p.x ? setTimeout(wait, 120) : 0; cam.y = y; if (cam.mode === 'walk') cam.py = y + 1.75; else if (cam.mode === 'fly') board(p.x, p.z, craft.yaw, 90); else if (cam.mode === 'balloon') balloon = newBalloon(p.x, p.z); else if (cam.mode === 'boat') { const spot = findWater(p.x, p.z); if (spot) { boat = newBoat(spot.x, spot.z, spot.level, boat ? boat.yaw : 0); cam.px = spot.x; cam.pz = spot.z; } else setMode('orbit'); } else if (cam.mode === 'hover') { const s = hoverSurface(p.x, p.z); if (s) { hover = newHover(p.x, p.z, hover ? hover.yaw : 0); cam.px = p.x; cam.pz = p.z; } else setMode('orbit'); } say(label + (flatGround ? ' · hills unavailable right now' : '') + (tile.missing.length ? ' · no ' + tile.missing.join(' or ') + ' right now' : '')); }; wait();
 }
+/* ---------------- Desk spawn (Howard, 2026-12-29 17:45 CST) ----------------
+   "After member makes selection spawn them to the desk not in the air - the
+   experience should take them to their requested adventure directly and it
+   should be ready to go." + "When they get there immediately grant access
+   to the feature." A member selection lands the player GROUNDED, on foot,
+   a few metres in front of the service point and facing it; the feature is
+   live on arrival - no intermediate gate, unlock, queue or confirmation. */
+function spawnAtDesk(lat, lon, label) {
+  const d = geo.toMeters(lat, lon);
+  const sx = d.x, sz = d.z + 8;
+  const s = geo.toLatLon(sx, sz);
+  const face = () => { cam.yaw = Math.atan2(-(d.x - sx), -(d.z - sz)); };
+  go(s.lat, s.lon, label).then(() => { if (cam.mode !== 'walk') setMode('walk'); face(); }).catch(() => {});
+  if (cam.mode === 'walk') face();
+}
 for (const [i, d] of [...DISTRICTS, ...CORRIDOR_TOWNS, ...STL_DISTRICTS, ...I55_TOWNS, ...CHI_DISTRICTS, ...I35_TOWNS, ...WICHITA_DISTRICTS, ...OKC_DISTRICTS, ...I44_TOWNS, ...TULSA_DISTRICTS, ...US66_STOPS].entries()) { const b = document.createElement('button'); b.textContent = d.name; b.addEventListener('click', () => go(d.lat, d.lon, d.name)); b.dataset.i = i; $('places').append(b); }
 { const b = document.createElement('button'); b.textContent = HOWIDIAN_CHURCH.name; b.addEventListener('click', () => go(HOWIDIAN_CHURCH.lat, HOWIDIAN_CHURCH.lon, HOWIDIAN_CHURCH.name)); $('places').append(b); } // Branch Howidian Church (Howard, 2026-12-28): the sanctuary joins Places beside the districts
 for (const h of Object.values(FLIGHT_SCHOOL_HANGARS)) { const b = document.createElement('button'); b.textContent = h.name; b.addEventListener('click', () => go(h.lat, h.lon, h.name)); $('places').append(b); } // Flight School hangars (Howard, 2026-12-28): each city's school home joins Places
@@ -699,12 +727,12 @@ for (const h of Object.values(FLIGHT_SCHOOL_HANGARS)) { const b = document.creat
 // since the Chicago/Oklahoma extension. When their layers land, their surfaces hang off this
 // same menu.
 const COMPANIES = [
-  { name: 'Truth Logistics', blurb: 'Trucking — 200 Freightliners in Truth livery (singles, doubles and triples) running I-35, I-70, I-55 and I-44 between the four terminals.', sites: [
-    { label: 'HQ — Oklahoma City', go: 'Truth Logistics HQ — Oklahoma City', lat: 35.4089, lon: -97.4847 },
-    { label: 'Kansas City hub — Fairfax', go: 'Truth Logistics — Kansas City hub', lat: 39.1492, lon: -94.6118 },
-    { label: 'St. Louis hub — Earth City', go: 'Truth Logistics — St. Louis hub', lat: 38.7783, lon: -90.4783 },
+  { name: 'Truth Logistics', desk: '[data-truth-desk]', blurb: 'Trucking — 200 Freightliners in Truth livery (singles, doubles and triples) running I-35, I-70, I-55 and I-44 between the four terminals.', sites: [
+    { label: 'HQ — Oklahoma City', go: 'Truth Logistics HQ — Oklahoma City', lat: 35.4089, lon: -97.46649 },
+    { label: 'Kansas City hub — Fairfax', go: 'Truth Logistics — Kansas City hub', lat: 39.14911, lon: -94.60868 },
+    { label: 'St. Louis hub — Earth City', go: 'Truth Logistics — St. Louis hub', lat: 38.77830, lon: -90.47853 },
     { label: 'Chicago hub — Joliet', go: 'Truth Logistics — Chicago hub', lat: 41.4910, lon: -88.1527 } ] },
-  { name: 'Howard Rice Aerospace', blurb: 'Flight school — hands-on pilot lessons on the Discovery Flight stack, with instructor citizens at every field.', sites: [
+  { name: 'Howard Rice Aerospace', desk: '#fs-desk-heading', blurb: 'Flight school — hands-on pilot lessons on the Discovery Flight stack, with instructor citizens at every field.', sites: [
     { label: 'KMKC — Wheeler Downtown, Kansas City', go: 'Howard Rice Aerospace — KMKC Wheeler Downtown', lat: 39.1232, lon: -94.5928 },
     { label: 'KCPS — St. Louis Downtown (Cahokia)', go: 'Howard Rice Aerospace — KCPS St. Louis Downtown', lat: 38.5706, lon: -90.1017 },
     { label: 'KPWK — Chicago Executive (Wheeling)', go: 'Howard Rice Aerospace — KPWK Chicago Executive', lat: 42.1142, lon: -87.9015 },
@@ -716,7 +744,7 @@ safeFeature('Companies menu', () => {
     const h = document.createElement('h3'); h.textContent = co.name;
     const p = document.createElement('p'); p.textContent = co.blurb;
     const sites = document.createElement('div'); sites.className = 'sites';
-    for (const s of co.sites) { const b = document.createElement('button'); b.type = 'button'; b.textContent = s.label; b.addEventListener('click', () => { $('companies').close(); go(s.lat, s.lon, s.go); }); sites.append(b); }
+    for (const s of co.sites) { const b = document.createElement('button'); b.type = 'button'; b.textContent = s.label; b.addEventListener('click', () => { $('companies').close(); spawnAtDesk(s.lat, s.lon, s.go); const d = $('companies'); if (!d.open) { clearInput(); d.showModal(); } const tgt = co.desk ? document.querySelector(co.desk) : null; if (tgt) tgt.scrollIntoView({ block: 'start' }); }); sites.append(b); }
     body.append(h, p, sites);
   }
 });
@@ -730,9 +758,44 @@ safeFeature('Flight School desk', () => {
   const hraDesk = new AerospaceBookingService();
   const fsLogbook = new FlightSchoolLogbook();
   const PLAYER = 'local-player';
-  const h = document.createElement('h3'); h.textContent = SCHOOL_ENTRY.name + ' — ' + SCHOOL_ENTRY.operator;
+  const h = document.createElement('h3'); h.id = 'fs-desk-heading'; h.textContent = SCHOOL_ENTRY.name + ' — ' + SCHOOL_ENTRY.operator;
   const p = document.createElement('p'); p.textContent = SCHOOL_ENTRY.blurb + ' ' + SCHOOL_ENTRY.facts.join(' · ');
   body.append(h, p);
+  // Connection pass (2026-12-29): choose your instructor + the narrated preflight
+  // briefing, at the desk. The voice is Ziggy's recorded narration
+  // (flight-school-narration.js, clips under narration/flight-school/); every call
+  // is guarded - a missing clip can never break the desk.
+  const narrate = (id) => { try { fsNarrate(id); } catch { /* voice is garnish, never a gate */ } };
+  const bench = document.createElement('div'); bench.className = 'sites';
+  const benchHead = document.createElement('button'); benchHead.type = 'button'; benchHead.textContent = 'Choose your instructor — hear how it works';
+  benchHead.addEventListener('click', () => narrate('fs-choose'));
+  bench.append(benchHead);
+  const greetLine = document.createElement('p');
+  const chosenKey = 'bb_flight_school_instructor_v1';
+  let chosenIns = null; try { chosenIns = localStorage.getItem(chosenKey); } catch { /* private mode */ }
+  for (const cityId of ['kcmo', 'stl', 'chicago', 'okc']) {
+    const ins = INSTRUCTORS[cityId]; if (!ins) continue;
+    const b = document.createElement('button'); b.type = 'button';
+    b.textContent = ins.name + ' — ' + ins.title + (chosenIns === cityId ? ' · your instructor' : '');
+    b.addEventListener('click', () => { try { localStorage.setItem(chosenKey, cityId); } catch { /* private mode */ } greetLine.textContent = ins.greeting; narrate('fs-meet-' + cityId); });
+    bench.append(b);
+  }
+  body.append(bench, greetLine);
+  const FS_STATIONS = { 'prop': 'Propeller', 'cowl': 'Cowl & engine', 'wing-l': 'Left wing', 'tire': 'Tire', 'sump': 'Fuel sump', 'tail': 'Tail & rudder', 'runup-mags': 'Runup — magnetos', 'controls-free': 'Controls free & correct' };
+  const brief = document.createElement('div'); brief.className = 'sites';
+  const briefHead = document.createElement('button'); briefHead.type = 'button'; briefHead.textContent = 'Preflight briefing — the walk-around, told as stories';
+  const briefList = document.createElement('div'); briefList.hidden = true;
+  briefHead.addEventListener('click', () => { briefList.hidden = !briefList.hidden; });
+  for (const t2 of PREFLIGHT_TEACHING) {
+    const row = document.createElement('div'); row.className = 'sites';
+    const story = document.createElement('button'); story.type = 'button'; story.textContent = (FS_STATIONS[t2.id] || t2.id) + ' — the story';
+    story.addEventListener('click', () => narrate('fs-teach-' + t2.id));
+    const short = document.createElement('button'); short.type = 'button'; short.textContent = (FS_STATIONS[t2.id] || t2.id) + ' — short version';
+    short.addEventListener('click', () => narrate('fs-teach-' + t2.id + '-short'));
+    row.append(story, short); briefList.append(row);
+  }
+  brief.append(briefHead, briefList);
+  body.append(brief);
   const out = document.createElement('div'); out.className = 'sites';
   const line = (t) => { out.replaceChildren(); const d = document.createElement('p'); d.textContent = t; out.append(d); };
   const bookAt = (ap) => {
@@ -757,13 +820,23 @@ safeFeature('Flight School desk', () => {
   const myFlights = () => {
     out.replaceChildren();
     const prof = hraDesk.profile(PLAYER), sum = fsLogbook.summary(PLAYER);
+    if (sum.signOffs > 0 && !myFlights._signoffNarrated) { myFlights._signoffNarrated = true; narrate('fs-signoff'); }
+    try {
+      const port = window.BBMemberIdentity && window.BBMemberIdentity.portraitFor ? window.BBMemberIdentity.portraitFor('pilot') : null;
+      if (port && port.hasPhoto) {
+        const img = document.createElement('img'); img.src = port.photoDataUrl; img.alt = port.label || 'Pilot portrait';
+        img.style.cssText = 'width:64px;height:64px;object-fit:cover;border-radius:50%;border:2px solid #c9a227;';
+        const cap = document.createElement('p'); cap.textContent = (port.displayName || 'Member pilot') + ' — your face on the logbook, the way it rides your pilot logbook card.';
+        out.append(img, cap);
+      }
+    } catch { /* identity is garnish, never a gate */ }
     const head = document.createElement('p');
     head.textContent = `Play credits: ${prof.credits} · Logbook: ${sum.lessonsFlown} lessons, ${sum.signOffs} sign-offs, ${sum.hours} h · Tiers: ${sum.tiers.map((t) => t.name).join(', ') || 'none yet'} · Open classes: ${sum.unlockedClasses.join(', ')}`;
     out.append(head);
     for (const b of prof.bookings.filter((x) => x.status === 'booked')) {
       const row = document.createElement('div'); row.className = 'sites';
       const fly = document.createElement('button'); fly.type = 'button'; fly.textContent = `Fly — lesson at ${b.field}, ${b.date} ${b.time}, ${b.tail}`;
-      fly.addEventListener('click', () => { const plan = planBookingActivation(b); $('companies').close(); go(plan.travel.lat, plan.travel.lon, plan.travel.label); say('Your lesson at ' + plan.travel.field + ' — ' + b.tail + ', instructor waiting at the hangar. The hands-on lesson flies on the Discovery Flight surface.'); });
+      fly.addEventListener('click', () => { const plan = planBookingActivation(b); $('companies').close(); spawnAtDesk(plan.travel.lat, plan.travel.lon, plan.travel.label); say('Your lesson at ' + plan.travel.field + ' — ' + b.tail + ', instructor waiting at the hangar. The hands-on lesson flies on the Discovery Flight surface.'); narrate('fs-takeoff'); });
       const cancel = document.createElement('button'); cancel.type = 'button'; cancel.textContent = 'Cancel — full refund';
       cancel.addEventListener('click', () => { try { hraDesk.cancelBooking(PLAYER, b.id); myFlights(); } catch (e) { line(e.message); } });
       row.append(fly, cancel); out.append(row);
@@ -787,11 +860,37 @@ safeFeature('Flight School desk', () => {
       } catch (e) { line(e.message); }
     });
     out.append(buy);
+    // The sign-off send door (premium exchange): the flight's replay ref goes
+    // to a member's phone/email. Sends stay queued-gated - the Azure delivery
+    // gate is unchanged; the exchange says so honestly on the result line.
+    try {
+      const BBX = window.BBExchange;
+      const ex = BBX && BBX.exchange ? BBX.exchange() : null;
+      if (ex && sum.lessonsFlown > 0) {
+        const last = fsLogbook.book(PLAYER).lessons.slice(-1)[0];
+        const wrap = document.createElement('div');
+        wrap.innerHTML = BBX.buildSendFormHTML({ gameId: 'flight-school', kind: 'flight' });
+        const form = wrap.querySelector('form');
+        if (form) {
+          BBX.bindSendForm(form, ex, { replayRef: 'replay://fs/' + (last ? String(last.at || '') + '-' + String(last.field || '') : 'lesson'), onResult: (r) => { const st = (r && r.status) || (r && r.package && r.package.status) || ''; if (st === 'held-gate') line('Your flight is saved in the exchange outbox — delivery opens when the Azure transport is authorized. Nothing is lost.'); else if (st) line('Send recorded: ' + st + ' — simulation transport; real delivery waits on the Azure authorization.'); } });
+          out.append(wrap);
+          if (!myFlights._sendNarrated) { myFlights._sendNarrated = true; narrate('fs-send'); }
+        }
+      }
+      if (ex && ex.inbox) {
+        const msgs = ex.inbox('flight-school') || [];
+        if (msgs.length) {
+          const ih = document.createElement('p'); ih.textContent = 'Word back about your flight:';
+          out.append(ih);
+          for (const m of msgs.slice(-3).reverse()) { const mp = document.createElement('p'); mp.textContent = (m.from || 'The school') + ' — ' + (m.body || ''); out.append(mp); }
+        }
+      }
+    } catch { /* the exchange is garnish, never a gate */ }
   };
   for (const ap of [airportByField('KMKC'), airportByField('KCPS'), airportByField('KPWK'), airportByField('KPWA')]) {
     const row = document.createElement('div'); row.className = 'sites';
     const goB = document.createElement('button'); goB.type = 'button'; goB.textContent = `Hangar — ${ap.field.id} ${ap.field.name}`;
-    goB.addEventListener('click', () => { const rec = FLIGHT_SCHOOL_HANGARS[ap.cityId]; $('companies').close(); go(rec.lat, rec.lon, rec.name); });
+    goB.addEventListener('click', () => { const rec = FLIGHT_SCHOOL_HANGARS[ap.cityId]; $('companies').close(); spawnAtDesk(rec.lat, rec.lon, rec.name); narrate('fs-meet-' + ap.cityId); });
     const bookB = document.createElement('button'); bookB.type = 'button'; bookB.textContent = `Book a lesson — ${ap.field.id}`; bookB.addEventListener('click', () => bookAt(ap));
     const rentB = document.createElement('button'); rentB.type = 'button'; rentB.textContent = `Rent a plane — ${ap.field.id}`; rentB.addEventListener('click', () => rentAt(ap));
     row.append(goB, bookB, rentB); body.append(row);
@@ -885,15 +984,20 @@ const MEMBERS = [
   { name: 'Hovercraft', sub: 'rides its cushion over land and water alike, picked in the Trip selector', tier: 'VIP', run: () => switchVehicle('hovercraft') },
   { name: 'VIP Concierge Routes', sub: 'the Trip selector, opened with the Grand Circuit picked out for you', tier: 'VIP', run: () => openTripOnRoute('Grand Circuit') },
   { name: 'Hot-air balloon', sub: 'burner and vent — the wind does the driving, altitude is the steering', tier: 'SUPPORTER', run: () => setMode('balloon') },
-  { name: 'Boat — the Blueback Marinas desk', sub: 'launches on the rivers and lakes — the Missouri at River Market, the Mississippi at St. Louis', tier: 'SUPPORTER', run: () => setMode('boat') },
-  { name: 'Flight School & plane rental', sub: 'Howard Rice Aerospace — lessons and rentals at four fields, in the Companies menu', tier: 'SUPPORTER', run: () => { const d = $('companies'); if (!d.open) { clearInput(); d.showModal(); } } },
+  { name: 'Boat — the Blueback Marinas desk', sub: 'launches on the rivers and lakes — the Missouri at River Market, the Mississippi at St. Louis', tier: 'SUPPORTER', run: () => marinasDesk.open() },
+  { name: 'Flight School & plane rental', sub: 'Howard Rice Aerospace — lessons and rentals at four fields, in the Companies menu', tier: 'SUPPORTER', run: () => { let cityId = 'kcmo'; try { cityId = localStorage.getItem('bb_flight_school_instructor_v1') || 'kcmo'; } catch { /* private mode */ } const rec = FLIGHT_SCHOOL_HANGARS[cityId] || FLIGHT_SCHOOL_HANGARS.kcmo; const here = geo.toLatLon(cam.x, cam.z); const near = Math.abs(here.lat - rec.lat) < 0.002 && Math.abs(here.lon - rec.lon) < 0.002; if (!near) spawnAtDesk(rec.lat, rec.lon, rec.name); const d = $('companies'); if (!d.open) { clearInput(); d.showModal(); } const hd = document.getElementById('fs-desk-heading'); if (hd) hd.scrollIntoView({ block: 'start' }); try { fsNarrate(near ? 'fs-welcome' : 'fs-meet-' + cityId); } catch { /* narration never breaks the door */ } } },
 ];
 safeFeature('ON THE BEAT members entries', () => {
   if (!onTheBeat) return;
   MEMBERS.unshift(
-    { name: 'ON THE BEAT — Patrol the Living City', sub: 'work a patrol shift in your roster unit: lightbar stops, house-engine citations, shift pay in play credits', tier: 'VIP', run: () => onTheBeat.openPanel() },
-    { name: 'Career Ladder — ON THE BEAT', sub: 'Rookie to Sergeant: XP, rank pay and jurisdiction unlocks — gates shifts only, the map stays free', tier: 'VIP', run: () => onTheBeat.openPanel() },
-    { name: 'Dispatch Callouts', sub: 'live calls on the net: named citizens, response windows, in-jurisdiction bonuses', tier: 'SEASON PASS', run: () => onTheBeat.openPanel() },
+    { name: 'ON THE BEAT — Patrol the Living City', sub: 'work a patrol shift in your roster unit: lightbar stops, house-engine citations, shift pay in play credits', tier: 'VIP', run: () => { spawnAtDesk(PRECINCT_HQ.lat, PRECINCT_HQ.lon, PRECINCT_HQ.name); onTheBeat.openPanel('shift'); } },
+    { name: 'Career Ladder — ON THE BEAT', sub: 'Rookie to Sergeant: XP, rank pay and jurisdiction unlocks — gates shifts only, the map stays free', tier: 'VIP', run: () => { spawnAtDesk(PRECINCT_HQ.lat, PRECINCT_HQ.lon, PRECINCT_HQ.name); onTheBeat.openPanel('career'); } },
+    { name: 'Dispatch Callouts', sub: 'live calls on the net: named citizens, response windows, in-jurisdiction bonuses', tier: 'SEASON PASS', run: () => { spawnAtDesk(PRECINCT_HQ.lat, PRECINCT_HQ.lon, PRECINCT_HQ.name); onTheBeat.openPanel('dispatch'); } },
+  );
+});
+safeFeature('The Living Code members entry', () => {
+  MEMBERS.unshift(
+    { name: 'The Living Code', sub: 'the Living City\'s governing law — the KCMO Code of Ordinances, instituted: chapters, situations, your Citizen\'s Copy, your citations explained', tier: 'SUPPORTER', run: () => { spawnAtDesk(KC_HOME.lat, KC_HOME.lon, 'Kansas City · City Hall — the Clerk\'s counter'); livingCodePanel.open(); } },
   );
 });
 safeFeature('Members panel', () => {
@@ -1234,6 +1338,7 @@ function frame(now) {
   observedAir.update(cam.mode==='orbit'||cam.mode==='fly'); observedRail.update(); transportAudio.update(camera,observedAir,observedRail);
   dash.update(dt, me); ambDt += dt; if ((ambFlip = !ambFlip)) { const adt = Math.min(0.1, ambDt); ambDt = 0; souls.update(adt, me); shops.update(adt, me); } callManager.tick(dt); traffic.setSafetyAssignments(callManager.activeVehicles()); traffic.group.visible = cam.mode !== 'orbit' || cam.dist < 600; if (traffic.group.visible) traffic.update(dt, me);
   police.update(dt, { driving: cam.mode === 'drive', player: drive.state, streetName: hudStreet });
+  truthLogistics.update(dt, { x: cam.x, z: cam.z, mode: cam.mode, player: drive.state });
   if (onTheBeat) onTheBeat.tick(dt); // ON THE BEAT shift loop (self-guarding: a tick error stands the game down, never the city)
   homes.update(dt, x, z, cam.mode === 'orbit' || cam.mode === 'fly', cam.mode === 'orbit' ? Math.max(260, cam.dist * 0.8) : 260); homePhotos.update(dt, x, z);
   if (homeView) { const s = homePhotos.slots.find((q) => q.home === homeView && q.pose); if (cam.mode !== 'orbit' || fingers.size || Math.hypot(homeView.x - x, homeView.z - z) > 60) homeView = null; else if (s) { cam.yaw = s.pose.yaw; cam.pitch = 0.3; cam.dist = Math.max(34, s.pose.w * 2.6); homeView = null; } }
