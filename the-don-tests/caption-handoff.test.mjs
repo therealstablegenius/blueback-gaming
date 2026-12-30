@@ -74,3 +74,13 @@ test('initial unstarted audio cannot extend the caption deadline and an already-
  second.readyState=2;f.advance(16);
  assert.equal(f.snap().caption,'');assert.equal(f.narration.status().playing,false);
 });
+
+test('an identical grouped status at expiry does not restart a protected natural handoff',async()=>{
+ const f=fixture(),second=lateHandoff(f);
+ f.event([data,field]);
+ assert.equal(f.made.length,2);assert.equal(f.narration.active,second);
+ assert.equal(f.narration.holdsGameplayCaption(group),true);
+ assert.equal(f.narration.status().playing,false);
+ second.confirm();await flush();
+ assert.equal(f.narration.status().playing,true);assert.equal(f.made.length,2);
+});

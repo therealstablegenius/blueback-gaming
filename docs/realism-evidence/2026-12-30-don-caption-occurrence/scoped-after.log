@@ -1,0 +1,24 @@
+✔ an expired grouped caption preserves a naturally handed-off next recording during a bounded asynchronous start (5.504587ms)
+ℹ {"phase":"pending","caption":"Data module secured. · Protective field active.","active":"cue-0216.mp3","paused":false,"playing":false}
+✔ handoff cannot hold the display past one second if the next media never advances (1.493151ms)
+✔ urgent new mission cues own the display during a handoff and a stale media promise cannot steal it (1.362744ms)
+✔ pausing during handoff freezes the remaining grace rather than discarding the displayed group or restarting a clip (1.683017ms)
+✔ initial unstarted audio cannot extend the caption deadline and an already-started stalled handoff is not called playing (1.231586ms)
+✔ an identical grouped status at expiry does not restart a protected natural handoff (0.78951ms)
+✔ urgent mission cue preempts the actual spoken fictional caption, never queuing stale speech (6.288789ms)
+✔ grouped recorded captions budget the sum of their measured durations and play only those clips in displayed order (6.377433ms)
+✔ repeated important status does not restart a still displayed recording or queue a duplicate (0.829751ms)
+✔ an unrecorded caption is still displayed but immediately cancels the old recording and queued group (0.586324ms)
+✔ late manifest keeps only the latest visible caption; expiration discards deferred audio (4.266862ms)
+✔ actual media may hold current caption beyond nominal budget, but buffering stops holding it; pause resumes without duplication (3.453747ms)
+✔ gameplay duration metadata exactly matches local original recording reconciliation, including both fictional lines (0.653835ms)
+✔ an advisory arriving in its predecessor’s expiry frame replays the original recording once (1.444778ms)
+✔ an identical expired check-in starts fresh, but an identical still-visible or audible line does not (2.238415ms)
+ℹ tests 15
+ℹ suites 0
+ℹ pass 15
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 327.034504
