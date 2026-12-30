@@ -1,7 +1,7 @@
 import * as THREE from './three.module.js';
 import {model} from './practice3d-models.js';
 import * as C from './broker-core.js';
-import {addDeskSupport} from './broker-desk-support.js';
+import {addDeskSupport,addReplayCrank} from './broker-desk-support.js';
 const $=id=>document.getElementById(id),canvas=$('view');
 let s=C.start(),ready=false,renderer,scene,camera,observer,screen,receipt,paper,crank,lastKey=null,deskPress=null;
 const controls={},ids=['qtyMinus','qtyPlus','offsetMinus','offsetPlus','quote','submit','advance','close','print','inject','clear','compare','reset','export'];
@@ -38,7 +38,7 @@ function build(){
  keys.forEach(([id,txt],i)=>key(desk,id,txt,.75-(i%4)*.5,-.55-Math.floor(i/4)*.24));
  const printer=new THREE.Group();printer.position.set(-1.55,0,-.15);scene.add(printer);box(printer,.72,1.13,.72,0,.56,0,dark);box(printer,.72,.16,.5,0,1.16,-.05,al);box(printer,.49,.025,.06,0,1.25,-.24,dark);
  receipt=surface(320,220);paper=new THREE.Mesh(new THREE.PlaneGeometry(.47,.32),new THREE.MeshBasicMaterial({map:receipt.t,side:THREE.DoubleSide}));paper.rotation.x=-Math.PI/2;paper.position.set(0,1.27,-.38);printer.add(paper);
- crank=new THREE.Group();crank.position.set(1.18,1.17,-.26);scene.add(crank);let wheel=new THREE.Mesh(new THREE.TorusGeometry(.18,.037,8,24),al);crank.add(wheel);box(crank,.28,.035,.04,0,0,0,al);box(crank,.08,.08,.09,.16,0,.07,dark);
+ crank=addReplayCrank(scene,original,al,dark);
  observer=new ResizeObserver(render);observer.observe(canvas);
 }
 function chart(){const {ctx,c,t}=screen,a=s.account,bars=a.candles.slice(a.idx-19,a.idx+1),lo=Math.min(...bars.map(b=>b.low)),hi=Math.max(...bars.map(b=>b.high));ctx.fillStyle='#091823';ctx.fillRect(0,0,c.width,c.height);ctx.font='bold 30px system-ui';ctx.fillStyle='#dce9f3';ctx.fillText('SYNTHETIC MARKET  /  T'+a.idx,30,45);ctx.font='24px monospace';const y=v=>75+(hi-v)/(hi-lo||1)*300;for(let j=0;j<4;j++){const v=Math.round(lo+(hi-lo)*j/3);ctx.strokeStyle='#344a5a';ctx.beginPath();ctx.moveTo(30,y(v));ctx.lineTo(620,y(v));ctx.stroke();ctx.fillStyle='#c3d1dc';ctx.fillText(v,630,y(v)+8);}

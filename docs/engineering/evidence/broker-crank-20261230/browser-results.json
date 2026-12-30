@@ -1,0 +1,522 @@
+[
+  {
+    "profile": "keyboard-parent",
+    "browser": "158.0.8127.0",
+    "viewport": {
+      "width": 1280,
+      "height": 800
+    },
+    "dpr": 1,
+    "renderer": "ANGLE (Google, Vulkan 1.3.0 (SwiftShader Device (Subzero) (0x0000C0DE)), SwiftShader driver)",
+    "idleRafMsP50P95P99": [
+      16.7,
+      16.7,
+      16.8
+    ],
+    "idleSamples": 60,
+    "playwrightActionRoundTripMsP50P95P99": [
+      56.2,
+      136.2,
+      136.2
+    ],
+    "actionSamples": 17,
+    "canvasQPlus": true,
+    "orphanRejected": true,
+    "faultRejected": true,
+    "contextLossBlocked": true,
+    "report": {
+      "trainingOnly": true,
+      "synthetic": true,
+      "seed": 42,
+      "profile": "guarded",
+      "replayTicks": 3,
+      "receipt": {
+        "cash": 2500000,
+        "qty": 0,
+        "basis": 0,
+        "pnl": 0
+      },
+      "equityCents": 2500000,
+      "trades": [
+        {
+          "side": "BUY",
+          "q": 2,
+          "fill": 5013,
+          "idx": 40,
+          "pnl": null
+        },
+        {
+          "side": "SELL",
+          "q": 2,
+          "fill": 5013,
+          "idx": 43,
+          "pnl": 0
+        }
+      ]
+    },
+    "geometry": [
+      {
+        "angle": 0,
+        "inside": 37,
+        "tableClearance": -0.08699994504451758,
+        "armClearance": null,
+        "shaftSpokeGap": null,
+        "shaftArmGap": null,
+        "pivotNDC": [
+          -0.5835643245299018,
+          -0.12777054536863788,
+          0.9534783716559547
+        ],
+        "calls": 50
+      },
+      {
+        "angle": 1.5707963267948966,
+        "inside": 25,
+        "tableClearance": -0.08699994504451758,
+        "armClearance": null,
+        "shaftSpokeGap": null,
+        "shaftArmGap": null,
+        "pivotNDC": [
+          -0.5835643245299018,
+          -0.12777054536863788,
+          0.9534783716559547
+        ],
+        "calls": 50
+      },
+      {
+        "angle": 3.141592653589793,
+        "inside": 58,
+        "tableClearance": -0.08699994504451758,
+        "armClearance": null,
+        "shaftSpokeGap": null,
+        "shaftArmGap": null,
+        "pivotNDC": [
+          -0.5835643245299018,
+          -0.12777054536863788,
+          0.9534783716559547
+        ],
+        "calls": 50
+      },
+      {
+        "angle": 4.71238898038469,
+        "inside": 25,
+        "tableClearance": -0.08699994504451758,
+        "armClearance": null,
+        "shaftSpokeGap": null,
+        "shaftArmGap": null,
+        "pivotNDC": [
+          -0.5835643245299018,
+          -0.12777054536863788,
+          0.9534783716559547
+        ],
+        "calls": 50
+      }
+    ],
+    "resetGeometry": {
+      "angle": 0,
+      "inside": 37,
+      "tableClearance": -0.08699994504451758,
+      "armClearance": null,
+      "shaftSpokeGap": null,
+      "shaftArmGap": null,
+      "pivotNDC": [
+        -0.5835643245299018,
+        -0.12777054536863788,
+        0.9534783716559547
+      ],
+      "calls": 50
+    },
+    "errors": [],
+    "outbound": []
+  },
+  {
+    "profile": "keyboard-candidate",
+    "browser": "158.0.8127.0",
+    "viewport": {
+      "width": 1280,
+      "height": 800
+    },
+    "dpr": 1,
+    "renderer": "ANGLE (Google, Vulkan 1.3.0 (SwiftShader Device (Subzero) (0x0000C0DE)), SwiftShader driver)",
+    "idleRafMsP50P95P99": [
+      16.7,
+      16.7,
+      16.8
+    ],
+    "idleSamples": 60,
+    "playwrightActionRoundTripMsP50P95P99": [
+      43.5,
+      99.8,
+      99.8
+    ],
+    "actionSamples": 17,
+    "canvasQPlus": true,
+    "orphanRejected": true,
+    "faultRejected": true,
+    "contextLossBlocked": true,
+    "report": {
+      "trainingOnly": true,
+      "synthetic": true,
+      "seed": 42,
+      "profile": "guarded",
+      "replayTicks": 3,
+      "receipt": {
+        "cash": 2500000,
+        "qty": 0,
+        "basis": 0,
+        "pnl": 0
+      },
+      "equityCents": 2500000,
+      "trades": [
+        {
+          "side": "BUY",
+          "q": 2,
+          "fill": 5013,
+          "idx": 40,
+          "pnl": null
+        },
+        {
+          "side": "SELL",
+          "q": 2,
+          "fill": 5013,
+          "idx": 43,
+          "pnl": 0
+        }
+      ]
+    },
+    "geometry": [
+      {
+        "angle": 0,
+        "inside": 0,
+        "tableClearance": 0.07300005495548256,
+        "armClearance": 0.024999997466802593,
+        "shaftSpokeGap": 1.788139358804841e-09,
+        "shaftArmGap": -5.9604643443123e-10,
+        "pivotNDC": [
+          -0.6491561155965305,
+          -0.12423028521082341,
+          0.9536091749626278
+        ],
+        "calls": 52
+      },
+      {
+        "angle": 1.5707963267948966,
+        "inside": 0,
+        "tableClearance": 0.07300005495548256,
+        "armClearance": 0.024999997466802593,
+        "shaftSpokeGap": 1.788139358804841e-09,
+        "shaftArmGap": -5.9604643443123e-10,
+        "pivotNDC": [
+          -0.6491561155965305,
+          -0.12423028521082341,
+          0.9536091749626278
+        ],
+        "calls": 52
+      },
+      {
+        "angle": 3.141592653589793,
+        "inside": 0,
+        "tableClearance": 0.07300005495548256,
+        "armClearance": 0.024999997466802593,
+        "shaftSpokeGap": 1.788139358804841e-09,
+        "shaftArmGap": -5.9604643443123e-10,
+        "pivotNDC": [
+          -0.6491561155965305,
+          -0.12423028521082341,
+          0.9536091749626278
+        ],
+        "calls": 52
+      },
+      {
+        "angle": 4.71238898038469,
+        "inside": 0,
+        "tableClearance": 0.07300005495548256,
+        "armClearance": 0.024999997466802593,
+        "shaftSpokeGap": 1.788139358804841e-09,
+        "shaftArmGap": -5.9604643443123e-10,
+        "pivotNDC": [
+          -0.6491561155965305,
+          -0.12423028521082341,
+          0.9536091749626278
+        ],
+        "calls": 52
+      }
+    ],
+    "resetGeometry": {
+      "angle": 0,
+      "inside": 0,
+      "tableClearance": 0.07300005495548256,
+      "armClearance": 0.024999997466802593,
+      "shaftSpokeGap": 1.788139358804841e-09,
+      "shaftArmGap": -5.9604643443123e-10,
+      "pivotNDC": [
+        -0.6491561155965305,
+        -0.12423028521082341,
+        0.9536091749626278
+      ],
+      "calls": 52
+    },
+    "errors": [],
+    "outbound": []
+  },
+  {
+    "profile": "touch-reduced-parent",
+    "browser": "158.0.8127.0",
+    "viewport": {
+      "width": 390,
+      "height": 844
+    },
+    "dpr": 1,
+    "renderer": "ANGLE (Google, Vulkan 1.3.0 (SwiftShader Device (Subzero) (0x0000C0DE)), SwiftShader driver)",
+    "idleRafMsP50P95P99": [
+      16.7,
+      16.7,
+      16.7
+    ],
+    "idleSamples": 60,
+    "playwrightActionRoundTripMsP50P95P99": [
+      118.5,
+      315.5,
+      315.5
+    ],
+    "actionSamples": 17,
+    "canvasQPlus": true,
+    "orphanRejected": true,
+    "faultRejected": true,
+    "contextLossBlocked": true,
+    "report": {
+      "trainingOnly": true,
+      "synthetic": true,
+      "seed": 42,
+      "profile": "guarded",
+      "replayTicks": 3,
+      "receipt": {
+        "cash": 2500000,
+        "qty": 0,
+        "basis": 0,
+        "pnl": 0
+      },
+      "equityCents": 2500000,
+      "trades": [
+        {
+          "side": "BUY",
+          "q": 2,
+          "fill": 5013,
+          "idx": 40,
+          "pnl": null
+        },
+        {
+          "side": "SELL",
+          "q": 2,
+          "fill": 5013,
+          "idx": 43,
+          "pnl": 0
+        }
+      ]
+    },
+    "geometry": [
+      {
+        "angle": 0,
+        "inside": 37,
+        "tableClearance": -0.08699994504451758,
+        "armClearance": null,
+        "shaftSpokeGap": null,
+        "shaftArmGap": null,
+        "pivotNDC": [
+          -0.8057240683633786,
+          -0.10398787614112248,
+          0.9637589668990747
+        ],
+        "calls": 49
+      },
+      {
+        "angle": 1.5707963267948966,
+        "inside": 25,
+        "tableClearance": -0.08699994504451758,
+        "armClearance": null,
+        "shaftSpokeGap": null,
+        "shaftArmGap": null,
+        "pivotNDC": [
+          -0.8057240683633786,
+          -0.10398787614112248,
+          0.9637589668990747
+        ],
+        "calls": 49
+      },
+      {
+        "angle": 3.141592653589793,
+        "inside": 58,
+        "tableClearance": -0.08699994504451758,
+        "armClearance": null,
+        "shaftSpokeGap": null,
+        "shaftArmGap": null,
+        "pivotNDC": [
+          -0.8057240683633786,
+          -0.10398787614112248,
+          0.9637589668990747
+        ],
+        "calls": 49
+      },
+      {
+        "angle": 4.71238898038469,
+        "inside": 25,
+        "tableClearance": -0.08699994504451758,
+        "armClearance": null,
+        "shaftSpokeGap": null,
+        "shaftArmGap": null,
+        "pivotNDC": [
+          -0.8057240683633786,
+          -0.10398787614112248,
+          0.9637589668990747
+        ],
+        "calls": 49
+      }
+    ],
+    "resetGeometry": {
+      "angle": 0,
+      "inside": 37,
+      "tableClearance": -0.08699994504451758,
+      "armClearance": null,
+      "shaftSpokeGap": null,
+      "shaftArmGap": null,
+      "pivotNDC": [
+        -0.8057240683633786,
+        -0.10398787614112248,
+        0.9637589668990747
+      ],
+      "calls": 49
+    },
+    "errors": [],
+    "outbound": []
+  },
+  {
+    "profile": "touch-reduced-candidate",
+    "browser": "158.0.8127.0",
+    "viewport": {
+      "width": 390,
+      "height": 844
+    },
+    "dpr": 1,
+    "renderer": "ANGLE (Google, Vulkan 1.3.0 (SwiftShader Device (Subzero) (0x0000C0DE)), SwiftShader driver)",
+    "idleRafMsP50P95P99": [
+      16.7,
+      16.8,
+      66.7
+    ],
+    "idleSamples": 60,
+    "playwrightActionRoundTripMsP50P95P99": [
+      77.3,
+      287.5,
+      287.5
+    ],
+    "actionSamples": 17,
+    "canvasQPlus": true,
+    "orphanRejected": true,
+    "faultRejected": true,
+    "contextLossBlocked": true,
+    "report": {
+      "trainingOnly": true,
+      "synthetic": true,
+      "seed": 42,
+      "profile": "guarded",
+      "replayTicks": 3,
+      "receipt": {
+        "cash": 2500000,
+        "qty": 0,
+        "basis": 0,
+        "pnl": 0
+      },
+      "equityCents": 2500000,
+      "trades": [
+        {
+          "side": "BUY",
+          "q": 2,
+          "fill": 5013,
+          "idx": 40,
+          "pnl": null
+        },
+        {
+          "side": "SELL",
+          "q": 2,
+          "fill": 5013,
+          "idx": 43,
+          "pnl": 0
+        }
+      ]
+    },
+    "geometry": [
+      {
+        "angle": 0,
+        "inside": 0,
+        "tableClearance": 0.07300005495548256,
+        "armClearance": 0.024999997466802593,
+        "shaftSpokeGap": 1.788139358804841e-09,
+        "shaftArmGap": -5.9604643443123e-10,
+        "pivotNDC": [
+          -0.897241153093132,
+          -0.10150421960651385,
+          0.9638247820622374
+        ],
+        "calls": 51
+      },
+      {
+        "angle": 1.5707963267948966,
+        "inside": 0,
+        "tableClearance": 0.07300005495548256,
+        "armClearance": 0.024999997466802593,
+        "shaftSpokeGap": 1.788139358804841e-09,
+        "shaftArmGap": -5.9604643443123e-10,
+        "pivotNDC": [
+          -0.897241153093132,
+          -0.10150421960651385,
+          0.9638247820622374
+        ],
+        "calls": 51
+      },
+      {
+        "angle": 3.141592653589793,
+        "inside": 0,
+        "tableClearance": 0.07300005495548256,
+        "armClearance": 0.024999997466802593,
+        "shaftSpokeGap": 1.788139358804841e-09,
+        "shaftArmGap": -5.9604643443123e-10,
+        "pivotNDC": [
+          -0.897241153093132,
+          -0.10150421960651385,
+          0.9638247820622374
+        ],
+        "calls": 51
+      },
+      {
+        "angle": 4.71238898038469,
+        "inside": 0,
+        "tableClearance": 0.07300005495548256,
+        "armClearance": 0.024999997466802593,
+        "shaftSpokeGap": 1.788139358804841e-09,
+        "shaftArmGap": -5.9604643443123e-10,
+        "pivotNDC": [
+          -0.897241153093132,
+          -0.10150421960651385,
+          0.9638247820622374
+        ],
+        "calls": 51
+      }
+    ],
+    "resetGeometry": {
+      "angle": 0,
+      "inside": 0,
+      "tableClearance": 0.07300005495548256,
+      "armClearance": 0.024999997466802593,
+      "shaftSpokeGap": 1.788139358804841e-09,
+      "shaftArmGap": -5.9604643443123e-10,
+      "pivotNDC": [
+        -0.897241153093132,
+        -0.10150421960651385,
+        0.9638247820622374
+      ],
+      "calls": 51
+    },
+    "errors": [],
+    "outbound": []
+  }
+]
