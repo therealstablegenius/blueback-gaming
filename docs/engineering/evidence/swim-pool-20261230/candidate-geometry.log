@@ -1,0 +1,12 @@
+{"samples":721,"limbSamples":2884,"bottomTop":-0.7199999964237214,"minClearance":0.2953449353912368,"penetrations":0}
+✔ every sampled moving swimmer limb clears the actual opaque basin bottom (94.448439ms)
+✔ pool surface reveals submerged geometry and original strips stay clear of the bottom (4.06784ms)
+✔ non-pool rooms keep the original ground level and no pool surface (22.444918ms)
+ℹ tests 3
+ℹ suites 0
+ℹ pass 3
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 502.200456

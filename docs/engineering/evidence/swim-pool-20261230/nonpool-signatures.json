@@ -1,0 +1,62 @@
+[
+  {
+    "room": "airfield",
+    "equivalent": true,
+    "objects": 11
+  },
+  {
+    "room": "road",
+    "equivalent": true,
+    "objects": 11
+  },
+  {
+    "room": "harbor",
+    "equivalent": true,
+    "objects": 11
+  },
+  {
+    "room": "energy",
+    "equivalent": true,
+    "objects": 3
+  },
+  {
+    "room": "construction",
+    "equivalent": true,
+    "objects": 21
+  },
+  {
+    "room": "zoo",
+    "equivalent": true,
+    "objects": 21
+  },
+  {
+    "room": "city",
+    "equivalent": true,
+    "objects": 11
+  },
+  {
+    "room": "court",
+    "equivalent": true,
+    "objects": 15
+  },
+  {
+    "room": "salon",
+    "equivalent": true,
+    "objects": 16
+  },
+  {
+    "room": "medical",
+    "equivalent": true,
+    "objects": 12
+  },
+  {
+    "room": "finance",
+    "equivalent": true,
+    "objects": 34
+  },
+  {
+    "room": "classroom",
+    "equivalent": true,
+    "objects": 10
+  }
+]

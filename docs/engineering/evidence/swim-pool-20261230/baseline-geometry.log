@@ -1,0 +1,54 @@
+{"samples":721,"limbSamples":2884,"bottomTop":-0.009999996423721319,"minClearance":-0.4146550646087632,"penetrations":1394}
+✖ every sampled moving swimmer limb clears the actual opaque basin bottom (152.861775ms)
+✖ pool surface reveals submerged geometry and original strips stay clear of the bottom (12.188139ms)
+✔ non-pool rooms keep the original ground level and no pool surface (16.749588ms)
+ℹ tests 3
+ℹ suites 0
+ℹ pass 1
+ℹ fail 2
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 638.600371
+
+✖ failing tests:
+
+test at school-simulators/qa/swim-pool-geometry.test.mjs:9:1
+✖ every sampled moving swimmer limb clears the actual opaque basin bottom (152.861775ms)
+  AssertionError [ERR_ASSERTION]: Expected values to be strictly equal:
+  
+  1394 !== 0
+  
+      at TestContext.<anonymous> (file:///workspace/scratch/ec614bf7c273/swim0447/baseline/school-simulators/qa/swim-pool-geometry.test.mjs:21:9)
+      at Test.runInAsyncScope (node:internal/test_runner/test:882:14)
+      at Test.run (node:internal/test_runner/test:1432:25)
+      at Test.start (node:internal/test_runner/test:1292:17)
+      at startSubtestAfterBootstrap (node:internal/test_runner/harness:358:17) {
+    generatedMessage: true,
+    code: 'ERR_ASSERTION',
+    actual: 1394,
+    expected: 0,
+    operator: 'strictEqual',
+    diff: 'simple'
+  }
+
+test at school-simulators/qa/swim-pool-geometry.test.mjs:23:1
+✖ pool surface reveals submerged geometry and original strips stay clear of the bottom (12.188139ms)
+  AssertionError [ERR_ASSERTION]: The expression evaluated to a falsy value:
+  
+    assert.ok(slab&&water)
+  
+      at TestContext.<anonymous> (file:///workspace/scratch/ec614bf7c273/swim0447/baseline/school-simulators/qa/swim-pool-geometry.test.mjs:25:9)
+      at Test.runInAsyncScope (node:internal/test_runner/test:882:14)
+      at Test.run (node:internal/test_runner/test:1432:25)
+      at Test.processPendingSubtests (node:internal/test_runner/test:1004:18)
+      at Test.postRun (node:internal/test_runner/test:1572:19)
+      at Test.run (node:internal/test_runner/test:1497:12)
+      at async startSubtestAfterBootstrap (node:internal/test_runner/harness:358:3) {
+    generatedMessage: true,
+    code: 'ERR_ASSERTION',
+    actual: undefined,
+    expected: true,
+    operator: '==',
+    diff: 'simple'
+  }
