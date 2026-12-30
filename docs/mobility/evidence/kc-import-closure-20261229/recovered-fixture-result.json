@@ -1,0 +1,20 @@
+{
+  "main": "83e91f298e34b46bf66fc766ebf29ec47a37cd3d",
+  "node": "v24.24.0",
+  "hashedInputs": 23,
+  "inventoryEntries": 702,
+  "stagedModules": 21,
+  "directMissingBefore": 6,
+  "directMissingAfterFour": 2,
+  "secondLevelMissingAfterFour": 13,
+  "internalImportEdges": 35,
+  "internalCheckerFaultsAfterStaging": 0,
+  "additionalUnlistedImports": 0,
+  "externalFixtureEdgesUnchecked": 83,
+  "externalFixtureFaults": 83,
+  "negativeControls": [
+    "flight-school-narration.js",
+    "kc-marinas-desk.js"
+  ],
+  "scope": "Static checker on byte-pinned partial disposable fixture. No executable map launch, full assembled build, external asset check, or proof of owner commit."
+}
