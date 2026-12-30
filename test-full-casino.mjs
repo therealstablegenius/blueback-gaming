@@ -6,7 +6,7 @@ import {tmpdir} from 'node:os';
 import {pathToFileURL} from 'node:url';
 import {join} from 'node:path';
 import {buildCasino} from './deploy/build-casino.mjs';
-import {siteAssetPath,sitePagePolicy} from './src/site-assets.ts';
+import {siteAssetPath,sitePagePolicy,assetType} from './src/site-assets.ts';
 import {GAMES} from './src/table-games.ts';
 import {RULES} from './src/slot-engine.ts';
 import {MachineCore,SECURITY} from './src/machine.ts';
@@ -318,4 +318,65 @@ test('I-70 scenery stands clear of the whole route at every town, both ways, and
  const kit=readFileSync(floor+'i70-kit.js','utf8');assert.ok(!/\/\s*(950|2600|410)\b|i70-route|gamePointAtMile/.test(kit));assert.match(kit,/attribute float kitD/);assert.ok(!/roadGap|railStands/.test(kit),'no rail or gravel is left out any more');assert.match(kit,/> 0\.035\) return 64/);assert.match(readFileSync(floor+'i70.js','utf8'),/const step = 2,/);
  const game=readFileSync(floor+'i70.js','utf8');for(const call of ['layoutTowns(STOPS, standing)','standing.push(...riverStrips(r.mile * S, 60))','treeStands(t, sites, standing)','boardAt(m,','boardAt(pb.mile','treesAt(k)','gantryAt(mile, dir)','markerAt(m, dir)','createTowers({','createTrees({'])assert.ok(game.includes(call),call);
  assert.match(game,/kit = k; gfx\.state = 'high'; townBuildings\.setDetail\(true\)/);assert.match(game,/kit = null; townBuildings\.setDetail\(false\); playerCar\.setDetail\(false\); playerBike\.setDetail\(false\); fleet\.setDetail\(false\); trees\.setDetail\(false\); towers\.setDetail\(false\)/);assert.ok(!/ConeGeometry\(2\.4|SphereGeometry\(5, 18/.test(game),'no cones, no ball towers');assert.ok(!/brickMat/.test(game),'no plain blocks left');
+});
+
+test('the university release includes all medical pages, the study guide and eight complete anatomy systems', () => {
+  for (const name of ['ekg','surgery','surgery-focus','surgery-3d','operating-room','cranial','howard','anatomy']) {
+    const path = '/blueback-university/' + name + '.html';
+    assert.ok(existsSync(join(out, path)), path);
+    const policy = sitePagePolicy(path);
+    assert.match(policy, /worker-src 'self' blob:/);
+    assert.match(policy, /script-src 'self' 'wasm-unsafe-eval'/);
+    assert.match(policy, /media-src 'self' data: blob:/);
+    assert.doesNotMatch(policy, /https?:|'unsafe-eval'/);
+  }
+  const guide = '/blueback-university/troponin-study-guide.pdf';
+  assert.equal(assetType(guide, null), 'application/pdf');
+  assert.equal(readFileSync(join(out, guide)).subarray(0,5).toString(), '%PDF-');
+  const { systems } = JSON.parse(read('casino-floor/anatomy/manifest.json'));
+  assert.equal(systems.length, 8);
+  for (const { file, bytes } of systems) {
+    assert.equal(readFileSync(join(out, 'casino-floor/anatomy', file)).length, bytes, file);
+  }
+});
+
+const importDesk = name => import(pathToFileURL(join(out, 'casino-floor', name + '.js')).href);
+test('desks resolve in the deployed build and flight lessons respect mute', async () => {
+  assert.equal(typeof (await importDesk('kc-truth-logistics')).TruthLogisticsLayer, 'function');
+  assert.equal(typeof (await importDesk('kc-offense-copy')).fileOffenseCopy, 'function');
+  assert.equal(typeof (await importDesk('kc-living-code')).createLivingCodePanel, 'function');
+  const {playNarration} = await importDesk('flight-school-narration');
+  const spoken = [];
+  const host = { BBNarrator: { read(text) { spoken.push(text); return true; } } };
+  assert.equal(playNarration('fs-teach-prop', host), true);
+  assert.match(spoken[0], /propeller/i);
+  assert.equal(playNarration('unknown', host), false);
+  host.BBAudio = {enabled:false};
+  assert.equal(playNarration('fs-teach-prop-short', host), false);
+  assert.equal(spoken.length, 1);
+});
+
+test('marina travel uses an existing district and requires a separate launch action', async () => {
+  const {createMarinasDesk} = await importDesk('kc-marinas-desk');
+  const buttons = [], modes = [], trips = [];
+  const doc = {body:{append(){}}, createElement(tag) {
+    const el = {setAttribute(){},append(){},addEventListener(k,f){this[k]=f;},
+      showModal(){this.open=true;},close(){this.open=false;}};
+    if (tag === 'button') buttons.push(el);
+    return el;
+  }};
+  const desk = createMarinasDesk({go:(lat,lon,name)=>trips.push({lat,lon,name}),
+    setMode:mode=>modes.push(mode),say(){},playerLatLon:()=>trips[0]},doc);
+  desk.open();
+  desk.open();
+  assert.equal(buttons.length, 4);
+  const launch = buttons.find(b=>b.textContent.startsWith('Launch'));
+  const trip = buttons.find(b=>b.textContent.includes('River Market')).click();
+  assert.equal(launch.disabled, true);
+  await trip;
+  assert.deepEqual(trips, [{lat:39.109,lon:-94.582,name:'River Market'}]);
+  assert.deepEqual(modes,['orbit']);
+  assert.equal(launch.disabled, false);
+  launch.click();
+  assert.deepEqual(modes,['orbit','boat']);
 });

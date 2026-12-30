@@ -150,14 +150,15 @@ export function policyHtml(x){
  if(has('account'))del.push('<strong>Account and tables:</strong> kept until you ask us to delete them. '+ask+' and your username or guest name. Within 30 days we will delete your username and passphrase record and take your name off past tables.');
  if(has('cabinet'))del.push('<strong>Play records:</strong> spin and credit records are kept as a permanent fairness log. They carry only a random player ID, not your name or contact details. Questions about them can go to '+mail+'.');
  const deviceLine=has('account')?'Your browser or app keeps a sign-in cookie so you stay seated at your tables, along with your sound settings.':has('cabinet')?'Your browser or app keeps a session cookie and your display and sound settings.':has('local')?'Spins and credits are worked out on your device and are not sent to us. The game may save small settings there.':x.facts.length?'Your progress, play credits and settings are saved on your device.':'The game runs on your device. It does not send your play to us.';
- const unique=receives.length||has('voice')||has('camera')||has('alerts')||companies.length;
+ const unique=receives.length||has('near')||has('voice')||has('camera')||has('alerts')||companies.length;
  const body=`<h1>${x.name} — Privacy Addendum</h1>
 <p class="date">Effective ${EFFECTIVE}</p>
 <p>One core <a href="/privacy">Privacy Policy</a> covers every game on bluebackgaming.com, including ${x.name}${x.where?' '+x.where:''}. This addendum lists <strong>only what ${x.name} does differently</strong>. If a subject isn't mentioned here, the core policy is the whole story. ${x.name} is published by Howard Rice, doing business as Blueback Gaming, in Kansas City, Missouri. Privacy questions go to ${mail}.</p>
 <h2>On your device</h2>
 <p>${deviceLine}</p>
 ${unique?`<h2>What is different in ${x.name}</h2>
-${receives.length?li(receives):''}${has('voice')?`
+${receives.length?li(receives):''}${has('near')?`
+<p><strong>How far am I?</strong> If you tap this button and allow location access, your browser estimates the distance to game locations. The comparison runs on this device and your location is not sent to us or saved by the game. You can play without sharing your location.</p>`:''}${has('voice')?`
 <p><strong>Voice chat and your microphone:</strong> voice chat is off until you turn it on and allow microphone access. Your voice is sent only while you hold the talk button. It goes directly to nearby players and is not recorded or stored by us. Because voice connects players directly, other players in voice chat may be able to see your IP address. You can leave voice off and still play.</p>`:''}${has('camera')?`
 <p><strong>Your camera:</strong> the camera is off until you turn it on in the game and allow it in your browser. While it is on, your device works out where your head, shoulders and hands are so a character can react. Each picture is dropped as soon as it is measured. No picture, video or body measurement is saved or sent to us or anyone else. The camera stops when you press stop, leave the tab or close the page.</p>`:''}${has('alerts')?`
 <p><strong>Notifications:</strong> if you allow alerts, the game can show reminders about your estates. They are made on your device from your saved game. You can turn them off in your device settings.</p>`:''}${companies.length?`

@@ -182,3 +182,16 @@ test('flight kernel exports its public API and resolves relative wind in body ax
   assert.deepEqual(moments(roll, [0, 0, 0]), [0, 0, 0]);
   assert.deepEqual(moments(roll, [20, 10, 80], false), moments(identity, [20, 10, 80], false));
 });
+
+test('manual control combines with external forces and honors a custom ground datum', () => {
+  const c = new A.HyperAerospaceCore(1 / 120);
+  c.gnc.setTargetWaypoint(-150,100,0);
+  c.force[0] = 1000;
+  c.externalForce[0] = -500;
+  c.step();
+  assert.ok(c.state[3] > 0 && c.state[3] < 1000 * c.dt / c.mass);
+  c.groundHeight = -5;
+  for (let i=0;i<240;i++) c.step();
+  assert.equal(c.state[1], -5);
+  assert.equal(c.state[4], 0);
+});

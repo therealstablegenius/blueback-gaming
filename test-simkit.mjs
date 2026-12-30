@@ -63,10 +63,17 @@ test('truth ave drills: both decks completable at full score, telemetry holds, t
   assert.equal(drills.downloadDrillLog(null), false);
   const { STREET_JOBS } = await F('prospect-core.js');
   const combined = drills.allStreetJobs();
-  assert.equal(STREET_JOBS.length, 34, 'six street jobs and 28 existing episodes');
+  assert.deepEqual(STREET_JOBS.slice(0, 6).map(j => j.id), ['drop', 'collect', 'sprint', 'getaway', 'cliff', 'kingpin']);
+  const episodes = STREET_JOBS.slice(6);
+  assert.ok(episodes.length >= 29, 'preserve the first 29 episodes');
+  for (const [i, job] of episodes.entries()) {
+    assert.ok(job.id.startsWith('ep' + String(i + 1).padStart(3, '0') + '-'), job.id);
+    assert.equal(drills.resolveJob(job.id)?.id, job.id);
+  }
+  assert.ok(drills.resolveJob('ep029-the-second-giving'));
   assert.equal(drills.DRILL_JOBS.length, 2, 'two drills');
   assert.deepEqual(combined.map(j => j.id), [...STREET_JOBS, ...drills.DRILL_JOBS].map(j => j.id), 'preserve every job and drill in order');
-  assert.equal(new Set(combined.map(j => j.id)).size, 36, 'no duplicate or missing job ids');
+  assert.equal(new Set(combined.map(j => j.id)).size, STREET_JOBS.length + drills.DRILL_JOBS.length, 'no duplicate or missing job ids');
   assert.ok(drills.resolveJob('ep027-the-closing-window'));
   assert.ok(drills.resolveJob('ep028-the-empty-seat'));
   assert.ok(drills.resolveJob('ep026-the-leftover-evergreen'), 'episodes still resolve first');

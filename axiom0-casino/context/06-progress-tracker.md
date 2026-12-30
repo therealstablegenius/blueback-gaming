@@ -1,5 +1,12 @@
 # 06 — Progress Tracker
 
+## 2026-12-29 — University release recovery (tested locally)
+
+- Packaged the missing KC desk imports and existing court and truck pages. The two unavailable modules have compatible implementations using current districts and flight lessons. Flight audio uses the shared voice bank or browser speech, with captions. Original desk recordings were unavailable.
+- Restored waypoint guidance, manual forces and ground contact. Kept one radio per page and preserved background playback. Covered the added street episode and opt-in distance notice.
+- Served the built university pages and published game assets on the Azure adapter. Verified the PDF type, the medical pages' local content policy, all eight anatomy systems and the short links. No changes to student records, settlement, map data or deployment workflows.
+- Local checks passed with 51 core tests and the demo, 658 root tests, 22 mock adapter checks, 25 Azure checks, 20 Genine tests, 231 release tests and 27 standalone lab tests. After moving the truck page styles to its own file, all 40 targeted tests passed. Production status is tracked separately.
+
 ## 2026-12-29 — MED-140 troponin study links (tested locally)
 
 - Added links from EKG Learn and Monitor to the narrated chapter, five ungraded cases and two-page study guide. The original simulator stays open. Connected the lab to the Surgical Simulator under public/blueback-university.

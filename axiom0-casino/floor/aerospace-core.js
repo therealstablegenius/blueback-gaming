@@ -277,6 +277,8 @@ export class HyperAerospaceCore {
     this.geodesy = new GeodesyFrame();
     this.atmo = new AtmosphereAeroSolver();
     this.gnc = new AerospaceGNC();
+    this.autopilotEngaged = false;
+    this.groundHeight = 0;
     this.normalizeQuat = true;
     this._omega = new Float64Array(3);
   }
@@ -285,9 +287,11 @@ export class HyperAerospaceCore {
     const alt = s[1];
     const env = this.atmo.sampleAtmosphere(alt);
     const g = ISA.G0 * (1.0 - 2.0 * alt / WGS84.A);
-    let fx = this.externalForce[0];
-    let fy = this.externalForce[1] - this.mass * g;
-    let fz = this.externalForce[2];
+    // External disturbances remain additive in manual and automatic flight.
+    const command = this.autopilotEngaged ? this.gnc.cmdForce : this.force;
+    let fx = this.externalForce[0] + command[0];
+    let fy = this.externalForce[1] + command[1] - this.mass * g;
+    let fz = this.externalForce[2] + command[2];
     const vx = s[3], vy = s[4], vz = s[5];
     // Zero-GC relative airspeed foundation (wind/shear/gust ready; defaults zero preserve prior)
     const gustPhase = this.gustOmega * this.simTime;
@@ -397,6 +401,8 @@ export class HyperAerospaceCore {
   }
 
   step() {
+    // Hold the guidance command constant through all four integration stages.
+    if (this.autopilotEngaged) this.gnc.computeGuidance(this.state, this.mass, this.maxThrust);
     this.geodesy.computeLocalOmega(this._omega);
     this._evalDerivative(this.state, this._k1);
     for (let i = 0; i < 13; i++) this._tmp[i] = this.state[i] + 0.5 * this.dt * this._k1[i];
@@ -407,6 +413,10 @@ export class HyperAerospaceCore {
     this._evalDerivative(this._tmp, this._k4);
     for (let i = 0; i < 13; i++) {
       this.state[i] += (this.dt / 6.0) * (this._k1[i] + 2*this._k2[i] + 2*this._k3[i] + this._k4[i]);
+    }
+    if (this.state[1] < this.groundHeight) {
+      this.state[1] = this.groundHeight;
+      if (this.state[4] < 0) this.state[4] = 0;
     }
     if (this.normalizeQuat) {
       const qw = this.state[6], qx = this.state[7], qy = this.state[8], qz = this.state[9];
