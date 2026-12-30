@@ -30,7 +30,11 @@ export class NarrationPlayer{
   this.makeAudio=makeAudio;this.onStatus=onStatus;this.now=now;this.enabled=enabled;this.clips=new Map();
   this.pending=[];this.waiting=[];this.loading=false;this.active=null;this.activeFile=null;this.generation=0;this.playAttempt=0;this.started=false;this.problem='';this.paused=false;this.gameplayCaption=null;this.handoffUntil=0;this.handoffRemaining=0;
  }
- status(){return {available:this.clips.size,loading:this.loading,enabled:this.enabled,playing:this.started&&!this.paused&&mediaCanAdvance(this.active),problem:this.problem};}
+ // A cataloged caption without an installed recording is an expected text fallback,
+ // not a playback failure. The current playable caption still owns its display.
+ hasTextOnlyCue(){return !!(this.enabled&&!this.loading&&this.clips.size&&this.gameplayCaption!==null
+   &&!captionKeys(this.gameplayCaption).some(key=>this.clips.has(key)));}
+ status(){return {available:this.clips.size,loading:this.loading,enabled:this.enabled,playing:this.started&&!this.paused&&mediaCanAdvance(this.active),problem:this.problem,captionOnly:this.hasTextOnlyCue()};}
  notify(){this.onStatus(this.status());}
  beginLoad(){
   if(this.loading)return;
@@ -44,7 +48,7 @@ export class NarrationPlayer{
   this.clips=parseNarrationManifest(manifest);this.problem='';
   if(requested.length){
    this.pending=requested.map(key=>this.clips.get(key)).filter(Boolean);
-   if(!this.pending.length)this.problem='Recording unavailable';
+   if(!this.pending.length&&!this.hasTextOnlyCue())this.problem='Recording unavailable';
   }
   if(!this.active&&!this.paused&&this.pending.length)this.next();else this.notify();
  }
@@ -66,7 +70,7 @@ export class NarrationPlayer{
    this.waiting.push(...accepted);this.notify();return accepted.length>0;
   }
   const installed=requested.map(k=>this.clips.get(k)).filter(Boolean);
-  if(!installed.length){this.problem='Recording unavailable';this.notify();return false;}
+  if(!installed.length){this.problem=this.hasTextOnlyCue()?'':'Recording unavailable';this.notify();return false;}
   // A bounded queue avoids uncontrolled backlog in a fast-changing arena.
   this.pending.push(...installed.slice(0,Math.max(0,16-this.pending.length)));
   if(!this.active&&!this.paused)this.next();

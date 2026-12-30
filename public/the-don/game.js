@@ -15,8 +15,8 @@ const panels=['home','briefing','catalog','result'], hud=$('hud'),touch=$('touch
 const stage=$('stage'), radar=$('radar'), rc=radar.getContext('2d');
 const narration=new NarrationPlayer({enabled:narrationEnabled,makeAudio:file=>{const a=new Audio(new URL('./narration/'+file,import.meta.url));a.volume=.75;return a},onStatus:soundLabel});
 function soundLabel(status=narration.status()){
- const b=$('sound');b.textContent=status.loading?'Loading narration…':!status.available?'Narration unavailable':status.enabled?(status.problem?'Narration needs attention':'Narration on'):'Narration off';
- b.title=status.loading?'Checking for installed recordings. Written dialogue remains available.':status.problem||(!status.available?'Recorded audio has not been installed. Written dialogue is still available.':status.enabled?'Disable narration':'Enable narration');
+ const b=$('sound');b.textContent=status.loading?'Loading narration…':!status.available?'Narration unavailable':status.enabled?(status.problem?'Narration needs attention':status.captionOnly?'Text-only cue':'Narration on'):'Narration off';
+ b.title=status.loading?'Checking for installed recordings. Written dialogue remains available.':status.problem||(!status.available?'Recorded audio has not been installed. Written dialogue is still available.':status.enabled?(status.captionOnly?'This cue has no recording. Narration remains enabled; select to disable narration.':'Disable narration'):'Enable narration');
  b.setAttribute('aria-busy',String(status.loading));
  b.setAttribute('aria-pressed',String(status.enabled&&!status.loading&&status.available>0));
 }

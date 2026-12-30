@@ -1,0 +1,73 @@
+name: DON text-only cue status reserve evidence
+on:
+  pull_request:
+    branches: [reserve/don-caption-handoff-20261229]
+    paths:
+      - 'public/the-don/narration-player.js'
+      - 'public/the-don/game.js'
+      - 'the-don-tests/caption-only-status.test.mjs'
+      - 'the-don-tests/caption_only_browser.py'
+      - '.github/workflows/don-caption-status-reserve.yml'
+permissions:
+  contents: read
+jobs:
+  paired:
+    if: github.head_ref == 'reserve/don-caption-status-20261229-1747'
+    runs-on: ubuntu-latest
+    timeout-minutes: 25
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: ${{ github.event.pull_request.head.sha }}
+          fetch-depth: 3
+          persist-credentials: false
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '24'
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: Setup exact renderer and offline browser fixture
+        run: |
+          git merge-base --is-ancestor a5ef388a00f772129be0f70a0bfd03ecaf65e541 HEAD
+          git diff --quiet d31d73a6d1556a01aeb742e607e958502be52933 HEAD -- public/the-don/game.js public/the-don/narration-player.js
+          if ! command -v ffmpeg >/dev/null; then sudo apt-get update && sudo apt-get install -y ffmpeg; fi
+          ffmpeg -version | head -n 1
+          npm install --prefix "$RUNNER_TEMP/don-deps" --ignore-scripts --no-audit --no-fund --no-save three@0.170.0
+          mkdir -p public/casino-floor
+          cp "$RUNNER_TEMP/don-deps/node_modules/three/build/three.module.js" public/casino-floor/
+          cp axiom0-casino/floor/game-input.js public/casino-floor/
+          python -m pip install playwright==1.62.0
+          python -m playwright install --with-deps chromium
+      - name: Reproduce exact parent status then regress candidate
+        run: |
+          set -o pipefail
+          mkdir -p "$RUNNER_TEMP/don-status-evidence" "$RUNNER_TEMP/don-before" "$RUNNER_TEMP/don-after"
+          for phase in before after; do
+            cp -a public/the-don public/casino-floor "$RUNNER_TEMP/don-$phase/"
+          done
+          for path in public/the-don/game.js public/the-don/narration-player.js; do
+            git show a5ef388a00f772129be0f70a0bfd03ecaf65e541:"$path" > "$RUNNER_TEMP/don-before/the-don/$(basename "$path")"
+            cp "$RUNNER_TEMP/don-before/the-don/$(basename "$path")" "$path"
+          done
+          set +e
+          node --test the-don-tests/caption-only-status.test.mjs > "$RUNNER_TEMP/don-status-evidence/before.txt" 2>&1
+          code=$?
+          set -e
+          for path in public/the-don/game.js public/the-don/narration-player.js; do
+            git show HEAD:"$path" > "$path"
+          done
+          cat "$RUNNER_TEMP/don-status-evidence/before.txt"
+          test "$code" -eq 1
+          grep -F '"falseFaults":201' "$RUNNER_TEMP/don-status-evidence/before.txt"
+          grep -F 'fail 3' "$RUNNER_TEMP/don-status-evidence/before.txt"
+          node --test the-don-tests/*.test.mjs | tee "$RUNNER_TEMP/don-status-evidence/after.txt"
+          python the-don-tests/verify_reconciled_audio.py | tee "$RUNNER_TEMP/don-status-evidence/waveforms.txt"
+      - name: Actual desktop and touch playable media status
+        run: |
+          python the-don-tests/caption_only_browser.py --before "$RUNNER_TEMP/don-before" --after "$RUNNER_TEMP/don-after" --output "$RUNNER_TEMP/don-status-evidence"
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: don-caption-status-evidence
+          path: ${{ runner.temp }}/don-status-evidence/

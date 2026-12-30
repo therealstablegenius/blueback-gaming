@@ -1,0 +1,12 @@
+✔ all 201 authored but unrecorded captions are accurately distinguished from media faults (27.300203ms)
+ℹ {"missing":201,"falseFaults":0,"textOnly":201,"heard":0,"mediaCreated":0}
+✔ a late manifest classifies only the active missing caption, while installed cues and partial groups still play (3.745897ms)
+✔ missing manifest, explicit missing replay and genuine media errors remain visible; mute remains independent (2.008328ms)
+ℹ tests 3
+ℹ suites 0
+ℹ pass 3
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 313.269562
