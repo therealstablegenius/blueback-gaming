@@ -1,0 +1,38 @@
+name: Street v118 offline reference verification
+on:
+  pull_request:
+    paths: ['docs/street-atlas/reserve-v118/**', '.github/workflows/street-v118.yml']
+permissions:
+  contents: read
+  actions: read
+jobs:
+  reference:
+    if: github.head_ref == 'reserve/street-v118-mo-topology-regional-london-offsets-20261229'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 12
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: ${{ github.event.pull_request.head.sha }}
+          persist-credentials: false
+      - run: python -m pip install --disable-pip-version-check pyshp==2.3.1 shapely==2.0.7 pyproj==3.7.0
+      - uses: actions/download-artifact@v4
+        with:
+          name: street-v116-london-source-comparison
+          path: /tmp/ldn116
+          run-id: 52539026494
+          github-token: ${{ github.token }}
+      - run: |
+          cd docs/street-atlas/reserve-v118
+          python -m unittest -v test_v118.py
+          python london_offsets.py /tmp/ldn116 ../../../maps/streets/eu-london.json /tmp/v118-london
+          cmp /tmp/v118-london/london-offset-summary.json evidence/london-offset-summary.json
+          python london_offsets.py /tmp/ldn116 ../../../maps/streets/eu-london.json /tmp/v118-replay
+          diff -r /tmp/v118-london /tmp/v118-replay
+      - run: node --test test-map-worker.mjs
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: street-v118-london-replay
+          path: /tmp/v118-london/
+          retention-days: 30

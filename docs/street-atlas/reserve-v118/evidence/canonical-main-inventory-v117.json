@@ -1,0 +1,174 @@
+{
+  "tested_commit": "757420490dff4251841e379ac891ff2aaa7db6d0",
+  "source_main_commit": "ae35d3e95b35d56969e3403bc2101511ec133dbc",
+  "identity_count": 9581,
+  "alias_keys": 731,
+  "alias_rows_resolved": 731,
+  "source_rows": 10318,
+  "byCity": {
+    "ldn": {
+      "n": 976,
+      "frames": [
+        "ldn"
+      ],
+      "missingEvidence": 0,
+      "coordinates": 976,
+      "maxRoundtripDeg": 1.3877787807814457e-17,
+      "referenceFrameXYCompared": 976,
+      "maxStoredReferenceOffsetM": 0.012328633545576778,
+      "offsetOverPoint1M": 0
+    },
+    "kc": {
+      "n": 7672,
+      "frames": [
+        "kc",
+        "Date Night on the Paseo / pnl",
+        "She Devil / car",
+        "Date Night on the Paseo / paseo",
+        "Date Night on the Paseo / plaza",
+        "She Devil / bike",
+        "She Devil / truck",
+        "kc-live"
+      ],
+      "missingEvidence": 0,
+      "coordinates": 7672,
+      "maxRoundtripDeg": 0,
+      "referenceFrameXYCompared": 7583,
+      "maxStoredReferenceOffsetM": 0.07100535422750352,
+      "offsetOverPoint1M": 0
+    },
+    "stl": {
+      "n": 168,
+      "frames": [
+        "stl",
+        "stl-night3-carter",
+        "stl-night2-compton",
+        "stl-night-4",
+        "stl-night-6",
+        "stl-night-7"
+      ],
+      "missingEvidence": 0,
+      "coordinates": 168,
+      "maxRoundtripDeg": 0,
+      "referenceFrameXYCompared": 155,
+      "maxStoredReferenceOffsetM": 0.012371931971074201,
+      "offsetOverPoint1M": 0
+    },
+    "como": {
+      "n": 149,
+      "frames": [
+        "como"
+      ],
+      "missingEvidence": 0,
+      "coordinates": 149,
+      "maxRoundtripDeg": 0,
+      "referenceFrameXYCompared": 149,
+      "maxStoredReferenceOffsetM": 0.012153494039833453,
+      "offsetOverPoint1M": 0
+    },
+    "jc": {
+      "n": 115,
+      "frames": [
+        "jc"
+      ],
+      "missingEvidence": 0,
+      "coordinates": 115,
+      "maxRoundtripDeg": 0,
+      "referenceFrameXYCompared": 115,
+      "maxStoredReferenceOffsetM": 0.010521972888862956,
+      "offsetOverPoint1M": 0
+    },
+    "anc": {
+      "n": 61,
+      "frames": [
+        "anc"
+      ],
+      "missingEvidence": 0,
+      "coordinates": 61,
+      "maxRoundtripDeg": 0,
+      "referenceFrameXYCompared": 61,
+      "maxStoredReferenceOffsetM": 0.006453541102124376,
+      "offsetOverPoint1M": 0
+    },
+    "cpt": {
+      "n": 224,
+      "frames": [
+        "cpt"
+      ],
+      "missingEvidence": 0,
+      "coordinates": 224,
+      "maxRoundtripDeg": 0,
+      "referenceFrameXYCompared": 224,
+      "maxStoredReferenceOffsetM": 0.01376212854145518,
+      "offsetOverPoint1M": 0
+    },
+    "dxb": {
+      "n": 132,
+      "frames": [
+        "dxb"
+      ],
+      "missingEvidence": 0,
+      "coordinates": 132,
+      "maxRoundtripDeg": 0,
+      "referenceFrameXYCompared": 132,
+      "maxStoredReferenceOffsetM": 0.011266774624244138,
+      "offsetOverPoint1M": 0
+    },
+    "tyo": {
+      "n": 83,
+      "frames": [
+        "tyo"
+      ],
+      "missingEvidence": 0,
+      "coordinates": 83,
+      "maxRoundtripDeg": 0,
+      "referenceFrameXYCompared": 83,
+      "maxStoredReferenceOffsetM": 0.012600614711587386,
+      "offsetOverPoint1M": 0
+    },
+    "i70": {
+      "n": 1,
+      "frames": [
+        "i70"
+      ],
+      "missingEvidence": 0,
+      "routeSamples": 1002,
+      "maxEndpointErrorDeg": 0,
+      "maxMidpointErrorDeg": 0
+    }
+  },
+  "city_coordinate_samples": 9580,
+  "stored_reference_xy_pairs": 9478,
+  "new_playable_streets": 0,
+  "inputs": {
+    "docs/street-atlas/v28-kc-ordinal-aliases.csv": "1a9a28dce500d1bd35e97db7bdd6c3e2f789b450882d6789c12a87bcff618c63",
+    "docs/street-atlas/sources/kc-olathe-carriage-v45-2026-12-25.json": "b2895f6f2cb163e85422e2114c5c1ccbe7973ac3ac0a71eac3756f12019d2aad",
+    "docs/street-atlas/ldn.csv": "772cc6dcb9f53000bc8eefc74bbcf453befbcba84bc96dadaf395f8c9244edc8",
+    "docs/street-atlas/kc.csv": "77fcbe7cbeb50ace1cadcb4474aafa91791aec85f86d9fa1e7ef7618af803581",
+    "docs/street-atlas/kc-metro-v29/identities-01.csv": "3d627c1a3cdc3ae16a49153e5858d47ed9b35a25ba7fc39d208e3c01badbabaf",
+    "docs/street-atlas/kc-metro-v29/identities-02.csv": "353a361c79e3a53725747f7eaeaf3c036737b22ea08b538e539a7288c8909cd9",
+    "docs/street-atlas/kc-metro-v29/identities-03.csv": "af8fa97bd1e9c797ae41775790eb03fc8b7995e5e721a2247901d42c3503d529",
+    "docs/street-atlas/kc-metro-v29/identities-04.csv": "b44a69de36f524c7a031d3c6bc3e7a583d03ff2b79305922cd824e1a09755cd2",
+    "docs/street-atlas/kc-metro-v29/identities-05.csv": "eca878dbac870b4a24de4fe6e6649fcdeea6af310f02c3880b8fc48d91e856f5",
+    "docs/street-atlas/kc-metro-v29/identities-06.csv": "d93b2b37ae5a1def572d40e6e89974098d38d26b60f8010b31681fd7ee2f1769",
+    "docs/street-atlas/kc-metro-v29/identities-07.csv": "052a091a1744d121cf5e0fba742ba108b7118819b63d0ca8d6a9d5fbf8312688",
+    "docs/street-atlas/kc-metro-v29/identities-08.csv": "28d810ea26d497cc5f47e460de2e48d620571237540c0969f40f39260fb0608a",
+    "docs/street-atlas/kc-metro-v30/identities-01.csv": "b3a3366305380a858e9a14313505f8dd2f59cd28ec9dcb73ed3f7c3222655f93",
+    "docs/street-atlas/kc-metro-v30/identities-02.csv": "10f7697fa26abd9cd21314134cd5addf648735907eb494151d1939ef3221748f",
+    "docs/street-atlas/kc-metro-v30/identities-03.csv": "9d9cfe512f60647f18d72cd6826d697746490a27251b25d066028c9ace56b95d",
+    "docs/street-atlas/stl.csv": "d3088ea3c3db0fa4f93cda2c3097373490270939dd84d58ce51e45033cc94678",
+    "docs/street-atlas/como.csv": "d3088c5e9de5c0bdc976f82d677af5d391db95ec758ae0d1fcfdb232c9f4f2d7",
+    "docs/street-atlas/jc.csv": "dafbd7541317461a0e052a4cd4af9fb992c88eeb2f7c689c6f339b13e97bc2a6",
+    "docs/street-atlas/anc.csv": "514fe619100c9de4fc9c055dbf2643a75251668c008b54ac6577b65beb07eec4",
+    "docs/street-atlas/cpt.csv": "f43f9d17f7f4d7c41f0df6f3232f83f27c021ebb7c9fb3c3309d259961e9cbcb",
+    "docs/street-atlas/dxb.csv": "463620552dd61dd1c3ee45d64d406e536ff110c9746028f658bce395c9c5a296",
+    "docs/street-atlas/tyo.csv": "4c307c77cca9ee55e8effa7375d4df9327fffcfff7bb4178563835056ead4947",
+    "docs/street-atlas/i70.csv": "ab593d0ae793dd0ad763b706a93edb7bcaa4dc79ba3e2890973341a7384cc1cc",
+    "axiom0-casino/floor/truth-ave-core.js": "007e0597125c391422cb5a3d02b55d4154c48f069bcc4335e246d9a0789b256e",
+    "axiom0-casino/floor/truth-ave-city.js": "dc620dcddd812649e3b809a2dd1a2b8165c7005e6c003ea6a1fa0ad223053fa6",
+    "axiom0-casino/floor/werewolf-tour.js": "b731771523f410a067d4bdebc2598c8b7c62d82395c3011904bc579272e88720",
+    "tools/street-atlas/build-kc-live-inventory.mjs": "19feb9bfc2d73d414ce7855c659221dcb7e17c8dca7b97d3e63f175f8a005b46",
+    "axiom0-casino/floor/i70-route.js": "59459a78252e1785382626a96b4c1b83850efb7f930218b75d81aa7c888775e3"
+  },
+  "scope": "Primary canonical ledger plus original rows and alias/hold evidence. Historical reference backfill overlays remain in their versioned source files and are not replaced by this export. Offset vs rounded stored references, not field accuracy or gameplay. Different scene frames not scored against city frame."
+}
