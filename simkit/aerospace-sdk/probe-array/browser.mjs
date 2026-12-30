@@ -24,9 +24,11 @@ try{
    await page.goto(origin+'/probe-array/?tier='+tier);await page.waitForFunction(()=>window.probeArrayFixture?.webgl===true);
    const state=()=>page.evaluate(()=>window.probeArrayFixture);const snap=name=>page.locator('#stage').screenshot({path:resolve(out,tier+'-'+name+'.png'),animations:'disabled'});
    const press=async name=>{const b=page.getByRole('button',{name});if(touch)await b.tap();else{await b.focus();await page.keyboard.press('Enter')}};
-   const before=await state();assert.equal(before.three,'170');assert.equal(before.triangles,baselineTriangles);assert.equal(before.calls,14);assert.equal(before.fraction,1);await snap('before');
-   await press('Cell array');await page.waitForFunction(()=>window.probeArrayFixture?.mode==='cells');const after=await state();
-   assert.deepEqual(after.camera,before.camera);assert.deepEqual(after.projection,before.projection);assert.deepEqual(after.size,before.size);
+   const fit=v=>{assert.ok(v.bounds.maxX>v.bounds.minX&&v.bounds.maxY>v.bounds.minY);
+    assert.ok(v.bounds.minX>=12&&v.bounds.maxX<=v.size[0]-13&&v.bounds.minY>=12&&v.bounds.maxY<=v.size[1]-13,JSON.stringify(v.bounds))};
+   const before=await state();fit(before);assert.equal(before.three,'170');assert.equal(before.triangles,baselineTriangles);assert.equal(before.calls,14);assert.equal(before.fraction,1);await snap('before');
+   await press('Cell array');await page.waitForFunction(()=>window.probeArrayFixture?.mode==='cells');const after=await state();fit(after);
+   assert.equal(after.zoom,before.zoom);assert.deepEqual(after.camera,before.camera);assert.deepEqual(after.projection,before.projection);assert.deepEqual(after.size,before.size);
    const plan=arrayPlan(tier);assert.equal(after.triangles-before.triangles,plan.additionalTriangles);assert.equal(after.calls-before.calls,plan.additionalDrawCalls);
    assert.equal(after.cellCount,64);assert.notEqual(after.hash,before.hash);await snap('after');
    await page.getByLabel('Lighting').selectOption('5.739');await page.waitForFunction(()=>window.probeArrayFixture?.degrees===5.739);const partial=await state();assert.ok(partial.fraction>.49&&partial.fraction<.51);assert.notEqual(partial.hash,after.hash);

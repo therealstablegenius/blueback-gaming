@@ -45,10 +45,19 @@ function update(){
  if(available){
   detail.group.visible=enabled;for(const p of plates)p.material=enabled?backing:blue;
   const w=stage.clientWidth,h=stage.clientHeight;renderer.setSize(w,h,false);
-  camera.aspect=w/h;camera.updateProjectionMatrix();sun.intensity=2.5*fraction;renderer.render(scene,camera);
+  camera.aspect=w/h;camera.zoom=Math.min(1,camera.aspect/.98);camera.updateProjectionMatrix();sun.intensity=2.5*fraction;renderer.render(scene,camera);
   const gl=renderer.getContext(),bytes=new Uint8Array(w*h*4);gl.readPixels(0,0,w,h,gl.RGBA,gl.UNSIGNED_BYTE,bytes);
   let hash=2166136261;for(const b of bytes)hash=Math.imul(hash^b,16777619)>>>0;
-  Object.assign(info,{hash,size:[w,h],camera:camera.matrixWorld.toArray(),projection:camera.projectionMatrix.toArray(),calls:renderer.info.render.calls,triangles:renderer.info.render.triangles,three:T.REVISION});
+  // Background is uniform; compare each pixel with the corner background.
+  // The fixture has no floor or sky texture, so this bounds the visible probe.
+  let minX=w,maxX=-1,minY=h,maxY=-1;
+  for(let i=0;i<bytes.length;i+=4){
+   if(bytes[i]===bytes[0]&&bytes[i+1]===bytes[1]&&bytes[i+2]===bytes[2])continue;
+   const pixel=i/4,x=pixel%w,y=Math.floor(pixel/w);
+   minX=Math.min(minX,x);maxX=Math.max(maxX,x);minY=Math.min(minY,y);maxY=Math.max(maxY,y);
+  }
+  const bounds={minX,maxX,minY,maxY};
+  Object.assign(info,{hash,bounds,zoom:camera.zoom,size:[w,h],camera:camera.matrixWorld.toArray(),projection:camera.projectionMatrix.toArray(),calls:renderer.info.render.calls,triangles:renderer.info.render.triangles,three:T.REVISION});
  }
  window.probeArrayFixture=info;
 }
