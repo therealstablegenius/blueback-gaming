@@ -1,0 +1,18 @@
+{"poses":1600,"wheelContacts":4800,"maxPlaneResidualM":3.219646771412954e-14,"maxRadiusResidualM":1.3655743202889425e-14,"maxTrackResidualM":2.842170943040401e-14}
+{"wheelVelocityChecks":270,"maxSpeedResidualMps":1.4536278847288031e-9,"maxVectorResidualMps":1.4542456996373984e-9}
+✔ flat reference route: analytic endpoints and time labels for both turn directions (3.735179ms)
+✔ continuity, smooth stop and true pavement path distance (10.358009ms)
+✔ fuel/park/hangar stationary and only fictional fuel changes (0.414725ms)
+✔ orthonormal plane, rigid tricycle distances and wheel contact across 10 headings, slopes and both turns (27.885113ms)
+✔ main-wheel inner/outer paths and nose path match analytic quarter arc on both sides (0.353412ms)
+✔ central differences verify axle and each wheel velocity, rolling direction and roll-distance derivative (3.037938ms)
+✔ deterministic random access, state isolation and invalid data rejection (1.458668ms)
+✔ exact current observed buffer rejects synthetic service frames and mixed tracks (8.585178ms)
+ℹ tests 8
+ℹ suites 0
+ℹ pass 8
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 216.921397

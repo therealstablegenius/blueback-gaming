@@ -1,0 +1,57 @@
+{"poses":1600,"wheelContacts":4800,"maxPlaneResidualM":3.219646771412954e-14,"maxRadiusResidualM":1.3655743202889425e-14,"maxTrackResidualM":2.842170943040401e-14}
+✔ flat reference route: analytic endpoints and time labels for both turn directions (2.195999ms)
+✔ continuity, smooth stop and true pavement path distance (5.112925ms)
+✔ fuel/park/hangar stationary and only fictional fuel changes (0.323778ms)
+✔ orthonormal plane, rigid tricycle distances and wheel contact across 10 headings, slopes and both turns (26.70249ms)
+✖ main-wheel inner/outer paths and nose path match analytic quarter arc on both sides (1.184364ms)
+✖ central differences verify axle and each wheel velocity, rolling direction and roll-distance derivative (0.720596ms)
+✔ deterministic random access, state isolation and invalid data rejection (1.516306ms)
+✔ exact current observed buffer rejects synthetic service frames and mixed tracks (7.650459ms)
+ℹ tests 8
+ℹ suites 0
+ℹ pass 6
+ℹ fail 2
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 148.046048
+
+✖ failing tests:
+
+test at experiments/mobility/airport-turn-service.test.mjs:64:1
+✖ main-wheel inner/outer paths and nose path match analytic quarter arc on both sides (1.184364ms)
+  AssertionError [ERR_ASSERTION]: 24.000000000000004 vs 24.458262610055748 (tolerance 1e-9)
+      at close (file:///workspace/scratch/4016f27eda69/mobility-turn-reserve/experiments/mobility/airport-turn-service.test.mjs:7:36)
+      at TestContext.<anonymous> (file:///workspace/scratch/4016f27eda69/mobility-turn-reserve/experiments/mobility/airport-turn-service.test.mjs:69:3)
+      at Test.runInAsyncScope (node:internal/test_runner/test:882:14)
+      at Test.run (node:internal/test_runner/test:1432:25)
+      at Test.processPendingSubtests (node:internal/test_runner/test:1004:18)
+      at Test.postRun (node:internal/test_runner/test:1572:19)
+      at Test.run (node:internal/test_runner/test:1497:12)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:1004:7) {
+    generatedMessage: false,
+    code: 'ERR_ASSERTION',
+    actual: false,
+    expected: true,
+    operator: '==',
+    diff: 'simple'
+  }
+
+test at experiments/mobility/airport-turn-service.test.mjs:76:1
+✖ central differences verify axle and each wheel velocity, rolling direction and roll-distance derivative (0.720596ms)
+  AssertionError [ERR_ASSERTION]: 1.580246912952532 vs 1.6104205833781562 (tolerance 0.000001)
+      at close (file:///workspace/scratch/4016f27eda69/mobility-turn-reserve/experiments/mobility/airport-turn-service.test.mjs:7:36)
+      at TestContext.<anonymous> (file:///workspace/scratch/4016f27eda69/mobility-turn-reserve/experiments/mobility/airport-turn-service.test.mjs:88:5)
+      at Test.runInAsyncScope (node:internal/test_runner/test:882:14)
+      at Test.run (node:internal/test_runner/test:1432:25)
+      at Test.processPendingSubtests (node:internal/test_runner/test:1004:18)
+      at Test.postRun (node:internal/test_runner/test:1572:19)
+      at Test.run (node:internal/test_runner/test:1497:12)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:1004:7) {
+    generatedMessage: false,
+    code: 'ERR_ASSERTION',
+    actual: false,
+    expected: true,
+    operator: '==',
+    diff: 'simple'
+  }
