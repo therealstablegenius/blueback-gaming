@@ -68,7 +68,14 @@ export function sedan(p,m,x,y,z,gary=false){const g=group(p,x,y,z);
  for(let k of [-1,1]){for(let a of [-1,1]){const w=add(g,new T.CylinderGeometry(.37,.37,.2,18),m.black,k*.95,.37,a*1.36);w.rotation.z=Math.PI/2;const rim=add(g,new T.CylinderGeometry(.19,.19,.21,10),m.iron,k*.96,.37,a*1.36);rim.rotation.z=Math.PI/2}box(g,bodyMat,k*.84,1.27,.03,.05,.68,.12);box(g,m.white,k*.60,.72,-2.16,.44,.24,.045);box(g,m.red,k*.65,.7,2.16,.35,.23,.04)}
  box(g,m.iron,0,.50,-2.17,1.76,.15,.12);box(g,m.black,0,.75,-2.18,.76,.22,.055);box(g,m.iron,0,.5,2.18,1.76,.15,.12);if(gary){let a=person(g,m,.43,.3,.15,{gary:true});a.g.scale.setScalar(.66);a.g.rotation.y=Math.PI}
  return g}
-export function dog(p,m,x,y,z){const g=group(p,x,y,z);let body=sphere(g,m.ash,0,.44,0,.26,.25,.58);sphere(g,m.ash,0,.60,.44,.22,.22,.24);sphere(g,m.black,0,.55,.65,.14,.09,.10);for(let k of [-1,1]){add(g,CONE,m.ash,k*.16,.82,.36,.1,.22,.12);for(let d of [-1,1])beam(g,m.ash,V(k*.17,.35,d*.35),V(k*.17,.03,d*.35),.055)}beam(g,m.ash,V(0,.52,-.51),V(0,.75,-.96),.055);return g}
+export function dog(p,m,x,y,z){const g=group(p,x,y,z);let body=sphere(g,m.ash,0,.44,0,.26,.25,.58);sphere(g,m.ash,0,.60,.44,.22,.22,.24);sphere(g,m.black,0,.55,.65,.14,.09,.10);for(let k of [-1,1]){add(g,CONE,m.ash,k*.16,.82,.36,.1,.22,.12);for(let d of [-1,1])beam(g,m.ash,V(k*.17,.35,d*.35),V(k*.17,.03,d*.35),.055)}beam(g,m.ash,V(0,.52,-.51),V(0,.75,-.96),.055);
+ // Original stray: a flat pad and rounded paw join each existing vertical shin.
+ // Keep the stylized torso, stance, pose and materials; only the soles reach y=0.
+ for(const k of [-1,1])for(const d of [-1,1]){
+  const px=k*.17,pz=d*.35+.035;
+  box(g,m.black,px,.012,pz,.10,.024,.145).name='stray paw pad';
+  sphere(g,m.ash,px,.047,pz,.068,.045,.098).name='stray paw upper';
+ }return g}
 export function throne(p,m,x,y,z,r){const g=group(p,x,y,z);for(let i=0;i<3;i++)box(g,m.stone,0,.15+i*.23,0,3.4-i*.5,.3,3-i*.5);box(g,m.black,0,1.75,-.55,1.6,2.3,.45);box(g,m.iron,0,.92,.16,1.72,.21,1.28);for(let k of [-1,1]){beam(g,m.iron,V(k*.9,.8,.4),V(k*.9,1.4,.4),.16);box(g,m.wood,k*.9,1.42,-.06,.3,.2,1.45);chain(g,m.iron,V(k*.83,1.05,.15),V(k*2.3,.1,1.5),9)}
  for(let i=0;i<15;i++){let a=(i-7)*.14;beam(g,m.bone,V(Math.sin(a)*.7,1.7,-.7),V(Math.sin(a)*1.75,2.5+Math.cos(a)*1.4,-.75),.055)}crownSkull(g,m,0,3.05,-.38,.6);return g}
 export function puddles(p,m,r,w,l){const mat=new T.MeshStandardMaterial({color:0x59706a,metalness:.68,roughness:.16,transparent:true,opacity:.25});for(let i=0;i<28;i++){let q=add(p,new T.CircleGeometry(1,16),mat,(r()-.5)*w,.014,(r()-.72)*l, .9+r()*2.3, .35+r()*1.2,1);q.rotation.x=-Math.PI/2}}

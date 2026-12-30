@@ -1,0 +1,1938 @@
+{
+  "pinnedBefore": "3be3b59f5f2dd58678b4255958af1a94ae36e1b4",
+  "profiles": {
+    "desktop": {
+      "before": {
+        "fixture": {
+          "projection": [
+            2.1543784760226776,
+            0,
+            0,
+            0,
+            0,
+            3.077683537175254,
+            0,
+            0,
+            0,
+            0,
+            -1.0040080160320641,
+            -1,
+            0,
+            0,
+            -0.10020040080160321,
+            0
+          ],
+          "matrix": [
+            0.7999999999999998,
+            -6.938893903907228e-18,
+            -0.6000000000000001,
+            0,
+            -0.06167161636685482,
+            0.9947034897879807,
+            -0.08222882182247307,
+            0,
+            0.5968220938727886,
+            0.10278602727809136,
+            0.7957627918303845,
+            0,
+            1.8,
+            0.74,
+            2.4,
+            1
+          ],
+          "minY": 0.030000000000000027,
+          "meshCount": 10,
+          "draws": 11,
+          "triangles": 1114,
+          "width": 1000,
+          "height": 700,
+          "revision": "170"
+        },
+        "cases": [
+          {
+            "id": 4,
+            "start": {
+              "id": 4,
+              "world": "shack",
+              "mode": "mercy",
+              "title": "The Shack",
+              "phase": "play",
+              "cues": {
+                "total": 1000,
+                "base": 100,
+                "tags": 10,
+                "last": null
+              },
+              "bridge": null,
+              "targets": [
+                {
+                  "x": 0,
+                  "z": -14.1,
+                  "done": false,
+                  "i": 0
+                }
+              ],
+              "enemy": null,
+              "objects": 12,
+              "player": [
+                0,
+                0,
+                8
+              ],
+              "hp": 100,
+              "soul": 100,
+              "progress": 0,
+              "completed": false,
+              "mercyCount": 0,
+              "seals": 0,
+              "runeOrder": [],
+              "route": null,
+              "foley": {
+                "cues": [
+                  "tin roof rainfall",
+                  "corrugated iron flexing",
+                  "The stray shifts near the damp mattresses"
+                ],
+                "emitted": 0,
+                "dread": 0.0012000000000000001
+              },
+              "triangles": 27609,
+              "draws": 370,
+              "audio": {
+                "ready": false,
+                "region": null,
+                "duration": null
+              }
+            },
+            "moved": {
+              "id": 4,
+              "world": "shack",
+              "mode": "mercy",
+              "title": "The Shack",
+              "phase": "play",
+              "cues": {
+                "total": 1000,
+                "base": 100,
+                "tags": 10,
+                "last": null
+              },
+              "bridge": null,
+              "targets": [
+                {
+                  "x": 0,
+                  "z": -14.1,
+                  "done": false,
+                  "i": 0
+                }
+              ],
+              "enemy": null,
+              "objects": 12,
+              "player": [
+                0,
+                0,
+                7.717120000000001
+              ],
+              "hp": 100,
+              "soul": 100,
+              "progress": 0,
+              "completed": false,
+              "mercyCount": 0,
+              "seals": 0,
+              "runeOrder": [],
+              "route": null,
+              "foley": {
+                "cues": [
+                  "tin roof rainfall",
+                  "corrugated iron flexing",
+                  "The stray shifts near the damp mattresses"
+                ],
+                "emitted": 0,
+                "dread": 0.009711304315522997
+              },
+              "triangles": 27609,
+              "draws": 370,
+              "audio": {
+                "ready": false,
+                "region": null,
+                "duration": null
+              }
+            },
+            "close": {
+              "id": 4,
+              "world": "shack",
+              "mode": "mercy",
+              "title": "The Shack",
+              "phase": "play",
+              "cues": {
+                "total": 1000,
+                "base": 100,
+                "tags": 10,
+                "last": null
+              },
+              "bridge": null,
+              "targets": [
+                {
+                  "x": 0,
+                  "z": -14.1,
+                  "done": false,
+                  "i": 0
+                }
+              ],
+              "enemy": null,
+              "objects": 12,
+              "player": [
+                0,
+                0,
+                -13.9
+              ],
+              "hp": 100,
+              "soul": 100,
+              "progress": 0,
+              "completed": false,
+              "mercyCount": 0,
+              "seals": 0,
+              "runeOrder": [],
+              "route": null,
+              "foley": {
+                "cues": [
+                  "tin roof rainfall",
+                  "corrugated iron flexing",
+                  "The stray shifts near the damp mattresses"
+                ],
+                "emitted": 0,
+                "dread": 0.011169992655300649
+              },
+              "triangles": 17881,
+              "draws": 180,
+              "audio": {
+                "ready": false,
+                "region": null,
+                "duration": null
+              }
+            },
+            "done": {
+              "id": 4,
+              "world": "shack",
+              "mode": "mercy",
+              "title": "The Shack",
+              "phase": "bridge",
+              "cues": {
+                "total": 1000,
+                "base": 100,
+                "tags": 10,
+                "last": null
+              },
+              "bridge": 5,
+              "targets": [
+                {
+                  "x": 0,
+                  "z": -14.1,
+                  "done": true,
+                  "i": 0
+                }
+              ],
+              "enemy": null,
+              "objects": 12,
+              "player": [
+                0,
+                0,
+                -13.9
+              ],
+              "hp": 95,
+              "soul": 100,
+              "progress": 1,
+              "completed": true,
+              "mercyCount": 1,
+              "seals": 0,
+              "runeOrder": [],
+              "route": null,
+              "foley": {
+                "cues": [
+                  "tin roof rainfall",
+                  "corrugated iron flexing",
+                  "The stray shifts near the damp mattresses"
+                ],
+                "emitted": 0,
+                "dread": 0.02397217404967978
+              },
+              "triangles": 17881,
+              "draws": 180,
+              "audio": {
+                "ready": false,
+                "region": null,
+                "duration": null
+              }
+            }
+          },
+          {
+            "id": 41,
+            "start": {
+              "id": 41,
+              "world": "road",
+              "mode": "mercy",
+              "title": "The Dog at the Crossing",
+              "phase": "play",
+              "cues": {
+                "total": 1000,
+                "base": 100,
+                "tags": 10,
+                "last": null
+              },
+              "bridge": null,
+              "targets": [
+                {
+                  "x": 0,
+                  "z": -14.1,
+                  "done": false,
+                  "i": 0
+                }
+              ],
+              "enemy": null,
+              "objects": 12,
+              "player": [
+                0,
+                0,
+                8
+              ],
+              "hp": 100,
+              "soul": 100,
+              "progress": 0,
+              "completed": false,
+              "mercyCount": 1,
+              "seals": 0,
+              "runeOrder": [],
+              "route": null,
+              "foley": {
+                "cues": [
+                  "rain across the road",
+                  "wind across the dead street",
+                  "The stray crosses wet gravel"
+                ],
+                "emitted": 0,
+                "dread": 0.008400000000000001
+              },
+              "triangles": 18615,
+              "draws": 195,
+              "audio": {
+                "ready": false,
+                "region": null,
+                "duration": null
+              }
+            },
+            "moved": {
+              "id": 41,
+              "world": "road",
+              "mode": "mercy",
+              "title": "The Dog at the Crossing",
+              "phase": "play",
+              "cues": {
+                "total": 1000,
+                "base": 100,
+                "tags": 10,
+                "last": null
+              },
+              "bridge": null,
+              "targets": [
+                {
+                  "x": 0,
+                  "z": -14.1,
+                  "done": false,
+                  "i": 0
+                }
+              ],
+              "enemy": null,
+              "objects": 12,
+              "player": [
+                0,
+                0,
+                7.770559999999998
+              ],
+              "hp": 100,
+              "soul": 100,
+              "progress": 0,
+              "completed": false,
+              "mercyCount": 1,
+              "seals": 0,
+              "runeOrder": [],
+              "route": null,
+              "foley": {
+                "cues": [
+                  "rain across the road",
+                  "wind across the dead street",
+                  "The stray crosses wet gravel"
+                ],
+                "emitted": 0,
+                "dread": 0.06466181501850027
+              },
+              "triangles": 18615,
+              "draws": 195,
+              "audio": {
+                "ready": false,
+                "region": null,
+                "duration": null
+              }
+            },
+            "close": {
+              "id": 41,
+              "world": "road",
+              "mode": "mercy",
+              "title": "The Dog at the Crossing",
+              "phase": "play",
+              "cues": {
+                "total": 1000,
+                "base": 100,
+                "tags": 10,
+                "last": null
+              },
+              "bridge": null,
+              "targets": [
+                {
+                  "x": 0,
+                  "z": -14.1,
+                  "done": false,
+                  "i": 0
+                }
+              ],
+              "enemy": null,
+              "objects": 12,
+              "player": [
+                0,
+                0,
+                -13.9
+              ],
+              "hp": 100,
+              "soul": 100,
+              "progress": 0,
+              "completed": false,
+              "mercyCount": 1,
+              "seals": 0,
+              "runeOrder": [],
+              "route": null,
+              "foley": {
+                "cues": [
+                  "rain across the road",
+                  "wind across the dead street",
+                  "The stray crosses wet gravel"
+                ],
+                "emitted": 0,
+                "dread": 0.06995804789761226
+              },
+              "triangles": 10655,
+              "draws": 96,
+              "audio": {
+                "ready": false,
+                "region": null,
+                "duration": null
+              }
+            },
+            "done": {
+              "id": 41,
+              "world": "road",
+              "mode": "mercy",
+              "title": "The Dog at the Crossing",
+              "phase": "bridge",
+              "cues": {
+                "total": 1000,
+                "base": 100,
+                "tags": 10,
+                "last": null
+              },
+              "bridge": 42,
+              "targets": [
+                {
+                  "x": 0,
+                  "z": -14.1,
+                  "done": true,
+                  "i": 0
+                }
+              ],
+              "enemy": null,
+              "objects": 12,
+              "player": [
+                0,
+                0,
+                -13.9
+              ],
+              "hp": 95,
+              "soul": 100,
+              "progress": 1,
+              "completed": true,
+              "mercyCount": 2,
+              "seals": 0,
+              "runeOrder": [],
+              "route": null,
+              "foley": {
+                "cues": [
+                  "rain across the road",
+                  "wind across the dead street",
+                  "The stray crosses wet gravel"
+                ],
+                "emitted": 0,
+                "dread": 0.17111371748279341
+              },
+              "triangles": 10655,
+              "draws": 96,
+              "audio": {
+                "ready": false,
+                "region": null,
+                "duration": null
+              }
+            }
+          }
+        ],
+        "errors": [],
+        "outside": [],
+        "httpFailures": []
+      },
+      "after": {
+        "fixture": {
+          "projection": [
+            2.1543784760226776,
+            0,
+            0,
+            0,
+            0,
+            3.077683537175254,
+            0,
+            0,
+            0,
+            0,
+            -1.0040080160320641,
+            -1,
+            0,
+            0,
+            -0.10020040080160321,
+            0
+          ],
+          "matrix": [
+            0.7999999999999998,
+            -6.938893903907228e-18,
+            -0.6000000000000001,
+            0,
+            -0.06167161636685482,
+            0.9947034897879807,
+            -0.08222882182247307,
+            0,
+            0.5968220938727886,
+            0.10278602727809136,
+            0.7957627918303845,
+            0,
+            1.8,
+            0.74,
+            2.4,
+            1
+          ],
+          "minY": 0,
+          "meshCount": 18,
+          "draws": 19,
+          "triangles": 2170,
+          "width": 1000,
+          "height": 700,
+          "revision": "170"
+        },
+        "cases": [
+          {
+            "id": 4,
+            "start": {
+              "id": 4,
+              "world": "shack",
+              "mode": "mercy",
+              "title": "The Shack",
+              "phase": "play",
+              "cues": {
+                "total": 1000,
+                "base": 100,
+                "tags": 10,
+                "last": null
+              },
+              "bridge": null,
+              "targets": [
+                {
+                  "x": 0,
+                  "z": -14.1,
+                  "done": false,
+                  "i": 0
+                }
+              ],
+              "enemy": null,
+              "objects": 12,
+              "player": [
+                0,
+                0,
+                8
+              ],
+              "hp": 100,
+              "soul": 100,
+              "progress": 0,
+              "completed": false,
+              "mercyCount": 0,
+              "seals": 0,
+              "runeOrder": [],
+              "route": null,
+              "foley": {
+                "cues": [
+                  "tin roof rainfall",
+                  "corrugated iron flexing",
+                  "The stray shifts near the damp mattresses"
+                ],
+                "emitted": 0,
+                "dread": 0.0012000000000000001
+              },
+              "triangles": 28665,
+              "draws": 378,
+              "audio": {
+                "ready": false,
+                "region": null,
+                "duration": null
+              }
+            },
+            "moved": {
+              "id": 4,
+              "world": "shack",
+              "mode": "mercy",
+              "title": "The Shack",
+              "phase": "play",
+              "cues": {
+                "total": 1000,
+                "base": 100,
+                "tags": 10,
+                "last": null
+              },
+              "bridge": null,
+              "targets": [
+                {
+                  "x": 0,
+                  "z": -14.1,
+                  "done": false,
+                  "i": 0
+                }
+              ],
+              "enemy": null,
+              "objects": 12,
+              "player": [
+                0,
+                0,
+                7.717439999999999
+              ],
+              "hp": 100,
+              "soul": 100,
+              "progress": 0,
+              "completed": false,
+              "mercyCount": 0,
+              "seals": 0,
+              "runeOrder": [],
+              "route": null,
+              "foley": {
+                "cues": [
+                  "tin roof rainfall",
+                  "corrugated iron flexing",
+                  "The stray shifts near the damp mattresses"
+                ],
+                "emitted": 0,
+                "dread": 0.008815021693054575
+              },
+              "triangles": 28665,
+              "draws": 378,
+              "audio": {
+                "ready": false,
+                "region": null,
+                "duration": null
+              }
+            },
+            "close": {
+              "id": 4,
+              "world": "shack",
+              "mode": "mercy",
+              "title": "The Shack",
+              "phase": "play",
+              "cues": {
+                "total": 1000,
+                "base": 100,
+                "tags": 10,
+                "last": null
+              },
+              "bridge": null,
+              "targets": [
+                {
+                  "x": 0,
+                  "z": -14.1,
+                  "done": false,
+                  "i": 0
+                }
+              ],
+              "enemy": null,
+              "objects": 12,
+              "player": [
+                0,
+                0,
+                -13.9
+              ],
+              "hp": 100,
+              "soul": 100,
+              "progress": 0,
+              "completed": false,
+              "mercyCount": 0,
+              "seals": 0,
+              "runeOrder": [],
+              "route": null,
+              "foley": {
+                "cues": [
+                  "tin roof rainfall",
+                  "corrugated iron flexing",
+                  "The stray shifts near the damp mattresses"
+                ],
+                "emitted": 0,
+                "dread": 0.010363846429133391
+              },
+              "triangles": 18937,
+              "draws": 188,
+              "audio": {
+                "ready": false,
+                "region": null,
+                "duration": null
+              }
+            },
+            "done": {
+              "id": 4,
+              "world": "shack",
+              "mode": "mercy",
+              "title": "The Shack",
+              "phase": "bridge",
+              "cues": {
+                "total": 1000,
+                "base": 100,
+                "tags": 10,
+                "last": null
+              },
+              "bridge": 5,
+              "targets": [
+                {
+                  "x": 0,
+                  "z": -14.1,
+                  "done": true,
+                  "i": 0
+                }
+              ],
+              "enemy": null,
+              "objects": 12,
+              "player": [
+                0,
+                0,
+                -13.9
+              ],
+              "hp": 95,
+              "soul": 100,
+              "progress": 1,
+              "completed": true,
+              "mercyCount": 1,
+              "seals": 0,
+              "runeOrder": [],
+              "route": null,
+              "foley": {
+                "cues": [
+                  "tin roof rainfall",
+                  "corrugated iron flexing",
+                  "The stray shifts near the damp mattresses"
+                ],
+                "emitted": 0,
+                "dread": 0.024046176914516132
+              },
+              "triangles": 18937,
+              "draws": 188,
+              "audio": {
+                "ready": false,
+                "region": null,
+                "duration": null
+              }
+            }
+          },
+          {
+            "id": 41,
+            "start": {
+              "id": 41,
+              "world": "road",
+              "mode": "mercy",
+              "title": "The Dog at the Crossing",
+              "phase": "play",
+              "cues": {
+                "total": 1000,
+                "base": 100,
+                "tags": 10,
+                "last": null
+              },
+              "bridge": null,
+              "targets": [
+                {
+                  "x": 0,
+                  "z": -14.1,
+                  "done": false,
+                  "i": 0
+                }
+              ],
+              "enemy": null,
+              "objects": 12,
+              "player": [
+                0,
+                0,
+                8
+              ],
+              "hp": 100,
+              "soul": 100,
+              "progress": 0,
+              "completed": false,
+              "mercyCount": 1,
+              "seals": 0,
+              "runeOrder": [],
+              "route": null,
+              "foley": {
+                "cues": [
+                  "rain across the road",
+                  "wind across the dead street",
+                  "The stray crosses wet gravel"
+                ],
+                "emitted": 0,
+                "dread": 0.008400000000000001
+              },
+              "triangles": 19671,
+              "draws": 203,
+              "audio": {
+                "ready": false,
+                "region": null,
+                "duration": null
+              }
+            },
+            "moved": {
+              "id": 41,
+              "world": "road",
+              "mode": "mercy",
+              "title": "The Dog at the Crossing",
+              "phase": "play",
+              "cues": {
+                "total": 1000,
+                "base": 100,
+                "tags": 10,
+                "last": null
+              },
+              "bridge": null,
+              "targets": [
+                {
+                  "x": 0,
+                  "z": -14.1,
+                  "done": false,
+                  "i": 0
+                }
+              ],
+              "enemy": null,
+              "objects": 12,
+              "player": [
+                0,
+                0,
+                7.770559999999998
+              ],
+              "hp": 100,
+              "soul": 100,
+              "progress": 0,
+              "completed": false,
+              "mercyCount": 1,
+              "seals": 0,
+              "runeOrder": [],
+              "route": null,
+              "foley": {
+                "cues": [
+                  "rain across the road",
+                  "wind across the dead street",
+                  "The stray crosses wet gravel"
+                ],
+                "emitted": 0,
+                "dread": 0.06271933439667113
+              },
+              "triangles": 19671,
+              "draws": 203,
+              "audio": {
+                "ready": false,
+                "region": null,
+                "duration": null
+              }
+            },
+            "close": {
+              "id": 41,
+              "world": "road",
+              "mode": "mercy",
+              "title": "The Dog at the Crossing",
+              "phase": "play",
+              "cues": {
+                "total": 1000,
+                "base": 100,
+                "tags": 10,
+                "last": null
+              },
+              "bridge": null,
+              "targets": [
+                {
+                  "x": 0,
+                  "z": -14.1,
+                  "done": false,
+                  "i": 0
+                }
+              ],
+              "enemy": null,
+              "objects": 12,
+              "player": [
+                0,
+                0,
+                -13.9
+              ],
+              "hp": 100,
+              "soul": 100,
+              "progress": 0,
+              "completed": false,
+              "mercyCount": 1,
+              "seals": 0,
+              "runeOrder": [],
+              "route": null,
+              "foley": {
+                "cues": [
+                  "rain across the road",
+                  "wind across the dead street",
+                  "The stray crosses wet gravel"
+                ],
+                "emitted": 0,
+                "dread": 0.0681088063456309
+              },
+              "triangles": 11711,
+              "draws": 104,
+              "audio": {
+                "ready": false,
+                "region": null,
+                "duration": null
+              }
+            },
+            "done": {
+              "id": 41,
+              "world": "road",
+              "mode": "mercy",
+              "title": "The Dog at the Crossing",
+              "phase": "bridge",
+              "cues": {
+                "total": 1000,
+                "base": 100,
+                "tags": 10,
+                "last": null
+              },
+              "bridge": 42,
+              "targets": [
+                {
+                  "x": 0,
+                  "z": -14.1,
+                  "done": true,
+                  "i": 0
+                }
+              ],
+              "enemy": null,
+              "objects": 12,
+              "player": [
+                0,
+                0,
+                -13.9
+              ],
+              "hp": 95,
+              "soul": 100,
+              "progress": 1,
+              "completed": true,
+              "mercyCount": 2,
+              "seals": 0,
+              "runeOrder": [],
+              "route": null,
+              "foley": {
+                "cues": [
+                  "rain across the road",
+                  "wind across the dead street",
+                  "The stray crosses wet gravel"
+                ],
+                "emitted": 0,
+                "dread": 0.1722942832772052
+              },
+              "triangles": 11711,
+              "draws": 104,
+              "audio": {
+                "ready": false,
+                "region": null,
+                "duration": null
+              }
+            }
+          }
+        ],
+        "errors": [],
+        "outside": [],
+        "httpFailures": []
+      }
+    },
+    "touch": {
+      "before": {
+        "fixture": {
+          "projection": [
+            6.660422834297216,
+            0,
+            0,
+            0,
+            0,
+            3.077683537175254,
+            0,
+            0,
+            0,
+            0,
+            -1.0040080160320641,
+            -1,
+            0,
+            0,
+            -0.10020040080160321,
+            0
+          ],
+          "matrix": [
+            0.8,
+            6.938893903907228e-18,
+            -0.6,
+            0,
+            -0.09467759295166991,
+            0.9874717343252553,
+            -0.12623679060222656,
+            0,
+            0.5924830405951532,
+            0.1577959882527832,
+            0.7899773874602042,
+            0,
+            2.9699999999999998,
+            1.2209999999999999,
+            3.9599999999999995,
+            1
+          ],
+          "minY": 0.030000000000000027,
+          "meshCount": 10,
+          "draws": 11,
+          "triangles": 1114,
+          "width": 390,
+          "height": 844,
+          "revision": "170"
+        },
+        "cases": [
+          {
+            "id": 4,
+            "start": {
+              "id": 4,
+              "world": "shack",
+              "mode": "mercy",
+              "title": "The Shack",
+              "phase": "play",
+              "cues": {
+                "total": 1000,
+                "base": 100,
+                "tags": 10,
+                "last": null
+              },
+              "bridge": null,
+              "targets": [
+                {
+                  "x": 0,
+                  "z": -14.1,
+                  "done": false,
+                  "i": 0
+                }
+              ],
+              "enemy": null,
+              "objects": 12,
+              "player": [
+                0,
+                0,
+                8
+              ],
+              "hp": 100,
+              "soul": 100,
+              "progress": 0,
+              "completed": false,
+              "mercyCount": 0,
+              "seals": 0,
+              "runeOrder": [],
+              "route": null,
+              "foley": {
+                "cues": [
+                  "tin roof rainfall",
+                  "corrugated iron flexing",
+                  "The stray shifts near the damp mattresses"
+                ],
+                "emitted": 0,
+                "dread": 0.0012000000000000001
+              },
+              "triangles": 23953,
+              "draws": 311,
+              "audio": {
+                "ready": false,
+                "region": null,
+                "duration": null
+              }
+            },
+            "moved": {
+              "id": 4,
+              "world": "shack",
+              "mode": "mercy",
+              "title": "The Shack",
+              "phase": "play",
+              "cues": {
+                "total": 1000,
+                "base": 100,
+                "tags": 10,
+                "last": null
+              },
+              "bridge": null,
+              "targets": [
+                {
+                  "x": 0,
+                  "z": -14.1,
+                  "done": false,
+                  "i": 0
+                }
+              ],
+              "enemy": null,
+              "objects": 12,
+              "player": [
+                0,
+                0,
+                7.733120000000002
+              ],
+              "hp": 100,
+              "soul": 100,
+              "progress": 0,
+              "completed": false,
+              "mercyCount": 0,
+              "seals": 0,
+              "runeOrder": [],
+              "route": null,
+              "foley": {
+                "cues": [
+                  "tin roof rainfall",
+                  "corrugated iron flexing",
+                  "The stray shifts near the damp mattresses"
+                ],
+                "emitted": 0,
+                "dread": 0.016702184568737836
+              },
+              "triangles": 23953,
+              "draws": 311,
+              "audio": {
+                "ready": false,
+                "region": null,
+                "duration": null
+              }
+            },
+            "close": {
+              "id": 4,
+              "world": "shack",
+              "mode": "mercy",
+              "title": "The Shack",
+              "phase": "play",
+              "cues": {
+                "total": 1000,
+                "base": 100,
+                "tags": 10,
+                "last": null
+              },
+              "bridge": null,
+              "targets": [
+                {
+                  "x": 0,
+                  "z": -14.1,
+                  "done": false,
+                  "i": 0
+                }
+              ],
+              "enemy": null,
+              "objects": 12,
+              "player": [
+                0,
+                0,
+                -13.9
+              ],
+              "hp": 100,
+              "soul": 100,
+              "progress": 0,
+              "completed": false,
+              "mercyCount": 0,
+              "seals": 0,
+              "runeOrder": [],
+              "route": null,
+              "foley": {
+                "cues": [
+                  "tin roof rainfall",
+                  "corrugated iron flexing",
+                  "The stray shifts near the damp mattresses"
+                ],
+                "emitted": 0,
+                "dread": 0.017493875819908394
+              },
+              "triangles": 13667,
+              "draws": 123,
+              "audio": {
+                "ready": false,
+                "region": null,
+                "duration": null
+              }
+            },
+            "done": {
+              "id": 4,
+              "world": "shack",
+              "mode": "mercy",
+              "title": "The Shack",
+              "phase": "bridge",
+              "cues": {
+                "total": 1000,
+                "base": 100,
+                "tags": 10,
+                "last": null
+              },
+              "bridge": 5,
+              "targets": [
+                {
+                  "x": 0,
+                  "z": -14.1,
+                  "done": true,
+                  "i": 0
+                }
+              ],
+              "enemy": null,
+              "objects": 12,
+              "player": [
+                0,
+                0,
+                -13.9
+              ],
+              "hp": 95,
+              "soul": 100,
+              "progress": 1,
+              "completed": true,
+              "mercyCount": 1,
+              "seals": 0,
+              "runeOrder": [],
+              "route": null,
+              "foley": {
+                "cues": [
+                  "tin roof rainfall",
+                  "corrugated iron flexing",
+                  "The stray shifts near the damp mattresses"
+                ],
+                "emitted": 0,
+                "dread": 0.024785367546938514
+              },
+              "triangles": 13667,
+              "draws": 123,
+              "audio": {
+                "ready": false,
+                "region": null,
+                "duration": null
+              }
+            }
+          },
+          {
+            "id": 41,
+            "start": {
+              "id": 41,
+              "world": "road",
+              "mode": "mercy",
+              "title": "The Dog at the Crossing",
+              "phase": "play",
+              "cues": {
+                "total": 1000,
+                "base": 100,
+                "tags": 10,
+                "last": null
+              },
+              "bridge": null,
+              "targets": [
+                {
+                  "x": 0,
+                  "z": -14.1,
+                  "done": false,
+                  "i": 0
+                }
+              ],
+              "enemy": null,
+              "objects": 12,
+              "player": [
+                0,
+                0,
+                8
+              ],
+              "hp": 100,
+              "soul": 100,
+              "progress": 0,
+              "completed": false,
+              "mercyCount": 1,
+              "seals": 0,
+              "runeOrder": [],
+              "route": null,
+              "foley": {
+                "cues": [
+                  "rain across the road",
+                  "wind across the dead street",
+                  "The stray crosses wet gravel"
+                ],
+                "emitted": 0,
+                "dread": 0.008400000000000001
+              },
+              "triangles": 11387,
+              "draws": 124,
+              "audio": {
+                "ready": false,
+                "region": null,
+                "duration": null
+              }
+            },
+            "moved": {
+              "id": 41,
+              "world": "road",
+              "mode": "mercy",
+              "title": "The Dog at the Crossing",
+              "phase": "play",
+              "cues": {
+                "total": 1000,
+                "base": 100,
+                "tags": 10,
+                "last": null
+              },
+              "bridge": null,
+              "targets": [
+                {
+                  "x": 0,
+                  "z": -14.1,
+                  "done": false,
+                  "i": 0
+                }
+              ],
+              "enemy": null,
+              "objects": 12,
+              "player": [
+                0,
+                0,
+                7.4719999999999995
+              ],
+              "hp": 100,
+              "soul": 100,
+              "progress": 0,
+              "completed": false,
+              "mercyCount": 1,
+              "seals": 0,
+              "runeOrder": [],
+              "route": null,
+              "foley": {
+                "cues": [
+                  "rain across the road",
+                  "wind across the dead street",
+                  "The stray crosses wet gravel"
+                ],
+                "emitted": 0,
+                "dread": 0.1301982114961752
+              },
+              "triangles": 11387,
+              "draws": 124,
+              "audio": {
+                "ready": false,
+                "region": null,
+                "duration": null
+              }
+            },
+            "close": {
+              "id": 41,
+              "world": "road",
+              "mode": "mercy",
+              "title": "The Dog at the Crossing",
+              "phase": "play",
+              "cues": {
+                "total": 1000,
+                "base": 100,
+                "tags": 10,
+                "last": null
+              },
+              "bridge": null,
+              "targets": [
+                {
+                  "x": 0,
+                  "z": -14.1,
+                  "done": false,
+                  "i": 0
+                }
+              ],
+              "enemy": null,
+              "objects": 12,
+              "player": [
+                0,
+                0,
+                -13.9
+              ],
+              "hp": 100,
+              "soul": 100,
+              "progress": 0,
+              "completed": false,
+              "mercyCount": 1,
+              "seals": 0,
+              "runeOrder": [],
+              "route": null,
+              "foley": {
+                "cues": [
+                  "rain across the road",
+                  "wind across the dead street",
+                  "The stray crosses wet gravel"
+                ],
+                "emitted": 0,
+                "dread": 0.13234869734435878
+              },
+              "triangles": 7167,
+              "draws": 54,
+              "audio": {
+                "ready": false,
+                "region": null,
+                "duration": null
+              }
+            },
+            "done": {
+              "id": 41,
+              "world": "road",
+              "mode": "mercy",
+              "title": "The Dog at the Crossing",
+              "phase": "bridge",
+              "cues": {
+                "total": 1000,
+                "base": 100,
+                "tags": 10,
+                "last": null
+              },
+              "bridge": 42,
+              "targets": [
+                {
+                  "x": 0,
+                  "z": -14.1,
+                  "done": true,
+                  "i": 0
+                }
+              ],
+              "enemy": null,
+              "objects": 12,
+              "player": [
+                0,
+                0,
+                -13.9
+              ],
+              "hp": 95,
+              "soul": 100,
+              "progress": 1,
+              "completed": true,
+              "mercyCount": 2,
+              "seals": 0,
+              "runeOrder": [],
+              "route": null,
+              "foley": {
+                "cues": [
+                  "rain across the road",
+                  "wind across the dead street",
+                  "The stray crosses wet gravel"
+                ],
+                "emitted": 0,
+                "dread": 0.17475302867756523
+              },
+              "triangles": 7167,
+              "draws": 54,
+              "audio": {
+                "ready": false,
+                "region": null,
+                "duration": null
+              }
+            }
+          }
+        ],
+        "errors": [],
+        "outside": [],
+        "httpFailures": []
+      },
+      "after": {
+        "fixture": {
+          "projection": [
+            6.660422834297216,
+            0,
+            0,
+            0,
+            0,
+            3.077683537175254,
+            0,
+            0,
+            0,
+            0,
+            -1.0040080160320641,
+            -1,
+            0,
+            0,
+            -0.10020040080160321,
+            0
+          ],
+          "matrix": [
+            0.8,
+            6.938893903907228e-18,
+            -0.6,
+            0,
+            -0.09467759295166991,
+            0.9874717343252553,
+            -0.12623679060222656,
+            0,
+            0.5924830405951532,
+            0.1577959882527832,
+            0.7899773874602042,
+            0,
+            2.9699999999999998,
+            1.2209999999999999,
+            3.9599999999999995,
+            1
+          ],
+          "minY": 0,
+          "meshCount": 18,
+          "draws": 19,
+          "triangles": 2170,
+          "width": 390,
+          "height": 844,
+          "revision": "170"
+        },
+        "cases": [
+          {
+            "id": 4,
+            "start": {
+              "id": 4,
+              "world": "shack",
+              "mode": "mercy",
+              "title": "The Shack",
+              "phase": "play",
+              "cues": {
+                "total": 1000,
+                "base": 100,
+                "tags": 10,
+                "last": null
+              },
+              "bridge": null,
+              "targets": [
+                {
+                  "x": 0,
+                  "z": -14.1,
+                  "done": false,
+                  "i": 0
+                }
+              ],
+              "enemy": null,
+              "objects": 12,
+              "player": [
+                0,
+                0,
+                8
+              ],
+              "hp": 100,
+              "soul": 100,
+              "progress": 0,
+              "completed": false,
+              "mercyCount": 0,
+              "seals": 0,
+              "runeOrder": [],
+              "route": null,
+              "foley": {
+                "cues": [
+                  "tin roof rainfall",
+                  "corrugated iron flexing",
+                  "The stray shifts near the damp mattresses"
+                ],
+                "emitted": 0,
+                "dread": 0.0012000000000000001
+              },
+              "triangles": 25009,
+              "draws": 319,
+              "audio": {
+                "ready": false,
+                "region": null,
+                "duration": null
+              }
+            },
+            "moved": {
+              "id": 4,
+              "world": "shack",
+              "mode": "mercy",
+              "title": "The Shack",
+              "phase": "play",
+              "cues": {
+                "total": 1000,
+                "base": 100,
+                "tags": 10,
+                "last": null
+              },
+              "bridge": null,
+              "targets": [
+                {
+                  "x": 0,
+                  "z": -14.1,
+                  "done": false,
+                  "i": 0
+                }
+              ],
+              "enemy": null,
+              "objects": 12,
+              "player": [
+                0,
+                0,
+                7.786879999999998
+              ],
+              "hp": 100,
+              "soul": 100,
+              "progress": 0,
+              "completed": false,
+              "mercyCount": 0,
+              "seals": 0,
+              "runeOrder": [],
+              "route": null,
+              "foley": {
+                "cues": [
+                  "tin roof rainfall",
+                  "corrugated iron flexing",
+                  "The stray shifts near the damp mattresses"
+                ],
+                "emitted": 0,
+                "dread": 0.017125370011958737
+              },
+              "triangles": 25009,
+              "draws": 319,
+              "audio": {
+                "ready": false,
+                "region": null,
+                "duration": null
+              }
+            },
+            "close": {
+              "id": 4,
+              "world": "shack",
+              "mode": "mercy",
+              "title": "The Shack",
+              "phase": "play",
+              "cues": {
+                "total": 1000,
+                "base": 100,
+                "tags": 10,
+                "last": null
+              },
+              "bridge": null,
+              "targets": [
+                {
+                  "x": 0,
+                  "z": -14.1,
+                  "done": false,
+                  "i": 0
+                }
+              ],
+              "enemy": null,
+              "objects": 12,
+              "player": [
+                0,
+                0,
+                -13.9
+              ],
+              "hp": 100,
+              "soul": 100,
+              "progress": 0,
+              "completed": false,
+              "mercyCount": 0,
+              "seals": 0,
+              "runeOrder": [],
+              "route": null,
+              "foley": {
+                "cues": [
+                  "tin roof rainfall",
+                  "corrugated iron flexing",
+                  "The stray shifts near the damp mattresses"
+                ],
+                "emitted": 0,
+                "dread": 0.017503352251384715
+              },
+              "triangles": 14723,
+              "draws": 131,
+              "audio": {
+                "ready": false,
+                "region": null,
+                "duration": null
+              }
+            },
+            "done": {
+              "id": 4,
+              "world": "shack",
+              "mode": "mercy",
+              "title": "The Shack",
+              "phase": "bridge",
+              "cues": {
+                "total": 1000,
+                "base": 100,
+                "tags": 10,
+                "last": null
+              },
+              "bridge": 5,
+              "targets": [
+                {
+                  "x": 0,
+                  "z": -14.1,
+                  "done": true,
+                  "i": 0
+                }
+              ],
+              "enemy": null,
+              "objects": 12,
+              "player": [
+                0,
+                0,
+                -13.9
+              ],
+              "hp": 95,
+              "soul": 100,
+              "progress": 1,
+              "completed": true,
+              "mercyCount": 1,
+              "seals": 0,
+              "runeOrder": [],
+              "route": null,
+              "foley": {
+                "cues": [
+                  "tin roof rainfall",
+                  "corrugated iron flexing",
+                  "The stray shifts near the damp mattresses"
+                ],
+                "emitted": 0,
+                "dread": 0.02483977322108282
+              },
+              "triangles": 14723,
+              "draws": 131,
+              "audio": {
+                "ready": false,
+                "region": null,
+                "duration": null
+              }
+            }
+          },
+          {
+            "id": 41,
+            "start": {
+              "id": 41,
+              "world": "road",
+              "mode": "mercy",
+              "title": "The Dog at the Crossing",
+              "phase": "play",
+              "cues": {
+                "total": 1000,
+                "base": 100,
+                "tags": 10,
+                "last": null
+              },
+              "bridge": null,
+              "targets": [
+                {
+                  "x": 0,
+                  "z": -14.1,
+                  "done": false,
+                  "i": 0
+                }
+              ],
+              "enemy": null,
+              "objects": 12,
+              "player": [
+                0,
+                0,
+                8
+              ],
+              "hp": 100,
+              "soul": 100,
+              "progress": 0,
+              "completed": false,
+              "mercyCount": 1,
+              "seals": 0,
+              "runeOrder": [],
+              "route": null,
+              "foley": {
+                "cues": [
+                  "rain across the road",
+                  "wind across the dead street",
+                  "The stray crosses wet gravel"
+                ],
+                "emitted": 0,
+                "dread": 0.008400000000000001
+              },
+              "triangles": 12443,
+              "draws": 132,
+              "audio": {
+                "ready": false,
+                "region": null,
+                "duration": null
+              }
+            },
+            "moved": {
+              "id": 41,
+              "world": "road",
+              "mode": "mercy",
+              "title": "The Dog at the Crossing",
+              "phase": "play",
+              "cues": {
+                "total": 1000,
+                "base": 100,
+                "tags": 10,
+                "last": null
+              },
+              "bridge": null,
+              "targets": [
+                {
+                  "x": 0,
+                  "z": -14.1,
+                  "done": false,
+                  "i": 0
+                }
+              ],
+              "enemy": null,
+              "objects": 12,
+              "player": [
+                0,
+                0,
+                7.418879999999998
+              ],
+              "hp": 100,
+              "soul": 100,
+              "progress": 0,
+              "completed": false,
+              "mercyCount": 1,
+              "seals": 0,
+              "runeOrder": [],
+              "route": null,
+              "foley": {
+                "cues": [
+                  "rain across the road",
+                  "wind across the dead street",
+                  "The stray crosses wet gravel"
+                ],
+                "emitted": 0,
+                "dread": 0.13242934056366573
+              },
+              "triangles": 12443,
+              "draws": 132,
+              "audio": {
+                "ready": false,
+                "region": null,
+                "duration": null
+              }
+            },
+            "close": {
+              "id": 41,
+              "world": "road",
+              "mode": "mercy",
+              "title": "The Dog at the Crossing",
+              "phase": "play",
+              "cues": {
+                "total": 1000,
+                "base": 100,
+                "tags": 10,
+                "last": null
+              },
+              "bridge": null,
+              "targets": [
+                {
+                  "x": 0,
+                  "z": -14.1,
+                  "done": false,
+                  "i": 0
+                }
+              ],
+              "enemy": null,
+              "objects": 12,
+              "player": [
+                0,
+                0,
+                -13.9
+              ],
+              "hp": 100,
+              "soul": 100,
+              "progress": 0,
+              "completed": false,
+              "mercyCount": 1,
+              "seals": 0,
+              "runeOrder": [],
+              "route": null,
+              "foley": {
+                "cues": [
+                  "rain across the road",
+                  "wind across the dead street",
+                  "The stray crosses wet gravel"
+                ],
+                "emitted": 0,
+                "dread": 0.13447273221660977
+              },
+              "triangles": 8223,
+              "draws": 62,
+              "audio": {
+                "ready": false,
+                "region": null,
+                "duration": null
+              }
+            },
+            "done": {
+              "id": 41,
+              "world": "road",
+              "mode": "mercy",
+              "title": "The Dog at the Crossing",
+              "phase": "bridge",
+              "cues": {
+                "total": 1000,
+                "base": 100,
+                "tags": 10,
+                "last": null
+              },
+              "bridge": 42,
+              "targets": [
+                {
+                  "x": 0,
+                  "z": -14.1,
+                  "done": true,
+                  "i": 0
+                }
+              ],
+              "enemy": null,
+              "objects": 12,
+              "player": [
+                0,
+                0,
+                -13.9
+              ],
+              "hp": 95,
+              "soul": 100,
+              "progress": 1,
+              "completed": true,
+              "mercyCount": 2,
+              "seals": 0,
+              "runeOrder": [],
+              "route": null,
+              "foley": {
+                "cues": [
+                  "rain across the road",
+                  "wind across the dead street",
+                  "The stray crosses wet gravel"
+                ],
+                "emitted": 0,
+                "dread": 0.17468998719926748
+              },
+              "triangles": 8223,
+              "draws": 62,
+              "audio": {
+                "ready": false,
+                "region": null,
+                "duration": null
+              }
+            }
+          }
+        ],
+        "errors": [],
+        "outside": [],
+        "httpFailures": []
+      }
+    }
+  },
+  "browser": "159.0.8154.6"
+}
