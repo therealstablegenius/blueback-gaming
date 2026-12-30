@@ -1,0 +1,63 @@
+name: Prison Breakout mist transition reserve QA
+on:
+  pull_request:
+    branches: [main]
+    paths:
+      - 'axiom0-casino/floor/afro-drac.js'
+      - 'tests/prison-breakout-mist/**'
+      - '.github/workflows/prison-breakout-mist-reserve.yml'
+permissions:
+  contents: read
+jobs:
+  qa:
+    if: github.head_ref == 'realism/prison-breakout-mist-20261229-2047'
+    runs-on: ubuntu-latest
+    timeout-minutes: 25
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: ${{ github.event.pull_request.head.sha }}
+          fetch-depth: 3
+          persist-credentials: false
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '24'
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: Prepare exact parent and head fixture
+        run: |
+          git merge-base --is-ancestor 83e91f298e34b46bf66fc766ebf29ec47a37cd3d HEAD
+          npm install --prefix "$RUNNER_TEMP/drac-deps" --ignore-scripts --no-audit --no-fund --no-save three@0.170.0
+          mkdir -p "$RUNNER_TEMP/drac-fixture"/{before,after} "$RUNNER_TEMP/drac-evidence"
+          for phase in before after; do
+            for f in afro-drac.js prison-werewolf.js prison-werewolf.html prison-werewolf.css; do
+              cp "axiom0-casino/floor/$f" "$RUNNER_TEMP/drac-fixture/$phase/"
+            done
+            cp "$RUNNER_TEMP/drac-deps/node_modules/three/build/three.module.js" "$RUNNER_TEMP/drac-fixture/$phase/"
+          done
+          git show 83e91f298e34b46bf66fc766ebf29ec47a37cd3d:axiom0-casino/floor/afro-drac.js > "$RUNNER_TEMP/drac-fixture/before/afro-drac.js"
+          for phase in before after; do
+            # Fixture-only observer: original playable module plus read-only test handles.
+            printf '\nwindow.__prisonQA={renderer,camera,scene};\n' >> "$RUNNER_TEMP/drac-fixture/$phase/prison-werewolf.js"
+          done
+          python -m pip install playwright==1.62.0
+          python -m playwright install --with-deps chromium
+      - name: Native exact Three r170 before and after
+        run: |
+          set -o pipefail
+          set +e
+          DRAC_SOURCE="$RUNNER_TEMP/drac-fixture/before/afro-drac.js" node --test tests/prison-breakout-mist/mist.test.mjs > "$RUNNER_TEMP/drac-evidence/native-before.txt" 2>&1
+          code=$?
+          set -e
+          cat "$RUNNER_TEMP/drac-evidence/native-before.txt"
+          test "$code" -eq 1
+          grep -F '"leakedMeshes":5,"leakedTriangles":148' "$RUNNER_TEMP/drac-evidence/native-before.txt"
+          DRAC_SOURCE="$RUNNER_TEMP/drac-fixture/after/afro-drac.js" node --test tests/prison-breakout-mist/mist.test.mjs | tee "$RUNNER_TEMP/drac-evidence/native-after.txt"
+      - name: Paired actual desktop and touch emulated playable forms
+        run: python tests/prison-breakout-mist/paired_browser.py --fixture "$RUNNER_TEMP/drac-fixture" --output "$RUNNER_TEMP/drac-evidence"
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: prison-breakout-mist-reserve-evidence
+          path: ${{ runner.temp }}/drac-evidence/
