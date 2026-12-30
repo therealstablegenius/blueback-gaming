@@ -1,12 +1,12 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import * as THREE from 'three';
-import {CONTACT_RIG,receiverCenter,buildContactRig} from './metalwork/metal-contact-rig.js';
+import {CONTACT_RIG,receiverCenter,buildContactBench,buildContactRig} from './metalwork/metal-contact-rig.js';
 import {createRun,setTarget,step,injectFault,MODEL,eligible,record,report} from './metalwork/metal-core.js';
 const near=(a,b,t=1e-6)=>assert.ok(Math.abs(a-b)<=t,`${a} versus ${b}`);
 function rigAt(gap){
  const scene=new THREE.Scene(),m=new THREE.MeshStandardMaterial();
- return {scene,...buildContactRig(THREE,scene,gap,{steel:m,sourceStrip:m,receiverStrip:m,rail:m,dark:m})};
+ return {scene,...buildContactBench(THREE,scene,{dark:m,rail:m}),...buildContactRig(THREE,scene,gap,{steel:m,sourceStrip:m,receiverStrip:m,rail:m,dark:m})};
 }
 function bounds(o){o.updateWorldMatrix(true,false);return new THREE.Box3().setFromObject(o,true);}
 function checkPose(r,gap){
@@ -24,6 +24,20 @@ function checkPose(r,gap){
   assert.ok(!fixed.intersectsBox(moving));
  }
  near(source.max.x-source.min.x,.9);near(receiver.max.x-receiver.min.x,.9);
+ const bench=bounds(r.bench),lower=bounds(r.fixedLower),upper=bounds(r.fixedUpper);
+ near(moving.min.y,bench.max.y);near(moving.max.y,receiver.min.y);
+ near(lower.min.y,bench.max.y);near(lower.max.y,upper.min.y);near(upper.max.y,source.min.y);
+ for(const b of [lower,moving]){
+  assert.ok(b.min.x>=bench.min.x&&b.max.x<=bench.max.x);
+  assert.ok(b.min.z>=bench.min.z&&b.max.z<=bench.max.z);
+  assert.ok(b.max.y>b.min.y);
+ }
+ for(const guide of r.rails){
+  const g=bounds(guide);near(g.min.y,bench.max.y);near(g.max.y,CONTACT_RIG.railTop);
+  for(const b of [lower,moving])near(g.min.z>0?g.min.z-b.max.z:b.min.z-g.max.z,.005);
+  assert.equal(g.intersectsBox(lower),false);assert.equal(g.intersectsBox(moving),false);
+ }
+ for(const bolt of r.bolts)near(bounds(bolt).min.y,CONTACT_RIG.railTop);
 }
 test('shared layout keeps the original contact and inset support clearance',()=>{
  assert.ok(Object.isFrozen(CONTACT_RIG));
@@ -46,4 +60,8 @@ test('fault retract remains clear across all poses and grants no credit',()=>{
  const s=createRun(),r=rigAt(s.gap);setTarget(s,0);for(let i=0;i<100;i++)step(s);
  const q=s.transfer;assert.ok(injectFault(s));for(let i=0;i<80;i++){step(s);checkPose(r,s.gap);}
  assert.equal(s.transfer,q);assert.equal(s.gap,.8);assert.equal(eligible(s),false);
+});
+
+test('native bench and sample support have exact contact without guide penetration over 801 poses',()=>{
+ const r=rigAt(.8);for(let i=0;i<=800;i++)checkPose(r,i/1000);
 });
