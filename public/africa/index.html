@@ -1,0 +1,2755 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <title>Africa 3D Continental Simulation — Fleet Spawner, 3D Rigging Inspector & Asset Library</title>
+  <style>
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      overflow: hidden;
+      background: #0b0f14;
+      font-family: system-ui, -apple-system, Segoe UI, Roboto, sans-serif;
+      color: #f3efe6;
+      user-select: none;
+      touch-action: none;
+    }
+    canvas { display: block; width: 100vw; height: 100vh; }
+
+    .panel {
+      background: rgba(14, 18, 24, 0.88);
+      border: 1px solid rgba(255, 255, 255, 0.16);
+      backdrop-filter: blur(10px);
+      border-radius: 10px;
+      box-shadow: 0 10px 28px rgba(0, 0, 0, 0.5);
+    }
+
+    /* Top-Left: Continental Teleporter, Weather, GLB Loader & Multiplayer */
+    #left-hud {
+      position: fixed; top: 12px; left: 12px; z-index: 1000;
+      width: 315px; padding: 12px; max-height: calc(100vh - 105px); overflow-y: auto;
+      transition: transform 0.2s ease;
+    }
+    #left-hud.collapsed { transform: translateX(-335px); }
+    #toggle-left-btn {
+      position: fixed; top: 12px; left: 12px; z-index: 1001;
+      display: none; padding: 7px 10px;
+    }
+    .hud-title {
+      font-size: 11px; font-weight: 800; letter-spacing: 0.08em;
+      color: #e6b85c; margin: 9px 0 6px; text-transform: uppercase;
+      display: flex; justify-content: space-between; align-items: center;
+    }
+    .hud-title:first-child { margin-top: 0; }
+    .hud-row { display: flex; gap: 6px; margin-bottom: 7px; align-items: center; }
+    input, select, button {
+      font-family: inherit; font-size: 11.5px; border-radius: 6px;
+      border: 1px solid #384352; background: #1a212b; color: #f3efe6;
+      padding: 5px 8px;
+    }
+    input[type="range"] { padding: 0; accent-color: #e6b85c; flex: 1; }
+    select, .full-input { width: 100%; margin-bottom: 7px; }
+    .half-input { width: 50%; }
+    button {
+      cursor: pointer; font-weight: 600; border: none;
+      background: #d97724; color: #fff; transition: background 0.15s;
+      white-space: nowrap;
+    }
+    button:hover { background: #e88632; }
+    button.secondary { background: #2b3544; border: 1px solid #445266; }
+    button.secondary:hover { background: #384558; }
+    button.active { background: #2f855a; border-color: #38a169; }
+    button.danger { background: #c53030; }
+
+    /* Rigging & Bone Inspector Drawer (v5) */
+    #rig-drawer {
+      display: none;
+      background: rgba(9, 13, 18, 0.85);
+      border: 1px solid rgba(230, 184, 92, 0.35);
+      border-radius: 8px; padding: 8px; margin-bottom: 7px;
+      font-size: 10.5px;
+    }
+    #rig-drawer.open { display: block; }
+    #bone-tree-list {
+      max-height: 115px; overflow-y: auto;
+      font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+      font-size: 10px; background: #0d1117; padding: 5px;
+      border-radius: 5px; border: 1px solid #26303d; margin-top: 5px;
+    }
+    .bone-item {
+      padding: 2px 4px; cursor: pointer; border-radius: 3px;
+      display: flex; justify-content: space-between;
+    }
+    .bone-item:hover { background: #263242; color: #e6b85c; }
+    .socket-tag { color: #68d391; font-weight: 700; }
+    .ik-tag { color: #63b3ed; font-weight: 700; }
+
+    #glb-dropzone {
+      border: 1.5px dashed rgba(230, 184, 92, 0.55);
+      border-radius: 8px; padding: 7px; text-align: center;
+      font-size: 11px; color: #cbd5e0; background: rgba(255,255,255,0.03);
+      margin-bottom: 6px;
+    }
+    #glb-dropzone.dragover {
+      border-color: #68d391; background: rgba(104, 211, 145, 0.14); color: #fff;
+    }
+
+    /* Top-Right: Minimap Radar, Missions & Co-Op Radio Comms */
+    #right-hud {
+      position: fixed; top: 12px; right: 12px; z-index: 1000;
+      width: 235px; padding: 10px; max-height: calc(100vh - 105px); overflow-y: auto;
+    }
+    #radar-canvas {
+      width: 196px; height: 196px; border-radius: 50%;
+      border: 2px solid rgba(230, 184, 92, 0.55);
+      background: radial-gradient(circle, #18231c 0%, #0d1410 100%);
+      display: block; margin: 0 auto; cursor: crosshair;
+    }
+    .radar-legend {
+      margin: 6px 0; font-size: 9.5px; color: #b6c0ce;
+      display: flex; justify-content: space-between; flex-wrap: wrap; gap: 3px;
+    }
+    .dot { display: inline-block; width: 7px; height: 7px; border-radius: 50%; margin-right: 3px; }
+
+    .section-divider {
+      border-top: 1px solid rgba(255,255,255,0.14);
+      padding-top: 7px; margin-top: 7px; font-size: 11px;
+    }
+    #mission-text { color: #f7fafc; margin-bottom: 6px; line-height: 1.35; }
+    #waypoint-list { max-height: 46px; overflow-y: auto; font-size: 10px; color: #a0aec0; }
+
+    /* Co-Op Radio Log */
+    #radio-log {
+      height: 76px; overflow-y: auto; background: rgba(9, 12, 16, 0.65);
+      border: 1px solid rgba(255,255,255,0.1); border-radius: 6px;
+      padding: 5px 7px; font-size: 10.5px; line-height: 1.35; margin-bottom: 6px;
+    }
+    .radio-msg { margin-bottom: 3px; word-break: break-word; }
+    .radio-ping { color: #fc8181; font-weight: 700; }
+
+    /* Bottom-Left Status Bar */
+    #status-hud {
+      position: fixed; bottom: 12px; left: 12px; z-index: 1000;
+      padding: 8px 13px; font-size: 12px; line-height: 1.45;
+    }
+    #mode-badge {
+      display: inline-block; padding: 2px 8px; border-radius: 4px;
+      background: #2f855a; font-weight: 700; margin-right: 6px;
+    }
+  </style>
+
+  <!-- Zero-Bundler ES Module Import Map -->
+  <!-- [REPAIR] Import map restored with pinned esm.sh URLs (the paste stripped
+       the package paths): three 0.170.0, three/addons/ -> 0.170.0/examples/jsm/,
+       3d-tiles-renderer 0.4.20 + /plugins, @dimforge/rapier3d-compat 0.17.3. -->
+  <script type="importmap">
+    {
+      "imports": {
+        "three": "https://esm.sh/three@0.170.0",
+        "three/addons/": "https://esm.sh/three@0.170.0/examples/jsm/",
+        "3d-tiles-renderer": "https://esm.sh/3d-tiles-renderer@0.4.20",
+        "3d-tiles-renderer/plugins": "https://esm.sh/3d-tiles-renderer@0.4.20/plugins",
+        "@dimforge/rapier3d-compat": "https://esm.sh/@dimforge/rapier3d-compat@0.17.3"
+      }
+    }
+  </script>
+</head>
+<body>
+
+  <button id="toggle-left-btn" class="secondary">Menu</button>
+
+  <!-- Top-Left Controls -->
+  <div id="left-hud" class="panel">
+    <div class="hud-title">
+      <span>1. Continental Location & Tiles</span>
+      <button id="collapse-left-btn" class="secondary" style="padding:2px 6px; font-size:10px;">Hide</button>
+    </div>
+    <div class="hud-row">
+      <input id="api-key-input" type="password" placeholder="Google 3D Tiles API Key (Optional)" style="flex:1;" />
+      <button id="load-tiles-btn" class="secondary">Stream</button>
+    </div>
+    <select id="landmark-select"></select>
+    <div class="hud-row">
+      <input id="lat-input" class="half-input" type="number" step="0.0001" value="-2.3333" />
+      <input id="lon-input" class="half-input" type="number" step="0.0001" value="34.8333" />
+    </div>
+    <div class="hud-row">
+      <button id="teleport-btn" style="flex:1;">Jump & Re-Anchor</button>
+      <button id="audio-btn" class="secondary">Audio: OFF</button>
+      <button id="touch-toggle-btn" class="secondary">Touch UI</button>
+    </div>
+
+    <!-- Custom Vehicle & Aircraft Fleet Spawner (v5, Howard's paste) -->
+    <div class="hud-title">
+      <span>2. Fleet Spawner (At Player or Ping)</span>
+      <span id="fleet-count-badge" style="color:#68d391; font-size:10px;">Fleet: 3</span>
+    </div>
+    <div class="hud-row">
+      <select id="spawn-type-select" style="margin-bottom:0; flex:1;">
+        <option value="JEEP">4x4 Safari Jeep (Land Cruiser)</option>
+        <option value="PLANE">STOL Bush Plane (High-Wing)</option>
+        <option value="HELI">Safari Recon Helicopter (VTOL)</option>
+      </select>
+      <select id="spawn-loc-select" style="margin-bottom:0; width:92px;">
+        <option value="PLAYER">Near Me</option>
+        <option value="PING">At Ping</option>
+      </select>
+    </div>
+    <div class="hud-row">
+      <button id="spawn-vehicle-btn" style="flex:1;">+ Spawn Craft</button>
+      <button id="clear-fleet-btn" class="secondary">Reset Fleet</button>
+    </div>
+
+    <!-- Interactive 3D Rigging & Bone Inspector + Expanded Asset Library (v5) -->
+    <div class="hud-title">
+      <span>3. 3D Rigging Kit & Asset Library</span>
+      <button id="toggle-rig-drawer-btn" class="secondary" style="padding:2px 6px; font-size:10px;">Inspector</button>
+    </div>
+    <div id="rig-drawer">
+      <div class="hud-row" style="margin-bottom:4px;">
+        <button id="toggle-skel-btn" class="secondary" style="flex:1;">Skeleton Overlay: OFF</button>
+        <button id="toggle-ik-vis-btn" class="secondary" style="flex:1;">IK Targets: OFF</button>
+      </div>
+      <div style="color:#cbd5e0;">Click any bone/socket to highlight & inspect world transform:</div>
+      <div id="bone-inspector-readout" style="color:#e6b85c; margin-top:3px; font-family:monospace;">Selected: None</div>
+      <div id="bone-tree-list"></div>
+    </div>
+    <div class="hud-row">
+      <select id="asset-library-select" style="margin-bottom:0; flex:1;">
+        <option value="">-- Expanded Open-Source .GLB Library --</option>
+        <option value="https://raw.githubusercontent.com/KhronosGroup/glTF-Sample-Models/master/2.0/CesiumMan/glTF-Binary/CesiumMan.glb|PLAYER">Human: CesiumMan (Rigged Biped)</option>
+        <option value="https://raw.githubusercontent.com/KhronosGroup/glTF-Sample-Models/master/2.0/RiggedFigure/glTF-Binary/RiggedFigure.glb|PLAYER">Human: RiggedFigure (Clean Skeleton)</option>
+        <option value="https://raw.githubusercontent.com/KhronosGroup/glTF-Sample-Models/master/2.0/Fox/glTF-Binary/Fox.glb|PLAYER">Wildlife: Rigged Savanna Fox (Quadruped)</option>
+        <option value="https://raw.githubusercontent.com/KhronosGroup/glTF-Sample-Models/master/2.0/CesiumMilkTruck/glTF-Binary/CesiumMilkTruck.glb|JEEP">Vehicle: Safari Expedition Truck</option>
+      </select>
+      <button id="load-lib-asset-btn" class="secondary">Load</button>
+    </div>
+
+    <div class="hud-title">4. Solar Cycle & Weather</div>
+    <div class="hud-row">
+      <span id="time-label" style="font-size:11px; width:42px;">16:30</span>
+      <input id="time-slider" type="range" min="0" max="24" step="0.1" value="16.5" />
+      <button id="weather-clear-btn" class="secondary active">Clear</button>
+      <button id="weather-rain-btn" class="secondary">Rain</button>
+    </div>
+
+    <div class="hud-title">5. Drag & Drop .GLB Rig / Vehicle</div>
+    <div class="hud-row">
+      <select id="glb-target-select" style="margin-bottom:0;">
+        <option value="PLAYER">Target: Player Character (Auto-IK)</option>
+        <option value="JEEP">Target: 4x4 Safari Jeep</option>
+        <option value="PLANE">Target: STOL Bush Plane</option>
+      </select>
+    </div>
+    <div id="glb-dropzone">
+      Drop any <b>.glb</b> file here or <label style="color:#e6b85c; text-decoration:underline; cursor:pointer;">browse<input id="glb-file-input" type="file" accept=".glb,.gltf" hidden /></label>
+    </div>
+
+    <div class="hud-title">6. Co-Op Multiplayer Sync</div>
+    <div class="hud-row">
+      <input id="ws-url-input" type="text" value="ws://localhost:8081" style="flex:1;" />
+      <button id="ws-connect-btn" class="secondary">Connect</button>
+    </div>
+    <div id="ws-status" style="font-size:10.5px; color:#9aa5b4;">Offline (Local Sandbox Mode)</div>
+  </div>
+
+  <!-- Top-Right Radar, Missions & Co-Op Radio -->
+  <div id="right-hud" class="panel">
+    <canvas id="radar-canvas" width="196" height="196" title="Click radar to drop a tactical co-op ping"></canvas>
+    <div class="radar-legend">
+      <span><i class="dot" style="background:#f6ad55;"></i>Fauna</span>
+      <span><i class="dot" style="background:#63b3ed;"></i>Village</span>
+      <span><i class="dot" style="background:#68d391;"></i>Vehicles</span>
+      <span><i class="dot" style="background:#f687b3;"></i>Co-Op</span>
+      <span><i class="dot" style="background:#fc8181;"></i>Ping</span>
+    </div>
+
+    <div class="section-divider">
+      <div class="hud-title" style="margin-top:0;">Active Safari Mission</div>
+      <div id="mission-text">Loading regional survey...</div>
+      <div class="hud-row">
+        <button id="save-wp-btn" class="secondary" style="flex:1;">+ Waypoint</button>
+        <button id="ping-here-btn" class="secondary" title="Drop radar ping [G]">Ping [G]</button>
+        <button id="next-mission-btn" class="secondary">Skip</button>
+      </div>
+      <div id="waypoint-list"></div>
+    </div>
+
+    <div class="section-divider">
+      <div class="hud-title" style="margin-top:0;">
+        <span>Co-Op Radio & Voice</span>
+        <button id="ptt-btn" class="secondary" style="padding:2px 6px; font-size:10px;">Hold PTT [V]</button>
+      </div>
+      <div id="radio-log"></div>
+      <div class="hud-row" style="margin-bottom:0;">
+        <input id="radio-input" type="text" placeholder="Radio message..." style="flex:1;" />
+        <button id="radio-send-btn" class="secondary">Send</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Bottom-Left Telemetry Bar -->
+  <div id="status-hud" class="panel">
+    <span id="mode-badge">WALK</span>
+    <span id="telemetry-text">Speed: 0 km/h | Alt: 0 m</span>
+    <div style="font-size:10.5px; color:#9aa5b4; margin-top:2px;">
+      Click canvas to lock mouse &bull; <b>[WASD]</b> Move &bull; <b>[Shift]</b> Sprint &bull; <b>[F]</b> Enter/Co-Pilot &bull; <b>[Q/E]</b> Heli Yaw &bull; <b>[Space/Ctrl]</b> Collective (Heli) &bull; <b>[F]</b> Enter/Co-Pilot &bull; <b>[C]</b> Cockpit &bull; <b>[G]</b> Ping &bull; <b>[P]</b> Photo
+    </div>
+  </div>
+
+  <script type="module">
+    import * as THREE from 'three';
+    import { TilesRenderer } from '3d-tiles-renderer';
+    import {
+      GoogleCloudAuthPlugin,
+      ReorientationPlugin,
+      TileCompressionPlugin,
+      TilesFadePlugin
+    } from '3d-tiles-renderer/plugins';
+    import { GLTFLoader } from 'three/addons/loaders/GLTFLoader.js';
+    import { DRACOLoader } from 'three/addons/loaders/DRACOLoader.js';
+    import { MeshoptDecoder } from 'three/addons/libs/meshopt_decoder.module.js';
+    import RAPIER from '@dimforge/rapier3d-compat';
+
+    // =========================================================================
+    // 1. PROCEDURAL WEB AUDIO SOUNDSCAPE, ENGINE SYNTH & RADIO CHIRP
+    // =========================================================================
+    class AfricaAudioEngine {
+      constructor() {
+        this.ctx = null;
+        this.enabled = false;
+        this.masterGain = null;
+        this.windGain = null;
+        this.engineOsc = null;
+        this.engineSubOsc = null;
+        this.engineGain = null;
+        this.stepTimer = 0;
+        this.callTimer = 4.0;
+      }
+
+      toggle() {
+        if (!this.ctx) this._init();
+        if (this.ctx.state === 'suspended') this.ctx.resume();
+        this.enabled = !this.enabled;
+        this.masterGain.gain.setTargetAtTime(this.enabled ? 0.35 : 0.0, this.ctx.currentTime, 0.08);
+        return this.enabled;
+      }
+
+      _init() {
+        const AudioCtx = window.AudioContext || window.webkitAudioContext;
+        this.ctx = new AudioCtx();
+        this.masterGain = this.ctx.createGain();
+        this.masterGain.gain.value = 0;
+        this.masterGain.connect(this.ctx.destination);
+
+        const bufferSize = this.ctx.sampleRate * 2;
+        const noiseBuffer = this.ctx.createBuffer(1, bufferSize, this.ctx.sampleRate);
+        const data = noiseBuffer.getChannelData(0);
+        for (let i = 0; i < bufferSize; i++) data[i] = Math.random() * 2 - 1;
+
+        const noise = this.ctx.createBufferSource();
+        noise.buffer = noiseBuffer;
+        noise.loop = true;
+
+        const windFilter = this.ctx.createBiquadFilter();
+        windFilter.type = 'bandpass';
+        windFilter.frequency.value = 340;
+        windFilter.Q.value = 1.4;
+
+        this.windGain = this.ctx.createGain();
+        this.windGain.gain.value = 0.14;
+
+        noise.connect(windFilter).connect(this.windGain).connect(this.masterGain);
+        noise.start();
+
+        this.engineOsc = this.ctx.createOscillator();
+        this.engineOsc.type = 'sawtooth';
+        this.engineOsc.frequency.value = 42;
+
+        this.engineSubOsc = this.ctx.createOscillator();
+        this.engineSubOsc.type = 'triangle';
+        this.engineSubOsc.frequency.value = 21;
+
+        const engineFilter = this.ctx.createBiquadFilter();
+        engineFilter.type = 'lowpass';
+        engineFilter.frequency.value = 190;
+
+        this.engineGain = this.ctx.createGain();
+        this.engineGain.gain.value = 0.0;
+
+        this.engineOsc.connect(engineFilter);
+        this.engineSubOsc.connect(engineFilter);
+        engineFilter.connect(this.engineGain).connect(this.masterGain);
+
+        this.engineOsc.start();
+        this.engineSubOsc.start();
+      }
+
+      playRadioChirp(isPing = false) {
+        if (!this.enabled || !this.ctx) return;
+        const now = this.ctx.currentTime;
+        const osc = this.ctx.createOscillator();
+        const gain = this.ctx.createGain();
+        osc.type = 'sine';
+        osc.frequency.setValueAtTime(isPing ? 1320 : 1850, now);
+        osc.frequency.setValueAtTime(isPing ? 1760 : 1420, now + 0.06);
+        gain.gain.setValueAtTime(0.14, now);
+        gain.gain.exponentialRampToValueAtTime(0.001, now + 0.14);
+        osc.connect(gain).connect(this.masterGain);
+        osc.start(now);
+        osc.stop(now + 0.15);
+      }
+
+      playFootstep() {
+        if (!this.enabled || !this.ctx) return;
+        const now = this.ctx.currentTime;
+        const osc = this.ctx.createOscillator();
+        const gain = this.ctx.createGain();
+        osc.type = 'sine';
+        osc.frequency.setValueAtTime(115 + Math.random() * 25, now);
+        osc.frequency.exponentialRampToValueAtTime(38, now + 0.09);
+        gain.gain.setValueAtTime(0.22, now);
+        gain.gain.exponentialRampToValueAtTime(0.001, now + 0.1);
+        osc.connect(gain).connect(this.masterGain);
+        osc.start(now);
+        osc.stop(now + 0.11);
+      }
+
+      playWildlifeCall() {
+        if (!this.enabled || !this.ctx) return;
+        const now = this.ctx.currentTime;
+        const osc = this.ctx.createOscillator();
+        const gain = this.ctx.createGain();
+        osc.type = 'triangle';
+        const baseFreq = 680 + Math.random() * 520;
+        osc.frequency.setValueAtTime(baseFreq, now);
+        osc.frequency.exponentialRampToValueAtTime(baseFreq * 1.35, now + 0.14);
+        osc.frequency.exponentialRampToValueAtTime(baseFreq * 0.78, now + 0.36);
+        gain.gain.setValueAtTime(0.001, now);
+        gain.gain.linearRampToValueAtTime(0.07, now + 0.05);
+        gain.gain.exponentialRampToValueAtTime(0.001, now + 0.4);
+        osc.connect(gain).connect(this.masterGain);
+        osc.start(now);
+        osc.stop(now + 0.42);
+      }
+
+      update(dt, { mode, speed, altitude, throttle }) {
+        if (!this.enabled || !this.ctx) return;
+        const now = this.ctx.currentTime;
+        const targetWind = THREE.MathUtils.clamp(0.1 + speed * 0.004 + Math.max(0, altitude) * 0.0005, 0.1, 0.48);
+        this.windGain.gain.setTargetAtTime(targetWind, now, 0.1);
+        if (mode === 'WALK') {
+          this.engineGain.gain.setTargetAtTime(0.0, now, 0.1);
+          if (speed > 0.6) {
+            this.stepTimer -= dt * (speed * 0.45);
+            if (this.stepTimer <= 0) {
+              this.playFootstep();
+              this.stepTimer = 1.0;
+            }
+          }
+        } else if (mode === 'HELI') {
+          // Low-frequency rotor blade thump
+          const rotorFreq = 26 + throttle * 32;
+          this.engineOsc.frequency.setTargetAtTime(rotorFreq, now, 0.08);
+          this.engineSubOsc.frequency.setTargetAtTime(rotorFreq * 0.5, now, 0.08);
+          this.engineGain.gain.setTargetAtTime(0.3, now, 0.1);
+        } else if (mode === 'DRIVE' || mode === 'PASSENGER_JEEP') {
+          const rpm = 38 + speed * 3.2;
+          this.engineOsc.frequency.setTargetAtTime(rpm, now, 0.08);
+          this.engineSubOsc.frequency.setTargetAtTime(rpm * 0.5, now, 0.08);
+          this.engineGain.gain.setTargetAtTime(0.24, now, 0.1);
+        } else {
+          const propFreq = 52 + throttle * 95 + speed * 0.8;
+          this.engineOsc.frequency.setTargetAtTime(propFreq, now, 0.08);
+          this.engineSubOsc.frequency.setTargetAtTime(propFreq * 0.5, now, 0.08);
+          this.engineGain.gain.setTargetAtTime(0.28, now, 0.1);
+        }
+        this.callTimer -= dt;
+        if (this.callTimer <= 0) {
+          this.playWildlifeCall();
+          this.callTimer = 5 + Math.random() * 8;
+        }
+      }
+    }
+
+    // =========================================================================
+    // 2. UNIVERSAL RIGGING KIT, TWO-BONE FOOT IK & DRAG-AND-DROP .GLB SWAPPER
+    // =========================================================================
+    function createRiggedBiped(color = 0x3b6e52) {
+      const root = new THREE.Group();
+      const mat = new THREE.MeshStandardMaterial({ color, roughness: 0.7 });
+      const skinMat = new THREE.MeshStandardMaterial({ color: 0x6b442a, roughness: 0.6 });
+      const hips = new THREE.Bone();
+      hips.name = 'Hips';
+      hips.position.y = 0.95;
+      root.add(hips);
+      const spine = new THREE.Bone();
+      spine.name = 'Spine';
+      spine.position.y = 0.28;
+      hips.add(spine);
+      const torso = new THREE.Mesh(new THREE.BoxGeometry(0.46, 0.58, 0.26), mat);
+      torso.castShadow = true;
+      spine.add(torso);
+      const headBone = new THREE.Bone();
+      headBone.name = 'Head';
+      headBone.position.y = 0.44;
+      spine.add(headBone);
+      const head = new THREE.Mesh(new THREE.SphereGeometry(0.16, 12, 12), skinMat);
+      headBone.add(head);
+      const makeLeg = (side, xOffset) => {
+        const thigh = new THREE.Bone();
+        thigh.name = `Thigh_${side}`; // [REPAIR: template literal restored — backticks were stripped in the paste]
+        thigh.position.set(xOffset, 0, 0);
+        const thighMesh = new THREE.Mesh(new THREE.CylinderGeometry(0.08, 0.07, 0.45, 8), mat);
+        thighMesh.position.y = -0.22;
+        thigh.add(thighMesh);
+        const calf = new THREE.Bone();
+        calf.name = `Calf_${side}`; // [REPAIR: template literal restored]
+        calf.position.y = -0.45;
+        const calfMesh = new THREE.Mesh(new THREE.CylinderGeometry(0.07, 0.055, 0.45, 8), skinMat);
+        calfMesh.position.y = -0.22;
+        calf.add(calfMesh);
+        const foot = new THREE.Bone();
+        foot.name = `Foot_${side}`; // [REPAIR: template literal restored]
+        foot.position.y = -0.45;
+        const bootMesh = new THREE.Mesh(new THREE.BoxGeometry(0.12, 0.08, 0.22), new THREE.MeshStandardMaterial({ color: 0x222222 }));
+        bootMesh.position.set(0, -0.02, 0.04);
+        foot.add(bootMesh);
+        calf.add(foot);
+        thigh.add(calf);
+        hips.add(thigh);
+        return { thigh, calf, foot };
+      };
+      const leftLeg = makeLeg('L', -0.14);
+      const rightLeg = makeLeg('R', 0.14);
+      const skeleton = new THREE.Skeleton([hips, spine, headBone, leftLeg.thigh, leftLeg.calf, leftLeg.foot, rightLeg.thigh, rightLeg.calf, rightLeg.foot]);
+      return {
+        root,
+        skeleton,
+        boneMap: { root: hips, spine, head: headBone, footBL: leftLeg.foot, footBR: rightLeg.foot },
+        legs: { left: leftLeg, right: rightLeg },
+        mixer: null,
+        walkAction: null,
+        idleAction: null,
+        isExternalGLB: false,
+        walkPhase: 0
+      };
+    }
+
+    class TwoBoneFootIK {
+      constructor({ rig, terrainGroup, scene, footOffset = 0.06 }) {
+        this.rig = rig;
+        this.terrainGroup = terrainGroup;
+        this.scene = scene;
+        this.footOffset = footOffset;
+        this.showTargets = false;
+        this._raycaster = new THREE.Raycaster();
+        this._down = new THREE.Vector3(0, -1, 0);
+        // [BUILD-COMPLETED: IK target spheres from Howard's v5 RiggingInspector design]
+        this.targetMarkers = [0, 1].map(() => {
+          const m = new THREE.Mesh(
+            new THREE.SphereGeometry(0.085, 10, 10),
+            new THREE.MeshBasicMaterial({ color: 0x63b3ed, depthTest: false })
+          );
+          m.visible = false;
+          m.renderOrder = 999;
+          if (this.scene) this.scene.add(m);
+          return m;
+        });
+        this.rebind();
+      }
+
+      setTargetsVisible(vis) {
+        this.showTargets = vis;
+        this.targetMarkers.forEach((m) => { m.visible = vis; });
+      }
+
+      rebind() {
+        this.chains = [this.rig.boneMap.footBL, this.rig.boneMap.footBR]
+          .filter((end) => end && end.parent && end.parent.parent)
+          .map((end) => ({
+            upper: end.parent.parent,
+            mid: end.parent,
+            end,
+            smoothed: new THREE.Vector3(),
+            ready: false
+          }));
+      }
+
+      update(dt) {
+        this.rig.root.updateMatrixWorld(true);
+        this.chains.forEach((chain, idx) => {
+          const footPos = new THREE.Vector3();
+          chain.end.getWorldPosition(footPos);
+          this._raycaster.set(new THREE.Vector3(footPos.x, footPos.y + 1.2, footPos.z), this._down);
+          this._raycaster.far = 2.4;
+          const hits = this._raycaster.intersectObject(this.terrainGroup, true);
+          if (!hits.length) return; // [BUILD-COMPLETED: forEach callback form of the v5 IK loop]
+          const target = hits[0].point.clone();
+          target.y += this.footOffset;
+          if (!chain.ready) {
+            chain.smoothed.copy(target);
+            chain.ready = true;
+          } else {
+            chain.smoothed.lerp(target, Math.min(1, dt * 18));
+          }
+          if (this.showTargets && this.targetMarkers[idx]) {
+            this.targetMarkers[idx].position.copy(chain.smoothed);
+          }
+          this._solve(chain.upper, chain.mid, chain.end, chain.smoothed);
+        });
+      }
+
+      _solve(upper, mid, end, targetWorld) {
+        const a = new THREE.Vector3(), b = new THREE.Vector3(), c = new THREE.Vector3();
+        upper.getWorldPosition(a);
+        mid.getWorldPosition(b);
+        end.getWorldPosition(c);
+        const len1 = a.distanceTo(b);
+        const len2 = b.distanceTo(c);
+        const toTarget = new THREE.Vector3().subVectors(targetWorld, a);
+        const dist = THREE.MathUtils.clamp(toTarget.length(), 0.05, (len1 + len2) * 0.995);
+        const cosAlpha = THREE.MathUtils.clamp((len1 * len1 + dist * dist - len2 * len2) / (2 * len1 * dist), -1, 1);
+        const alpha = Math.acos(cosAlpha);
+        const targetDir = toTarget.clone().normalize();
+        const forward = new THREE.Vector3(0, 0, 1).applyQuaternion(this.rig.root.getWorldQuaternion(new THREE.Quaternion()));
+        const bendAxis = new THREE.Vector3().crossVectors(targetDir, forward).normalize();
+        if (bendAxis.lengthSq() < 1e-5) bendAxis.set(1, 0, 0);
+        const curUpper = new THREE.Vector3().subVectors(b, a).normalize();
+        const desUpper = targetDir.clone().applyAxisAngle(bendAxis, -alpha);
+        const q1 = new THREE.Quaternion().setFromUnitVectors(curUpper, desUpper);
+        const pQuat = upper.parent.getWorldQuaternion(new THREE.Quaternion());
+        const uQuat = upper.getWorldQuaternion(new THREE.Quaternion());
+        upper.quaternion.copy(pQuat.clone().invert().multiply(q1).multiply(uQuat));
+        upper.updateMatrixWorld(true);
+        mid.getWorldPosition(b);
+        end.getWorldPosition(c);
+        const curMid = new THREE.Vector3().subVectors(c, b).normalize();
+        const desMid = new THREE.Vector3().subVectors(targetWorld, b).normalize();
+        const q2 = new THREE.Quaternion().setFromUnitVectors(curMid, desMid);
+        const mpQuat = mid.parent.getWorldQuaternion(new THREE.Quaternion());
+        const mQuat = mid.getWorldQuaternion(new THREE.Quaternion());
+        mid.quaternion.copy(mpQuat.clone().invert().multiply(q2).multiply(mQuat));
+        mid.updateMatrixWorld(true);
+      }
+    }
+
+    class GLBAssetSwapper {
+      constructor() {
+        // [REPAIR: DRACOLoader decoder path restored — the paste carried a bare 'gstatic.com']
+        const draco = new DRACOLoader().setDecoderPath('https://www.gstatic.com/draco/versioned/decoders/1.5.6/');
+        this.loader = new GLTFLoader().setDRACOLoader(draco).setMeshoptDecoder(MeshoptDecoder);
+      }
+
+      async loadFromUrl(url, targetType, ctx) {
+        const res = await fetch(url);
+        const blob = await res.blob();
+        const file = new File([blob], 'remote-library-asset.glb');
+        await this.loadFromFile(file, targetType, ctx);
+      }
+
+      async loadFromFile(file, targetType, { ranger, rangerIK, jeep, plane }) {
+        const buffer = await file.arrayBuffer();
+        const gltf = await new Promise((resolve, reject) => {
+          this.loader.parse(buffer, '', resolve, reject);
+        });
+        const model = gltf.scene;
+        model.traverse((n) => {
+          if (n.isMesh) {
+            n.castShadow = true;
+            n.receiveShadow = true;
+          }
+        });
+        if (targetType === 'PLAYER') {
+          const box = new THREE.Box3().setFromObject(model);
+          const h = box.max.y - box.min.y || 1;
+          model.scale.setScalar(1.8 / h);
+          ranger.root.clear();
+          ranger.root.add(model);
+          ranger.isExternalGLB = true;
+          const boneMap = {};
+          model.traverse((node) => {
+            if (!node.isBone) return;
+            const k = node.name.toLowerCase();
+            if (k.includes('hips') || k.includes('pelvis')) boneMap.root = node;
+            if (k.includes('leftfoot') || k.includes('foot_l') || k.includes('foot.l') || k.includes('back_l')) boneMap.footBL = node;
+            if (k.includes('rightfoot') || k.includes('foot_r') || k.includes('foot.r') || k.includes('back_r')) boneMap.footBR = node;
+            if (k.includes('front_l')) boneMap.handFL = node;
+            if (k.includes('front_r')) boneMap.handFR = node;
+          });
+          ranger.boneMap = boneMap;
+          rangerIK.rebind();
+          ranger.mixer = new THREE.AnimationMixer(model);
+          const actions = {};
+          gltf.animations.forEach((c) => { actions[c.name.toLowerCase()] = ranger.mixer.clipAction(c); });
+          ranger.walkAction = Object.entries(actions).find(([k]) => k.includes('walk') || k.includes('run') || k.includes('survey'))?.[1] || null;
+          ranger.idleAction = Object.entries(actions).find(([k]) => k.includes('idle'))?.[1] || Object.values(actions)[0] || null;
+          if (ranger.idleAction) ranger.idleAction.play();
+        } else {
+          const vehicleObj = targetType === 'JEEP' ? jeep : plane;
+          const savedSockets = { ...vehicleObj.sockets };
+          vehicleObj.mesh.clear();
+          vehicleObj.mesh.add(model);
+          Object.entries(savedSockets).forEach(([key, node]) => {
+            const authored = model.getObjectByName(key);
+            if (authored) vehicleObj.sockets[key] = authored;
+            else vehicleObj.mesh.add(node);
+          });
+        }
+      }
+    }
+
+    // =========================================================================
+    // 3. PROCEDURAL 4x4 SAFARI JEEP & BUSH PLANE (WITH CO-OP PASSENGER SOCKETS)
+    // =========================================================================
+    function createVehicles(scene, world) {
+      const jeepMesh = new THREE.Group();
+      const bodyMat = new THREE.MeshStandardMaterial({ color: 0xc2a878, roughness: 0.65 });
+      const darkMat = new THREE.MeshStandardMaterial({ color: 0x1e2226, roughness: 0.85 });
+      const chassis = new THREE.Mesh(new THREE.BoxGeometry(2.1, 0.75, 4.4), bodyMat);
+      chassis.position.y = 0.75;
+      chassis.castShadow = true;
+      jeepMesh.add(chassis);
+      const canopy = new THREE.Mesh(new THREE.BoxGeometry(1.95, 0.08, 3.1), bodyMat);
+      canopy.position.set(0, 1.82, -0.55);
+      jeepMesh.add(canopy);
+      const wheelOffsets = [
+        new THREE.Vector3(-1.05, 0.55, 1.35),
+        new THREE.Vector3(1.05, 0.55, 1.35),
+        new THREE.Vector3(-1.05, 0.55, -1.35),
+        new THREE.Vector3(1.05, 0.55, -1.35)
+      ];
+      const tireGeom = new THREE.CylinderGeometry(0.45, 0.45, 0.34, 16);
+      tireGeom.rotateZ(Math.PI / 2);
+      const wheels = wheelOffsets.map((off) => {
+        const w = new THREE.Mesh(tireGeom, darkMat);
+        w.position.copy(off).add(new THREE.Vector3(0, -0.1, 0));
+        jeepMesh.add(w);
+        return w;
+      });
+      const socketDriver = new THREE.Object3D();
+      socketDriver.name = 'socket_driver_seat';
+      socketDriver.position.set(-0.45, 0.95, 0.15);
+      jeepMesh.add(socketDriver);
+      const socketPassengerJ = new THREE.Object3D();
+      socketPassengerJ.name = 'socket_passenger_seat';
+      socketPassengerJ.position.set(0.45, 0.95, 0.15);
+      jeepMesh.add(socketPassengerJ);
+      const socketExitJ = new THREE.Object3D();
+      socketExitJ.name = 'socket_exit';
+      socketExitJ.position.set(-1.95, 0.6, 0.15);
+      jeepMesh.add(socketExitJ);
+      const jeepRB = world.createRigidBody(
+        RAPIER.RigidBodyDesc.dynamic().setTranslation(7, 8, 6).setLinearDamping(0.5).setAngularDamping(2.4)
+      );
+      world.createCollider(
+        RAPIER.ColliderDesc.cuboid(1.05, 0.45, 2.2).setTranslation(0, 0.85, 0).setMass(1850).setFriction(0.8),
+        jeepRB
+      );
+      scene.add(jeepMesh);
+      const planeMesh = new THREE.Group();
+      const whiteMat = new THREE.MeshStandardMaterial({ color: 0xf4f1ea, roughness: 0.4 });
+      const redMat = new THREE.MeshStandardMaterial({ color: 0xb8332a, roughness: 0.5 });
+      const fuselage = new THREE.Mesh(new THREE.BoxGeometry(1.4, 1.35, 6.2), whiteMat);
+      fuselage.position.y = 1.25;
+      fuselage.castShadow = true;
+      planeMesh.add(fuselage);
+      const wing = new THREE.Mesh(new THREE.BoxGeometry(11.0, 0.14, 1.65), whiteMat);
+      wing.position.set(0, 1.98, 0.4);
+      planeMesh.add(wing);
+      const stripe = new THREE.Mesh(new THREE.BoxGeometry(11.05, 0.15, 0.35), redMat);
+      stripe.position.set(0, 1.98, 0.1);
+      planeMesh.add(stripe);
+      const tail = new THREE.Mesh(new THREE.BoxGeometry(0.12, 1.45, 1.05), redMat);
+      tail.position.set(0, 2.15, -2.75);
+      planeMesh.add(tail);
+      const propeller = new THREE.Mesh(new THREE.BoxGeometry(2.1, 0.16, 0.06), darkMat);
+      propeller.position.set(0, 1.25, 3.22);
+      planeMesh.add(propeller);
+      const socketCockpit = new THREE.Object3D();
+      socketCockpit.name = 'socket_cockpit';
+      socketCockpit.position.set(-0.32, 1.15, 0.55);
+      planeMesh.add(socketCockpit);
+      const socketPassengerP = new THREE.Object3D();
+      socketPassengerP.name = 'socket_passenger_seat';
+      socketPassengerP.position.set(0.32, 1.15, 0.55);
+      planeMesh.add(socketPassengerP);
+      const socketExitP = new THREE.Object3D();
+      socketExitP.name = 'socket_exit';
+      socketExitP.position.set(-2.1, 0.7, 0.4);
+      planeMesh.add(socketExitP);
+      const planeRB = world.createRigidBody(
+        RAPIER.RigidBodyDesc.dynamic().setTranslation(-14, 8, 12).setLinearDamping(0.2).setAngularDamping(1.9)
+      );
+      world.createCollider(
+        RAPIER.ColliderDesc.cuboid(0.75, 0.65, 3.1).setTranslation(0, 1.15, 0).setMass(1150).setFriction(0.35),
+        planeRB
+      );
+      scene.add(planeMesh);
+      return {
+        jeep: {
+          type: 'DRIVE',
+          mesh: jeepMesh,
+          rigidBody: jeepRB,
+          wheels,
+          wheelOffsets,
+          sockets: {
+            socket_driver_seat: socketDriver,
+            socket_passenger_seat: socketPassengerJ,
+            socket_exit: socketExitJ
+          }
+        },
+        plane: {
+          type: 'FLY',
+          mesh: planeMesh,
+          rigidBody: planeRB,
+          propeller,
+          throttle: 0,
+          sockets: {
+            socket_cockpit: socketCockpit,
+            socket_passenger_seat: socketPassengerP,
+            socket_exit: socketExitP
+          }
+        }
+      };
+    }
+
+    // =========================================================================
+    // 3B. CUSTOM CRAFT BUILDERS — JEEP / PLANE / HELICOPTER AT ANY POSITION
+    // (Howard's v5 VehicleFleetManager builders, position-parameterized)
+    // =========================================================================
+    function buildJeepAt(id, position) {
+      const mesh = new THREE.Group();
+      const bodyMat = new THREE.MeshStandardMaterial({ color: 0xc2a878, roughness: 0.65 });
+      const darkMat = new THREE.MeshStandardMaterial({ color: 0x1e2226, roughness: 0.85 });
+      const chassis = new THREE.Mesh(new THREE.BoxGeometry(2.1, 0.75, 4.4), bodyMat);
+      chassis.position.y = 0.75;
+      chassis.castShadow = true;
+      mesh.add(chassis);
+      const canopy = new THREE.Mesh(new THREE.BoxGeometry(1.95, 0.08, 3.1), bodyMat);
+      canopy.position.set(0, 1.82, -0.55);
+      mesh.add(canopy);
+      const wheelOffsets = [
+        new THREE.Vector3(-1.05, 0.55, 1.35),
+        new THREE.Vector3(1.05, 0.55, 1.35),
+        new THREE.Vector3(-1.05, 0.55, -1.35),
+        new THREE.Vector3(1.05, 0.55, -1.35)
+      ];
+      const tireGeom = new THREE.CylinderGeometry(0.45, 0.45, 0.34, 16);
+      tireGeom.rotateZ(Math.PI / 2);
+      const wheels = wheelOffsets.map((off) => {
+        const w = new THREE.Mesh(tireGeom, darkMat);
+        w.position.copy(off).add(new THREE.Vector3(0, -0.1, 0));
+        mesh.add(w);
+        return w;
+      });
+      const socketDriver = new THREE.Object3D();
+      socketDriver.name = 'socket_driver_seat';
+      socketDriver.position.set(-0.45, 0.95, 0.15);
+      mesh.add(socketDriver);
+      const socketPassenger = new THREE.Object3D();
+      socketPassenger.name = 'socket_passenger_seat';
+      socketPassenger.position.set(0.45, 0.95, 0.15);
+      mesh.add(socketPassenger);
+      const socketExit = new THREE.Object3D();
+      socketExit.name = 'socket_exit';
+      socketExit.position.set(-1.95, 0.6, 0.15);
+      mesh.add(socketExit);
+      const rigidBody = world.createRigidBody(
+        RAPIER.RigidBodyDesc.dynamic().setTranslation(position.x, position.y, position.z).setLinearDamping(0.5).setAngularDamping(2.4)
+      );
+      world.createCollider(
+        RAPIER.ColliderDesc.cuboid(1.05, 0.45, 2.2).setTranslation(0, 0.85, 0).setMass(1850).setFriction(0.8),
+        rigidBody
+      );
+      scene.add(mesh);
+      return {
+        id, category: 'JEEP', label: '4x4 Safari Jeep', mesh, rigidBody, wheels, wheelOffsets, throttle: 0,
+        sockets: { socket_driver_seat: socketDriver, socket_passenger_seat: socketPassenger, socket_exit: socketExit }
+      };
+    }
+
+    function buildPlaneAt(id, position) {
+      const mesh = new THREE.Group();
+      const whiteMat = new THREE.MeshStandardMaterial({ color: 0xf4f1ea, roughness: 0.4 });
+      const redMat = new THREE.MeshStandardMaterial({ color: 0xb8332a, roughness: 0.5 });
+      const darkMat = new THREE.MeshStandardMaterial({ color: 0x1e2226, roughness: 0.85 });
+      const fuselage = new THREE.Mesh(new THREE.BoxGeometry(1.4, 1.35, 6.2), whiteMat);
+      fuselage.position.y = 1.25;
+      fuselage.castShadow = true;
+      mesh.add(fuselage);
+      const wing = new THREE.Mesh(new THREE.BoxGeometry(11.0, 0.14, 1.65), whiteMat);
+      wing.position.set(0, 1.98, 0.4);
+      mesh.add(wing);
+      const stripe = new THREE.Mesh(new THREE.BoxGeometry(11.05, 0.15, 0.35), redMat);
+      stripe.position.set(0, 1.98, 0.1);
+      mesh.add(stripe);
+      const tail = new THREE.Mesh(new THREE.BoxGeometry(0.12, 1.45, 1.05), redMat);
+      tail.position.set(0, 2.15, -2.75);
+      mesh.add(tail);
+      const propeller = new THREE.Mesh(new THREE.BoxGeometry(2.1, 0.16, 0.06), darkMat);
+      propeller.position.set(0, 1.25, 3.22);
+      mesh.add(propeller);
+      const socketCockpit = new THREE.Object3D();
+      socketCockpit.name = 'socket_cockpit';
+      socketCockpit.position.set(-0.32, 1.15, 0.55);
+      mesh.add(socketCockpit);
+      const socketPassenger = new THREE.Object3D();
+      socketPassenger.name = 'socket_passenger_seat';
+      socketPassenger.position.set(0.32, 1.15, 0.55);
+      mesh.add(socketPassenger);
+      const socketExit = new THREE.Object3D();
+      socketExit.name = 'socket_exit';
+      socketExit.position.set(-2.1, 0.7, 0.4);
+      mesh.add(socketExit);
+      const rigidBody = world.createRigidBody(
+        RAPIER.RigidBodyDesc.dynamic().setTranslation(position.x, position.y, position.z).setLinearDamping(0.2).setAngularDamping(1.9)
+      );
+      world.createCollider(
+        RAPIER.ColliderDesc.cuboid(0.75, 0.65, 3.1).setTranslation(0, 1.15, 0).setMass(1150).setFriction(0.35),
+        rigidBody
+      );
+      scene.add(mesh);
+      return {
+        id, category: 'PLANE', label: 'STOL Bush Plane', mesh, rigidBody, propeller, throttle: 0,
+        sockets: { socket_cockpit: socketCockpit, socket_passenger_seat: socketPassenger, socket_exit: socketExit }
+      };
+    }
+
+    function buildHeliAt(id, position) {
+      const mesh = new THREE.Group();
+      const oliveMat = new THREE.MeshStandardMaterial({ color: 0x3f5e36, roughness: 0.5 });
+      const glassMat = new THREE.MeshPhysicalMaterial({ color: 0x88ccff, transparent: true, opacity: 0.4 });
+      const darkMat = new THREE.MeshStandardMaterial({ color: 0x1a1e24, roughness: 0.8 });
+      const cabin = new THREE.Mesh(new THREE.BoxGeometry(1.75, 1.45, 3.2), oliveMat);
+      cabin.position.set(0, 1.25, 0.2);
+      cabin.castShadow = true;
+      mesh.add(cabin);
+      const canopy = new THREE.Mesh(new THREE.BoxGeometry(1.65, 1.15, 1.1), glassMat);
+      canopy.position.set(0, 1.3, 1.85);
+      mesh.add(canopy);
+      const boom = new THREE.Mesh(new THREE.CylinderGeometry(0.18, 0.32, 4.2, 8), oliveMat);
+      boom.rotation.x = Math.PI / 2;
+      boom.position.set(0, 1.45, -3.2);
+      mesh.add(boom);
+      [-0.85, 0.85].forEach((sx) => {
+        const skid = new THREE.Mesh(new THREE.CylinderGeometry(0.06, 0.06, 3.4, 8), darkMat);
+        skid.rotation.x = Math.PI / 2;
+        skid.position.set(sx, 0.25, 0.3);
+        mesh.add(skid);
+      });
+      const mainRotor = new THREE.Mesh(new THREE.BoxGeometry(9.6, 0.06, 0.28), darkMat);
+      mainRotor.position.set(0, 2.28, 0.2);
+      mesh.add(mainRotor);
+      const tailRotor = new THREE.Mesh(new THREE.BoxGeometry(0.08, 1.4, 0.16), darkMat);
+      tailRotor.position.set(0.28, 1.55, -5.1);
+      mesh.add(tailRotor);
+      const searchLight = new THREE.SpotLight(0xfff5d6, 0, 130, Math.PI / 5, 0.4, 1.0);
+      searchLight.position.set(0, 0.65, 2.1);
+      const sTarget = new THREE.Object3D();
+      sTarget.position.set(0, -12, 22);
+      mesh.add(searchLight, sTarget);
+      searchLight.target = sTarget;
+      const socketCockpit = new THREE.Object3D();
+      socketCockpit.name = 'socket_cockpit';
+      socketCockpit.position.set(-0.4, 1.0, 0.95);
+      mesh.add(socketCockpit);
+      const socketPassenger = new THREE.Object3D();
+      socketPassenger.name = 'socket_passenger_seat';
+      socketPassenger.position.set(0.4, 1.0, 0.95);
+      mesh.add(socketPassenger);
+      const socketExit = new THREE.Object3D();
+      socketExit.name = 'socket_exit';
+      socketExit.position.set(-1.85, 0.5, 0.95);
+      mesh.add(socketExit);
+      const rigidBody = world.createRigidBody(
+        RAPIER.RigidBodyDesc.dynamic().setTranslation(position.x, position.y, position.z).setLinearDamping(0.85).setAngularDamping(3.2)
+      );
+      world.createCollider(
+        RAPIER.ColliderDesc.cuboid(0.95, 0.85, 2.0).setTranslation(0, 1.1, 0).setMass(1350).setFriction(0.75),
+        rigidBody
+      );
+      scene.add(mesh);
+      return {
+        id, category: 'HELI', label: 'Safari Helicopter', mesh, rigidBody, mainRotor, tailRotor,
+        lights: [searchLight], throttle: 0.45,
+        sockets: { socket_cockpit: socketCockpit, socket_passenger_seat: socketPassenger, socket_exit: socketExit }
+      };
+    }
+
+    // =========================================================================
+    // 4. DAY/NIGHT SOLAR CYCLE, HEADLIGHTS & SEASONAL RAIN SYSTEM
+    // =========================================================================
+    class EnvironmentWeatherSystem {
+      constructor({ scene, sunLight, hemiLight, jeep, plane }) {
+        this.scene = scene;
+        this.sunLight = sunLight;
+        this.hemiLight = hemiLight;
+        this.jeep = jeep;
+        this.plane = plane;
+        this.timeOfDay = 16.5;
+        this.autoAdvance = true;
+        this.weather = 'CLEAR';
+        this._initStarfield();
+        this._initVehicleLights();
+        this._initRain();
+      }
+
+      _initStarfield() {
+        const count = 1200;
+        const pos = new Float32Array(count * 3);
+        for (let i = 0; i < count; i++) {
+          const theta = Math.random() * Math.PI * 2;
+          const phi = Math.acos(Math.random());
+          const r = 4500;
+          pos[i * 3] = r * Math.sin(phi) * Math.cos(theta);
+          pos[i * 3 + 1] = r * Math.cos(phi);
+          pos[i * 3 + 2] = r * Math.sin(phi) * Math.sin(theta);
+        }
+        const geom = new THREE.BufferGeometry();
+        geom.setAttribute('position', new THREE.BufferAttribute(pos, 3));
+        this.starMat = new THREE.PointsMaterial({ color: 0xffffff, size: 14, transparent: true, opacity: 0 });
+        this.stars = new THREE.Points(geom, this.starMat);
+        this.scene.add(this.stars);
+      }
+
+      _initVehicleLights() {
+        this.vehicleLights = [];
+        [-0.65, 0.65].forEach((xOff) => {
+          const spot = new THREE.SpotLight(0xfff2cc, 0, 90, Math.PI / 5, 0.45, 1.1);
+          spot.position.set(xOff, 0.9, 2.25);
+          const target = new THREE.Object3D();
+          target.position.set(xOff, 0.2, 22);
+          this.jeep.mesh.add(spot, target);
+          spot.target = target;
+          this.vehicleLights.push(spot);
+        });
+        const landing = new THREE.SpotLight(0xe6f4ff, 0, 140, Math.PI / 6, 0.4, 1.0);
+        landing.position.set(0, 1.0, 3.2);
+        const pTarget = new THREE.Object3D();
+        pTarget.position.set(0, -1.5, 35);
+        this.plane.mesh.add(landing, pTarget);
+        landing.target = pTarget;
+        this.vehicleLights.push(landing);
+      }
+
+      _initRain() {
+        this.rainCount = 2400;
+        const pos = new Float32Array(this.rainCount * 3);
+        for (let i = 0; i < this.rainCount; i++) {
+          pos[i * 3] = (Math.random() - 0.5) * 120;
+          pos[i * 3 + 1] = Math.random() * 45;
+          pos[i * 3 + 2] = (Math.random() - 0.5) * 120;
+        }
+        const geom = new THREE.BufferGeometry();
+        geom.setAttribute('position', new THREE.BufferAttribute(pos, 3));
+        this.rainPoints = new THREE.Points(
+          geom,
+          new THREE.PointsMaterial({ color: 0xaaccff, size: 0.22, transparent: true, opacity: 0.65 })
+        );
+        this.rainPoints.visible = false;
+        this.scene.add(this.rainPoints);
+      }
+
+      setWeather(mode) {
+        this.weather = mode;
+        this.rainPoints.visible = mode === 'RAIN';
+      }
+
+      update(dt, playerPos) {
+        if (this.autoAdvance) {
+          this.timeOfDay = (this.timeOfDay + dt * 0.05) % 24;
+        }
+        const sunAngle = ((this.timeOfDay - 6) / 24) * Math.PI * 2;
+        const sunHeight = Math.sin(sunAngle);
+        this.sunLight.position.set(
+          playerPos.x + Math.cos(sunAngle) * 260,
+          Math.max(15, sunHeight * 260),
+          playerPos.z + 90
+        );
+        this.sunLight.target.position.copy(playerPos);
+        this.sunLight.target.updateMatrixWorld();
+        const dayFactor = THREE.MathUtils.clamp(sunHeight * 2.2 + 0.35, 0, 1);
+        const sunsetFactor = Math.exp(-Math.pow(sunHeight * 4.5, 2));
+        const skyColor = new THREE.Color(0x090d16)
+          .lerp(new THREE.Color(0x87b5d6), dayFactor)
+          .lerp(new THREE.Color(0xd96b38), sunsetFactor * 0.65);
+        if (this.weather === 'RAIN') skyColor.lerp(new THREE.Color(0x3a434e), 0.72);
+        this.scene.background.copy(skyColor);
+        this.scene.fog.color.copy(skyColor);
+        this.scene.fog.density = this.weather === 'RAIN' ? 0.0032 : 0.00085;
+        this.sunLight.intensity = dayFactor * (this.weather === 'RAIN' ? 0.6 : 2.2);
+        this.sunLight.color.setHex(0xffe6b8).lerp(new THREE.Color(0xff7733), sunsetFactor);
+        this.hemiLight.intensity = 0.22 + dayFactor * 0.75;
+        const isNight = dayFactor < 0.28;
+        this.starMat.opacity = isNight && this.weather === 'CLEAR' ? (0.28 - dayFactor) * 3.2 : 0;
+        this.stars.position.copy(playerPos);
+        const lightIntensity = isNight ? 22 : 0;
+        this.vehicleLights.forEach((l) => { l.intensity = lightIntensity; });
+        if (this.weather === 'RAIN') {
+          this.rainPoints.position.set(playerPos.x, 0, playerPos.z);
+          const attr = this.rainPoints.geometry.attributes.position;
+          for (let i = 0; i < this.rainCount; i++) {
+            let y = attr.getY(i) - 34 * dt;
+            if (y < 0) y = 45;
+            attr.setY(i, y);
+          }
+          attr.needsUpdate = true;
+        }
+      }
+    }
+
+    // =========================================================================
+    // 5. TERRAIN & DYNAMIC HEIGHTFIELD COLLIDER STREAMER
+    // =========================================================================
+    function buildFallbackSavannaTerrain(scene) {
+      const size = 2400;
+      const segs = 140;
+      const geom = new THREE.PlaneGeometry(size, size, segs, segs);
+      geom.rotateX(-Math.PI / 2);
+      const pos = geom.attributes.position;
+      const colors = new Float32Array(pos.count * 3);
+      const cGrass = new THREE.Color(0x6b7c3c);
+      const cSand = new THREE.Color(0xb89758);
+      const cRock = new THREE.Color(0x6e6459);
+      for (let i = 0; i < pos.count; i++) {
+        const x = pos.getX(i);
+        const z = pos.getZ(i);
+        const h =
+          Math.sin(x * 0.008) * Math.cos(z * 0.008) * 9.5 +
+          Math.sin(x * 0.025 + z * 0.018) * 2.2 +
+          Math.max(0, (Math.hypot(x, z) - 320) * 0.06);
+        pos.setY(i, h);
+        const c = h > 14 ? cRock : h > 2.5 ? cGrass : cSand;
+        colors[i * 3] = c.r;
+        colors[i * 3 + 1] = c.g;
+        colors[i * 3 + 2] = c.b;
+      }
+      geom.setAttribute('color', new THREE.BufferAttribute(colors, 3));
+      geom.computeVertexNormals();
+      const mesh = new THREE.Mesh(geom, new THREE.MeshStandardMaterial({ vertexColors: true, roughness: 0.92 }));
+      mesh.receiveShadow = true;
+      const trunkGeom = new THREE.CylinderGeometry(0.25, 0.4, 4.2, 7);
+      const canopyGeom = new THREE.CylinderGeometry(3.8, 1.8, 1.1, 10);
+      const acaciaGroup = new THREE.Group();
+      const trunkMat = new THREE.MeshStandardMaterial({ color: 0x4a3728 });
+      const leafMat = new THREE.MeshStandardMaterial({ color: 0x4b632a });
+      for (let i = 0; i < 140; i++) {
+        const angle = Math.random() * Math.PI * 2;
+        const r = 28 + Math.random() * 550;
+        const tx = Math.cos(angle) * r;
+        const tz = Math.sin(angle) * r;
+        const ty =
+          Math.sin(tx * 0.008) * Math.cos(tz * 0.008) * 9.5 +
+          Math.sin(tx * 0.025 + tz * 0.018) * 2.2 +
+          Math.max(0, (Math.hypot(tx, tz) - 320) * 0.06);
+        const t = new THREE.Mesh(trunkGeom, trunkMat);
+        t.position.set(tx, ty + 2.1, tz);
+        const l = new THREE.Mesh(canopyGeom, leafMat);
+        l.position.set(tx, ty + 4.4, tz);
+        acaciaGroup.add(t, l);
+      }
+      const group = new THREE.Group();
+      group.add(mesh, acaciaGroup);
+      scene.add(group);
+      return group;
+    }
+
+    class TileHeightfieldStreamer {
+      constructor({ physicsWorld, terrainGroup, chunkSize = 240, segments = 60 }) {
+        this.world = physicsWorld;
+        this.terrainGroup = terrainGroup;
+        this.chunkSize = chunkSize;
+        this.segments = segments;
+        this.cellSize = chunkSize / segments;
+        this.collider = null;
+        this.lastCX = Infinity;
+        this.lastCZ = Infinity;
+        this.lastY = 0;
+        this._ray = new THREE.Raycaster();
+        this._down = new THREE.Vector3(0, -1, 0);
+      }
+
+      update(pos, force = false) {
+        const cx = Math.floor(pos.x / (this.chunkSize * 0.4));
+        const cz = Math.floor(pos.z / (this.chunkSize * 0.4));
+        if (!force && cx === this.lastCX && cz === this.lastCZ) return;
+        const centerX = cx * (this.chunkSize * 0.4);
+        const centerZ = cz * (this.chunkSize * 0.4);
+        const rows = this.segments + 1;
+        const cols = this.segments + 1;
+        const heights = new Float32Array(rows * cols);
+        const half = this.chunkSize * 0.5;
+        let hitsCount = 0;
+        for (let col = 0; col < cols; col++) {
+          const x = centerX - half + col * this.cellSize;
+          for (let row = 0; row < rows; row++) {
+            const z = centerZ - half + row * this.cellSize;
+            this._ray.set(new THREE.Vector3(x, 4000, z), this._down);
+            const hits = this._ray.intersectObject(this.terrainGroup, true);
+            if (hits.length > 0) {
+              this.lastY = hits[0].point.y;
+              hitsCount++;
+            }
+            heights[col * rows + row] = this.lastY;
+          }
+        }
+        if (hitsCount < rows) return;
+        if (this.collider) this.world.removeCollider(this.collider, true);
+        this.collider = this.world.createCollider(
+          RAPIER.ColliderDesc.heightfield(
+            this.segments,
+            this.segments,
+            heights,
+            new RAPIER.Vector3(this.chunkSize, 1, this.chunkSize)
+          ).setTranslation(centerX, 0, centerZ).setFriction(0.95)
+        );
+        this.lastCX = cx;
+        this.lastCZ = cz;
+      }
+    }
+
+    // =========================================================================
+    // 6. WILDLIFE HERDS + VILLAGES & CROWDS
+    // =========================================================================
+    class EcosystemManager {
+      constructor({ scene, terrainGroup, originLat, originLon }) {
+        this.scene = scene;
+        this.terrainGroup = terrainGroup;
+        this.originLat = originLat;
+        this.originLon = originLon;
+        this.animals = [];
+        this.villagers = [];
+        this.buildings = [];
+        this.roads = [];
+        this.dynamicGroup = new THREE.Group();
+        this.scene.add(this.dynamicGroup);
+        this._ray = new THREE.Raycaster();
+        this._down = new THREE.Vector3(0, -1, 0);
+        this._dummy = new THREE.Object3D();
+        this.animalMeshes = [];
+        this.villagerMesh = null;
+      }
+
+      latLonToENU(lat, lon) {
+        const mLat = 111132.92;
+        const mLon = 111412.84 * Math.cos(THREE.MathUtils.degToRad(this.originLat));
+        return new THREE.Vector3((lon - this.originLon) * mLon, 0, -(lat - this.originLat) * mLat);
+      }
+
+      sampleY(x, z, fallback = 0) {
+        this._ray.set(new THREE.Vector3(x, 4000, z), this._down);
+        const hits = this._ray.intersectObject(this.terrainGroup, true);
+        return hits.length ? hits[0].point.y : fallback;
+      }
+
+      async populateRegion(lat, lon) {
+        this.originLat = lat;
+        this.originLon = lon;
+        this.dynamicGroup.clear();
+        this.animals = [];
+        this.villagers = [];
+        this.buildings = [];
+        this.roads = [];
+        this.animalMeshes = [];
+        let sightings = [
+          { species: 'Zebra', lat: lat + 0.0008, lon: lon + 0.0009 },
+          { species: 'Elephant', lat: lat - 0.0011, lon: lon + 0.0012 },
+          { species: 'Giraffe', lat: lat + 0.0013, lon: lon - 0.0010 },
+          { species: 'Lion', lat: lat - 0.0009, lon: lon - 0.0014 }
+        ];
+        try {
+          // [REPAIR: GBIF API address restored — the paste carried a mangled
+          //  "https://gbif.org{...}" fragment. This is the real occurrence API.]
+          const url = `https://api.gbif.org/v1/occurrence/search?decimalLatitude=${lat - 0.25},${lat + 0.25}&decimalLongitude=${lon - 0.25},${lon + 0.25}&classKey=359&hasCoordinate=true&limit=16`;
+          const res = await fetch(url);
+          if (res.ok) {
+            const data = await res.json();
+            if (data.results?.length) {
+              sightings = data.results.map((r) => ({
+                species: r.species || r.genericName || 'Antelope',
+                lat: r.decimalLatitude,
+                lon: r.decimalLongitude
+              }));
+            }
+          }
+        } catch (_) {}
+        this._buildHerds(sightings);
+        this._buildVillageAndCrowd();
+      }
+
+      _buildHerds(sightings) {
+        const styles = [
+          { name: 'zebra', color: 0xe2e2e2, scale: [0.6, 1.15, 1.75], speed: 5.8 },
+          { name: 'elephant', color: 0x73706b, scale: [1.45, 2.5, 3.4], speed: 3.4 },
+          { name: 'giraffe', color: 0xd99b43, scale: [0.85, 4.0, 1.7], speed: 4.6 },
+          { name: 'lion', color: 0xc89648, scale: [0.65, 0.85, 1.65], speed: 5.2 }
+        ];
+        styles.forEach((st, idx) => {
+          const count = 10;
+          const geom = new THREE.BoxGeometry(...st.scale);
+          geom.translate(0, st.scale[1] * 0.5, 0);
+          const mesh = new THREE.InstancedMesh(
+            geom,
+            new THREE.MeshStandardMaterial({ color: st.color, roughness: 0.85 }),
+            count
+          );
+          mesh.castShadow = true;
+          mesh.frustumCulled = false;
+          const s = sightings[idx % sightings.length];
+          const anchor = this.latLonToENU(s.lat, s.lon);
+          if (anchor.length() > 280 || anchor.length() < 20) {
+            const ang = (idx / styles.length) * Math.PI * 2;
+            anchor.set(Math.cos(ang) * 75, 0, Math.sin(ang) * 75);
+          }
+          for (let i = 0; i < count; i++) {
+            const pos = anchor.clone().add(new THREE.Vector3((Math.random() - 0.5) * 32, 0, (Math.random() - 0.5) * 32));
+            pos.y = this.sampleY(pos.x, pos.z);
+            this.animals.push({
+              mesh,
+              index: i,
+              style: st,
+              position: pos,
+              velocity: new THREE.Vector3(Math.random() - 0.5, 0, Math.random() - 0.5).normalize(),
+              phase: Math.random() * 6.28
+            });
+          }
+          this.animalMeshes.push(mesh);
+          this.dynamicGroup.add(mesh);
+        });
+      }
+
+      _buildVillageAndCrowd() {
+        const wallMat = new THREE.MeshStandardMaterial({ color: 0xc9a679, roughness: 0.9 });
+        const roofMat = new THREE.MeshStandardMaterial({ color: 0x8b4513, roughness: 0.75 });
+        const waypoints = [];
+        for (let i = 0; i < 12; i++) {
+          const ang = (i / 12) * Math.PI * 2;
+          const rad = 24 + (i % 3) * 11;
+          const bx = 65 + Math.cos(ang) * rad;
+          const bz = -55 + Math.sin(ang) * rad;
+          const by = this.sampleY(bx, bz);
+          const hut = new THREE.Mesh(new THREE.CylinderGeometry(2.5, 2.7, 2.5, 12), wallMat);
+          hut.position.set(bx, by + 1.25, bz);
+          const roof = new THREE.Mesh(new THREE.ConeGeometry(3.2, 1.7, 12), roofMat);
+          roof.position.set(bx, by + 3.25, bz);
+          this.dynamicGroup.add(hut, roof);
+          this.buildings.push(new THREE.Vector3(bx, by, bz));
+          waypoints.push(new THREE.Vector3(bx + 3.5, by, bz));
+        }
+        const roadPts = [
+          new THREE.Vector3(-40, 0, 40),
+          new THREE.Vector3(0, 0, 0),
+          new THREE.Vector3(35, 0, -28),
+          new THREE.Vector3(65, 0, -55)
+        ].map((p) => { p.y = this.sampleY(p.x, p.z) + 0.08; return p; });
+        this.roads.push(roadPts);
+        const curve = new THREE.CatmullRomCurve3(roadPts);
+        const tube = new THREE.Mesh(
+          new THREE.TubeGeometry(curve, 32, 2.4, 4, false),
+          new THREE.MeshStandardMaterial({ color: 0x8c6d46, roughness: 0.95 })
+        );
+        tube.scale.y = 0.05;
+        this.dynamicGroup.add(tube);
+        const count = 36;
+        const bodyGeom = new THREE.CapsuleGeometry(0.25, 1.1, 4, 8);
+        bodyGeom.translate(0, 0.8, 0);
+        this.villagerMesh = new THREE.InstancedMesh(
+          bodyGeom,
+          new THREE.MeshStandardMaterial({ roughness: 0.75 }),
+          count
+        );
+        this.villagerMesh.frustumCulled = false;
+        const palette = [0xd94e34, 0x2b6cb0, 0xe6b85c, 0x2f855a, 0x805ad5, 0xf7fafc];
+        const col = new THREE.Color();
+        for (let i = 0; i < count; i++) {
+          const start = waypoints[i % waypoints.length].clone();
+          const goal = waypoints[(i + 4) % waypoints.length].clone();
+          this.villagers.push({
+            position: start,
+            goal,
+            speed: 1.3 + Math.random() * 0.7,
+            phase: Math.random() * 6.28,
+            waypoints
+          });
+          col.setHex(palette[i % palette.length]);
+          this.villagerMesh.setColorAt(i, col);
+        }
+        if (this.villagerMesh.instanceColor) this.villagerMesh.instanceColor.needsUpdate = true;
+        this.dynamicGroup.add(this.villagerMesh);
+      }
+
+      update(dt, threatPos, isHost = true) {
+        for (const a of this.animals) {
+          if (isHost) {
+            a.phase += dt * a.style.speed * 1.6;
+            a.velocity.x += Math.sin(a.phase * 0.35) * 1.1 * dt;
+            a.velocity.z += Math.cos(a.phase * 0.28) * 1.1 * dt;
+            let spd = a.style.speed * 0.4;
+            if (threatPos) {
+              const away = new THREE.Vector3().subVectors(a.position, threatPos).setY(0);
+              if (away.length() < 22 && away.length() > 0.01) {
+                a.velocity.addScaledVector(away.normalize(), 12 * dt);
+                spd = a.style.speed * 1.65;
+              }
+            }
+            a.velocity.y = 0;
+            if (a.velocity.lengthSq() > 1e-4) a.velocity.normalize();
+            a.position.addScaledVector(a.velocity, spd * dt);
+            a.position.y = this.sampleY(a.position.x, a.position.z, a.position.y);
+          } else {
+            a.phase += dt * 4.0;
+          }
+          const bob = Math.abs(Math.sin(a.phase)) * 0.12;
+          this._dummy.position.set(a.position.x, a.position.y + bob, a.position.z);
+          this._dummy.rotation.y = Math.atan2(a.velocity.x, a.velocity.z);
+          this._dummy.updateMatrix();
+          a.mesh.setMatrixAt(a.index, this._dummy.matrix);
+        }
+        for (const m of this.animalMeshes) m.instanceMatrix.needsUpdate = true;
+        if (this.villagerMesh) {
+          for (let i = 0; i < this.villagers.length; i++) {
+            const v = this.villagers[i];
+            v.phase += dt * v.speed * 4.5;
+            const toGoal = new THREE.Vector3().subVectors(v.goal, v.position).setY(0);
+            if (toGoal.length() < 1.8) {
+              v.goal.copy(v.waypoints[Math.floor(Math.random() * v.waypoints.length)]);
+            } else {
+              toGoal.normalize();
+              v.position.addScaledVector(toGoal, v.speed * dt);
+            }
+            v.position.y = this.sampleY(v.position.x, v.position.z, v.position.y);
+            this._dummy.position.set(v.position.x, v.position.y + Math.abs(Math.sin(v.phase)) * 0.05, v.position.z);
+            this._dummy.rotation.y = Math.atan2(toGoal.x, toGoal.z);
+            this._dummy.updateMatrix();
+            this.villagerMesh.setMatrixAt(i, this._dummy.matrix);
+          }
+          this.villagerMesh.instanceMatrix.needsUpdate = true;
+        }
+      }
+    }
+
+    // =========================================================================
+    // 7. PERSISTENT WAYPOINT & SAFARI MISSION MANAGER
+    // =========================================================================
+    class MissionWaypointManager {
+      constructor({ scene, ecosystem }) {
+        this.scene = scene;
+        this.ecosystem = ecosystem;
+        this.STORAGE_KEY = 'africa_sim_missions_v1';
+        this.state = this._load();
+        const geom = new THREE.CylinderGeometry(1.1, 1.1, 140, 16, 1, true);
+        geom.translate(0, 70, 0);
+        this.beacon = new THREE.Mesh(
+          geom,
+          new THREE.MeshBasicMaterial({
+            color: 0xe6b85c,
+            transparent: true,
+            opacity: 0.25,
+            side: THREE.DoubleSide,
+            depthWrite: false
+          })
+        );
+        this.scene.add(this.beacon);
+        if (!this.state.activeMission) this.nextMission();
+        else this._syncUI();
+      }
+
+      // [REPAIR: renamed from load() to _load() — the constructor calls
+      //  this._load(); the paste's definition was named load(), which would
+      //  have thrown at boot. Also catch () {} -> catch {} (see below).]
+      _load() {
+        try {
+          const raw = localStorage.getItem(this.STORAGE_KEY);
+          if (raw) return JSON.parse(raw);
+        } catch { /* [REPAIR: optional catch binding — paste had catch () {}, invalid syntax] */ }
+        return { completed: 0, waypoints: [], activeMission: null };
+      }
+
+      _save() {
+        localStorage.setItem(this.STORAGE_KEY, JSON.stringify(this.state));
+        this._syncUI();
+      }
+
+      _syncUI() {
+        const m = this.state.activeMission;
+        // [REPAIR: template literals restored — backticks were stripped in the paste]
+        document.getElementById('mission-text').innerHTML = m
+          ? `<b>[${this.state.completed} Done]</b> ${m.title}`
+          : 'All missions complete!';
+        const listEl = document.getElementById('waypoint-list');
+        listEl.innerHTML = this.state.waypoints
+          .slice(-3)
+          .map((w) => `<div>&bull; ${w.name} (${w.x}m, ${w.z}m)</div>`)
+          .join('');
+      }
+
+      saveWaypoint(pos, lat, lon) {
+        this.state.waypoints.push({
+          name: `WP #${this.state.waypoints.length + 1}`, // [REPAIR: template literal restored]
+          x: Math.round(pos.x),
+          z: Math.round(pos.z),
+          lat,
+          lon
+        });
+        this._save();
+      }
+
+      nextMission() {
+        const types = ['PHOTO_SAFARI', 'VILLAGE_SUPPLY', 'BUSH_LANDING'];
+        const type = types[this.state.completed % types.length];
+        if (type === 'PHOTO_SAFARI' && this.ecosystem.animals.length > 0) {
+          const targetAnimal = this.ecosystem.animals[0];
+          this.state.activeMission = {
+            type,
+            species: targetAnimal.style.name,
+            title: `Photograph a ${targetAnimal.style.name.toUpperCase()} within 28m [Press P]`, // [REPAIR: template literal restored]
+            target: { x: targetAnimal.position.x, z: targetAnimal.position.z }
+          };
+        } else if (type === 'VILLAGE_SUPPLY') {
+          this.state.activeMission = {
+            type,
+            title: 'Deliver medical crate to the NE Village Boma',
+            target: { x: 65, z: -55 }
+          };
+        } else {
+          this.state.activeMission = {
+            type: 'BUSH_LANDING',
+            title: 'Land the Bush Plane on the Southern Savanna Strip',
+            target: { x: -45, z: 165 }
+          };
+        }
+        this._save();
+      }
+
+      tryPhotoCapture(playerPos) {
+        const m = this.state.activeMission;
+        if (!m || m.type !== 'PHOTO_SAFARI') return;
+        const found = this.ecosystem.animals.find(
+          (a) => a.style.name === m.species && a.position.distanceTo(playerPos) <= 28
+        );
+        if (found) {
+          this.state.completed += 1;
+          this.nextMission();
+        }
+      }
+
+      update(dt, playerPos, mode, speed) {
+        this.beacon.rotation.y += dt * 0.9;
+        const m = this.state.activeMission;
+        if (!m) return;
+        if (m.type === 'PHOTO_SAFARI') {
+          const a = this.ecosystem.animals.find((item) => item.style.name === m.species);
+          if (a) this.beacon.position.set(a.position.x, a.position.y, a.position.z);
+        } else {
+          this.beacon.position.set(m.target.x, 0, m.target.z);
+          const dist = Math.hypot(playerPos.x - m.target.x, playerPos.z - m.target.z);
+          if (m.type === 'VILLAGE_SUPPLY' && dist < 14) {
+            this.state.completed += 1;
+            this.nextMission();
+          } else if (m.type === 'BUSH_LANDING' && (mode === 'FLY' || mode === 'PASSENGER_PLANE') && dist < 24 && speed < 4.5 && playerPos.y < 14) {
+            this.state.completed += 1;
+            this.nextMission();
+          }
+        }
+      }
+    }
+
+    // =========================================================================
+    // 8. CO-OP MULTIPLAYER, TEXT/VOICE RADIO & TACTICAL RADAR PING SYSTEM
+    // =========================================================================
+    class CoopMultiplayerSystem {
+      constructor({ scene, jeep, plane, ecosystem, audio }) {
+        this.scene = scene;
+        this.jeep = jeep;
+        this.plane = plane;
+        this.ecosystem = ecosystem;
+        this.audio = audio;
+        this.ws = null;
+        this.playerId = 'Ranger-' + Math.random().toString(36).slice(2, 6).toUpperCase();
+        this.peers = new Map();
+        this.pings = [];
+        this.sendTimer = 0;
+        this.vehicleDrivers = { JEEP: null, PLANE: null };
+        // 3D Tactical Ping Beacon Mesh
+        const ringGeom = new THREE.RingGeometry(1.4, 2.2, 24);
+        ringGeom.rotateX(-Math.PI / 2);
+        const beamGeom = new THREE.CylinderGeometry(0.45, 0.45, 110, 12, 1, true);
+        beamGeom.translate(0, 55, 0);
+        this.pingGroup = new THREE.Group();
+        this.pingGroup.add(
+          new THREE.Mesh(ringGeom, new THREE.MeshBasicMaterial({ color: 0xfc8181, side: THREE.DoubleSide })),
+          new THREE.Mesh(beamGeom, new THREE.MeshBasicMaterial({ color: 0xfc8181, transparent: true, opacity: 0.35, side: THREE.DoubleSide, depthWrite: false }))
+        );
+        this.pingGroup.visible = false;
+        this.scene.add(this.pingGroup);
+        this._initVoicePTT();
+      }
+
+      getLatestPingPosition() {
+        if (this.pings.length === 0) return null;
+        return this.pings[this.pings.length - 1].position.clone();
+      }
+
+      isHerdHost() {
+        const allIds = [this.playerId, ...this.peers.keys()].sort();
+        return allIds[0] === this.playerId;
+      }
+
+      connect(url, onStatus) {
+        if (this.ws) this.ws.close();
+        try {
+          this.ws = new WebSocket(url);
+          onStatus('Connecting...');
+          this.ws.onopen = () => {
+            onStatus(`Co-op Online (${this.playerId})`); // [REPAIR: template literal restored]
+            this.appendLog('System', `Connected to radio channel as ${this.playerId}`); // [REPAIR: template literal restored]
+          };
+          this.ws.onclose = () => onStatus('Offline (Local Sandbox)');
+          this.ws.onerror = () => onStatus('Connection Error (Start server.js)');
+          this.ws.onmessage = (ev) => {
+            try {
+              const msg = JSON.parse(ev.data);
+              if (msg.id === this.playerId) return;
+              if (msg.type === 'COOP_STATE') this._applyRemoteState(msg);
+              else if (msg.type === 'CHAT') {
+                this.appendLog(msg.id, msg.text);
+                this.audio.playRadioChirp(false);
+              } else if (msg.type === 'PING') {
+                this.spawnPing(msg.id, new THREE.Vector3(msg.x, msg.y || 0, msg.z), msg.label, false);
+              } else if (msg.type === 'VOICE') {
+                this._playVoicePacket(msg.audioData); // [REPAIR: call fixed — paste called this.playVoicePacket(...); the definition is _playVoicePacket]
+              } else if (msg.type === 'LEAVE') {
+                this._removePeer(msg.id); // [REPAIR: call fixed — paste called this.removePeer(...); the definition is _removePeer]
+              }
+            } catch { /* [REPAIR: optional catch binding — paste had catch () {}, invalid syntax] */ }
+          };
+        } catch { /* [REPAIR: optional catch binding — paste had catch () {}, invalid syntax] */
+          onStatus('Invalid WebSocket URL');
+        }
+      }
+
+      appendLog(sender, text, isPing = false) {
+        const logEl = document.getElementById('radio-log');
+        const line = document.createElement('div');
+        line.className = 'radio-msg' + (isPing ? ' radio-ping' : '');
+        line.textContent = `[${sender}]: ${text}`; // [REPAIR: template literal restored]
+        logEl.appendChild(line);
+        logEl.scrollTop = logEl.scrollHeight;
+      }
+
+      sendChat(text) {
+        if (!text.trim()) return;
+        this.appendLog(this.playerId, text);
+        this.audio.playRadioChirp(false);
+        if (this.ws && this.ws.readyState === WebSocket.OPEN) {
+          this.ws.send(JSON.stringify({ type: 'CHAT', id: this.playerId, text }));
+        }
+      }
+
+      spawnPing(senderId, pos, label = 'Landing / Target Zone', broadcast = true) {
+        const pingObj = {
+          id: senderId,
+          position: pos.clone(),
+          label,
+          expiresAt: performance.now() + 20000
+        };
+        this.pings.push(pingObj);
+        this.pingGroup.visible = true;
+        this.pingGroup.position.set(pos.x, pos.y + 0.3, pos.z);
+        this.appendLog(senderId, `PING: ${label} (${Math.round(pos.x)}m, ${Math.round(pos.z)}m)`, true); // [REPAIR: template literal restored]
+        this.audio.playRadioChirp(true);
+        if (broadcast && this.ws && this.ws.readyState === WebSocket.OPEN) {
+          this.ws.send(JSON.stringify({
+            type: 'PING',
+            id: this.playerId,
+            x: Number(pos.x.toFixed(1)),
+            y: Number(pos.y.toFixed(1)),
+            z: Number(pos.z.toFixed(1)),
+            label
+          }));
+        }
+      }
+
+      // Push-to-Talk Microphone Capture & WebSocket Audio Relay
+      _initVoicePTT() {
+        const pttBtn = document.getElementById('ptt-btn');
+        let recorder = null;
+        let chunks = [];
+        const startTalking = async () => {
+          if (!navigator.mediaDevices?.getUserMedia) return;
+          try {
+            const stream = await navigator.mediaDevices.getUserMedia({ audio: true });
+            recorder = new MediaRecorder(stream);
+            chunks = [];
+            recorder.ondataavailable = (e) => { if (e.data.size > 0) chunks.push(e.data); };
+            recorder.onstop = async () => {
+              stream.getTracks().forEach((t) => t.stop());
+              const blob = new Blob(chunks, { type: 'audio/webm' });
+              const reader = new FileReader();
+              reader.onloadend = () => {
+                this.appendLog(this.playerId, '(Transmitted voice callout)');
+                if (this.ws && this.ws.readyState === WebSocket.OPEN) {
+                  this.ws.send(JSON.stringify({ type: 'VOICE', id: this.playerId, audioData: reader.result }));
+                }
+              };
+              reader.readAsDataURL(blob);
+            };
+            recorder.start();
+            pttBtn.classList.add('danger');
+            pttBtn.textContent = 'TX LIVE...';
+          } catch (_) {
+            this.appendLog('System', 'Mic permission denied');
+          }
+        };
+        const stopTalking = () => {
+          if (recorder && recorder.state === 'recording') {
+            recorder.stop();
+          }
+          pttBtn.classList.remove('danger');
+          pttBtn.textContent = 'Hold PTT [V]';
+        };
+        pttBtn.addEventListener('mousedown', startTalking);
+        pttBtn.addEventListener('mouseup', stopTalking);
+        pttBtn.addEventListener('touchstart', (e) => { e.preventDefault(); startTalking(); });
+        pttBtn.addEventListener('touchend', stopTalking);
+        window.addEventListener('keydown', (e) => {
+          if (e.code === 'KeyV' && document.activeElement.tagName !== 'INPUT' && (!recorder || recorder.state !== 'recording')) {
+            startTalking();
+          }
+        });
+        window.addEventListener('keyup', (e) => {
+          if (e.code === 'KeyV') stopTalking();
+        });
+      }
+
+      _playVoicePacket(dataUrl) {
+        if (!dataUrl) return;
+        this.audio.playRadioChirp(false);
+        const audioEl = new Audio(dataUrl);
+        audioEl.play().catch(() => {});
+      }
+
+      _removePeer(id) {
+        const peer = this.peers.get(id);
+        if (peer) {
+          this.scene.remove(peer.mesh);
+          this.peers.delete(id);
+        }
+        if (this.vehicleDrivers.JEEP === id) this.vehicleDrivers.JEEP = null;
+        if (this.vehicleDrivers.PLANE === id) this.vehicleDrivers.PLANE = null;
+      }
+
+      _applyRemoteState(msg) {
+        let peer = this.peers.get(msg.id);
+        if (!peer) {
+          const group = new THREE.Group();
+          const body = new THREE.Mesh(
+            new THREE.CapsuleGeometry(0.3, 1.05, 4, 8),
+            new THREE.MeshStandardMaterial({ color: 0xf687b3, roughness: 0.6 })
+          );
+          body.position.y = 0.85;
+          const visor = new THREE.Mesh(
+            new THREE.BoxGeometry(0.3, 0.14, 0.2),
+            new THREE.MeshBasicMaterial({ color: 0xffffff })
+          );
+          visor.position.set(0, 1.4, 0.22);
+          group.add(body, visor);
+          this.scene.add(group);
+          peer = { mesh: group, targetPos: new THREE.Vector3(), targetYaw: 0, seatMode: 'WALK' };
+          this.peers.set(msg.id, peer);
+        }
+        peer.seatMode = msg.mode;
+        peer.targetPos.set(msg.player.x, msg.player.y, msg.player.z);
+        peer.targetYaw = msg.player.yaw;
+        if (msg.mode === 'DRIVE' || msg.mode === 'PASSENGER_JEEP') {
+          const socket = msg.mode === 'DRIVE'
+            ? this.jeep.sockets.socket_driver_seat
+            : this.jeep.sockets.socket_passenger_seat;
+          if (peer.mesh.parent !== socket) {
+            socket.add(peer.mesh);
+            peer.mesh.position.set(0, -0.4, 0);
+            peer.mesh.rotation.set(0, 0, 0);
+          }
+        } else if (msg.mode === 'FLY' || msg.mode === 'PASSENGER_PLANE') {
+          const socket = msg.mode === 'FLY'
+            ? this.plane.sockets.socket_cockpit
+            : this.plane.sockets.socket_passenger_seat;
+          if (peer.mesh.parent !== socket) {
+            socket.add(peer.mesh);
+            peer.mesh.position.set(0, -0.4, 0);
+            peer.mesh.rotation.set(0, 0, 0);
+          }
+        } else if (peer.mesh.parent !== this.scene) {
+          this.scene.attach(peer.mesh);
+        }
+        this.vehicleDrivers.JEEP = msg.mode === 'DRIVE' ? msg.id : (this.vehicleDrivers.JEEP === msg.id ? null : this.vehicleDrivers.JEEP);
+        this.vehicleDrivers.PLANE = msg.mode === 'FLY' ? msg.id : (this.vehicleDrivers.PLANE === msg.id ? null : this.vehicleDrivers.PLANE);
+        if (msg.jeep && this.vehicleDrivers.JEEP === msg.id) {
+          this.jeep.rigidBody.setTranslation(msg.jeep.pos, true);
+          this.jeep.rigidBody.setRotation(msg.jeep.rot, true);
+        }
+        if (msg.plane && this.vehicleDrivers.PLANE === msg.id) {
+          this.plane.rigidBody.setTranslation(msg.plane.pos, true);
+          this.plane.rigidBody.setRotation(msg.plane.rot, true);
+          this.plane.throttle = msg.plane.throttle;
+        }
+        const allIds = [this.playerId, ...this.peers.keys()].sort();
+        if (msg.herd && allIds[0] === msg.id) {
+          msg.herd.forEach((h, idx) => {
+            const animal = this.ecosystem.animals[idx];
+            if (animal) animal.position.set(h.x, h.y, h.z);
+          });
+        }
+      }
+
+      update(dt, { mode, playerPos, playerYaw }) {
+        const now = performance.now();
+        this.pings = this.pings.filter((p) => p.expiresAt > now);
+        if (this.pings.length === 0) {
+          this.pingGroup.visible = false;
+        } else {
+          this.pingGroup.rotation.y += dt * 2.2;
+        }
+        for (const peer of this.peers.values()) {
+          if (peer.seatMode === 'WALK') {
+            peer.mesh.position.lerp(peer.targetPos, Math.min(1, dt * 14));
+            peer.mesh.rotation.y = peer.targetYaw;
+          }
+        }
+        if (!this.ws || this.ws.readyState !== WebSocket.OPEN) return;
+        this.sendTimer += dt;
+        if (this.sendTimer < 0.05) return;
+        this.sendTimer = 0;
+        const payload = {
+          type: 'COOP_STATE',
+          id: this.playerId,
+          mode,
+          player: {
+            x: Number(playerPos.x.toFixed(2)),
+            y: Number(playerPos.y.toFixed(2)),
+            z: Number(playerPos.z.toFixed(2)),
+            yaw: Number(playerYaw.toFixed(3))
+          },
+          jeep: mode === 'DRIVE' ? {
+            pos: this.jeep.rigidBody.translation(),
+            rot: this.jeep.rigidBody.rotation()
+          } : null,
+          plane: mode === 'FLY' ? {
+            pos: this.plane.rigidBody.translation(),
+            rot: this.plane.rigidBody.rotation(),
+            throttle: Number(this.plane.throttle.toFixed(2))
+          } : null,
+          herd: this.isHerdHost()
+            ? this.ecosystem.animals.map((a) => ({
+                x: Number(a.position.x.toFixed(1)),
+                y: Number(a.position.y.toFixed(1)),
+                z: Number(a.position.z.toFixed(1))
+              }))
+            : null
+        };
+        this.ws.send(JSON.stringify(payload));
+      }
+    }
+
+    // =========================================================================
+    // 9. MOBILE / TOUCH VIRTUAL JOYSTICK & FLIGHT-YOKE OVERLAY
+    // =========================================================================
+    class TouchControlsOverlay {
+      constructor({ onInputChange, onAction }) {
+        this.onInputChange = onInputChange;
+        this.onAction = onAction;
+        this.visible = 'ontouchstart' in window || navigator.maxTouchPoints > 0;
+        this._buildDOM();
+      }
+
+      _buildDOM() {
+        const root = document.createElement('div');
+        root.id = 'touch-overlay';
+        // [REPAIR: cssText template literal restored — the paste lost its backticks]
+        root.style.cssText = `position: fixed; inset: 0; pointer-events: none; z-index: 1050; display: ${this.visible ? 'block' : 'none'};`;
+        // [REPAIR: innerHTML restored — the paste lost the entire template.
+        //  Source: Howard's standalone TouchControlsOverlay.js on disk (same
+        //  markup, same hooks), plus the v4 data-act="PING" button the v4
+        //  onAction handler expects; button labels per the paste fragments:
+        //  Ping, [P], [C], Enter / Exit, Down / Brake, Jump / Thrust +.]
+        root.innerHTML = `
+      <!-- Left Analog Stick (Move / Steer / Flight Yoke) -->
+      <div id="touch-joy-base" style="
+        position: fixed; bottom: 72px; left: 24px; width: 124px; height: 124px;
+        border-radius: 50%; background: rgba(14, 18, 24, 0.55);
+        border: 2px solid rgba(230, 184, 92, 0.55); pointer-events: auto; touch-action: none;
+      ">
+        <div id="touch-joy-knob" style="
+          position: absolute; top: 38px; left: 38px; width: 44px; height: 44px;
+          border-radius: 50%; background: rgba(230, 184, 92, 0.88);
+          box-shadow: 0 4px 12px rgba(0,0,0,0.4);
+        "></div>
+      </div>
+
+      <!-- Right Touch-Look Drag Zone -->
+      <div id="touch-look-zone" style="
+        position: fixed; top: 220px; right: 0; width: 48vw; height: 45vh;
+        pointer-events: auto; touch-action: none;
+      "></div>
+
+      <!-- Bottom-Right Action Cluster -->
+      <div style="
+        position: fixed; bottom: 20px; right: 20px; display: flex; flex-direction: column;
+        gap: 8px; pointer-events: auto;
+      ">
+        <div style="display: flex; gap: 8px; justify-content: flex-end;">
+          <button data-act="PING" style="padding: 12px 14px; border-radius: 50%; background: #c53030;">Ping</button>
+          <button data-act="PHOTO" style="padding: 12px 14px; border-radius: 50%; background: #805ad5;">[P]</button>
+          <button data-act="CAM" style="padding: 12px 14px; border-radius: 50%; background: #2b3544;">[C]</button>
+          <button data-act="MOUNT" style="padding: 12px 16px; border-radius: 24px; background: #d97724; font-weight: 700;">Enter / Exit</button>
+        </div>
+        <div style="display: flex; gap: 8px; justify-content: flex-end;">
+          <button id="btn-throttle-down" style="padding: 14px 18px; border-radius: 12px; background: #2b3544;">Down / Brake</button>
+          <button id="btn-throttle-up" style="padding: 14px 18px; border-radius: 12px; background: #2f855a; font-weight: 700;">Jump / Thrust +</button>
+        </div>
+      </div>
+    `;
+        document.body.appendChild(root);
+        this.root = root;
+        const base = root.querySelector('#touch-joy-base');
+        const knob = root.querySelector('#touch-joy-knob');
+        const maxRadius = 40;
+        const updateStick = (clientX, clientY) => {
+          const rect = base.getBoundingClientRect();
+          let dx = clientX - (rect.left + rect.width / 2);
+          let dy = clientY - (rect.top + rect.height / 2);
+          const dist = Math.hypot(dx, dy);
+          if (dist > maxRadius) {
+            dx = (dx / dist) * maxRadius;
+            dy = (dy / dist) * maxRadius;
+          }
+          knob.style.transform = `translate(${dx}px, ${dy}px)`; // [REPAIR: template literal restored]
+          this.onInputChange({ forward: -dy / maxRadius, right: dx / maxRadius });
+        };
+        const resetStick = () => {
+          knob.style.transform = 'translate(0px, 0px)';
+          this.onInputChange({ forward: 0, right: 0 });
+        };
+        base.addEventListener('touchstart', (e) => { e.preventDefault(); updateStick(e.touches[0].clientX, e.touches[0].clientY); });
+        base.addEventListener('touchmove', (e) => { e.preventDefault(); updateStick(e.touches[0].clientX, e.touches[0].clientY); });
+        base.addEventListener('touchend', resetStick);
+        base.addEventListener('touchcancel', resetStick);
+        const lookZone = root.querySelector('#touch-look-zone');
+        let lastTouch = null;
+        lookZone.addEventListener('touchstart', (e) => { lastTouch = { x: e.touches[0].clientX, y: e.touches[0].clientY }; });
+        lookZone.addEventListener('touchmove', (e) => {
+          if (!lastTouch) return;
+          const dx = e.touches[0].clientX - lastTouch.x;
+          const dy = e.touches[0].clientY - lastTouch.y;
+          lastTouch = { x: e.touches[0].clientX, y: e.touches[0].clientY };
+          this.onAction('LOOK', { dx, dy });
+        });
+        lookZone.addEventListener('touchend', () => { lastTouch = null; });
+        const upBtn = root.querySelector('#btn-throttle-up');
+        const downBtn = root.querySelector('#btn-throttle-down');
+        upBtn.addEventListener('touchstart', (e) => { e.preventDefault(); this.onInputChange({ up: 1 }); });
+        upBtn.addEventListener('touchend', () => this.onInputChange({ up: 0 }));
+        downBtn.addEventListener('touchstart', (e) => { e.preventDefault(); this.onInputChange({ up: -1 }); });
+        downBtn.addEventListener('touchend', () => this.onInputChange({ up: 0 }));
+        root.querySelectorAll('[data-act]').forEach((btn) => {
+          btn.addEventListener('touchstart', (e) => {
+            e.preventDefault();
+            this.onAction(btn.dataset.act);
+          });
+        });
+      }
+
+      toggle() {
+        this.visible = !this.visible;
+        this.root.style.display = this.visible ? 'block' : 'none';
+        return this.visible;
+      }
+    }
+
+    // =========================================================================
+    // 10. MINIMAP & TACTICAL RADAR RENDERER
+    // =========================================================================
+    function renderRadar(ctx, playerPos, playerYaw, ecosystem, jeepPos, planePos, peers, pings, extraPositions = []) {
+      const w = 196, h = 196, cx = w / 2, cy = h / 2;
+      const range = 180;
+      const scale = (w * 0.46) / range;
+      ctx.clearRect(0, 0, w, h);
+      ctx.strokeStyle = 'rgba(230, 184, 92, 0.18)';
+      ctx.lineWidth = 1;
+      [0.33, 0.66, 1.0].forEach((r) => {
+        ctx.beginPath();
+        ctx.arc(cx, cy, (w * 0.46) * r, 0, Math.PI * 2);
+        ctx.stroke();
+      });
+      const toRadar = (worldPos) => {
+        const dx = worldPos.x - playerPos.x;
+        const dz = worldPos.z - playerPos.z;
+        const cos = Math.cos(-playerYaw);
+        const sin = Math.sin(-playerYaw);
+        return {
+          x: cx + (dx * cos - dz * sin) * scale,
+          y: cy + (dx * sin + dz * cos) * scale
+        };
+      };
+      ctx.strokeStyle = 'rgba(180, 145, 95, 0.55)';
+      ctx.lineWidth = 3;
+      for (const road of ecosystem.roads) {
+        ctx.beginPath();
+        road.forEach((pt, idx) => {
+          const p = toRadar(pt);
+          if (idx === 0) ctx.moveTo(p.x, p.y);
+          else ctx.lineTo(p.x, p.y);
+        });
+        ctx.stroke();
+      }
+      ctx.fillStyle = '#63b3ed';
+      for (const b of ecosystem.buildings) {
+        const p = toRadar(b);
+        ctx.fillRect(p.x - 2.5, p.y - 2.5, 5, 5);
+      }
+      ctx.fillStyle = '#f6ad55';
+      for (const a of ecosystem.animals) {
+        const p = toRadar(a.position);
+        ctx.beginPath();
+        ctx.arc(p.x, p.y, 2.3, 0, Math.PI * 2);
+        ctx.fill();
+      }
+      ctx.fillStyle = '#68d391';
+      [jeepPos, planePos, ...extraPositions].forEach((vp) => {
+        const p = toRadar(vp);
+        ctx.fillRect(p.x - 3.5, p.y - 3.5, 7, 7);
+      });
+      ctx.fillStyle = '#f687b3';
+      for (const peer of peers.values()) {
+        const wp = new THREE.Vector3();
+        peer.mesh.getWorldPosition(wp);
+        const p = toRadar(wp);
+        ctx.beginPath();
+        ctx.arc(p.x, p.y, 3.5, 0, Math.PI * 2);
+        ctx.fill();
+      }
+      // Tactical Co-Op Radar Pings
+      const pulse = 4 + Math.sin(performance.now() * 0.008) * 2.5;
+      ctx.strokeStyle = '#fc8181';
+      ctx.lineWidth = 2;
+      for (const ping of pings) {
+        const p = toRadar(ping.position);
+        ctx.beginPath();
+        ctx.arc(p.x, p.y, pulse, 0, Math.PI * 2);
+        ctx.stroke();
+      }
+      ctx.fillStyle = '#ffffff';
+      ctx.beginPath();
+      ctx.moveTo(cx, cy - 6);
+      ctx.lineTo(cx - 4.5, cy + 5);
+      ctx.lineTo(cx + 4.5, cy + 5);
+      ctx.closePath();
+      ctx.fill();
+    }
+
+    // =========================================================================
+    // 11. MAIN SIMULATION BOOTSTRAP
+    // =========================================================================
+    const LANDMARKS = [
+      { name: 'Serengeti Plains, Tanzania', lat: -2.3333, lon: 34.8333, height: 1550 },
+      { name: 'Mount Kilimanjaro, Tanzania', lat: -3.0674, lon: 37.3556, height: 5895 },
+      { name: 'Victoria Island, Lagos', lat: 6.4281, lon: 3.4219, height: 18 },
+      { name: 'Table Mountain, Cape Town', lat: -33.9628, lon: 18.4098, height: 1085 },
+      { name: 'Pyramids of Giza, Egypt', lat: 29.9792, lon: 31.1342, height: 140 },
+      { name: 'Victoria Falls, Zambia', lat: -17.9243, lon: 25.8572, height: 915 }
+    ];
+
+    const renderer = new THREE.WebGLRenderer({ antialias: true });
+    renderer.setSize(window.innerWidth, window.innerHeight);
+    renderer.setPixelRatio(Math.min(window.devicePixelRatio, 2));
+    renderer.shadowMap.enabled = true;
+    renderer.toneMapping = THREE.ACESFilmicToneMapping;
+    document.body.appendChild(renderer.domElement);
+
+    const scene = new THREE.Scene();
+    scene.background = new THREE.Color(0x87b5d6);
+    scene.fog = new THREE.FogExp2(0x9fc2d9, 0.00085);
+
+    const camera = new THREE.PerspectiveCamera(60, window.innerWidth / window.innerHeight, 0.15, 15000);
+
+    const hemiLight = new THREE.HemisphereLight(0xfff5e4, 0x5c4b32, 0.95);
+    scene.add(hemiLight);
+    const sunLight = new THREE.DirectionalLight(0xffe6b8, 2.1);
+    sunLight.position.set(120, 220, 90);
+    sunLight.castShadow = true;
+    sunLight.shadow.mapSize.set(2048, 2048);
+    scene.add(sunLight);
+
+    await RAPIER.init();
+    const world = new RAPIER.World(new RAPIER.Vector3(0, -9.81, 0));
+
+    const activeTerrainRoot = new THREE.Group();
+    scene.add(activeTerrainRoot);
+    const fallbackTerrain = buildFallbackSavannaTerrain(activeTerrainRoot);
+
+    let tilesRenderer = null;
+    function attachGoogle3DTiles(apiKey, { lat, lon, height }) {
+      if (!apiKey) return;
+      if (tilesRenderer) {
+        activeTerrainRoot.remove(tilesRenderer.group);
+        tilesRenderer.dispose();
+      }
+      fallbackTerrain.visible = false;
+      tilesRenderer = new TilesRenderer();
+      tilesRenderer.registerPlugin(new GoogleCloudAuthPlugin({ apiToken: apiKey }));
+      tilesRenderer.registerPlugin(new TileCompressionPlugin());
+      tilesRenderer.registerPlugin(new TilesFadePlugin());
+      tilesRenderer.registerPlugin(
+        new ReorientationPlugin({
+          lat: THREE.MathUtils.degToRad(lat),
+          lon: THREE.MathUtils.degToRad(lon),
+          height
+        })
+      );
+      tilesRenderer.setCamera(camera);
+      tilesRenderer.setResolutionFromRenderer(camera, renderer);
+      activeTerrainRoot.add(tilesRenderer.group);
+    }
+
+    const terrainStreamer = new TileHeightfieldStreamer({ physicsWorld: world, terrainGroup: activeTerrainRoot });
+    terrainStreamer.update(new THREE.Vector3(0, 0, 0), true);
+
+    const ranger = createRiggedBiped();
+    scene.add(ranger.root);
+    const rangerIK = new TwoBoneFootIK({ rig: ranger, terrainGroup: activeTerrainRoot, scene });
+    const glbSwapper = new GLBAssetSwapper();
+
+    const charBody = world.createRigidBody(RAPIER.RigidBodyDesc.kinematicPositionBased().setTranslation(0, 8, 0));
+    const charCollider = world.createCollider(RAPIER.ColliderDesc.capsule(0.65, 0.35), charBody);
+    const charController = world.createCharacterController(0.05);
+    charController.enableAutostep(0.45, 0.25, true);
+    charController.enableSnapToGround(0.5);
+
+    const { jeep, plane } = createVehicles(scene, world);
+    // [BUILD-COMPLETED: primary helicopter + fleet registry for the v5 spawner]
+    jeep.category = 'JEEP'; jeep.label = '4x4 Safari Jeep'; jeep.id = 'JEEP_MAIN';
+    plane.category = 'PLANE'; plane.label = 'STOL Bush Plane'; plane.id = 'PLANE_MAIN';
+    const heli = buildHeliAt('HELI_MAIN', new THREE.Vector3(16, 8, -10));
+    const spawnedFleet = [];
+    let craftSeq = 3;
+    const allCraft = () => [jeep, plane, heli, ...spawnedFleet];
+    const updateFleetBadge = () => {
+      document.getElementById('fleet-count-badge').textContent = `Fleet: ${allCraft().length}`;
+    };
+    const envWeather = new EnvironmentWeatherSystem({ scene, sunLight, hemiLight, jeep, plane });
+    envWeather.vehicleLights.push(heli.lights[0]);
+
+    const ecosystem = new EcosystemManager({
+      scene,
+      terrainGroup: activeTerrainRoot,
+      originLat: LANDMARKS[0].lat,
+      originLon: LANDMARKS[0].lon
+    });
+    await ecosystem.populateRegion(LANDMARKS[0].lat, LANDMARKS[0].lon);
+
+    const missions = new MissionWaypointManager({ scene, ecosystem });
+    const audio = new AfricaAudioEngine();
+    const coop = new CoopMultiplayerSystem({ scene, jeep, plane, ecosystem, audio });
+
+    let mode = 'WALK'; // 'WALK' | 'DRIVE' | 'PASSENGER_JEEP' | 'FLY' | 'PASSENGER_PLANE' | 'HELI'
+    let activeCraft = null; // [BUILD-COMPLETED: set when mounted in the heli or a spawned craft]
+    let firstPerson = false;
+    let verticalVel = 0;
+    let camYaw = 0;
+    let camPitch = 0.22;
+    const camPos = new THREE.Vector3(0, 10, -6);
+    const camLook = new THREE.Vector3();
+    const keys = {};
+    const touchState = { forward: 0, right: 0, up: 0 };
+
+    const touchUI = new TouchControlsOverlay({
+      onInputChange: (patch) => Object.assign(touchState, patch),
+      onAction: (act, payload) => {
+        if (act === 'MOUNT') toggleMount();
+        if (act === 'CAM') firstPerson = !firstPerson;
+        if (act === 'PHOTO') missions.tryPhotoCapture(ranger.root.position);
+        if (act === 'PING') coop.spawnPing(coop.playerId, getActivePosition(), `${mode} Beacon`); // [REPAIR: template literal restored]
+        if (act === 'LOOK' && payload) {
+          camYaw -= payload.dx * 0.005;
+          camPitch = THREE.MathUtils.clamp(camPitch + payload.dy * 0.004, -0.45, 1.15);
+        }
+      }
+    });
+
+    function getActivePosition() {
+      if (activeCraft) return activeCraft.mesh.position;
+      if (mode === 'DRIVE' || mode === 'PASSENGER_JEEP') return jeep.mesh.position;
+      if (mode === 'FLY' || mode === 'PASSENGER_PLANE') return plane.mesh.position;
+      if (mode === 'HELI') return heli.mesh.position;
+      return ranger.root.position;
+    }
+
+    renderer.domElement.addEventListener('click', () => {
+      if (!touchUI.visible) renderer.domElement.requestPointerLock();
+    });
+    window.addEventListener('mousemove', (e) => {
+      if (document.pointerLockElement) {
+        camYaw -= e.movementX * 0.0022;
+        camPitch = THREE.MathUtils.clamp(camPitch + e.movementY * 0.0018, -0.45, 1.15);
+      }
+    });
+    window.addEventListener('keydown', (e) => {
+      if (document.activeElement.tagName === 'INPUT') return;
+      keys[e.code] = true;
+      if (e.code === 'KeyC') firstPerson = !firstPerson;
+      if (e.code === 'KeyF') toggleMount();
+      if (e.code === 'KeyP') missions.tryPhotoCapture(ranger.root.position);
+      if (e.code === 'KeyG') coop.spawnPing(coop.playerId, getActivePosition(), `${mode} Marker`); // [REPAIR: template literal restored]
+    });
+    window.addEventListener('keyup', (e) => { keys[e.code] = false; });
+
+    function toggleMount() {
+      const badge = document.getElementById('mode-badge');
+      if (mode !== 'WALK') {
+        const mount = activeCraft || (mode === 'DRIVE' || mode === 'PASSENGER_JEEP' ? jeep : mode === 'FLY' || mode === 'PASSENGER_PLANE' ? plane : heli);
+        const exitPos = new THREE.Vector3();
+        mount.sockets.socket_exit.getWorldPosition(exitPos);
+        scene.attach(ranger.root);
+        charBody.setNextKinematicTranslation(exitPos);
+        charCollider.setEnabled(true);
+        activeCraft = null;
+        mode = 'WALK';
+        badge.textContent = 'WALK';
+        badge.style.background = '#2f855a';
+        return;
+      }
+      const p = ranger.root.position;
+      if (p.distanceTo(jeep.mesh.position) < 5.2) {
+        const occupied = Boolean(coop.vehicleDrivers.JEEP);
+        mode = occupied ? 'PASSENGER_JEEP' : 'DRIVE';
+        charCollider.setEnabled(false);
+        const seat = occupied ? jeep.sockets.socket_passenger_seat : jeep.sockets.socket_driver_seat;
+        seat.add(ranger.root);
+        ranger.root.position.set(0, 0, 0);
+        ranger.root.rotation.set(0, 0, 0);
+        badge.textContent = occupied ? 'PASSENGER (4x4)' : 'DRIVE 4x4';
+        badge.style.background = '#d97724';
+      } else if (p.distanceTo(plane.mesh.position) < 6.8) {
+        const occupied = Boolean(coop.vehicleDrivers.PLANE);
+        mode = occupied ? 'PASSENGER_PLANE' : 'FLY';
+        charCollider.setEnabled(false);
+        const seat = occupied ? plane.sockets.socket_passenger_seat : plane.sockets.socket_cockpit;
+        seat.add(ranger.root);
+        ranger.root.position.set(0, 0, 0);
+        ranger.root.rotation.set(0, 0, 0);
+        badge.textContent = occupied ? 'CO-PILOT (PLANE)' : 'FLY BUSH PLANE';
+        badge.style.background = '#2b6cb0';
+      } else {
+        // [BUILD-COMPLETED: mount the helicopter or the nearest spawned craft]
+        let best = null;
+        let bestD = 7.2;
+        for (const c of [heli, ...spawnedFleet]) {
+          const d = p.distanceTo(c.mesh.position);
+          if (d < bestD) { bestD = d; best = c; }
+        }
+        if (best) {
+          activeCraft = best;
+          mode = best.category === 'JEEP' ? 'DRIVE' : best.category === 'PLANE' ? 'FLY' : 'HELI';
+          charCollider.setEnabled(false);
+          const seat = best.sockets.socket_driver_seat || best.sockets.socket_cockpit;
+          seat.add(ranger.root);
+          ranger.root.position.set(0, 0, 0);
+          ranger.root.rotation.set(0, 0, 0);
+          badge.textContent = `PILOT: ${best.label}`;
+          badge.style.background = best.category === 'JEEP' ? '#d97724' : '#2b6cb0';
+        }
+      }
+    }
+
+    // --- UI Bindings ---
+    const leftHud = document.getElementById('left-hud');
+    const toggleLeftBtn = document.getElementById('toggle-left-btn');
+    document.getElementById('collapse-left-btn').addEventListener('click', () => {
+      leftHud.classList.add('collapsed');
+      toggleLeftBtn.style.display = 'block';
+    });
+    toggleLeftBtn.addEventListener('click', () => {
+      leftHud.classList.remove('collapsed');
+      toggleLeftBtn.style.display = 'none';
+    });
+
+    const landmarkSelect = document.getElementById('landmark-select');
+    const latInput = document.getElementById('lat-input');
+    const lonInput = document.getElementById('lon-input');
+    LANDMARKS.forEach((lm, i) => {
+      const opt = document.createElement('option');
+      opt.value = i;
+      opt.textContent = lm.name;
+      landmarkSelect.appendChild(opt);
+    });
+    landmarkSelect.addEventListener('change', () => {
+      const lm = LANDMARKS[Number(landmarkSelect.value)];
+      latInput.value = lm.lat;
+      lonInput.value = lm.lon;
+    });
+    document.getElementById('load-tiles-btn').addEventListener('click', () => {
+      const key = document.getElementById('api-key-input').value.trim();
+      const lm = LANDMARKS[Number(landmarkSelect.value)];
+      attachGoogle3DTiles(key, { lat: parseFloat(latInput.value), lon: parseFloat(lonInput.value), height: lm.height });
+    });
+    document.getElementById('teleport-btn').addEventListener('click', async () => {
+      const lat = parseFloat(latInput.value);
+      const lon = parseFloat(lonInput.value);
+      const lm = LANDMARKS[Number(landmarkSelect.value)];
+      const key = document.getElementById('api-key-input').value.trim();
+      if (mode !== 'WALK') toggleMount();
+      charBody.setNextKinematicTranslation({ x: 0, y: 18, z: 0 });
+      verticalVel = 0;
+      jeep.rigidBody.setTranslation({ x: 7, y: 18, z: 6 }, true);
+      jeep.rigidBody.setLinvel({ x: 0, y: 0, z: 0 }, true);
+      plane.rigidBody.setTranslation({ x: -14, y: 18, z: 12 }, true);
+      plane.rigidBody.setLinvel({ x: 0, y: 0, z: 0 }, true);
+      heli.rigidBody.setTranslation({ x: 16, y: 18, z: -10 }, true);
+      heli.rigidBody.setLinvel({ x: 0, y: 0, z: 0 }, true);
+      if (key) attachGoogle3DTiles(key, { lat, lon, height: lm.height });
+      terrainStreamer.update(new THREE.Vector3(0, 0, 0), true);
+      await ecosystem.populateRegion(lat, lon);
+    });
+    const audioBtn = document.getElementById('audio-btn');
+    audioBtn.addEventListener('click', () => {
+      const on = audio.toggle();
+      audioBtn.textContent = on ? 'Audio: ON' : 'Audio: OFF';
+      audioBtn.classList.toggle('active', on);
+    });
+    const touchToggleBtn = document.getElementById('touch-toggle-btn');
+    touchToggleBtn.classList.toggle('active', touchUI.visible);
+    touchToggleBtn.addEventListener('click', () => {
+      const on = touchUI.toggle();
+      touchToggleBtn.classList.toggle('active', on);
+    });
+
+    const timeSlider = document.getElementById('time-slider');
+    const timeLabel = document.getElementById('time-label');
+    timeSlider.addEventListener('input', () => {
+      envWeather.timeOfDay = parseFloat(timeSlider.value);
+      envWeather.autoAdvance = false;
+    });
+    const clearBtn = document.getElementById('weather-clear-btn');
+    const rainBtn = document.getElementById('weather-rain-btn');
+    clearBtn.addEventListener('click', () => {
+      envWeather.setWeather('CLEAR');
+      clearBtn.classList.add('active');
+      rainBtn.classList.remove('active');
+    });
+    rainBtn.addEventListener('click', () => {
+      envWeather.setWeather('RAIN');
+      rainBtn.classList.add('active');
+      clearBtn.classList.remove('active');
+    });
+
+    // Fleet Spawner UI (Howard's v5 paste)
+    document.getElementById('spawn-vehicle-btn').addEventListener('click', () => {
+      const cat = document.getElementById('spawn-type-select').value;
+      const locMode = document.getElementById('spawn-loc-select').value;
+      const pingPos = coop.getLatestPingPosition();
+      let spawnPos = getActivePosition().clone().add(new THREE.Vector3(6, 4, 6));
+      if (locMode === 'PING' && pingPos) {
+        spawnPos = pingPos.clone().add(new THREE.Vector3(0, 4, 0));
+      }
+      spawnPos.y = Math.max(spawnPos.y, ecosystem.sampleY(spawnPos.x, spawnPos.z, 0) + 3.5);
+      const id = `craft_${++craftSeq}`;
+      const spawned = cat === 'JEEP' ? buildJeepAt(id, spawnPos) : cat === 'PLANE' ? buildPlaneAt(id, spawnPos) : buildHeliAt(id, spawnPos);
+      spawnedFleet.push(spawned);
+      if (spawned.lights) envWeather.vehicleLights.push(...spawned.lights);
+      updateFleetBadge();
+      coop.appendLog('System', `Spawned ${spawned.label} (${spawned.id})`);
+      refreshBoneTree();
+    });
+    document.getElementById('clear-fleet-btn').addEventListener('click', () => {
+      if (mode !== 'WALK' && activeCraft) toggleMount();
+      while (spawnedFleet.length) {
+        const item = spawnedFleet.pop();
+        scene.remove(item.mesh);
+        world.removeRigidBody(item.rigidBody);
+      }
+      updateFleetBadge();
+      refreshBoneTree();
+    });
+
+    // Rigging Inspector UI (Howard's v5 paste: SkeletonHelper + clickable tree)
+    let skelHelper = null;
+    let skelVisible = false;
+    let selectedNode = null;
+    const highlightGizmo = new THREE.AxesHelper(0.45);
+    highlightGizmo.visible = false;
+    scene.add(highlightGizmo);
+    function refreshBoneTree() {
+      const listEl = document.getElementById('bone-tree-list');
+      if (!listEl) return;
+      listEl.innerHTML = '';
+      const ikBones = new Set(Object.values(ranger.boneMap || {}));
+      ranger.root.traverse((node) => {
+        if (!node.isBone && !(node.name || '').startsWith('socket_')) return;
+        const row = document.createElement('div');
+        row.className = 'bone-item';
+        const badge = (node.name || '').startsWith('socket_')
+          ? '<span class="socket-tag">[SOCKET]</span>'
+          : ikBones.has(node) ? '<span class="ik-tag">[IK]</span>' : '';
+        row.innerHTML = `<span>${node.name || 'Bone'}</span>${badge}`;
+        row.addEventListener('click', () => {
+          selectedNode = node;
+          highlightGizmo.visible = true;
+        });
+        listEl.appendChild(row);
+      });
+      const active = activeCraft || (mode === 'DRIVE' ? jeep : mode === 'FLY' ? plane : mode === 'HELI' ? heli : null);
+      if (active) {
+        Object.values(active.sockets).forEach((node) => {
+          const row = document.createElement('div');
+          row.className = 'bone-item';
+          row.innerHTML = `<span>${node.name} (${active.label})</span><span class="socket-tag">[SOCKET]</span>`;
+          row.addEventListener('click', () => {
+            selectedNode = node;
+            highlightGizmo.visible = true;
+          });
+          listEl.appendChild(row);
+        });
+      }
+    }
+    const rigDrawer = document.getElementById('rig-drawer');
+    document.getElementById('toggle-rig-drawer-btn').addEventListener('click', () => {
+      rigDrawer.classList.toggle('open');
+      refreshBoneTree();
+    });
+    const skelBtn = document.getElementById('toggle-skel-btn');
+    skelBtn.addEventListener('click', () => {
+      skelVisible = !skelVisible;
+      if (!skelHelper) {
+        skelHelper = new THREE.SkeletonHelper(ranger.root);
+        scene.add(skelHelper);
+      }
+      skelHelper.visible = skelVisible;
+      skelBtn.textContent = skelVisible ? 'Skeleton Overlay: ON' : 'Skeleton Overlay: OFF';
+      skelBtn.classList.toggle('active', skelVisible);
+    });
+    const ikVisBtn = document.getElementById('toggle-ik-vis-btn');
+    ikVisBtn.addEventListener('click', () => {
+      const next = !rangerIK.showTargets;
+      rangerIK.setTargetsVisible(next);
+      ikVisBtn.textContent = next ? 'IK Targets: ON' : 'IK Targets: OFF';
+      ikVisBtn.classList.toggle('active', next);
+    });
+    document.getElementById('load-lib-asset-btn').addEventListener('click', async () => {
+      const val = document.getElementById('asset-library-select').value;
+      if (!val) return;
+      const [url, target] = val.split('|');
+      const btn = document.getElementById('load-lib-asset-btn');
+      btn.textContent = '...';
+      try {
+        await glbSwapper.loadFromUrl(url, target, { ranger, rangerIK, jeep, plane });
+        btn.textContent = 'Loaded';
+        refreshBoneTree();
+      } catch (_) {
+        btn.textContent = 'Err';
+      }
+      setTimeout(() => { btn.textContent = 'Load'; }, 1600);
+    });
+    refreshBoneTree();
+
+    const dropzone = document.getElementById('glb-dropzone');
+    const fileInput = document.getElementById('glb-file-input');
+    const handleGLBFile = async (file) => {
+      if (!file) return;
+      const target = document.getElementById('glb-target-select').value;
+      dropzone.textContent = `Loading ${file.name}...`; // [REPAIR: template literal restored]
+      await glbSwapper.loadFromFile(file, target, { ranger, rangerIK, jeep, plane });
+      dropzone.textContent = `Loaded ${file.name} -> ${target}`; // [REPAIR: template literal restored]
+    };
+    dropzone.addEventListener('dragover', (e) => { e.preventDefault(); dropzone.classList.add('dragover'); });
+    dropzone.addEventListener('dragleave', () => dropzone.classList.remove('dragover'));
+    dropzone.addEventListener('drop', (e) => {
+      e.preventDefault();
+      dropzone.classList.remove('dragover');
+      handleGLBFile(e.dataTransfer.files[0]);
+    });
+    fileInput.addEventListener('change', (e) => handleGLBFile(e.target.files[0]));
+
+    document.getElementById('save-wp-btn').addEventListener('click', () => {
+      missions.saveWaypoint(getActivePosition(), parseFloat(latInput.value), parseFloat(lonInput.value));
+    });
+    document.getElementById('next-mission-btn').addEventListener('click', () => missions.nextMission());
+    document.getElementById('ping-here-btn').addEventListener('click', () => {
+      coop.spawnPing(coop.playerId, getActivePosition(), `${mode} Beacon`); // [REPAIR: template literal restored]
+    });
+
+    // Click directly on Minimap Radar to drop a tactical co-op ping at that coordinate
+    const radarCanvas = document.getElementById('radar-canvas');
+    radarCanvas.addEventListener('click', (e) => {
+      const rect = radarCanvas.getBoundingClientRect();
+      const nx = ((e.clientX - rect.left) / rect.width - 0.5) * 2;
+      const nz = ((e.clientY - rect.top) / rect.height - 0.5) * 2;
+      const heading = Math.atan2(camera.getWorldDirection(new THREE.Vector3()).x, camera.getWorldDirection(new THREE.Vector3()).z);
+      const scale = 180 / 0.92;
+      const rx = nx * scale;
+      const rz = nz * scale;
+      const cos = Math.cos(heading);
+      const sin = Math.sin(heading);
+      const ap = getActivePosition();
+      const wx = ap.x + (rx * cos - rz * sin);
+      const wz = ap.z + (rx * sin + rz * cos);
+      const wy = ecosystem.sampleY(wx, wz, ap.y);
+      coop.spawnPing(coop.playerId, new THREE.Vector3(wx, wy, wz), 'Radar Recon Ping');
+    });
+
+    // Co-Op Radio Text Chat & WebSocket Connect
+    const radioInput = document.getElementById('radio-input');
+    const sendRadio = () => {
+      coop.sendChat(radioInput.value);
+      radioInput.value = '';
+    };
+    document.getElementById('radio-send-btn').addEventListener('click', sendRadio);
+    radioInput.addEventListener('keydown', (e) => { if (e.key === 'Enter') sendRadio(); });
+    document.getElementById('ws-connect-btn').addEventListener('click', () => {
+      const url = document.getElementById('ws-url-input').value.trim();
+      coop.connect(url, (status) => {
+        document.getElementById('ws-status').textContent = status;
+      });
+    });
+
+    window.addEventListener('resize', () => {
+      camera.aspect = window.innerWidth / window.innerHeight;
+      camera.updateProjectionMatrix();
+      renderer.setSize(window.innerWidth, window.innerHeight);
+    });
+
+    // =========================================================================
+    // 12. 60 FPS SIMULATION & RENDER LOOP
+    // =========================================================================
+    const radarCtx = radarCanvas.getContext('2d');
+    const telemetryEl = document.getElementById('telemetry-text');
+    const clock = new THREE.Clock();
+
+    function animate() {
+      requestAnimationFrame(animate);
+      const dt = Math.min(clock.getDelta(), 0.05);
+      const fwdInput = ((keys['KeyW'] ? 1 : 0) - (keys['KeyS'] ? 1 : 0)) || touchState.forward;
+      const rightInput = ((keys['KeyD'] ? 1 : 0) - (keys['KeyA'] ? 1 : 0)) || touchState.right;
+      const upInput = ((keys['Space'] ? 1 : 0) - (keys['ControlLeft'] ? 1 : 0)) || touchState.up;
+      let activePos = getActivePosition();
+      let activeYaw = ranger.root.rotation.y;
+      let currentSpeed = 0;
+
+      if (mode === 'WALK') {
+        const speed = keys['ShiftLeft'] ? 8.5 : 4.2;
+        const forward = new THREE.Vector3(0, 0, -1).applyQuaternion(camera.quaternion).setY(0).normalize();
+        const right = new THREE.Vector3().crossVectors(forward, THREE.Object3D.DEFAULT_UP).normalize();
+        const move = new THREE.Vector3()
+          .addScaledVector(forward, fwdInput * speed * dt)
+          .addScaledVector(right, rightInput * speed * dt);
+        if (charController.computedGrounded() && upInput > 0) verticalVel = 6.2;
+        else verticalVel -= 9.81 * dt;
+        move.y = verticalVel * dt;
+        charController.computeColliderMovement(charCollider, move);
+        const corr = charController.computedMovement();
+        const pos = charBody.translation();
+        const next = { x: pos.x + corr.x, y: pos.y + corr.y, z: pos.z + corr.z };
+        charBody.setNextKinematicTranslation(next);
+        ranger.root.position.set(next.x, next.y - 1.0, next.z);
+        const horizSpeed = Math.hypot(corr.x, corr.z) / Math.max(dt, 0.001);
+        currentSpeed = horizSpeed;
+        if (horizSpeed > 0.2) {
+          ranger.root.rotation.y = Math.atan2(corr.x, corr.z);
+          if (ranger.isExternalGLB && ranger.mixer) {
+            if (ranger.walkAction && !ranger.walkAction.isRunning()) {
+              ranger.idleAction?.fadeOut(0.2);
+              ranger.walkAction.reset().fadeIn(0.2).play();
+            }
+          } else {
+            ranger.walkPhase += dt * horizSpeed * 2.2;
+            ranger.legs.left.thigh.rotation.x = Math.sin(ranger.walkPhase) * 0.55;
+            ranger.legs.right.thigh.rotation.x = -Math.sin(ranger.walkPhase) * 0.55;
+          }
+        } else {
+          if (ranger.isExternalGLB && ranger.mixer) {
+            if (ranger.idleAction && !ranger.idleAction.isRunning()) {
+              ranger.walkAction?.fadeOut(0.2);
+              ranger.idleAction.reset().fadeIn(0.2).play();
+            }
+          } else {
+            ranger.legs.left.thigh.rotation.x *= 0.85;
+            ranger.legs.right.thigh.rotation.x *= 0.85;
+          }
+        }
+        if (ranger.mixer) ranger.mixer.update(dt);
+        rangerIK.update(dt);
+        activePos = ranger.root.position;
+        activeYaw = ranger.root.rotation.y;
+      }
+
+      if (mode === 'DRIVE') {
+        const jc = activeCraft && activeCraft.category === 'JEEP' ? activeCraft : jeep;
+        const b = jc.rigidBody;
+        const q = b.rotation();
+        const quat = new THREE.Quaternion(q.x, q.y, q.z, q.w);
+        const forward = new THREE.Vector3(0, 0, 1).applyQuaternion(quat);
+        const up = new THREE.Vector3(0, 1, 0).applyQuaternion(quat);
+        jc.wheelOffsets.forEach((off, idx) => {
+          const wp = off.clone().applyQuaternion(quat).add(b.translation());
+          const hit = world.castRay(new RAPIER.Ray(wp, { x: -up.x, y: -up.y, z: -up.z }), 0.85, true);
+          if (hit) {
+            const comp = 0.85 - hit.timeOfImpact;
+            b.applyImpulseAtPoint(up.clone().multiplyScalar(comp * 24000 * dt), wp, true);
+            b.applyImpulseAtPoint(forward.clone().multiplyScalar(fwdInput * 15000 * dt), wp, true);
+          }
+          if (jc.wheels[idx]) jc.wheels[idx].rotation.x += fwdInput * 12 * dt;
+        });
+        b.applyTorqueImpulse({ x: 0, y: -rightInput * 3400 * dt, z: 0 }, true);
+        const lv = b.linvel();
+        currentSpeed = Math.hypot(lv.x, lv.y, lv.z);
+        activePos = jc.mesh.position;
+        activeYaw = new THREE.Euler().setFromQuaternion(quat, 'YXZ').y;
+      }
+
+      if (mode === 'FLY') {
+        const pc = activeCraft && activeCraft.category === 'PLANE' ? activeCraft : plane;
+        const b = pc.rigidBody;
+        const q = b.rotation();
+        const quat = new THREE.Quaternion(q.x, q.y, q.z, q.w);
+        const forward = new THREE.Vector3(0, 0, 1).applyQuaternion(quat);
+        const up = new THREE.Vector3(0, 1, 0).applyQuaternion(quat);
+        const lv = b.linvel();
+        currentSpeed = Math.hypot(lv.x, lv.y, lv.z);
+        pc.throttle = THREE.MathUtils.clamp(pc.throttle + upInput * 0.55 * dt, 0, 1);
+        const thrust = forward.clone().multiplyScalar(pc.throttle * 52000 * dt);
+        const lift = up.clone().multiplyScalar(currentSpeed * currentSpeed * 15.0 * dt);
+        const drag = new THREE.Vector3(-lv.x, -lv.y, -lv.z).multiplyScalar(0.32 * currentSpeed * dt);
+        b.applyImpulse(thrust.add(lift).add(drag), true);
+        const torque = new THREE.Vector3(
+          fwdInput * 4400 * dt,
+          -rightInput * 2200 * dt,
+          -rightInput * 4200 * dt
+        ).applyQuaternion(quat);
+        b.applyTorqueImpulse(torque, true);
+        activePos = pc.mesh.position;
+        activeYaw = new THREE.Euler().setFromQuaternion(quat, 'YXZ').y;
+      }
+
+      // [BUILD-COMPLETED: helicopter flight — collective lift, cyclic tilt, Q/E yaw]
+      if (mode === 'HELI') {
+        const hc = activeCraft && activeCraft.category === 'HELI' ? activeCraft : heli;
+        const b = hc.rigidBody;
+        const q = b.rotation();
+        const quat = new THREE.Quaternion(q.x, q.y, q.z, q.w);
+        const lv = b.linvel();
+        currentSpeed = Math.hypot(lv.x, lv.y, lv.z);
+        hc.throttle = THREE.MathUtils.clamp(hc.throttle + upInput * 0.5 * dt, 0, 1);
+        const lift = new THREE.Vector3(0, hc.throttle * 30500 * dt, 0);
+        const drag = new THREE.Vector3(-lv.x, 0, -lv.z).multiplyScalar(0.22 * dt);
+        b.applyImpulse(lift.add(drag), true);
+        const yawInput = ((keys['KeyQ'] ? 1 : 0) - (keys['KeyE'] ? 1 : 0));
+        const torque = new THREE.Vector3(
+          fwdInput * 2600 * dt,
+          -yawInput * 2600 * dt,
+          -rightInput * 2600 * dt
+        ).applyQuaternion(quat);
+        b.applyTorqueImpulse(torque, true);
+        activePos = hc.mesh.position;
+        activeYaw = new THREE.Euler().setFromQuaternion(quat, 'YXZ').y;
+      }
+
+      if (mode === 'PASSENGER_JEEP' || mode === 'PASSENGER_PLANE') {
+        const v = mode === 'PASSENGER_JEEP' ? jeep : plane;
+        const lv = v.rigidBody.linvel();
+        currentSpeed = Math.hypot(lv.x, lv.y, lv.z);
+        activePos = v.mesh.position;
+        activeYaw = v.mesh.rotation.y;
+      }
+
+      allCraft().forEach((v) => {
+        const p = v.rigidBody.translation();
+        const r = v.rigidBody.rotation();
+        v.mesh.position.set(p.x, p.y, p.z);
+        v.mesh.quaternion.set(r.x, r.y, r.z, r.w);
+        if (v.propeller) v.propeller.rotation.z += dt * (8 + (v.throttle || 0) * 55);
+        if (v.mainRotor) {
+          v.mainRotor.rotation.y += dt * (2 + (v.throttle || 0) * 42);
+          if (v.tailRotor) v.tailRotor.rotation.x += dt * (2 + (v.throttle || 0) * 42);
+        }
+      });
+
+      terrainStreamer.update(activePos);
+      world.step();
+      if (tilesRenderer) {
+        camera.updateMatrixWorld();
+        tilesRenderer.update();
+      }
+      if (selectedNode && highlightGizmo.visible) {
+        const wp = new THREE.Vector3();
+        const wq = new THREE.Quaternion();
+        selectedNode.getWorldPosition(wp);
+        selectedNode.getWorldQuaternion(wq);
+        highlightGizmo.position.copy(wp);
+        highlightGizmo.quaternion.copy(wq);
+        document.getElementById('bone-inspector-readout').textContent =
+          `${selectedNode.name}: (${wp.x.toFixed(2)}, ${wp.y.toFixed(2)}, ${wp.z.toFixed(2)})`;
+      }
+      ecosystem.update(dt, activePos, coop.isHerdHost());
+      envWeather.update(dt, activePos);
+      missions.update(dt, activePos, mode === 'HELI' ? 'FLY' : mode, currentSpeed);
+      coop.update(dt, { mode, playerPos: activePos, playerYaw: activeYaw });
+      audio.update(dt, { mode, speed: currentSpeed, altitude: activePos.y, throttle: mode === 'HELI' ? (activeCraft || heli).throttle : mode === 'FLY' ? (activeCraft || plane).throttle : plane.throttle });
+
+      const hrs = Math.floor(envWeather.timeOfDay);
+      const mins = Math.floor((envWeather.timeOfDay % 1) * 60);
+      timeLabel.textContent = `${String(hrs).padStart(2, '0')}:${String(mins).padStart(2, '0')}`; // [REPAIR: template literal restored]
+      if (envWeather.autoAdvance) timeSlider.value = envWeather.timeOfDay;
+
+      // Multi-Mode Camera Rig
+      const targetPivot = new THREE.Vector3();
+      const targetQuat = new THREE.Quaternion();
+      const offset = new THREE.Vector3();
+      const lookOff = new THREE.Vector3();
+      if (mode === 'WALK') {
+        ranger.root.getWorldPosition(targetPivot);
+        const orbit = new THREE.Quaternion().setFromEuler(new THREE.Euler(camPitch, camYaw, 0, 'YXZ'));
+        if (firstPerson) {
+          offset.set(0, 1.65, 0.15);
+          lookOff.set(0, 1.6, 10).applyQuaternion(orbit);
+        } else {
+          offset.set(0.55, 1.75, -3.8).applyQuaternion(orbit);
+          lookOff.set(0.3, 1.4, 4.0).applyQuaternion(orbit);
+        }
+      } else if (mode === 'DRIVE' || mode === 'PASSENGER_JEEP') {
+        jeep.mesh.getWorldPosition(targetPivot);
+        jeep.mesh.getWorldQuaternion(targetQuat);
+        const seatX = mode === 'PASSENGER_JEEP' ? 0.45 : -0.45;
+        offset.copy(firstPerson ? new THREE.Vector3(seatX, 1.52, 0.25) : new THREE.Vector3(0, 2.7, -6.8)).applyQuaternion(targetQuat);
+        lookOff.copy(firstPerson ? new THREE.Vector3(seatX, 1.45, 12) : new THREE.Vector3(0, 1.3, 6.0)).applyQuaternion(targetQuat);
+      } else if (mode === 'HELI') {
+        const hc = activeCraft && activeCraft.category === 'HELI' ? activeCraft : heli;
+        hc.mesh.getWorldPosition(targetPivot);
+        hc.mesh.getWorldQuaternion(targetQuat);
+        const seatX = -0.4;
+        offset.copy(firstPerson ? new THREE.Vector3(seatX, 1.55, 1.05) : new THREE.Vector3(0, 3.4, -11.5)).applyQuaternion(targetQuat);
+        lookOff.copy(firstPerson ? new THREE.Vector3(seatX, 1.45, 22) : new THREE.Vector3(0, 1.2, 12)).applyQuaternion(targetQuat);
+      } else {
+        const pc = activeCraft && activeCraft.category === 'PLANE' ? activeCraft : plane;
+        pc.mesh.getWorldPosition(targetPivot);
+        pc.mesh.getWorldQuaternion(targetQuat);
+        const seatX = mode === 'PASSENGER_PLANE' ? 0.32 : -0.32; // pc selected above
+        const eul = new THREE.Euler().setFromQuaternion(targetQuat, 'YXZ');
+        const hQuat = new THREE.Quaternion().setFromEuler(new THREE.Euler(eul.x * 0.35, eul.y, 0, 'YXZ'));
+        offset.copy(firstPerson ? new THREE.Vector3(seatX, 1.62, 0.72) : new THREE.Vector3(0, 3.8, -13.5)).applyQuaternion(firstPerson ? targetQuat : hQuat);
+        lookOff.copy(firstPerson ? new THREE.Vector3(seatX, 1.55, 25) : new THREE.Vector3(0, 1.2, 14)).applyQuaternion(firstPerson ? targetQuat : hQuat);
+      }
+      const alpha = 1 - Math.exp(-12 * dt);
+      camPos.lerp(targetPivot.clone().add(offset), alpha);
+      camLook.lerp(targetPivot.clone().add(lookOff), alpha);
+      camera.position.copy(camPos);
+      camera.lookAt(camLook);
+
+      const heading = Math.atan2(camera.getWorldDirection(new THREE.Vector3()).x, camera.getWorldDirection(new THREE.Vector3()).z);
+      renderRadar(radarCtx, activePos, heading, ecosystem, jeep.mesh.position, plane.mesh.position, coop.peers, coop.pings, [heli.mesh.position, ...spawnedFleet.map((c) => c.mesh.position)]);
+      telemetryEl.textContent = `Speed: ${(currentSpeed * 3.6).toFixed(1)} km/h | Alt: ${activePos.y.toFixed(1)} m | Co-Op Peers: ${coop.peers.size}`; // [REPAIR: template literal restored]
+      renderer.render(scene, camera);
+    }
+    animate();
+  </script>
+</body>
+</html>
