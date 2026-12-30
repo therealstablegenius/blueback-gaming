@@ -1,0 +1,97 @@
+✔ 50 complete introductory mission records and unique stable IDs (6.413044ms)
+✔ every mission has finite 3D geometry, multiple labeled structures and usable dimensions (62.819715ms)
+✔ hypothalamus is schematically superior to pituitary and both superior to thyroid (0.452662ms)
+{"poses":303,"misses":0,"detached":0,"maxError":2.220446049250313e-15,"maxGap":0,"maxProtrusion":2.220446049250313e-15,"minOverlap":0.08000000000000007}
+extended unchanged poses 94
+✔ actual original hoist cylinder vertices remain attached to bed and one another in 303 poses (662.632015ms)
+✔ extended poses preserve exact shared original geometry and material identities (317.298389ms)
+✔ flat centered geometry has projection directly below center (4.87041ms)
+✔ existing articulated hinge transform matches Three axis rotation (0.793465ms)
+✔ all six illustrative wheel centers lie in the contact hull or on edges (0.181683ms)
+✔ weight average and empty payload have exact invariants (0.272942ms)
+✔ raised body moves fictional mass center upward and rearward (0.174734ms)
+✔ offset and slope sign reflect mirrored geometry (0.215364ms)
+✔ gravity line is vertical in world and projection intersects rolled plane (7.475455ms)
+✔ analytic downhill sign and geometric boundary at hull corner (0.380293ms)
+✔ exaggerated fictional bench case produces outside geometry not dynamic rollover (0.377369ms)
+✔ non-finite state, invalid projection and mass fail closed (0.86299ms)
+✔ finite controls clamp and mixed states remain bounded and finite (35.751645ms)
+✔ fixed step clock produces identical states at 30/60/120 display Hz (13.843772ms)
+✔ state settles at exact targets and does not accumulate mutation (10.961148ms)
+✔ long stalls bounded, invalid elapsed ignored (0.309096ms)
+✔ partial cargo stays seated on the original floor across all 101 control levels (6.606906ms)
+✔ cargo center and bottom match independent nested transforms over 10201 poses (347.569357ms)
+✔ zero cargo has no center-of-gravity influence even at minimum visual scale (0.995601ms)
+✔ Physical workflow aircraft (5.352335ms)
+✔ Physical workflow yard (0.425862ms)
+✔ Physical workflow cdl (6.019871ms)
+✔ Physical workflow atc (2.919339ms)
+✔ Physical workflow dump (3.810613ms)
+✔ Physical workflow law (13.033411ms)
+✔ Physical workflow swim (0.442306ms)
+✔ Physical workflow broker (0.243707ms)
+✔ Physical workflow barber (0.261033ms)
+✔ Physical workflow blockchain (0.382987ms)
+✔ Physical workflow aircraft-engine (0.184207ms)
+✔ Physical workflow helicopter (0.101673ms)
+✔ Physical workflow airplane-preflight (0.080101ms)
+✔ Physical workflow tugboat (0.138038ms)
+✔ Physical workflow maritime-duo (8.453289ms)
+✔ Physical workflow forklift (0.307824ms)
+✔ Physical workflow wind-turbine (0.115484ms)
+✔ Physical workflow blacksmith (0.157467ms)
+✔ Physical workflow construction (0.090867ms)
+✔ Physical workflow zoo (0.064708ms)
+✔ Physical workflow corrections (0.078138ms)
+✔ Physical workflow metacognition (0.075884ms)
+✔ Physical workflow metacognition_ops (0.07306ms)
+✔ Physical workflow anatomy (0.084408ms)
+✔ Physical workflow ekg (0.075213ms)
+✔ Physical workflow surgery (0.087212ms)
+✔ Physical workflow osats (0.125509ms)
+✔ Physical workflow city (0.107673ms)
+✔ Physical workflow diesel (0.098037ms)
+✔ Physical workflow riverboat (0.102645ms)
+✔ Physical workflow skyrun (0.107091ms)
+✔ Physical workflow courtroom (11.504988ms)
+✔ single real articulated movement and braking (27.193158ms)
+✔ doubles real articulated movement and braking (5.407789ms)
+✔ triples real articulated movement and braking (11.183402ms)
+✔ helicopter lifts, turns, translates and lands (16.575218ms)
+✔ fixed wing responds to pitch and bank (4.582005ms)
+✔ blocked obstacle contact and incorrect physical placements do not award credit (0.357579ms)
+✔ legacy links preserve the simulator and query string (36.174472ms)
+✔ canonical root and simulator asset map only to isolated assets (39.050667ms)
+✔ restricted tracks and source modules unavailable; no write API (8.502693ms)
+✔ only the school HTML gets the simulator navigation script; existing school scripts unchanged (24.164234ms)
+✖ configuration overlays only intended school routes, not game or APIs (4.806163ms)
+✔ hands-on simulations become primary paths; Q&A routes redirect to action-based simulations (21.38774ms)
+✔ Doctor Academy HTML opts out of edge transforms without affecting other rooms (0.988159ms)
+ℹ tests 67
+ℹ suites 0
+ℹ pass 66
+ℹ fail 1
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 1823.158723
+
+✖ failing tests:
+
+test at school-simulators/worker.test.mjs:34:1
+✖ configuration overlays only intended school routes, not game or APIs (4.806163ms)
+  Error: ENOENT: no such file or directory, open '/workspace/scratch/ec614bf7c273/dump0051/candidate/wrangler.school-simulators.jsonc'
+      at Object.openSync (node:fs:625:18)
+      at readFileSync (node:fs:491:35)
+      at TestContext.<anonymous> (file:///workspace/scratch/ec614bf7c273/dump0051/candidate/school-simulators/worker.test.mjs:35:26)
+      at Test.runInAsyncScope (node:internal/test_runner/test:882:14)
+      at Test.run (node:internal/test_runner/test:1432:25)
+      at Test.processPendingSubtests (node:internal/test_runner/test:1004:18)
+      at Test.postRun (node:internal/test_runner/test:1572:19)
+      at Test.run (node:internal/test_runner/test:1497:12)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:1004:7) {
+    errno: -2,
+    code: 'ENOENT',
+    syscall: 'open',
+    path: '/workspace/scratch/ec614bf7c273/dump0051/candidate/wrangler.school-simulators.jsonc'
+  }

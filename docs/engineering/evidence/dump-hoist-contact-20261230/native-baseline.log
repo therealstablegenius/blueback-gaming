@@ -1,0 +1,50 @@
+{"poses":303,"misses":21,"detached":6,"maxError":0.10837530356199071,"maxGap":0.028375303561990473,"maxProtrusion":0.10837530356199071,"minOverlap":-0.028375303561990473}
+extended unchanged poses 94
+✖ actual original hoist cylinder vertices remain attached to bed and one another in 303 poses (327.568999ms)
+✔ extended poses preserve exact shared original geometry and material identities (120.821958ms)
+✔ flat centered geometry has projection directly below center (2.069699ms)
+✔ existing articulated hinge transform matches Three axis rotation (0.741667ms)
+✔ all six illustrative wheel centers lie in the contact hull or on edges (0.218319ms)
+✔ weight average and empty payload have exact invariants (0.343107ms)
+✔ raised body moves fictional mass center upward and rearward (0.226381ms)
+✔ offset and slope sign reflect mirrored geometry (0.346602ms)
+✔ gravity line is vertical in world and projection intersects rolled plane (3.493224ms)
+✔ analytic downhill sign and geometric boundary at hull corner (0.433032ms)
+✔ exaggerated fictional bench case produces outside geometry not dynamic rollover (0.278109ms)
+✔ non-finite state, invalid projection and mass fail closed (0.759935ms)
+✔ finite controls clamp and mixed states remain bounded and finite (11.42755ms)
+✔ fixed step clock produces identical states at 30/60/120 display Hz (3.307304ms)
+✔ state settles at exact targets and does not accumulate mutation (1.518198ms)
+✔ long stalls bounded, invalid elapsed ignored (0.224798ms)
+✔ partial cargo stays seated on the original floor across all 101 control levels (0.820567ms)
+✔ cargo center and bottom match independent nested transforms over 10201 poses (136.267223ms)
+✔ zero cargo has no center-of-gravity influence even at minimum visual scale (0.907638ms)
+ℹ tests 19
+ℹ suites 0
+ℹ pass 18
+ℹ fail 1
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 788.783675
+
+✖ failing tests:
+
+test at school-simulators/dump-hoist-contact.test.mjs:20:1
+✖ actual original hoist cylinder vertices remain attached to bed and one another in 303 poses (327.568999ms)
+  AssertionError [ERR_ASSERTION]: Expected values to be strictly equal:
+  
+  21 !== 0
+  
+      at TestContext.<anonymous> (file:///workspace/scratch/ec614bf7c273/dump0051/parent/school-simulators/dump-hoist-contact.test.mjs:34:33)
+      at Test.runInAsyncScope (node:internal/test_runner/test:882:14)
+      at Test.run (node:internal/test_runner/test:1432:25)
+      at Test.start (node:internal/test_runner/test:1292:17)
+      at startSubtestAfterBootstrap (node:internal/test_runner/harness:358:17) {
+    generatedMessage: true,
+    code: 'ERR_ASSERTION',
+    actual: 21,
+    expected: 0,
+    operator: 'strictEqual',
+    diff: 'simple'
+  }

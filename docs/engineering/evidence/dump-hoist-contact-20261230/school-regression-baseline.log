@@ -1,0 +1,98 @@
+✔ 50 complete introductory mission records and unique stable IDs (2.190181ms)
+✔ every mission has finite 3D geometry, multiple labeled structures and usable dimensions (28.484166ms)
+✔ hypothalamus is schematically superior to pituitary and both superior to thyroid (0.355355ms)
+{"poses":303,"misses":21,"detached":6,"maxError":0.10837530356199071,"maxGap":0.028375303561990473,"maxProtrusion":0.10837530356199071,"minOverlap":-0.028375303561990473}
+extended unchanged poses 94
+✖ actual original hoist cylinder vertices remain attached to bed and one another in 303 poses (261.394165ms)
+✔ extended poses preserve exact shared original geometry and material identities (126.544359ms)
+✔ flat centered geometry has projection directly below center (9.697165ms)
+✔ existing articulated hinge transform matches Three axis rotation (3.575788ms)
+✔ all six illustrative wheel centers lie in the contact hull or on edges (0.751532ms)
+✔ weight average and empty payload have exact invariants (0.509178ms)
+✔ raised body moves fictional mass center upward and rearward (2.688922ms)
+✔ offset and slope sign reflect mirrored geometry (0.396187ms)
+✔ gravity line is vertical in world and projection intersects rolled plane (11.820635ms)
+✔ analytic downhill sign and geometric boundary at hull corner (0.559794ms)
+✔ exaggerated fictional bench case produces outside geometry not dynamic rollover (2.84022ms)
+✔ non-finite state, invalid projection and mass fail closed (2.06984ms)
+✔ finite controls clamp and mixed states remain bounded and finite (15.523685ms)
+✔ fixed step clock produces identical states at 30/60/120 display Hz (3.620465ms)
+✔ state settles at exact targets and does not accumulate mutation (1.186378ms)
+✔ long stalls bounded, invalid elapsed ignored (0.442897ms)
+✔ partial cargo stays seated on the original floor across all 101 control levels (0.662388ms)
+✔ cargo center and bottom match independent nested transforms over 10201 poses (110.396194ms)
+✔ zero cargo has no center-of-gravity influence even at minimum visual scale (0.998705ms)
+✔ Physical workflow aircraft (2.733489ms)
+✔ Physical workflow yard (0.407224ms)
+✔ Physical workflow cdl (0.306993ms)
+✔ Physical workflow atc (0.417049ms)
+✔ Physical workflow dump (0.894418ms)
+✔ Physical workflow law (0.207612ms)
+✔ Physical workflow swim (0.237728ms)
+✔ Physical workflow broker (0.155474ms)
+✔ Physical workflow barber (0.248234ms)
+✔ Physical workflow blockchain (0.245661ms)
+✔ Physical workflow aircraft-engine (0.177388ms)
+✔ Physical workflow helicopter (0.116706ms)
+✔ Physical workflow airplane-preflight (0.105028ms)
+✔ Physical workflow tugboat (0.136585ms)
+✔ Physical workflow maritime-duo (0.349807ms)
+✔ Physical workflow forklift (0.315125ms)
+✔ Physical workflow wind-turbine (0.094081ms)
+✔ Physical workflow blacksmith (0.186061ms)
+✔ Physical workflow construction (0.114593ms)
+✔ Physical workflow zoo (0.13236ms)
+✔ Physical workflow corrections (0.091698ms)
+✔ Physical workflow metacognition (0.087532ms)
+✔ Physical workflow metacognition_ops (0.082074ms)
+✔ Physical workflow anatomy (0.277348ms)
+✔ Physical workflow ekg (0.097337ms)
+✔ Physical workflow surgery (0.253272ms)
+✔ Physical workflow osats (0.297939ms)
+✔ Physical workflow city (0.131027ms)
+✔ Physical workflow diesel (0.094582ms)
+✔ Physical workflow riverboat (0.090727ms)
+✔ Physical workflow skyrun (0.103596ms)
+✔ Physical workflow courtroom (1.091364ms)
+✔ single real articulated movement and braking (11.580411ms)
+✔ doubles real articulated movement and braking (4.711271ms)
+✔ triples real articulated movement and braking (5.52786ms)
+✔ helicopter lifts, turns, translates and lands (2.118022ms)
+✔ fixed wing responds to pitch and bank (0.719314ms)
+✔ blocked obstacle contact and incorrect physical placements do not award credit (0.533254ms)
+✔ legacy links preserve the simulator and query string (9.957462ms)
+✔ canonical root and simulator asset map only to isolated assets (10.984423ms)
+✔ restricted tracks and source modules unavailable; no write API (2.420708ms)
+✔ only the school HTML gets the simulator navigation script; existing school scripts unchanged (9.763284ms)
+✔ configuration overlays only intended school routes, not game or APIs (1.438117ms)
+✔ hands-on simulations become primary paths; Q&A routes redirect to action-based simulations (6.619004ms)
+✔ Doctor Academy HTML opts out of edge transforms without affecting other rooms (3.859246ms)
+ℹ tests 67
+ℹ suites 0
+ℹ pass 66
+ℹ fail 1
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 872.965609
+
+✖ failing tests:
+
+test at school-simulators/dump-hoist-contact.test.mjs:20:1
+✖ actual original hoist cylinder vertices remain attached to bed and one another in 303 poses (261.394165ms)
+  AssertionError [ERR_ASSERTION]: Expected values to be strictly equal:
+  
+  21 !== 0
+  
+      at TestContext.<anonymous> (file:///workspace/scratch/ec614bf7c273/dump0051/parent/school-simulators/dump-hoist-contact.test.mjs:34:33)
+      at Test.runInAsyncScope (node:internal/test_runner/test:882:14)
+      at Test.run (node:internal/test_runner/test:1432:25)
+      at Test.start (node:internal/test_runner/test:1292:17)
+      at startSubtestAfterBootstrap (node:internal/test_runner/harness:358:17) {
+    generatedMessage: true,
+    code: 'ERR_ASSERTION',
+    actual: 21,
+    expected: 0,
+    operator: 'strictEqual',
+    diff: 'simple'
+  }

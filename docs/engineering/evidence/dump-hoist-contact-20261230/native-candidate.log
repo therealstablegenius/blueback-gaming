@@ -1,0 +1,31 @@
+School-only preview: 63 files, no restricted track assets.
+School laboratory release: 23 specialist rooms and six bonus configurations; no restricted assets or game deployment.
+{"poses":303,"misses":0,"detached":0,"maxError":2.220446049250313e-15,"maxGap":0,"maxProtrusion":2.220446049250313e-15,"minOverlap":0.08000000000000007}
+extended unchanged poses 94
+✔ actual original hoist cylinder vertices remain attached to bed and one another in 303 poses (464.377743ms)
+✔ extended poses preserve exact shared original geometry and material identities (188.93266ms)
+✔ flat centered geometry has projection directly below center (2.489782ms)
+✔ existing articulated hinge transform matches Three axis rotation (1.219878ms)
+✔ all six illustrative wheel centers lie in the contact hull or on edges (0.733916ms)
+✔ weight average and empty payload have exact invariants (0.336878ms)
+✔ raised body moves fictional mass center upward and rearward (0.38473ms)
+✔ offset and slope sign reflect mirrored geometry (0.403949ms)
+✔ gravity line is vertical in world and projection intersects rolled plane (6.618183ms)
+✔ analytic downhill sign and geometric boundary at hull corner (0.633564ms)
+✔ exaggerated fictional bench case produces outside geometry not dynamic rollover (0.414375ms)
+✔ non-finite state, invalid projection and mass fail closed (0.98862ms)
+✔ finite controls clamp and mixed states remain bounded and finite (22.986429ms)
+✔ fixed step clock produces identical states at 30/60/120 display Hz (9.276138ms)
+✔ state settles at exact targets and does not accumulate mutation (5.200386ms)
+✔ long stalls bounded, invalid elapsed ignored (0.326261ms)
+✔ partial cargo stays seated on the original floor across all 101 control levels (1.233879ms)
+✔ cargo center and bottom match independent nested transforms over 10201 poses (288.726307ms)
+✔ zero cargo has no center-of-gravity influence even at minimum visual scale (0.241735ms)
+ℹ tests 19
+ℹ suites 0
+ℹ pass 19
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 1144.871296
