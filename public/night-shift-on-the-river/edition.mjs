@@ -120,7 +120,22 @@ function makeSet(m){
  if(m.look==='stairs'){for(let z=1;z<31;z+=4){box(-8,4,z,.2,8,.2,M.steel);box(8,4,z,.2,8,.2,M.steel)}}
  if(m.look==='garage'){for(let z=-6;z<35;z+=6){box(-8,.015,z,4,.018,.08,M.brass);box(8,.015,z,4,.018,.08,M.brass)}}
  if(m.look==='market'){for(let z=0;z<34;z+=7){box(-12,2.5,z,1.8,.2,4,M.rust);box(12,2.1,z,1.8,.16,4,M.blue);box(-12,1.6,z,1.5,2,3.2,M.brick)}}
- if(m.look==='station'){for(let x of [-9,9])for(let z=0;z<35;z+=8){box(x,3.5,z,.6,7,.65,M.brass);box(x,7,z,1.1,.6,1.1,M.concrete)}for(let z=0;z<32;z+=8){box(0,7.7,z,20,.6,.45,M.steel);box(0,6.5,z,2,1.1,2,M.warm)}}
+ if(m.look==='station'){
+  // Fictional concourse only, no city snapshot geometry. Continuous floor-to-cap-to-beam support.
+  for(let z=0;z<35;z+=8){
+   for(const x of [-9,9]){
+    box(x,3.35,z,.6,6.7,.65,M.brass);
+    box(x,7,z,1.1,.6,1.1,M.concrete);
+   }
+   box(0,7.6,z,20,.6,.45,M.steel);
+   if(z<32){
+    // Two dark stems connect the beam to the metal housing; only the lower diffuser emits.
+    for(const x of [-.72,.72])box(x,7,z,.08,.6,.08,M.steel);
+    box(0,6.55,z,2,.3,.95,M.dark);
+    box(0,6.37,z,1.86,.06,.82,M.warm);
+   }
+  }
+ }
  if(m.look==='river'){box(0,-.1,64,200,.1,52,M.water);for(let x=-90;x<90;x+=9){box(x,.35,42,1,.7,.5,M.steel)}box(0,.7,42,180,.12,.15,M.steel);const sun=new T.Mesh(sphere,new T.MeshBasicMaterial({color:0xffdfa5}));sun.position.set(37,16,88);sun.scale.setScalar(6);stage.add(sun)}
  if(m.light){spotlight=new T.SpotLight(0xffe0af,110,30,.32,.68,1.6);spotlight.position.set(0,10,17);spotlight.target.position.set(0,0,17);stage.add(spotlight,spotlight.target);beam=new T.Mesh(new T.CylinderGeometry(1.6,1.6,.03,24),new T.MeshBasicMaterial({color:0xffdf99,transparent:true,opacity:.26,depthWrite:false}));beam.position.set(0,.08,17);beam.userData.ownedMaterial=true;stage.add(beam)}
  if(!indoor&&!reduced){
@@ -221,7 +236,14 @@ function render(t){
  if(snow&&!paused){const a=snow.geometry.attributes.position;for(let i=0;i<a.count;i++){a.setY(i,a.getY(i)-dt*.55<0?17:a.getY(i)-dt*.55)}a.needsUpdate=true}
  const yaw=drive?state.vehicle.yaw:cameraYaw,ds=drive?8.5:5.7,h=drive?4.3:3.1;
  const opening=titleCam&&state.status==='briefing';const desired=new T.Vector3(p.x-Math.sin(yaw)*ds-(opening?5.4:0),p.y+h+(opening?1.8:0),p.z-Math.cos(yaw)*ds-(opening?3:0));
- camera.position.lerp(desired,reduced?1:Math.min(1,dt*8));camera.lookAt(p.x+Math.sin(yaw)*2-(opening?4:0),p.y+1.25,p.z+Math.cos(yaw)*2+(opening?3:0));
+ camera.position.lerp(desired,reduced?1:Math.min(1,dt*8));
+ // The invented station's solid shell is behind the default spawn camera (-11.7 m).
+ // Keep the camera inside its existing wall faces, without altering movement or the other sets.
+ if(MISSIONS[state.chapter].look==='station'&&MISSIONS[state.chapter].anchor===null){
+  camera.position.x=T.MathUtils.clamp(camera.position.x,-13.35,13.35);
+  camera.position.z=T.MathUtils.clamp(camera.position.z,-10.45,37.45);
+ }
+ camera.lookAt(p.x+Math.sin(yaw)*2-(opening?4:0),p.y+1.25,p.z+Math.cos(yaw)*2+(opening?3:0));
  if(state.status==='playing'&&!paused&&t-frameTime>100){hud();frameTime=t}
  renderer.render(scene,camera)
 }
