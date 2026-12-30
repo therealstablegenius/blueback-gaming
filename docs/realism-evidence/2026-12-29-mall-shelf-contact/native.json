@@ -1,0 +1,105 @@
+{
+  "three": "170",
+  "base": "e2b1ba45c622f6fef03598554f8a8dddf795ab4d",
+  "originalBlob": "b706756470587c0ddee18a34686273a5ff46adfd",
+  "geometry": [
+    {
+      "before": {
+        "tier": "desktop",
+        "shelves": 600,
+        "products": 3600,
+        "unsupportedShelves": 0,
+        "fullBacks": 200,
+        "baseBacks": 0,
+        "activeVisibleBacksAtInitialCamera": 16,
+        "productsSeated": 0,
+        "productGapMM": [
+          4.999851807951927,
+          5.000030621886253
+        ],
+        "supportOverlapMM": 24.996638298034668,
+        "backingBottomMM": [
+          159.99996662139893,
+          159.99996662139893
+        ],
+        "meshBatches": 144,
+        "fullInstances": 8500,
+        "fullTriangles": 102000
+      },
+      "after": {
+        "tier": "desktop",
+        "shelves": 600,
+        "products": 3600,
+        "unsupportedShelves": 0,
+        "fullBacks": 200,
+        "baseBacks": 200,
+        "activeVisibleBacksAtInitialCamera": 80,
+        "productsSeated": 3600,
+        "productGapMM": [
+          -0.00012107193470001221,
+          0.0000651925802230835
+        ],
+        "supportOverlapMM": 24.996638298034668,
+        "backingBottomMM": [
+          1.999974250793457,
+          1.999974250793457
+        ],
+        "meshBatches": 144,
+        "fullInstances": 8500,
+        "fullTriangles": 102000
+      },
+      "extraBaseTrianglesPerCellMax": 192
+    },
+    {
+      "before": {
+        "tier": "low",
+        "shelves": 600,
+        "products": 3600,
+        "unsupportedShelves": 600,
+        "fullBacks": 0,
+        "baseBacks": 0,
+        "activeVisibleBacksAtInitialCamera": 0,
+        "productsSeated": 0,
+        "productGapMM": [
+          4.999851807951927,
+          5.000030621886253
+        ],
+        "supportOverlapMM": null,
+        "backingBottomMM": null,
+        "meshBatches": 144,
+        "fullInstances": 7100,
+        "fullTriangles": 85200
+      },
+      "after": {
+        "tier": "low",
+        "shelves": 600,
+        "products": 3600,
+        "unsupportedShelves": 0,
+        "fullBacks": 200,
+        "baseBacks": 200,
+        "activeVisibleBacksAtInitialCamera": 80,
+        "productsSeated": 3600,
+        "productGapMM": [
+          -0.00012107193470001221,
+          0.0000651925802230835
+        ],
+        "supportOverlapMM": 24.996638298034668,
+        "backingBottomMM": [
+          1.999974250793457,
+          1.999974250793457
+        ],
+        "meshBatches": 144,
+        "fullInstances": 7300,
+        "fullTriangles": 87600
+      },
+      "extraBaseTrianglesPerCellMax": 192
+    }
+  ],
+  "rules": {
+    "reachableStores": 400,
+    "receiptCount": 9,
+    "receiptCents": 369,
+    "shiftSteps": 6000,
+    "distinctStations": 19
+  }
+}
