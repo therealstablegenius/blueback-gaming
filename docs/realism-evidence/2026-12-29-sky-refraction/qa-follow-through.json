@@ -1,0 +1,142 @@
+{
+  "parent": "94e47801a6c80428ac2f508679d4914c17af916a",
+  "main": "0de1b22e08a82f660b7c8807d7bea73c56a80009",
+  "hostedParent": {
+    "runId": 52496047469,
+    "jobId": 162405875391,
+    "nativeTests": {
+      "pass": 8,
+      "fail": 0
+    },
+    "simkitTests": {
+      "pass": 8,
+      "fail": 1
+    },
+    "browser": [
+      {
+        "tier": "high",
+        "touch": false,
+        "viewport": {
+          "width": 1000,
+          "height": 720
+        },
+        "triangles": 48,
+        "drawCalls": 2,
+        "liftArcmin": 28.981927384449968,
+        "beforeY": 197,
+        "afterY": 149.43953506785746,
+        "deltaY": 47.56046493214254,
+        "cameraUnchanged": true,
+        "errors": 0,
+        "outside": 0
+      },
+      {
+        "tier": "medium",
+        "touch": false,
+        "viewport": {
+          "width": 820,
+          "height": 720
+        },
+        "triangles": 32,
+        "drawCalls": 2,
+        "liftArcmin": 28.981927384449968,
+        "beforeY": 197,
+        "afterY": 149.43953506785746,
+        "deltaY": 47.56046493214254,
+        "cameraUnchanged": true,
+        "errors": 0,
+        "outside": 0
+      },
+      {
+        "tier": "mobile",
+        "touch": true,
+        "viewport": {
+          "width": 390,
+          "height": 844
+        },
+        "triangles": 16,
+        "drawCalls": 2,
+        "liftArcmin": 28.981927384449968,
+        "beforeY": 209,
+        "afterY": 158.54245090955436,
+        "deltaY": 50.45754909044564,
+        "cameraUnchanged": true,
+        "errors": 0,
+        "outside": 0
+      },
+      {
+        "fallback": true,
+        "liftArcmin": 28.981927384449968,
+        "webgl": false
+      }
+    ],
+    "artifactId": 18134415849
+  },
+  "inMemorySelectedTest": {
+    "baseline": {
+      "pass": false,
+      "assertions": 10,
+      "error": "Error: six street jobs and 28 existing episodes: 35 !== 34"
+    },
+    "corrected": {
+      "pass": true,
+      "assertions": 110
+    },
+    "append30": {
+      "pass": true,
+      "assertions": 113
+    },
+    "removeEp29": {
+      "pass": false,
+      "assertions": 10,
+      "error": "Error: all 6 jobs and Episodes 1–29 retain their exact saved IDs and order"
+    },
+    "removeEarlyEpisode": {
+      "pass": false,
+      "assertions": 10,
+      "error": "Error: all 6 jobs and Episodes 1–29 retain their exact saved IDs and order"
+    },
+    "reorderEpisodes": {
+      "pass": false,
+      "assertions": 10,
+      "error": "Error: all 6 jobs and Episodes 1–29 retain their exact saved IDs and order"
+    },
+    "renameSavedId": {
+      "pass": false,
+      "assertions": 10,
+      "error": "Error: all 6 jobs and Episodes 1–29 retain their exact saved IDs and order"
+    },
+    "duplicateAppend": {
+      "pass": false,
+      "assertions": 69,
+      "error": "Error: ordered episode ID: ep029-the-second-giving"
+    },
+    "skipEpisode30": {
+      "pass": false,
+      "assertions": 69,
+      "error": "Error: ordered episode ID: ep031-next"
+    },
+    "wrongCrewCode": {
+      "pass": false,
+      "assertions": 68,
+      "error": "Error: stable crew code: ep029-the-second-giving: ep028 !== ep029"
+    },
+    "missingDrill": {
+      "pass": false,
+      "assertions": 70,
+      "error": "Error: preserve every job and drill in order"
+    },
+    "wrongResolution": {
+      "pass": false,
+      "assertions": 106,
+      "error": "Error: job resolves to its own catalog entry: ep029-the-second-giving: identity mismatch"
+    },
+    "unregisteredResolution": {
+      "pass": false,
+      "assertions": 110,
+      "error": "Error: equal: identity mismatch"
+    }
+  },
+  "localExecutorAvailable": false,
+  "runtimeSourceChanges": 0
+}
