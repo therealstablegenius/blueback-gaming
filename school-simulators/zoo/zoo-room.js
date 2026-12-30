@@ -8,6 +8,27 @@ let s=createRun(),scene,camera,renderer,animal,fixtureL,fixtureR,obstacle,indica
 const mat=(color,roughness=.8,metalness=0)=>new THREE.MeshStandardMaterial({color,roughness,metalness});
 function box(g,w,h,d,x,y,z,m){const a=new THREE.Mesh(new THREE.BoxGeometry(w,h,d),m);a.position.set(x,y,z);g.add(a);return a;}
 function cylinder(g,r,h,m){const o=new THREE.Mesh(new THREE.CylinderGeometry(r,r,h,12),m);g.add(o);return o;}
+// Seat existing props once against the highest overlapping support mesh.
+// All are direct children of the identity classroom scene; no dynamic contact solver.
+function seatFixture(o,supports){
+ o.updateWorldMatrix(true,true);
+ const bounds=new THREE.Box3().setFromObject(o,true);let top=-Infinity;
+ for(const support of supports){
+  support.updateWorldMatrix(true,true);
+  const b=new THREE.Box3().setFromObject(support,true);
+  if(bounds.min.x<b.max.x&&bounds.max.x>b.min.x&&bounds.min.z<b.max.z&&bounds.max.z>b.min.z)top=Math.max(top,b.max.y);
+ }
+ if(!Number.isFinite(top)||!Number.isFinite(bounds.min.y))throw new Error('Invalid classroom fixture support');
+ o.position.y+=top-bounds.min.y;
+}
+function buildFixtures(scene,aisle,refuge,accent,metal){
+ const platforms=[];
+ for(let x of [-M.fixtureX,M.fixtureX]){platforms.push(box(scene,.79,.035,1.0,x,.04,M.animalZ,accent));for(let z of [-2.1,-1.1])box(scene,.8,.016,.04,x,.06,z,metal);}
+ const fixtureL=model({model:'crate'});fixtureL.scale.setScalar(.45);fixtureL.position.set(-M.fixtureX,.07,M.animalZ);scene.add(fixtureL);seatFixture(fixtureL,[platforms[0]]);
+ const fixtureR=model({model:'bucket'});fixtureR.scale.setScalar(.55);fixtureR.position.set(M.fixtureX,.07,M.animalZ);scene.add(fixtureR);seatFixture(fixtureR,[platforms[1]]);
+ const obstacle=model({model:'barrier'});obstacle.scale.setScalar(.6);obstacle.position.set(.9,.02,M.animalZ);obstacle.rotation.y=Math.PI/2;scene.add(obstacle);seatFixture(obstacle,[aisle,refuge]);
+ return {fixtureL,fixtureR,obstacle};
+}
 // Exact dimensions/materials preserved: three static fence batches, no per-instance mutation.
 function fenceBatch(w,h,d,positions,m){
  const mesh=new THREE.InstancedMesh(new THREE.BoxGeometry(w,h,d),m,positions.length),matrix=new THREE.Matrix4();
@@ -33,7 +54,7 @@ function build(){
  scene.add(new THREE.HemisphereLight(0xecfff5,0x596451,2.1));const sun=new THREE.DirectionalLight(0xffe4b9,2.3);sun.position.set(-5,8,4);scene.add(sun);const fill=new THREE.DirectionalLight(0xbad3f3,.9);fill.position.set(5,4,-5);scene.add(fill);
  const grass=mat(0x738961),earth=mat(0xa29475),wood=mat(0x77664c),metal=mat(0x3a5350,.48,.32),stone=mat(0x9aaca6),accent=mat(0xc5d2a9);
  box(scene,9.5,.18,6.3,0,-.09,-.1,earth);box(scene,9.2,.025,4.1,0,.013,-1.24,grass);box(scene,9.2,.032,1.7,0,.016,1.91,stone);
- box(scene,6.2,.025,1.12,0,M.groundY-.0135,M.animalZ,earth);
+ const aisle=box(scene,6.2,.025,1.12,0,M.groundY-.0135,M.animalZ,earth);
  for(let x of [-M.sideWall,M.sideWall])box(scene,.15,.44,4.1,x,.22,-1.24,wood);
  box(scene,9.2,.44,.15,0,.22,-3.28,wood);
  // Continuous viewing barrier, no opening or user-controlled gate.
@@ -45,11 +66,8 @@ function build(){
  // Refuge canopy stands behind the aisle so its posts are outside travel envelope.
  for(let x of [-1.05,1.05])box(scene,.12,1.72,.12,x,.86,-3.02,wood);
  box(scene,2.55,.14,1.05,0,1.77,-2.85,wood);box(scene,2.3,.09,.94,0,1.86,-2.85,accent);
- box(scene,1.95,.018,1.18,0,M.groundY-.009,M.animalZ,mat(0x5a7353));
- for(let x of [-M.fixtureX,M.fixtureX]){box(scene,.79,.035,1.0,x,.04,M.animalZ,accent);for(let z of [-2.1,-1.1])box(scene,.8,.016,.04,x,.06,z,metal);}
- fixtureL=model({model:'crate'});fixtureL.scale.setScalar(.45);fixtureL.position.set(-M.fixtureX,.07,M.animalZ);scene.add(fixtureL);
- fixtureR=model({model:'bucket'});fixtureR.scale.setScalar(.55);fixtureR.position.set(M.fixtureX,.07,M.animalZ);scene.add(fixtureR);
- obstacle=model({model:'barrier'});obstacle.scale.setScalar(.6);obstacle.position.set(.9,.02,M.animalZ);obstacle.rotation.y=Math.PI/2;scene.add(obstacle);
+ const refuge=box(scene,1.95,.018,1.18,0,M.groundY-.009,M.animalZ,mat(0x5a7353));
+ ({fixtureL,fixtureR,obstacle}=buildFixtures(scene,aisle,refuge,accent,metal));
  indicator=mat(0x78b579);box(scene,.2,.3,.2,4.2,.15,1.8,metal);box(scene,.23,.14,.23,4.2,.36,1.8,indicator);
  // Reuse original Blueback animal torso/head/ears and leg material. Replace
  // the four straight rigid rods with original two-segment visual articulation.

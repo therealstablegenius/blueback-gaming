@@ -1,0 +1,471 @@
+{
+  "profiles": [
+    {
+      "profile": "desktop",
+      "browser": "158.0.8127.0",
+      "viewport": {
+        "width": 1280,
+        "height": 800
+      },
+      "dpr": 1,
+      "samples": 60,
+      "percentiles": [
+        "p50",
+        "p95",
+        "p99"
+      ],
+      "results": {
+        "baseline": {
+          "geometry": {
+            "props": [
+              {
+                "gap": 0.012499998584389695,
+                "lowest": 0.0699999986588955,
+                "horizontal": [
+                  -4.085749995708466,
+                  -3.5142500042915343,
+                  -1.903750005364418,
+                  -1.296249994635582
+                ],
+                "meshes": 7,
+                "triangles": 84,
+                "visible": true
+              },
+              {
+                "gap": 0.03724999992549422,
+                "lowest": 0.09475000000000003,
+                "horizontal": [
+                  3.45625,
+                  4.14375,
+                  -1.94375,
+                  -1.25625
+                ],
+                "meshes": 3,
+                "triangles": 752,
+                "visible": true
+              },
+              {
+                "gap": -0.031000003188848477,
+                "lowest": 0.02299999642372133,
+                "horizontal": [
+                  0.7529999971389769,
+                  1.0470000028610231,
+                  -2.2,
+                  -1
+                ],
+                "meshes": 4,
+                "triangles": 48,
+                "visible": true
+              }
+            ],
+            "barrierAisleGap": -0.030000003762543186,
+            "meshes": 57,
+            "triangles": 5596,
+            "modelTime": 0
+          },
+          "renderer": {
+            "name": "ANGLE (Google, Vulkan 1.3.0 (SwiftShader Device (Subzero) (0x0000C0DE)), SwiftShader driver)",
+            "width": 760,
+            "height": 480
+          },
+          "idleRafMs": [
+            16.7,
+            16.8,
+            33.3
+          ],
+          "activeRafMs": [
+            16.7,
+            150,
+            433.3
+          ],
+          "record": {
+            "trainingOnly": true,
+            "model": "fictional miniature habitat v2",
+            "profile": "left",
+            "choice": "left fixture",
+            "modelSeconds": 6,
+            "positionM": -2.3,
+            "travelM": 2.3,
+            "velocityMps": 0,
+            "minimumGeometricClearanceM": 0.16999999999999993,
+            "instantaneousClearanceM": 0.16999999999999993,
+            "phase": "complete",
+            "fixtures": {
+              "left": true,
+              "right": true
+            },
+            "obstacle": false,
+            "fault": null,
+            "observed": true
+          },
+          "refugeRecord": {
+            "trainingOnly": true,
+            "model": "fictional miniature habitat v2",
+            "profile": "rest",
+            "choice": "refuge",
+            "modelSeconds": 6,
+            "positionM": 0,
+            "travelM": 0,
+            "velocityMps": 0,
+            "minimumGeometricClearanceM": 1.3700000000000003,
+            "instantaneousClearanceM": 1.3700000000000003,
+            "phase": "complete",
+            "fixtures": {
+              "left": true,
+              "right": true
+            },
+            "obstacle": false,
+            "fault": null,
+            "observed": true
+          },
+          "contextLossBlocked": true,
+          "simulatedBlur": true,
+          "errors": [],
+          "remote": []
+        },
+        "candidate": {
+          "geometry": {
+            "props": [
+              {
+                "gap": 6.938893903907228e-18,
+                "lowest": 0.057500000074505814,
+                "horizontal": [
+                  -4.085749995708466,
+                  -3.5142500042915343,
+                  -1.903750005364418,
+                  -1.296249994635582
+                ],
+                "meshes": 7,
+                "triangles": 84,
+                "visible": true
+              },
+              {
+                "gap": -4.85722573273506e-17,
+                "lowest": 0.05750000007450576,
+                "horizontal": [
+                  3.45625,
+                  4.14375,
+                  -1.94375,
+                  -1.25625
+                ],
+                "meshes": 3,
+                "triangles": 752,
+                "visible": true
+              },
+              {
+                "gap": 1.3877787807814457e-17,
+                "lowest": 0.05399999961256982,
+                "horizontal": [
+                  0.7529999971389769,
+                  1.0470000028610231,
+                  -2.2,
+                  -1
+                ],
+                "meshes": 4,
+                "triangles": 48,
+                "visible": true
+              }
+            ],
+            "barrierAisleGap": 0.000999999426305305,
+            "meshes": 57,
+            "triangles": 5596,
+            "modelTime": 0
+          },
+          "renderer": {
+            "name": "ANGLE (Google, Vulkan 1.3.0 (SwiftShader Device (Subzero) (0x0000C0DE)), SwiftShader driver)",
+            "width": 760,
+            "height": 480
+          },
+          "idleRafMs": [
+            16.7,
+            16.7,
+            16.8
+          ],
+          "activeRafMs": [
+            33.2,
+            200,
+            400
+          ],
+          "record": {
+            "trainingOnly": true,
+            "model": "fictional miniature habitat v2",
+            "profile": "left",
+            "choice": "left fixture",
+            "modelSeconds": 6,
+            "positionM": -2.3,
+            "travelM": 2.3,
+            "velocityMps": 0,
+            "minimumGeometricClearanceM": 0.16999999999999993,
+            "instantaneousClearanceM": 0.16999999999999993,
+            "phase": "complete",
+            "fixtures": {
+              "left": true,
+              "right": true
+            },
+            "obstacle": false,
+            "fault": null,
+            "observed": true
+          },
+          "refugeRecord": {
+            "trainingOnly": true,
+            "model": "fictional miniature habitat v2",
+            "profile": "rest",
+            "choice": "refuge",
+            "modelSeconds": 6,
+            "positionM": 0,
+            "travelM": 0,
+            "velocityMps": 0,
+            "minimumGeometricClearanceM": 1.3700000000000003,
+            "instantaneousClearanceM": 1.3700000000000003,
+            "phase": "complete",
+            "fixtures": {
+              "left": true,
+              "right": true
+            },
+            "obstacle": false,
+            "fault": null,
+            "observed": true
+          },
+          "contextLossBlocked": true,
+          "simulatedBlur": true,
+          "errors": [],
+          "remote": []
+        }
+      }
+    },
+    {
+      "profile": "mobile-reduced-motion",
+      "browser": "158.0.8127.0",
+      "viewport": {
+        "width": 390,
+        "height": 844
+      },
+      "dpr": 1,
+      "samples": 60,
+      "percentiles": [
+        "p50",
+        "p95",
+        "p99"
+      ],
+      "results": {
+        "baseline": {
+          "geometry": {
+            "props": [
+              {
+                "gap": 0.012499998584389695,
+                "lowest": 0.0699999986588955,
+                "horizontal": [
+                  -4.085749995708466,
+                  -3.5142500042915343,
+                  -1.903750005364418,
+                  -1.296249994635582
+                ],
+                "meshes": 7,
+                "triangles": 84,
+                "visible": true
+              },
+              {
+                "gap": 0.03724999992549422,
+                "lowest": 0.09475000000000003,
+                "horizontal": [
+                  3.45625,
+                  4.14375,
+                  -1.94375,
+                  -1.25625
+                ],
+                "meshes": 3,
+                "triangles": 752,
+                "visible": true
+              },
+              {
+                "gap": -0.031000003188848477,
+                "lowest": 0.02299999642372133,
+                "horizontal": [
+                  0.7529999971389769,
+                  1.0470000028610231,
+                  -2.2,
+                  -1
+                ],
+                "meshes": 4,
+                "triangles": 48,
+                "visible": true
+              }
+            ],
+            "barrierAisleGap": -0.030000003762543186,
+            "meshes": 57,
+            "triangles": 5596,
+            "modelTime": 0
+          },
+          "renderer": {
+            "name": "ANGLE (Google, Vulkan 1.3.0 (SwiftShader Device (Subzero) (0x0000C0DE)), SwiftShader driver)",
+            "width": 364,
+            "height": 315
+          },
+          "idleRafMs": [
+            16.7,
+            16.7,
+            33.3
+          ],
+          "activeRafMs": [
+            16.7,
+            16.8,
+            16.8
+          ],
+          "record": {
+            "trainingOnly": true,
+            "model": "fictional miniature habitat v2",
+            "profile": "right",
+            "choice": "right fixture",
+            "modelSeconds": 6,
+            "positionM": 2.3,
+            "travelM": 2.3,
+            "velocityMps": 0,
+            "minimumGeometricClearanceM": 0.16999999999999993,
+            "instantaneousClearanceM": 0.16999999999999993,
+            "phase": "complete",
+            "fixtures": {
+              "left": true,
+              "right": true
+            },
+            "obstacle": false,
+            "fault": null,
+            "observed": true
+          },
+          "refugeRecord": {
+            "trainingOnly": true,
+            "model": "fictional miniature habitat v2",
+            "profile": "rest",
+            "choice": "refuge",
+            "modelSeconds": 6,
+            "positionM": 0,
+            "travelM": 0,
+            "velocityMps": 0,
+            "minimumGeometricClearanceM": 1.3700000000000003,
+            "instantaneousClearanceM": 1.3700000000000003,
+            "phase": "complete",
+            "fixtures": {
+              "left": true,
+              "right": true
+            },
+            "obstacle": false,
+            "fault": null,
+            "observed": true
+          },
+          "contextLossBlocked": true,
+          "simulatedBlur": true,
+          "errors": [],
+          "remote": []
+        },
+        "candidate": {
+          "geometry": {
+            "props": [
+              {
+                "gap": 6.938893903907228e-18,
+                "lowest": 0.057500000074505814,
+                "horizontal": [
+                  -4.085749995708466,
+                  -3.5142500042915343,
+                  -1.903750005364418,
+                  -1.296249994635582
+                ],
+                "meshes": 7,
+                "triangles": 84,
+                "visible": true
+              },
+              {
+                "gap": -4.85722573273506e-17,
+                "lowest": 0.05750000007450576,
+                "horizontal": [
+                  3.45625,
+                  4.14375,
+                  -1.94375,
+                  -1.25625
+                ],
+                "meshes": 3,
+                "triangles": 752,
+                "visible": true
+              },
+              {
+                "gap": 1.3877787807814457e-17,
+                "lowest": 0.05399999961256982,
+                "horizontal": [
+                  0.7529999971389769,
+                  1.0470000028610231,
+                  -2.2,
+                  -1
+                ],
+                "meshes": 4,
+                "triangles": 48,
+                "visible": true
+              }
+            ],
+            "barrierAisleGap": 0.000999999426305305,
+            "meshes": 57,
+            "triangles": 5596,
+            "modelTime": 0
+          },
+          "renderer": {
+            "name": "ANGLE (Google, Vulkan 1.3.0 (SwiftShader Device (Subzero) (0x0000C0DE)), SwiftShader driver)",
+            "width": 364,
+            "height": 315
+          },
+          "idleRafMs": [
+            16.7,
+            16.7,
+            16.8
+          ],
+          "activeRafMs": [
+            16.7,
+            16.7,
+            16.8
+          ],
+          "record": {
+            "trainingOnly": true,
+            "model": "fictional miniature habitat v2",
+            "profile": "right",
+            "choice": "right fixture",
+            "modelSeconds": 6,
+            "positionM": 2.3,
+            "travelM": 2.3,
+            "velocityMps": 0,
+            "minimumGeometricClearanceM": 0.16999999999999993,
+            "instantaneousClearanceM": 0.16999999999999993,
+            "phase": "complete",
+            "fixtures": {
+              "left": true,
+              "right": true
+            },
+            "obstacle": false,
+            "fault": null,
+            "observed": true
+          },
+          "refugeRecord": {
+            "trainingOnly": true,
+            "model": "fictional miniature habitat v2",
+            "profile": "rest",
+            "choice": "refuge",
+            "modelSeconds": 6,
+            "positionM": 0,
+            "travelM": 0,
+            "velocityMps": 0,
+            "minimumGeometricClearanceM": 1.3700000000000003,
+            "instantaneousClearanceM": 1.3700000000000003,
+            "phase": "complete",
+            "fixtures": {
+              "left": true,
+              "right": true
+            },
+            "obstacle": false,
+            "fault": null,
+            "observed": true
+          },
+          "contextLossBlocked": true,
+          "simulatedBlur": true,
+          "errors": [],
+          "remote": []
+        }
+      }
+    }
+  ],
+  "noWebglBlocked": true
+}
