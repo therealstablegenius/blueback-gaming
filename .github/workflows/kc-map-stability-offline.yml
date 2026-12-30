@@ -1,0 +1,40 @@
+name: KC map stability offline browser evidence
+on:
+  pull_request:
+    branches: [main]
+    paths:
+      - 'deploy/check-kc-map-stability.mjs'
+      - '.github/workflows/kc-map-stability-offline.yml'
+permissions:
+  contents: read
+jobs:
+  map-fixture:
+    if: github.head_ref == 'reserve/kc-map-stability-browser-20261229-0849'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 18
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: ${{ github.event.pull_request.head.sha }}
+          persist-credentials: false
+          fetch-depth: 2
+      - name: Confirm exact validated source and test-only scope
+        run: |
+          test "$(git rev-parse HEAD^)" = ae35d3e95b35d56969e3403bc2101511ec133dbc
+          git diff --name-only HEAD^ HEAD | sort
+          test "$(git diff --name-only HEAD^ HEAD | wc -l)" -eq 3
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '24'
+      - run: npm install --no-audit --no-fund
+      - run: npm ci && npx playwright install --with-deps chromium
+        working-directory: engine/axiom
+      - run: npm run build:casino
+      - run: node --check deploy/check-kc-map-stability.mjs
+      - run: node deploy/check-kc-map-stability.mjs
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: kc-map-stability-evidence
+          path: kc-map-stability-evidence/
+          if-no-files-found: warn
