@@ -1,0 +1,100 @@
+{
+  "parent": "e4711d55aeebbe38179158dbc0e97d7887f4012d",
+  "node": "v24.24.0",
+  "three": "0.170.0",
+  "parentTests": 21,
+  "candidateTests": 23,
+  "candidateCoreUnchanged": true,
+  "independentlyReproduced": true,
+  "fixtureMetrics": [
+    {
+      "key": "fixtureL",
+      "beforeGap": 0.012499998584389695,
+      "afterGap": 6.938893903907228e-18,
+      "meshCount": 7,
+      "triangles": 84,
+      "horizontal": [
+        -4.085749995708466,
+        -3.5142500042915343,
+        -1.903750005364418,
+        -1.296249994635582
+      ],
+      "originBefore": [
+        -3.8,
+        0.07,
+        -1.6
+      ],
+      "originAfter": [
+        -3.8,
+        0.05750000141561031,
+        -1.6
+      ]
+    },
+    {
+      "key": "fixtureR",
+      "beforeGap": 0.03724999992549422,
+      "afterGap": -4.85722573273506e-17,
+      "meshCount": 3,
+      "triangles": 752,
+      "horizontal": [
+        3.45625,
+        4.14375,
+        -1.94375,
+        -1.25625
+      ],
+      "originBefore": [
+        3.8,
+        0.07,
+        -1.6
+      ],
+      "originAfter": [
+        3.8,
+        0.032750000074505785,
+        -1.6
+      ]
+    },
+    {
+      "key": "obstacle",
+      "beforeGap": -0.031000003188848477,
+      "afterGap": 1.3877787807814457e-17,
+      "meshCount": 4,
+      "triangles": 48,
+      "horizontal": [
+        0.7529999971389769,
+        1.0470000028610231,
+        -2.2,
+        -1
+      ],
+      "originBefore": [
+        0.9,
+        0.02,
+        -1.6
+      ],
+      "originAfter": [
+        0.9,
+        0.05100000318884848,
+        -1.6
+      ]
+    }
+  ],
+  "barrierAisleGapBefore": -0.030000003762543186,
+  "barrierAisleGapAfter": 0.000999999426305305,
+  "parentSourceHashes": {
+    "axiom0-casino/floor/cdl-rig-view.js": "99a37c6e3f8945096e9f9ebe5f3479d46ad3075b",
+    "axiom0-casino/floor/cdl-training-core.js": "fd1964eb1b9b18fc8a762ce619b9b006dea29ffd",
+    "axiom0-casino/floor/i70-bike.js": "b6a32046591ab5168ff3f509421875ac6ea974fa",
+    "axiom0-casino/floor/i70-car.js": "b74a8ee7c1451fe4ce5c48f9906b49171db9fff1",
+    "axiom0-casino/floor/i70-fleet.js": "085372ec0f841055499e7d022f4af438afc6b60a",
+    "axiom0-casino/floor/i70-light.js": "106176cbae4e43fd6f0f5ef58e958403e82189d6",
+    "axiom0-casino/floor/i70-vehicle.js": "10b978d0328bde035ce31d9b6c713b7b755920d0",
+    "axiom0-casino/floor/motor-pool.js": "1ccf52151d3c2ad0f9b59886e985e42b3989e116",
+    "axiom0-casino/floor/practice3d-models.js": "2ada4b5fd540d12ae01ef2dfb5de2cf9986a468d",
+    "axiom0-casino/floor/simkit-dynamics.js": "c8ca8a4f630a8b06baad0020a5e86584bc74b573",
+    "school-simulators/zoo/zoo-core.js": "709493bf48982549e2e235d0468f7ebe322d339d",
+    "school-simulators/zoo/zoo-room.css": "5a335fa74a3e8420e758e0f55e028aaef950b35b",
+    "school-simulators/zoo/zoo-room.html": "a665aea065f59024caaf5fa72d04b5d3e97d4aab",
+    "school-simulators/zoo/zoo-room.js": "f028e0cf455ffcfa4aaf4e67ffc771d49cdc236b"
+  },
+  "candidateRoomHash": "2bed67e7dc3aace93cbbdb25bedd07fe777e1026",
+  "scope": "Native precise AABB transformed authored mesh vertices, model metres. No dynamics solver or real-world validation. Browser geometry same within IEEE float tolerance."
+}
