@@ -155,5 +155,13 @@
 ["no-g3143244","Oslo","Norway",59.91273,10.74609],
 ["tm-g162183","Ashgabat","Turkmenistan",37.95,58.38333],
 ["be-g2800866","Brussels","Belgium",50.85045,4.34878],
-["gt-g3598132","Guatemala City","Guatemala",14.64072,-90.51327]
+["gt-g3598132","Guatemala City","Guatemala",14.64072,-90.51327],
+["ni-g3617763","Managua","Nicaragua",12.13282,-86.2504],
+["il-g281184","Jerusalem","Israel",31.76904,35.21633],
+["kg-g1528675","Bishkek","Kyrgyzstan",42.87,74.59],
+["nl-g2747891","Rotterdam","Netherlands",51.9225,4.47917],
+["hn-g3600949","Tegucigalpa","Honduras",14.0818,-87.20681],
+["ga-g2399697","Libreville","Gabon",0.39241,9.45356],
+["mn-g2028462","Ulan Bator","Mongolia",47.90771,106.88324],
+["la-g1651944","Vientiane","Laos",17.96667,102.6]
 ]

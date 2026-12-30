@@ -1,6 +1,6 @@
 # Real streets, everywhere
 
-153 of 157 places mapped. The map worker (`.github/workflows/map-worker.yml`) adds more every night, then keeps them up to date. When its list runs out it adds the biggest city of whichever country has the fewest places, from [GeoNames](https://www.geonames.org/) (CC BY 4.0). To add a place yourself, add a line to `places.json`.
+161 of 165 places mapped. The map worker (`.github/workflows/map-worker.yml`) adds more every night, then keeps them up to date. When its list runs out it adds the biggest city of whichever country has the fewest places, from [GeoNames](https://www.geonames.org/) (CC BY 4.0). To add a place yourself, add a line to `places.json`.
 
 Street data © OpenStreetMap contributors, available under the [Open Database License](https://www.openstreetmap.org/copyright). The files in `streets/` are a selection of it and are under the same license. Any game that uses one must show that credit where players can see it.
 
@@ -46,16 +46,19 @@ Street data © OpenStreetMap contributors, available under the [Open Database Li
 | Temple Bar (`eu-dublin`) | Dublin, Ireland | 348 | 2026-12-23 |
 | East St. Louis (`stl-east-st-louis`) | East St. Louis, Illinois, USA | 57 | 2026-12-23 |
 | Old Town (`eu-edinburgh`) | Edinburgh, United Kingdom | 235 | 2026-12-23 |
+| Libreville (`ga-g2399697`) | Gabon | 127 | 2026-12-30 |
 | Tbilisi (`ge-g611717`) | Georgia | 156 | 2026-12-28 |
 | Guatemala City (`gt-g3598132`) | Guatemala | 65 | 2026-12-29 |
 | Conakry (`gn-g2422465`) | Guinea | 56 | 2026-12-26 |
 | Old Quarter (`as-hanoi`) | Hanoi, Vietnam | 185 | 2026-12-23 |
 | Central Harare (`af-harare`) | Harare, Zimbabwe | 49 | 2026-12-23 |
 | Old Havana (`na-havana`) | Havana, Cuba | 120 | 2026-12-23 |
+| Tegucigalpa (`hn-g3600949`) | Honduras | 112 | 2026-12-30 |
 | Central (`as-hong-kong`) | Hong Kong | 147 | 2026-12-23 |
 | Chinatown (`oc-honolulu`) | Honolulu, Hawaii, USA | 81 | 2026-12-23 |
 | Tehran (`ir-g112931`) | Iran | 324 | 2026-12-23 |
 | Baghdad (`iq-g98182`) | Iraq | 65 | 2026-12-23 |
+| Jerusalem (`il-g281184`) | Israel | 220 | 2026-12-30 |
 | Kota Tua (`as-jakarta`) | Jakarta, Indonesia | 170 | 2026-12-23 |
 | Central Johannesburg (`af-johannesburg`) | Johannesburg, South Africa | 87 | 2026-12-23 |
 | Amman (`jo-g250441`) | Jordan | 104 | 2026-12-28 |
@@ -70,7 +73,9 @@ Street data © OpenStreetMap contributors, available under the [Open Database Li
 | Gombe (`af-kinshasa`) | Kinshasa, DR Congo | 58 | 2026-12-23 |
 | Central Kolkata (`as-kolkata`) | Kolkata, India | 87 | 2026-12-23 |
 | Gion (`as-kyoto`) | Kyoto, Japan | 93 | 2026-12-23 |
+| Bishkek (`kg-g1528675`) | Kyrgyzstan | 42 | 2026-12-30 |
 | Lagos Island (`af-lagos`) | Lagos, Nigeria | 98 | 2026-12-23 |
+| Vientiane (`la-g1651944`) | Laos | 74 | 2026-12-30 |
 | Beirut (`lb-g276781`) | Lebanon | 331 | 2026-12-26 |
 | Monrovia (`lr-g2274895`) | Liberia | 19 | 2026-12-27 |
 | Tripoli (`ly-g2210247`) | Libya | 205 | 2026-12-28 |
@@ -88,6 +93,7 @@ Street data © OpenStreetMap contributors, available under the [Open Database Li
 | Central Melbourne (`oc-melbourne`) | Melbourne, Australia | 152 | 2026-12-23 |
 | Beale Street (`na-memphis`) | Memphis, Tennessee, USA | 67 | 2026-12-23 |
 | Centro Historico (`na-mexico-city`) | Mexico City, Mexico | 159 | 2026-12-23 |
+| Ulan Bator (`mn-g2028462`) | Mongolia | 19 | 2026-12-30 |
 | Ciudad Vieja (`sa-montevideo`) | Montevideo, Uruguay | 69 | 2026-12-23 |
 | Old Montreal (`na-montreal`) | Montreal, Canada | 125 | 2026-12-23 |
 | Maputo (`mz-g1040652`) | Mozambique | 142 | 2026-12-28 |
@@ -96,8 +102,10 @@ Street data © OpenStreetMap contributors, available under the [Open Database Li
 | Central Nairobi (`af-nairobi`) | Nairobi, Kenya | 108 | 2026-12-23 |
 | Spanish Quarter (`eu-naples`) | Naples, Italy | 280 | 2026-12-23 |
 | Kathmandu (`np-g1283240`) | Nepal | 132 | 2026-12-27 |
+| Rotterdam (`nl-g2747891`) | Netherlands | 292 | 2026-12-30 |
 | French Quarter (`na-new-orleans`) | New Orleans, Louisiana, USA | 75 | 2026-12-23 |
 | Harlem (`na-harlem`) | New York City, New York, USA | 69 | 2026-12-23 |
+| Managua (`ni-g3617763`) | Nicaragua | 80 | 2026-12-30 |
 | Niamey (`ne-g2440485`) | Niger | 143 | 2026-12-28 |
 | Pyongyang (`kp-g1871859`) | North Korea | 13 | 2026-12-24 |
 | Oslo (`no-g3143244`) | Norway | 178 | 2026-12-29 |
