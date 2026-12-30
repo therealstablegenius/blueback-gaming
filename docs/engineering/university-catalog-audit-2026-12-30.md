@@ -15,7 +15,7 @@ This is a school-only documentation correction on commit `c03f56fcc8f6fb823c4413
 ## Release status
 
 - Branch: `school/catalog-audit-20261230-1558`
-- Commit: `ffcca05b555c91887cdb240c500ba1f140dc0b16`
+- Source baseline: `c03f56fcc8f6fb823c441367560754b3be5655e6` (branch tip is the audit result)
 - Published: no
 - Main merge: held
 - Reason: standing release freeze; independent school/gallery gates are not all green, and shared main workflows previously failed. This branch is documentation-only and does not qualify for a production release by itself.
