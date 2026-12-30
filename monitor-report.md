@@ -1,6 +1,6 @@
 ## 🟢 bluebackgaming.com — all checks passed
 
-2026-12-30T03:15Z · Independent verification (Incident #83 continued response)
+2026-12-30T07:09Z · Independent verification (Incident #83 continued response)
 
 ### Status
 All systems operational. Independent live checks confirm:
@@ -39,4 +39,4 @@ Recent zero-GC deterministic aerospace kernel advances (v6.9 full aero lift/mome
 Production Worker / Durable Object exception logs from the original Dec 23 window would complete the forensic post-mortem. Not required for ongoing recovery.
 
 ---
-**This run (2026-12-30 ~21:15 CST / ~03:15Z):** Independent live re-verification of /health (200), /game-rules (200), lobby, Truth Ave and KC-3D confirmed. Source inspection of src/index.ts shows mitigations intact (early returns, outer try/catch, clean 503). Recent aerospace v6.9 and KC feature folds reviewed as compatible. No new code changes applied. Status remains all-clear for Incident #83.
+**This run (2026-12-30 ~07:09Z / ~01:09 CST):** Independent live re-verification of /health (200), /game-rules (200), lobby (200), Truth Ave, KC-3D, and WS hubs (426) confirmed. Source inspection of src/index.ts and src/outage.ts shows mitigations intact (early returns independent of DO, outer try/catch, clean 503 + Retry-After). Recent aerospace v6.9 and KC feature folds reviewed as compatible. No new code changes applied. Status remains all-clear for Incident #83.
