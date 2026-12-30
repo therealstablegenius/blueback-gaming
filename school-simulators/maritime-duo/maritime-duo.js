@@ -33,8 +33,12 @@ function vessel(id){
   const colors=[mat(0xa94e37),mat(0x2f7380),mat(0xc3a66c),mat(0x344b65)];
   for(let j=0;j<3;j++)for(let i=0;i<2;i++){const x=(i-.5)*b*.42,z=-l*.20+j*l*.14;box(g,b*.37,.47,l*.125,x,.8,z,colors[(j+i)%4]);for(let k=0;k<4;k++)box(g,.025,.43,l*.128,x-b*.15+k*b*.10,.8,z,steel);}
  }else{
-  for(let j=0;j<3;j++){const w=b*(.80-j*.10),d=l*(.65-j*.11),y=.80+j*.40;box(g,w,.36,d,0,y,l*.04,white);for(const sign of [-1,1]){box(g,.028,.15,d*.87,sign*w*.501,y+.04,l*.04,glass);for(let k=0;k<10;k++)box(g,.038,.16,.035,sign*w*.505,y+.04,l*.04-d*.39+k*d*.086,white);}}
-  box(g,b*.56,.24,l*.12,0,2.09,-l*.12,glass);box(g,b*.42,.44,l*.13,0,2.1,l*.12,dark);
+  // Seat each original tier on its support; keep the side details at their tier-relative offsets.
+  const tierHeight=.36;
+  let supportY=deck.position.y;
+  for(let j=0;j<3;j++){const w=b*(.80-j*.10),d=l*(.65-j*.11),y=supportY+tierHeight/2;box(g,w,tierHeight,d,0,y,l*.04,white);for(const sign of [-1,1]){box(g,.028,.15,d*.87,sign*w*.501,y+.04,l*.04,glass);for(let k=0;k<10;k++)box(g,.038,.16,.035,sign*w*.505,y+.04,l*.04-d*.39+k*d*.086,white);}supportY+=tierHeight;}
+  const glassHeight=.24,stackHeight=.44;
+  box(g,b*.56,glassHeight,l*.12,0,supportY+glassHeight/2,-l*.12,glass);box(g,b*.42,stackHeight,l*.13,0,supportY+stackHeight/2,l*.12,dark);
  }
  const stripe=mat(id==='cargo'?0xe5b559:0x5fbfbb);
  for(const x of [-1,1])box(g,.025,.10,l*.42,x*(b*.50-.015),.35,l*.03,stripe);

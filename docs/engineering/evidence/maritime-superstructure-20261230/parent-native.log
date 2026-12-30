@@ -1,0 +1,95 @@
+School-only preview: 63 files, no restricted track assets.
+School laboratory release: 23 specialist rooms and five bonus configurations; no restricted assets or game deployment.
+✔ 50 complete introductory mission records and unique stable IDs (2.894112ms)
+✔ every mission has finite 3D geometry, multiple labeled structures and usable dimensions (23.687593ms)
+✔ hypothalamus is schematically superior to pituitary and both superior to thyroid (0.358881ms)
+✔ Physical workflow aircraft (7.176545ms)
+✔ Physical workflow yard (0.482798ms)
+✔ Physical workflow cdl (1.883529ms)
+✔ Physical workflow atc (0.584401ms)
+✔ Physical workflow dump (0.451941ms)
+✔ Physical workflow law (0.144408ms)
+✔ Physical workflow swim (0.109165ms)
+✔ Physical workflow broker (0.082385ms)
+✔ Physical workflow barber (0.303668ms)
+✔ Physical workflow blockchain (0.241284ms)
+✔ Physical workflow aircraft-engine (0.291229ms)
+✔ Physical workflow helicopter (0.066511ms)
+✔ Physical workflow airplane-preflight (0.04683ms)
+✔ Physical workflow tugboat (0.09331ms)
+✔ Physical workflow maritime-duo (0.05337ms)
+✔ Physical workflow forklift (1.368438ms)
+✔ Physical workflow wind-turbine (0.088112ms)
+✔ Physical workflow blacksmith (0.29214ms)
+✔ Physical workflow construction (0.116395ms)
+✔ Physical workflow zoo (0.183857ms)
+✔ Physical workflow corrections (0.153512ms)
+✔ Physical workflow metacognition (0.069475ms)
+✔ Physical workflow metacognition_ops (0.04648ms)
+✔ Physical workflow anatomy (0.064778ms)
+✔ Physical workflow ekg (0.041422ms)
+✔ Physical workflow surgery (0.121033ms)
+✔ Physical workflow osats (0.187433ms)
+✔ Physical workflow city (0.071608ms)
+✔ Physical workflow diesel (0.04684ms)
+✔ Physical workflow riverboat (0.046219ms)
+✔ Physical workflow skyrun (0.044417ms)
+✔ Physical workflow courtroom (0.056835ms)
+✔ single real articulated movement and braking (2.422636ms)
+✔ doubles real articulated movement and braking (4.588565ms)
+✔ triples real articulated movement and braking (5.380128ms)
+✔ helicopter lifts, turns, translates and lands (2.188148ms)
+✔ fixed wing responds to pitch and bank (0.607355ms)
+✔ blocked obstacle contact and incorrect physical placements do not award credit (0.157377ms)
+{"testedSupportPosePairs":505,"detached":505,"maxAbsVerticalResidual":0.1899999955296514}
+{"supportFootprintCoverage":[1,1,1,0.9583333202849621,1],"deckCornerRays":4}
+✖ actual original cruise mesh vertical supports contact over translated and rotated poses (63.798848ms)
+✔ support footprints remain original, including the intentionally overhanging glass (9.916985ms)
+✔ all 66 original window bands and mullions remain at their profile-local offset and sizes (3.604752ms)
+✔ the unchanged model hull/outline and cargo remain original and deterministic run is finite (64.940178ms)
+refinement distance delta 0.000015951768028266144
+✔ both actual control routes are reachable, independent and repeatable (105.598788ms)
+✔ cargo and cruise inertial profiles differ; no moving bridge switch (2.99933ms)
+✔ quay, buoy and second hull use full oriented footprint (0.833436ms)
+✔ rejected move preserves position at swept buoy and recovers by reverse (2.57414ms)
+✔ turn contact at quay is rejected and heading remains finite (5.167227ms)
+✔ no berth credit while moving, misaligned or in wrong berth (0.879285ms)
+✔ invalid inputs and oversized steps cannot poison state (0.706735ms)
+✔ 60 to 120 Hz straight speed/distance refinement and bounded numerical state (10.208364ms)
+✔ export snapshots cannot alias live replay events or ship state (3.475092ms)
+✔ legacy links preserve the simulator and query string (6.275868ms)
+✔ canonical root and simulator asset map only to isolated assets (6.751715ms)
+✔ restricted tracks and source modules unavailable; no write API (4.783238ms)
+✔ only the school HTML gets the simulator navigation script; existing school scripts unchanged (5.021377ms)
+✔ configuration overlays only intended school routes, not game or APIs (2.372115ms)
+✔ hands-on simulations become primary paths; Q&A routes redirect to action-based simulations (4.276975ms)
+✔ Doctor Academy HTML opts out of edge transforms without affecting other rooms (1.260539ms)
+ℹ tests 61
+ℹ suites 0
+ℹ pass 60
+ℹ fail 1
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 502.645305
+
+✖ failing tests:
+
+test at school-simulators/maritime-duo-superstructure.test.mjs:19:1
+✖ actual original cruise mesh vertical supports contact over translated and rotated poses (63.798848ms)
+  AssertionError [ERR_ASSERTION]: Expected values to be strictly equal:
+  
+  505 !== 0
+  
+      at TestContext.<anonymous> (file:///workspace/scratch/ec614bf7c273/maritime0151/parent/school-simulators/maritime-duo-superstructure.test.mjs:27:9)
+      at Test.runInAsyncScope (node:internal/test_runner/test:882:14)
+      at Test.run (node:internal/test_runner/test:1432:25)
+      at Test.start (node:internal/test_runner/test:1292:17)
+      at startSubtestAfterBootstrap (node:internal/test_runner/harness:358:17) {
+    generatedMessage: true,
+    code: 'ERR_ASSERTION',
+    actual: 505,
+    expected: 0,
+    operator: 'strictEqual',
+    diff: 'simple'
+  }
