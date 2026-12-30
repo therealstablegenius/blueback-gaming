@@ -1,0 +1,910 @@
+[
+  {
+    "historical_polygon_overlaps": [],
+    "id": "northeast",
+    "inside_official_reference": true,
+    "inside_runtime_simplified": true,
+    "latitude": 39.111,
+    "longitude": -94.54,
+    "name": "Historic Northeast",
+    "near_boundary_review": false,
+    "official_line_distance_m": 227.548,
+    "point_only": true,
+    "route_access_or_spawn_verified": false,
+    "source": null
+  },
+  {
+    "historical_polygon_overlaps": [
+      {
+        "id": "35",
+        "name": "Kessler Park",
+        "source_class": "Community"
+      }
+    ],
+    "id": "cliff-drive",
+    "inside_official_reference": true,
+    "inside_runtime_simplified": true,
+    "latitude": 39.11586,
+    "longitude": -94.55235,
+    "name": "Cliff Drive / Kessler Park",
+    "near_boundary_review": false,
+    "official_line_distance_m": 167.554,
+    "point_only": true,
+    "route_access_or_spawn_verified": false,
+    "source": "https://kcparks.org/places/cliff-drive/"
+  },
+  {
+    "historical_polygon_overlaps": [],
+    "id": "kc-museum",
+    "inside_official_reference": true,
+    "inside_runtime_simplified": true,
+    "latitude": 39.1158,
+    "longitude": -94.54241,
+    "name": "Museum of Kansas City",
+    "near_boundary_review": false,
+    "official_line_distance_m": 353.553,
+    "point_only": true,
+    "route_access_or_spawn_verified": false,
+    "source": "https://museumofkansascity.org/plan-your-visit/"
+  },
+  {
+    "historical_polygon_overlaps": [],
+    "id": "pendleton",
+    "inside_official_reference": true,
+    "inside_runtime_simplified": true,
+    "latitude": 39.1082,
+    "longitude": -94.552,
+    "name": "Pendleton Heights",
+    "near_boundary_review": false,
+    "official_line_distance_m": 995.532,
+    "point_only": true,
+    "route_access_or_spawn_verified": false,
+    "source": null
+  },
+  {
+    "historical_polygon_overlaps": [],
+    "id": "prospect-plaza-park",
+    "inside_official_reference": true,
+    "inside_runtime_simplified": true,
+    "latitude": 39.100584083407,
+    "longitude": -94.551399803235,
+    "name": "Prospect Plaza Park \u00b7 approximate map stop",
+    "near_boundary_review": false,
+    "official_line_distance_m": 1324.052,
+    "point_only": true,
+    "route_access_or_spawn_verified": false,
+    "source": "https://kcparks.org/places/prospect-plaza-park/"
+  },
+  {
+    "historical_polygon_overlaps": [],
+    "id": "18th-vine",
+    "inside_official_reference": true,
+    "inside_runtime_simplified": true,
+    "latitude": 39.091232,
+    "longitude": -94.563359,
+    "name": "18th & Vine",
+    "near_boundary_review": false,
+    "official_line_distance_m": 827.876,
+    "point_only": true,
+    "route_access_or_spawn_verified": false,
+    "source": null
+  },
+  {
+    "historical_polygon_overlaps": [],
+    "id": "nlbm",
+    "inside_official_reference": true,
+    "inside_runtime_simplified": true,
+    "latitude": 39.0914,
+    "longitude": -94.5627,
+    "name": "Negro Leagues Baseball Museum",
+    "near_boundary_review": false,
+    "official_line_distance_m": 884.189,
+    "point_only": true,
+    "route_access_or_spawn_verified": false,
+    "source": "https://www.nlbm.com/visit/plan-your-visit/"
+  },
+  {
+    "historical_polygon_overlaps": [],
+    "id": "parade-park",
+    "inside_official_reference": true,
+    "inside_runtime_simplified": true,
+    "latitude": 39.092107094038,
+    "longitude": -94.563660490762,
+    "name": "Parade Park \u00b7 approximate map stop",
+    "near_boundary_review": false,
+    "official_line_distance_m": 798.401,
+    "point_only": true,
+    "route_access_or_spawn_verified": false,
+    "source": "https://kcparks.org/places/the-parade-park/"
+  },
+  {
+    "historical_polygon_overlaps": [],
+    "id": "gregg-klice",
+    "inside_official_reference": true,
+    "inside_runtime_simplified": true,
+    "latitude": 39.09204920136377,
+    "longitude": -94.56330040059264,
+    "name": "Gregg/Klice Community Center \u00b7 approximate nearby map stop",
+    "near_boundary_review": false,
+    "official_line_distance_m": 829.754,
+    "point_only": true,
+    "route_access_or_spawn_verified": false,
+    "source": "https://kcparks.org/places/greggklice-community-center/"
+  },
+  {
+    "historical_polygon_overlaps": [],
+    "id": "black-archives",
+    "inside_official_reference": true,
+    "inside_runtime_simplified": true,
+    "latitude": 39.092108323616,
+    "longitude": -94.563002396516,
+    "name": "Black Archives of Mid-America \u00b7 approximate map stop",
+    "near_boundary_review": false,
+    "official_line_distance_m": 855.285,
+    "point_only": true,
+    "route_access_or_spawn_verified": false,
+    "source": "https://blackarchives.org/plan-a-visit/"
+  },
+  {
+    "historical_polygon_overlaps": [],
+    "id": "blue-valley-park",
+    "inside_official_reference": true,
+    "inside_runtime_simplified": true,
+    "latitude": 39.08305643862,
+    "longitude": -94.51521707486,
+    "name": "Blue Valley Park \u00b7 approximate map stop",
+    "near_boundary_review": false,
+    "official_line_distance_m": 807.905,
+    "point_only": true,
+    "route_access_or_spawn_verified": false,
+    "source": "https://kcparks.org/places/blue-valley-park/"
+  },
+  {
+    "historical_polygon_overlaps": [],
+    "id": "27th-prospect",
+    "inside_official_reference": true,
+    "inside_runtime_simplified": true,
+    "latitude": 39.077094,
+    "longitude": -94.55248,
+    "name": "27th & Prospect",
+    "near_boundary_review": false,
+    "official_line_distance_m": 1786.196,
+    "point_only": true,
+    "route_access_or_spawn_verified": false,
+    "source": null
+  },
+  {
+    "historical_polygon_overlaps": [],
+    "id": "bluford-library",
+    "inside_official_reference": true,
+    "inside_runtime_simplified": true,
+    "latitude": 39.070750626888,
+    "longitude": -94.552872644295,
+    "name": "Lucile H. Bluford Library \u00b7 approximate map stop",
+    "near_boundary_review": false,
+    "official_line_distance_m": 1595.792,
+    "point_only": true,
+    "route_access_or_spawn_verified": false,
+    "source": "https://kclibrary.org/locations/bluford"
+  },
+  {
+    "historical_polygon_overlaps": [],
+    "id": "ivanhoe",
+    "inside_official_reference": true,
+    "inside_runtime_simplified": true,
+    "latitude": 39.0585,
+    "longitude": -94.559,
+    "name": "Ivanhoe",
+    "near_boundary_review": false,
+    "official_line_distance_m": 1122.252,
+    "point_only": true,
+    "route_access_or_spawn_verified": false,
+    "source": null
+  },
+  {
+    "historical_polygon_overlaps": [],
+    "id": "35th-prospect",
+    "inside_official_reference": true,
+    "inside_runtime_simplified": true,
+    "latitude": 39.06262,
+    "longitude": -94.55324,
+    "name": "35th & Prospect",
+    "near_boundary_review": false,
+    "official_line_distance_m": 1600.916,
+    "point_only": true,
+    "route_access_or_spawn_verified": false,
+    "source": null
+  },
+  {
+    "historical_polygon_overlaps": [],
+    "id": "oak-park",
+    "inside_official_reference": true,
+    "inside_runtime_simplified": true,
+    "latitude": 39.055,
+    "longitude": -94.543,
+    "name": "Oak Park",
+    "near_boundary_review": false,
+    "official_line_distance_m": 1828.681,
+    "point_only": true,
+    "route_access_or_spawn_verified": false,
+    "source": null
+  },
+  {
+    "historical_polygon_overlaps": [],
+    "id": "lykins-square",
+    "inside_official_reference": true,
+    "inside_runtime_simplified": true,
+    "latitude": 39.103860143981,
+    "longitude": -94.53395957949,
+    "name": "Lykins Square \u00b7 approximate map stop",
+    "near_boundary_review": false,
+    "official_line_distance_m": 207.909,
+    "point_only": true,
+    "route_access_or_spawn_verified": false,
+    "source": "https://kcparks.org/places/lykins-dr-johnstone-square/"
+  },
+  {
+    "historical_polygon_overlaps": [],
+    "id": "spring-valley-park",
+    "inside_official_reference": true,
+    "inside_runtime_simplified": true,
+    "latitude": 39.073696579751,
+    "longitude": -94.557849946879,
+    "name": "Spring Valley Park \u00b7 approximate map stop",
+    "near_boundary_review": false,
+    "official_line_distance_m": 1217.642,
+    "point_only": true,
+    "route_access_or_spawn_verified": false,
+    "source": "https://kcparks.org/places/spring-valley-park/"
+  },
+  {
+    "historical_polygon_overlaps": [],
+    "id": "dunbar-park",
+    "inside_official_reference": true,
+    "inside_runtime_simplified": true,
+    "latitude": 39.059886593632,
+    "longitude": -94.51942636289,
+    "name": "Dunbar Park \u00b7 approximate map stop",
+    "near_boundary_review": false,
+    "official_line_distance_m": 3401.509,
+    "point_only": true,
+    "route_access_or_spawn_verified": false,
+    "source": "https://kcparks.org/places/dunbar-park/"
+  },
+  {
+    "historical_polygon_overlaps": [],
+    "id": "starks-wilson-park",
+    "inside_official_reference": true,
+    "inside_runtime_simplified": true,
+    "latitude": 39.062792749731,
+    "longitude": -94.516546991661,
+    "name": "Yvonne Starks Wilson Park \u00b7 approximate map stop",
+    "near_boundary_review": false,
+    "official_line_distance_m": 3059.896,
+    "point_only": true,
+    "route_access_or_spawn_verified": false,
+    "source": "https://kcparks.org/places/starks-wilson-park/"
+  },
+  {
+    "historical_polygon_overlaps": [],
+    "id": "central-park",
+    "inside_official_reference": true,
+    "inside_runtime_simplified": true,
+    "latitude": 39.069495600637,
+    "longitude": -94.5434740128,
+    "name": "Central Park \u00b7 approximate map stop \u00b7 Search Central Park in Civic map for sports and playground details",
+    "near_boundary_review": false,
+    "official_line_distance_m": 2411.376,
+    "point_only": true,
+    "route_access_or_spawn_verified": false,
+    "source": "https://kcparks.org/places/central-park-2-2/"
+  },
+  {
+    "historical_polygon_overlaps": [],
+    "id": "montgall-park",
+    "inside_official_reference": true,
+    "inside_runtime_simplified": true,
+    "latitude": 39.086418875474,
+    "longitude": -94.545751475438,
+    "name": "Montgall Park \u00b7 approximate map stop",
+    "near_boundary_review": false,
+    "official_line_distance_m": 2266.638,
+    "point_only": true,
+    "route_access_or_spawn_verified": false,
+    "source": "https://kcparks.org/places/montgall-park/"
+  },
+  {
+    "historical_polygon_overlaps": [],
+    "id": "harmony-park",
+    "inside_official_reference": true,
+    "inside_runtime_simplified": true,
+    "latitude": 39.101240481297,
+    "longitude": -94.546889640888,
+    "name": "Harmony Park \u00b7 approximate map stop",
+    "near_boundary_review": false,
+    "official_line_distance_m": 947.801,
+    "point_only": true,
+    "route_access_or_spawn_verified": false,
+    "source": "https://kcparks.org/places/harmony-park/"
+  },
+  {
+    "historical_polygon_overlaps": [],
+    "id": "chelsea-park",
+    "inside_official_reference": true,
+    "inside_runtime_simplified": true,
+    "latitude": 39.078001940618,
+    "longitude": -94.526677941267,
+    "name": "Chelsea Park \u00b7 approximate map stop",
+    "near_boundary_review": false,
+    "official_line_distance_m": 1703.993,
+    "point_only": true,
+    "route_access_or_spawn_verified": false,
+    "source": "https://kcparks.org/places/chelsea-park/"
+  },
+  {
+    "historical_polygon_overlaps": [],
+    "id": "indiana-park",
+    "inside_official_reference": true,
+    "inside_runtime_simplified": true,
+    "latitude": 39.080460486927,
+    "longitude": -94.543005680652,
+    "name": "Indiana Park \u00b7 approximate map stop",
+    "near_boundary_review": false,
+    "official_line_distance_m": 2636.577,
+    "point_only": true,
+    "route_access_or_spawn_verified": false,
+    "source": "https://kcparks.org/places/indiana-park/"
+  },
+  {
+    "historical_polygon_overlaps": [],
+    "id": "ashland-square-park",
+    "inside_official_reference": true,
+    "inside_runtime_simplified": true,
+    "latitude": 39.085337554247,
+    "longitude": -94.529552160309,
+    "name": "Ashland Square Park \u00b7 approximate map stop",
+    "near_boundary_review": false,
+    "official_line_distance_m": 1379.983,
+    "point_only": true,
+    "route_access_or_spawn_verified": false,
+    "source": "https://kcparks.org/places/ashland-square/"
+  },
+  {
+    "historical_polygon_overlaps": [
+      {
+        "id": "454",
+        "name": "Crews, Nelson C., Square",
+        "source_class": "Neighborhood"
+      }
+    ],
+    "id": "nelson-crews-square",
+    "inside_official_reference": true,
+    "inside_runtime_simplified": true,
+    "latitude": 39.07915229881,
+    "longitude": -94.561536416834,
+    "name": "Nelson C. Crews Square \u00b7 approximate map stop",
+    "near_boundary_review": false,
+    "official_line_distance_m": 1040.908,
+    "point_only": true,
+    "route_access_or_spawn_verified": false,
+    "source": "https://kcparks.org/places/crews-nelson-c-square/"
+  },
+  {
+    "historical_polygon_overlaps": [],
+    "id": "grove-park",
+    "inside_official_reference": true,
+    "inside_runtime_simplified": true,
+    "latitude": 39.094494301509954,
+    "longitude": -94.54713627464956,
+    "name": "The Grove Park \u00b7 approximate nearby map stop",
+    "near_boundary_review": false,
+    "official_line_distance_m": 1502.788,
+    "point_only": true,
+    "route_access_or_spawn_verified": false,
+    "source": "https://kcparks.org/places/the-grove-park/"
+  },
+  {
+    "historical_polygon_overlaps": [],
+    "id": "van-brunt-park",
+    "inside_official_reference": true,
+    "inside_runtime_simplified": true,
+    "latitude": 39.092334,
+    "longitude": -94.52347,
+    "name": "Van Brunt Park \u00b7 approximate nearby map stop",
+    "near_boundary_review": false,
+    "official_line_distance_m": 706.25,
+    "point_only": true,
+    "route_access_or_spawn_verified": false,
+    "source": "https://kcparks.org/places/van-brunt-park/"
+  },
+  {
+    "historical_polygon_overlaps": [],
+    "id": "van-brunt-athletic-fields",
+    "inside_official_reference": true,
+    "inside_runtime_simplified": true,
+    "latitude": 39.101383,
+    "longitude": -94.525977,
+    "name": "9th & Van Brunt Athletic Fields \u00b7 approximate nearby map stop",
+    "near_boundary_review": true,
+    "official_line_distance_m": 35.957,
+    "point_only": true,
+    "route_access_or_spawn_verified": false,
+    "source": "https://kcparks.org/places/9th-van-brunt-athletic-fields/"
+  },
+  {
+    "historical_polygon_overlaps": [],
+    "id": "williams-neal-center",
+    "inside_official_reference": true,
+    "inside_runtime_simplified": true,
+    "latitude": 39.037831,
+    "longitude": -94.540664,
+    "name": "Mary Williams-Neal Community Center \u00b7 approximate nearby map stop",
+    "near_boundary_review": false,
+    "official_line_distance_m": 1198.464,
+    "point_only": true,
+    "route_access_or_spawn_verified": false,
+    "source": "https://kcparks.org/places/williams-neal-community-center/"
+  },
+  {
+    "historical_polygon_overlaps": [],
+    "id": "blue-valley-rec-football",
+    "inside_official_reference": true,
+    "inside_runtime_simplified": true,
+    "latitude": 39.089675551543,
+    "longitude": -94.512598611126,
+    "name": "Blue Valley Recreation Center Park Football Field \u00b7 approximate map stop",
+    "near_boundary_review": false,
+    "official_line_distance_m": 66.873,
+    "point_only": true,
+    "route_access_or_spawn_verified": false,
+    "source": "https://kcparks.org/places/blue-valley-recreation-center-park-football-field/"
+  },
+  {
+    "historical_polygon_overlaps": [],
+    "id": "maple-park",
+    "inside_official_reference": true,
+    "inside_runtime_simplified": true,
+    "latitude": 39.109281796954,
+    "longitude": -94.559307453584,
+    "name": "Maple Park \u00b7 approximate nearby map stop",
+    "near_boundary_review": false,
+    "official_line_distance_m": 502.013,
+    "point_only": true,
+    "route_access_or_spawn_verified": false,
+    "source": "https://kcparks.org/places/maple-park/"
+  },
+  {
+    "historical_polygon_overlaps": [],
+    "id": "concourse-park",
+    "inside_official_reference": true,
+    "inside_runtime_simplified": true,
+    "latitude": 39.112363197659,
+    "longitude": -94.544397669941,
+    "name": "Concourse Park \u00b7 approximate nearby map stop",
+    "near_boundary_review": false,
+    "official_line_distance_m": 613.817,
+    "point_only": true,
+    "route_access_or_spawn_verified": false,
+    "source": "https://kcparks.org/places/the-concourse/"
+  },
+  {
+    "historical_polygon_overlaps": [],
+    "id": "vineyard-park",
+    "inside_official_reference": true,
+    "inside_runtime_simplified": true,
+    "latitude": 39.049665,
+    "longitude": -94.529053,
+    "name": "Vineyard Park \u00b7 approximate nearby map stop",
+    "near_boundary_review": false,
+    "official_line_distance_m": 2386.78,
+    "point_only": true,
+    "route_access_or_spawn_verified": false,
+    "source": "https://kcparks.org/places/vineyard-park/"
+  },
+  {
+    "historical_polygon_overlaps": [],
+    "id": "troost-park",
+    "inside_official_reference": true,
+    "inside_runtime_simplified": true,
+    "latitude": 39.070344,
+    "longitude": -94.566733,
+    "name": "Troost Park \u00b7 approximate nearby map stop",
+    "near_boundary_review": false,
+    "official_line_distance_m": 396.675,
+    "point_only": true,
+    "route_access_or_spawn_verified": false,
+    "source": "https://kcparks.org/places/troost-park/"
+  },
+  {
+    "historical_polygon_overlaps": [],
+    "id": "seven-oaks-tennis-reference",
+    "inside_official_reference": true,
+    "inside_runtime_simplified": true,
+    "latitude": 39.057583678534,
+    "longitude": -94.534937604652,
+    "name": "Seven Oaks tennis courts \u00b7 approximate Jackson Avenue map stop",
+    "near_boundary_review": false,
+    "official_line_distance_m": 2483.68,
+    "point_only": true,
+    "route_access_or_spawn_verified": false,
+    "source": "https://kcparks.org/places/seven-oaks-park-tennis-courts/"
+  },
+  {
+    "historical_polygon_overlaps": [],
+    "id": "blues-park-reference",
+    "inside_official_reference": true,
+    "inside_runtime_simplified": true,
+    "latitude": 39.088188443627,
+    "longitude": -94.554174685089,
+    "name": "Blues Park \u00b7 approximate E 20th Street map stop",
+    "near_boundary_review": false,
+    "official_line_distance_m": 1634.448,
+    "point_only": true,
+    "route_access_or_spawn_verified": false,
+    "source": "https://kcparks.org/places/blues-park/"
+  },
+  {
+    "historical_polygon_overlaps": [],
+    "id": "cleveland-reference",
+    "inside_official_reference": true,
+    "inside_runtime_simplified": true,
+    "latitude": 39.049361050997,
+    "longitude": -94.539991087502,
+    "name": "Cleveland Park \u00b7 approximate Cleveland Ave map stop",
+    "near_boundary_review": false,
+    "official_line_distance_m": 1544.156,
+    "point_only": true,
+    "route_access_or_spawn_verified": false,
+    "source": "https://kcparks.org/places/cleveland-park/"
+  },
+  {
+    "historical_polygon_overlaps": [],
+    "id": "blue-banks-reference",
+    "inside_official_reference": true,
+    "inside_runtime_simplified": true,
+    "latitude": 39.038099749278,
+    "longitude": -94.523342024471,
+    "name": "Blue Banks Park \u00b7 approximate Colorado Ave map stop",
+    "near_boundary_review": false,
+    "official_line_distance_m": 1553.696,
+    "point_only": true,
+    "route_access_or_spawn_verified": false,
+    "source": "https://kcparks.org/places/blue-banks-park/"
+  },
+  {
+    "historical_polygon_overlaps": [],
+    "id": "satchel-paige-reference",
+    "inside_official_reference": true,
+    "inside_runtime_simplified": true,
+    "latitude": 39.033456876029,
+    "longitude": -94.544528688491,
+    "name": "Satchel Paige Memorial Stadium \u00b7 approximate E 51st St map stop",
+    "near_boundary_review": false,
+    "official_line_distance_m": 809.506,
+    "point_only": true,
+    "route_access_or_spawn_verified": false,
+    "source": "https://kcparks.org/places/paige-satchel-stadium/"
+  },
+  {
+    "historical_polygon_overlaps": [],
+    "id": "eastwood-park-reference",
+    "inside_official_reference": true,
+    "inside_runtime_simplified": true,
+    "latitude": 39.036086707641,
+    "longitude": -94.509916463794,
+    "name": "Eastwood Park \u00b7 approximate Sni A Bar Road map stop",
+    "near_boundary_review": false,
+    "official_line_distance_m": 1239.469,
+    "point_only": true,
+    "route_access_or_spawn_verified": false,
+    "source": "https://data.kcmo.org/d/6mtg-8522"
+  },
+  {
+    "historical_polygon_overlaps": [],
+    "id": "santa-fe-trail-park-reference",
+    "inside_official_reference": true,
+    "inside_runtime_simplified": true,
+    "latitude": 39.075917,
+    "longitude": -94.515662,
+    "name": "Santa Fe Trail Park \u00b7 approximate nearby map stop",
+    "near_boundary_review": false,
+    "official_line_distance_m": 1601.218,
+    "point_only": true,
+    "route_access_or_spawn_verified": false,
+    "source": "https://kcparks.org/places/santa-fe-trail-park/"
+  },
+  {
+    "historical_polygon_overlaps": [],
+    "id": "bales-lake-reference",
+    "inside_official_reference": true,
+    "inside_runtime_simplified": true,
+    "latitude": 39.080998,
+    "longitude": -94.515418,
+    "name": "Bales Lake \u00b7 approximate nearby map stop",
+    "near_boundary_review": false,
+    "official_line_distance_m": 1036.853,
+    "point_only": true,
+    "route_access_or_spawn_verified": false,
+    "source": "https://kcparks.org/places/bales-lake/"
+  },
+  {
+    "historical_polygon_overlaps": [
+      {
+        "id": "461",
+        "name": "Palmer Park",
+        "source_class": "Neighborhood"
+      }
+    ],
+    "id": "palmer-park-reference",
+    "inside_official_reference": true,
+    "inside_runtime_simplified": true,
+    "latitude": 39.02670623929005,
+    "longitude": -94.49531331267232,
+    "name": "Palmer Park \u00b7 approximate park map stop",
+    "near_boundary_review": false,
+    "official_line_distance_m": 515.096,
+    "point_only": true,
+    "route_access_or_spawn_verified": false,
+    "source": "https://kcparks.org/places/palmer-park/"
+  },
+  {
+    "historical_polygon_overlaps": [
+      {
+        "id": "393",
+        "name": "Skiles Park",
+        "source_class": "Neighborhood"
+      }
+    ],
+    "id": "skiles-park-reference",
+    "inside_official_reference": true,
+    "inside_runtime_simplified": true,
+    "latitude": 39.03608139307728,
+    "longitude": -94.48867121668583,
+    "name": "Skiles Park \u00b7 approximate park map stop",
+    "near_boundary_review": false,
+    "official_line_distance_m": 1062.586,
+    "point_only": true,
+    "route_access_or_spawn_verified": false,
+    "source": "https://kcparks.org/places/skiles-park/"
+  },
+  {
+    "historical_polygon_overlaps": [
+      {
+        "id": "384",
+        "name": "Fairview Park",
+        "source_class": "Neighborhood"
+      }
+    ],
+    "id": "fairview-park-reference",
+    "inside_official_reference": true,
+    "inside_runtime_simplified": true,
+    "latitude": 39.054094329886674,
+    "longitude": -94.46477258526554,
+    "name": "Fairview Park \u00b7 approximate park map stop",
+    "near_boundary_review": false,
+    "official_line_distance_m": 181.991,
+    "point_only": true,
+    "route_access_or_spawn_verified": false,
+    "source": "https://kcparks.org/places/fairview-park/"
+  },
+  {
+    "historical_polygon_overlaps": [
+      {
+        "id": "481",
+        "name": "Cypress Park",
+        "source_class": "Neighborhood"
+      }
+    ],
+    "id": "cypress-park-reference",
+    "inside_official_reference": true,
+    "inside_runtime_simplified": true,
+    "latitude": 39.07145112458314,
+    "longitude": -94.52984400041535,
+    "name": "Cypress Park \u00b7 approximate park map stop",
+    "near_boundary_review": false,
+    "official_line_distance_m": 2460.445,
+    "point_only": true,
+    "route_access_or_spawn_verified": false,
+    "source": "https://kcparks.org/places/cypress-park/"
+  },
+  {
+    "historical_polygon_overlaps": [
+      {
+        "id": "637",
+        "name": "Independence Plaza",
+        "source_class": "Neighborhood"
+      }
+    ],
+    "id": "independence-plaza-reference",
+    "inside_official_reference": true,
+    "inside_runtime_simplified": true,
+    "latitude": 39.106755106523536,
+    "longitude": -94.55502611605476,
+    "name": "Independence Plaza \u00b7 approximate park map stop",
+    "near_boundary_review": false,
+    "official_line_distance_m": 949.614,
+    "point_only": true,
+    "route_access_or_spawn_verified": false,
+    "source": "https://kcparks.org/places/independence-plaza/"
+  },
+  {
+    "historical_polygon_overlaps": [
+      {
+        "id": "634",
+        "name": "Manheim Green",
+        "source_class": "Neighborhood"
+      }
+    ],
+    "id": "manheim-park-reference",
+    "inside_official_reference": true,
+    "inside_runtime_simplified": true,
+    "latitude": 39.054543055724025,
+    "longitude": -94.56927082548157,
+    "name": "Manheim Green Park \u00b7 approximate park map stop",
+    "near_boundary_review": false,
+    "official_line_distance_m": 254.461,
+    "point_only": true,
+    "route_access_or_spawn_verified": false,
+    "source": "https://kcparks.org/places/manheim-green/"
+  },
+  {
+    "historical_polygon_overlaps": [
+      {
+        "id": "95",
+        "name": "Raytown Road Athletic Field",
+        "source_class": "Neighborhood"
+      }
+    ],
+    "id": "raytown-park-reference",
+    "inside_official_reference": true,
+    "inside_runtime_simplified": true,
+    "latitude": 39.0440590490483,
+    "longitude": -94.48498197560812,
+    "name": "Raytown Road Athletic Field \u00b7 approximate park map stop",
+    "near_boundary_review": false,
+    "official_line_distance_m": 1799.859,
+    "point_only": true,
+    "route_access_or_spawn_verified": false,
+    "source": "https://kcparks.org/places/raytown-road-athletic-field/"
+  },
+  {
+    "historical_polygon_overlaps": [
+      {
+        "id": "620",
+        "name": "Margaret Kemp Park",
+        "source_class": "Neighborhood"
+      }
+    ],
+    "id": "kemp-park-reference",
+    "inside_official_reference": true,
+    "inside_runtime_simplified": true,
+    "latitude": 39.10160108031751,
+    "longitude": -94.57168953300047,
+    "name": "Margaret Kemp Park \u00b7 approximate park map stop",
+    "near_boundary_review": false,
+    "official_line_distance_m": 66.874,
+    "point_only": true,
+    "route_access_or_spawn_verified": false,
+    "source": "https://kcparks.org/places/kemp-margaret-park/"
+  },
+  {
+    "historical_polygon_overlaps": [
+      {
+        "id": "595",
+        "name": "Sanford Brown Plaza",
+        "source_class": "Neighborhood"
+      }
+    ],
+    "id": "sanford-play-park-reference",
+    "inside_official_reference": true,
+    "inside_runtime_simplified": true,
+    "latitude": 39.06868090135413,
+    "longitude": -94.55695008686644,
+    "name": "Sanford Brown Plaza \u00b7 approximate park map stop",
+    "near_boundary_review": false,
+    "official_line_distance_m": 1250.69,
+    "point_only": true,
+    "route_access_or_spawn_verified": false,
+    "source": "https://kcparks.org/places/sanford-brown-plaza-playground/"
+  },
+  {
+    "historical_polygon_overlaps": [
+      {
+        "id": "272",
+        "name": "West Rock Creek Park",
+        "source_class": "Neighborhood"
+      }
+    ],
+    "id": "west-rock-park-reference",
+    "inside_official_reference": true,
+    "inside_runtime_simplified": true,
+    "latitude": 39.07692800969093,
+    "longitude": -94.4755116826286,
+    "name": "West Rock Creek Park \u00b7 approximate park map stop",
+    "near_boundary_review": false,
+    "official_line_distance_m": 449.763,
+    "point_only": true,
+    "route_access_or_spawn_verified": false,
+    "source": "https://kcparks.org/places/west-rock-creek-park/"
+  },
+  {
+    "historical_polygon_overlaps": [
+      {
+        "id": "551",
+        "name": "Freeway Park",
+        "source_class": "Neighborhood"
+      }
+    ],
+    "id": "freeway-park-reference",
+    "inside_official_reference": true,
+    "inside_runtime_simplified": true,
+    "latitude": 39.095806309723784,
+    "longitude": -94.54278254343681,
+    "name": "Freeway Park \u00b7 approximate park map stop",
+    "near_boundary_review": false,
+    "official_line_distance_m": 1198.796,
+    "point_only": true,
+    "route_access_or_spawn_verified": false,
+    "source": "https://kcparks.org/places/freeway-park/"
+  },
+  {
+    "historical_polygon_overlaps": [
+      {
+        "id": "442",
+        "name": "Oak Park",
+        "source_class": "Neighborhood"
+      }
+    ],
+    "id": "oak-park-reference",
+    "inside_official_reference": true,
+    "inside_runtime_simplified": true,
+    "latitude": 39.04718716019916,
+    "longitude": -94.55033336057238,
+    "name": "Oak Park \u00b7 approximate park map stop",
+    "near_boundary_review": false,
+    "official_line_distance_m": 759.481,
+    "point_only": true,
+    "route_access_or_spawn_verified": false,
+    "source": "https://kcparks.org/places/oak-park/"
+  },
+  {
+    "historical_polygon_overlaps": [
+      {
+        "id": "539",
+        "name": "Kansas City Plaza",
+        "source_class": "Neighborhood"
+      }
+    ],
+    "id": "plaza-park-reference",
+    "inside_official_reference": true,
+    "inside_runtime_simplified": true,
+    "latitude": 39.09983910617319,
+    "longitude": -94.56273017301967,
+    "name": "Goin\u2019 to Kansas City Plaza at Twelfth Street and Vine \u00b7 approximate park map stop",
+    "near_boundary_review": false,
+    "official_line_distance_m": 848.273,
+    "point_only": true,
+    "route_access_or_spawn_verified": false,
+    "source": "https://kcparks.org/places/goin-to-kansas-city-plaza-at-twelfth-street-and-vine/"
+  },
+  {
+    "historical_polygon_overlaps": [
+      {
+        "id": "434",
+        "name": "Linwood Green Park",
+        "source_class": "Neighborhood"
+      }
+    ],
+    "id": "linwood-green-park-reference",
+    "inside_official_reference": true,
+    "inside_runtime_simplified": true,
+    "latitude": 39.0663233104354,
+    "longitude": -94.52789372786717,
+    "name": "Linwood Green Park \u00b7 approximate park map stop",
+    "near_boundary_review": false,
+    "official_line_distance_m": 2890.833,
+    "point_only": true,
+    "route_access_or_spawn_verified": false,
+    "source": "https://kcparks.org/places/linwood-green/"
+  }
+]

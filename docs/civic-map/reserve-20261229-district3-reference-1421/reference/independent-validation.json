@@ -1,0 +1,13 @@
+{
+  "pass": true,
+  "district_source_vertices_exact": true,
+  "all_source_records": 468,
+  "full_geometry_and_overlap_records_exact": 98,
+  "existing_stops_checked": 58,
+  "all_stops_inside_both": true,
+  "near_reference_line_review": [
+    "van-brunt-athletic-fields"
+  ],
+  "stops_overlapping_historical_polygons": 16,
+  "newly_activated": 0
+}
