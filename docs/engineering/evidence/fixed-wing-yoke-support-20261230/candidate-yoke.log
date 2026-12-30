@@ -1,0 +1,13 @@
+YOKE GEOMETRY {"three":"170","samples":81,"contact":81,"boxContact":81,"neutral":0.27499999970197675,"minGap":0.258660619383446,"maxGap":0.27499999970197675,"minContain":0.012000000000000049,"minScreen":0.04699999973177915,"gripGap":0.16150615910507507,"meshes":17,"shaft":{"parent":true,"length":0.395,"radius":0.028}}
+✔ existing original panel and moving hub positions remain unchanged (1.688125ms)
+✔ stationary original-material shaft is connected to both actual body and hub through all authored poses (0.171288ms)
+✔ shaft does not intrude into attitude screen or outer yoke grips (0.13231ms)
+✔ geometry probe leaves original yoke orientation untouched with arbitrary transformed camera (8.519893ms)
+ℹ tests 4
+ℹ suites 0
+ℹ pass 4
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 449.158367

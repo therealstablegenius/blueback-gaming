@@ -1,0 +1,210 @@
+[
+  {
+    "profile": "desktop",
+    "variant": "parent",
+    "browser": "158.0.8127.0",
+    "os": "Linux-6.18.64-x86_64-with-glibc2.41",
+    "viewport": {
+      "width": 1280,
+      "height": 800
+    },
+    "dpr": 1,
+    "renderer": "ANGLE (Google, Vulkan 1.3.0 (SwiftShader Device (Subzero) (0x0000C0DE)), SwiftShader driver)",
+    "idleRafMs": [
+      16.7,
+      33.4,
+      33.4
+    ],
+    "sampleCount": 30,
+    "geometry": {
+      "three": "170",
+      "samples": 81,
+      "contact": 0,
+      "boxContact": 0,
+      "neutral": 0.2749999997019765,
+      "minGap": 0.25866061938344576,
+      "maxGap": 0.2749999997019765,
+      "minContain": null,
+      "minScreen": null,
+      "gripGap": null,
+      "meshes": 16,
+      "shaft": null,
+      "calls": 42,
+      "triangles": 710
+    },
+    "rightActive": false,
+    "chordLeftReleasedActive": false,
+    "enterStillOwns": true,
+    "activeRafMs": [
+      183.4,
+      433.3,
+      483.3
+    ],
+    "syntheticHidePaused": true,
+    "syntheticShowTickUnchanged": true,
+    "syntheticShowResumeEnabled": true,
+    "receiptTick": 521,
+    "actualHistoryPersisted": false,
+    "contextLossFailClosed": true,
+    "reloadFresh": true,
+    "errors": [],
+    "external": []
+  },
+  {
+    "profile": "desktop",
+    "variant": "candidate",
+    "browser": "158.0.8127.0",
+    "os": "Linux-6.18.64-x86_64-with-glibc2.41",
+    "viewport": {
+      "width": 1280,
+      "height": 800
+    },
+    "dpr": 1,
+    "renderer": "ANGLE (Google, Vulkan 1.3.0 (SwiftShader Device (Subzero) (0x0000C0DE)), SwiftShader driver)",
+    "idleRafMs": [
+      49.9,
+      133.3,
+      150
+    ],
+    "sampleCount": 30,
+    "geometry": {
+      "three": "170",
+      "samples": 81,
+      "contact": 81,
+      "boxContact": 81,
+      "neutral": 0.2749999997019765,
+      "minGap": 0.25866061938344576,
+      "maxGap": 0.2749999997019765,
+      "minContain": 0.011999999999999827,
+      "minScreen": 0.04699999973178137,
+      "gripGap": 0.16150615910507507,
+      "meshes": 17,
+      "shaft": {
+        "parent": true,
+        "length": 0.395,
+        "radius": 0.028
+      },
+      "calls": 43,
+      "triangles": 758
+    },
+    "rightActive": false,
+    "chordLeftReleasedActive": false,
+    "enterStillOwns": true,
+    "activeRafMs": [
+      83.4,
+      149.9,
+      199.9
+    ],
+    "syntheticHidePaused": true,
+    "syntheticShowTickUnchanged": true,
+    "syntheticShowResumeEnabled": true,
+    "receiptTick": 411,
+    "actualHistoryPersisted": false,
+    "contextLossFailClosed": true,
+    "reloadFresh": true,
+    "errors": [],
+    "external": []
+  },
+  {
+    "profile": "mobile-reduced-motion",
+    "variant": "parent",
+    "browser": "158.0.8127.0",
+    "os": "Linux-6.18.64-x86_64-with-glibc2.41",
+    "viewport": {
+      "width": 390,
+      "height": 844
+    },
+    "dpr": 1,
+    "renderer": "ANGLE (Google, Vulkan 1.3.0 (SwiftShader Device (Subzero) (0x0000C0DE)), SwiftShader driver)",
+    "idleRafMs": [
+      16.7,
+      33.4,
+      133.3
+    ],
+    "sampleCount": 30,
+    "geometry": {
+      "three": "170",
+      "samples": 81,
+      "contact": 0,
+      "boxContact": 0,
+      "neutral": 0.2749999997019765,
+      "minGap": 0.25866061938344576,
+      "maxGap": 0.2749999997019765,
+      "minContain": null,
+      "minScreen": null,
+      "gripGap": null,
+      "meshes": 16,
+      "shaft": null,
+      "calls": 45,
+      "triangles": 746
+    },
+    "twoTouchAxes": true,
+    "activeRafMs": [
+      16.7,
+      133.4,
+      166.6
+    ],
+    "syntheticHidePaused": true,
+    "syntheticShowTickUnchanged": true,
+    "syntheticShowResumeEnabled": true,
+    "receiptTick": 349,
+    "actualHistoryPersisted": false,
+    "contextLossFailClosed": true,
+    "reloadFresh": true,
+    "errors": [],
+    "external": []
+  },
+  {
+    "profile": "mobile-reduced-motion",
+    "variant": "candidate",
+    "browser": "158.0.8127.0",
+    "os": "Linux-6.18.64-x86_64-with-glibc2.41",
+    "viewport": {
+      "width": 390,
+      "height": 844
+    },
+    "dpr": 1,
+    "renderer": "ANGLE (Google, Vulkan 1.3.0 (SwiftShader Device (Subzero) (0x0000C0DE)), SwiftShader driver)",
+    "idleRafMs": [
+      16.7,
+      33.3,
+      83.4
+    ],
+    "sampleCount": 30,
+    "geometry": {
+      "three": "170",
+      "samples": 81,
+      "contact": 81,
+      "boxContact": 81,
+      "neutral": 0.2749999997019765,
+      "minGap": 0.25866061938344576,
+      "maxGap": 0.2749999997019765,
+      "minContain": 0.011999999999999827,
+      "minScreen": 0.04699999973178137,
+      "gripGap": 0.16150615910507507,
+      "meshes": 17,
+      "shaft": {
+        "parent": true,
+        "length": 0.395,
+        "radius": 0.028
+      },
+      "calls": 46,
+      "triangles": 794
+    },
+    "twoTouchAxes": true,
+    "activeRafMs": [
+      16.7,
+      50.1,
+      50.1
+    ],
+    "syntheticHidePaused": true,
+    "syntheticShowTickUnchanged": true,
+    "syntheticShowResumeEnabled": true,
+    "receiptTick": 343,
+    "actualHistoryPersisted": false,
+    "contextLossFailClosed": true,
+    "reloadFresh": true,
+    "errors": [],
+    "external": []
+  }
+]

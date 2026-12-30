@@ -1,0 +1,53 @@
+{
+  "three": "170",
+  "parent": {
+    "samples": 81,
+    "minGap": 0.258660619383446,
+    "maxGap": 0.27499999970197675,
+    "neutral": {
+      "panelMaxZ": -1.8849999979138374,
+      "hubMinZ": -1.6099999982118607,
+      "gap": 0.27499999970197675
+    },
+    "contact": 0,
+    "meshContact": 0,
+    "endpointSphereClearance": null,
+    "shaftBounds": null,
+    "childCount": 13,
+    "meshCount": 16
+  },
+  "candidate": {
+    "samples": 81,
+    "minGap": 0.258660619383446,
+    "maxGap": 0.27499999970197675,
+    "neutral": {
+      "panelMaxZ": -1.8849999979138374,
+      "hubMinZ": -1.6099999982118607,
+      "gap": 0.27499999970197675
+    },
+    "contact": 81,
+    "meshContact": 81,
+    "endpointSphereClearance": 0.012000000000000049,
+    "shaftBounds": {
+      "min": [
+        -0.17800000086426734,
+        -0.8380000008642674,
+        -1.925000005364418
+      ],
+      "max": [
+        -0.12199999913573265,
+        -0.7819999991357327,
+        -1.529999994635582
+      ]
+    },
+    "childCount": 14,
+    "meshCount": 17
+  }
+}
+{
+  "minScreenAabbGap": 0.04699999973177915,
+  "minGripAabbGap": 0.16150615910507507,
+  "unintendedAabbContacts": [],
+  "shaftRadius": 0.028,
+  "shaftLength": 0.395
+}
