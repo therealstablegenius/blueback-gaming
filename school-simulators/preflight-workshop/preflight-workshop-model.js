@@ -29,8 +29,10 @@ export function createWorkshop(THREE,makePlane){
  for(const st of STATIONS){
    const t=target(st),g=new THREE.Group();g.position.set(t.x,0,t.z);g.rotation.y=st.index*Math.PI/12;root.add(g);
    box(g,.72,.06,.5,0,.03,0,dark);
-   box(g,.055,st.height,.055,0,st.height/2,0,steel);
-   if(st.present){box(g,.42,.42,.035,0,st.height,-.0175,white);box(g,.28,.28,.006,0,st.height,.003,teal);box(g,REFLECTOR_SIZE,REFLECTOR_SIZE,REFLECTOR_DEPTH,0,st.height,REFLECTOR_Z,white);}
+   const postDepth=.055,boardDepth=.035;
+   // The original post seats against the backing board rear, not in front of the finite reflector.
+   box(g,postDepth,st.height,postDepth,0,st.height/2,-boardDepth-postDepth/2,steel);
+   if(st.present){box(g,.42,.42,boardDepth,0,st.height,-boardDepth/2,white);box(g,.28,.28,.006,0,st.height,.003,teal);box(g,REFLECTOR_SIZE,REFLECTOR_SIZE,REFLECTOR_DEPTH,0,st.height,REFLECTOR_Z,white);}
    const a=st.index*Math.PI/12;markers.push(box(root,.65,.012,.65,R*Math.sin(a),.025,R*Math.cos(a),yellow));
  }
  const beamGeo=new THREE.BufferGeometry();beamGeo.setAttribute('position',new THREE.BufferAttribute(new Float32Array(6),3));
