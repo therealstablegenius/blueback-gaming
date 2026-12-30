@@ -1,0 +1,36 @@
+YOKE GEOMETRY {"three":"170","samples":81,"contact":81,"boxContact":81,"neutral":0.27499999970197675,"minGap":0.258660619383446,"maxGap":0.27499999970197675,"minContain":0.012000000000000049,"minScreen":0.04699999973177915,"gripGap":0.16150615910507507,"meshes":17,"shaft":{"parent":true,"length":0.395,"radius":0.028}}
+✔ existing original panel and moving hub positions remain unchanged (2.142601ms)
+✔ stationary original-material shaft is connected to both actual body and hub through all authored poses (0.157447ms)
+✔ shaft does not intrude into attitude screen or outer yoke grips (0.074892ms)
+✖ geometry probe leaves original yoke orientation untouched with arbitrary transformed camera (20.210236ms)
+ℹ tests 4
+ℹ suites 0
+ℹ pass 3
+ℹ fail 1
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 433.553221
+
+✖ failing tests:
+
+test at school-simulators/fixed-wing/flight-workshop-yoke.test.mjs:31:1
+✖ geometry probe leaves original yoke orientation untouched with arbitrary transformed camera (20.210236ms)
+  AssertionError [ERR_ASSERTION]: The expression evaluated to a falsy value:
+  
+    assert.ok(Math.abs(second.neutral-results.neutral)<1e-7)
+  
+      at TestContext.<anonymous> (file://<checkout>/candidate/school-simulators/fixed-wing/flight-workshop-yoke.test.mjs:36:9)
+      at Test.runInAsyncScope (node:internal/test_runner/test:882:14)
+      at Test.run (node:internal/test_runner/test:1432:25)
+      at Test.processPendingSubtests (node:internal/test_runner/test:1004:18)
+      at Test.postRun (node:internal/test_runner/test:1572:19)
+      at Test.run (node:internal/test_runner/test:1497:12)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:1004:7) {
+    generatedMessage: true,
+    code: 'ERR_ASSERTION',
+    actual: false,
+    expected: true,
+    operator: '==',
+    diff: 'simple'
+  }

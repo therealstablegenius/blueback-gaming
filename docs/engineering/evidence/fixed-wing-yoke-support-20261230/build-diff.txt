@@ -1,0 +1,5 @@
+Exact parent e4996649c4e06833d9f1b0c7380812e8cc412989
+Both: node school-simulators/build.mjs
+School-only preview: 63 files, no restricted track assets.
+School laboratory release: 23 specialist rooms and five bonus configurations; no restricted assets or game deployment.
+Diff: only dist-school-preview/casino-floor/flight-workshop.js differs.

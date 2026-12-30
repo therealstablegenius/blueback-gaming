@@ -53,6 +53,8 @@ function makePanel(){panel=new THREE.Group();panel.position.set(0,.21,-.25);came
  box(panel,.145,.065,.028,.96,-.58,-1.548,statusLamp);
  yoke=new THREE.Group();yoke.position.set(-.15,-1.02,-1.28);panel.add(yoke);bar(yoke,[-.31,0,0],[.31,0,0],.036,silver);
  for(const x of [-.31,.31])bar(yoke,[x,-.08,0],[x,.15,0],.045,grip);box(yoke,.17,.12,.16,0,0,0,dark);
+ // Stationary visual steering-column support; original yoke pivot and grip motion remain unchanged.
+ bar(panel,[-.15,-1.02,-1.675],[-.15,-1.02,-1.28],.028,silver).name="yoke-steering-column";
  lever=new THREE.Group();lever.position.set(.87,-.97,-1.53);panel.add(lever);bar(lever,[0,0,0],[0,.24,0],.026,silver);box(lever,.13,.08,.12,0,.24,0,grip);
 }
 function paintPanel(){const s=c.state,d=attitude(c),i=instrument(c);if(lastLamp!==i.status){lastLamp=i.status;const color=i.status==='stale-held'?0xff775f:i.status==='held'?0xffbd5e:0x31c69c;statusLamp.emissive.setHex(color);statusLamp.color.setHex(color);}

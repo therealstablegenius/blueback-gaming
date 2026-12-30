@@ -1,0 +1,37 @@
+✔ secondary mouse and pen buttons never command or capture; primary does (5.297679ms)
+✔ primary release during mouse chord neutralizes the command (1.726734ms)
+✔ wrong station cannot steal or release a captured pointer; failed capture cannot queue (1.91614ms)
+✔ two independent touch contacts, including nonprimary, compose and release separately (2.069702ms)
+✔ Space and Enter on one station are independent ownerships in either release order (2.391927ms)
+✔ mixed pointer and keyboard input releases independently; blur clears both key owners (1.719473ms)
+✔ auto-repeat after explicit reset or suspend cannot create fresh command (1.692602ms)
+✔ cached history pause retains session and rendering; no tick gap or duplicate frame chain (3.556423ms)
+✔ ordinary unload disposes once and does not rearm; invalid controls fail closed (1.084676ms)
+✔ exact view writes matching measurement, delivery, age and sampled label (3.648232ms)
+✔ held and stale states appear as distinct text plus physical lamp state (2.299398ms)
+✔ fixed 60 Hz reproduces baseline step exactly across frame partitions (13.792189ms)
+✔ bounded gap discards 900ms and executes six ticks (0.398632ms)
+✔ pause drops substep remainder and gates motion until explicit resume (0.552293ms)
+✔ frozen attitude is isolated from dynamics and restores reference (0.930714ms)
+✔ rejects invalid time and clamps inputs (0.540025ms)
+✔ school envelope stops and blocks further advancement (18.039714ms)
+✔ trace bounded, export detached, no identity or position-feed fields (2.889057ms)
+✔ ready and stopped sessions cannot be restarted without reset (0.58961ms)
+✔ canvas horizon roll direction agrees with the actual camera projection (177.489775ms)
+✔ sample receipt uses original measurement state, three ticks later (2.92468ms)
+✔ normal receipt age stays within modeled bound and only one pending sample (2.953444ms)
+✔ freeze holds last delivered receipt, not newer ground truth or pending sample (0.446213ms)
+✔ restore uses latest background delivered receipt without restamping (0.237087ms)
+✔ pause and discarded frame time do not advance simulated sample clock (0.165379ms)
+✔ sample sequence and receipt replay independent of frame partition (0.693786ms)
+✔ new session initializes clean receipt and detached export (0.289597ms)
+✔ 150 pause/resume pairs retain 256 events and disclose all 45 omissions (0.592925ms)
+✔ display freeze and restore never modify original flight law (11.411248ms)
+ℹ tests 29
+ℹ suites 0
+ℹ pass 29
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 499.988474

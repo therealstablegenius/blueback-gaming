@@ -1,0 +1,54 @@
+YOKE GEOMETRY {"three":"170","samples":81,"contact":0,"boxContact":0,"neutral":0.27499999970197675,"minGap":0.258660619383446,"maxGap":0.27499999970197675,"minContain":null,"minScreen":null,"gripGap":null,"meshes":16,"shaft":null}
+✔ existing original panel and moving hub positions remain unchanged (2.353479ms)
+✖ stationary original-material shaft is connected to both actual body and hub through all authored poses (1.006688ms)
+✖ shaft does not intrude into attitude screen or outer yoke grips (13.648262ms)
+✔ geometry probe leaves original yoke orientation untouched with arbitrary transformed camera (4.327405ms)
+ℹ tests 4
+ℹ suites 0
+ℹ pass 2
+ℹ fail 2
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 490.439078
+
+✖ failing tests:
+
+test at school-simulators/fixed-wing/flight-workshop-yoke.test.mjs:21:1
+✖ stationary original-material shaft is connected to both actual body and hub through all authored poses (1.006688ms)
+  AssertionError [ERR_ASSERTION]: missing stationary yoke support
+      at TestContext.<anonymous> (file://<checkout>/candidate/school-simulators/fixed-wing/flight-workshop-yoke.test.mjs:22:9)
+      at Test.runInAsyncScope (node:internal/test_runner/test:882:14)
+      at Test.run (node:internal/test_runner/test:1432:25)
+      at Test.processPendingSubtests (node:internal/test_runner/test:1004:18)
+      at Test.postRun (node:internal/test_runner/test:1572:19)
+      at Test.run (node:internal/test_runner/test:1497:12)
+      at async startSubtestAfterBootstrap (node:internal/test_runner/harness:358:3) {
+    generatedMessage: false,
+    code: 'ERR_ASSERTION',
+    actual: undefined,
+    expected: true,
+    operator: '==',
+    diff: 'simple'
+  }
+
+test at school-simulators/fixed-wing/flight-workshop-yoke.test.mjs:27:1
+✖ shaft does not intrude into attitude screen or outer yoke grips (13.648262ms)
+  AssertionError [ERR_ASSERTION]: The expression evaluated to a falsy value:
+  
+    assert.ok(results.minScreen>.046)
+  
+      at TestContext.<anonymous> (file://<checkout>/candidate/school-simulators/fixed-wing/flight-workshop-yoke.test.mjs:28:9)
+      at Test.runInAsyncScope (node:internal/test_runner/test:882:14)
+      at Test.run (node:internal/test_runner/test:1432:25)
+      at Test.processPendingSubtests (node:internal/test_runner/test:1004:18)
+      at Test.postRun (node:internal/test_runner/test:1572:19)
+      at Test.run (node:internal/test_runner/test:1497:12)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:1004:7) {
+    generatedMessage: true,
+    code: 'ERR_ASSERTION',
+    actual: false,
+    expected: true,
+    operator: '==',
+    diff: 'simple'
+  }
