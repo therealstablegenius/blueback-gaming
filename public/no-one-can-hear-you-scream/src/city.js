@@ -1,5 +1,6 @@
 import * as THREE from '../vendor/three.module.js';
 import {SITES,ROAD,LIMIT,dist,moveCity,stepCar,clamp} from './systems/CityMotion.js';
+import {createCityLamps} from './systems/CityLamps.js';
 import {CHAPTERS} from './story.js';
 import {makeActor,animateActor} from './world.js';
 const $=id=>document.getElementById(id),scene=new THREE.Scene(),camera=new THREE.PerspectiveCamera(65,innerWidth/innerHeight,.1,220);
@@ -21,7 +22,7 @@ for(const x of [-60,0,60])for(const z of [-60,0,60]){
   for(let y=2;y<h-1;y+=3.4){for(const offset of [-4,0,4]){if(rnd()>.34)box(1.6,1.25,.06,bx+offset,y,bz+d/2+.04,m.window);if(rnd()>.4)box(.06,1.25,1.6,bx-w/2-.04,y,bz+offset,m.window);}}
  }
 }
-for(const x of ROAD)for(const z of ROAD){const sx=x+7.5,sz=z+7.5;box(.18,5,.18,sx,2.5,sz,m.post);box(1.6,.2,.5,sx-.65,5,sz,m.window);}
+createCityLamps(THREE,scene,ROAD,m);
 const player=makeActor(),body={x:-28,z:12,y:0};scene.add(player.group);
 const car={x:-25,z:10,heading:0,speed:0},vehicle=new THREE.Group();scene.add(vehicle);
 box(2.05,.6,4.2,0,.6,0,m.car,vehicle);box(1.75,.72,2.15,0,1.13,.24,m.glass,vehicle);box(1.75,.13,1.45,0,1.55,.28,m.car,vehicle);
