@@ -1,0 +1,95 @@
+✔ Physical workflow aircraft (6.823393ms)
+✔ Physical workflow yard (0.407063ms)
+✔ Physical workflow cdl (3.207585ms)
+✔ Physical workflow atc (0.440274ms)
+✔ Physical workflow dump (3.378152ms)
+✔ Physical workflow law (0.219561ms)
+✔ Physical workflow swim (0.191038ms)
+✔ Physical workflow broker (0.197948ms)
+✔ Physical workflow barber (0.239722ms)
+✔ Physical workflow blockchain (6.06478ms)
+✔ Physical workflow aircraft-engine (1.383525ms)
+✔ Physical workflow helicopter (0.135133ms)
+✔ Physical workflow airplane-preflight (1.730619ms)
+✔ Physical workflow tugboat (9.075658ms)
+✔ Physical workflow maritime-duo (0.453324ms)
+✔ Physical workflow forklift (2.608201ms)
+✔ Physical workflow wind-turbine (1.750528ms)
+✔ Physical workflow blacksmith (0.268495ms)
+✔ Physical workflow construction (0.233803ms)
+✔ Physical workflow zoo (1.53953ms)
+✔ Physical workflow corrections (0.239711ms)
+✔ Physical workflow metacognition (1.492059ms)
+✔ Physical workflow metacognition_ops (0.24491ms)
+✔ Physical workflow anatomy (0.335555ms)
+✔ Physical workflow ekg (1.575895ms)
+✔ Physical workflow surgery (0.256106ms)
+✔ Physical workflow osats (0.25869ms)
+✔ Physical workflow city (0.255926ms)
+✔ Physical workflow diesel (1.293299ms)
+✔ Physical workflow riverboat (0.305721ms)
+✔ Physical workflow skyrun (0.234894ms)
+✔ Physical workflow courtroom (0.214513ms)
+✔ single real articulated movement and braking (45.26396ms)
+✔ doubles real articulated movement and braking (33.425193ms)
+✔ triples real articulated movement and braking (2.14299ms)
+✔ helicopter lifts, turns, translates and lands (2.993271ms)
+✔ fixed wing responds to pitch and bank (0.959746ms)
+✔ blocked obstacle contact and incorrect physical placements do not award credit (0.260493ms)
+✔ a previously creditable centered but perpendicular or reversed hull is rejected without mutation (20.737045ms)
+✔ both center offsets independently reject old radial-only near misses (6.523261ms)
+✔ inclusive limits and tolerance policy; beyond epsilon fails (2.424224ms)
+✔ heading wraps through whole revolutions, preserves sign and rejects reverse (0.191859ms)
+✔ nonfinite pose/target and off-water pose fail closed (6.81403ms)
+✔ aligned confirmation independently rejects actual moved fixture contact (3.027413ms)
+✔ confirmed pose records heading/local geometry and does not snap the hull (2.466127ms)
+✔ original waterline mesh fits the guide for seeded accepted poses; separate geometry oracle (163.971759ms)
+✔ guide bounds sit inside both original quay planes; no actual mapping claim (9.574305ms)
+✔ ordinary cruise/cargo and riverboat final checkpoint remains radial and orientation-independent (2.383062ms)
+✔ first two tug objectives retain their existing radial contract (0.445371ms)
+✔ bollards match original exact dimensions and placement (7.949431ms)
+✔ real original harbor mesh cylinders match all six physical fixtures (11.374844ms)
+✔ lateral move held where hull and bollard actually overlap (3.594638ms)
+✔ clear gap between bollards and retreat remain open (1.475243ms)
+✔ clear endpoints do not permit swept translation through bollard (0.325601ms)
+✔ clear endpoints do not permit swept rotation across bollard (0.52725ms)
+✔ regular move controls reproduce false yaw, hold then retreat (6.768641ms)
+✔ clear three-checkpoint route unchanged and deterministic (33.762516ms)
+✔ non-tug harbor uses the original movement policy (2.836014ms)
+✔ bow near a buoy has less clearance than the beam (5.482453ms)
+✔ bow sweep detects a buoy between clear translation or turn endpoints (0.569889ms)
+✔ the rendered east and north quay faces reject hull penetration (0.288915ms)
+✔ subdivision catches contacts at varying phases and headings (55.274258ms)
+✔ ordinary controls can complete all three checkpoints reproducibly (17.466685ms)
+✔ invalid amounts do not mutate harbor state or award credit (1.477917ms)
+✔ cruise/cargo and riverboat retain the existing movement contract (0.394324ms)
+✖ tug hull straddles actual original room water surface, not an assumed zero plane (33.29434ms)
+✔ same original plan envelope fits authored conservative contact capsule at every vertex (12.150503ms)
+✔ deck, cabin, windows and stack preserve original fittings and hull/deck contact (3.21159ms)
+✔ cruise and riverboat retain their own original hull bounds and fitting count (11.618447ms)
+ℹ tests 69
+ℹ suites 0
+ℹ pass 68
+ℹ fail 1
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 1274.496475
+
+✖ failing tests:
+
+test at school-simulators/tug-immersion.test.mjs:12:1
+✖ tug hull straddles actual original room water surface, not an assumed zero plane (33.29434ms)
+  AssertionError [ERR_ASSERTION]: original hull never entered the water
+      at TestContext.<anonymous> (file:///workspace/scratch/ec614bf7c273/tug1147/parent/school-simulators/tug-immersion.test.mjs:15:2)
+      at Test.runInAsyncScope (node:internal/test_runner/test:882:14)
+      at Test.run (node:internal/test_runner/test:1432:25)
+      at Test.start (node:internal/test_runner/test:1292:17)
+      at startSubtestAfterBootstrap (node:internal/test_runner/harness:358:17) {
+    generatedMessage: false,
+    code: 'ERR_ASSERTION',
+    actual: false,
+    expected: true,
+    operator: '==',
+    diff: 'simple'
+  }

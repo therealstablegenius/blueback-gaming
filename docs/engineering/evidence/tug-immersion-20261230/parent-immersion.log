@@ -1,0 +1,30 @@
+✖ tug hull straddles actual original room water surface, not an assumed zero plane (30.977985ms)
+✔ same original plan envelope fits authored conservative contact capsule at every vertex (8.255022ms)
+✔ deck, cabin, windows and stack preserve original fittings and hull/deck contact (6.545214ms)
+✔ cruise and riverboat retain their own original hull bounds and fitting count (9.523452ms)
+ℹ tests 4
+ℹ suites 0
+ℹ pass 3
+ℹ fail 1
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 585.981163
+
+✖ failing tests:
+
+test at school-simulators/tug-immersion.test.mjs:12:1
+✖ tug hull straddles actual original room water surface, not an assumed zero plane (30.977985ms)
+  AssertionError [ERR_ASSERTION]: original hull never entered the water
+      at TestContext.<anonymous> (file:///workspace/scratch/ec614bf7c273/tug1147/parent/school-simulators/tug-immersion.test.mjs:15:2)
+      at Test.runInAsyncScope (node:internal/test_runner/test:882:14)
+      at Test.run (node:internal/test_runner/test:1432:25)
+      at Test.start (node:internal/test_runner/test:1292:17)
+      at startSubtestAfterBootstrap (node:internal/test_runner/harness:358:17) {
+    generatedMessage: false,
+    code: 'ERR_ASSERTION',
+    actual: false,
+    expected: true,
+    operator: '==',
+    diff: 'simple'
+  }
