@@ -1,0 +1,12 @@
+begin before desktop
+audio before desktop
+play ok before desktop
+begin before touch
+audio before touch
+play ok before touch
+begin after desktop
+audio after desktop
+play ok after desktop
+begin after touch
+audio after touch
+play ok after touch

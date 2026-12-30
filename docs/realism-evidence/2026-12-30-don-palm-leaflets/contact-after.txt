@@ -1,0 +1,12 @@
+✔ high palm leaflet bases contact the actual triangulated rachis (153.647806ms)
+ℹ {"tier":"high","witnesses":448,"detached":0,"maxGapModelUnits":3.970524318511482e-7,"drawObjects":2,"triangles":2968,"trunkVertices":398,"foliageVertices":2656,"tolerance":0.000002}
+✔ mobile palm leaflet bases contact the actual triangulated rachis (58.447814ms)
+ℹ {"tier":"mobile","witnesses":180,"detached":0,"maxGapModelUnits":4.415017330926978e-7,"drawObjects":2,"triangles":1184,"trunkVertices":154,"foliageVertices":1080,"tolerance":0.000002}
+ℹ tests 2
+ℹ suites 0
+ℹ pass 2
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 890.474571
