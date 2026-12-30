@@ -26,9 +26,21 @@ floorFiles.push('kc-us66-landmarks.js','us66-route.js','us66-join-route.js','kc-
 floorFiles.push('branch-howidian-sanctuary.js','kc-howidian-charter.js','kc-howidian-church.js'); // Branch Howidian Church in KC-3D (Howard, 2026-12-28): his sanctuary module, the Charter text, and the living-city integration at E 18th & Prospect
 floorFiles.push('kc-police.js','kc-police-roster.js','kc-municipal-laws.js','kc-law-link-guard.js','kc-law-enforcement-engine.js','kc-tactical-audio.js','kc-tactical-support.js','kc-officer-rig.js','kc-cue-rig-bridge.js','kc-cue-matrix-data.js','kc-enforcement-ui.js','kc-enforcement.css'); // Law Enforcement Engine in KC-3D (Howard, 2026-12-28): his engine/roster/laws/guard/tactical kit + the world side (patrols, polygons, signal nodes) and the vanilla overlays
 floorFiles.push('howard-rice-aerospace.js','flight-school.js','aerospace-booking-rental.js','aerospace-menu-entry.js','flight-school-menu-entry.js','discovery-rotation.js','discovery-conversation.js','discovery-narration-expanded.js','flight-school-hangar.js','flight-school-lesson.js','flight-school-logbook.js','flight-school-aircraft.js','flight-school-spectator.js'); // Howard Rice Aerospace + the Flight School in the living world (Howard, 2026-12-28): company, school, desk, hangars, lesson, logbook, aircraft memory, spectator
+// Include the whole dependency chain of the desks already imported by kc-3d.js.
+floorFiles.push('flight-school-narration.js', 'kc-marinas-desk.js', 'kc-living-code.js',
+  'kc-offense-copy.js', 'kc-law-citations.js', 'kcmo-code-library.js', 'kcmo-code-index.js',
+  'kc-truth-logistics.js');
+floorFiles.push(...[
+  'truth-career', 'truth-depot-clock', 'truth-fleet', 'truth-freight-board',
+  'truth-hubs', 'truth-logistics-data', 'truth-menu-entry', 'truth-personal-rigs',
+  'truth-rental', 'truth-rig-visual', 'truth-trucks-memory', 'truth-world-paths',
+].map(name => 'truth-logistics/' + name + '.js'));
 floorFiles.push('kc-precinct-hq.js'); // KCPD Headquarters in KC-3D (Howard, 2026-12-28): the precinct HQ set piece at Locust & E 12th — ON THE BEAT dispatch origin, the Chief's office over the door; its kc3d/precinct assets ride the kc3d recursive copy
 floorFiles.push('discovery-narration.js','simkit-core.js'); // R7: the Discovery Flight, fully narrated — its narration module, and the SimKit core it and chamber-sims.js import
 floorFiles.push('bb-credits.js','bb-cosmetic-shop.js','cosmetic-shop.html'); // the Vanity Shop (monetization layer): shared play-credit wallet + vanity-only cosmetic shop + its floor page
+// Existing /court-3d and /dump-sim redirects must land on complete pages.
+floorFiles.push('court-3d.html','court-3d.css','court-3d.js','court-3d-core.js',
+  'dump-sim.html','dump-sim.css','dump-sim-page.js','dump-sim.js','kc3d-tickets.js','kc3d-tickets-catalog.js');
 // Existing floor modules needed by the barber, court, truck, KC3D and airport imports.
 floorFiles.push('simkit-barber.js','court-cases.js','court-people.js','simkit-dynamics.js','simkit-rig.js','kc3d-simkit.js','kmkc-scenarios.js','court-offences.js','kc3d-standing.js','kc3d-citizen-link.js','kc3d-barber.js','kc3d-works.js','kc3d-swim.js','kc3d-court.js','kc3d-tunnels.js','kmkc-ambience.js','simkit-aviation.js','kc3d-report.js','simkit-dump.js','simkit-swim.js');
 const i70ExitIndex=floorFiles.indexOf('i70-exits.js');
@@ -49,12 +61,14 @@ export const RADIO_CORNER={'truth-ave.html':4,'room.html':3,'paseo.html':0,'she-
 const OWN_VOICE=new Set(['the-gay-area.html','heavell.html','stl-nights.html','badly-broken.html','fleet.html','wicked.html']);
 export function addNarrator(out){
   const dir=join(out,'casino-floor'),pages=readdirSync(dir).filter(f=>f.endsWith('.html')&&!QUIET.has(f)&&!OWN_VOICE.has(f)&&f!=='index.html');
-  for(const f of pages){const file=join(dir,f),html=readFileSync(file,'utf8');writeFileSync(file,html.replace('</head>','<script type="module" src="/casino-floor/narrator.js" data-narrator></script>\n</head>'));}
+  for(const f of pages){const file=join(dir,f),html=readFileSync(file,'utf8');if(html.includes('data-narrator'))continue;writeFileSync(file,html.replace('</head>','<script type="module" src="/casino-floor/narrator.js" data-narrator></script>\n</head>'));}
   return pages;
 }
 export function addRadio(out){
   const dir=join(out,'casino-floor'),pages=[...readdirSync(dir).filter(f=>f.endsWith('.html')&&!QUIET.has(f)).map(f=>[join(dir,f),f]),[join(out,'room.html'),'room.html']];
   for(const [file,name] of pages){const html=readFileSync(file,'utf8');if(!html.includes('</body>')||!html.includes('</head>'))throw Error('No place for the radio: '+name);
+    // Some pages ship the same station for direct use outside the build.
+    if (html.includes('data-sexchun8') && html.includes('/casino-floor/sexchun8.css')) continue;
     writeFileSync(file,html.replace('</head>','<link rel="stylesheet" href="/casino-floor/sexchun8.css">\n</head>').replace('</body>',`<script type="module" src="/casino-floor/sexchun8.js" data-sexchun8 data-youtube="${name==='black-salt.html'?'no':'yes'}" data-corner="${RADIO_CORNER[name]??2}"></script>\n</body>`));}
   return pages.map(p=>p[1]);
 }
@@ -121,6 +135,15 @@ function assemble(out) {
   { const dir=join(floor,'campaign'),pack=JSON.parse(readFileSync(join(dir,'pack.json'),'utf8'));for(const f of [...pack.signs,...pack.banners,...pack.videos,...(pack.film?[pack.film.file,pack.film.poster]:[])])if(!existsSync(join(dir,f)))throw Error('Campaign pack names a missing file: '+f);if(!/^Paid for by .+, .+, Treasurer$/.test(pack.paidFor))throw Error('Campaign pack needs its "Paid for by" line');cpSync(dir,join(target,'campaign'),{recursive:true}); }
   cpSync(join(floor,'hall'),join(target,'hall'),{recursive:true}); // Hallway V2 concept art (flagship + 100 scenes)
   cpSync(join(floor,'london3d'),join(target,'london3d'),{recursive:true});
+  // Retain the desk's own recorded instruction when packaged with the source.
+  const lessons = 'narration/flight-school';
+  if (existsSync(join(floor, lessons))) {
+    mkdirSync(join(target, lessons), {recursive:true});
+    for (const clip of readdirSync(join(floor, lessons), {withFileTypes:true})) {
+      if (clip.isFile() && /^fs-[a-z0-9-]+\.mp3$/.test(clip.name))
+        cpSync(join(floor, lessons, clip.name), join(target, lessons, clip.name));
+    }
+  }
   cpSync(join(floor,'kc3d'),join(target,'kc3d'),{recursive:true}); // Truth Ave v2 kit: Howard avatar, City Hall, skyline sculpture, PBR materials
   // Bloom for the Oracle world: Three.js addons bundled against the shared three.module.js.
   buildSync({entryPoints:[join(floor,'postfx-src.js')],bundle:true,minify:true,format:'esm',target:'es2022',outfile:join(target,'postfx.js'),external:['three']});

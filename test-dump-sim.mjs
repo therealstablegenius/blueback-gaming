@@ -298,7 +298,9 @@ test('page: the route opens the sim itself — canvas, instruments and big touch
   assert.match(html, /name="viewport"/);
   for (const id of ['sim-canvas', 'side-canvas', 'hud-speed', 'hud-load', 'hud-bed', 'hud-clock', 'ctl-steer-left', 'ctl-steer-right', 'ctl-throttle', 'ctl-brake', 'ctl-reverse', 'ctl-bed-up', 'ctl-bed-down', 'ctl-gate', 'ctl-park', 'job-start', 'card-panel'])
     assert.ok(html.includes(`id="${id}"`), 'missing #' + id);
-  assert.match(html, /min-height:56px/, 'touch controls are at least 56px tall');
+  assert.match(html, /<link rel="stylesheet" href="dump-sim\.css">/);
+  const css = readFileSync('axiom0-casino/floor/dump-sim.css', 'utf8');
+  assert.match(css, /#controls button\{[^}]*min-height:56px/, 'touch controls are at least 56px tall');
   assert.match(page, /from '.\/dump-sim\.js'/);
   assert.ok(!/ScenarioEngine/.test(core + page), 'no quiz/deck machinery anywhere in the sim or its page — action only');
 });

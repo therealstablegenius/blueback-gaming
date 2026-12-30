@@ -6,7 +6,7 @@ import {tmpdir} from 'node:os';
 import {pathToFileURL} from 'node:url';
 import {join} from 'node:path';
 import {buildCasino} from './deploy/build-casino.mjs';
-import {siteAssetPath,sitePagePolicy} from './src/site-assets.ts';
+import {siteAssetPath,sitePagePolicy,assetType} from './src/site-assets.ts';
 import {GAMES} from './src/table-games.ts';
 import {RULES} from './src/slot-engine.ts';
 import {MachineCore,SECURITY} from './src/machine.ts';
@@ -318,4 +318,65 @@ test('I-70 scenery stands clear of the whole route at every town, both ways, and
  const kit=readFileSync(floor+'i70-kit.js','utf8');assert.ok(!/\/\s*(950|2600|410)\b|i70-route|gamePointAtMile/.test(kit));assert.match(kit,/attribute float kitD/);assert.ok(!/roadGap|railStands/.test(kit),'no rail or gravel is left out any more');assert.match(kit,/> 0\.035\) return 64/);assert.match(readFileSync(floor+'i70.js','utf8'),/const step = 2,/);
  const game=readFileSync(floor+'i70.js','utf8');for(const call of ['layoutTowns(STOPS, standing)','standing.push(...riverStrips(r.mile * S, 60))','treeStands(t, sites, standing)','boardAt(m,','boardAt(pb.mile','treesAt(k)','gantryAt(mile, dir)','markerAt(m, dir)','createTowers({','createTrees({'])assert.ok(game.includes(call),call);
  assert.match(game,/kit = k; gfx\.state = 'high'; townBuildings\.setDetail\(true\)/);assert.match(game,/kit = null; townBuildings\.setDetail\(false\); playerCar\.setDetail\(false\); playerBike\.setDetail\(false\); fleet\.setDetail\(false\); trees\.setDetail\(false\); towers\.setDetail\(false\)/);assert.ok(!/ConeGeometry\(2\.4|SphereGeometry\(5, 18/.test(game),'no cones, no ball towers');assert.ok(!/brickMat/.test(game),'no plain blocks left');
+});
+
+test('the university release includes all medical pages, the study guide and eight complete anatomy systems', () => {
+  for (const name of ['ekg','health','surgery','surgery-focus','surgery-3d','operating-room','cranial','howard','anatomy']) {
+    const path = '/blueback-university/' + name + '.html';
+    assert.ok(existsSync(join(out, path)), path);
+    const policy = sitePagePolicy(path);
+    assert.match(policy, /worker-src 'self' blob:/);
+    assert.match(policy, /script-src 'self' 'wasm-unsafe-eval'/);
+    assert.match(policy, /media-src 'self' data: blob:/);
+    assert.doesNotMatch(policy, /https?:|'unsafe-eval'/);
+  }
+  const guide = '/blueback-university/troponin-study-guide.pdf';
+  assert.equal(assetType(guide, null), 'application/pdf');
+  assert.equal(readFileSync(join(out, guide)).subarray(0,5).toString(), '%PDF-');
+  const { systems } = JSON.parse(read('casino-floor/anatomy/manifest.json'));
+  assert.equal(systems.length, 8);
+  for (const { file, bytes } of systems) {
+    assert.equal(readFileSync(join(out, 'casino-floor/anatomy', file)).length, bytes, file);
+  }
+});
+
+const importDesk = name => import(pathToFileURL(join(out, 'casino-floor', name + '.js')).href);
+test('shipped desks retain the original lesson recordings and marina controls', async t => {
+  assert.equal(typeof (await importDesk('kc-truth-logistics')).TruthLogisticsLayer, 'function');
+  assert.equal(typeof (await importDesk('kc-offense-copy')).fileOffenseCopy, 'function');
+  assert.equal(typeof (await importDesk('kc-living-code')).createLivingCodePanel, 'function');
+  const {playNarration,stopNarration} = await importDesk('flight-school-narration');
+  const clips = [];
+  class MockAudio {
+    play() { clips.push(this.src); }
+    pause() {}
+    removeAttribute(key) { delete this[key]; }
+  }
+  const original = globalThis.Audio;
+  t.after(()=>{if(original===undefined)delete globalThis.Audio;else globalThis.Audio=original;});
+  globalThis.Audio = MockAudio;
+  assert.equal(playNarration('fs-teach-prop'), true);
+  assert.equal(playNarration('unknown'), false);
+  assert.equal(playNarration('fs-teach-prop-short'), true);
+  stopNarration();
+  assert.deepEqual(clips, ['narration/flight-school/fs-teach-prop.mp3','narration/flight-school/fs-teach-prop-short.mp3']);
+  const {createMarinasDesk}=await importDesk('kc-marinas-desk');
+  const marina = createMarinasDesk({});
+  assert.equal(typeof marina.open,'function');
+  assert.equal(typeof marina.close,'function');
+  const src = read('casino-floor/kc-marinas-desk.js');
+  for (const id of ['missouri-river-market','mississippi-arch','data-launch="here"']) assert.ok(src.includes(id));
+});
+
+test('the map loads just one station and narrator and permits its own watchdog and marina styling', () => {
+  const html = read('casino-floor/kc-3d.html');
+  assert.equal(html.split('data-sexchun8').length-1,1);
+  assert.equal(html.split('data-narrator').length-1,1);
+  const policy = sitePagePolicy('/casino-floor/kc-3d.html');
+  const watchdog = html.match(/<script>(\s*window\.__kcLive[\s\S]*?)<\/script>/)[1];
+  const style = read('casino-floor/kc-marinas-desk.js').match(/const STYLE = `([\s\S]*?)`;/)[1];
+  for(const text of [watchdog,style]) {
+    assert.ok(policy.includes("'sha256-" + createHash('sha256').update(text).digest('base64') + "'"));
+  }
+  assert.doesNotMatch(policy,/'unsafe-inline'|'unsafe-eval'/);
 });

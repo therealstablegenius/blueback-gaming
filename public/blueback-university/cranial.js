@@ -458,12 +458,12 @@ $('nd').onclick=()=>exportRecording('ndjson');$('js').onclick=()=>exportRecordin
 // ---------- sound: the pitch of the drill and the beep carry information
 let ac = null, buz = null;
 function audio(on) { if (!on) { ac?.close(); ac = buz = null; return; } if(!globalThis.AudioContext){$('snd').setAttribute('aria-pressed','false');return;}
-  ac = new AudioContext(); const o = ac.createOscillator(), f = ac.createBiquadFilter(), g = ac.createGain(); o.type = 'sawtooth'; f.type = 'lowpass'; f.frequency.value = 900; g.gain.value = 0; o.connect(f).connect(g).connect(ac.destination); o.start(); const buffer=ac.createBuffer(1,ac.sampleRate,ac.sampleRate);
+  ac = new AudioContext(); const o = ac.createOscillator(), f = ac.createBiquadFilter(), g = ac.createGain(); o.type = 'sawtooth'; f.type = 'lowpass'; f.frequency.value = 900; g.gain.value = 0; o.connect(f).connect(g).connect(globalThis.BBAxiom?.output(ac) ?? ac.destination); o.start(); const buffer=ac.createBuffer(1,ac.sampleRate,ac.sampleRate);
   const data=buffer.getChannelData(0);for(let i=0;i<data.length;i++)data[i]=Math.random()*2-1;
   const hiss=ac.createBufferSource(),air=ac.createGain(),filter=ac.createBiquadFilter();filter.type='bandpass';filter.frequency.value=1400;
-  hiss.buffer=buffer;hiss.loop=true;air.gain.value=0;hiss.connect(filter).connect(air).connect(ac.destination);hiss.start();
+  hiss.buffer=buffer;hiss.loop=true;air.gain.value=0;hiss.connect(filter).connect(air).connect(globalThis.BBAxiom?.output(ac) ?? ac.destination);hiss.start();
   buz = {o,g,air}; }
-function beep(f, d, v) { if (!ac) return; const o = ac.createOscillator(), g = ac.createGain(), t = ac.currentTime; o.frequency.value = f; g.gain.setValueAtTime(v, t); g.gain.exponentialRampToValueAtTime(.0001, t + d); o.connect(g).connect(ac.destination); o.start(); o.stop(t + d); }
+function beep(f, d, v) { if (!ac) return; const o = ac.createOscillator(), g = ac.createGain(), t = ac.currentTime; o.frequency.value = f; g.gain.setValueAtTime(v, t); g.gain.exponentialRampToValueAtTime(.0001, t + d); o.connect(g).connect(globalThis.BBAxiom?.output(ac) ?? ac.destination); o.start(); o.stop(t + d); }
 function sound(k) { if (k === 'good') beep(880, .14, .07); else if (k === 'warn') { beep(220, .22, .12); } else if (k === 'step') { beep(660, .12, .08); setTimeout(() => beep(990, .2, .08), 110); } }
 
 // ---------- instruments and traces

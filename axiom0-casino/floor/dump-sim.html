@@ -4,36 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>DUMP TRUCK SIM // CITY WORKS</title>
-<style>
-  :root{--gold:#d9a441;--ink:#e8e2d4;--panel:#141311;--line:#33302a}
-  *{box-sizing:border-box}
-  body{margin:0;background:#0b0a09;color:var(--ink);font-family:system-ui,-apple-system,"Segoe UI",sans-serif}
-  header{padding:8px 12px;border-bottom:1px solid var(--line);display:flex;flex-wrap:wrap;gap:6px 14px;align-items:baseline}
-  header h1{font-size:16px;margin:0;letter-spacing:.08em;color:var(--gold)}
-  header p{margin:0;font-size:12px;opacity:.75}
-  #jobbar{display:flex;flex-wrap:wrap;gap:6px;align-items:center;padding:8px 12px;background:var(--panel);border-bottom:1px solid var(--line);font-size:13px}
-  #jobbar label{display:flex;gap:4px;align-items:center}
-  #jobbar select,#jobbar input{background:#1d1c19;color:var(--ink);border:1px solid var(--line);border-radius:6px;padding:6px;font-size:13px}
-  #jobbar input[type=number]{width:3.2em}
-  #job-plan{flex-basis:100%;font-size:12px;color:#f3d6a1;min-height:1.1em}
-  button{background:#1d1c19;color:var(--ink);border:1px solid var(--line);border-radius:8px;padding:8px 12px;font-size:13px;cursor:pointer}
-  button:active,button.on{border-color:var(--gold);color:var(--gold)}
-  #stage{position:relative;width:100%;background:#101410}
-  #sim-canvas{display:block;width:100%;height:46dvh}
-  #side-wrap{position:absolute;right:8px;bottom:8px;background:rgba(10,10,9,.82);border:1px solid var(--line);border-radius:8px;padding:4px}
-  #side-canvas{display:block;width:196px;height:92px}
-  #hud{display:flex;flex-wrap:wrap;gap:4px 16px;padding:8px 12px;background:var(--panel);border-top:1px solid var(--line);font-size:14px}
-  #hud b{color:var(--gold);font-weight:600}
-  #hud-hold{flex-basis:100%;color:#f0a35e;min-height:1.2em;font-size:13px}
-  #hud-line{flex-basis:100%;font-style:italic;opacity:.85;min-height:1.2em;font-size:13px}
-  #controls{display:grid;grid-template-columns:1fr 1fr 1fr;gap:8px;padding:10px 12px calc(10px + env(safe-area-inset-bottom))}
-  .cluster{display:grid;grid-template-columns:1fr 1fr;gap:8px}
-  .cluster.single{grid-template-columns:1fr}
-  #controls button{min-height:56px;font-size:15px;touch-action:none;user-select:none;-webkit-user-select:none}
-  #card-panel{margin:0 12px 14px;padding:10px 12px;background:var(--panel);border:1px solid var(--line);border-radius:8px;display:none}
-  #card-panel pre{white-space:pre-wrap;font:inherit;font-size:13px;line-height:1.5;margin:0}
-  .row{display:flex;gap:8px;flex-wrap:wrap;margin-top:8px}
-</style>
+<link rel="stylesheet" href="dump-sim.css">
 </head>
 <body>
 <header>
@@ -89,7 +60,7 @@
     <button id="ctl-brake" type="button">Brake</button>
     <button id="ctl-throttle" type="button">Throttle ▲</button>
     <button id="ctl-reverse" type="button">Reverse ▼</button>
-    <button id="ctl-horn" type="button" aria-hidden="true" style="visibility:hidden">·</button>
+    <button id="ctl-horn" type="button" aria-hidden="true">·</button>
   </div>
 </section>
 
@@ -98,7 +69,7 @@
   <div class="row"><button id="card-again" type="button">Take another shift</button></div>
 </section>
 
-<p style="margin:0 12px 14px;font-size:12px;opacity:.7">Fictional simulator on the Blueback SimKit runtime. Masses, hydraulics, rates and wear are classroom abstractions; prices and earnings are play credits. Keys: W/▲ throttle, S/▼ reverse, A D steer, Space brake, R raise bed, F lower bed, G tailgate, P parking hold.</p>
+<p class="sim-notice">Fictional simulator on the Blueback SimKit runtime. Masses, hydraulics, rates and wear are classroom abstractions; prices and earnings are play credits. Keys: W/▲ throttle, S/▼ reverse, A D steer, Space brake, R raise bed, F lower bed, G tailgate, P parking hold.</p>
 
 <script type="module" src="dump-sim-page.js"></script>
 </body>

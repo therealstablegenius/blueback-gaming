@@ -446,7 +446,7 @@ export class MonitorAudio {
     osc.type='sine';osc.frequency.setValueAtTime(freq,t);
     g.gain.setValueAtTime(.0001,t);g.gain.linearRampToValueAtTime(.075,t+.012);
     g.gain.exponentialRampToValueAtTime(.0001,t+.11);
-    osc.connect(g);g.connect(c.destination);this.nodes.add(osc);
+    osc.connect(g);g.connect(globalThis.BBAxiom?.output(c) ?? c.destination);this.nodes.add(osc);
     osc.onended=()=>{this.nodes.delete(osc);osc.disconnect();g.disconnect();};
     osc.start(t);osc.stop(t+.12);
   }

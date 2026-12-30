@@ -1,5 +1,25 @@
 # 06 — Progress Tracker
 
+## 2026-12-29 — Medical courses and AXIOM0 audio (verified locally)
+
+- Added three public practice courses, 244 recorded clips and links from the Institute and EKG. The lab audio controls route local recordings and generated sounds through the AXIOM0 processor. Microphone input requires a separate action. The optional five-second test stays in memory. Device speech follows the browser's speech path.
+- Confirmed native and WebAssembly output matched over 192,000 test sample values. Chromium confirmed recorded playback, synthetic microphone input, recording, replay, track shutdown, original EKG output and anatomy loading all eight systems. No physical microphone or learner records were used.
+- Passed 51 core tests and the demo, 658 root tests, 20 Genine tests, 231 release tests, 25 Azure tests, 5 SaaS tests, 2 audio and media checks, and a Worker dry run. The standalone lab passed 34 tests.
+- Preserved the newer Arena link and restored page policies. The Cloudflare build checks 45 missing legacy media paths at the existing public site before publication. Only recognized media can fill absent files in the release directory. Check the release log for the actual number recovered.
+
+## 2026-12-29 — Preserve the original desk modules (tested on the repair branch)
+
+- Recovered the original marina and flight narration modules from the public asset snapshot matching the current KC entry. Replaced the temporary implementations in the previous candidate. Avoided a duplicate narrator and verified the existing startup watchdog and marina CSS with exact content hashes.
+- Checked the court and truck page startup, the KC render loop, flight lesson menu, original marina controls and one copy each of the narrator and station in local Chromium with outside calls blocked. All 51 core tests, the demo, 231 release tests and 25 Azure checks passed locally.
+- The checkout lacks 26 flight narration clips and 19 headquarters files. The build copies flight narration from its expected directory when supplied. Live asset preservation remains outstanding. No map expansion or production deployment is part of this branch.
+
+## 2026-12-29 — University release recovery (tested locally)
+
+- Packaged the missing KC desk imports and existing court and truck pages. The two unavailable modules have compatible implementations using current districts and flight lessons. Flight audio uses the shared voice bank or browser speech, with captions. Original desk recordings were unavailable.
+- Restored waypoint guidance, manual forces and ground contact. Kept one radio per page and preserved background playback. Covered the added street episode and opt-in distance notice.
+- Served the built university pages and published game assets on the Azure adapter. Verified the PDF type, the medical pages' local content policy, all eight anatomy systems and the short links. No changes to student records, settlement, map data or deployment workflows.
+- Local checks passed with 51 core tests and the demo, 658 root tests, 22 mock adapter checks, 25 Azure checks, 20 Genine tests, 231 release tests and 27 standalone lab tests. After moving the truck page styles to its own file, all 40 targeted tests passed. Production status is tracked separately.
+
 ## 2026-12-29 — MED-140 troponin study links (tested locally)
 
 - Added links from EKG Learn and Monitor to the narrated chapter, five ungraded cases and two-page study guide. The original simulator stays open. Connected the lab to the Surgical Simulator under public/blueback-university.

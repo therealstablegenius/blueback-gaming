@@ -104,7 +104,7 @@ const SCENARIOS = [
 const mon = { c: $('#mstrip'), x: 0, sch: null, t: 0, running: false, sound: false, scen: null, step: 0, stepT: 0, lastQrs: -1, decided: false };
 mon.ctx = mon.c.getContext('2d');
 let audio = null;
-function beep() { if (!mon.sound) return; try { audio = audio || new AudioContext(); const o = audio.createOscillator(), g = audio.createGain(); o.frequency.value = 880; g.gain.value = 0.06; o.connect(g).connect(audio.destination); o.start(); o.stop(audio.currentTime + 0.06); } catch { /* no audio */ } }
+function beep() { if (!mon.sound) return; try { audio = audio || new AudioContext(); const o = audio.createOscillator(), g = audio.createGain(); o.frequency.value = 880; g.gain.value = 0.06; o.connect(g).connect(globalThis.BBAxiom?.output(audio) ?? audio.destination); o.start(); o.stop(audio.currentTime + 0.06); } catch { /* no audio */ } }
 $('#msound').onclick = e => { mon.sound = !mon.sound; e.target.setAttribute('aria-pressed', mon.sound); };
 $('#mstart').onclick = () => {
   mon.scen = SCENARIOS[Math.floor(Math.random() * SCENARIOS.length)]; mon.step = 0; mon.stepT = 0; mon.decided = false;

@@ -3853,7 +3853,7 @@ function audio(on) {
   ac = new AudioContext();
   const out2 = ac.createGain();
   out2.gain.value = 0.8;
-  out2.connect(ac.destination);
+  out2.connect(globalThis.BBAxiom?.output(ac) ?? ac.destination);
   const low = ac.createBiquadFilter();
   low.type = "lowpass";
   low.frequency.value = 1100;
@@ -3889,7 +3889,7 @@ function beep(f2, d, v) {
   o.frequency.value = f2;
   g.gain.setValueAtTime(v, t);
   g.gain.exponentialRampToValueAtTime(1e-4, t + d);
-  o.connect(g).connect(ac.destination);
+  o.connect(g).connect(globalThis.BBAxiom?.output(ac) ?? ac.destination);
   o.start();
   o.stop(t + d);
 }

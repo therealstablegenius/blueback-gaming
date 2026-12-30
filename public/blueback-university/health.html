@@ -1,0 +1,34 @@
+<!doctype html>
+<html lang="en">
+<head>
+<link rel="stylesheet" href="./axiom0-io.css">
+<script src="./axiom0-io.js"></script>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Health Courses · Blueback University</title>
+<meta name="description" content="Narrated self-study health courses in plain language. One course teaches blood tests organ by organ with sliders, practice patients and quizzes. One covers EMT and paramedic lessons, branching emergency calls and skill drills. Doctor in the House is a searchable library of ten thousand traditional home comfort cards. Dark teal lab look with a body map and an audio player.">
+<meta name="theme-color" content="#081018">
+<link rel="stylesheet" href="./health.css">
+</head>
+<body>
+<header><div class="shell head"><a class="brand" href="/institute" aria-label="Blueback University medical labs home"><svg width="36" height="36" viewBox="0 0 36 36" aria-hidden="true"><rect x="1" y="1" width="34" height="34" fill="#63ebbb" rx="9"/><path d="M4 19H11L15 9L19 27L23 15L26 19H32" fill="none" stroke="#092221" stroke-width="2.5" stroke-linejoin="round"/></svg>Blueback University</a>
+<div class="row headlinks" id="sister"><a href="./ekg.html">EKG Lab</a><a href="./ekg.html#troponin">Troponin cases</a></div></div></header>
+<main class="shell" data-noread>
+<nav class="tabs courses" aria-label="Courses"><button data-course="blood">Blood Tests</button><button data-course="ems">EMT and Paramedic</button><button data-course="house">Doctor in the House</button></nav>
+<section id="blood" class="course" hidden>
+<div class="spread hero"><div><h1>Blood Tests</h1><p class="lead">What each test looks for, what high and low mean, and how doctors put them together. Pick a part of the body to begin.</p></div><button class="primary" id="bstudy">Listen to this whole section</button></div>
+<div class="sub-tabs row" id="btabs" role="group" aria-label="Blood test sections"></div>
+<div id="bpane"></div></section>
+<section id="ems" class="course" hidden>
+<div class="spread hero"><div><h1>EMT and Paramedic</h1><p class="lead" id="elead"></p></div><div class="row" id="elevel" role="group" aria-label="Level"></div></div>
+<div class="sub-tabs row" id="etabs" role="group" aria-label="Course sections"></div>
+<div id="epane"></div></section>
+<section id="house" class="course" hidden>
+<div class="spread hero"><div><h1>Doctor in the House</h1><p class="lead">The old ways that got us here, from the kitchen, the yard and each other. This is history and home comfort. It is not medical advice and it does not cure disease.</p></div><button class="primary" data-say="h-intro" id="hintro">Hear the welcome</button></div>
+<div class="sub-tabs row" id="htabs" role="group" aria-label="Doctor in the House sections"></div>
+<div id="hpane"></div></section>
+<footer><span>For learning only. In an emergency call 911. Poison Control is 1-800-222-1222.</span><span>Progress stays on this device</span></footer>
+</main>
+<div id="bar" hidden role="region" aria-label="Audio player"><div class="shell"><div class="bt"><b id="btitle"></b><small id="bsub" role="status"></small></div><div class="row"><button id="bprev">Back</button><button id="bplay" class="primary">Play</button><button id="bnext">Next</button></div><input type="range" id="bseek" min="0" max="1000" value="0" aria-label="Position"><select id="bspeed" aria-label="Speed"><option value="0.8">0.8×</option><option value="1" selected>1×</option><option value="1.2">1.2×</option><option value="1.5">1.5×</option></select><button id="bclose" aria-label="Close player">✕</button></div></div>
+
+<script src="./health.js"></script></body></html>

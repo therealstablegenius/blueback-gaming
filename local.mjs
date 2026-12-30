@@ -30,6 +30,25 @@ export function localServer(core,options={}){
   for(const e of fs.readdirSync(path.join(root,'casino-floor'),{recursive:true,withFileTypes:true}))if(e.isFile()){const rel=path.relative(root,path.join(e.parentPath,e.name)).split(path.sep).join('/');assets['/'+rel]=rel;}
   assets['/casino-floor/']='casino-floor/index.html';
   for(const f of ['university-directory.html','bu-campus.css','bu-campus.js','bu-course-list.js','bu-study-pass.js','bu-study-view.js'])if(fs.existsSync(path.join(root,f)))assets['/'+f]=f;
+  // The labs serve a single compiled DSP module. Keep the other WASM paths unchanged.
+  const labDsp='blueback-university/axiom0.wasm';
+  if(fs.existsSync(path.join(root,labDsp)))assets['/'+labDsp]=labDsp;
+  // Only these additional public build outputs belong in the static allowlist.
+  // Never scan the application root, uploaded data or registrar directories.
+  for(const f of ['misfits-theatre.css','presented-by.css','presented-by.js','storefront.css','storefront.js','terms.html']){
+    if(fs.existsSync(path.join(root,f)))assets['/'+f]=f;
+  }
+  for(const name of ['blueback-university','hells-half-acre','hooligan-kc','hooligan-kc-3d','misfits',
+    'night-shift-on-the-river','no-one-can-hear-you-scream','the-don-saga','the-holler',
+    'what-the-mind-cannot','what-the-mind-cannot-3d']){
+    const dir=path.join(root,name);
+    if(!fs.existsSync(dir))continue;
+    for(const e of fs.readdirSync(dir,{recursive:true,withFileTypes:true})){
+      if(!e.isFile()||!/(?:\.(?:css|html|js|mjs|pdf|webp|mp3|mp4|png|json|pck|wasm\.gz|txt|md|glb)|^(?:three-)?LICENSE)$/.test(e.name))continue;
+      const rel=path.relative(root,path.join(e.parentPath,e.name)).split(path.sep).join('/');
+      assets['/'+rel]=rel;
+    }
+  }
   const nasa=path.join(root,'nasa-maps');if(fs.existsSync(nasa))for(const e of fs.readdirSync(nasa,{recursive:true,withFileTypes:true}))if(e.isFile()){const rel=path.relative(root,path.join(e.parentPath,e.name)).split(path.sep).join('/');assets['/'+rel]=rel;}
   const donDir=path.join(root,'the-don');if(fs.existsSync(donDir))for(const e of fs.readdirSync(donDir,{recursive:true,withFileTypes:true}))if(e.isFile()){const rel=path.relative(root,path.join(e.parentPath,e.name)).split(path.sep).join('/');assets['/'+rel]=rel;}
   const geninedir=path.join(root,'genine');
@@ -47,7 +66,7 @@ export function localServer(core,options={}){
   assets['/slots.html']='slots.html';assets['/orbital.html']='orbital.html';
  }
  if(fs.existsSync(path.join(root,'voice')))for(const file of fs.readdirSync(path.join(root,'voice')))if(/^[a-z-]+\.mp3$/.test(file))assets['/voice/'+file]='voice/'+file;
- const types={'.json':'application/json','.mp3':'audio/mpeg','.html':'text/html; charset=utf-8','.css':'text/css','.js':'text/javascript','.jpg':'image/jpeg','.png':'image/png','.webp':'image/webp','.mp4':'video/mp4','.webmanifest':'application/manifest+json','.wasm':'application/wasm','.task':'application/octet-stream','.txt':'text/plain; charset=utf-8','.glb':'model/gltf-binary','.gz':'application/gzip','.md':'text/markdown; charset=utf-8'};
+ const types={'.pdf':'application/pdf','.mjs':'text/javascript','.pck':'application/octet-stream','':'text/plain; charset=utf-8','.json':'application/json','.mp3':'audio/mpeg','.html':'text/html; charset=utf-8','.css':'text/css','.js':'text/javascript','.jpg':'image/jpeg','.png':'image/png','.webp':'image/webp','.mp4':'video/mp4','.webmanifest':'application/manifest+json','.wasm':'application/wasm','.task':'application/octet-stream','.txt':'text/plain; charset=utf-8','.glb':'model/gltf-binary','.gz':'application/gzip','.md':'text/markdown; charset=utf-8'};
  return http.createServer(async(req,res)=>{
   try{
    if(options.resolveTenant&&req.url==='/_ready'&&req.method==='GET'){res.writeHead(200,{'Content-Type':'text/plain','Cache-Control':'no-store'});res.end('ready');return;}
