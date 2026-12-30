@@ -31,6 +31,24 @@ test('every built file and every short game link is served once all nine episode
   assert.equal((await call(app,'/api/street-talk',{method:'POST',body:{utterance:'hi'}})).status,503);
  }finally{await app.close();}
 });
+test('the existing public Africa page has exact static-path parity without widening other access',async()=>{
+ const app=await start();
+ try{
+  const file='/africa/index.html',expected=fs.readFileSync(path.join(out,'africa','index.html'));
+  const r=await call(app,file);
+  assert.equal(r.status,200);
+  assert.match(r.headers['content-type'],/^text\/html/);
+  assert.match(r.headers['content-security-policy'],/frame-ancestors 'none'/);
+  assert.deepEqual(r.body,expected);
+  const h=await call(app,file,{method:'HEAD'});
+  assert.equal(h.status,200);assert.equal(Number(h.headers['content-length']),expected.length);assert.equal(h.body.length,0);
+  for(const alias of ['/africa','/africa/']){
+   const moved=await call(app,alias);assert.equal(moved.status,308);assert.equal(moved.headers.location.split('?')[0],file);
+  }
+  const unknown=await call(app,'/africa/never-allowlisted-private.txt');
+  assert.ok([401,404].includes(unknown.status),'unknown sibling must remain unserved');
+ }finally{await app.close();}
+});
 test('two players see each other in Truth Ave, the Oracle world and the arena',async()=>{
  const app=await start();
  try{

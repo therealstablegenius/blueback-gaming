@@ -30,6 +30,9 @@ export function localServer(core,options={}){
   for(const e of fs.readdirSync(path.join(root,'casino-floor'),{recursive:true,withFileTypes:true}))if(e.isFile()){const rel=path.relative(root,path.join(e.parentPath,e.name)).split(path.sep).join('/');assets['/'+rel]=rel;}
   assets['/casino-floor/']='casino-floor/index.html';
   for(const f of ['university-directory.html','bu-campus.css','bu-campus.js','bu-course-list.js','bu-study-pass.js','bu-study-view.js'])if(fs.existsSync(path.join(root,f)))assets['/'+f]=f;
+  // Restore parity for the existing public Africa page; do not recursively expose the directory.
+  const africaPage='africa/index.html';
+  if(fs.existsSync(path.join(root,africaPage)))assets['/'+africaPage]=africaPage;
   // The labs serve a single compiled DSP module. Keep the other WASM paths unchanged.
   const labDsp='blueback-university/axiom0.wasm';
   if(fs.existsSync(path.join(root,labDsp)))assets['/'+labDsp]=labDsp;
