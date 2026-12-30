@@ -32,6 +32,7 @@ jobs:
             axiom0-casino/floor/kc-ground.js
             axiom0-casino/floor/i70-snow.js
             axiom0-casino/floor/paseo.css
+            public/media/dealer-howard.jpg
             deploy/test-paseo-rim-mount.mjs
             deploy/paseo-rim-mount-pair.mjs
       - uses: actions/setup-node@v4
@@ -50,6 +51,10 @@ jobs:
             cp "axiom0-casino/floor/$file" "$B/$file"
             if [ "$file" != paseo-mansion.js ]; then cmp "$A/$file" "$B/$file"; fi
           done
+          git show "$BASE:public/media/dealer-howard.jpg" > "$A/dealer-howard.jpg"
+          cp public/media/dealer-howard.jpg "$B/dealer-howard.jpg"
+          cmp "$A/dealer-howard.jpg" "$B/dealer-howard.jpg"
+          test "$(git hash-object "$A/dealer-howard.jpg")" = 907ecc116211f9ea25ead2b5252c4317be5fd499
           test "$(git hash-object "$A/paseo-mansion.js")" = d1aea09913264ecad11b3c75b9c75063f79a33f3
           printf '{"type":"module"}\n' > "$A/package.json"
           cp "$A/package.json" "$B/package.json"

@@ -9,6 +9,7 @@ const three=resolve(process.env.THREE_BUILD);
 assert(base && candidate && output);
 mkdirSync(output,{recursive:true});
 const files=['paseo-mansion.js','paseo-core.js','aero-models.js','truth-ave-humans.js','kc-sky.js','kc-ground.js','i70-snow.js','paseo.css'];
+assert(readFileSync(join(base,'dealer-howard.jpg')).equals(readFileSync(join(candidate,'dealer-howard.jpg'))),'portrait byte equality');
 const html=`<!doctype html><html><head><meta name="viewport" content="width=device-width,initial-scale=1"><link rel="stylesheet" href="paseo.css"><style>body {margin:0;overflow:hidden} canvas {display:block;touch-action:none}</style></head><body><script type="module" src="probe.mjs"></script></body></html>`;
 const script=`
 import * as THREE from './three.module.js';
@@ -56,6 +57,7 @@ const payload={weather:{ok:true,kind:'clear',code:0,tempF:65,wind:0,cloud:0,rise
 const mime={'.html':'text/html','.js':'text/javascript','.mjs':'text/javascript','.css':'text/css'};
 const server=createServer((req,res)=>{
  const path=new URL(req.url,'http://localhost').pathname;
+ if(path==='/media/dealer-howard.jpg'){res.setHeader('content-type','image/jpeg');return res.end(readFileSync(join(base,'dealer-howard.jpg')));}
  if(path==='/api/kc-today'){res.setHeader('content-type','application/json');return res.end(JSON.stringify(payload));}
  if(path==='/favicon.ico'){res.writeHead(204);return res.end();}
  try{const [,variant,...segments]=path.split('/');assert(['before','after'].includes(variant));assert(segments.every(s=>s&&!s.includes('..')));
@@ -73,8 +75,9 @@ try{
   page.on('pageerror',e=>errors.push(String(e)));page.on('response',r=>{if(r.status()>=400)bad.push(r.url()+' '+r.status());});
   await context.route('**/*',r=>{if(r.request().url().startsWith(origin+'/')) return r.continue();external.push(r.request().url());return r.abort();});
   await page.addInitScript(()=>{let state=1234567;window.qaResetRandom=()=>{state=1234567;};Math.random=()=>{state=(Math.imul(state,1664525)+1013904223)>>>0;return state/4294967296;};});
-  await page.goto(origin+'/'+variant+'/index.html?sky=day&wx=clear',{waitUntil:'load'});
+  await page.goto(origin+'/'+variant+'/index.html?sky=day&wx=clear&quality=low',{waitUntil:'load'});
   await page.waitForFunction(()=>window.qaReady,{timeout:30000});
+  await page.waitForLoadState('networkidle');
   const fixture=await page.evaluate(()=>window.qa.fixture());
   await page.screenshot({path:join(output,variant,mode+'-fixture.png')});
   const m=fixture.metrics;assert(Math.abs(m.gap-.17)<.00001);
