@@ -636,3 +636,48 @@ test('turntable releases on primary-contact loss even while another button keeps
   h.preview.close();assert.equal(h.view.host.children.length,0);
  }
 });
+
+test('a second touch anywhere on the page cancels an active preview turn before pinch or scroll can change the pose',()=>{
+ const h=harness();
+ for(const {id} of ARSENAL){
+  h.preview.show(id,h.trigger());ready(h,id);
+  const r=h.renderers.at(-1),c=r.domElement,p=h.view.panel;
+  // Keep a detailed-to-reduced transition and an already changed heading.
+  h.view.quality.click();
+  send(c,'pointerdown',80,100,{pointerType:'touch'});
+  assert.ok(c.hasPointerCapture(80),id);
+  send(c,'pointermove',80,136,{pointerType:'touch'});
+  const before={draws:r.draws,angle:p.dataset.rotation,camera:r.camera};
+  // The second contact may be outside the preview or target another
+  // control, so receive it in the document's capture phase.
+  const second=pointer('pointerdown',81,200,{pointerType:'touch',isPrimary:false});
+  h.doc.dispatchEvent(second);
+  assert.equal(second.defaultPrevented,false,id+' preserve browser gestures');
+  assert.equal(c.hasPointerCapture(80),false,id+' relinquish the original capture');
+  send(c,'pointermove',80,244,{pointerType:'touch'});
+  send(c,'pointermove',81,280,{pointerType:'touch',isPrimary:false});
+  assert.equal(r.draws,before.draws,id+' no accidental pinch render');
+  assert.equal(p.dataset.rotation,before.angle,id);
+  assert.equal(r.camera,before.camera,id);
+  assert.equal(p.dataset.lod,'low',id);
+  // A secondary touch cannot re-arm; a new primary starts normally.
+  send(c,'pointerdown',81,200,{pointerType:'touch',isPrimary:false});
+  assert.equal(c.hasPointerCapture(81),false,id);
+  send(c,'pointerdown',82,100,{pointerType:'touch'});
+  send(c,'pointermove',82,64,{pointerType:'touch'});
+  assert.equal(p.dataset.rotation,String((Number(before.angle)+315)%360),id);
+  send(c,'pointerup',82,64,{pointerType:'touch'});
+  // Other input devices must not interrupt a single touch or be hijacked.
+  send(c,'pointerdown',83,100,{pointerType:'touch'});
+  h.doc.dispatchEvent(pointer('pointerdown',91,100,{pointerType:'mouse'}));
+  assert.ok(c.hasPointerCapture(83),id+' different device is not a pinch');
+  send(c,'pointercancel',83,100,{pointerType:'touch'});
+  send(c,'pointerdown',90,100,{pointerType:'mouse'});
+  h.doc.dispatchEvent(pointer('pointerdown',84,100,{pointerType:'touch'}));
+  assert.ok(c.hasPointerCapture(90),id+' do not cancel mouse drag');
+  send(c,'pointerup',90,100,{pointerType:'mouse'});
+  assert.equal(getEventListeners(h.doc,'pointerdown').length,1,id);
+  h.preview.close();
+  assert.equal(getEventListeners(h.doc,'pointerdown').length,0,id+' listener cleanup');
+ }
+});

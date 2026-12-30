@@ -48,6 +48,13 @@ export function createAssetPreview({panel,host,title,turn,quality,stats,close},{
   }
   const interruptDrag=()=>endDrag();
   const visibilityChanged=()=>{if(doc?.hidden)endDrag()};
+  // A second finger can start outside this canvas. Yield the owned touch
+  // before the browser recognizes a pinch/scroll or delivers pointercancel.
+  // Do not suppress default gestures or interfere with other input devices.
+  const secondTouch=event=>{
+    if(drag?.type==='touch'&&event.pointerType==='touch'&&event.pointerId!==drag.id)endDrag();
+  };
+  const captureOptions={capture:true,passive:true};
   function rotate(steps){
     if(!model||lost||!steps)return;
     const next=((heading+steps)%8+8)%8;
@@ -74,7 +81,7 @@ export function createAssetPreview({panel,host,title,turn,quality,stats,close},{
       try{canvas.releasePointerCapture?.(event.pointerId);}catch{}
       return;
     }
-    drag={canvas,id:event.pointerId,x:event.clientX,y:event.clientY,horizontal:false};
+    drag={canvas,id:event.pointerId,type:event.pointerType,x:event.clientX,y:event.clientY,horizontal:false};
   }
   function pointerMove(event){
     if(!drag||drag.id!==event.pointerId)return;
@@ -119,6 +126,7 @@ export function createAssetPreview({panel,host,title,turn,quality,stats,close},{
       cleanup(()=>win?.removeEventListener?.('pagehide',interruptDrag));
       cleanup(()=>doc?.removeEventListener?.('freeze',interruptDrag));
       cleanup(()=>doc?.removeEventListener?.('visibilitychange',visibilityChanged));
+      cleanup(()=>doc?.removeEventListener?.('pointerdown',secondTouch,captureOptions));
       const canvas=previous.domElement;
       if(canvas){
         for(const [type,handler] of pointerEvents)cleanup(()=>canvas.removeEventListener(type,handler));
@@ -195,6 +203,7 @@ export function createAssetPreview({panel,host,title,turn,quality,stats,close},{
     win?.addEventListener?.('pagehide',interruptDrag);
     doc?.addEventListener?.('freeze',interruptDrag);
     doc?.addEventListener?.('visibilitychange',visibilityChanged);
+    doc?.addEventListener?.('pointerdown',secondTouch,captureOptions);
   }
   function reveal(trigger){
     if(!panel.hidden){
