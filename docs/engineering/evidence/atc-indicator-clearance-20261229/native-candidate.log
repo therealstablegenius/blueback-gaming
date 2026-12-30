@@ -1,0 +1,36 @@
+School-only preview: 63 files, no restricted track assets.
+School laboratory release: 23 specialist rooms and five bonus configurations; no restricted assets or game deployment.
+✔ persisted hide preserves a gate reservation and simulated model position, pauses RAF, restores once (7.107934ms)
+✔ all synthetic input routes, resize and narration are inert while cached (2.723245ms)
+✔ repeated cached trips retain one scene; terminal pagehide disposes exactly once and removes listeners (1.324757ms)
+✔ hidden tab blocks input and pauses without wall-clock catch-up; explicit restart uses new epoch (1.340981ms)
+✔ context loss during cache suspension cannot be resurrected; terminal disposal still works (1.161581ms)
+✔ reduced-motion cache restoration retains manual stepping and disables automatic run (0.923452ms)
+✔ cached page shown while hidden stays inert until actual visibility returns, with no auto-run (2.139916ms)
+✔ initial graphics failure cannot re-enable any controls even after returning from history (0.634386ms)
+actual model maximum axis span 3.354000091552735
+admissible discrete AABB pairs 18816 minimum horizontal gap 2.9369999885559075
+✔ baseline reproduction: generic placement permits overlapping model aircraft and credits occupied target (10.78652ms)
+✔ simultaneous requests reserve exactly one crossing; complete both; bounded ticks (1.109643ms)
+✔ first request wins simultaneous arrivals; later hold retains ownership (0.379522ms)
+✔ synthetic link loss freezes occupied marker, retains owner, rejects phantom restart (0.521827ms)
+✔ exact tick replay across arbitrary batch sizes and deterministic faults (0.74987ms)
+✔ fuzz deterministic crossing invariant over 32 action seeds, 800 ticks each (45.22283ms)
+✔ invalid inputs fail before mutating; reset is exact (1.025225ms)
+✔ actual original Three geometry follows discrete state, levers, observation and gate; no intersecting AABBs for every successful scenario tick (129.202745ms)
+✔ school preview links new room without replacing prior entry or Q&A/course content (1.786328ms)
+✔ all admissible discrete marker pairs have separated actual geometry envelopes (10.321168ms)
+✔ idle and fault scenarios have a fixed time budget and require reset (5.846362ms)
+indicator elevation vs rendered support -2.9802340179019282e-9
+{"checked":290,"overlap":0,"vertexPoses":0,"verticesInside":0,"minGap":5.572999954223633}
+✔ ownership indicator rests on actual board surface outside both track lanes (131.283591ms)
+✔ actual aircraft envelopes and transformed mesh vertices clear indicator across all discrete positions (78.390373ms)
+✔ relocation preserves original ownership colors and indicator dimensions (3.342549ms)
+ℹ tests 22
+ℹ suites 0
+ℹ pass 22
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 621.280163
