@@ -1,0 +1,39 @@
+name: Black Salt II crossing reserve evidence
+on:
+  pull_request:
+    paths:
+      - 'axiom0-casino/floor/black-salt.js'
+      - 'tests/realism/salt-crossing*'
+      - '.github/workflows/realism-salt-crossing.yml'
+permissions:
+  contents: read
+jobs:
+  paired:
+    if: github.event.pull_request.head.ref == 'realism/salt-crossing-pavement-20261229-1247'
+    runs-on: ubuntu-latest
+    timeout-minutes: 22
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: ${{ github.event.pull_request.head.sha }}
+          fetch-depth: 8
+          persist-credentials: false
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 24
+      - name: Scope and story rules
+        run: |
+          git cat-file -e 2d167919707197df80b547dc2fb7d3bb19e955af
+          git diff --exit-code 2d167919707197df80b547dc2fb7d3bb19e955af -- axiom0-casino/floor/salt-core.js axiom0-casino/floor/noir-models.js axiom0-casino/floor/story-kit.js axiom0-casino/floor/walk-kit.js
+          node --input-type=module --check < axiom0-casino/floor/black-salt.js
+          node --test test-salt.mjs tests/realism/salt-crossing.test.mjs
+      - run: npm ci --prefix engine/axiom --no-audit --no-fund
+      - run: engine/axiom/node_modules/.bin/playwright install --with-deps chromium
+      - name: Actual game desktop and emulated touch paired playable junction
+        run: node tests/realism/salt-crossing-browser.mjs salt-crossing-evidence
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: salt-crossing-paired-evidence
+          path: salt-crossing-evidence
+          if-no-files-found: warn
