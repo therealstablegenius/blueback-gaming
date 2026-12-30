@@ -1,5 +1,11 @@
 # 06 — Progress Tracker
 
+## 2026-12-29 — Preserve the original desk modules (tested on the repair branch)
+
+- Recovered the original marina and flight narration modules from the public asset snapshot matching the current KC entry. Replaced the temporary implementations in the previous candidate. Avoided a duplicate narrator and verified the existing startup watchdog and marina CSS with exact content hashes.
+- Checked the court and truck page startup, the KC render loop, flight lesson menu, original marina controls and one copy each of the narrator and station in local Chromium with outside calls blocked. All 51 core tests, the demo, 231 release tests and 25 Azure checks passed locally.
+- The checkout lacks 26 flight narration clips and 19 headquarters files. The build copies flight narration from its expected directory when supplied. Live asset preservation remains outstanding. No map expansion or production deployment is part of this branch.
+
 ## 2026-12-29 — University release recovery (tested locally)
 
 - Packaged the missing KC desk imports and existing court and truck pages. The two unavailable modules have compatible implementations using current districts and flight lessons. Flight audio uses the shared voice bank or browser speech, with captions. Original desk recordings were unavailable.

@@ -61,7 +61,7 @@ export const RADIO_CORNER={'truth-ave.html':4,'room.html':3,'paseo.html':0,'she-
 const OWN_VOICE=new Set(['the-gay-area.html','heavell.html','stl-nights.html','badly-broken.html','fleet.html','wicked.html']);
 export function addNarrator(out){
   const dir=join(out,'casino-floor'),pages=readdirSync(dir).filter(f=>f.endsWith('.html')&&!QUIET.has(f)&&!OWN_VOICE.has(f)&&f!=='index.html');
-  for(const f of pages){const file=join(dir,f),html=readFileSync(file,'utf8');writeFileSync(file,html.replace('</head>','<script type="module" src="/casino-floor/narrator.js" data-narrator></script>\n</head>'));}
+  for(const f of pages){const file=join(dir,f),html=readFileSync(file,'utf8');if(html.includes('data-narrator'))continue;writeFileSync(file,html.replace('</head>','<script type="module" src="/casino-floor/narrator.js" data-narrator></script>\n</head>'));}
   return pages;
 }
 export function addRadio(out){
@@ -135,6 +135,15 @@ function assemble(out) {
   { const dir=join(floor,'campaign'),pack=JSON.parse(readFileSync(join(dir,'pack.json'),'utf8'));for(const f of [...pack.signs,...pack.banners,...pack.videos,...(pack.film?[pack.film.file,pack.film.poster]:[])])if(!existsSync(join(dir,f)))throw Error('Campaign pack names a missing file: '+f);if(!/^Paid for by .+, .+, Treasurer$/.test(pack.paidFor))throw Error('Campaign pack needs its "Paid for by" line');cpSync(dir,join(target,'campaign'),{recursive:true}); }
   cpSync(join(floor,'hall'),join(target,'hall'),{recursive:true}); // Hallway V2 concept art (flagship + 100 scenes)
   cpSync(join(floor,'london3d'),join(target,'london3d'),{recursive:true});
+  // Retain the desk's own recorded instruction when packaged with the source.
+  const lessons = 'narration/flight-school';
+  if (existsSync(join(floor, lessons))) {
+    mkdirSync(join(target, lessons), {recursive:true});
+    for (const clip of readdirSync(join(floor, lessons), {withFileTypes:true})) {
+      if (clip.isFile() && /^fs-[a-z0-9-]+\.mp3$/.test(clip.name))
+        cpSync(join(floor, lessons, clip.name), join(target, lessons, clip.name));
+    }
+  }
   cpSync(join(floor,'kc3d'),join(target,'kc3d'),{recursive:true}); // Truth Ave v2 kit: Howard avatar, City Hall, skyline sculpture, PBR materials
   // Bloom for the Oracle world: Three.js addons bundled against the shared three.module.js.
   buildSync({entryPoints:[join(floor,'postfx-src.js')],bundle:true,minify:true,format:'esm',target:'es2022',outfile:join(target,'postfx.js'),external:['three']});

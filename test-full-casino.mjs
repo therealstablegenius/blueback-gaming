@@ -341,42 +341,42 @@ test('the university release includes all medical pages, the study guide and eig
 });
 
 const importDesk = name => import(pathToFileURL(join(out, 'casino-floor', name + '.js')).href);
-test('desks resolve in the deployed build and flight lessons respect mute', async () => {
+test('shipped desks retain the original lesson recordings and marina controls', async t => {
   assert.equal(typeof (await importDesk('kc-truth-logistics')).TruthLogisticsLayer, 'function');
   assert.equal(typeof (await importDesk('kc-offense-copy')).fileOffenseCopy, 'function');
   assert.equal(typeof (await importDesk('kc-living-code')).createLivingCodePanel, 'function');
-  const {playNarration} = await importDesk('flight-school-narration');
-  const spoken = [];
-  const host = { BBNarrator: { read(text) { spoken.push(text); return true; } } };
-  assert.equal(playNarration('fs-teach-prop', host), true);
-  assert.match(spoken[0], /propeller/i);
-  assert.equal(playNarration('unknown', host), false);
-  host.BBAudio = {enabled:false};
-  assert.equal(playNarration('fs-teach-prop-short', host), false);
-  assert.equal(spoken.length, 1);
+  const {playNarration,stopNarration} = await importDesk('flight-school-narration');
+  const clips = [];
+  class MockAudio {
+    play() { clips.push(this.src); }
+    pause() {}
+    removeAttribute(key) { delete this[key]; }
+  }
+  const original = globalThis.Audio;
+  t.after(()=>{if(original===undefined)delete globalThis.Audio;else globalThis.Audio=original;});
+  globalThis.Audio = MockAudio;
+  assert.equal(playNarration('fs-teach-prop'), true);
+  assert.equal(playNarration('unknown'), false);
+  assert.equal(playNarration('fs-teach-prop-short'), true);
+  stopNarration();
+  assert.deepEqual(clips, ['narration/flight-school/fs-teach-prop.mp3','narration/flight-school/fs-teach-prop-short.mp3']);
+  const {createMarinasDesk}=await importDesk('kc-marinas-desk');
+  const marina = createMarinasDesk({});
+  assert.equal(typeof marina.open,'function');
+  assert.equal(typeof marina.close,'function');
+  const src = read('casino-floor/kc-marinas-desk.js');
+  for (const id of ['missouri-river-market','mississippi-arch','data-launch="here"']) assert.ok(src.includes(id));
 });
 
-test('marina travel uses an existing district and requires a separate launch action', async () => {
-  const {createMarinasDesk} = await importDesk('kc-marinas-desk');
-  const buttons = [], modes = [], trips = [];
-  const doc = {body:{append(){}}, createElement(tag) {
-    const el = {setAttribute(){},append(){},addEventListener(k,f){this[k]=f;},
-      showModal(){this.open=true;},close(){this.open=false;}};
-    if (tag === 'button') buttons.push(el);
-    return el;
-  }};
-  const desk = createMarinasDesk({go:(lat,lon,name)=>trips.push({lat,lon,name}),
-    setMode:mode=>modes.push(mode),say(){},playerLatLon:()=>trips[0]},doc);
-  desk.open();
-  desk.open();
-  assert.equal(buttons.length, 4);
-  const launch = buttons.find(b=>b.textContent.startsWith('Launch'));
-  const trip = buttons.find(b=>b.textContent.includes('River Market')).click();
-  assert.equal(launch.disabled, true);
-  await trip;
-  assert.deepEqual(trips, [{lat:39.109,lon:-94.582,name:'River Market'}]);
-  assert.deepEqual(modes,['orbit']);
-  assert.equal(launch.disabled, false);
-  launch.click();
-  assert.deepEqual(modes,['orbit','boat']);
+test('the map loads just one station and narrator and permits its own watchdog and marina styling', () => {
+  const html = read('casino-floor/kc-3d.html');
+  assert.equal(html.split('data-sexchun8').length-1,1);
+  assert.equal(html.split('data-narrator').length-1,1);
+  const policy = sitePagePolicy('/casino-floor/kc-3d.html');
+  const watchdog = html.match(/<script>(\s*window\.__kcLive[\s\S]*?)<\/script>/)[1];
+  const style = read('casino-floor/kc-marinas-desk.js').match(/const STYLE = `([\s\S]*?)`;/)[1];
+  for(const text of [watchdog,style]) {
+    assert.ok(policy.includes("'sha256-" + createHash('sha256').update(text).digest('base64') + "'"));
+  }
+  assert.doesNotMatch(policy,/'unsafe-inline'|'unsafe-eval'/);
 });
