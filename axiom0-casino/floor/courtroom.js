@@ -149,6 +149,10 @@ function chair(x,z,base,ry=0,seat=.46,wide=.52,back=.88){
  B(wide,.11,wide,leather,0,seat,0);B(wide+.05,.10,wide+.05,edge,0,seat-.10,0);
  B(wide,.62,.12,walnut,0,back,-wide*.47);B(wide*.88,.51,.14,leather,0,back,-wide*.40);
  for(const a of [-1,1])for(const b of [-1,1])B(.055,seat-.12,.055,edge,a*wide*.41,(seat-.12)/2,b*wide*.41);
+ // Original walnut back stiles: tenoned into the existing seat rail and back panel.
+ // Use the same local chair transform and batched material at every quality tier.
+ const bottom=seat-.145,top=back-.31+.12;
+ for(const a of [-1,1])B(.055,top-bottom,.075,walnut,a*wide*.38,(bottom+top)/2,-wide*.47);
 }
 chair(0,-12.66,.60,0,.92,.84,1.43);
 for(let i=0;i<6;i++)chair(-10.4,-8+i*1.4,.30,Math.PI/2,.47,.52,.88);

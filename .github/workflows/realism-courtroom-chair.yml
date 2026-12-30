@@ -1,0 +1,103 @@
+name: Courtroom chair support evidence
+on:
+  pull_request:
+    paths:
+      - 'axiom0-casino/floor/courtroom.js'
+      - 'tests/realism/courtroom-chair-*'
+      - '.github/workflows/realism-courtroom-chair.yml'
+permissions:
+  contents: read
+jobs:
+  pair:
+    if: github.head_ref == 'realism/courtroom-chair-20261230-0147'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 25
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: d4c045bf766241eda33f7eeb719efb189fb69fcb
+          path: baseline
+          persist-credentials: false
+          sparse-checkout-cone-mode: false
+          sparse-checkout: |
+            /axiom0-casino/floor/courtroom.*
+            /axiom0-casino/floor/court-*.js
+            /axiom0-casino/floor/underground-*.js
+            /axiom0-casino/floor/kc-mind.js
+            /axiom0-casino/floor/kc-court.js
+            /axiom0-casino/floor/kc-home.js
+            /axiom0-casino/floor/kc-municipal-justice.js
+            /axiom0-casino/floor/kc-souls.js
+            /axiom0-casino/floor/kc-grid.js
+            /axiom0-casino/floor/kc-society.js
+            /axiom0-casino/floor/kc-living-core.js
+            /axiom0-casino/floor/bb-speech.js
+            /axiom0-casino/floor/simkit-core.js
+            /axiom0-casino/floor/truth-ave-humans.js
+            /axiom0-casino/floor/prison-sim.js
+            /test-court.mjs
+            /package.json
+      - uses: actions/checkout@v4
+        with:
+          ref: ${{ github.event.pull_request.head.sha }}
+          path: candidate
+          persist-credentials: false
+          sparse-checkout-cone-mode: false
+          sparse-checkout: |
+            /axiom0-casino/floor/courtroom.*
+            /axiom0-casino/floor/court-*.js
+            /axiom0-casino/floor/underground-*.js
+            /axiom0-casino/floor/kc-mind.js
+            /axiom0-casino/floor/kc-court.js
+            /axiom0-casino/floor/kc-home.js
+            /axiom0-casino/floor/kc-municipal-justice.js
+            /axiom0-casino/floor/kc-souls.js
+            /axiom0-casino/floor/kc-grid.js
+            /axiom0-casino/floor/kc-society.js
+            /axiom0-casino/floor/kc-living-core.js
+            /axiom0-casino/floor/bb-speech.js
+            /axiom0-casino/floor/simkit-core.js
+            /axiom0-casino/floor/truth-ave-humans.js
+            /axiom0-casino/floor/prison-sim.js
+            /test-court.mjs
+            /package.json
+            /tests/realism/courtroom-chair-*
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 24
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: Original geometry and unchanged courtroom rules
+        run: |
+          set -euo pipefail
+          mkdir -p evidence
+          (cd baseline && node --test test-court.mjs) | tee evidence/baseline-rules.log
+          (cd candidate && node --test test-court.mjs) | tee evidence/candidate-rules.log
+          (cd candidate && node tests/realism/courtroom-chair-native.mjs ../baseline/axiom0-casino/floor/courtroom.js) | tee evidence/native.json
+      - name: Prepare exact source pages with pinned Three and test-only camera
+        run: |
+          set -euo pipefail
+          mkdir -p "$RUNNER_TEMP/court-deps" surface/{before,after}
+          npm install --prefix "$RUNNER_TEMP/court-deps" --ignore-scripts --no-audit --no-fund three@0.170.0
+          for pair in baseline:before candidate:after; do
+            src="${pair%:*}/axiom0-casino/floor"
+            dest="surface/${pair#*:}"
+            for f in courtroom.js courtroom.html courtroom.css court-people.js court-cases.js court-offences.js underground-store.js underground-core.js bb-speech.js kc-mind.js kc-court.js kc-home.js kc-municipal-justice.js kc-souls.js kc-grid.js kc-society.js kc-living-core.js simkit-core.js truth-ave-humans.js; do
+              cp "$src/$f" "$dest/"
+            done
+            cp "$RUNNER_TEMP/court-deps/node_modules/three/build/three.module.js" "$dest/"
+            printf '\nwindow.__chairTest={camera,renderer,scene,high,ready:()=>!!people,setView(){tPos.set(4.35,1.45,-11.15);tLook.set(2.9,.77,-9.3);smoothPos.copy(tPos);look.copy(tLook);camera.position.copy(tPos);camera.lookAt(look);}};\n' >> "$dest/courtroom.js"
+          done
+          for f in surface/before/*; do
+            if [ "${f##*/}" != courtroom.js ]; then cmp "$f" "surface/after/${f##*/}"; fi
+          done
+          python -m pip install playwright==1.56.0 Pillow==11.3.0
+          python -m playwright install --with-deps chromium
+      - name: Paired actual local game desktop and touch
+        run: python candidate/tests/realism/courtroom-chair-browser.py surface evidence
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: courtroom-chair-evidence
+          path: evidence/
