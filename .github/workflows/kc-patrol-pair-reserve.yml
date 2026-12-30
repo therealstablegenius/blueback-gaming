@@ -1,0 +1,59 @@
+name: KC patrol and mobile clearance paired reserve evidence
+on:
+  pull_request:
+    branches: [main]
+    paths:
+      - 'docs/engineering/kc-patrol-pair/**'
+      - '.github/workflows/kc-patrol-pair-reserve.yml'
+permissions:
+  contents: read
+jobs:
+  pair:
+    if: github.head_ref == 'reserve/kc-patrol-pair-evidence-20261229'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 25
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: ${{ github.event.pull_request.head.sha }}
+          persist-credentials: false
+          fetch-depth: 2
+      - name: Pin exact main and evidence-only scope
+        run: |
+          test "$(git rev-parse HEAD^)" = 829736141031806d5b3200eb0d256484767776e1
+          test "$(git diff --name-only HEAD^ HEAD | sort)" = "$(printf '%s\n' .github/workflows/kc-patrol-pair-reserve.yml docs/engineering/kc-patrol-pair/harness.mjs docs/engineering/kc-patrol-pair/inventory.mjs docs/engineering/kc-patrol-pair/prepare.mjs | sort)"
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '24'
+      - run: npm install --no-audit --no-fund
+      - run: npm ci && npx playwright install --with-deps chromium
+        working-directory: engine/axiom
+      - name: Exact packaging-only leg
+        run: |
+          node docs/engineering/kc-patrol-pair/prepare.mjs packaging
+          node --test deploy/test-kc-patrol-build-inventory.mjs
+          npm run build:casino
+          cmp axiom0-casino/floor/kc-on-the-beat.js dist-casino/casino-floor/kc-on-the-beat.js
+      - name: Require specific reproduced mobile failure on packaging-only leg
+        run: |
+          if node deploy/check-kc-patrol-build-stability.mjs; then echo "Baseline did not reproduce expected overlap; review"; exit 1; fi
+          node docs/engineering/kc-patrol-pair/prepare.mjs baseline-evidence
+          mv kc-patrol-build-stability-evidence kc-patrol-pair-baseline
+      - name: Existing clearance fix, exact separate assembled candidate
+        run: |
+          node docs/engineering/kc-patrol-pair/prepare.mjs clearance
+          npm run build:casino
+          cmp axiom0-casino/floor/kc-on-the-beat.js dist-casino/casino-floor/kc-on-the-beat.js
+          node deploy/check-kc-patrol-build-stability.mjs
+          node docs/engineering/kc-patrol-pair/prepare.mjs candidate-evidence
+      - name: Full root regression on combined disposable build
+        if: always()
+        run: npm test
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: kc-patrol-pair-evidence
+          path: |
+            kc-patrol-pair-baseline/
+            kc-patrol-build-stability-evidence/
+          if-no-files-found: warn
