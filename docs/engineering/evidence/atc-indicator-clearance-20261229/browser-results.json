@@ -1,0 +1,254 @@
+[
+  {
+    "variant": "baseline",
+    "profile": "desktop",
+    "first": {
+      "engine": "three.js r170",
+      "tick": "0",
+      "owner": "",
+      "amber": "-72",
+      "azure": "-72",
+      "calls": "46",
+      "triangles": "3268",
+      "width": 835,
+      "height": 440
+    },
+    "crossing": {
+      "engine": "three.js r170",
+      "tick": "72",
+      "owner": "amber",
+      "amber": "0",
+      "azure": "-24",
+      "calls": "46",
+      "triangles": "3268",
+      "width": 835,
+      "height": 440
+    },
+    "fault": {
+      "engine": "three.js r170",
+      "tick": "96",
+      "owner": "amber",
+      "amber": "0",
+      "azure": "-24",
+      "calls": "45",
+      "triangles": "3188",
+      "width": 835,
+      "height": 440
+    },
+    "final": {
+      "engine": "three.js r170",
+      "tick": "228",
+      "owner": "",
+      "amber": "72",
+      "azure": "72",
+      "calls": "46",
+      "triangles": "3268",
+      "width": 835,
+      "height": 440
+    },
+    "times_count": 19,
+    "render_submit_ms": [
+      1.3999999985098839,
+      15.700000002980232,
+      15.700000002980232
+    ],
+    "contextLostReload": true,
+    "overflow": {
+      "scroll": 1280,
+      "width": 1280
+    },
+    "errors": [],
+    "httpErrors": [],
+    "external": [],
+    "failedRequests": []
+  },
+  {
+    "variant": "baseline",
+    "profile": "mobile",
+    "first": {
+      "engine": "three.js r170",
+      "tick": "0",
+      "owner": "",
+      "amber": "-72",
+      "azure": "-72",
+      "calls": "46",
+      "triangles": "3268",
+      "width": 365,
+      "height": 350
+    },
+    "crossing": {
+      "engine": "three.js r170",
+      "tick": "72",
+      "owner": "amber",
+      "amber": "0",
+      "azure": "-24",
+      "calls": "46",
+      "triangles": "3268",
+      "width": 365,
+      "height": 350
+    },
+    "fault": {
+      "engine": "three.js r170",
+      "tick": "96",
+      "owner": "amber",
+      "amber": "0",
+      "azure": "-24",
+      "calls": "45",
+      "triangles": "3188",
+      "width": 365,
+      "height": 350
+    },
+    "final": {
+      "engine": "three.js r170",
+      "tick": "228",
+      "owner": "",
+      "amber": "72",
+      "azure": "72",
+      "calls": "46",
+      "triangles": "3268",
+      "width": 365,
+      "height": 350
+    },
+    "times_count": 19,
+    "render_submit_ms": [
+      1,
+      17.600000001490116,
+      17.600000001490116
+    ],
+    "contextLostReload": true,
+    "overflow": {
+      "scroll": 390,
+      "width": 390
+    },
+    "errors": [],
+    "httpErrors": [],
+    "external": [],
+    "failedRequests": []
+  },
+  {
+    "variant": "candidate",
+    "profile": "desktop",
+    "first": {
+      "engine": "three.js r170",
+      "tick": "0",
+      "owner": "",
+      "amber": "-72",
+      "azure": "-72",
+      "calls": "46",
+      "triangles": "3268",
+      "width": 835,
+      "height": 440
+    },
+    "crossing": {
+      "engine": "three.js r170",
+      "tick": "72",
+      "owner": "amber",
+      "amber": "0",
+      "azure": "-24",
+      "calls": "46",
+      "triangles": "3268",
+      "width": 835,
+      "height": 440
+    },
+    "fault": {
+      "engine": "three.js r170",
+      "tick": "96",
+      "owner": "amber",
+      "amber": "0",
+      "azure": "-24",
+      "calls": "45",
+      "triangles": "3188",
+      "width": 835,
+      "height": 440
+    },
+    "final": {
+      "engine": "three.js r170",
+      "tick": "228",
+      "owner": "",
+      "amber": "72",
+      "azure": "72",
+      "calls": "46",
+      "triangles": "3268",
+      "width": 835,
+      "height": 440
+    },
+    "times_count": 19,
+    "render_submit_ms": [
+      2.3000000044703484,
+      13.899999998509884,
+      13.899999998509884
+    ],
+    "contextLostReload": true,
+    "overflow": {
+      "scroll": 1280,
+      "width": 1280
+    },
+    "errors": [],
+    "httpErrors": [],
+    "external": [],
+    "failedRequests": []
+  },
+  {
+    "variant": "candidate",
+    "profile": "mobile",
+    "first": {
+      "engine": "three.js r170",
+      "tick": "0",
+      "owner": "",
+      "amber": "-72",
+      "azure": "-72",
+      "calls": "46",
+      "triangles": "3268",
+      "width": 365,
+      "height": 350
+    },
+    "crossing": {
+      "engine": "three.js r170",
+      "tick": "72",
+      "owner": "amber",
+      "amber": "0",
+      "azure": "-24",
+      "calls": "46",
+      "triangles": "3268",
+      "width": 365,
+      "height": 350
+    },
+    "fault": {
+      "engine": "three.js r170",
+      "tick": "96",
+      "owner": "amber",
+      "amber": "0",
+      "azure": "-24",
+      "calls": "45",
+      "triangles": "3188",
+      "width": 365,
+      "height": 350
+    },
+    "final": {
+      "engine": "three.js r170",
+      "tick": "228",
+      "owner": "",
+      "amber": "72",
+      "azure": "72",
+      "calls": "46",
+      "triangles": "3268",
+      "width": 365,
+      "height": 350
+    },
+    "times_count": 19,
+    "render_submit_ms": [
+      1.5,
+      16.200000002980232,
+      16.200000002980232
+    ],
+    "contextLostReload": true,
+    "overflow": {
+      "scroll": 390,
+      "width": 390
+    },
+    "errors": [],
+    "httpErrors": [],
+    "external": [],
+    "failedRequests": []
+  }
+]

@@ -1,0 +1,77 @@
+✔ persisted hide preserves a gate reservation and simulated model position, pauses RAF, restores once (7.167504ms)
+✔ all synthetic input routes, resize and narration are inert while cached (3.048435ms)
+✔ repeated cached trips retain one scene; terminal pagehide disposes exactly once and removes listeners (1.338017ms)
+✔ hidden tab blocks input and pauses without wall-clock catch-up; explicit restart uses new epoch (1.515264ms)
+✔ context loss during cache suspension cannot be resurrected; terminal disposal still works (1.12784ms)
+✔ reduced-motion cache restoration retains manual stepping and disables automatic run (0.913487ms)
+✔ cached page shown while hidden stays inert until actual visibility returns, with no auto-run (2.657286ms)
+✔ initial graphics failure cannot re-enable any controls even after returning from history (0.664492ms)
+actual model maximum axis span 3.354000091552735
+admissible discrete AABB pairs 18816 minimum horizontal gap 2.9369999885559075
+✔ baseline reproduction: generic placement permits overlapping model aircraft and credits occupied target (8.322115ms)
+✔ simultaneous requests reserve exactly one crossing; complete both; bounded ticks (1.473421ms)
+✔ first request wins simultaneous arrivals; later hold retains ownership (0.485391ms)
+✔ synthetic link loss freezes occupied marker, retains owner, rejects phantom restart (0.926266ms)
+✔ exact tick replay across arbitrary batch sizes and deterministic faults (0.884193ms)
+✔ fuzz deterministic crossing invariant over 32 action seeds, 800 ticks each (50.705064ms)
+✔ invalid inputs fail before mutating; reset is exact (1.025766ms)
+✔ actual original Three geometry follows discrete state, levers, observation and gate; no intersecting AABBs for every successful scenario tick (126.164004ms)
+✔ school preview links new room without replacing prior entry or Q&A/course content (0.72297ms)
+✔ all admissible discrete marker pairs have separated actual geometry envelopes (10.191854ms)
+✔ idle and fault scenarios have a fixed time budget and require reset (6.321669ms)
+indicator elevation vs rendered support -0.027500003650784498
+{"checked":290,"overlap":32,"vertexPoses":18,"verticesInside":19248,"minGap":0}
+✖ ownership indicator rests on actual board surface outside both track lanes (160.933371ms)
+✖ actual aircraft envelopes and transformed mesh vertices clear indicator across all discrete positions (92.2068ms)
+✔ relocation preserves original ownership colors and indicator dimensions (5.432559ms)
+ℹ tests 22
+ℹ suites 0
+ℹ pass 20
+ℹ fail 2
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 775.761638
+
+✖ failing tests:
+
+test at school-simulators/atc-workshop/atc-indicator-clearance.test.mjs:14:1
+✖ ownership indicator rests on actual board surface outside both track lanes (160.933371ms)
+  AssertionError [ERR_ASSERTION]: indicator bottom must be flush with the rendered support
+      at file:///workspace/scratch/ec614bf7c273/atc2351/parent/school-simulators/atc-workshop/atc-indicator-clearance.test.mjs:25:2
+      at readWithBoard (file:///workspace/scratch/ec614bf7c273/atc2351/parent/school-simulators/atc-workshop/atc-indicator-clearance.test.mjs:11:13)
+      at TestContext.<anonymous> (file:///workspace/scratch/ec614bf7c273/atc2351/parent/school-simulators/atc-workshop/atc-indicator-clearance.test.mjs:14:87)
+      at Test.runInAsyncScope (node:internal/test_runner/test:882:14)
+      at Test.run (node:internal/test_runner/test:1432:25)
+      at Test.start (node:internal/test_runner/test:1292:17)
+      at startSubtestAfterBootstrap (node:internal/test_runner/harness:358:17) {
+    generatedMessage: false,
+    code: 'ERR_ASSERTION',
+    actual: false,
+    expected: true,
+    operator: '==',
+    diff: 'simple'
+  }
+
+test at school-simulators/atc-workshop/atc-indicator-clearance.test.mjs:30:1
+✖ actual aircraft envelopes and transformed mesh vertices clear indicator across all discrete positions (92.2068ms)
+  AssertionError [ERR_ASSERTION]: conservative full mesh envelopes must not overlap indicator
+  
+  32 !== 0
+  
+      at file:///workspace/scratch/ec614bf7c273/atc2351/parent/school-simulators/atc-workshop/atc-indicator-clearance.test.mjs:66:9
+      at readWithBoard (file:///workspace/scratch/ec614bf7c273/atc2351/parent/school-simulators/atc-workshop/atc-indicator-clearance.test.mjs:11:13)
+      at TestContext.<anonymous> (file:///workspace/scratch/ec614bf7c273/atc2351/parent/school-simulators/atc-workshop/atc-indicator-clearance.test.mjs:30:114)
+      at Test.runInAsyncScope (node:internal/test_runner/test:882:14)
+      at Test.run (node:internal/test_runner/test:1432:25)
+      at Test.processPendingSubtests (node:internal/test_runner/test:1004:18)
+      at Test.postRun (node:internal/test_runner/test:1572:19)
+      at Test.run (node:internal/test_runner/test:1497:12)
+      at async startSubtestAfterBootstrap (node:internal/test_runner/harness:358:3) {
+    generatedMessage: false,
+    code: 'ERR_ASSERTION',
+    actual: 32,
+    expected: 0,
+    operator: 'strictEqual',
+    diff: 'simple'
+  }

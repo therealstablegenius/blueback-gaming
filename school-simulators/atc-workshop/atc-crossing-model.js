@@ -29,7 +29,8 @@ export function createBoard(THREE,solo){
   const lamp=cyl(console,.32,.14,1.45,.74,0,red);
   tracks[id]={plane,group,gate,arm,lever,lamp,marker};
  }
- const indicator=cyl(root,.75,.18,0,.12,0,cream);
+ // Seat the existing ownership puck on an unused tabletop quadrant, clear of both aircraft paths.
+ const indicator=cyl(root,.75,.18,8,.09,8,cream);
  function update(s){
   for(const id of IDS){const t=s.tracks[id],o=tracks[id],p=position(id,t);
    o.group.position.set(p[0],0,p[1]);o.arm.rotation.z=s.owner===id?Math.PI*.49:0;
