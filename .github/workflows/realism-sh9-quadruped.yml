@@ -1,0 +1,33 @@
+name: SH9 quadruped ground contact reserve evidence
+on:
+  pull_request:
+    paths:
+      - 'public/slaughterhouse9/cave-kit.js'
+      - 'tests/realism/sh9-quadruped-*'
+      - '.github/workflows/realism-sh9-quadruped.yml'
+permissions:
+  contents: read
+jobs:
+  paired:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+          ref: ${{ github.event.pull_request.head.sha }}
+          persist-credentials: false
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 24
+      - run: npm ci --prefix engine/axiom --no-audit --no-fund
+      - run: node --input-type=module --check < public/slaughterhouse9/cave-kit.js && node --check tests/realism/sh9-quadruped-geometry.mjs && node --check tests/realism/sh9-quadruped-browser.mjs
+      - run: node tests/realism/sh9-quadruped-geometry.mjs
+      - run: engine/axiom/node_modules/.bin/playwright install --with-deps chromium
+      - run: node tests/realism/sh9-quadruped-browser.mjs
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: sh9-quadruped-paired
+          path: artifacts/sh9-quadruped
+          if-no-files-found: ignore
