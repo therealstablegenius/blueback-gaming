@@ -1,6 +1,6 @@
 # Blueback realism rotation — 2026-12-30 06:47 CST
 
-Exact main `fefa5cf867fc1cba7c933ef12eba965977b8c9f6`; exact universe blob `24d6e66064967d93da08f8e8ffebeee7adb0f383`; 60 unique source doors, not confirmed live playability. See [previous complete ledger](https://github.com/therealstablegenius/blueback-gaming/blob/13496beb1e14576f3be2ad16cfc496ef2b299369/docs/realism-evidence/2026-12-30-holler-stray-paws/coverage.md) for previous reserve coverage and additional game components; carry forward unchanged. This pass selects only **Paseo's fictional standalone mansion basketball prop**, independent of prior street-lamp and facade work. See README for local geometry results. Browser pending, all releases HOLD. 
+Exact main `fefa5cf867fc1cba7c933ef12eba965977b8c9f6`; exact universe blob `24d6e66064967d93da08f8e8ffebeee7adb0f383`; 60 unique source doors, not confirmed live playability. See [previous complete ledger](https://github.com/therealstablegenius/blueback-gaming/blob/13496beb1e14576f3be2ad16cfc496ef2b299369/docs/realism-evidence/2026-12-30-holler-stray-paws/coverage.md) for previous reserve coverage and additional game components; carry forward unchanged. This pass selects only **Paseo's fictional standalone mansion basketball prop**, independent of prior street-lamp and facade work. See README for local geometry results. Scoped paired desktop/touch browser QA and graphics gate succeeded at exact tested head f961df38; all releases HOLD. 
 
 | Door | Title | Route | This pass |
 |---|---|---|---|
@@ -19,7 +19,7 @@ Exact main `fefa5cf867fc1cba7c933ef12eba965977b8c9f6`; exact universe blob `24d6
 | mall | THE HOWARD MALL | `/mall` | Prior ledger retained; not retested |
 | queen | INFINITE QUEEN | `/infinite-queen` | Prior ledger retained; not retested |
 | prospect | PROSPECT | `/prospect` | Prior ledger retained; not retested |
-| paseo | PASEO | `/paseo` | Current: 170 mm rim gap bridged; 25 source-derived contact checks, 696 rules comparisons; 12 added triangles |
+| paseo | PASEO | `/paseo` | Current: 170 mm rim gap bridged; 25/25 actual browser contact samples; 696 equal rules comparisons; 4/4 paired browser cases; +1 call/+12 triangles, both low-quality tiers |
 | keeper | KEEPER OF THE RAGE | `/keeper-of-the-rage` | Prior ledger retained; not retested |
 | she-devil | SHE DEVIL | `/she-devil` | Prior ledger retained; not retested |
 | heist | BLUEBACK HEIST | `/heist` | Prior ledger retained; not retested |
