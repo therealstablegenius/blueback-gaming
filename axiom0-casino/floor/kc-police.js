@@ -200,6 +200,7 @@ export class Police {
       let street = null, bd = 42;
       for (const s of this.traffic.streets || []) for (const p of s.pts) { const d = Math.hypot(p.x - P.x, p.z - P.z); if (d < bd) { bd = d; street = s; } }
       this.roadClass = !street ? 'local' : street.cls === 1 ? 'highway' : street.arterial ? 'arterial' : 'local';
+      this.postedStreet = street; // the Living Code (piece 6): the posted segment the citation resolver reads
       let nd = Infinity;
       for (const a of Object.values(this.anchorPts)) nd = Math.min(nd, Math.hypot(a.x - P.x, a.z - P.z));
       this.rural = nd > 20000;
@@ -212,6 +213,7 @@ export class Police {
       tickEnforcement(this.state, {
         dt, x: P.x, z: P.z, speedMph, roadClass: this.roadClass, isRuralCorridor: this.rural,
         hasPatrolNearby, nodeViolation, polygons: this.polygons, now: Date.now(),
+        postedLimit: this.postedStreet ? Math.round(speedOf(this.postedStreet) * 2.237) : null,
       });
       /* §4: on jurisdiction change — lock tone + radio squelch for the new profile */
       if (this.state.jurisdictionId !== prevJurisdiction) {

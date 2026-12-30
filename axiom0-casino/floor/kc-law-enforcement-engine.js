@@ -14,6 +14,13 @@
 import { POLICE_ROSTER } from './kc-police-roster.js';
 import { MUNICIPAL_LAWS, getEffectiveSpeedLimit } from './kc-municipal-laws.js';
 import { resolveLawLink } from './kc-law-link-guard.js';
+import { resolveCitation } from './kc-law-citations.js';
+
+/* THE LIVING CODE (staged institution build, 2026-12-29): additive changes only —
+ * (a) Kansas City citations carry their real KCMO section via kc-law-citations.js;
+ * (b) where the instituted code sets no general limit (KC highway), the world's
+ * posted segment limit (frame.postedLimit) governs, and speeding is not evaluated
+ * on that class when no posted limit is known. All other logic verbatim. */
 
 const STORAGE_KEY = 'living_city_driving_record_v2';
 
@@ -77,13 +84,14 @@ export function tickEnforcement(state, frame) {
   } = frame;
 
   const nextJurisdiction = resolveJurisdiction(x, z, polygons);
-  const limit = getEffectiveSpeedLimit(nextJurisdiction, roadClass, isRuralCorridor);
+  const codeLimit = getEffectiveSpeedLimit(nextJurisdiction, roadClass, isRuralCorridor);
+  const limit = codeLimit ?? (typeof frame.postedLimit === 'number' ? frame.postedLimit : null);
   const law = MUNICIPAL_LAWS[nextJurisdiction] || MUNICIPAL_LAWS.corridor_hp;
 
   if (nextJurisdiction !== state.jurisdictionId && now - state.lastBannerAt > 3000) {
     state.jurisdictionId = nextJurisdiction;
     state.lastBannerAt = now;
-    state.bannerText = `Now entering ${law.jurisdiction} — ${law.department} · limit ${limit}`;
+    state.bannerText = `Now entering ${law.jurisdiction} — ${law.department} · limit ${limit ?? 'posted'}`;
   }
 
   // Pull-over always ends pursuit cleanly
@@ -96,6 +104,8 @@ export function tickEnforcement(state, frame) {
           jurisdictionId: state.pendingViolation?.jurisdictionId || state.jurisdictionId,
           violationType: state.pendingViolation?.type || 'speeding',
           mphOver: state.pendingViolation?.mphOver || 0,
+          roadClass: state.pendingViolation?.roadClass || roadClass,
+          limit: state.pendingViolation?.limit ?? limit,
           fleeSeconds: state.fleeSeconds,
           record
         });
@@ -118,14 +128,14 @@ export function tickEnforcement(state, frame) {
     return state;
   }
 
-  const mphOver = speedMph - limit;
-  if (mphOver >= 7) {
+  const mphOver = limit == null ? 0 : speedMph - limit;
+  if (limit != null && mphOver >= 7) {
     state.speedingTimer += dt;
     if (state.speedingTimer >= 2.5) {
       state.pursuitActive = true;
       state.fleeSeconds = 0;
       state.speedingTimer = 0;
-      state.pendingViolation = { jurisdictionId: state.jurisdictionId, type: 'speeding', mphOver };
+      state.pendingViolation = { jurisdictionId: state.jurisdictionId, type: 'speeding', mphOver, roadClass, limit };
     }
   } else {
     state.speedingTimer = Math.max(0, state.speedingTimer - dt * 0.5);
@@ -143,14 +153,20 @@ export function tickEnforcement(state, frame) {
   return state;
 }
 
-export function evaluateViolation({ jurisdictionId, violationType, mphOver = 0, fleeSeconds = 0, record }) {
+export function evaluateViolation({ jurisdictionId, violationType, mphOver = 0, roadClass = null, limit = null, fleeSeconds = 0, record }) {
   const law = MUNICIPAL_LAWS[jurisdictionId] || MUNICIPAL_LAWS.corridor_hp;
   const officer = pickOfficer(jurisdictionId);
   const lawLink = resolveLawLink(law.lawRef);
   const isFirst = record.warnings === 0 && record.tickets === 0;
 
+  const codeCitation = jurisdictionId === 'kansas_city'
+    ? resolveCitation({ jurisdictionId, violationType, mphOver, roadClass, limit })
+    : null;
+
   if (isFirst) {
     return {
+      codeSection: codeCitation?.section || null,
+      citationText: codeCitation?.citationText || null,
       id: `WRN-${Date.now()}`,
       type: 'WARNING',
       violation: violationType === 'speeding' ? `Speeding (+${Math.round(mphOver)} mph)` : SIGNAL_FINE.label,
@@ -184,6 +200,8 @@ export function evaluateViolation({ jurisdictionId, violationType, mphOver = 0, 
   const fleeMult = 1 + fleeTicks * 0.25;
 
   return {
+    codeSection: codeCitation?.section || null,
+    citationText: codeCitation?.citationText || null,
     id: `TKT-${Date.now()}`,
     type: 'TICKET',
     violation: label,
