@@ -1,0 +1,66 @@
+name: Yard-only release isolation
+on:
+  pull_request:
+    paths:
+      - 'axiom0-casino/floor/court-3d.js'
+      - '.github/workflows/yard-only-release-isolation.yml'
+permissions:
+  contents: read
+jobs:
+  isolation:
+    if: github.head_ref == 'realism/yard-backstop-20261229-2247'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 25
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: ${{ github.event.pull_request.head.sha }}
+          fetch-depth: 12
+          persist-credentials: false
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 24
+      - name: Confirm exact baseline and only authorized runtime delta
+        run: |
+          set -euo pipefail
+          git cat-file -e e2b1ba45c622f6fef03598554f8a8dddf795ab4d^{commit}
+          git diff --name-only e2b1ba45c622f6fef03598554f8a8dddf795ab4d HEAD > "$RUNNER_TEMP/paths.txt"
+          cat "$RUNNER_TEMP/paths.txt"
+          test "$(git diff --name-only e2b1ba45c622f6fef03598554f8a8dddf795ab4d HEAD -- axiom0-casino/floor)" = axiom0-casino/floor/court-3d.js
+          if grep -Ev '^(axiom0-casino/floor/court-3d\.js|docs/realism-evidence/2026-12-29-yard-backstop/|tests/realism/yard-backstop-|\.github/workflows/(realism-yard-backstop|yard-only-release-isolation)\.yml)' "$RUNNER_TEMP/paths.txt"; then exit 1; fi
+          test "$(git hash-object axiom0-casino/floor/court-3d.js)" = e47060baa940bed8f986dd1d7107a6d70882ba71
+      - run: npm install --no-audit --no-fund
+      - name: Exact candidate release regressions (no deployment)
+        run: |
+          npm run build:casino
+          npm run verify:saas
+          npm run test:genine
+          npm run test:azure
+          node --test deploy/test-lab-audio.mjs deploy/test-retain-media.mjs
+      - name: Record full candidate asset manifest and baseline asset manifest
+        run: |
+          set -euo pipefail
+          (cd dist-casino && find . -type f -print0 | sort -z | xargs -0 sha256sum) > "$RUNNER_TEMP/candidate.sha"
+          git switch --detach e2b1ba45c622f6fef03598554f8a8dddf795ab4d
+          npm run build:casino
+          (cd dist-casino && find . -type f -print0 | sort -z | xargs -0 sha256sum) > "$RUNNER_TEMP/baseline.sha"
+          python - <<'PY'
+          import os,pathlib,json
+          t=pathlib.Path(os.environ['RUNNER_TEMP'])
+          def manifest(p):
+              return {line.split('  ',1)[1]:line.split('  ',1)[0] for line in p.read_text().splitlines()}
+          a,b=manifest(t/'baseline.sha'),manifest(t/'candidate.sha')
+          deleted=sorted(a.keys()-b.keys()); added=sorted(b.keys()-a.keys())
+          changed=sorted(k for k in a.keys() & b.keys() if a[k]!=b[k])
+          report={'baseline_count':len(a),'candidate_count':len(b),'removed':deleted,'added':added,'changed':changed,'map_examples':{k:a[k] for k in a if k in ('./casino-floor/kc-3d.html','./casino-floor/kc-3d.js','./casino-floor/truth-ave.html','./casino-floor/truth-ave.js','./casino-floor/i70.html','./casino-floor/i70.js')}}
+          (t/'yard-isolation.json').write_text(json.dumps(report,indent=2))
+          print(json.dumps(report,indent=2))
+          assert not deleted and not added and changed==['./casino-floor/court-3d.js'], 'Shared built payload changed beyond Yard Court'
+          assert len(report['map_examples'])==6
+          PY
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: yard-isolation
+          path: ${{ runner.temp }}/yard-isolation.json
+          if-no-files-found: ignore
