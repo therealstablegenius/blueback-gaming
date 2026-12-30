@@ -329,15 +329,85 @@ function buildHouse(parent, opt) {
   const lamp2 = new THREE.PointLight(0xffb36b, 0.5, 12, 1.5); lamp2.position.set(-9, 2.2, 0); parent.add(lamp2);
   return { typewriter, turntable: tt, disc, keyMesh, fireLight, bed };
 }
+// Original generic manual wheelchair. Metres; +Z is forward. No map or gameplay geometry.
+let wheelchairKit;
+function makeWheelchairKit() {
+  // One shared mesh/material kit per page; mobile avoids dense spokes and tire rings.
+  const tier = navigator.maxTouchPoints > 0 ? 'mobile' : devicePixelRatio > 1 ? 'high' : 'medium';
+  const sides = { mobile: 16, medium: 20, high: 24 }[tier];
+  const spokes = { mobile: 6, medium: 8, high: 12 }[tier];
+  const ring = (radius, tube) => new THREE.TorusGeometry(radius, tube, tier === 'high' ? 8 : 6, sides);
+  return {
+    tier, spokes, unitBox: new THREE.BoxGeometry(1, 1, 1),
+    rod: new THREE.CylinderGeometry(1, 1, 1, 8),
+    rear: ring(0.285, 0.020), handrim: ring(0.238, 0.009),
+    caster: ring(0.080, 0.015),
+    steel: new THREE.MeshStandardMaterial({ color: 0x66717a, metalness: 0.76, roughness: 0.42 }),
+    rubber: new THREE.MeshStandardMaterial({ color: 0x141517, metalness: 0, roughness: 0.94 }),
+    upholstery: new THREE.MeshStandardMaterial({ color: 0x752a2a, metalness: 0, roughness: 0.86 })
+  };
+}
 function buildWheelchair(parent, x, z) {
-  const g = new THREE.Group(); g.position.set(x, 0, z); parent.add(g);
-  const wheelG = new THREE.TorusGeometry(0.42, 0.045, 8, 20);
-  [-0.33, 0.33].forEach(dx => {
-    const w = new THREE.Mesh(wheelG, MAT.black); w.position.set(dx, 0.42, 0.1); g.add(w);
-    const sw = new THREE.Mesh(new THREE.TorusGeometry(0.14, 0.03, 8, 14), MAT.black); sw.position.set(dx, 0.14, -0.42); g.add(sw);
-  });
-  box(g, 0, 0.52, 0, 0.62, 0.07, 0.6, MAT.red); box(g, 0, 0.95, 0.32, 0.62, 0.55, 0.07, MAT.red);
+  const k = wheelchairKit || (wheelchairKit = makeWheelchairKit());
+  const g = new THREE.Group(); g.name = 'manual-wheelchair';
+  g.position.set(x, 0, z); g.userData.qualityTier = k.tier; parent.add(g);
+  function mesh(p, geometry, material, name, px, py, pz) {
+    const m = new THREE.Mesh(geometry, material); m.name = name;
+    m.position.set(px, py, pz); m.castShadow = m.receiveShadow = true; p.add(m); return m;
+  }
+  function block(p, name, px, py, pz, w, h, d, material) {
+    const m = mesh(p, k.unitBox, material, name, px, py, pz); m.scale.set(w, h, d); return m;
+  }
+  function tube(p, name, a, b, radius, material = k.steel) {
+    const start = new THREE.Vector3(...a), end = new THREE.Vector3(...b);
+    const direction = end.clone().sub(start), mid = start.clone().add(end).multiplyScalar(0.5);
+    const m = mesh(p, k.rod, material, name, mid.x, mid.y, mid.z);
+    m.scale.set(radius, direction.length(), radius);
+    m.quaternion.setFromUnitVectors(new THREE.Vector3(0, 1, 0), direction.normalize());
+    return m;
+  }
+  // Seat/backs are supported by continuous steel tubing, not floating panels.
+  block(g, 'seat', 0, 0.475, 0, 0.46, 0.040, 0.44, k.upholstery);
+  block(g, 'backrest', 0, 0.682, -0.223, 0.46, 0.370, 0.040, k.upholstery);
+  for (const sign of [-1, 1]) {
+    const side = sign < 0 ? 'L' : 'R', sx = sign * 0.232;
+    tube(g, 'seat-rail-' + side, [sx,0.447,-0.254], [sx,0.447,0.232], 0.014);
+    tube(g, 'back-cane-' + side, [sx,0.305,-0.220], [sx,0.88,-0.247], 0.014);
+    tube(g, 'push-handle-' + side, [sx,0.88,-0.247], [sx,0.88,-0.345], 0.016, k.rubber);
+    tube(g, 'rear-support-' + side, [sx,0.305,-0.150], [sx,0.447,0.140], 0.015);
+    tube(g, 'front-leg-' + side, [sx,0.447,0.215], [sx,0.145,0.305], 0.016);
+    tube(g, 'caster-fork-' + side, [sx,0.145,0.305], [sx,0.095,0.305], 0.012);
+    tube(g, 'arm-post-' + side, [sx,0.447,0.155], [sx,0.660,0.155], 0.013);
+    tube(g, 'arm-rail-' + side, [sx,0.660,-0.211], [sx,0.660,0.155], 0.013);
+    block(g, 'arm-pad-' + side, sx, 0.680, -0.015, 0.054, 0.032, 0.33, k.rubber);
+    tube(g, 'footrest-stem-' + side, [sx,0.447,0.215], [sign*0.14,0.16,0.435], 0.012);
+    block(g, 'footplate-' + side, sign*0.14,0.15,0.435,0.19,0.022,0.19,k.rubber);
+    // The group rotates about X: tire plane is YZ and its actual outer radius meets y=0.
+    const rear = new THREE.Group(); rear.name = 'rear-wheel-' + side; rear.position.set(sign*0.297,0.305,-0.150);
+    rear.userData.rollRadius = 0.305; g.add(rear);
+    mesh(rear,k.rear,k.rubber,'rear-tire',0,0,0).rotation.y = Math.PI/2;
+    mesh(rear,k.handrim,k.steel,'handrim',sign*0.035,0,0).rotation.y = Math.PI/2;
+    tube(rear,'hub',[-0.024,0,0],[0.024,0,0],0.026);
+    for(let j=0;j<k.spokes;j++){
+      const a=j*2*Math.PI/k.spokes;
+      tube(rear,'spoke',[0,0,0],[0,0.27*Math.cos(a),0.27*Math.sin(a)],0.004);
+    }
+    tube(g,'rear-axle-' + side,[sx,0.305,-0.150],[sign*0.297,0.305,-0.150],0.013);
+    const caster = new THREE.Group(); caster.name = 'caster-wheel-' + side;
+    caster.position.set(sx,0.095,0.305); caster.userData.rollRadius = 0.095;g.add(caster);
+    mesh(caster,k.caster,k.rubber,'caster-tire',0,0,0).rotation.y = Math.PI/2;
+    tube(caster,'caster-hub',[-0.021,0,0],[0.021,0,0],0.039);
+  }
+  tube(g,'crossbrace-a',[-0.232,0.447,-0.04],[0.232,0.305,-0.04],0.013);
+  tube(g,'crossbrace-b',[0.232,0.447,0.04],[-0.232,0.305,0.04],0.013);
+  tube(g,'rear-crossbar',[-0.232,0.305,-0.150],[0.232,0.305,-0.150],0.015);
   return g;
+}
+// Visual roll follows already-computed forward travel; never changes position, speed, input or collision.
+function rollWheelchair(chair, distance) {
+  for (const wheel of chair.children) if (wheel.userData.rollRadius) {
+    wheel.rotation.x = (wheel.rotation.x + distance / wheel.userData.rollRadius) % (Math.PI * 2);
+  }
 }
 function buildStreet(parent, opt) {
   opt = opt || {};
@@ -1390,7 +1460,7 @@ const LEVELS = [null,
       L.chair.x = clamp(L.chair.x + steer * dt * 6.5, -5.5, 5.5);
       L.chair.z += L.chair.speed * dt;
       player.pos.set(L.chair.x, 0, L.chair.z);
-      if (player.vehicleChair) { player.vehicleChair.position.set(L.chair.x, 0, L.chair.z); player.vehicleChair.rotation.y = steer * 0.2; }
+      if (player.vehicleChair) { player.vehicleChair.position.set(L.chair.x, 0, L.chair.z); player.vehicleChair.rotation.y = steer * 0.2; rollWheelchair(player.vehicleChair, L.chair.speed * dt); }
       camOverride = () => {
         camera.position.lerp(new THREE.Vector3(L.chair.x * 0.8, 3.2, L.chair.z - 8), 0.12);
         camera.lookAt(L.chair.x, 0.8, L.chair.z + 10);

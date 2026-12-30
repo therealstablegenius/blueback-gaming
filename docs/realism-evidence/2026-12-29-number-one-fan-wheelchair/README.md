@@ -1,0 +1,38 @@
+# Number One Fan — original wheelchair prop physical contact (reserve only)
+
+2026-12-29 CST. **HOLD: no main merge, production write, map expansion, map activation, rollback or deployment.** Main and candidate baseline `829736141031806d5b3200eb0d256484767776e1`. Dedicated Don branch `1c87fde006311308057cfebc6186f38cb372e8e6` unchanged. Gallery and route evidence: `public/index.html`, `src/site-assets.ts`, and the title folder. Open #589 is a separate lobby-route repair; no overlap. The only runtime change is the existing title-specific wheelchair prop and distance-driven visual wheel spin, not map data, routes, coordinates, boundaries, collision, physics, speed, chapter objectives, characters, save, narration, audio, other games, shared engine, or source map. It is not a model of any real address; this is generic original scene dressing.
+
+## Verified defect and change
+In the exact original source (game.js blob `be63e03c31c2a140118d8a20029a031fe8ba5921`), four torus tires lay in the XY plane (axis Z), so the two large rings were oriented across rather than along the forward travel direction. Their centers were too low for tire outer radii. Actual mesh vertices penetrated the floor by 45 mm (rear) and ~25.738 mm (caster). Flat panels lacked a continuous support frame. Candidate game.js blob `936af238f1eac6d25cc6d9f64cfb423b27c6afb5` replaces only this geometry with metric generic original frame tubing, rear axle/hubs, aligned four tires, hand rims/spokes, arm supports, push handles, footrests and supported red upholstery. Rear wheels and front casters turn around X (forward +Z); one visual update follows existing forward displacement. The movement/collision model and anchor are byte-identical, bar the added visual call. Existing separate Level 9 invisible occupant behavior remains; the player model is not seated or animated in this milestone. No clinical, mobility-device engineering or exact manufacturer replica claim.
+
+| Metric | Original | Candidate |
+|---|---:|---:|
+| Envelope (W × H × D) | 1.590 × 1.270 × 0.805 m | 0.680–0.682 × 0.896 × 0.985 m |
+| Large tire diameter | 0.930 m | 0.610 m |
+| Caster diameter (nominal) | 0.340 m | 0.190 m |
+| Seat top | 0.555 m | 0.495 m |
+| Floor intersections at rest | 4 | 0 (tolerance 1 μm) |
+| Wheel axis | Z | X |
+| Triangles (one chair) | 1,112 | high 4,008; medium 2,888; mobile 2,472 |
+| Meshes (one chair) | 6 | high 63; medium 55; mobile 51 |
+| Unique geometry / materials (one chair) | 5 / 2 | 5 / 3 across tiers |
+| All mesh geometry/material identities shared across two copies | no | yes |
+
+Materials: rubber roughness .94/metalness 0; original red upholstery .86/0; steel .42/.76. No external textures, PBR maps, external models, GLB, compression, or shared library changes. High/medium/mobile choose the existing browser device DPR and touch signal; 24/20/16 circular segments and 12/8/6 spokes. This is a detail-budget heuristic, not hardware profiling; primitive transparency/suspension/caster swivel, occupant and steering-linked differential roll are not simulated. The faceted rolling tire can deviate slightly from ideal round contact between vertices; rest plane contact is measured, no new collider. Geometry and material instances are shared across the existing parked and moving variants. Draw-call count increases; no real device/frame-time evidence.
+
+Reference: publicly accessible FDA [K180309, p. 5](https://www.accessdata.fda.gov/cdrh_docs/pdf18/K180309.pdf#page=5) reports example manual wheelchair physical and wheel dimensions (610 mm rear wheel, 190 mm caster, 488 mm seat height). Only factual dimensional guidance informed our approximate generic design; no drawings, brand, CAD, photos, manufacturing specifications, text, or source product geometry copied. New original code geometry is generated at runtime by the existing title engine. Three.js r160 was already the title's pinned CDN dependency. For tests only, its exact [r160 public MIT source](https://github.com/mrdoob/three.js/blob/r160/build/three.min.js) was read through GitHub (blob `0c2f4ba351000d47f413873d8bb9c1a2f18cb37a`, sha256 `170c6789f43217c96b3170f4b42fafe135de7f7cd48497a4218f9757ee1d49fa`; [MIT license](https://github.com/mrdoob/three.js/blob/r160/LICENSE)). It is not added to deployment or redistributed by this commit. Existing AXIOM r170 engine, asset configuration and render pipeline reviewed; no engine adoption or cross-game compatibility assumed.
+
+## Reproducible tests and fixed-camera evidence
+
+- Actual Three r160 Node tests: **9/9 passed**. Baseline defect reproduction, all three tier metrics/support/materials, stationary asset position and forward rotation, shared resource identity, strictly reduced tier triangles, and exact source preservation outside model/visual roll. Both JS files pass syntax check. HTML and levels manifest exact same Git blobs.
+- Actual Chromium 158.0.8127.0 SwiftShader loopback with existing title pages: **six paired cases passed** (three before, three after). Desktop medium DPR 1, desktop high DPR 2, 390×844 mobile-emulated touch DPR 2. Browser used the exact existing pinned CDN JS served from the verified local read, with every other remote request blocked (including the external intro/replay video); no protected music fetched or played. Existing intro skip, select Level 3 via test-only unlocked save, real held E/touch E changes pages, keyboard W/touch joystick moves, then direct test fixture into the existing Level 9 rolling phase (not a full story playthrough), real keyboard/touch steer moves chair forward/laterally, input release and save structure retained, candidate wheel angles match existing traveled distance to 1e-5 rad, zero captured page errors. Software gameplay render pixel ratio .75 to keep tests prompt; real viewport/touch profiles unchanged. No audio output/audibility verification. Initial local browser wrapper missing, and early interaction test timed out due fixed-delay software rendering; actual local Chromium executable and condition-based waits reran all six cases. No failed case included among passes.
+- The six actual PNGs are captured with the **identical fixed camera and lighting in a neutral diagnostic stage using the game's actual chair factory and renderer**, not claimed as live-game screenshots. All six inspected: visible ground-correct tire orientation, frame and supported seat after, oversized perpendicular/floating-looking primitives before. See [baseline medium](baseline-medium.png) / [candidate medium](candidate-medium.png), high and mobile pairs, and detailed [browser results](results.json) with image SHA-256. No hardware GPU, full game, actual phone, physical audio, deployed build, full CI or map health gate claimed.
+- Shared map layouts, links, geography, source, and release workflows unchanged. No production authorization; keep in reserve and do not merge. [Coverage and next candidate](coverage.md).
+
+Reproduce from an authorized repository clone: unpack baseline/candidate `public/misfits/number-one-fan/` separately using `git archive 829736141031806d5b3200eb0d256484767776e1 public/misfits/number-one-fan` and candidate commit HEAD, respectively, into local baseline/ and candidate/. Obtain r160 through its above licensed source and keep its license locally. Then run:
+```sh
+node --check candidate/public/misfits/number-one-fan/game.js
+node --test tests/number-one-fan/wheelchair.test.cjs
+CHROMIUM=/path/to/chromium python tests/number-one-fan/wheelchair_browser.py baseline candidate three-r160.min.js output
+```
+Node test defaults to these paths, overridable by BASELINE_GAME/CANDIDATE_GAME/THREE_R160. Browser requires Python Playwright and executable Chromium; no production credentials or input required. 

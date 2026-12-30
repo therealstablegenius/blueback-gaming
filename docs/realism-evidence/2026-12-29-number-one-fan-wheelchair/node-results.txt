@@ -1,0 +1,21 @@
+Scripts "build/three.js" and "build/three.min.js" are deprecated with r150+, and will be removed with r160. Please use ES Modules or alternatives: https://threejs.org/docs/index.html#manual/en/introduction/Installation
+high 4008 [ 0.6819999992251397, 0.8960000071525573, 0.9850000071525574 ]
+medium 2888 [ 0.6795884576961398, 0.8960000071525573, 0.9850000071525574 ]
+mobile 2472 [ 0.6795884576961398, 0.8960000071525573, 0.9850000071525574 ]
+✔ baseline reproduces wrong axis and two tire penetration depths (22.648663ms)
+✔ high four-wheel physical metric contact and material separation (24.762169ms)
+✔ high original placement, shared resources and visual roll by forward distance (20.960915ms)
+✔ medium four-wheel physical metric contact and material separation (9.813246ms)
+✔ medium original placement, shared resources and visual roll by forward distance (6.420062ms)
+✔ mobile four-wheel physical metric contact and material separation (12.369345ms)
+✔ mobile original placement, shared resources and visual roll by forward distance (13.170102ms)
+✔ quality tiers strictly reduce triangles; mesh/material reuse fixed (22.29193ms)
+✔ all other source bytes remain unchanged; only chair model and visual roll are modified (5.051384ms)
+ℹ tests 9
+ℹ suites 0
+ℹ pass 9
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 436.621756
