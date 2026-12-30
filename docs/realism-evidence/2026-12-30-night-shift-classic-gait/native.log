@@ -1,0 +1,16 @@
+trace frames exactly equal: 2160
+planted interval samples: 1996 max drift px: 4.884981308350689e-15 max lift px: 3.999995065198814
+four role palettes, eight pose cases, two soles per case
+✔ only original actor presentation changed; input, level geometry, physics and story byte-identical (20.433685ms)
+✔ nine-level differential control/state traces: 2,160 frames match exactly (3912.589926ms)
+✔ both stance feet have zero world drift throughout each half-cycle; opposite lifts 0–4px (148.302827ms)
+✔ idle, blocked, jump, direction reversal and fresh actor use presentation-only state (16.743238ms)
+✔ four original actor palettes: two separate sole boxes at ground plane, airborne soles above (9.683934ms)
+ℹ tests 5
+ℹ suites 0
+ℹ pass 5
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 4656.727446

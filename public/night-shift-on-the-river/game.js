@@ -178,6 +178,69 @@ function drawSnow(){
   ctx.fillStyle='rgba(230,240,250,0.7)';
   for(const f of snow)ctx.fillRect(f.x,f.y,2,2);
 }
+// Classic-only original silhouette treatment. Render state is not part of the
+// collision box, campaign state or input. One stance shoe follows a fixed
+// world contact as the actor advances; the other swings above the ground.
+const classicActorMotion=new WeakMap();
+const CLASSIC_STRIDE=28; // logical pixels per two steps, not metres
+const CLASSIC_PALETTE={
+  rell:{skin:'#855035',light:'#b87950',hair:'#211918',coat:'#b28b42',rim:'#e6bc69',trousers:'#303943',shoe:'#202227'},
+  guard:{skin:'#69402d',light:'#a87050',hair:'#191718',coat:'#34434f',rim:'#6d8390',trousers:'#26313b',shoe:'#161a20'},
+  boss:{skin:'#784629',light:'#af7753',hair:'#231b1b',coat:'#813b39',rim:'#b07162',trousers:'#3c3038',shoe:'#211b21'},
+  dorsey:{skin:'#74472f',light:'#b37d57',hair:'#211a19',coat:'#545f6b',rim:'#8e9aa2',trousers:'#303842',shoe:'#222329'}
+};
+function classicFoot(phase){
+  const p=((phase%1)+1)%1;
+  if(p<.5)return {x:7-CLASSIC_STRIDE*p,lift:0,stance:true};
+  const t=(p-.5)*2;
+  return {x:-7+14*t,lift:4*Math.sin(Math.PI*t),stance:false};
+}
+function classicPose(actor,face,grounded){
+  const last=classicActorMotion.get(actor);
+  const dx=last?actor.x-last.x:0;
+  const moving=grounded&&Math.abs(dx)>.01&&Math.abs(dx)<=8;
+  let phase=last&&last.face===face?last.phase:0;
+  if(moving)phase=(phase+Math.abs(dx)/CLASSIC_STRIDE)%1;
+  classicActorMotion.set(actor,{x:actor.x,face,phase});
+  if(!grounded)return [{x:-5,lift:5,stance:false},{x:4,lift:2.5,stance:false}];
+  if(!moving)return [{x:-2.8,lift:0,stance:true},{x:2.8,lift:0,stance:true}];
+  return [classicFoot(phase),classicFoot(phase+.5)];
+}
+function drawClassicActor(actor,role,face=1,grounded=true){
+  const m=CLASSIC_PALETTE[role],feet=classicPose(actor,face,grounded);
+  ctx.save();ctx.translate(actor.x+actor.w/2,actor.y);ctx.scale(face,1);
+  // Legs: jointed trousers and separate flat soles. Feet end at the
+  // unchanged collision bottom when planted, never below it.
+  function limb(x1,y1,kx,ky,x2,y2,width,color){
+    ctx.lineWidth=width;ctx.strokeStyle=color;ctx.lineCap='round';ctx.lineJoin='round';
+    ctx.beginPath();ctx.moveTo(x1,y1);ctx.lineTo(kx,ky);ctx.lineTo(x2,y2);ctx.stroke();
+  }
+  function leg(f,far){
+    const y=37-f.lift,hip=far?-2:2,knee=(hip+f.x)*.5+(f.stance?0:2);
+    limb(hip,23,knee,30-f.lift*.4,f.x,y,4.2,far?'#232a32':m.trousers);
+    ctx.fillStyle=m.shoe;ctx.fillRect(f.x-1.8,37-f.lift,5.2,3);
+    ctx.fillStyle=far?'#41464a':'#697075';ctx.fillRect(f.x-1.8,39-f.lift,5.2,1);
+  }
+  function arm(f,far){
+    const sx=far?-4.8:4.8,reach=-f.x*.55,handX=sx+reach,handY=23-(f.lift*.45);
+    limb(sx,12,sx+reach*.65,18,handX,handY,3.8,far?m.trousers:m.coat);
+    ctx.fillStyle=far?m.skin:m.light;ctx.fillRect(handX-1.4,handY-1,2.8,2.6);
+  }
+  arm(feet[1],true);leg(feet[1],true);leg(feet[0],false);
+  ctx.fillStyle=m.skin;ctx.fillRect(-2.1,7.5,4.2,4);
+  ctx.fillStyle=m.coat;ctx.beginPath();ctx.moveTo(-5.5,10.2);ctx.lineTo(5.5,10.2);ctx.lineTo(6.3,23.5);ctx.lineTo(-5.7,23.5);ctx.closePath();ctx.fill();
+  ctx.fillStyle=m.rim;ctx.fillRect(-4.8,10.3,9.6,1.2);ctx.fillRect(-.6,12,1.2,10.7);
+  ctx.fillStyle=m.trousers;ctx.fillRect(-5.5,23,11,2);
+  arm(feet[0],false);
+  // Distinct skin and hair, a readable face plane and small highlight;
+  // stylized original Black fictional characters, not a likeness asset.
+  ctx.fillStyle=m.skin;ctx.beginPath();ctx.ellipse(0,4.8,4.1,4.8,0,0,Math.PI*2);ctx.fill();
+  ctx.fillStyle=m.light;ctx.fillRect(.6,3.4,2.1,4.1);
+  ctx.fillStyle=m.hair;ctx.beginPath();ctx.ellipse(-.7,2.1,3.7,1.9,0,Math.PI,Math.PI*2);ctx.fill();
+  ctx.fillRect(-3.8,1.8,2,3.6);ctx.fillRect(1.6,3.6,1.1,1);
+  ctx.restore();
+}
+const classicDorsey={x:800,y:GROUND-40,w:24,h:40};
 function drawWorld(){
   ctx.save();ctx.translate(-camX,0);
   for(const s of L.solids){
@@ -198,19 +261,15 @@ function drawWorld(){
   }
   for(const g of guards){
     if(!g.alive)continue;
-    ctx.fillStyle=g.boss?'#6a2222':'#0e1217';
-    ctx.fillRect(g.x,g.y+12,g.w,g.h-12);
-    ctx.beginPath();ctx.arc(g.x+g.w/2,g.y+8,8,0,Math.PI*2);ctx.fill();
+    drawClassicActor(g,g.boss?'boss':'guard',g.dir);
   }
   if(lvlIdx===8){
-    ctx.fillStyle='#4a5560';ctx.fillRect(800,GROUND-40,24,40);
-    ctx.beginPath();ctx.arc(812,GROUND-48,8,0,Math.PI*2);ctx.fill();
+    drawClassicActor(classicDorsey,'dorsey',-1);
     ctx.fillStyle='#e8eef2';ctx.font='12px system-ui';ctx.textAlign='center';ctx.fillText('DORSEY',812,GROUND-60);
   }
   ctx.fillStyle='#ffd66b';for(const b of bullets)ctx.fillRect(b.x,b.y,8,2);
   if(P){
-    ctx.fillStyle='#d9b45a';ctx.fillRect(P.x,P.y+14,P.w,P.h-14);
-    ctx.fillStyle='#e8c9a0';ctx.beginPath();ctx.arc(P.x+P.w/2,P.y+8,7,0,Math.PI*2);ctx.fill();
+    drawClassicActor(P,'rell',P.face,P.ground);
   }
   ctx.restore();
 }
