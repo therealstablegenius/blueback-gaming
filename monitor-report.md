@@ -1,6 +1,6 @@
 ## 🟢 bluebackgaming.com — all checks passed
 
-2026-12-30T14:16Z · Independent verification (Incident #83 dedicated response)
+2026-12-30T14:18Z · Independent verification (Incident #83 dedicated response)
 
 ### Status
 All systems operational. Independent live checks confirm:
@@ -41,4 +41,4 @@ Recent zero-GC deterministic aerospace kernel advances (v6.9 full aero lift/mome
 Production Worker / Durable Object exception logs from the original Dec 23 window would complete the forensic post-mortem. Not required for ongoing recovery.
 
 ---
-**This run (2026-12-30 ~14:16Z / ~08:16 CST):** Independent live re-verification of /health (200 with {ok:true, mode:DEMO_ONLY}), /game-rules (200), lobby (200), Truth Ave (308→200), Arena (308→200), KC-3D (308→200), and WS hubs (426) confirmed. Source inspection of src/index.ts, src/outage.ts, src/site-assets.ts (redirects present), and src/machine.ts shows mitigations intact (early returns independent of DO, outer try/catch, clean 503 + Retry-After, in-memory rate limits for polls, routing for arena/truth-ave). Recent aerospace advances and KC feature folds reviewed as compatible. No 401s, no 500/1101, no downtime. No code changes required. Status remains all-clear for Incident #83.
+**This run (2026-12-30 ~14:18Z / ~08:18 CST):** Independent live re-verification of /health (200 with {ok:true, mode:DEMO_ONLY}), /game-rules (200), lobby (200), Truth Ave (308→200), Arena (308→200), KC-3D (308→200), and WS hubs (426) confirmed. Source inspection of src/index.ts, src/outage.ts, src/site-assets.ts (redirects present), and src/machine.ts shows mitigations intact (early returns independent of DO, outer try/catch, clean 503 + Retry-After, in-memory rate limits for polls, routing for arena/truth-ave). Recent aerospace advances and KC feature folds reviewed as compatible. No 401s, no 500/1101, no downtime. No code changes required. Status remains all-clear for Incident #83.
