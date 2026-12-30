@@ -1,0 +1,32 @@
+{
+  "node": "v24.22.3",
+  "kind": "CPU timings on this runner, not FPS",
+  "presets": {
+    "low": {
+      "orbitMethod": "n",
+      "periodSeconds": 5877.551020408164,
+      "rMin": 7022467.781037003,
+      "rMax": 7053378.0751049165,
+      "vMin": 7512.486199779643,
+      "vMax": 7545.667297714913,
+      "referenceDeltaMaxM": 31383.91170192635,
+      "finiteDifferenceMaxMps": 0.031094993431974333,
+      "samples": 10000,
+      "cpuMs": 7.251154,
+      "checksum": -4464937683.267518
+    },
+    "high": {
+      "orbitMethod": "d",
+      "periodSeconds": 78545.45454545454,
+      "rMin": 38444718.96652957,
+      "rMax": 40835123.77006024,
+      "vMin": 3076.9024697528444,
+      "vMax": 3268.206629538499,
+      "referenceDeltaMaxM": 32788.84346457045,
+      "finiteDifferenceMaxMps": 0.03933192633956467,
+      "samples": 10000,
+      "cpuMs": 10.656117000000002,
+      "checksum": -205753824000.49615
+    }
+  }
+}

@@ -1,0 +1,27 @@
+{
+  "package": "satellite.js",
+  "version": "7.0.0",
+  "SPDX": "MIT",
+  "source": "https://github.com/shashwatak/satellite-js/tree/7.0.0",
+  "sourceCommit": "35eab5c86491ec52d014cd46062103f31df0cea5",
+  "distribution": "https://registry.npmjs.org/satellite.js/-/satellite.js-7.0.0.tgz",
+  "distributionIntegrity": "sha512-jrWZBytZgpzcfWpny6jsV7/StWKmie6JlDNpQ53RjbIXVDJPleQw8y+Cs/ZXaPIs720NFgQQLyvqYTbpsBTXKg==",
+  "distributionSha1": "d1c1ab9482411993853517bdf8f472ec4a3444d9",
+  "runtimeDependencies": [],
+  "scope": "Unmodified pure JavaScript import closure for json2satrec and sgp4; no bulk/WASM, tests, catalogs, tracking or assets. Original package license retained.",
+  "files": {
+    "LICENSE.md": "1432ff8b94b91db9f242d908e09f2ecb1a0804a03f76ba844cf052c7bb614d9e",
+    "constants.js": "39efed0e8259640b7132afefd116197a6eee4171479143b363829e4f04237df1",
+    "ext.js": "33c45c14ce6cff31cdfabd353973c9aa6472e80b5afa9dd5ff35f04cee83d5ba",
+    "io.js": "2110afa4a17f0fc1bd6bac09263ddb25b3cceb150d0e56704d37b12642cd1700",
+    "propagation/SatRec.js": "edcffa5f13d8960b4480ff844286ca76ca9d2952e989d9f32fad82c14aa6fd7b",
+    "propagation/dpper.js": "ece3f6a8902a98dacdd3c18451e80f8b68b6f1f274e7bf1a029641b05a15bec7",
+    "propagation/dscom.js": "6a830f90d5d2428884e8e5794a583fd8423a91eebf4dc78ddb1aa75b4b1ece15",
+    "propagation/dsinit.js": "c458909c2913a1188969334a6dd486f9b654ced702b35706a413f41a30c9435a",
+    "propagation/dspace.js": "7930673fa41b68269244dc4d7c59cc3f43ade2bce1b99b574a211bd425c7f701",
+    "propagation/gstime.js": "ccea2fafa2f388b22127e043833db8cf4b4fdbd4494c122cb6cc4fa323b6bb6b",
+    "propagation/initl.js": "1bbcd47a484fd6ad5381fdee881d5599e2bc0babb865a952a30d2fa411b14bb6",
+    "propagation/sgp4.js": "a221b011fdec91bc77a6476912fe0e739ca3ea5a4334fd7bd49762a9c971509d",
+    "propagation/sgp4init.js": "b17806ed42cd9efed34a4834de8e9253221509e2cba57161c0a1262afcac2975"
+  }
+}

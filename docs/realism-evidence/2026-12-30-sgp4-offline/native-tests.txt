@@ -1,0 +1,18 @@
+✔ low finite SI values and plausible bounds across 96 h (24.8417ms)
+✔ low velocity agrees with central finite difference at 12 times (2.791848ms)
+✔ low repeat and out-of-order seeks deterministic (1.704789ms)
+✔ low one-orbit two-body sanity envelope (not accuracy certification) (1.17458ms)
+✔ high finite SI values and plausible bounds across 96 h (30.858069ms)
+✔ high velocity agrees with central finite difference at 12 times (1.951842ms)
+✔ high repeat and out-of-order seeks deterministic (4.679178ms)
+✔ high one-orbit two-body sanity envelope (not accuracy certification) (6.404909ms)
+✔ closed preset catalog rejects invalid time and prototype names (2.626433ms)
+✔ exact imported distribution bytes and local import closure (5.166328ms)
+ℹ tests 10
+ℹ suites 0
+ℹ pass 10
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 406.375333
