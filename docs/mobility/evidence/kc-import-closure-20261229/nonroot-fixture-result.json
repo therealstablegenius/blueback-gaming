@@ -1,0 +1,55 @@
+{
+  "main": "5e082b741d4a0e2f3735e3a602bd6059647fd22f",
+  "previousMain": "83e91f298e34b46bf66fc766ebf29ec47a37cd3d",
+  "node": "v24.24.0",
+  "hashedInputs": 34,
+  "originalModulesOtherThanEntry": 20,
+  "existingAllowlistedDependenciesAddedToFixture": 10,
+  "stagedModules": 30,
+  "inventoryEntries": 702,
+  "verifiedUniqueInternalEdges": 43,
+  "verifiedNamedBindings": 100,
+  "actualCheckerInternalFaults": 0,
+  "unresolvedGeneratedThreeEdges": [
+    {
+      "parent": "kc-truth-logistics.js",
+      "target": "three.module.js"
+    },
+    {
+      "parent": "truth-logistics/truth-rig-visual.js",
+      "target": "three.module.js"
+    },
+    {
+      "parent": "bb-campaign.js",
+      "target": "three.module.js"
+    }
+  ],
+  "omittedRootModules": [
+    "kc-3d.js"
+  ],
+  "negativeMissing": [
+    "simkit-replay.js",
+    "bb-campaign.js",
+    "kc-trip-routes.js",
+    "simkit-core.js",
+    "i70-route.js",
+    "i55-route.js",
+    "i35-route.js",
+    "kc-police-roster.js",
+    "kc-municipal-laws.js",
+    "kc-law-link-guard.js"
+  ],
+  "negativeExports": [
+    "simkit-replay.js",
+    "bb-campaign.js",
+    "kc-trip-routes.js",
+    "simkit-core.js",
+    "i70-route.js",
+    "i55-route.js",
+    "i35-route.js",
+    "kc-police-roster.js",
+    "kc-municipal-laws.js",
+    "kc-law-link-guard.js"
+  ],
+  "scope": "Static byte-pinned partial fixture; the KC-3D entry root and all generated Three.js edges remain outside this focused check. No map content, build inventory, candidate runtime, data source or production change. No full build or browser release gate."
+}

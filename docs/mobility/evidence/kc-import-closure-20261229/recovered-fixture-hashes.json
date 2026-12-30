@@ -1,0 +1,33 @@
+{
+  "main": "83e91f298e34b46bf66fc766ebf29ec47a37cd3d",
+  "sourceProvenance": "21 module files: 19 from main Contents by source path, two source-path 404 originals fetched by known served Git blob hash from issue #600. Checker and build files from main. Recovered blobs do not establish owning source commit.",
+  "recovered": {
+    "axiom0-casino/floor/flight-school-narration.js": "792df3091750c0a7689a1e60d355717011af3ef6",
+    "axiom0-casino/floor/kc-marinas-desk.js": "71c714e61ec8d2ff199543438c6664b4eed228a9"
+  },
+  "hashes": {
+    "axiom0-casino/floor/flight-school-narration.js": "792df3091750c0a7689a1e60d355717011af3ef6",
+    "axiom0-casino/floor/kc-3d.js": "44f1aca8eb4a7e2c174ed59dd09ac90dd1855716",
+    "axiom0-casino/floor/kc-law-citations.js": "0145d4be53c01496ca1c2d497930615c63c676da",
+    "axiom0-casino/floor/kc-law-enforcement-engine.js": "44c90396f43d5e65a149e873c0897b8da5771526",
+    "axiom0-casino/floor/kc-living-code.js": "e224c8407bd7253d26f9b407b46087c155f6ccbc",
+    "axiom0-casino/floor/kc-marinas-desk.js": "71c714e61ec8d2ff199543438c6664b4eed228a9",
+    "axiom0-casino/floor/kc-offense-copy.js": "64959e197cea62fb537a461a3e36e341ad1ff359",
+    "axiom0-casino/floor/kc-truth-logistics.js": "94953a795d9c978217c28ec557fc054e26cd416b",
+    "axiom0-casino/floor/kcmo-code-index.js": "2ff8b68615a5f137434f56550a7de27da280a800",
+    "axiom0-casino/floor/kcmo-code-library.js": "22b723d3ecaa1ccc57dbada8884e8bc9029c9097",
+    "axiom0-casino/floor/truth-logistics/truth-career.js": "5ee151215cc89dccd1dc169767205f10a72cd5ed",
+    "axiom0-casino/floor/truth-logistics/truth-depot-clock.js": "b17b0ad7cf64a6cc7f3b8df79cd0b9a98fa742d6",
+    "axiom0-casino/floor/truth-logistics/truth-fleet.js": "91d87e8672d4f1c648d98568e684a9b2297b3e04",
+    "axiom0-casino/floor/truth-logistics/truth-freight-board.js": "99f9e4486ecba6a45a2de095493f3f8e6cbe73d9",
+    "axiom0-casino/floor/truth-logistics/truth-hubs.js": "9f1e505777888cf5ae87a3066d76152621446001",
+    "axiom0-casino/floor/truth-logistics/truth-logistics-data.js": "018de73817d8bc2f43b6c5512f7b6823181a72bc",
+    "axiom0-casino/floor/truth-logistics/truth-personal-rigs.js": "9a2cbe3b5e6eed4d3bdd41e0e8a89ed4503a356c",
+    "axiom0-casino/floor/truth-logistics/truth-rental.js": "981fd9dd2edd9a107f86b12e1ee9180ca2324332",
+    "axiom0-casino/floor/truth-logistics/truth-rig-visual.js": "6c8fae4f822906c7da1d266fccdfbd267742500f",
+    "axiom0-casino/floor/truth-logistics/truth-trucks-memory.js": "5d58b93ac99c8b85f2a0e708ff8c2e1ccf4a9327",
+    "axiom0-casino/floor/truth-logistics/truth-world-paths.js": "b94bd4a9ee3e5d390232887b034b7af636c2da6c",
+    "deploy/build-casino.mjs": "26a27a244ac191065f1787be4aa090a5ae81a24c",
+    "deploy/check-modules.mjs": "2582ce579d88f6bb9a22c5b8e55009b7ca55cf9c"
+  }
+}

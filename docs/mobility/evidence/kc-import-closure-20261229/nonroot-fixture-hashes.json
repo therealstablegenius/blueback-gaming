@@ -1,0 +1,17 @@
+{
+  "main": "5e082b741d4a0e2f3735e3a602bd6059647fd22f",
+  "provenance": "GitHub Contents at exact main, byte-verified blob SHA. Previous pinned inputs unchanged per comparison (only monitor-report.md changed). Existing code is read-only diagnosis, not new geographical acquisition.",
+  "hashes": {
+    "axiom0-casino/floor/simkit-replay.js": "2de161c946889cd5eb046112b54aa07d760054dc",
+    "axiom0-casino/floor/bb-campaign.js": "df3cd9c2c0bd28ea2fdcaef8da3eae90da90c8d8",
+    "axiom0-casino/floor/kc-trip-routes.js": "9d0a1330f67cb834e78bc1efb062e60e8cc64051",
+    "axiom0-casino/floor/simkit-core.js": "bc6a7110e91e3f5832c8738935838a7328b84c52",
+    "axiom0-casino/floor/i70-route.js": "9cba855c1f8aeff5834f7c8be2c7285af99b201c",
+    "axiom0-casino/floor/i55-route.js": "f3bfc211ab034fbf5319abce053adb24532551ff",
+    "axiom0-casino/floor/i35-route.js": "81b66fd93d9582179d2f1faa91a6cbf6f3f0c839",
+    "package.json": "539df9a004442ff8e7169497beac7154c056a1f0",
+    "axiom0-casino/floor/kc-police-roster.js": "874f6ca88b796f7d7796119aa3726b5be14a526d",
+    "axiom0-casino/floor/kc-municipal-laws.js": "43c7621be99bf79d8b4b801d3954c4044d910f43",
+    "axiom0-casino/floor/kc-law-link-guard.js": "16f315ffebee0eed3c98aa77051791168945094c"
+  }
+}

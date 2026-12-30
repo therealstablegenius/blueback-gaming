@@ -1,0 +1,100 @@
+{
+  "source": "83e91f298e34b46bf66fc766ebf29ec47a37cd3d",
+  "hashedInputs": 8,
+  "additionalSourceChecks": "pinned GitHub Contents metadata, not complete local checkout",
+  "parser": "8.19.0",
+  "node": "v24.24.0",
+  "inventoryEntries": 702,
+  "oldPatrolModuleInventoried": true,
+  "direct": [
+    {
+      "parent": "kc-3d.js",
+      "target": "kc-truth-logistics.js",
+      "classification": "source-present/inventory-omission"
+    },
+    {
+      "parent": "kc-3d.js",
+      "target": "kc-marinas-desk.js",
+      "classification": "source-path-404/inventory-omission"
+    },
+    {
+      "parent": "kc-3d.js",
+      "target": "kc-offense-copy.js",
+      "classification": "source-present/inventory-omission"
+    },
+    {
+      "parent": "kc-3d.js",
+      "target": "kc-living-code.js",
+      "classification": "source-present/inventory-omission"
+    },
+    {
+      "parent": "kc-3d.js",
+      "target": "flight-school-narration.js",
+      "classification": "source-path-404/inventory-omission"
+    },
+    {
+      "parent": "kc-law-enforcement-engine.js",
+      "target": "kc-law-citations.js",
+      "classification": "source-present/inventory-omission"
+    }
+  ],
+  "initialTargetedFaults": 6,
+  "stagedDirectRemaining": 2,
+  "additionalDirectOfStagedModules": [
+    {
+      "parent": "kc-living-code.js",
+      "target": "kcmo-code-library.js"
+    },
+    {
+      "parent": "kc-truth-logistics.js",
+      "target": "truth-logistics/truth-fleet.js"
+    },
+    {
+      "parent": "kc-truth-logistics.js",
+      "target": "truth-logistics/truth-logistics-data.js"
+    },
+    {
+      "parent": "kc-truth-logistics.js",
+      "target": "truth-logistics/truth-hubs.js"
+    },
+    {
+      "parent": "kc-truth-logistics.js",
+      "target": "truth-logistics/truth-rig-visual.js"
+    },
+    {
+      "parent": "kc-truth-logistics.js",
+      "target": "truth-logistics/truth-rental.js"
+    },
+    {
+      "parent": "kc-truth-logistics.js",
+      "target": "truth-logistics/truth-freight-board.js"
+    },
+    {
+      "parent": "kc-truth-logistics.js",
+      "target": "truth-logistics/truth-trucks-memory.js"
+    },
+    {
+      "parent": "kc-truth-logistics.js",
+      "target": "truth-logistics/truth-career.js"
+    },
+    {
+      "parent": "kc-truth-logistics.js",
+      "target": "truth-logistics/truth-personal-rigs.js"
+    },
+    {
+      "parent": "kc-truth-logistics.js",
+      "target": "truth-logistics/truth-depot-clock.js"
+    },
+    {
+      "parent": "kc-truth-logistics.js",
+      "target": "truth-logistics/truth-world-paths.js"
+    },
+    {
+      "parent": "kc-law-citations.js",
+      "target": "kcmo-code-index.js"
+    }
+  ],
+  "afterStagingTargetedFaults": 15,
+  "negativeControl": "passed",
+  "scope": "actual checker and byte-pinned module inputs in partial disposable fixture; unrelated missing fixture dependencies excluded; not full build or recovered runtime"
+}
