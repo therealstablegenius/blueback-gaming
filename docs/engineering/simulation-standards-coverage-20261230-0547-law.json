@@ -1,0 +1,1654 @@
+{
+  "schema": "blueback-simulation-standards-coverage-v1",
+  "asOf": "2026-12-30T05:50:00-06:00",
+  "rosterSource": "Latest CDL branch ed32a26704756eaf04a8c0181f5171a1bb3039cf roster 6aeb80aff3bccb3024238a086678c96bbd93196f, SIMKIT.md 940121e9272d17abdc17a4c6c24ada35bf0aa098; school release 194eb8022aa24a0db9316f13481be3345e9e14d1 roster 927ea09da8e57ee3effa2e38229b0258406c94c3 and docs 26ffb56c323894461d870da78a8bb2129434a5b9; full 27-workstream matrix carried #646.",
+  "baseSchool": "194eb8022aa24a0db9316f13481be3345e9e14d1",
+  "baseMain": "3be3b59f5f2dd58678b4255958af1a94ae36e1b4",
+  "statusLegend": {
+    "partial": "specific tested capability only, not standards conformance",
+    "unverified": "not checked this pass",
+    "not applicable": "outside selected room use case",
+    "researched": "official reference reviewed, no implementation or conformance",
+    "blocked": "specific unmet gate or unavailable evidence"
+  },
+  "domains": {
+    "physics": {
+      "specs": "ASAM OpenDRIVE, OpenSCENARIO, OpenCRG; ITTC; Featherstone; MLS-MPM, XPBD, LBM, SPH",
+      "revisionLicense": "ASAM OpenDRIVE 1.9.0 (2026-05-19) and OpenSCENARIO XML 1.4.0 (2026-05-08) official descriptions consulted; no schema/library adoption or redistribution, others not independently checked. ITTC 7.5-02-06-03 rev 05 (effective 2024) reviewed as public documentation only. No procedure or data adoption. OpenFAST v5.0.0 Apache-2.0 primary research reference only, not adopted; DOE small wind equation used as conceptual reference. FAA-H-8083-21B (2019), chapters 3–4, public handbook conceptual reference only, no source materials adopted; no rotor force or solver conformance. FMCSA July 2014 CDL Manual §5.1/5.2 conceptual public reference only; no manual illustrations, real operating thresholds or actual physical parameters used. Dump pass: conceptual CDC NIOSH 2023-137 and OSHA Appendix A only, no actual truck parameters or licensed material adopted. Yard sweep: Box2D 3.2.0 public collision documentation consulted for conceptual CCD/TOI; no code/library/license adoption. Forklift pass: Box2D 3.2.0 public shape cast/TOI documentation conceptual only; no implementation/library adoption. Tug berth pass: ITTC 7.5-02-06-03 rev05 (effective 2024) public primary procedure rereviewed; researched only, no redistribution/library or model validation. Metalwork equalization: DOE-HDBK-1012/2-92 Rev.0 HT-02 p.6 conceptual conductor gradient; invented abstract coefficients, no code/data adoption or license claim. Construction signal pass: OpenStax College Physics 2e §2.5 analytical constant-acceleration reference only; fictional fixed model coefficients, no copied text/code or calibrated quantities. Zoo motion: OpenStax College Physics 2e §2.5 analytical kinematic equations, invented parameters; no biology or dynamics solver adoption. Aquatic event pass: OpenStax Calculus Volume 2 §4.5 first-order linear ODE and SciPy solve_ivp v1.18.0 event-root reference reviewed conceptually; no library/data/code adoption. Existing fictional velocity/resistance model; no physical fluid or swimmer fidelity claim. OpenStax University Physics Vol.1 §10.1 reviewed for angle units; original signed modular index arithmetic, no library/text/design adoption. Barber guard pass: existing Three r170 analytic tangent frame and abstract geometry only; no actual equipment dimensions or force solver. Dec 28 rotor linkage: FAA-H-8083-21B 2019 official handbook and swashplate excerpts rechecked, conceptual only; analytical original rigid-link closure in arbitrary units, no force or flight model, no licensed implementation/data. Dec 28 dump: existing original cargo/floor local extents, rigid hierarchical transforms; no physical parameters or library adoption. Dec 28 yard gate: Box2D 3.2.0 MIT doc conceptual only; original plane/rectangle intersection and bounded projection using existing classroom kinematics; no adopted solver or physical validation. Dec 29 forklift pallet: Box2D 3.2.0 public geometry docs conceptual only; original rigid frame/pallet geometry, no library adopted. Box2D public 3.2.0 distance/shape-cast docs and upstream MIT license consulted 2026-12-29; no code, native library or conformance adoption. ITTC 7.5-02-06-03 rev05 public documentation consulted again; physical data absent. Dec 29 law: OpenStax U Physics Vol.1 §11.1 signed no-slip relation conceptual, not real dynamics; no source code/text/assets copied. Dec 29 evening wind: OpenFAST v5.0.1 Dec 28 2026 Apache-2.0 upstream, conceptual research only; no turbine physics library adoption.",
+      "source": [
+        "https://www.asam.net/standards/detail/opendrive/",
+        "https://www.asam.net/standards/detail/openscenario-xml/",
+        "https://www.ittc.info/media/11868/75-02-06-03.pdf",
+        "https://www.fmcsa.dot.gov/sites/fmcsa.dot.gov/files/docs/2005%20CDL%20Driver%20Manual%20-July%202014%20-%20FINAL.pdf",
+        "https://www.cdc.gov/niosh/publications/numbered/2023-137.html",
+        "https://www.osha.gov/training/library/powered-industrial-trucks/app-a",
+        "https://box2d.org/documentation/md_collision.html",
+        "https://box2d.org/documentation/group__distance.html",
+        "https://www.energy.gov/cmei/systems/explore-wind-turbine",
+        "https://openfast.readthedocs.io/en/dev/source/user/simplified_elastodyn/theory.html",
+        "https://openstax.org/books/college-physics-2e/pages/2-5-motion-equations-for-constant-acceleration-in-one-dimension",
+        "https://openstax.org/books/calculus-volume-2/pages/4-5-first-order-linear-equations",
+        "https://docs.scipy.org/doc/scipy-1.18.0/reference/generated/scipy.integrate.solve_ivp.html",
+        "https://openstax.org/books/university-physics-volume-1/pages/10-1-rotational-variables",
+        "https://www.faa.gov/regulations_policies/handbooks_manuals/aviation/helicopter_flying_handbook",
+        "https://openfast.readthedocs.io/en/main/",
+        "https://github.com/OpenFAST/openfast"
+      ]
+    },
+    "spatial": {
+      "specs": "OpenUSD/UsdPhysics, OGC 3D Tiles 1.1/CDB, glTF 2.0, WGS84/ECEF/ENU",
+      "revisionLicense": "requested version only; maturity and license not checked; glTF 2.0 metallic-roughness model reviewed as conceptual reference only this pass; no extension, import, schema or redistribution adopted. CDL pass: OpenUSD 26.11 UsdPhysicsPrismaticJoint, official license Tomorrow Open Source Technology License 1.0 (modified Apache 2.0 trademark provision), conceptual only; no library/schema adoption. Dec 29 evening wind: OpenUSD 26.11 current UsdPhysicsRevoluteJoint axis, Tomorrow Open Source Technology License 1.0 verified; conceptual local axle only, not USD adoption, schema or conformance.",
+      "source": [
+        "https://registry.khronos.org/glTF/specs/2.0/glTF-2.0.html",
+        "https://openusd.org/release/api/class_usd_physics_prismatic_joint.html",
+        "https://openusd.org/license",
+        "https://openusd.org/release/index.html",
+        "https://openusd.org/release/api/class_usd_physics_revolute_joint.html"
+      ]
+    },
+    "distributed": {
+      "specs": "IEEE 1516 HLA, IEEE 1278 DIS, SISO RPR FOM, OMG DDS",
+      "revisionLicense": "IEEE 1516/1278, SISO RPR FOM, OMG DDS revisions/licenses not reverified, not adopted. Adjacent integrity references: NIST FIPS 180-4 Aug 2015 final with revision planning notice and W3C WebCrypto L2 WD 2026-12-21 (permissive document license) rechecked; existing digest API only, no new cryptographic implementation in product.",
+      "source": [
+        "https://csrc.nist.gov/pubs/fips/180-4/upd1/final",
+        "https://www.w3.org/TR/2026/WD-webcrypto-2-20261221/"
+      ]
+    },
+    "syntheticSensorRender": {
+      "specs": "ASAM OSI, Khronos ANARI, EMVA 1288, PBRT",
+      "revisionLicense": "ASAM OSI 3.8.0 (19 May 2026) official documentation consulted as conceptual separation of ground truth and obtained samples; no protobuf adoption, no library redistribution or standards license assertion. Other revisions not checked. ASAM OSI 3.8.0 (2026-05-19) reviewed official SensorData measurement vs delivery time semantics. Master repository MPL 2.0 notice observed; exact release license not independently confirmed, no OSI protobuf, adoption, transport or calibrated sensor. Dec 28 fixed-wing: current ASAM OSI 3.8.0 (19 May 2026) and SensorData measurement/delivery conceptual distinction checked, exact release license not confirmed; no API, library, reuse or conformance. Three.js 0.170.0 already pinned; MeshStandardMaterial documentation reviewed, no new dependencies or conformance. Dec 28 reflector: Three Ray and PBRT fourth edition consulted for conceptual ray geometry; original analytic intersection, no library/code adoption or sensor standards claim. Barber pass: Three.js 0.170.0/r170 MIT license verified; existing dependency unchanged, no new copied assets. Grade-linked render pose only. Dec 28 dump: project-pinned Three.js r170 already in use, official Matrix Transformations and Object3D documentation reviewed, no dependency or renderer change. Existing Three r170 tagged MIT license verified via upstream LICENSE; no new adoption. Construction 2026-12-29: existing r170 world AABB Box3 concept, no new dependency/adoption or conformance. Dec 29 zoo: existing Three r170 MIT (previously verified), public quaternion documentation checked; no new library or schema adoption. Dec 29 law: current project-pinned Three 0.170.0 / MIT unchanged; PlaneGeometry public docs consulted, no new library. Original ledger shoe/supports: existing Three r170 Box3 public docs reviewed, no new adoption or asset. Dec 29 CDL: Three TubeGeometry official docs and existing r170 MIT module; authored tube/fitting and actual transformed vertices checked, no new dependency or calibrated sensor. Dec 29 preflight reflector visibility: project-pinned Three 0.170.0 MIT, Raycaster documentation; nearest-solid intersection regression only, no sensor protocol adoption. Dec 30 law: existing Three r170 precise Box3 world geometry method verified via official docs; no library change, no OSI/ANARI/EMVA conformance.",
+      "source": [
+        "https://www.asam.net/standards/detail/osi/",
+        "https://www.asam.net/standards/detail/osi/",
+        "https://opensimulationinterface.github.io/osi-antora-generator/asamosi/latest/gen/structosi3_1_1SensorData.html",
+        "https://github.com/OpenSimulationInterface/open-simulation-interface/blob/master/LICENSE",
+        "https://threejs.org/docs/pages/MeshStandardMaterial.html",
+        "https://threejs.org/docs/pages/Ray.html",
+        "https://pbr-book.org/4ed/Introduction/Photorealistic_Rendering_and_the_Ray-Tracing_Algorithm",
+        "https://threejs.org/manual/pages/matrix-transformations.html",
+        "https://threejs.org/docs/pages/Object3D.html",
+        "https://raw.githubusercontent.com/mrdoob/three.js/r170/LICENSE",
+        "https://threejs.org/docs/pages/Box3.html",
+        "https://threejs.org/docs/pages/Quaternion.html",
+        "https://threejs.org/docs/pages/PlaneGeometry.html",
+        "https://threejs.org/docs/pages/TubeGeometry.html",
+        "https://threejs.org/docs/pages/Raycaster",
+        "https://threejs.org/docs/pages/Box3.html"
+      ]
+    },
+    "agents": {
+      "specs": "Recast/Detour, RVO2/ORCA, Behavior Trees, GOAP and JSON Schema memory",
+      "revisionLicense": "not checked"
+    },
+    "atmosphereOcean": {
+      "specs": "ISO 2533, US Standard Atmosphere, NRLMSISE-00, JONSWAP/Pierson-Moskowitz, WMM, EGM2008",
+      "revisionLicense": "reference density only; other revisions/licenses not checked"
+    },
+    "vva": {
+      "specs": "NASA-STD-7009B Change 1 active 2024-03-05; NASA-HDBK-7009B active 2026-02-03; IEEE 1730 DSEEP, ASME V&V 10/20/40",
+      "revisionLicense": "NASA official public docs consulted, equations/principles only; other revisions/licenses not checked Dec 28 official NASA page reconfirmed active B Change 1, public accessibility, requirements/credibility principles only; no adoption or certification. Dec 28 NASA-STD-7009B Change 1 official page active rechecked; W3C WCAG 2.1 SC 2.5.2 Level A guidance and Pointer Events Level 3 W3C Recommendation 2026-06-30 consulted, W3C permissive document license notice; use principles only, no spec code/data adopted or formal WCAG conformance claim. Dec 28 corrections station input: WCAG 2.1 SC 2.5.2 Understanding and NASA-STD-7009B Change 1 active official docs reviewed conceptually, no adoption or certification. Dec 28 fixed-wing NASA-STD-7009B Change 1 active official status checked; no conformance. Dec 28 ATC lifecycle: NASA-STD-7009B Change 1 active verified; source-level requirement tests, no formal qualification. Rotor linkage pass: NASA-STD-7009B Change 1 active official page; independent software review + numerical tests, no conformance. CDL pass: active NASA-STD-7009B Change 1 reconfirmed; independent code fixture review, no certification. NASA-STD-7009B Change 1 active (official public page dated 2024-03-05) rechecked for this pass; verification only, no conformance. Dec 28 yard: NASA-STD-7009B Change 1 active rechecked; independent specialist and deterministic verification only. Dec 29 NASA-STD-7009B Change 1 official public reference rechecked; independent software evidence only. Dec 29 zoo: NASA-STD-7009B Change 1 public official active status checked; geometric requirements only, no NASA certification. Dec 29 corrections retention: NASA-STD-7009B Change 1 (2024-03-05) official public source rechecked; finite workflow trace and bounded evidence software verification only. Dec 29 fixed-wing: W3C Pointer Events L3 Recommendation 2026-06-30, W3C WCAG 2.1 2.5.2 (public conceptual reference, not library), NASA-STD-7009B Change 1 active; independent verification only. Dec 29 NASA-STD-7009B Ch1 and NASA-HDBK-7009B active confirmed; comparative code verification only. Dec 30 law: NASA-STD-7009B Ch1 active official reference verified; independent and paired software geometry/action evidence, not certification.",
+      "source": [
+        "https://standards.nasa.gov/standard/nasa/nasa-std-7009",
+        "https://standards.nasa.gov/standard/nasa/nasa-hdbk-7009",
+        "https://www.w3.org/WAI/WCAG21/Understanding/pointer-cancellation.html",
+        "https://www.w3.org/TR/2026/REC-pointerevents3-20260630/",
+        "https://www.w3.org/TR/2026/REC-pointerevents3-20260630/"
+      ]
+    },
+    "hardware": {
+      "specs": "Structure-of-arrays, NASA/JPL Power of Ten, MISRA C++:2023, SAB/Atomics, Q32.32 or IEEE-754 tolerances",
+      "revisionLicense": "not checked; no language-specific compliance, no new external libraries Zoo motion: existing Three 0.170.0 (r170), installed MIT notice checked, InstancedMesh docs reviewed; no new library. Actual software GL draw counts; no hardware or external standard conformance. Dec 28 ATC: WHATWG HTML Living Standard (2026-12-21) PageTransitionEvent and Chrome Page Lifecycle guidance (2026-10-16 update) public docs reviewed; use native event contract, original code only, no new library or standards compliance. Dec 29 cached-navigation: existing event API only; no new libraries or implementation of hardware standards. Tug input: W3C Pointer Events Level 3 Recommendation 2026-06-30 and UI Events physical code reviewed conceptually; original fixed hold scheduler, no source/library adoption or compliance claim.",
+      "source": [
+        "https://threejs.org/docs/pages/InstancedMesh.html",
+        "https://github.com/mrdoob/three.js/releases/tag/r170",
+        "https://html.spec.whatwg.org/multipage/nav-history-apis.html#the-page-transition-event-interface",
+        "https://developer.chrome.com/docs/web-platform/page-lifecycle-api",
+        "https://www.w3.org/TR/pointerevents3/",
+        "https://www.w3.org/TR/uievents/"
+      ]
+    }
+  },
+  "entries": [
+    {
+      "id": "cdl",
+      "lastWorkerPass": "2026-12-29T14:54:00-06:00",
+      "state": "Reserve-only #469 stacked: both original hoses seated in housing using original coaxial collars; 0/11 -> 11/11 terminal ring per circuit; prior geometry gap .04342767 -> 0 sampled; 22/22 scoped native; 36,000-tick exact parent match. Subsequent exact #606 CI 52611905160 succeeded: isolated school build, scoped native, exact model prefix/36000 tick equivalence, offline paired Chromium desktop/touch and uploaded evidence.",
+      "blockers": "CI passed scoped school/browser evidence; manual before/after inspection, real hardware/audio/AT, instructor and full shared release gates remain unverified. No map integration during pause.",
+      "next": "Inspect actual paired CI screenshots/results, real hardware and instructor review; progress remaining schematic support defect in reserve only. No map integration.",
+      "specialist": "CDL and route hazards specialist",
+      "candidateGameIntegrations": "I-70, Kansas City 3D, Start Yo Diesel",
+      "priorRosterBaseline": "interactive prototype",
+      "standards": {
+        "physics": {
+          "status": "partial",
+          "note": "Original authored local fixed-length rod and two-bar closed linkage; 10,001 poses, zero rod gap, max closure residual 1.67e-16; existing normalized fixed-step circuit state unchanged. No forces, fluid, vehicle dynamics, real dimensions or claimed physical validation. Original normalized circuit and linkage unchanged; geometry continuity, not pressure/flow/collision validation."
+        },
+        "spatial": {
+          "status": "researched",
+          "note": "OpenUSD 26.11 UsdPhysicsPrismaticJoint translation axis and lower/upper limits (Tomorrow Open Source Technology License 1.0); concept only, no code/library/schema adoption or conformance. Local fictional unit frame."
+        },
+        "distributed": {
+          "status": "partial",
+          "note": "Existing local bounded deterministic 60 Hz circuit and export unchanged; no network state or HLA/DIS/DDS."
+        },
+        "syntheticSensorRender": {
+          "status": "partial",
+          "note": "Partial: actual r170 CPU vertex witness, 11/11 terminal vertices in housing and 17 hose vertices in collar per circuit, no actual rendered candidate yet. No calibrated sensor."
+        },
+        "agents": {
+          "status": "not applicable",
+          "note": "Manual classroom controls, no NPC or student data."
+        },
+        "atmosphereOcean": {
+          "status": "not applicable",
+          "note": "Indoor normalized schematic air charge; not atmospheric physics or compressed-gas thermodynamics."
+        },
+        "vva": {
+          "status": "partial",
+          "note": "NASA-STD-7009B Change 1/HDBK-7009B guidance only; independent geometry audit, 22 native tests/2 negative controls, exact 36k replay, not physical validation."
+        },
+        "hardware": {
+          "status": "partial",
+          "note": "Two additional static meshes; QA-only CPU witness, no per-frame computation. Existing 60 Hz unchanged; no performance or GPU claim."
+        }
+      },
+      "ordinaryGameIntegration": "I-70/KC 3D/Diesel candidate only; no ordinary gameplay changed",
+      "evidence": "docs/engineering/cdl-airbench-feed-2026-12-29.md",
+      "ciEvidence": "https://github.com/therealstablegenius/blueback-gaming/actions/runs/52611905160/artifacts/18183941494"
+    },
+    {
+      "id": "yard",
+      "lastWorkerPass": "2026-12-29T16:54:00-06:00",
+      "state": "Exact #486 stacked authored visible articulated rig envelope: 5870/39264 outside nominal rectangles → 0/39264, verified two transformed poses (78,528 candidate checks). Actual outer lug false CLEAR → GATE_MISS, final actual last trailer behind line corrected, nominal tick 880→884. Parent new regressions fail 3/3, candidate 25/25, isolated 63 dependency file build and paired software WebGL desktop/touch passed.",
+      "blockers": "Full shared school/main and Graphics gates failed. Short software active rAF p95 worsened desktop 183.3→433.4 ms and emulated mobile 66.6→100 ms; no performance claim. Mobile full clear, actual hardware/audio/AT/input latency/memory, real physical calibration and ordinary game integration unverified. Conservative empty-corner holds and inherited hitch correction remain. Current exact #619 Graphics 52632205287 failed Run npm run test:engine.",
+      "next": "Compare repeatable sustained timing and physical handheld controls/clear path; physical model calibration only with authorized evidence. Review interaction safety and current shared gates; no host or map changes.",
+      "specialist": "Articulated driving yard specialist",
+      "candidateGameIntegrations": "I-70, Start Yo Diesel",
+      "priorRosterBaseline": "interactive prototype",
+      "standards": {
+        "physics": {
+          "status": "partial",
+          "note": "Existing 120 Hz fictional articulated kinematics unchanged; conservative source-rendered rectangular envelope, six per-tick transforms, no forces or solver/real-world calibration.",
+          "owner": "Simulation Standards & Graphics / articulated driving yard specialist",
+          "code": "axiom0-casino/floor/yard-clearance-core.js",
+          "evidence": "docs/engineering/yard-render-envelope-2026-12-29.md"
+        },
+        "spatial": {
+          "status": "partial",
+          "note": "Three r170 authored local metre pivot transforms compared for every mesh position, two articulated configurations; no surveyed datum, geographic assets, or interchange.",
+          "owner": "Simulation Standards & Graphics / articulated driving yard specialist",
+          "code": "axiom0-casino/floor/yard-clearance-core.js",
+          "evidence": "docs/engineering/yard-render-envelope-2026-12-29.md"
+        },
+        "distributed": {
+          "status": "not applicable",
+          "note": "Offline local single-player room.",
+          "owner": "Simulation Standards & Graphics / articulated driving yard specialist",
+          "code": "axiom0-casino/floor/yard-clearance-core.js",
+          "evidence": "docs/engineering/yard-render-envelope-2026-12-29.md"
+        },
+        "syntheticSensorRender": {
+          "status": "partial",
+          "note": "39,264 original visible vertices, 78,528 candidate checks over two poses, actual software WebGL paired desktop/touch screenshots; no synthetic sensor or photometric calibration.",
+          "owner": "Simulation Standards & Graphics / articulated driving yard specialist",
+          "code": "axiom0-casino/floor/yard-clearance-core.js",
+          "evidence": "docs/engineering/yard-render-envelope-2026-12-29.md"
+        },
+        "agents": {
+          "status": "not applicable",
+          "note": "Manual control, static gate and obstacle.",
+          "owner": "Simulation Standards & Graphics / articulated driving yard specialist",
+          "code": "axiom0-casino/floor/yard-clearance-core.js",
+          "evidence": "docs/engineering/yard-render-envelope-2026-12-29.md"
+        },
+        "atmosphereOcean": {
+          "status": "not applicable",
+          "note": "Fictional bounded yard; no new terrain or atmospheric model.",
+          "owner": "Simulation Standards & Graphics / articulated driving yard specialist",
+          "code": "axiom0-casino/floor/yard-clearance-core.js",
+          "evidence": "docs/engineering/yard-render-envelope-2026-12-29.md"
+        },
+        "vva": {
+          "status": "partial",
+          "note": "NASA-STD-7009B Change 1 contextual only. Exact baseline three regressions fail, 25 native candidate tests pass twice; independent geometry review; no certification or real equipment validation.",
+          "owner": "Simulation Standards & Graphics / articulated driving yard specialist",
+          "code": "axiom0-casino/floor/yard-clearance-core.js",
+          "evidence": "docs/engineering/yard-render-envelope-2026-12-29.md"
+        },
+        "hardware": {
+          "status": "partial",
+          "note": "No additional render calls/per-tick traversal. Chromium 158 SwiftShader, desktop 1280×800 backing 840×464, mobile 390×844 backing 507×607. Short active samples p50/p95/p99 desktop 83.4/183.3/183.3→16.7/433.4/433.4 ms, mobile 16.7/66.6/66.8→16.7/100/150 ms. Not sustained/hardware FPS.",
+          "owner": "Simulation Standards & Graphics / articulated driving yard specialist",
+          "code": "axiom0-casino/floor/yard-clearance-core.js",
+          "evidence": "docs/engineering/yard-render-envelope-2026-12-29.md"
+        }
+      },
+      "ordinaryGameIntegration": "Isolated original school room only. I-70/Start Yo Diesel opt-in future, no map/ordinary game code or shared deployment changed.",
+      "evidence": "docs/engineering/yard-render-envelope-2026-12-29.md",
+      "code": [
+        "axiom0-casino/floor/yard-clearance-core.js"
+      ],
+      "tests": [
+        "school-simulators/yard-clearance.test.mjs",
+        "school-simulators/yard-gate.test.mjs",
+        "school-simulators/yard-envelope.test.mjs",
+        "school-simulators/test-yard-envelope-isolated.mjs",
+        "school-simulators/yard-sweep-browser.mjs",
+        "docs/engineering/evidence/yard-envelope-20261229/paired-browser.py"
+      ],
+      "owner": "Simulation Standards & Graphics / articulated driving yard specialist"
+    },
+    {
+      "id": "aircraft",
+      "lastWorkerPass": "2026-12-29T11:51:00-06:00",
+      "state": "Stacked on exact #430: own primary pointer and independent physical-key holds, chord release, capture failure, no repeat after clear; persisted pagehide pauses, retains renderer and drops wall-time; one resumed RAF after pageshow. Native 9 new/9, inherited 19/19 runnable (1 actual Three camera test missing local dependency); baseline 2/9, 7 failures. Independent exact callbacks and 10/10 sketch. Actual CI/build/WebGL pending. Exact prior #583 CI 52579670272 offline-school-qa completed successfully: native tests, school/Institute regression, exact negative controls, paired software Chromium history/controls. Actual hardware/full shared release gates pending.",
+      "blockers": "Physical device GPU, full build/shared graphics/ordinary-game, listening/AT, instrument/aerodynamics/instructor and actual BFCache browser eligibility unverified. Local Chromium wrapper missing executable; Three projection test failed missing library; context-loss remains reload-only fail-closed, not recovery. Local missing Three no longer blocks native CI. No claim of actual BFCache hit without artifact inspection.",
+      "next": "Inspect exact paired Chromium CI and artifacts, confirm actual history cache eligibility separate from synthetic listener test, actual hardware/latency/accessible controls; instructor review and isolated opt-in entrance only after full gates.",
+      "specialist": "Fixed-wing aviation specialist",
+      "candidateGameIntegrations": "Sky Run, airport worlds",
+      "priorRosterBaseline": "interactive prototype",
+      "standards": {
+        "physics": {
+          "status": "partial",
+          "note": "Unchanged 60Hz classroom flight law and baseline state parity; no calibrated aerodynamics or ground contact. Unchanged core/asset source; 60 Hz state parity preserved."
+        },
+        "spatial": {
+          "status": "not applicable",
+          "note": "Fictional local +Z-forward metre-scale scene; no georeferenced/3D Tiles/USD exchange or altitude datum claim."
+        },
+        "distributed": {
+          "status": "partial",
+          "note": "Local deterministic integer simulation tick/sequence and distinct measurement/delivery times, bounded 256-event tail now reports omissions; no HLA/DIS/DDS or distributed transport. Pause on cached-navigation suspension retains trace/clock without background tick; no transport."
+        },
+        "syntheticSensorRender": {
+          "status": "partial",
+          "note": "12 Hz fictional sampled attitude with 50 ms delay, distinct original measurement/delivery tick, age/held stale flag, background sampling, original procedural emissive annunciator, exact DOM/Canvas/material stubs only. ASAM OSI 3.8.0 conceptual reference; no sensor calibration or OSI/ANARI/EMVA adoption. Original Blueback geometry unchanged. New held input and page lifecycle exercised with actual core and DOM/renderer doubles; no new visuals or sensor claim."
+        },
+        "agents": {
+          "status": "not applicable",
+          "note": "Manual controls only."
+        },
+        "atmosphereOcean": {
+          "status": "not applicable",
+          "note": "No atmosphere or weather model in this room."
+        },
+        "vva": {
+          "status": "partial",
+          "note": "Exact parent 7/9 failures and 2 pass, candidate 9/9 new and 19 runnable inherited pass; actual Three projection missing local dep, CI pending. Independent specialist verified actual handlers. NASA 7009B Change 1 active, W3C Pointer Events L3 2026-06-30 and WCAG 2.1 SC2.5.2 conceptual only, no conformance."
+        },
+        "hardware": {
+          "status": "partial",
+          "note": "One existing RAF, no extra frame loop or geometry, same existing 60 Hz simulation. Suspended cached entry deliberately stops scheduling and resumes one chain; no actual frame-time/latency/memory claim."
+        }
+      },
+      "ordinaryGameIntegration": "None; original ordinary Sky Run and airport worlds untouched, candidate targets only.",
+      "evidence": "docs/engineering/fixed-wing-input-lifecycle-2026-12-29.md",
+      "code": [
+        "school-simulators/fixed-wing/flight-workshop.js"
+      ],
+      "tests": [
+        "school-simulators/fixed-wing/flight-workshop-input.test.mjs",
+        "school-simulators/fixed-wing/flight-workshop-panel.test.mjs",
+        "school-simulators/fixed-wing/flight-workshop.test.mjs",
+        "school-simulators/fixed-wing/flight-workshop-input-browser.py"
+      ],
+      "owner": "Simulation Standards & Graphics / Fixed-wing aviation specialist"
+    },
+    {
+      "id": "atc",
+      "lastWorkerPass": "2026-12-30T00:02:00-06:00",
+      "state": "Exact #448 reserve: relocate existing ownership puck outside tracks; 32/290 overlapping actual aircraft envelopes -> 0/290; 19,248 transformed vertex witnesses -> 0; support gap -.027500004 -> -2.98e-9 board units. 20/22 baseline -> 22/22 candidate; paired desktop/mobile-emulated real software WebGL 4/4.",
+      "blockers": "No real hardware/mobile/GPU, actual BFCache, Safari/Firefox, accessibility/audio, instructor review, full repo build/map regressions or release authorization. Separate original room #604 remains unmerged.",
+      "next": "Independent physical-device and BFCache, accessibility and audio review, exact stacked candidate compatibility against school release; preserve #455/#604 separately. No live/ordinary game integration.",
+      "specialist": "Tower decision lab specialist",
+      "candidateGameIntegrations": "Airport worlds, Sky Run",
+      "priorRosterBaseline": "interactive prototype",
+      "standards": {
+        "physics": {
+          "status": "partial",
+          "note": "Abstract integer kinematics, 0.25 board unit per tick, exclusive crossing; exhaustive 18,816 admissible discrete AABB pairs, minimum horizontal gap 2.93699999 board units. No actual aircraft dynamics, continuous collision solver or calibration."
+        },
+        "spatial": {
+          "status": "not applicable",
+          "note": "Invented board units, no map, aircraft dimensions, WGS84 or asset interchange."
+        },
+        "distributed": {
+          "status": "partial",
+          "note": "Local single authority, order, deterministic tick, simulated sample link drop/restore and stale age; no network, HLA, DIS, DDS or conformance."
+        },
+        "syntheticSensorRender": {
+          "status": "partial",
+          "note": "Actual r170 original models, 290 discrete pose envelopes + transformed mesh/instance vertices; 32 -> 0 overlaps, 19,248 -> 0 penetration witnesses. Actual desktop and mobile-emulated software WebGL geometry/completion verified; no actual sensor calibration or OSI conformance."
+        },
+        "agents": {
+          "status": "not applicable",
+          "note": "No NPCs; only manually requested constrained miniature paths."
+        },
+        "atmosphereOcean": {
+          "status": "not applicable",
+          "note": "Indoor fictional board."
+        },
+        "vva": {
+          "status": "partial",
+          "note": "Independent specialist confirmed negative baseline and out-of-lane candidate; native tests 20/22 -> 22/22, paired local WebGL 4/4; evidence traces source, assumption, bounded pose coverage, measurement/uncertainty. NASA-STD-7009B Change 1 reference only."
+        },
+        "hardware": {
+          "status": "partial",
+          "note": "46 draws / 3268 triangles unchanged; 19 synchronous render-submit samples per profile, small software-rendered batch only. Actual context-loss controls inhibited and reload resets; not auto context restoration. No physical hardware FPS, memory, actual latency claim."
+        }
+      },
+      "ordinaryGameIntegration": "None; exact #448 isolated school miniature tabletop crossing board. No real aircraft feeds, airport or map functionality touched.",
+      "evidence": "docs/engineering/atc-indicator-clearance-2026-12-29.md",
+      "code": [
+        "school-simulators/atc-workshop/atc-crossing-model.js (existing indicator placement only)",
+        "school-simulators/atc-workshop/atc-crossing-core.js (unchanged)",
+        "school-simulators/atc-workshop/atc-crossing.js (unchanged)"
+      ],
+      "tests": [
+        "school-simulators/atc-workshop/atc-indicator-clearance.test.mjs",
+        "school-simulators/atc-workshop/atc-crossing-lifecycle.test.mjs",
+        "school-simulators/atc-workshop/atc-crossing.test.mjs",
+        "school-simulators/atc-workshop/atc-indicator-browser.py"
+      ],
+      "owner": "Simulation Standards & Graphics / ATC specialist",
+      "independentQA": "https://github.com/therealstablegenius/blueback-gaming/pull/604 · 2026-12-29 14:41 CST independent original-room QA; #455 only permits progression during loss, #455+#476 composition draws and completes, intermittent touch-confirm issue. 48 baseline/composition native each; no merged candidate.",
+      "lastIndependentQA": "2026-12-29T14:41:00-06:00"
+    },
+    {
+      "id": "dump",
+      "lastWorkerPass": "2026-12-30T00:58:00-06:00",
+      "state": "Exact #479 reserve candidate: seat original lowered hoist cylinder at its original bed anchor. 303 actual vertex-pose tests: 21 endpoint misses -> 0, 6 detached -> 0; max endpoint error .1083753 -> 2.22e-15 board units; 94 extended poses unchanged. Native 18/19 -> 19/19. Scoped combined 66/67 negative -> 67/67, actual paired software-WebGL desktop/mobile-emulated 4/4, original 94 calls/10,264 triangles unchanged.",
+      "blockers": "Full repository build/shared Graphics and school QA, actual phone/GPU, audio/listening, screen reader, BFCache, physical calibration and instructor review not verified; no ordinary game integration or release approval.",
+      "next": "Independent physical-device/performance plus actual instructor review; reconcile #306/#364/#479 school menu/docking only after successful separate gates. Investigate other original rig detail without touching normal games or georeferenced maps.",
+      "specialist": "Heavy equipment and dump truck specialist",
+      "candidateGameIntegrations": "Start Yo Diesel, Kansas City 3D",
+      "priorRosterBaseline": "interactive prototype",
+      "standards": {
+        "physics": {
+          "status": "partial",
+          "note": "Original stationary illustrative rig: articulated hoist inner cylinder seats to original base/bed axis, 303 actual mesh poses, 94 extended poses exact preservation. Retains dimensionless floor-anchored cargo and static weighted centroid. No real hydraulic dimension/pressure, granular flow, stiffness, suspension, dynamics or rollover calibration."
+        },
+        "spatial": {
+          "status": "not applicable",
+          "note": "Local mesh units and original hinge/wheel contact center geometry; no WGS84, USD, glTF interchange or OGC adoption."
+        },
+        "distributed": {
+          "status": "not applicable",
+          "note": "Local stationary bench without distributed state."
+        },
+        "syntheticSensorRender": {
+          "status": "partial",
+          "note": "Original r170 mesh vertex projections and local/world transformations with parent tilt. Confirmed 21 endpoint errors -> 0 and 6 detachment poses -> 0, endpoint error <1e-9. No actual sensor model or OSI/ANARI conformance. Actual paired desktop/touch-emulated WebGL 4/4, cap-center residual ≤1e-15 with positive overlap, no new assets."
+        },
+        "agents": {
+          "status": "not applicable",
+          "note": "No autonomous agents."
+        },
+        "atmosphereOcean": {
+          "status": "not applicable",
+          "note": "No atmosphere or water model."
+        },
+        "vva": {
+          "status": "partial",
+          "note": "Exact independent specialist reproduced 303 posed actual-mesh negative baseline, candidate verification 19/19 native, 94 extended poses unchanged. NASA-STD-7009B Change 1 reference only; no real operating qualification. Combined exact school tests 66/67 expected negative vs 67/67 candidate, four paired sessions, reproducible scripts and before/after screenshots; no full repository build."
+        },
+        "hardware": {
+          "status": "partial",
+          "note": "Existing fixed-step update and dirty rendering retained; scalar short-extension only, no new geometry or assets. Actual software-WebGL evidence separately recorded; real device, sustained FPS, GPU latency and memory not established. Software-only desktop n=103/102 active RAF p50/p95/p99 33.3/383.3/649.9→16.7/350.1/433.3 ms, high tails and warm-up/host uncertainty. Mobile reduced-motion no active sample. Actual context recovery and explicit resume verified."
+        }
+      },
+      "ordinaryGameIntegration": "None; isolated school bench only. Start Yo Diesel and KC 3D prospective only; exact shared rig and normal-world mechanics unchanged; no geographic work.",
+      "evidence": "docs/engineering/dump-hoist-contact-2026-12-30.md",
+      "independentQA": "2026-12-29 16:34 CST #479 scoped independent native 17/17, 63 dependency file build, actual software desktop/mobile. https://github.com/therealstablegenius/blueback-gaming/pull/479#issuecomment-8202084579; no merged or live change.; 2026-12-30 independent specialist exact #479 native 303 pose geometry reproduction matched candidate 0 misses/detachments.",
+      "code": [
+        "school-simulators/dump-stability/dump-stability-model.js (bench-only short-hoist adapter)",
+        "school-simulators/dump-stability/dump-stability.js (bench wiring and query-only QA)",
+        "axiom0-casino/floor/cdl-rig-view.js (original shared rig unchanged)"
+      ],
+      "tests": [
+        "school-simulators/dump-hoist-contact.test.mjs",
+        "school-simulators/dump-stability.test.mjs",
+        "school-simulators/dump-hoist-browser.py"
+      ],
+      "owner": "Simulation Standards & Graphics / heavy equipment and dump specialist"
+    },
+    {
+      "id": "law",
+      "lastWorkerPass": "2026-12-30T05:50:00-06:00",
+      "state": "Exact #546 5d17d00f CI 52525853775: native 20/20, combined 121/121, 6/6 mutants, local WebGL both profiles. Signed roll residual 20 m → 1.58e-13 model m; actual wheel gap 10–12.5 mm → −4.94e−9–0.626 mm model. Desktop active p95 33.4→50 ms (worse), touch 16.7→16.8 ms. Dec 30 #546 stacked packet support: measured 40.2/35.2 model mm floating -> 0; 2720 actual Three model samples, independent 2704; 68/68 original both, 70/70 candidate; 56 actual browser candidate placements. Paired desktop keyboard/mobile touch+reduced completed both orders, same exported report, context loss fail closed.",
+      "blockers": "Physical hardware, actual listening, actual cart physics, AT, input latency, context recovery/reload and full graphics/ordinary-game gates unverified; short idle p99 spikes on software, no stable 60 FPS claim. Public route unchanged; prior #546 and current draft not live.",
+      "next": "Repeat longer isolated GPU/device timing and diagnose idle p99/previous desktop timing, verify narration and recovery; retain advanced packet room separately from commercial Courtroom and KC, wait for explicit authorization before any release.",
+      "specialist": "Law and moot court specialist",
+      "candidateGameIntegrations": "Courtroom, Kansas City 3D",
+      "priorRosterBaseline": "interactive prototype",
+      "standards": {
+        "physics": {
+          "status": "partial",
+          "note": "Original kinematic rolling closure Δz=rΔθ, not friction/force/contact solver. Independent 668-tick two-leg-pair replay; residual 1.58e-13 model m, analytic 32-sided tire gap ≤0.626 mm model. No real dimensions/validation. Dec 30: precise AABB support gap cart 40.2 mm/archive 35.2 mm -> 0 (authored units), edge min 16.500007 mm. Horizontal support only, no physical forces."
+        },
+        "spatial": {
+          "status": "partial",
+          "note": "Local model frame only; original court floor top Y=0, wheel pivot axis X, planar marker offset 1 mm. No WGS84 or asset interchange claim. Fixed Y support from original local transformed meshes; x/z and dimensions unchanged."
+        },
+        "distributed": {
+          "status": "partial",
+          "note": "Existing deterministic fixed-step model and report identical; no distributed HLA/DIS/DDS."
+        },
+        "syntheticSensorRender": {
+          "status": "partial",
+          "note": "Existing Three r170; actual native geometry and paired software WebGL desktop/touch/reduced tests passed; screenshots artifact 18145554016. No OSI/ANARI/EMVA claim. 56 browser candidate placements zero gap; paired original software screenshots and real keyboard/touch. Original assets retained."
+        },
+        "agents": {
+          "status": "not applicable",
+          "note": "No autonomous participants or NPCs."
+        },
+        "atmosphereOcean": {
+          "status": "not applicable",
+          "note": "Static indoor model, no weather or water."
+        },
+        "vva": {
+          "status": "partial",
+          "note": "NASA-STD-7009B Change 1 active public credibility reference; independent exact V8 model replay and source analytic geometry, no certified validation. Exact CI https://github.com/therealstablegenius/blueback-gaming/actions/runs/52525853775, 20 native + 121 combined + 6 mutants, paired screenshots and 668-tick identical report. Dec 30 2720 native placements, independent specialist 2704, original 68 both, candidate 70; paired both reports exact, native+browser evidence."
+        },
+        "hardware": {
+          "status": "partial",
+          "note": "O(4) rotations and four witness meshes. Software active p95 desktop 33.4→50 ms, touch 16.7→16.8 ms; no hardware FPS claim. Dec 30 cached support Y, no per-frame bounds or new meshes. 24 rAF samples active p95 desktop 16.7→16.7, mobile 16.8→16.7 ms, idle p99 desktop 16.7→100, mobile 33.3→83.4; software only, not a timing win."
+        }
+      },
+      "ordinaryGameIntegration": "None, original existing Courtroom/KC untouched; generic school menu unchanged. Reserve chain only.",
+      "evidence": "docs/engineering/law-packet-contact-2026-12-30.md",
+      "code": [
+        "school-simulators/law/law-core.js",
+        "school-simulators/law/law-room.js",
+        "school-simulators/build.mjs"
+      ],
+      "tests": [
+        "school-simulators/law-room.test.mjs",
+        "school-simulators/law-room-browser.py",
+        "school-simulators/law-packet-contact.test.mjs",
+        "school-simulators/law-packet-browser.py"
+      ],
+      "owner": "Simulation Standards & Graphics / Law and moot court specialist"
+    },
+    {
+      "id": "swim",
+      "lastWorkerPass": "2026-12-30T04:55:00-06:00",
+      "state": "Generic public-route pool: exact #529 moving limb local bounds penetrated original opaque slab in 1394/2884 samples; 0/2884 after independent original basin/surface separation, min clearance +0.2953449 model units. 48/48 original native tests both, targeted 0/2 -> 2/2, candidate total 51/51. 71-file paired school builds, only practice3d-models.js changes; 12 nonpool mesh signatures equal. Paired actual software WebGL desktop and touch/reduced-motion both completed all three checkpoints, four animated joints, idle stability, synthetic WebGL loss recovery, export/reset. Standalone #538 preserved (coast phase fix; prior CI 52515059565).",
+      "blockers": "Actual phone/GPU, full repository/graphics CI, physical swimmer anatomy/fluid fidelity, measured input latency, actual listening, durable save/recovery and assistive technology remain unverified; existing mobile labels can truncate with close zoom. Software frame pacing not production-grade or comparable.",
+      "next": "Verify exact candidate PR QA when available; isolated sequential hardware comparison and instructor review before physical motion, then maintain standalone #538 separate. No ordinary game changes.",
+      "specialist": "Swimming academy specialist",
+      "candidateGameIntegrations": "The Long Swim",
+      "priorRosterBaseline": "interactive prototype",
+      "standards": {
+        "physics": {
+          "status": "partial",
+          "note": "Partial: closed-form linear damping and event-resolved terminal time, stable small-step integral, coherent path/time checks; fictional coefficients, no fluid/biomechanics or external solver validation. New strokeDistance advances on accepted powered displacement only; 0.448587043 m coast unchanged. Artistic phase only, no fluid/forces."
+        },
+        "spatial": {
+          "status": "partial",
+          "note": "Explicit SI tabletop geometry and envelope, no geospatial conformance"
+        },
+        "distributed": {
+          "status": "not applicable",
+          "note": "Local standalone room"
+        },
+        "syntheticSensorRender": {
+          "status": "partial",
+          "note": "Existing original mannequin limb meshes, unchanged dimensions/materials; new frozen local joint poses while coasting. Old 2.81855552 rad phase / 0.842341 and 0.850513 local model m hand shifts → 0, independent analytical check; actual mesh browser pending. Exact software WebGL paired #538 CI measured zero local limb transform change while coasting in desktop/mobile profiles. Generic room #529 authored water surface transparency and lowered opaque floor; actual r170 precise world AABBs 1394/2884 -> 0; four articulated joints and transparent submerged portions confirmed in local software browser. No physical optics/PBR or fluid conformance."
+        },
+        "agents": {
+          "status": "not applicable",
+          "note": "User-controlled mannequin, no autonomous behavior"
+        },
+        "atmosphereOcean": {
+          "status": "not applicable",
+          "note": "Decorative translucent water surface, not a liquid/ocean model Generic room surface is decorative only, not actual liquid, waves or physical refraction."
+        },
+        "vva": {
+          "status": "partial",
+          "note": "22/22 V8 callbacks, four mutants rejected; independent specialist; six parent/candidate replays identical excluding added field, 10.4 model m. Native browser planned; no NASA approval, no biological validation. Generic #529 paired geometry test and independent reproduction, exact source and 71-file build difference, 48->51 tests plus paired desktop/mobile action/context recovery. NASA-STD-7009B Change 1 researched, not certified."
+        },
+        "hardware": {
+          "status": "partial",
+          "note": "Same fixed 60 Hz model and catch-up cap; single scalar update, no added mesh or per-tick object. Actual software paired rAF pending, no hardware claim. Software desktop active p95 133.3 ms, touch reduced p95 16.8 ms (60 RAF samples); actual hardware not measured. Generic pool adds one plane draw, software RAF measured, no performance win or hardware claim. Sequential 60 idle RAF callback sample p95 desktop 183.2→133.3 ms, mobile 150.1→133.4 ms; concurrent desktop 133.4→200.0 ms, high variance; no stable 60 FPS or speed-up claim."
+        }
+      },
+      "ordinaryGameIntegration": "unverified; candidate targets only",
+      "evidence": "docs/engineering/swim-pool-basin-2026-12-30.md; separate prior standalone CI https://github.com/therealstablegenius/blueback-gaming/actions/runs/52515059565",
+      "code": [
+        "school-simulators/swim/swim-core.js",
+        "school-simulators/swim/swim-room.js",
+        "axiom0-casino/floor/practice3d-models.js"
+      ],
+      "tests": [
+        "school-simulators/swim-room.test.mjs",
+        "school-simulators/swim-stroke-phase-browser.py",
+        "school-simulators/qa/swim-pool-geometry.test.mjs",
+        "school-simulators/qa/swim-pool-browser.mjs",
+        "school-simulators/qa/swim-pool-nonpool.mjs"
+      ],
+      "owner": "Simulation Standards & Graphics / Swimming academy specialist"
+    },
+    {
+      "id": "broker",
+      "lastWorkerPass": "2026-12-29T07:50:00-06:00",
+      "state": "Native 32/32, combined 133/133 and paired real software Chromium passed. Physical desk contact 25→100%, twelve keys supported, identical local receipt; no game integration.",
+      "blockers": "Actual GPU/physical hardware/AT/listening/structural loads/full ordinary-game regressions and Universe integration unverified.",
+      "next": "Inspect exact native/paired CI, evaluate desktop/touch evidence; future mount the fictional replay crank without intersection and tune printer feed, then opt-in Universe only after authorization.",
+      "specialist": "Paper market execution specialist",
+      "candidateGameIntegrations": "Universe finance rooms",
+      "priorRosterBaseline": "interactive prototype",
+      "standards": {
+        "physics": {
+          "status": "not applicable",
+          "note": "Fictional stationary finance desk, no solver, georeferencing, agents or environmental model."
+        },
+        "spatial": {
+          "status": "not applicable",
+          "note": "Fictional stationary finance desk, no solver, georeferencing, agents or environmental model."
+        },
+        "distributed": {
+          "status": "partial",
+          "note": "Deterministic local three-event replay only; no network, DDS, HLA, DIS or FOM conformance."
+        },
+        "syntheticSensorRender": {
+          "status": "partial",
+          "note": "Three r170 original console materials; original 2.1×1.2 model tabletop plus 0.54-deep extension and two ground-contact legs. Analytical footprint 25%→100%; actual Three geometry and paired WebGL pending. No OSI/ANARI/EMVA. Exact #555 run 52535723092 native geometry and paired browser passed; artifact 18151391750."
+        },
+        "agents": {
+          "status": "not applicable",
+          "note": "Fictional stationary finance desk, no solver, georeferencing, agents or environmental model."
+        },
+        "atmosphereOcean": {
+          "status": "not applicable",
+          "note": "Fictional stationary finance desk, no solver, georeferencing, agents or environmental model."
+        },
+        "vva": {
+          "status": "partial",
+          "note": "Independent specialist exact parent source audit and AABB interval calculations; NASA-STD-7009B Change 1 public active reference, no certified validation. Native geometry, existing 28 paper/pointer tests and school/Institute regression scheduled through reserve PR. Native 32/32, combined 133/133; exact test evidence comment 8187926277."
+        },
+        "hardware": {
+          "status": "partial",
+          "note": "Three additional static meshes, shared original materials; no new per-action/per-frame loops or dependencies. Browser cadence/round trip and physical hardware unverified. DPR1 software Chromium paired idle rAF 60 samples, no device/hardware claim."
+        }
+      },
+      "ordinaryGameIntegration": "None; proposed opt-in Universe finance room not implemented. Existing game, school routes, receipt core untouched.",
+      "evidence": "docs/engineering/broker-supported-desk-2026-12-29.md",
+      "code": [
+        "school-simulators/broker/broker-desk-support.js",
+        "school-simulators/broker/broker-room.js",
+        "school-simulators/build.mjs"
+      ],
+      "tests": [
+        "school-simulators/broker-desk.test.mjs",
+        "school-simulators/broker-room.test.mjs",
+        "school-simulators/broker-desk-browser.py"
+      ],
+      "owner": "Simulation Standards & Graphics / Paper market execution specialist"
+    },
+    {
+      "id": "barber",
+      "lastWorkerPass": "2026-12-29T15:49:00-06:00",
+      "state": "Stacked exact #457 reserve: actual inherited Three r170 prior 16/16, candidate 21/21 twice; park clip from .07 tray penetration to <=7.5e-10 residual, centered and independent handle support; 150 parked transitions, two LODs and unchanged engaged state verified. Independent barber specialist reviewed. Browser not executed locally.",
+      "blockers": "Browser binary absent, full school packaging and local paired browser CI pending; actual GPU/mobile, render quality, audio listening, accessibility/AT, full build/regression, instructor review and ordinary game integration unverified. #614 native school CI 52621461527 red: LABS named export unavailable from practice3d-specs.js (CommonJS resolution); no shared fix this pass.",
+      "next": "Review paired park and engaged screenshots, actual WebGL loss/recovery, desktop/touch/reduced-motion, local export and native school build; follow up floating foot plate geometry independently. No Truth Ave/Howard Mall entrance during map pause.",
+      "specialist": "Barber academy specialist",
+      "candidateGameIntegrations": "Truth Ave, Howard Mall",
+      "priorRosterBaseline": "interactive prototype",
+      "standards": {
+        "physics": {
+          "status": "partial",
+          "note": "Static authored mesh envelope and two support contacts; no force, gravity, stability, real anatomy or salon validation."
+        },
+        "spatial": {
+          "status": "not applicable",
+          "note": "Abstract room coordinates, no georeferenced targets or imported glTF/USD assets."
+        },
+        "distributed": {
+          "status": "not applicable",
+          "note": "Offline single-player state, no communication protocol."
+        },
+        "syntheticSensorRender": {
+          "status": "partial",
+          "note": "Actual authored Three r170 CPU vertices, paired LOD, 150 park transitions, retained grade/cutter/tuft poses; no new library or actual rendering evidence."
+        },
+        "agents": {
+          "status": "not applicable",
+          "note": "Stationary fictional mannequin, no autonomous NPC."
+        },
+        "atmosphereOcean": {
+          "status": "not applicable",
+          "note": "Indoor workshop, no atmosphere/ocean simulation."
+        },
+        "vva": {
+          "status": "partial",
+          "note": "NASA-STD-7009B Change 1 guidance only; independent reviewer, exact baseline failure, 21 native tests twice; 1e-7 CPU vertex tolerance and two negative controls, no formal certification. Exact reserve CI https://github.com/therealstablegenius/blueback-gaming/actions/runs/52621461527 failed broader package gate; not release-ready."
+        },
+        "hardware": {
+          "status": "partial",
+          "note": "Static bounds calculated at construction; one static pad mesh added, no new per-frame computation; actual frame timing unverified."
+        }
+      },
+      "ordinaryGameIntegration": "unverified; map expansion pause defers host integration; no ordinary game, civic map, production assets or routes edited.",
+      "evidence": "docs/engineering/barber-park-2026-12-29.md",
+      "code": [
+        "school-simulators/barber-workshop/barber-chair-model.js"
+      ],
+      "tests": [
+        "school-simulators/barber-workshop/barber-park.test.mjs",
+        "school-simulators/barber-workshop/barber-chair.test.mjs",
+        "school-simulators/barber-workshop/barber-guard.test.mjs",
+        "school-simulators/barber-workshop/barber-guard-math.test.mjs",
+        "docs/engineering/evidence/barber-park-20261229/paired-browser.py"
+      ],
+      "owner": "Simulation Standards & Graphics / barber specialist"
+    },
+    {
+      "id": "blockchain",
+      "lastWorkerPass": "2026-12-29T09:56:00-06:00",
+      "state": "Reserve candidate first CI: 21/22 targeted, 122/123 combined; desktop and mobile-emulated paired WebGL passed. Narrow turn support by .03 model units to seat fully; exact rerun pending. Subsequent exact #571 CI 52559008303 completed success: isolated build, real Three geometry, native school/Institute regression and paired actual WebGL interaction passed. No new physical-device evidence.",
+      "blockers": "Final exact-head CI, actual phone GPU/AT/audio/instructor review/full ordinary-game/Universe integration remain unverified. Original guide corner overlap and rack fascia remain.",
+      "next": "Verify dimension fix with exact native and paired browser CI, then independently address original rack fascia/corner overlap.",
+      "specialist": "Blockchain and ledger specialist",
+      "candidateGameIntegrations": "Universe finance rooms",
+      "priorRosterBaseline": "interactive prototype",
+      "standards": {
+        "physics": {
+          "status": "partial",
+          "note": "Original .0075 cartridge gap eliminated at 2234 Three Box3 samples; first CI turn post exceeded longitudinal deck end by .005. Reduced depth .31 to .28; rerun pending. No physical loads or real hardware validation."
+        },
+        "spatial": {
+          "status": "not applicable",
+          "note": "Fictional indoor local model; no georeference, weather, oceans or agents."
+        },
+        "distributed": {
+          "status": "partial",
+          "note": "Bounded local competing-branch replay, sequence, SHA-256 audit and checkpoint restore; no network, HLA/DIS/DDS or consensus. W3C WebCrypto L2 WD 2026-12-21, NIST FIPS 180-4 Aug 2015 revision planning note researched; existing digest only, no certification. Dec 28 exact immutable snapshot and one-time receipt binding tested; no distributed protocol adoption."
+        },
+        "syntheticSensorRender": {
+          "status": "partial",
+          "note": "First candidate rendered in actual SwiftShader WebGL, desktop and mobile reduced motion, same 228-tick receipts, screenshots; six net static meshes. Final dimension rerun pending."
+        },
+        "agents": {
+          "status": "not applicable",
+          "note": "Fictional indoor local model; no georeference, weather, oceans or agents."
+        },
+        "atmosphereOcean": {
+          "status": "not applicable",
+          "note": "Fictional indoor local model; no georeference, weather, oceans or agents."
+        },
+        "vva": {
+          "status": "partial",
+          "note": "NASA-STD-7009B Change 1 active reference; independently reproduced gap and partial unsupported design in source; exact bounds, seat, clearance, deterministic inherited tests and paired fixture pending. No certification."
+        },
+        "hardware": {
+          "status": "partial",
+          "note": "First paired Chromium 161 SwiftShader, idle 16.7 ms p50/p95, active p99 desktop parent 50 ms candidate 33.3 ms (single 60-interval run); mobile 16.8 ms both. No physical GPU, memory or input-latency inference."
+        }
+      },
+      "ordinaryGameIntegration": "Universe finance candidate only; unverified",
+      "evidence": "docs/engineering/ledger-rail-support-2026-12-29.md",
+      "code": [
+        "school-simulators/ledger/ledger-rail-support.js",
+        "school-simulators/ledger/ledger-room.js",
+        "school-simulators/build.mjs"
+      ],
+      "tests": [
+        "school-simulators/ledger-rail.test.mjs",
+        "school-simulators/ledger-room.test.mjs",
+        "school-simulators/ledger-rail-browser.py"
+      ],
+      "owner": "Simulation Standards & Graphics / Blockchain and ledger specialist"
+    },
+    {
+      "id": "aircraft-engine",
+      "lastWorkerPass": "2026-12-29T12:57:00-06:00",
+      "state": "Exact #436 stacked reserve: fail-closed physical witness submission transaction; native exact controller/draw closure with explicit renderer/DOM/model doubles baseline 1/16, candidate 16/16 plus 5 inherited. No actual GPU presentation claim. Independent specialist reproduced 6 failure cases; no graphics/audio/ordinary game edits.",
+      "blockers": "Actual Three model, paired software Chromium CI, full school/shared graphics/game regression, physical hardware, load/memory/latency/audio/AT and instructor pending. Keyboard modifier and BFCache/duplicate restore handling separate follow-up. No release gate pass.",
+      "next": "Inspect exact paired browser evidence and context recovery; review shortcut modifier/cancel and cached history issues independently. Instructor/device review before opt-in.",
+      "specialist": "Aircraft Engine Maintenance Lab specialist",
+      "candidateGameIntegrations": "Airport worlds, Sky Run",
+      "priorRosterBaseline": "decision lab",
+      "standards": {
+        "physics": {
+          "status": "partial",
+          "note": "Independent shaft index and separate dial pose, exact integer-state 24-step closure and signed wrapped offset at 1152 synthetic combinations. No torque, thermodynamics, powered engine or actual dynamics."
+        },
+        "spatial": {
+          "status": "not applicable",
+          "note": "Artistic local model units; no spatial interchange or surveyed dimensions."
+        },
+        "distributed": {
+          "status": "not applicable",
+          "note": "Local synchronous action state only; no protocols or networking."
+        },
+        "syntheticSensorRender": {
+          "status": "partial",
+          "note": "Original PBR dial: fixed 24 detents and separated outer witness/inner synthetic indicator, named camera and text agreement; 4 exact geometry callback bodies via V8 transform stub, actual Three/WebGL not run. No sensor calibration, OSI/ANARI or conformance. Prior indexed dial preserved; candidate requires successful CPU render submission before state/text credit, no GPU presentation claim."
+        },
+        "agents": {
+          "status": "not applicable",
+          "note": "Manual controls only."
+        },
+        "atmosphereOcean": {
+          "status": "not applicable",
+          "note": "No airflow or powered engine simulation."
+        },
+        "vva": {
+          "status": "partial",
+          "note": "NASA-STD-7009B Change 1 prior research; new signed angular algebra and synthetic interruption test, baseline command defect independently reproduced; null actual current hardware. No certification. Native exact callback/closure red 15 of 16 to 0; 21/21 candidate local with 5 inherited, independent 6-case reproduction, actual WebGL pending."
+        },
+        "hardware": {
+          "status": "partial",
+          "note": "One instanced 24-mark geometry, nine added authored mesh objects, event-driven discrete controls and fail-closed pre-event context check. Frame, memory, load, GC and actual hardware unmeasured. Existing event-driven rendering unchanged, no new frame loop; renderer failure prevents credit; performance unmeasured."
+        }
+      },
+      "ordinaryGameIntegration": "Unchanged; Airport and Sky Run candidate entrances only.",
+      "evidence": "docs/engineering/engine-render-commit-2026-12-29.md",
+      "code": [
+        "school-simulators/engine-workshop/engine-workshop.js"
+      ],
+      "tests": [
+        "school-simulators/engine-workshop/engine-workshop-commit.test.mjs",
+        "school-simulators/engine-workshop/engine-workshop-handlers.test.mjs",
+        "school-simulators/engine-workshop/engine-workshop.test.mjs",
+        "school-simulators/engine-workshop/engine-workshop-commit-browser.py"
+      ],
+      "owner": "Simulation Standards & Graphics / Aircraft engine specialist"
+    },
+    {
+      "id": "helicopter",
+      "lastWorkerPass": "2026-12-29T13:59:00-06:00",
+      "state": "Separate #598 original near-ground rotorcraft display geometry; 55/55 local native, 936/1575 -> 0/1575 CPU vertex intersections. CI 52602623853 built school assets then failed raw Node --check CommonJS scope; browser skipped. Prior mechanical linkage draft unchanged.",
+      "blockers": "Fix ESM-aware syntax gate on #598, actual GPU/browser/mobile/context recovery not verified; no vehicle certification.",
+      "next": "QA-only correction for #598 then actual paired browser and independent mechanical workshop review.",
+      "specialist": "Rotorcraft Safety & Decision Lab specialist",
+      "candidateGameIntegrations": "Airport worlds, Blueback Estates",
+      "priorRosterBaseline": "decision lab",
+      "standards": {
+        "physics": {
+          "status": "partial",
+          "note": "Original toy fixed-length linkage, 90,000 blade cases, 4.44e-16 model unit closure, 3888 independent Cartesian roots, mean/pair deviations bounded; no force/aero model or aircraft validation."
+        },
+        "spatial": {
+          "status": "partial",
+          "note": "Local +Y-up arbitrary scene units; no WGS84 or OGC/USD/glTF exchange."
+        },
+        "distributed": {
+          "status": "not applicable",
+          "note": "Manual local room; no network, HLA/DIS/RPR/DDS."
+        },
+        "syntheticSensorRender": {
+          "status": "partial",
+          "note": "Original Three r170 real WebGL render, no calibrated synthetic sensor/OSI/ANARI/EMVA or PBRT conformance. This pass verified 1,575 CPU original triangle-bound cases; 936 previous intersections, zero candidate. Current browser unverified. CI failure noted."
+        },
+        "agents": {
+          "status": "not applicable",
+          "note": "No NPCs or dialogue bridge."
+        },
+        "atmosphereOcean": {
+          "status": "not applicable",
+          "note": "Schematic bench, no atmosphere or aerodynamic model."
+        },
+        "vva": {
+          "status": "partial",
+          "note": "NASA 7009B Change 1 and FAA public guidance checked, independent reviewer source/numerical evidence; 16 V8 tests, 2 mutant catches, no Node/browser or external validation."
+        },
+        "hardware": {
+          "status": "partial",
+          "note": "Existing deterministic 120 Hz logical rotation and cap tested; no candidate hardware/throughput/FPS, memory or latency measured."
+        }
+      },
+      "ordinaryGameIntegration": "None; standalone opt-in school workshop. Existing helicopter flight, normal games and all routes unchanged; actual regression unverified.",
+      "evidence": "https://github.com/therealstablegenius/blueback-gaming/pull/598",
+      "code": [
+        "school-simulators/rotor-mechanics/rotor-mechanics-core.js",
+        "school-simulators/rotor-mechanics/rotor-mechanics.js"
+      ],
+      "tests": [
+        "school-simulators/rotor-mechanics/rotor-mechanics.test.mjs",
+        "school-simulators/rotor-mechanics/rotor-mechanics-browser.mjs"
+      ],
+      "owner": "Simulation Standards & Graphics / helicopter specialist",
+      "priorSeparateWorkshop": "Fixed-length closed pitch linkage in original opt-in 3D workshop; 16/16 V8 numerical tests, 90,000 blade cases, max link closure residual 4.44e-16 invented units; no native render/build verified."
+    },
+    {
+      "id": "airplane-preflight",
+      "lastWorkerPass": "2026-12-29T22:58:00-06:00",
+      "state": "Stacked exact #442: existing steel post protruded 15.5 fictional mm ahead of the nominal reflector ray and caused nine false occlusions. Post seats behind backing board; unchanged mesh count, course and capture behavior. 14/17→17/17 native; 186/195→195/195 present ray classifications; 65/65 missing. Isolated school build 76 files; desktop and mobile-emulated actual software WebGL keyboard/touch parity and guard/reload verified.",
+      "blockers": "Broader repository build/release failing, real GPU/mobile, screen reader, actual audio, optical/physical validation, full map release gates; command submit microbench noisy and mobile p95 worsened. No released simulator update.",
+      "next": "Review instructor calibration and cart skid/wheel contact deficiency in separate reserve; no real operating qualification. Maintain capture/aim and browser tests, coordinate ordinary-game integration only after authorized isolated gate.",
+      "specialist": "Airplane Preflight Academy specialist",
+      "candidateGameIntegrations": "Airport worlds, Sky Run",
+      "priorRosterBaseline": "decision lab",
+      "standards": {
+        "physics": {
+          "status": "partial",
+          "note": "24 indexed annular positions, differential axle rolling by s=rθ, seven quarter-metre increments; geometry clearance and exact replay tests. No acceleration, tire slip, force or flight physics."
+        },
+        "spatial": {
+          "status": "not applicable",
+          "note": "Fictional local SI geometry, no surveyed datum/asset interchange."
+        },
+        "distributed": {
+          "status": "not applicable",
+          "note": "No network or shared state."
+        },
+        "syntheticSensorRender": {
+          "status": "partial",
+          "note": "Existing r170 actual nearest-mesh Raycaster; 195 present probes and 65 missing; 9/45 false occlusions→0, nominal 15.5 model mm discrepancy→within 2e-6 m test tolerance. No optical/radiometric calibration, OSI/ANARI/EMVA/PBRT conformance."
+        },
+        "agents": {
+          "status": "not applicable",
+          "note": "Manual equipment actions only."
+        },
+        "atmosphereOcean": {
+          "status": "not applicable",
+          "note": "Stationary fictional aircraft, no powered flight or weather."
+        },
+        "vva": {
+          "status": "partial",
+          "note": "REF-VIS-1 traceability, exact #442 SHA, independent 156-ray witness (150→156 correct, max 15.5 mm→1.9e-10 model m), 17 native tests and reproducible browser pairs. NASA-STD-7009B concept only; physical validation not established."
+        },
+        "hardware": {
+          "status": "partial",
+          "note": "Full school local build and four Chromium 158 SwiftShader software tests, actual controls and context-loss guard/reload and no-WebGL fallback, no added hot-loop operation or mesh count; variable render-submit timings, real GPU/frame pacing/load/memory/device/AT/audio unverified."
+        }
+      },
+      "ordinaryGameIntegration": "No change; airport worlds and Sky Run candidate integrations only, existing school route unchanged.",
+      "evidence": "docs/engineering/airplane-preflight-reflector-visibility-2026-12-29.md",
+      "independentQA": "https://github.com/therealstablegenius/blueback-gaming/pull/596 · 2026-12-29 13:36 CST original walkaround six actions and two picks desktop and touch; drawing stays flat after restore; 48 school Node passed, broader helicopter gate failed. Distinct from #351 reflector candidate; not merged. This pass independent specialist r170 scene rays as above; separate skid discrepancy deferred.",
+      "lastIndependentQA": "2026-12-29T22:48:00-06:00",
+      "ciEvidence": "Exact source fixture school-only build 63 preview dependencies, 76 output files; 17 native passes; four paired isolated browser sessions + no-WebGL. Broader CI not run; no production triggers."
+    },
+    {
+      "id": "tugboat",
+      "lastWorkerPass": "2026-12-29T17:57:00-06:00",
+      "state": "Exact #506 synthetic 15/30/60/90/120/144 Hz holds formerly 7/10/10/11/10/11 steps; now constant 10 steps per second in same clear original local harbor. Physical input source tracking, bounded stall and cancellation; 76/76 native tests including inherited geometry and room regressions (parent 65/65). Dedicated paired browser CI pending. Exact #625 52641696432 isolated build and paired desktop/mobile software Chromium success; shared Graphics 52641696086 engine failure.",
+      "blockers": "Scoped CI succeeded; actual hardware/audio/assistive technology and entire shared release red. No map integration.",
+      "next": "Check exact PR paired browser evidence; physical timing and maneuvering model only with authorized reference and verified isolated room. No ordinary-game or map change.",
+      "specialist": "Tugboat Harbor Decision Lab specialist",
+      "candidateGameIntegrations": "Gulf Fleet, River Run",
+      "priorRosterBaseline": "decision lab",
+      "standards": {
+        "physics": {
+          "status": "partial",
+          "note": "Conservative planar capsule vs six rendered bollard disks, bounded midpoint sweeps with arc/translation padding; source geometry and fixture tests; no ITTC dynamic validation. Input cadence now fixed 100 ms increments, no vessel forces, position integrator or calibration change.",
+          "owner": "Simulation Standards & Graphics / Tugboat Harbor Decision Lab specialist",
+          "code": "axiom0-casino/floor/practice3d-core.js; practice3d.js",
+          "evidence": "docs/engineering/tug-hold-clock-2026-12-29.md"
+        },
+        "spatial": {
+          "status": "partial",
+          "note": "Fixed source model units, positions, radius and height shared with existing geometry; no surveyed datum or interchange."
+        },
+        "distributed": {
+          "status": "not applicable",
+          "note": "Isolated local room."
+        },
+        "syntheticSensorRender": {
+          "status": "partial",
+          "note": "Actual Three test matches six original cylinders; local Chromium rendered desktop/touch pair with captured artifacts; no sensor or photometric calibration."
+        },
+        "agents": {
+          "status": "not applicable",
+          "note": "Manual tug control and static objects."
+        },
+        "atmosphereOcean": {
+          "status": "researched",
+          "note": "Static fictional water, ITTC context researched, no ocean/tide/hydrodynamic modeling."
+        },
+        "vva": {
+          "status": "partial",
+          "note": "Exact parent 65/65 and candidate 76/76. Independent exact baseline cadence/alias defect reproduced, 11 local new tests, original geometry and broad room regression. No ITTC validation. Prior CI only; new paired CI pending. Exact paired CI 52641696432 succeeded since prior checkpoint.",
+          "owner": "Simulation Standards & Graphics / Tugboat Harbor Decision Lab specialist",
+          "code": "axiom0-casino/floor/practice3d-core.js; practice3d.js",
+          "evidence": "docs/engineering/tug-hold-clock-2026-12-29.md"
+        },
+        "hardware": {
+          "status": "partial",
+          "note": "Synthetic cadence 15–144 Hz yields 10 increments/s, max 2 per frame and discarded long-stall backlog. No measured candidate rAF/GPU/FPS/latency/memory; paired software CI pending. Prior #506 browser results do not transfer. Paired desktop/mobile software CI success; no verified actual GPU/FPS.",
+          "owner": "Simulation Standards & Graphics / Tugboat Harbor Decision Lab specialist",
+          "code": "axiom0-casino/floor/practice3d-core.js; practice3d.js",
+          "evidence": "docs/engineering/tug-hold-clock-2026-12-29.md"
+        }
+      },
+      "ordinaryGameIntegration": "School tug room locally tested. Gulf Fleet and River Run future opt-in only. No ordinary-game regression tested.",
+      "evidence": "docs/engineering/tug-hold-clock-2026-12-29.md",
+      "code": [
+        "axiom0-casino/floor/practice3d-core.js",
+        "axiom0-casino/floor/practice3d-models.js",
+        "axiom0-casino/floor/practice3d.js"
+      ],
+      "tests": [
+        "school-simulators/tug-bollard.test.mjs",
+        "school-simulators/tug-bollard-browser.mjs",
+        "school-simulators/tug-clearance.test.mjs",
+        "school-simulators/tug-berth.test.mjs",
+        "school-simulators/tug-hold-clock.test.mjs",
+        "school-simulators/tug-hold-browser.mjs"
+      ]
+    },
+    {
+      "id": "maritime-duo",
+      "lastWorkerPass": "2026-12-30T01:59:00-06:00",
+      "state": "Exact #493 reserve: original cruise five vertical supports seated; actual mesh 505/505 detached → 0/505; 61/61 Node, paired desktop/touch software WebGL 4/4. #544 and earlier guide evidence separate.",
+      "blockers": "Physical device/GPU, audio, hydrodynamics, full shared build, actual game integration and school QA not verified.",
+      "next": "Review exact stacked geometry/recovery evidence and original vessel materials; physical device and instructor review before release.",
+      "specialist": "Cruise & Cargo Bridge Academy specialist",
+      "candidateGameIntegrations": "Gulf Fleet, River Run",
+      "priorRosterBaseline": "decision lab",
+      "standards": {
+        "physics": {
+          "status": "partial",
+          "note": "Existing fixed-step first-order motion unchanged. Conservative transformed OBB must fit rendered guide inner edges; 681 accepted of 2000 seeded synthetic poses all fit; ITTC rev05 researched, no real physical validation. Prior guide branch evidence remains separate from exact #493; candidate movement/core unchanged.",
+          "owner": "Maritime duo specialist",
+          "code": "school-simulators/maritime-duo/maritime-duo-core.js",
+          "evidence": "docs/engineering/maritime-duo-guide-2026-12-28.md"
+        },
+        "spatial": {
+          "status": "not applicable",
+          "note": "Local fictional model units; no georeferenced or interchange implementation.",
+          "owner": "Maritime duo specialist",
+          "evidence": "docs/engineering/maritime-duo-guide-2026-12-28.md"
+        },
+        "distributed": {
+          "status": "not applicable",
+          "note": "Isolated local room, no network state.",
+          "owner": "Maritime duo specialist",
+          "evidence": "docs/engineering/maritime-duo-guide-2026-12-28.md"
+        },
+        "syntheticSensorRender": {
+          "status": "partial",
+          "note": "Actual cruise support dimensions retained; 505 pose/support tests; 66 window details and footprint preserved. Original geometry positioning only; no OSI/ANARI or photorealism claim.",
+          "owner": "Maritime duo specialist",
+          "evidence": "docs/engineering/maritime-cruise-superstructure-2026-12-30.md",
+          "code": "school-simulators/maritime-duo-superstructure.test.mjs"
+        },
+        "agents": {
+          "status": "not applicable",
+          "note": "No autonomous agents added.",
+          "owner": "Maritime duo specialist",
+          "evidence": "docs/engineering/maritime-duo-guide-2026-12-28.md"
+        },
+        "atmosphereOcean": {
+          "status": "blocked",
+          "note": "No calibrated hydrodynamics, weather, ocean or buoyancy model; ITTC reference only.",
+          "owner": "Maritime duo specialist",
+          "evidence": "docs/engineering/maritime-duo-guide-2026-12-28.md"
+        },
+        "vva": {
+          "status": "partial",
+          "note": "Exact negative parent test 60/61; candidate 61/61. Independent source geometry review; 4/4 paired software WebGL recovery. NASA-STD-7009B Change 1 researched only; no certification.",
+          "evidence": "docs/engineering/maritime-cruise-superstructure-2026-12-30.md",
+          "owner": "Maritime duo specialist",
+          "code": "school-simulators/maritime-duo-superstructure.test.mjs"
+        },
+        "hardware": {
+          "status": "partial",
+          "note": "Pinned Chromium 158 software ANGLE, brief active RAF n=14–25; measured p50/p95/p99 and first draw in evidence, no matched performance win or physical FPS.",
+          "owner": "Maritime duo specialist",
+          "evidence": "docs/engineering/maritime-cruise-superstructure-2026-12-30.md",
+          "code": "school-simulators/maritime-duo-superstructure-browser.py"
+        }
+      },
+      "ordinaryGameIntegration": "Gulf Fleet/River Run candidate only, normal gameplay untouched and browser compatibility unverified",
+      "evidence": "docs/engineering/maritime-cruise-superstructure-2026-12-30.md",
+      "independentQA": "2026-12-29 06:32 CST #544 scoped CI 46/46, distinct reserve candidate. https://github.com/therealstablegenius/blueback-gaming/pull/544"
+    },
+    {
+      "id": "forklift",
+      "lastWorkerPass": "2026-12-30T02:47:00-06:00",
+      "state": "Reserve-only #496 exact parent: lower two existing lift-only mast rails; 42/202 disconnected -> 0; .085 min overlap, unchanged legacy mesh/bounds. 71 -> 73 native all pass, paired desktop/touch route completes, scoped build passes.",
+      "blockers": "Full release/Graphics, actual GPU, load/memory/input latency, listening/AT, instructor and physical validation unverified. No ordinary game integration; production map gate blocked.",
+      "next": "Review original mast visual closeup and actual hardware; tackle remaining real equipment geometric limitations (tine/runner and protection) in isolated reserve, no map integration under pause.",
+      "specialist": "Small & Large Lift Academy specialist",
+      "candidateGameIntegrations": "Start Yo Diesel, Kansas City 3D, Prospect",
+      "priorRosterBaseline": "decision lab",
+      "standards": {
+        "physics": {
+          "status": "partial",
+          "note": "Existing bounded OBB sweep + pallet-local detached chassis contact, source-backed model dimensions, actual relative pose and geometric channels; no forces, loaded rating or real-world calibration. Lift-only articulated guide/carriage overlap verified; no physical load-bearing or forces."
+        },
+        "spatial": {
+          "status": "partial",
+          "note": "Local model metres/radians, rigid frame transforms and conservative envelope checked at 1001 yaw poses; no georeference or interoperability."
+        },
+        "distributed": {
+          "status": "not applicable",
+          "note": "Local single-user exercise."
+        },
+        "syntheticSensorRender": {
+          "status": "partial",
+          "note": "Actual original model Three r170 bounds + local Chromium paired shots; contact improved across 101 heights; no sensor calibration, AAA or physical claim."
+        },
+        "agents": {
+          "status": "not applicable",
+          "note": "No agents in this exercise."
+        },
+        "atmosphereOcean": {
+          "status": "not applicable",
+          "note": "Static fictional enclosure."
+        },
+        "vva": {
+          "status": "partial",
+          "note": "Exact baseline failure plus 73 candidate native passes, independent mesh review, paired browser physical actions; NASA-STD-7009B conceptual, no certification."
+        },
+        "hardware": {
+          "status": "partial",
+          "note": "45 RAF samples each, desktop/touch emulation SwiftShader p95 before/after 33.4/100 and 66.6/83.3 ms; high jitter, no GPU/device FPS conclusion."
+        }
+      },
+      "ordinaryGameIntegration": "No change. Opt-in school room only; KC3D, Diesel, Prospect held.",
+      "owner": "Simulation Standards & Graphics / Forklift specialist",
+      "evidence": "docs/engineering/forklift-mast-2026-12-30.md",
+      "code": [
+        "axiom0-casino/floor/practice3d-models.js"
+      ],
+      "tests": [
+        "school-simulators/forklift-mast.test.mjs",
+        "school-simulators/forklift-mast-browser.py",
+        "school-simulators/*.test.mjs scoped native"
+      ],
+      "independentQA": "Independent exact #496 model review in this pass: native r170 geometry, 101 heights, two rails; legacy equality and overall bounds preserved."
+    },
+    {
+      "id": "wind-turbine",
+      "lastWorkerPass": "2026-12-29T18:51:00-06:00",
+      "state": "Exact #513 stacked: real original hub rear-to-housing gap .00435570286 scene units, rotating shaft closes axial gap to 1.10338907e-8; 74 front-cap vertices inside hub, 720 rotor phases noninterfering by tested axial/radial bounds and stationary surround transform. 20/20 prior; 0/2 old for new tests; 22/22 candidate twice. Independent geometry specialist confirmed. No model/controller/ordinary-game changes.",
+      "blockers": "Native CPU geometry only; no browser executable here, exact new paired CI, school build, full gate, GPU, audio, device, expert validation pending. Actual complete map gate red; no map integration.",
+      "next": "Inspect exact candidate paired WebGL detail screenshots, actual controls and build result. No physical bearing/real turbine validation; only separate reserved next fault work after gates.",
+      "specialist": "Wind Turbine Energy-Isolation Lab specialist",
+      "candidateGameIntegrations": "I-70, Kansas City 3D",
+      "priorRosterBaseline": "decision lab",
+      "standards": {
+        "physics": {
+          "status": "partial",
+          "note": "Fictional rotor: same-tick ideal latch transfers residual kinetic energy to distinct loss. Exact 60/120Hz paired check, no physical validation or industrial solver conformance. Energy-closure credit/step guard only; no integration equation or physical parameters changed."
+        },
+        "spatial": {
+          "status": "partial",
+          "note": "Local authored axle transform, no geospatial data or USD adoption; 720-angle world-matrix sweep.",
+          "owner": "Simulation Standards & Graphics / Wind turbine specialist",
+          "code": "school-simulators/wind-turbine/wind-room.js; original practice3d-models.js unchanged",
+          "evidence": "docs/engineering/wind-linkage-2026-12-29.md"
+        },
+        "distributed": {
+          "status": "not applicable",
+          "note": "Local educational session, no network."
+        },
+        "syntheticSensorRender": {
+          "status": "partial",
+          "note": "Original scene/model + two original support meshes, corrected display connection, exact real Three CPU geometry; GPU actual candidate pending, no calibrated sensing.",
+          "owner": "Simulation Standards & Graphics / Wind turbine specialist",
+          "code": "school-simulators/wind-turbine/wind-room.js; original practice3d-models.js unchanged",
+          "evidence": "docs/engineering/wind-linkage-2026-12-29.md"
+        },
+        "agents": {
+          "status": "not applicable",
+          "note": "No agents."
+        },
+        "atmosphereOcean": {
+          "status": "partial",
+          "note": "Assumed fixed density and synthetic airflow; no atmosphere spec conformance."
+        },
+        "vva": {
+          "status": "partial",
+          "note": "20 original and 2 new native tests; exact parent new 0/2, candidate 22/22 twice; 720 phases, Float32 axial tolerance 1e-7; independent specialist; no stress, physical validation, professional operation or certification.",
+          "owner": "Simulation Standards & Graphics / Wind turbine specialist",
+          "code": "school-simulators/wind-turbine/wind-room.js; original practice3d-models.js unchanged",
+          "evidence": "docs/engineering/wind-linkage-2026-12-29.md"
+        },
+        "hardware": {
+          "status": "partial",
+          "note": "Two static primitives; no new per-frame application allocations or simulation state, actual device timing unverified. Prior #513 software measurements do not transfer.",
+          "owner": "Simulation Standards & Graphics / Wind turbine specialist",
+          "code": "school-simulators/wind-turbine/wind-room.js; original practice3d-models.js unchanged",
+          "evidence": "docs/engineering/wind-linkage-2026-12-29.md"
+        }
+      },
+      "ordinaryGameIntegration": "unverified; candidate targets only",
+      "evidence": "docs/engineering/wind-linkage-2026-12-29.md",
+      "code": "school-simulators/wind-turbine/wind-room.js; original practice3d-models.js unchanged",
+      "tests": "school-simulators/wind-linkage.test.mjs; prior 20 wind-room/latch/integrity; paired wind-integrity-browser.py"
+    },
+    {
+      "id": "blacksmith",
+      "lastWorkerPass": "2026-12-29T19:51:00-06:00",
+      "state": "Native exact-source 57/57 parent and 58/58 candidate scope. 801 paired scene poses, floating support and rails seated, sample and support x clearance preserved. Actual paired browser queued; local Chromium wrapper lacks executable. Subsequent exact #631 CI passed focused 58/58, combined 122/122, isolated school build and paired software Chromium desktop/mobile evidence; desktop active timing worsened.",
+      "blockers": "Actual physical devices, GPU, AT/audio, manual visual review, independent instructor, full shared release and ordinary integrations unverified; desktop active frame pacing regression unresolved.",
+      "next": "Separate sensor-hold/export mismatch remains for a future pass. Do not mix with contact geometry or ordinary game map.",
+      "specialist": "Decorative Metalwork Heat & Safety Lab specialist",
+      "candidateGameIntegrations": "Kansas City 3D, Howard Mall",
+      "priorRosterBaseline": "decision lab",
+      "standards": {
+        "physics": {
+          "status": "partial",
+          "note": "Partial: original fictional contact exercise plus exact two-node powered/lossy exchange; analytic reference and refinement; no actual metallurgy, physical validation or solver conformance. Original contact gap retained, supports now share explicit inset width; no solver, thermal or real calibration changes. Support stack and receiver seating preserve geometric nonpenetration; no dynamics or actual metallurgy."
+        },
+        "spatial": {
+          "status": "partial",
+          "note": "Native Three r170 world-axis bounds on original meshes; 801 positions, invented scene units, exact y seating and guide clearance within 1e-6 tolerance; no OpenUSD interchange."
+        },
+        "distributed": {
+          "status": "not applicable",
+          "note": "Local deterministic only; no shared protocol."
+        },
+        "syntheticSensorRender": {
+          "status": "partial",
+          "note": "Partial: original virtual bench, labeled two-zone state and local shaders; no calibrated sensor or ANARI/OSI. Review identified separate equalization sensor-hold/export mismatch; deferred."
+        },
+        "agents": {
+          "status": "not applicable",
+          "note": "No autonomous agents."
+        },
+        "atmosphereOcean": {
+          "status": "not applicable",
+          "note": "No environment model."
+        },
+        "vva": {
+          "status": "partial",
+          "note": "Partial: independent mathematical reference, conservation, replay and local browser evidence; NASA credibility principles only; no physical validation. Independent geometry review and exact-source V8 parent/candidate sweep; actual Three tests prepared; no physical validation. Exact CI 52485409954 passed. Independent specialist identified vertical gap; 57 baseline/58 candidate native, 801 poses; paired browser test pending."
+        },
+        "hardware": {
+          "status": "partial",
+          "note": "Partial: fixed-step IEEE-754, exact linear per-step, bounded iterations and software-render RAF; no actual GPU or 60 FPS guarantee. No new per-frame allocations outside existing render; native/browser performance pending. Software WebGL actual CI; no actual GPU or performance claim. No new per-frame allocations or mesh count; one material shared among 14 guide bolts; actual performance pending."
+        }
+      },
+      "ordinaryGameIntegration": "unverified; candidate targets only",
+      "evidence": "docs/engineering/metal-bench-seating-2026-12-29.md"
+    },
+    {
+      "id": "construction",
+      "lastWorkerPass": "2026-12-29T20:48:00-06:00",
+      "state": "Independent specialist reproduced all 36 floating sleepers (+.0075 model m) overlapping rails (-.0125); actual native r170 candidate tangency both interfaces within 1e-7 m. Four outer treads 20->64 segments; measured full-angle worst rail gap .001723635 -> .000168636 model m (90.2% reduction), same mesh count +704 triangles, deterministic core byte-identical. Local 25/25 parent, 27/27 candidate. Actual direct-room paired desktop and touch/reduced-motion SwiftShader pass; both barrier gap .211190471579, dropout/record/export/fail-closed context loss confirmed; 11 images, 3 reviewed. Full school CI pending. Exact #633 isolated school regression/build/paired browser CI 52667124760 succeeded.",
+      "blockers": "Exact PR CI/catalogue build, actual hardware, AT/audio, instructor, ordinary game integration and full shared release remain unverified; desktop active p50 ~33ms software; no new map work.",
+      "next": "Review exact paired CI screenshots/timing and advance compact mobile control reach separately; real devices and instructor review; no map integration during pause.",
+      "specialist": "Construction Site Safety Academy specialist",
+      "candidateGameIntegrations": "Kansas City 3D, Truth Ave",
+      "priorRosterBaseline": "decision lab",
+      "standards": {
+        "physics": {
+          "status": "partial",
+          "note": "Fictional piecewise exact acceleration and braking; dropout timeout plus distance matches analytic 60/120 Hz; retains swept true-geometry guard. No contact force/traction or real equipment. Physical solid envelope aligned with model .45 half length; old conservative actual gap .1351904762 vs reported .2111904762 at 60 Hz; corrected analytic .2111904762; no core dynamics changes. Local visual wheel/rail tangency and analytic polygon sagitta only; no force/traction or deterministic core change."
+        },
+        "spatial": {
+          "status": "partial",
+          "note": "Explicit invented scene metres; actual Three world-bounds checks prepared; no global datum or spatial interchange. All 36 ties seated; unchanged rail height and true solid envelope, 722 pose angles over 4 native tread meshes; no geographic changes."
+        },
+        "distributed": {
+          "status": "not applicable",
+          "note": "Local single-user deterministic."
+        },
+        "syntheticSensorRender": {
+          "status": "partial",
+          "note": "Partial synthetic virtual tick, sequence, original measurement/delivery time and stale/fault visual; OSI 3.8.0 researched only; no real/calibrated sensor. Shifted original pod solid and symbolic beam; preserved samples/age and source tags; geometry test in browser pending. Exact software WebGL rendered controls passed. Original geometry, existing Three r170 MIT, no dependency change; actual local paired WebGL confirms unchanged synthetic flags and stop behavior."
+        },
+        "agents": {
+          "status": "not applicable",
+          "note": "No autonomous agents."
+        },
+        "atmosphereOcean": {
+          "status": "not applicable",
+          "note": "No weather/environment model."
+        },
+        "vva": {
+          "status": "partial",
+          "note": "112 parent to 121 candidate scoped tests; actual software WebGL two profiles, local exports, no field validation/certification. Independent exact parent reproduction plus 20/20 V8 inherited adapter callbacks, analytical extents, native/actual WebGL gates pending exact CI. No formal certification. Exact run 52494792110 passed; 25 targeted, 126 combined. Independent specialist reproduced defect; scoped native 25/25 -> 27/27, actual local Chromium paired direct-room pass; no formal conformance."
+        },
+        "hardware": {
+          "status": "partial",
+          "note": "Partial bounded 60 Hz fixed-step and p50/p95/p99 software RAF; no real GPU or physical-device measurement. One static hierarchy level, same mesh/material count and fixed step; paired software timing pending. No hardware claim. Exact software desktop p50/p95/p99 16.7/16.8/16.8 → 16.7/33.4/33.4 ms, mobile 16.7/16.7/16.8 unchanged, one short session. Actual software room 139 meshes fixed, 2852 -> 3556 triangles, no frame-loop allocations added. 60 RAF active desktop 33.3/83.4/133.3 -> 33.4/66.7/116.7 ms, touch/reduced-motion 16.7/49.9/416.6 -> 16.7/16.7/16.8 ms; order/pose/scheduling uncertainty, no GPU/60 FPS claim."
+        }
+      },
+      "ordinaryGameIntegration": "KC3D/Truth Ave candidate entrances only; no existing game edits.",
+      "evidence": "docs/engineering/construction-track-contact-2026-12-29.md"
+    },
+    {
+      "id": "bodywork",
+      "lastWorkerPass": null,
+      "state": "queued",
+      "blockers": "Restricted adult specialist track; deliberately absent from 23 public school rooms. Keep separate non-public review, not eligible public release.",
+      "next": "Separately authorized restricted nonoperational action room only; no unsafe, real equipment, explicit adult content or public access.",
+      "specialist": "Touch & Bodywork: Boundaries specialist",
+      "candidateGameIntegrations": "Adult vocational curriculum only",
+      "priorRosterBaseline": "decision lab",
+      "standards": {
+        "physics": {
+          "status": "unverified",
+          "note": "Not assessed for this specialist this pass; no conformance claim."
+        },
+        "spatial": {
+          "status": "unverified",
+          "note": "Not assessed for this specialist this pass; no conformance claim."
+        },
+        "distributed": {
+          "status": "unverified",
+          "note": "Not assessed for this specialist this pass; no conformance claim."
+        },
+        "syntheticSensorRender": {
+          "status": "unverified",
+          "note": "Not assessed for this specialist this pass; no conformance claim."
+        },
+        "agents": {
+          "status": "unverified",
+          "note": "Not assessed for this specialist this pass; no conformance claim."
+        },
+        "atmosphereOcean": {
+          "status": "unverified",
+          "note": "Not assessed for this specialist this pass; no conformance claim."
+        },
+        "vva": {
+          "status": "unverified",
+          "note": "Not assessed for this specialist this pass; no conformance claim."
+        },
+        "hardware": {
+          "status": "unverified",
+          "note": "Not assessed for this specialist this pass; no conformance claim."
+        }
+      },
+      "ordinaryGameIntegration": "unverified; candidate targets only"
+    },
+    {
+      "id": "zoo",
+      "lastWorkerPass": "2026-12-29T21:51:00-06:00",
+      "state": "Exact #532 stacked: 3 existing prop supports seated using native precise overlap/AABB. Crate +12.500, bucket +37.250, barrier -31.000 model mm vs highest refuge -> numerical 0; unchanged 57 meshes/5596 scene triangles and horizontal envelope. 21/21 parent, 23/23 scoped twice, paired actual local software desktop and touch reduced-motion browser, matching complete/refuge exports and fail-closed. No map or exercise changes.",
+      "blockers": "Full isolated school CI pending for new candidate; actual physical devices, AT, animal/instructor validity, listening, full shared release and map context recovery unverified. Desktop active software p95 150 to 200 ms worsened; no performance gain claim. No ordinary-game integration or map expansion.",
+      "next": "Inspect isolated CI and real devices/AT/instructor validation; next improve original contact/rig fidelity within existing miniature only. KC/Truth Ave opt-in not permitted during pause.",
+      "specialist": "Zoo Enclosure & Biosecurity specialist",
+      "candidateGameIntegrations": "Kansas City 3D, Truth Ave",
+      "priorRosterBaseline": "decision lab",
+      "standards": {
+        "physics": {
+          "status": "partial",
+          "note": "Analytic .8 m/s² fictional trapezoid and exact travel, speed/acceleration, clearance invariants at 60/120 Hz and .013; no animal force dynamics or conformance. Original geometric IK circle intersection, fixed lengths .465725/.456070 local model m, independent analytical sampled maximum residual 2.78e-16 m; no force/dynamics or anatomical model. Fixture seating is original transformed geometry only, not contact/load/force simulation; no change to kinematics or animal behavior."
+        },
+        "spatial": {
+          "status": "partial",
+          "note": "Fixed miniature axes and static geometry dimensions, nominal sole/ground 0–.001 model m gap; no spatial interchange or georeferenced validation. Same .55 uniform model scale, local axes only. Existing local support surfaces and native AABB measured, no new geographic layers or interchange."
+        },
+        "distributed": {
+          "status": "not applicable",
+          "note": "Standalone local room"
+        },
+        "syntheticSensorRender": {
+          "status": "partial",
+          "note": "Original procedural gait eased to zero speed, actual software WebGL; no calibrated animal anatomy, sensors or lighting standards. Fixed-height existing cylinders, unchanged original hoof trajectory; actual native pinned Three endpoint checks and actual browser pending. Exact #532 paired software browser passed, 53→53 draw calls. Native precise support overlap and height, paired actual SW WebGL scene confirmed all three, same mesh/triangle count; existing materials and lighting."
+        },
+        "agents": {
+          "status": "partial",
+          "note": "Scripted left/right/refuge retained; no animal-control input or species prediction. No navmesh/ORCA adoption."
+        },
+        "atmosphereOcean": {
+          "status": "not applicable",
+          "note": "No atmosphere or ocean model"
+        },
+        "vva": {
+          "status": "partial",
+          "note": "117 combined tests incl 16 targeted, five negative controls; matched before/after browser, no biological/instructor certification. Independent specialist reproduced exact #386 deformation; 20/20 V8 inherited + new callbacks, native Three and browser pending. Acceptance 1e-12 local m length, no biological validation. Native 21/21, combined 122/122; CI 52505334990 passed. Independent specialist reproduced offsets; 23 native scoped passes twice and paired actual desktop/touch geometry, same record JSON; no real empirical validation."
+        },
+        "hardware": {
+          "status": "partial",
+          "note": "Software WebGL per-frame setup 96→53 calls, no stationary redraws, 60 short RAF intervals no demonstrated timing win. Actual device unverified. Per-leg reusable result object; no draw count or GPU gain asserted. Paired software timing pending. Exact paired SW desktop p50/p95/p99 33.3/133.3/183.3→16.7/133.4/150 ms; touch reduced-motion 16.7/16.8/16.8 unchanged, 60 samples not representative actual GPU. Screenshots captured, not visually inspected. No frame-loop work, one-time AABB; desktop active software 16.7/150/433.3 → 33.2/200/400 ms; touch near 16.7/16.8/16.8. Short noisy estimates, no actual hardware/FPS claim."
+        }
+      },
+      "ordinaryGameIntegration": "unverified; candidate targets only",
+      "evidence": "docs/engineering/zoo-fixture-seating-2026-12-29.md"
+    },
+    {
+      "id": "consent",
+      "lastWorkerPass": null,
+      "state": "queued",
+      "blockers": "Restricted adult specialist track; deliberately absent from 23 public school rooms. Keep separate non-public review, not eligible public release.",
+      "next": "Separately authorized restricted nonoperational action room only; no unsafe, real equipment, explicit adult content or public access.",
+      "specialist": "Adult Consent & Pacing specialist",
+      "candidateGameIntegrations": "Adult curriculum only",
+      "priorRosterBaseline": "decision lab",
+      "standards": {
+        "physics": {
+          "status": "unverified",
+          "note": "Not assessed for this specialist this pass; no conformance claim."
+        },
+        "spatial": {
+          "status": "unverified",
+          "note": "Not assessed for this specialist this pass; no conformance claim."
+        },
+        "distributed": {
+          "status": "unverified",
+          "note": "Not assessed for this specialist this pass; no conformance claim."
+        },
+        "syntheticSensorRender": {
+          "status": "unverified",
+          "note": "Not assessed for this specialist this pass; no conformance claim."
+        },
+        "agents": {
+          "status": "unverified",
+          "note": "Not assessed for this specialist this pass; no conformance claim."
+        },
+        "atmosphereOcean": {
+          "status": "unverified",
+          "note": "Not assessed for this specialist this pass; no conformance claim."
+        },
+        "vva": {
+          "status": "unverified",
+          "note": "Not assessed for this specialist this pass; no conformance claim."
+        },
+        "hardware": {
+          "status": "unverified",
+          "note": "Not assessed for this specialist this pass; no conformance claim."
+        }
+      },
+      "ordinaryGameIntegration": "unverified; candidate targets only"
+    },
+    {
+      "id": "corrections",
+      "lastWorkerPass": "2026-12-29T10:30:00-06:00",
+      "state": "Reserve-only: confirmed full log dropped receipt milestones; candidate bounded priority preserves 7/13 critical semantic records, retains fixed ticks, drop-count conservation and export privacy. 26/26 executed native cases incl 22 churn fixtures across two variants; packaging/browser pending.",
+      "blockers": "Local Chromium wrapper binary absent. Native school package cannot build in partial checkout; exact paired school CI scheduled. In-session WebGL restore not implemented; reload-only fail closed. Physical-device graphics, narration, audio, accessibility/AT, frame-time/latency/memory, actual field validation and ordinary gameplay not verified.",
+      "next": "Verify exact isolated assembled package and duplex desktop/mobile WebGL and context loss; retain release block until explicit restore test, complete system gates and Howard approval. No actual record-security or certification claims.",
+      "specialist": "Corrections: Humane Accountability specialist",
+      "candidateGameIntegrations": "Prison Sim, Courtroom",
+      "priorRosterBaseline": "decision lab",
+      "standards": {
+        "physics": {
+          "status": "partial",
+          "note": "60 Hz abstract kinematics only; exact 120 ticks per move, 480 fault recovery. No solver or real equipment validation."
+        },
+        "spatial": {
+          "status": "not applicable",
+          "note": "Local fictional furniture; no georeferencing or interchange."
+        },
+        "distributed": {
+          "status": "partial",
+          "note": "Bounded 64-entry event list retains critical state milestones under arbitrary optional control chatter; droppedEvents explicitly counts omitted controls; no complete replay guarantee with nonzero dropped events, no HLA/DIS/DDS/RPR."
+        },
+        "syntheticSensorRender": {
+          "status": "partial",
+          "note": "Original 3D geometry/materials unchanged, candidate held-station emissive feedback and raycast semantics tested with stubs; actual parent software WebGL evidence historical, candidate rendering unverified; no OSI/ANARI/EMVA."
+        },
+        "agents": {
+          "status": "not applicable",
+          "note": "No NPC behavior or personal data."
+        },
+        "atmosphereOcean": {
+          "status": "not applicable",
+          "note": "Indoor fictional desk only."
+        },
+        "vva": {
+          "status": "partial",
+          "note": "Exact parent native negative control 1/3; candidate 26/26 executed native including 16 pointer tests, 7 inherited pure and 3 new retention suites. 22 deterministic churn fixtures with up to 1000 pause/resume pairs per transfer. Primary NASA standard conceptual reference only; no conformance or physical calibration."
+        },
+        "hardware": {
+          "status": "partial",
+          "note": "Bounded 64-entry buffer and bounded search only on newly appended full-buffer milestone; same 60 Hz simulation clock and 120 ticks per transfer; no performance measurement or MISRA claim."
+        }
+      },
+      "ordinaryGameIntegration": "None; prior standalone school reserve room only; normal Prison Sim/Courtroom untouched.",
+      "evidence": "docs/engineering/corrections-audit-retention-20261229.md",
+      "code": [
+        "school-simulators/corrections/accountability-core.js",
+        "school-simulators/corrections/accountability.js"
+      ],
+      "tests": [
+        "school-simulators/corrections-pointer.test.mjs",
+        "school-simulators/corrections-room.test.mjs",
+        "school-simulators/corrections-room-browser.py",
+        "school-simulators/corrections-audit-retention.test.mjs",
+        "school-simulators/corrections-audit-retention-browser.py"
+      ],
+      "owner": "Independent SimKit QA / Corrections humane-accountability specialist"
+    },
+    {
+      "id": "range",
+      "lastWorkerPass": null,
+      "state": "queued",
+      "blockers": "Restricted adult specialist track; deliberately absent from 23 public school rooms. Keep separate non-public review, not eligible public release.",
+      "next": "Separately authorized restricted nonoperational action room only; no unsafe, real equipment, explicit adult content or public access.",
+      "specialist": "Range Safety & Custody specialist",
+      "candidateGameIntegrations": "Adult vocational curriculum only",
+      "priorRosterBaseline": "decision lab",
+      "standards": {
+        "physics": {
+          "status": "unverified",
+          "note": "Not assessed for this specialist this pass; no conformance claim."
+        },
+        "spatial": {
+          "status": "unverified",
+          "note": "Not assessed for this specialist this pass; no conformance claim."
+        },
+        "distributed": {
+          "status": "unverified",
+          "note": "Not assessed for this specialist this pass; no conformance claim."
+        },
+        "syntheticSensorRender": {
+          "status": "unverified",
+          "note": "Not assessed for this specialist this pass; no conformance claim."
+        },
+        "agents": {
+          "status": "unverified",
+          "note": "Not assessed for this specialist this pass; no conformance claim."
+        },
+        "atmosphereOcean": {
+          "status": "unverified",
+          "note": "Not assessed for this specialist this pass; no conformance claim."
+        },
+        "vva": {
+          "status": "unverified",
+          "note": "Not assessed for this specialist this pass; no conformance claim."
+        },
+        "hardware": {
+          "status": "unverified",
+          "note": "Not assessed for this specialist this pass; no conformance claim."
+        }
+      },
+      "ordinaryGameIntegration": "unverified; candidate targets only"
+    },
+    {
+      "id": "vault",
+      "lastWorkerPass": null,
+      "state": "queued",
+      "blockers": "Restricted adult specialist track; deliberately absent from 23 public school rooms. Keep separate non-public review, not eligible public release.",
+      "next": "Separately authorized restricted nonoperational action room only; no unsafe, real equipment, explicit adult content or public access.",
+      "specialist": "Vault Custody & Audit specialist",
+      "candidateGameIntegrations": "Adult vocational curriculum only",
+      "priorRosterBaseline": "decision lab",
+      "standards": {
+        "physics": {
+          "status": "unverified",
+          "note": "Not assessed for this specialist this pass; no conformance claim."
+        },
+        "spatial": {
+          "status": "unverified",
+          "note": "Not assessed for this specialist this pass; no conformance claim."
+        },
+        "distributed": {
+          "status": "unverified",
+          "note": "Not assessed for this specialist this pass; no conformance claim."
+        },
+        "syntheticSensorRender": {
+          "status": "unverified",
+          "note": "Not assessed for this specialist this pass; no conformance claim."
+        },
+        "agents": {
+          "status": "unverified",
+          "note": "Not assessed for this specialist this pass; no conformance claim."
+        },
+        "atmosphereOcean": {
+          "status": "unverified",
+          "note": "Not assessed for this specialist this pass; no conformance claim."
+        },
+        "vva": {
+          "status": "unverified",
+          "note": "Not assessed for this specialist this pass; no conformance claim."
+        },
+        "hardware": {
+          "status": "unverified",
+          "note": "Not assessed for this specialist this pass; no conformance claim."
+        }
+      },
+      "ordinaryGameIntegration": "unverified; candidate targets only"
+    },
+    {
+      "id": "metacognition",
+      "lastWorkerPass": "2026-12-30T03:57:00-06:00",
+      "state": "Exact #414 physical gauge: distinct deterministic 12-tick contact-settling cycles for all 15 samples, physical READ enabled only at settled contact; explicit local sample ticks in existing v2 evidence; independent parent fault reproduced in Node and local desktop WebGL; 63/63 existing native baseline, 68/68 candidate, both isolated school builds pass. Actual paired desktop and mobile-emulated WebGL confirmed 3/3 tick50 -> burst only 1/3 tick62; three distinct timestamps 62/74/86. Both complete bias and drift recovery, context loss blocks actions and reload starts fresh.",
+      "blockers": "Full repository build, real GPU/physical phone, instructor/assistive technology, actual listening, room-specific pointer gesture ownership (independent orphan/right release reproduced), ordinary game integration, production gates unverified. Classroom settle interval is authored, not measured metrology.",
+      "next": "Independently scope owned primary same-key gesture/cancel (#405 shared room does not affect standalone gauge); then real device/control/voice and instructor review; preserve separate #536 physical board work.",
+      "specialist": "Metacognition: Evidence & Calibration specialist",
+      "candidateGameIntegrations": "University, suitable games",
+      "priorRosterBaseline": "decision lab",
+      "standards": {
+        "physics": {
+          "status": "partial",
+          "note": "Original integer milli-model-unit contact-clamped travel unchanged; bounded 12 logical ticks at stationary contact before each of 15 samples. No stress or calibrated real dynamics."
+        },
+        "spatial": {
+          "status": "not applicable",
+          "note": "Local fictional geometry with authored unit system; no interchange/georef."
+        },
+        "distributed": {
+          "status": "partial",
+          "note": "Existing local v2 record adds allowlisted 15 stage-specific logical ticks and min dwell; validates safe integer/ordered distinct times, clears rejected batch timestamps, no distributed protocol or PII."
+        },
+        "syntheticSensorRender": {
+          "status": "partial",
+          "note": "Synthetic repeat pattern remains authored. READ and digital bench status gated by contact dwell. Original geometry unchanged; no calibrated sensor or hardware claims. Both rendered original gauge, distinct times and exported bias/drift recovery in local Chromium/SwiftShader."
+        },
+        "agents": {
+          "status": "not applicable",
+          "note": "No NPC or student data."
+        },
+        "atmosphereOcean": {
+          "status": "not applicable",
+          "note": "Fictional indoor gauge."
+        },
+        "vva": {
+          "status": "researched",
+          "note": "NASA-STD-7009B change 1 active and NIST check-standard measurement scheduling/repeatability reviewed as conceptual references; 5 new tests fail parent, 5 pass candidate; no source adoption, industry or certification claim."
+        },
+        "hardware": {
+          "status": "partial",
+          "note": "Fixed 60 Hz classroom logical tick; finite capped dwell, redraw only motion or ready transition, no idle increment; software-rendered browser not device performance. Desktop candidate idle RAF p50/p95/p99 16.7/16.8/66.6 ms, mobile 16.7/16.8/33.3; active 16.7/66.7/133.3 and 16.7/50/66.6 respectively. Hardware/GC unverified."
+        }
+      },
+      "ordinaryGameIntegration": "unverified; candidate targets only",
+      "evidence": "docs/engineering/metacognition-dwell-2026-12-30.md"
+    },
+    {
+      "id": "metacognition_ops",
+      "lastWorkerPass": "2026-12-29T10:50:00-06:00",
+      "state": "Exact #423 orphan/right/secondary/unowned/cancelled pointerup mutations independently reproduced. Candidate owned primary same mesh/release, bound intent and lifecycle cancellation. Local native 25/25, paired build/WebGL pending. First exact-head CI school build passed, 25/25 targeted and 126/126 combined; browser first run timed out in parent completion flow after fault stage, instrumented stabilization rerun pending. Followup exact run 52568862543 success (school build, native, broader tests, paired browser and artifacts); raw artifact visuals not inspected this pass.",
+      "blockers": "Shared release/main map still blocked; physical hardware/audio/assistive technology, real capacity, instructor approval, ordinary game integration and empirical model accuracy remain unverified. No production deployment.",
+      "next": "Inspect paired actual Chromium and full isolated suite. Later investigate repair traversal pacing with authored units and no real capacity claim.",
+      "specialist": "Metacognition: Operational Reasoning specialist",
+      "candidateGameIntegrations": "University, suitable games",
+      "priorRosterBaseline": "decision lab",
+      "standards": {
+        "physics": {
+          "status": "partial",
+          "note": "Authored local Cartesian mechanism and continuous piecewise position/contact; no forces, real calibration, collision solver or Featherstone implementation."
+        },
+        "spatial": {
+          "status": "researched",
+          "note": "OpenUSD 26.11 UsdPhysics local joint frames and PrismaticJoint; no USD or compliance. Local fictional coords only."
+        },
+        "distributed": {
+          "status": "partial",
+          "note": "Integer ticks and bounded replayable synthetic events, no HLA/DIS/DDS."
+        },
+        "syntheticSensorRender": {
+          "status": "partial",
+          "note": "Original gantry and scene assets unchanged. Actual mesh identity and controls wired; paired software WebGL pending. No OSI/ANARI/EMVA."
+        },
+        "agents": {
+          "status": "not applicable",
+          "note": "Manual resource allocation; no autonomous agents."
+        },
+        "atmosphereOcean": {
+          "status": "not applicable",
+          "note": "Indoor fictional tabletop."
+        },
+        "vva": {
+          "status": "partial",
+          "note": "Independent exact handler plus native tested candidate: 17 inherited + 8 new, NASA-STD-7009B Change 1 and WCAG 2.1 SC 2.5.2 researched principles; no conformance. Paired actual browser pending."
+        },
+        "hardware": {
+          "status": "partial",
+          "note": "One bounded gesture record, reuse raycaster/vector, no new frame loop; existing 60Hz core unchanged. Native timing not actual render."
+        }
+      },
+      "ordinaryGameIntegration": "unverified; candidate targets only",
+      "evidence": "docs/engineering/operations-owned-stations-2026-12-29.md",
+      "code": [
+        "school-simulators/operations/workshop.js",
+        "school-simulators/operations/workshop-press.js",
+        "school-simulators/build.mjs"
+      ],
+      "tests": [
+        "school-simulators/operations/workshop-press.test.mjs",
+        "school-simulators/operations/workshop.test.mjs",
+        "school-simulators/operations-press-browser.py"
+      ],
+      "owner": "Simulation Standards & Graphics / Operational reasoning specialist"
+    }
+  ],
+  "nextEligible": "broker",
+  "reason": "Law was least-recently upgraded eligible public specialist (Dec 29 06:51); current public menu still generic, advanced #546 branch already covers action-based law, so improve its exact original packet support without duplicate routing. Next broker. Four restricted entries held.",
+  "previousEvidence": "PR #656 generic swim basin; carried all 27 × 8 entries and portfolio inventory with prior standalone law evidence",
+  "portfolioBaseline": "https://github.com/therealstablegenius/blueback-gaming/pull/272",
+  "currentEvidence": "docs/engineering/law-packet-contact-2026-12-30.md",
+  "carryForward": "27 named tracks, 23 public candidates, 4 held, all 8 domains; prior 139 source/123 displayed count historical. No geographical expansion or ordinary game integration.",
+  "sharedGate": "Current main/live manifest 3be3b59f; Worker 52737555831 / Azure 52737555834 wrapper success; actual monitor 52738023456 22/36 HTTP, 0/5 browser including 90s 3D walk timeout. Runner 403s not universal outage proof. School 194eb802 QA 52068503543 failed, school deploy wrapper 52068503539 succeeded. Previous #656 graphics CI 52735750186 failed engine syntax/import check (visuals skipped), paired job 52735750261 skipped. #615 active map workflow. No production writes/release/expansion/rollback.",
+  "rosterBlob": "6aeb80aff3bccb3024238a086678c96bbd93196f",
+  "simkitDocsBlob": "940121e9272d17abdc17a4c6c24ada35bf0aa098",
+  "schoolRosterBlob": "927ea09da8e57ee3effa2e38229b0258406c94c3",
+  "schoolSimkitDocsBlob": "26ffb56c323894461d870da78a8bb2129434a5b9",
+  "portfolioPass": {
+    "navigationInventory": "docs/engineering/evidence/tug-bollard-20261229/portfolio-navigation.json",
+    "navigationEntries": 123,
+    "sourceAnchorOccurrences": 215,
+    "priorPortfolioEntries": 138,
+    "portfolioEntries": 139,
+    "liveBuild": "3be3b59f5f2dd58678b4255958af1a94ae36e1b4",
+    "note": "Carried 139-row/123-navigation portfolio inventory from #656. Current live school catalog read: Law and moot court links generic practice3d.html?lab=law. Stacked exact advanced #546 reserve, no routing or ordinary-game change. Current main monitor 22/36 and 0/5; no new geographic coverage.",
+    "newSourceRoutes": [
+      {
+        "route": "/hooligan-kc-3d/",
+        "state": "source preview bundle discovered; live render, input, hardware, controls, audio unverified"
+      },
+      {
+        "route": "/what-the-mind-cannot-3d/",
+        "state": "source preview bundle discovered; live render, input, hardware, controls, audio unverified"
+      },
+      {
+        "route": "/night-shift-on-the-river",
+        "state": "current main lobby source link; Night Shift title-specific deployment run succeeded via another worker, actual render/device unverified"
+      },
+      {
+        "route": "/misfits/number-one-fan",
+        "state": "current main lobby source link, #589 prior proven short-link 404 and reserved fix; actual current browser/device unverified"
+      },
+      {
+        "route": "public/blueback-university/surgery.html",
+        "state": "new source HTML only in current-main diff; not verified route, controls, render, audio, device; coordinate University owner"
+      },
+      {
+        "route": "public/blueback-university/surgery-3d.html",
+        "state": "new source HTML only in current-main diff; not verified route, controls, render, audio, device; coordinate University owner"
+      },
+      {
+        "route": "public/blueback-university/surgery-focus.html",
+        "state": "new source HTML only in current-main diff; not verified route, controls, render, audio, device; coordinate University owner"
+      },
+      {
+        "route": "Killa City Arena existing route (src/site-assets.ts)",
+        "state": "current main source routing correction, no new route or geographical coverage claimed; live not verified"
+      }
+    ],
+    "selected": "law",
+    "selectedEvidence": "docs/engineering/law-packet-contact-2026-12-30.md"
+  },
+  "portfolioInventory": "https://github.com/therealstablegenius/blueback-gaming/pull/506 (prior portfolio navigation evidence)",
+  "nextEligiblePublic": "broker",
+  "exactParent": "#546 reserve/simkit-law-wheel-contact-20261229 @ 5d17d00f03aff56c2a815f1e3f44f6ca831fb3dc; #328/#396 stack, #656 swim and #642 commercial Courtroom separate"
+}

@@ -6,7 +6,7 @@ import {makeCartWheel,rollCartWheels,makeDockMarker} from './law-cart-view.js';
 const $=id=>document.getElementById(id),canvas=$('view'),reduced=matchMedia('(prefers-reduced-motion: reduce)');
 const ids=['takeA','takeB','toReview','pause','review','toArchive','store','record','reset','overview','detail','export'];
 const instructions='Load a fictional packet at archive, move to review, mark reviewed only at the dock, return to archive and unload. Repeat for the other packet. Record and export only after both are returned.';
-let s=createRun(),ready=false,dirty=true,detail=false,active=!document.hidden,raf=0,last=0,acc=0,lastUI=0,scene,camera,renderer,observer,cart,packets={},seals={},wheels=[];
+let s=createRun(),ready=false,dirty=true,detail=false,active=!document.hidden,raf=0,last=0,acc=0,lastUI=0,scene,camera,renderer,observer,cart,packets={},seals={},packetY={},wheels=[];
 const mat=(color,roughness=.7,metalness=0)=>new THREE.MeshStandardMaterial({color,roughness,metalness});
 function box(g,w,h,d,x,y,z,m){const o=new THREE.Mesh(new THREE.BoxGeometry(w,h,d),m);o.position.set(x,y,z);g.add(o);return o;}
 function msg(t){if($('feedback').textContent!==t)$('feedback').textContent=t;}
@@ -41,16 +41,20 @@ function build(){
  const blue=mat(0x227ca7),gold=mat(0xc28b37),rail=mat(0xb8af92),metal=mat(0x718c97,.32,.55),wood=mat(0x805339),rubber=mat(0x20252b),teal=mat(0x3f8b85);
  for(const x of [-.74,.74])box(scene,.09,.026,5.94,x,.025,-.5,rail);
  for(const [z,m] of [[M.archiveZ,blue],[M.reviewZ,gold]]){scene.add(makeDockMarker(THREE,m,z));for(const x of [-.78,.78])box(scene,.07,.65,.07,x,.34,z,m);}
- cart=new THREE.Group();scene.add(cart);box(cart,.88,.11,.92,0,.30,0,metal);box(cart,.88,.09,.92,0,.90,0,wood);for(const x of [-.39,.39])for(const z of [-.38,.38]){box(cart,.065,.62,.065,x,.60,z,metal);const w=makeCartWheel(THREE,rubber,gold,x,z);cart.add(w);wheels.push(w);}
+ cart=new THREE.Group();scene.add(cart);box(cart,.88,.11,.92,0,.30,0,metal);const cartDeck=box(cart,.88,.09,.92,0,.90,0,wood);for(const x of [-.39,.39])for(const z of [-.38,.38]){box(cart,.065,.62,.065,x,.60,z,metal);const w=makeCartWheel(THREE,rubber,gold,x,z);cart.add(w);wheels.push(w);}
  box(cart,.88,.07,.06,0,1.21,.42,metal);for(const x of [-.39,.39])box(cart,.05,.30,.05,x,1.05,.42,metal);
  // Archive shelf remains just outside the marked cart path, not a real court fixture.
- box(scene,.52,.85,1.55,1.07,.425,M.archiveZ,teal);box(scene,.60,.08,1.65,1.07,.89,M.archiveZ,wood);
- for(const id of ['A','B']){const p=model({model:'folder'});p.scale.setScalar(.42);const top=p.children[0];top.material=mat(id==='A'?0x267cab:0xc18b38);const seal=box(p,.22,.035,.34,.32,.27,.04,mat(0x3aaf77));seal.visible=false;seals[id]=seal;scene.add(p);packets[id]=p;}
+ box(scene,.52,.85,1.55,1.07,.425,M.archiveZ,teal);const archiveDeck=box(scene,.60,.08,1.65,1.07,.89,M.archiveZ,wood);
+ // At construction only: compute the actual support height and scaled folder underside.
+ // All supports translate in Z only; cache each Y, preserving original packet geometry.
+ const topY=o=>{o.updateWorldMatrix(true,false);return new THREE.Box3().setFromObject(o,true).max.y;};
+ const deckY=topY(cartDeck),shelfY=topY(archiveDeck);
+ for(const id of ['A','B']){const p=model({model:'folder'});p.scale.setScalar(.42);const top=p.children[0];top.material=mat(id==='A'?0x267cab:0xc18b38);const seal=box(p,.22,.035,.34,.32,.27,.04,mat(0x3aaf77));seal.visible=false;seals[id]=seal;p.updateMatrixWorld(true);const underside=new THREE.Box3().setFromObject(p,true).min.y;packetY[id]={cart:deckY-underside,archive:shelfY-underside};scene.add(p);packets[id]=p;}
  observer=new ResizeObserver(resize);observer.observe(canvas);resize();
 }
 function resize(){if(!renderer)return;const w=canvas.clientWidth,h=canvas.clientHeight;if(!w||!h)return;renderer.setSize(w,h,false);camera.aspect=w/h;camera.updateProjectionMatrix();dirty=true;}
 function draw(){cart.position.z=s.z;rollCartWheels(wheels,s.z);
- for(const [i,id] of ['A','B'].entries()){const p=packets[id];seals[id].visible=['reviewed','returned'].includes(s.packets[id]);if(s.carried===id)p.position.set(0,.96,s.z);else p.position.set(1.07,.94,M.archiveZ+(i===0?-.34:.34));}
+ for(const [i,id] of ['A','B'].entries()){const p=packets[id];seals[id].visible=['reviewed','returned'].includes(s.packets[id]);if(s.carried===id)p.position.set(0,packetY[id].cart,s.z);else p.position.set(1.07,packetY[id].archive,M.archiveZ+(i===0?-.34:.34));}
  const k=camera.aspect<.95?1.5:1;if(detail){camera.position.set(2.5*k,3.4*k,s.z+3.6*k);camera.lookAt(0,.5,s.z);}else{camera.position.set(10*k,14*k,17*k);camera.lookAt(0,1,-3);}
  renderer.render(scene,camera);dirty=false;}
 function loop(t){if(!ready)return;raf=requestAnimationFrame(loop);const elapsed=last?Math.min(.1,(t-last)/1000):0;last=t;

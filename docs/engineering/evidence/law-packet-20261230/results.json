@@ -1,0 +1,1650 @@
+[
+  {
+    "label": "baseline",
+    "profile": "desktop",
+    "order": [
+      "A",
+      "B"
+    ],
+    "browser": "158.0.8127.0",
+    "renderer": "ANGLE (Google, Vulkan 1.3.0 (SwiftShader Device (Subzero) (0x0000C0DE)), SwiftShader driver)",
+    "resolution": {
+      "width": 1280,
+      "height": 800
+    },
+    "dpr": 1,
+    "idleRafMs": [
+      16.7,
+      16.7,
+      16.7
+    ],
+    "activeWindowRafMs": [
+      16.7,
+      16.7,
+      16.8
+    ],
+    "samples": 24,
+    "localReport": {
+      "trainingOnly": true,
+      "model": "fictional guided aisle transport",
+      "aisleM": 3.1,
+      "cartWidthM": 1.04,
+      "positionM": 2,
+      "modelSeconds": 11.133333333333333,
+      "distanceM": 19.999999999999986,
+      "packets": {
+        "A": "returned",
+        "B": "returned"
+      },
+      "carried": null,
+      "recorded": true,
+      "fault": false
+    },
+    "pause": true,
+    "contextLossBlocked": true,
+    "errors": 0,
+    "external": 0,
+    "measurements": [
+      {
+        "stage": "archive-start",
+        "rows": {
+          "A": {
+            "kind": "archive",
+            "gapM": 0.035200001457333485,
+            "edgeM": 0.016500006914138776,
+            "sealed": false,
+            "z": 1.66,
+            "stage": "archived"
+          },
+          "B": {
+            "kind": "archive",
+            "gapM": 0.035200001457333485,
+            "edgeM": 0.016500006914138776,
+            "sealed": false,
+            "z": 2.34,
+            "stage": "archived"
+          }
+        },
+        "position": 2,
+        "carried": null,
+        "recorded": false,
+        "ticks": 0,
+        "dirty": false
+      },
+      {
+        "stage": "load-A",
+        "rows": {
+          "A": {
+            "kind": "cart",
+            "gapM": 0.04019999877512448,
+            "edgeM": 0.15649999260902409,
+            "sealed": false,
+            "z": 2,
+            "stage": "in-transit"
+          },
+          "B": {
+            "kind": "archive",
+            "gapM": 0.035200001457333485,
+            "edgeM": 0.016500006914138776,
+            "sealed": false,
+            "z": 2.34,
+            "stage": "archived"
+          }
+        },
+        "position": 2,
+        "carried": "A",
+        "recorded": false,
+        "ticks": 0,
+        "dirty": false
+      },
+      {
+        "stage": "paused-A",
+        "rows": {
+          "A": {
+            "kind": "cart",
+            "gapM": 0.04019999877512448,
+            "edgeM": 0.15649999260902409,
+            "sealed": false,
+            "z": 1.3699999999999994,
+            "stage": "in-transit"
+          },
+          "B": {
+            "kind": "archive",
+            "gapM": 0.035200001457333485,
+            "edgeM": 0.016500006914138776,
+            "sealed": false,
+            "z": 2.34,
+            "stage": "archived"
+          }
+        },
+        "position": 1.3699999999999994,
+        "carried": "A",
+        "recorded": false,
+        "ticks": 21,
+        "dirty": false
+      },
+      {
+        "stage": "review-dock-A",
+        "rows": {
+          "A": {
+            "kind": "cart",
+            "gapM": 0.04019999877512448,
+            "edgeM": 0.15649999260902409,
+            "sealed": false,
+            "z": -3,
+            "stage": "in-transit"
+          },
+          "B": {
+            "kind": "archive",
+            "gapM": 0.035200001457333485,
+            "edgeM": 0.016500006914138776,
+            "sealed": false,
+            "z": 2.34,
+            "stage": "archived"
+          }
+        },
+        "position": -3,
+        "carried": "A",
+        "recorded": false,
+        "ticks": 167,
+        "dirty": false
+      },
+      {
+        "stage": "sealed-A",
+        "rows": {
+          "A": {
+            "kind": "cart",
+            "gapM": 0.04019999877512448,
+            "edgeM": 0.15649999260902409,
+            "sealed": true,
+            "z": -3,
+            "stage": "reviewed"
+          },
+          "B": {
+            "kind": "archive",
+            "gapM": 0.035200001457333485,
+            "edgeM": 0.016500006914138776,
+            "sealed": false,
+            "z": 2.34,
+            "stage": "archived"
+          }
+        },
+        "position": -3,
+        "carried": "A",
+        "recorded": false,
+        "ticks": 167,
+        "dirty": false
+      },
+      {
+        "stage": "archive-dock-A",
+        "rows": {
+          "A": {
+            "kind": "cart",
+            "gapM": 0.04019999877512448,
+            "edgeM": 0.15649999260902409,
+            "sealed": true,
+            "z": 2,
+            "stage": "reviewed"
+          },
+          "B": {
+            "kind": "archive",
+            "gapM": 0.035200001457333485,
+            "edgeM": 0.016500006914138776,
+            "sealed": false,
+            "z": 2.34,
+            "stage": "archived"
+          }
+        },
+        "position": 2,
+        "carried": "A",
+        "recorded": false,
+        "ticks": 334,
+        "dirty": false
+      },
+      {
+        "stage": "stored-A",
+        "rows": {
+          "A": {
+            "kind": "archive",
+            "gapM": 0.035200001457333485,
+            "edgeM": 0.016500006914138776,
+            "sealed": true,
+            "z": 1.66,
+            "stage": "returned"
+          },
+          "B": {
+            "kind": "archive",
+            "gapM": 0.035200001457333485,
+            "edgeM": 0.016500006914138776,
+            "sealed": false,
+            "z": 2.34,
+            "stage": "archived"
+          }
+        },
+        "position": 2,
+        "carried": null,
+        "recorded": false,
+        "ticks": 334,
+        "dirty": false
+      },
+      {
+        "stage": "load-B",
+        "rows": {
+          "A": {
+            "kind": "archive",
+            "gapM": 0.035200001457333485,
+            "edgeM": 0.016500006914138776,
+            "sealed": true,
+            "z": 1.66,
+            "stage": "returned"
+          },
+          "B": {
+            "kind": "cart",
+            "gapM": 0.04019999877512448,
+            "edgeM": 0.15649999260902409,
+            "sealed": false,
+            "z": 2,
+            "stage": "in-transit"
+          }
+        },
+        "position": 2,
+        "carried": "B",
+        "recorded": false,
+        "ticks": 334,
+        "dirty": false
+      },
+      {
+        "stage": "review-dock-B",
+        "rows": {
+          "A": {
+            "kind": "archive",
+            "gapM": 0.035200001457333485,
+            "edgeM": 0.016500006914138776,
+            "sealed": true,
+            "z": 1.66,
+            "stage": "returned"
+          },
+          "B": {
+            "kind": "cart",
+            "gapM": 0.04019999877512448,
+            "edgeM": 0.15649999260902409,
+            "sealed": false,
+            "z": -3,
+            "stage": "in-transit"
+          }
+        },
+        "position": -3,
+        "carried": "B",
+        "recorded": false,
+        "ticks": 501,
+        "dirty": false
+      },
+      {
+        "stage": "sealed-B",
+        "rows": {
+          "A": {
+            "kind": "archive",
+            "gapM": 0.035200001457333485,
+            "edgeM": 0.016500006914138776,
+            "sealed": true,
+            "z": 1.66,
+            "stage": "returned"
+          },
+          "B": {
+            "kind": "cart",
+            "gapM": 0.04019999877512448,
+            "edgeM": 0.15649999260902409,
+            "sealed": true,
+            "z": -3,
+            "stage": "reviewed"
+          }
+        },
+        "position": -3,
+        "carried": "B",
+        "recorded": false,
+        "ticks": 501,
+        "dirty": false
+      },
+      {
+        "stage": "archive-dock-B",
+        "rows": {
+          "A": {
+            "kind": "archive",
+            "gapM": 0.035200001457333485,
+            "edgeM": 0.016500006914138776,
+            "sealed": true,
+            "z": 1.66,
+            "stage": "returned"
+          },
+          "B": {
+            "kind": "cart",
+            "gapM": 0.04019999877512448,
+            "edgeM": 0.15649999260902409,
+            "sealed": true,
+            "z": 2,
+            "stage": "reviewed"
+          }
+        },
+        "position": 2,
+        "carried": "B",
+        "recorded": false,
+        "ticks": 668,
+        "dirty": false
+      },
+      {
+        "stage": "stored-B",
+        "rows": {
+          "A": {
+            "kind": "archive",
+            "gapM": 0.035200001457333485,
+            "edgeM": 0.016500006914138776,
+            "sealed": true,
+            "z": 1.66,
+            "stage": "returned"
+          },
+          "B": {
+            "kind": "archive",
+            "gapM": 0.035200001457333485,
+            "edgeM": 0.016500006914138776,
+            "sealed": true,
+            "z": 2.34,
+            "stage": "returned"
+          }
+        },
+        "position": 2,
+        "carried": null,
+        "recorded": false,
+        "ticks": 668,
+        "dirty": false
+      },
+      {
+        "stage": "recorded",
+        "rows": {
+          "A": {
+            "kind": "archive",
+            "gapM": 0.035200001457333485,
+            "edgeM": 0.016500006914138776,
+            "sealed": true,
+            "z": 1.66,
+            "stage": "returned"
+          },
+          "B": {
+            "kind": "archive",
+            "gapM": 0.035200001457333485,
+            "edgeM": 0.016500006914138776,
+            "sealed": true,
+            "z": 2.34,
+            "stage": "returned"
+          }
+        },
+        "position": 2,
+        "carried": null,
+        "recorded": true,
+        "ticks": 668,
+        "dirty": false
+      },
+      {
+        "stage": "reset",
+        "rows": {
+          "A": {
+            "kind": "archive",
+            "gapM": 0.035200001457333485,
+            "edgeM": 0.016500006914138776,
+            "sealed": false,
+            "z": 1.66,
+            "stage": "archived"
+          },
+          "B": {
+            "kind": "archive",
+            "gapM": 0.035200001457333485,
+            "edgeM": 0.016500006914138776,
+            "sealed": false,
+            "z": 2.34,
+            "stage": "archived"
+          }
+        },
+        "position": 2,
+        "carried": null,
+        "recorded": false,
+        "ticks": 0,
+        "dirty": false
+      }
+    ]
+  },
+  {
+    "label": "candidate",
+    "profile": "desktop",
+    "order": [
+      "A",
+      "B"
+    ],
+    "browser": "158.0.8127.0",
+    "renderer": "ANGLE (Google, Vulkan 1.3.0 (SwiftShader Device (Subzero) (0x0000C0DE)), SwiftShader driver)",
+    "resolution": {
+      "width": 1280,
+      "height": 800
+    },
+    "dpr": 1,
+    "idleRafMs": [
+      16.7,
+      16.8,
+      100
+    ],
+    "activeWindowRafMs": [
+      16.7,
+      16.7,
+      16.8
+    ],
+    "samples": 24,
+    "localReport": {
+      "trainingOnly": true,
+      "model": "fictional guided aisle transport",
+      "aisleM": 3.1,
+      "cartWidthM": 1.04,
+      "positionM": 2,
+      "modelSeconds": 11.133333333333333,
+      "distanceM": 19.999999999999986,
+      "packets": {
+        "A": "returned",
+        "B": "returned"
+      },
+      "carried": null,
+      "recorded": true,
+      "fault": false
+    },
+    "pause": true,
+    "contextLossBlocked": true,
+    "errors": 0,
+    "external": 0,
+    "measurements": [
+      {
+        "stage": "archive-start",
+        "rows": {
+          "A": {
+            "kind": "archive",
+            "gapM": 0,
+            "edgeM": 0.016500006914138776,
+            "sealed": false,
+            "z": 1.66,
+            "stage": "archived"
+          },
+          "B": {
+            "kind": "archive",
+            "gapM": 0,
+            "edgeM": 0.016500006914138776,
+            "sealed": false,
+            "z": 2.34,
+            "stage": "archived"
+          }
+        },
+        "position": 2,
+        "carried": null,
+        "recorded": false,
+        "ticks": 0,
+        "dirty": false
+      },
+      {
+        "stage": "load-A",
+        "rows": {
+          "A": {
+            "kind": "cart",
+            "gapM": 0,
+            "edgeM": 0.15649999260902409,
+            "sealed": false,
+            "z": 2,
+            "stage": "in-transit"
+          },
+          "B": {
+            "kind": "archive",
+            "gapM": 0,
+            "edgeM": 0.016500006914138776,
+            "sealed": false,
+            "z": 2.34,
+            "stage": "archived"
+          }
+        },
+        "position": 2,
+        "carried": "A",
+        "recorded": false,
+        "ticks": 0,
+        "dirty": false
+      },
+      {
+        "stage": "paused-A",
+        "rows": {
+          "A": {
+            "kind": "cart",
+            "gapM": 0,
+            "edgeM": 0.15649999260902409,
+            "sealed": false,
+            "z": 1.0699999999999992,
+            "stage": "in-transit"
+          },
+          "B": {
+            "kind": "archive",
+            "gapM": 0,
+            "edgeM": 0.016500006914138776,
+            "sealed": false,
+            "z": 2.34,
+            "stage": "archived"
+          }
+        },
+        "position": 1.0699999999999992,
+        "carried": "A",
+        "recorded": false,
+        "ticks": 31,
+        "dirty": false
+      },
+      {
+        "stage": "review-dock-A",
+        "rows": {
+          "A": {
+            "kind": "cart",
+            "gapM": 0,
+            "edgeM": 0.15649999260902409,
+            "sealed": false,
+            "z": -3,
+            "stage": "in-transit"
+          },
+          "B": {
+            "kind": "archive",
+            "gapM": 0,
+            "edgeM": 0.016500006914138776,
+            "sealed": false,
+            "z": 2.34,
+            "stage": "archived"
+          }
+        },
+        "position": -3,
+        "carried": "A",
+        "recorded": false,
+        "ticks": 167,
+        "dirty": false
+      },
+      {
+        "stage": "sealed-A",
+        "rows": {
+          "A": {
+            "kind": "cart",
+            "gapM": 0,
+            "edgeM": 0.15649999260902409,
+            "sealed": true,
+            "z": -3,
+            "stage": "reviewed"
+          },
+          "B": {
+            "kind": "archive",
+            "gapM": 0,
+            "edgeM": 0.016500006914138776,
+            "sealed": false,
+            "z": 2.34,
+            "stage": "archived"
+          }
+        },
+        "position": -3,
+        "carried": "A",
+        "recorded": false,
+        "ticks": 167,
+        "dirty": false
+      },
+      {
+        "stage": "archive-dock-A",
+        "rows": {
+          "A": {
+            "kind": "cart",
+            "gapM": 0,
+            "edgeM": 0.15649999260902409,
+            "sealed": true,
+            "z": 2,
+            "stage": "reviewed"
+          },
+          "B": {
+            "kind": "archive",
+            "gapM": 0,
+            "edgeM": 0.016500006914138776,
+            "sealed": false,
+            "z": 2.34,
+            "stage": "archived"
+          }
+        },
+        "position": 2,
+        "carried": "A",
+        "recorded": false,
+        "ticks": 334,
+        "dirty": false
+      },
+      {
+        "stage": "stored-A",
+        "rows": {
+          "A": {
+            "kind": "archive",
+            "gapM": 0,
+            "edgeM": 0.016500006914138776,
+            "sealed": true,
+            "z": 1.66,
+            "stage": "returned"
+          },
+          "B": {
+            "kind": "archive",
+            "gapM": 0,
+            "edgeM": 0.016500006914138776,
+            "sealed": false,
+            "z": 2.34,
+            "stage": "archived"
+          }
+        },
+        "position": 2,
+        "carried": null,
+        "recorded": false,
+        "ticks": 334,
+        "dirty": false
+      },
+      {
+        "stage": "load-B",
+        "rows": {
+          "A": {
+            "kind": "archive",
+            "gapM": 0,
+            "edgeM": 0.016500006914138776,
+            "sealed": true,
+            "z": 1.66,
+            "stage": "returned"
+          },
+          "B": {
+            "kind": "cart",
+            "gapM": 0,
+            "edgeM": 0.15649999260902409,
+            "sealed": false,
+            "z": 2,
+            "stage": "in-transit"
+          }
+        },
+        "position": 2,
+        "carried": "B",
+        "recorded": false,
+        "ticks": 334,
+        "dirty": false
+      },
+      {
+        "stage": "review-dock-B",
+        "rows": {
+          "A": {
+            "kind": "archive",
+            "gapM": 0,
+            "edgeM": 0.016500006914138776,
+            "sealed": true,
+            "z": 1.66,
+            "stage": "returned"
+          },
+          "B": {
+            "kind": "cart",
+            "gapM": 0,
+            "edgeM": 0.15649999260902409,
+            "sealed": false,
+            "z": -3,
+            "stage": "in-transit"
+          }
+        },
+        "position": -3,
+        "carried": "B",
+        "recorded": false,
+        "ticks": 501,
+        "dirty": false
+      },
+      {
+        "stage": "sealed-B",
+        "rows": {
+          "A": {
+            "kind": "archive",
+            "gapM": 0,
+            "edgeM": 0.016500006914138776,
+            "sealed": true,
+            "z": 1.66,
+            "stage": "returned"
+          },
+          "B": {
+            "kind": "cart",
+            "gapM": 0,
+            "edgeM": 0.15649999260902409,
+            "sealed": true,
+            "z": -3,
+            "stage": "reviewed"
+          }
+        },
+        "position": -3,
+        "carried": "B",
+        "recorded": false,
+        "ticks": 501,
+        "dirty": false
+      },
+      {
+        "stage": "archive-dock-B",
+        "rows": {
+          "A": {
+            "kind": "archive",
+            "gapM": 0,
+            "edgeM": 0.016500006914138776,
+            "sealed": true,
+            "z": 1.66,
+            "stage": "returned"
+          },
+          "B": {
+            "kind": "cart",
+            "gapM": 0,
+            "edgeM": 0.15649999260902409,
+            "sealed": true,
+            "z": 2,
+            "stage": "reviewed"
+          }
+        },
+        "position": 2,
+        "carried": "B",
+        "recorded": false,
+        "ticks": 668,
+        "dirty": false
+      },
+      {
+        "stage": "stored-B",
+        "rows": {
+          "A": {
+            "kind": "archive",
+            "gapM": 0,
+            "edgeM": 0.016500006914138776,
+            "sealed": true,
+            "z": 1.66,
+            "stage": "returned"
+          },
+          "B": {
+            "kind": "archive",
+            "gapM": 0,
+            "edgeM": 0.016500006914138776,
+            "sealed": true,
+            "z": 2.34,
+            "stage": "returned"
+          }
+        },
+        "position": 2,
+        "carried": null,
+        "recorded": false,
+        "ticks": 668,
+        "dirty": false
+      },
+      {
+        "stage": "recorded",
+        "rows": {
+          "A": {
+            "kind": "archive",
+            "gapM": 0,
+            "edgeM": 0.016500006914138776,
+            "sealed": true,
+            "z": 1.66,
+            "stage": "returned"
+          },
+          "B": {
+            "kind": "archive",
+            "gapM": 0,
+            "edgeM": 0.016500006914138776,
+            "sealed": true,
+            "z": 2.34,
+            "stage": "returned"
+          }
+        },
+        "position": 2,
+        "carried": null,
+        "recorded": true,
+        "ticks": 668,
+        "dirty": false
+      },
+      {
+        "stage": "reset",
+        "rows": {
+          "A": {
+            "kind": "archive",
+            "gapM": 0,
+            "edgeM": 0.016500006914138776,
+            "sealed": false,
+            "z": 1.66,
+            "stage": "archived"
+          },
+          "B": {
+            "kind": "archive",
+            "gapM": 0,
+            "edgeM": 0.016500006914138776,
+            "sealed": false,
+            "z": 2.34,
+            "stage": "archived"
+          }
+        },
+        "position": 2,
+        "carried": null,
+        "recorded": false,
+        "ticks": 0,
+        "dirty": false
+      }
+    ]
+  },
+  {
+    "label": "baseline",
+    "profile": "mobile-touch-reduced",
+    "order": [
+      "B",
+      "A"
+    ],
+    "browser": "158.0.8127.0",
+    "renderer": "ANGLE (Google, Vulkan 1.3.0 (SwiftShader Device (Subzero) (0x0000C0DE)), SwiftShader driver)",
+    "resolution": {
+      "width": 390,
+      "height": 844
+    },
+    "dpr": 1,
+    "idleRafMs": [
+      16.7,
+      16.8,
+      33.3
+    ],
+    "activeWindowRafMs": [
+      16.7,
+      16.8,
+      16.8
+    ],
+    "samples": 24,
+    "localReport": {
+      "trainingOnly": true,
+      "model": "fictional guided aisle transport",
+      "aisleM": 3.1,
+      "cartWidthM": 1.04,
+      "positionM": 2,
+      "modelSeconds": 11.133333333333333,
+      "distanceM": 19.999999999999986,
+      "packets": {
+        "A": "returned",
+        "B": "returned"
+      },
+      "carried": null,
+      "recorded": true,
+      "fault": false
+    },
+    "pause": true,
+    "contextLossBlocked": true,
+    "errors": 0,
+    "external": 0,
+    "measurements": [
+      {
+        "stage": "archive-start",
+        "rows": {
+          "A": {
+            "kind": "archive",
+            "gapM": 0.035200001457333485,
+            "edgeM": 0.016500006914138776,
+            "sealed": false,
+            "z": 1.66,
+            "stage": "archived"
+          },
+          "B": {
+            "kind": "archive",
+            "gapM": 0.035200001457333485,
+            "edgeM": 0.016500006914138776,
+            "sealed": false,
+            "z": 2.34,
+            "stage": "archived"
+          }
+        },
+        "position": 2,
+        "carried": null,
+        "recorded": false,
+        "ticks": 0,
+        "dirty": false
+      },
+      {
+        "stage": "load-B",
+        "rows": {
+          "A": {
+            "kind": "archive",
+            "gapM": 0.035200001457333485,
+            "edgeM": 0.016500006914138776,
+            "sealed": false,
+            "z": 1.66,
+            "stage": "archived"
+          },
+          "B": {
+            "kind": "cart",
+            "gapM": 0.04019999877512448,
+            "edgeM": 0.15649999260902409,
+            "sealed": false,
+            "z": 2,
+            "stage": "in-transit"
+          }
+        },
+        "position": 2,
+        "carried": "B",
+        "recorded": false,
+        "ticks": 0,
+        "dirty": false
+      },
+      {
+        "stage": "paused-B",
+        "rows": {
+          "A": {
+            "kind": "archive",
+            "gapM": 0.035200001457333485,
+            "edgeM": 0.016500006914138776,
+            "sealed": false,
+            "z": 1.66,
+            "stage": "archived"
+          },
+          "B": {
+            "kind": "cart",
+            "gapM": 0.04019999877512448,
+            "edgeM": 0.15649999260902409,
+            "sealed": false,
+            "z": 1.2199999999999993,
+            "stage": "in-transit"
+          }
+        },
+        "position": 1.2199999999999993,
+        "carried": "B",
+        "recorded": false,
+        "ticks": 26,
+        "dirty": false
+      },
+      {
+        "stage": "review-dock-B",
+        "rows": {
+          "A": {
+            "kind": "archive",
+            "gapM": 0.035200001457333485,
+            "edgeM": 0.016500006914138776,
+            "sealed": false,
+            "z": 1.66,
+            "stage": "archived"
+          },
+          "B": {
+            "kind": "cart",
+            "gapM": 0.04019999877512448,
+            "edgeM": 0.15649999260902409,
+            "sealed": false,
+            "z": -3,
+            "stage": "in-transit"
+          }
+        },
+        "position": -3,
+        "carried": "B",
+        "recorded": false,
+        "ticks": 167,
+        "dirty": false
+      },
+      {
+        "stage": "sealed-B",
+        "rows": {
+          "A": {
+            "kind": "archive",
+            "gapM": 0.035200001457333485,
+            "edgeM": 0.016500006914138776,
+            "sealed": false,
+            "z": 1.66,
+            "stage": "archived"
+          },
+          "B": {
+            "kind": "cart",
+            "gapM": 0.04019999877512448,
+            "edgeM": 0.15649999260902409,
+            "sealed": true,
+            "z": -3,
+            "stage": "reviewed"
+          }
+        },
+        "position": -3,
+        "carried": "B",
+        "recorded": false,
+        "ticks": 167,
+        "dirty": false
+      },
+      {
+        "stage": "archive-dock-B",
+        "rows": {
+          "A": {
+            "kind": "archive",
+            "gapM": 0.035200001457333485,
+            "edgeM": 0.016500006914138776,
+            "sealed": false,
+            "z": 1.66,
+            "stage": "archived"
+          },
+          "B": {
+            "kind": "cart",
+            "gapM": 0.04019999877512448,
+            "edgeM": 0.15649999260902409,
+            "sealed": true,
+            "z": 2,
+            "stage": "reviewed"
+          }
+        },
+        "position": 2,
+        "carried": "B",
+        "recorded": false,
+        "ticks": 334,
+        "dirty": false
+      },
+      {
+        "stage": "stored-B",
+        "rows": {
+          "A": {
+            "kind": "archive",
+            "gapM": 0.035200001457333485,
+            "edgeM": 0.016500006914138776,
+            "sealed": false,
+            "z": 1.66,
+            "stage": "archived"
+          },
+          "B": {
+            "kind": "archive",
+            "gapM": 0.035200001457333485,
+            "edgeM": 0.016500006914138776,
+            "sealed": true,
+            "z": 2.34,
+            "stage": "returned"
+          }
+        },
+        "position": 2,
+        "carried": null,
+        "recorded": false,
+        "ticks": 334,
+        "dirty": false
+      },
+      {
+        "stage": "load-A",
+        "rows": {
+          "A": {
+            "kind": "cart",
+            "gapM": 0.04019999877512448,
+            "edgeM": 0.15649999260902409,
+            "sealed": false,
+            "z": 2,
+            "stage": "in-transit"
+          },
+          "B": {
+            "kind": "archive",
+            "gapM": 0.035200001457333485,
+            "edgeM": 0.016500006914138776,
+            "sealed": true,
+            "z": 2.34,
+            "stage": "returned"
+          }
+        },
+        "position": 2,
+        "carried": "A",
+        "recorded": false,
+        "ticks": 334,
+        "dirty": false
+      },
+      {
+        "stage": "review-dock-A",
+        "rows": {
+          "A": {
+            "kind": "cart",
+            "gapM": 0.04019999877512448,
+            "edgeM": 0.15649999260902409,
+            "sealed": false,
+            "z": -3,
+            "stage": "in-transit"
+          },
+          "B": {
+            "kind": "archive",
+            "gapM": 0.035200001457333485,
+            "edgeM": 0.016500006914138776,
+            "sealed": true,
+            "z": 2.34,
+            "stage": "returned"
+          }
+        },
+        "position": -3,
+        "carried": "A",
+        "recorded": false,
+        "ticks": 501,
+        "dirty": false
+      },
+      {
+        "stage": "sealed-A",
+        "rows": {
+          "A": {
+            "kind": "cart",
+            "gapM": 0.04019999877512448,
+            "edgeM": 0.15649999260902409,
+            "sealed": true,
+            "z": -3,
+            "stage": "reviewed"
+          },
+          "B": {
+            "kind": "archive",
+            "gapM": 0.035200001457333485,
+            "edgeM": 0.016500006914138776,
+            "sealed": true,
+            "z": 2.34,
+            "stage": "returned"
+          }
+        },
+        "position": -3,
+        "carried": "A",
+        "recorded": false,
+        "ticks": 501,
+        "dirty": false
+      },
+      {
+        "stage": "archive-dock-A",
+        "rows": {
+          "A": {
+            "kind": "cart",
+            "gapM": 0.04019999877512448,
+            "edgeM": 0.15649999260902409,
+            "sealed": true,
+            "z": 2,
+            "stage": "reviewed"
+          },
+          "B": {
+            "kind": "archive",
+            "gapM": 0.035200001457333485,
+            "edgeM": 0.016500006914138776,
+            "sealed": true,
+            "z": 2.34,
+            "stage": "returned"
+          }
+        },
+        "position": 2,
+        "carried": "A",
+        "recorded": false,
+        "ticks": 668,
+        "dirty": false
+      },
+      {
+        "stage": "stored-A",
+        "rows": {
+          "A": {
+            "kind": "archive",
+            "gapM": 0.035200001457333485,
+            "edgeM": 0.016500006914138776,
+            "sealed": true,
+            "z": 1.66,
+            "stage": "returned"
+          },
+          "B": {
+            "kind": "archive",
+            "gapM": 0.035200001457333485,
+            "edgeM": 0.016500006914138776,
+            "sealed": true,
+            "z": 2.34,
+            "stage": "returned"
+          }
+        },
+        "position": 2,
+        "carried": null,
+        "recorded": false,
+        "ticks": 668,
+        "dirty": false
+      },
+      {
+        "stage": "recorded",
+        "rows": {
+          "A": {
+            "kind": "archive",
+            "gapM": 0.035200001457333485,
+            "edgeM": 0.016500006914138776,
+            "sealed": true,
+            "z": 1.66,
+            "stage": "returned"
+          },
+          "B": {
+            "kind": "archive",
+            "gapM": 0.035200001457333485,
+            "edgeM": 0.016500006914138776,
+            "sealed": true,
+            "z": 2.34,
+            "stage": "returned"
+          }
+        },
+        "position": 2,
+        "carried": null,
+        "recorded": true,
+        "ticks": 668,
+        "dirty": false
+      },
+      {
+        "stage": "reset",
+        "rows": {
+          "A": {
+            "kind": "archive",
+            "gapM": 0.035200001457333485,
+            "edgeM": 0.016500006914138776,
+            "sealed": false,
+            "z": 1.66,
+            "stage": "archived"
+          },
+          "B": {
+            "kind": "archive",
+            "gapM": 0.035200001457333485,
+            "edgeM": 0.016500006914138776,
+            "sealed": false,
+            "z": 2.34,
+            "stage": "archived"
+          }
+        },
+        "position": 2,
+        "carried": null,
+        "recorded": false,
+        "ticks": 0,
+        "dirty": false
+      }
+    ]
+  },
+  {
+    "label": "candidate",
+    "profile": "mobile-touch-reduced",
+    "order": [
+      "B",
+      "A"
+    ],
+    "browser": "158.0.8127.0",
+    "renderer": "ANGLE (Google, Vulkan 1.3.0 (SwiftShader Device (Subzero) (0x0000C0DE)), SwiftShader driver)",
+    "resolution": {
+      "width": 390,
+      "height": 844
+    },
+    "dpr": 1,
+    "idleRafMs": [
+      16.7,
+      16.8,
+      83.4
+    ],
+    "activeWindowRafMs": [
+      16.7,
+      16.7,
+      16.8
+    ],
+    "samples": 24,
+    "localReport": {
+      "trainingOnly": true,
+      "model": "fictional guided aisle transport",
+      "aisleM": 3.1,
+      "cartWidthM": 1.04,
+      "positionM": 2,
+      "modelSeconds": 11.133333333333333,
+      "distanceM": 19.999999999999986,
+      "packets": {
+        "A": "returned",
+        "B": "returned"
+      },
+      "carried": null,
+      "recorded": true,
+      "fault": false
+    },
+    "pause": true,
+    "contextLossBlocked": true,
+    "errors": 0,
+    "external": 0,
+    "measurements": [
+      {
+        "stage": "archive-start",
+        "rows": {
+          "A": {
+            "kind": "archive",
+            "gapM": 0,
+            "edgeM": 0.016500006914138776,
+            "sealed": false,
+            "z": 1.66,
+            "stage": "archived"
+          },
+          "B": {
+            "kind": "archive",
+            "gapM": 0,
+            "edgeM": 0.016500006914138776,
+            "sealed": false,
+            "z": 2.34,
+            "stage": "archived"
+          }
+        },
+        "position": 2,
+        "carried": null,
+        "recorded": false,
+        "ticks": 0,
+        "dirty": false
+      },
+      {
+        "stage": "load-B",
+        "rows": {
+          "A": {
+            "kind": "archive",
+            "gapM": 0,
+            "edgeM": 0.016500006914138776,
+            "sealed": false,
+            "z": 1.66,
+            "stage": "archived"
+          },
+          "B": {
+            "kind": "cart",
+            "gapM": 0,
+            "edgeM": 0.15649999260902409,
+            "sealed": false,
+            "z": 2,
+            "stage": "in-transit"
+          }
+        },
+        "position": 2,
+        "carried": "B",
+        "recorded": false,
+        "ticks": 0,
+        "dirty": false
+      },
+      {
+        "stage": "paused-B",
+        "rows": {
+          "A": {
+            "kind": "archive",
+            "gapM": 0,
+            "edgeM": 0.016500006914138776,
+            "sealed": false,
+            "z": 1.66,
+            "stage": "archived"
+          },
+          "B": {
+            "kind": "cart",
+            "gapM": 0,
+            "edgeM": 0.15649999260902409,
+            "sealed": false,
+            "z": 1.2499999999999993,
+            "stage": "in-transit"
+          }
+        },
+        "position": 1.2499999999999993,
+        "carried": "B",
+        "recorded": false,
+        "ticks": 25,
+        "dirty": false
+      },
+      {
+        "stage": "review-dock-B",
+        "rows": {
+          "A": {
+            "kind": "archive",
+            "gapM": 0,
+            "edgeM": 0.016500006914138776,
+            "sealed": false,
+            "z": 1.66,
+            "stage": "archived"
+          },
+          "B": {
+            "kind": "cart",
+            "gapM": 0,
+            "edgeM": 0.15649999260902409,
+            "sealed": false,
+            "z": -3,
+            "stage": "in-transit"
+          }
+        },
+        "position": -3,
+        "carried": "B",
+        "recorded": false,
+        "ticks": 167,
+        "dirty": false
+      },
+      {
+        "stage": "sealed-B",
+        "rows": {
+          "A": {
+            "kind": "archive",
+            "gapM": 0,
+            "edgeM": 0.016500006914138776,
+            "sealed": false,
+            "z": 1.66,
+            "stage": "archived"
+          },
+          "B": {
+            "kind": "cart",
+            "gapM": 0,
+            "edgeM": 0.15649999260902409,
+            "sealed": true,
+            "z": -3,
+            "stage": "reviewed"
+          }
+        },
+        "position": -3,
+        "carried": "B",
+        "recorded": false,
+        "ticks": 167,
+        "dirty": false
+      },
+      {
+        "stage": "archive-dock-B",
+        "rows": {
+          "A": {
+            "kind": "archive",
+            "gapM": 0,
+            "edgeM": 0.016500006914138776,
+            "sealed": false,
+            "z": 1.66,
+            "stage": "archived"
+          },
+          "B": {
+            "kind": "cart",
+            "gapM": 0,
+            "edgeM": 0.15649999260902409,
+            "sealed": true,
+            "z": 2,
+            "stage": "reviewed"
+          }
+        },
+        "position": 2,
+        "carried": "B",
+        "recorded": false,
+        "ticks": 334,
+        "dirty": false
+      },
+      {
+        "stage": "stored-B",
+        "rows": {
+          "A": {
+            "kind": "archive",
+            "gapM": 0,
+            "edgeM": 0.016500006914138776,
+            "sealed": false,
+            "z": 1.66,
+            "stage": "archived"
+          },
+          "B": {
+            "kind": "archive",
+            "gapM": 0,
+            "edgeM": 0.016500006914138776,
+            "sealed": true,
+            "z": 2.34,
+            "stage": "returned"
+          }
+        },
+        "position": 2,
+        "carried": null,
+        "recorded": false,
+        "ticks": 334,
+        "dirty": false
+      },
+      {
+        "stage": "load-A",
+        "rows": {
+          "A": {
+            "kind": "cart",
+            "gapM": 0,
+            "edgeM": 0.15649999260902409,
+            "sealed": false,
+            "z": 2,
+            "stage": "in-transit"
+          },
+          "B": {
+            "kind": "archive",
+            "gapM": 0,
+            "edgeM": 0.016500006914138776,
+            "sealed": true,
+            "z": 2.34,
+            "stage": "returned"
+          }
+        },
+        "position": 2,
+        "carried": "A",
+        "recorded": false,
+        "ticks": 334,
+        "dirty": false
+      },
+      {
+        "stage": "review-dock-A",
+        "rows": {
+          "A": {
+            "kind": "cart",
+            "gapM": 0,
+            "edgeM": 0.15649999260902409,
+            "sealed": false,
+            "z": -3,
+            "stage": "in-transit"
+          },
+          "B": {
+            "kind": "archive",
+            "gapM": 0,
+            "edgeM": 0.016500006914138776,
+            "sealed": true,
+            "z": 2.34,
+            "stage": "returned"
+          }
+        },
+        "position": -3,
+        "carried": "A",
+        "recorded": false,
+        "ticks": 501,
+        "dirty": false
+      },
+      {
+        "stage": "sealed-A",
+        "rows": {
+          "A": {
+            "kind": "cart",
+            "gapM": 0,
+            "edgeM": 0.15649999260902409,
+            "sealed": true,
+            "z": -3,
+            "stage": "reviewed"
+          },
+          "B": {
+            "kind": "archive",
+            "gapM": 0,
+            "edgeM": 0.016500006914138776,
+            "sealed": true,
+            "z": 2.34,
+            "stage": "returned"
+          }
+        },
+        "position": -3,
+        "carried": "A",
+        "recorded": false,
+        "ticks": 501,
+        "dirty": false
+      },
+      {
+        "stage": "archive-dock-A",
+        "rows": {
+          "A": {
+            "kind": "cart",
+            "gapM": 0,
+            "edgeM": 0.15649999260902409,
+            "sealed": true,
+            "z": 2,
+            "stage": "reviewed"
+          },
+          "B": {
+            "kind": "archive",
+            "gapM": 0,
+            "edgeM": 0.016500006914138776,
+            "sealed": true,
+            "z": 2.34,
+            "stage": "returned"
+          }
+        },
+        "position": 2,
+        "carried": "A",
+        "recorded": false,
+        "ticks": 668,
+        "dirty": false
+      },
+      {
+        "stage": "stored-A",
+        "rows": {
+          "A": {
+            "kind": "archive",
+            "gapM": 0,
+            "edgeM": 0.016500006914138776,
+            "sealed": true,
+            "z": 1.66,
+            "stage": "returned"
+          },
+          "B": {
+            "kind": "archive",
+            "gapM": 0,
+            "edgeM": 0.016500006914138776,
+            "sealed": true,
+            "z": 2.34,
+            "stage": "returned"
+          }
+        },
+        "position": 2,
+        "carried": null,
+        "recorded": false,
+        "ticks": 668,
+        "dirty": false
+      },
+      {
+        "stage": "recorded",
+        "rows": {
+          "A": {
+            "kind": "archive",
+            "gapM": 0,
+            "edgeM": 0.016500006914138776,
+            "sealed": true,
+            "z": 1.66,
+            "stage": "returned"
+          },
+          "B": {
+            "kind": "archive",
+            "gapM": 0,
+            "edgeM": 0.016500006914138776,
+            "sealed": true,
+            "z": 2.34,
+            "stage": "returned"
+          }
+        },
+        "position": 2,
+        "carried": null,
+        "recorded": true,
+        "ticks": 668,
+        "dirty": false
+      },
+      {
+        "stage": "reset",
+        "rows": {
+          "A": {
+            "kind": "archive",
+            "gapM": 0,
+            "edgeM": 0.016500006914138776,
+            "sealed": false,
+            "z": 1.66,
+            "stage": "archived"
+          },
+          "B": {
+            "kind": "archive",
+            "gapM": 0,
+            "edgeM": 0.016500006914138776,
+            "sealed": false,
+            "z": 2.34,
+            "stage": "archived"
+          }
+        },
+        "position": 2,
+        "carried": null,
+        "recorded": false,
+        "ticks": 0,
+        "dirty": false
+      }
+    ]
+  }
+]
