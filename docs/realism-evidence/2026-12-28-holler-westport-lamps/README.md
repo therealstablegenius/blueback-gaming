@@ -1,0 +1,29 @@
+# The Holler: Westport night streetlight fidelity (reserve only)
+Parent: main `992dfea289b87ef71f1d5c8d1f72a3321579e101`. Candidate branch `realism/holler-westport-lamps-20261228`. No release permission. Scene 1 only (Westport After Midnight). Main router and gallery expose `/the-holler`; build copies public recursively. Original Blueback procedural renderer uses its own checked-in Three.js vendor; this is not a claim of complete AXIOM adoption. No new third-party dependency or imported mesh, texture, music or audio.
+
+## Defect and reference
+Original primitive lamps used two straight cylindrical beams plus one flat slab, 14 copies. All arms faced the right side of the route, so seven faced away from the lane. The point light was at the pole center at 6.2 m, not under the luminous panel (1.8 m lateral and ~0.53 m vertical mismatch). The pole geometry began at y=0 while the existing scenery ground was -0.03 m where no ribbon existed. The 296.47 m opening route is mapped; poles, surrounding facades and cinematic lighting are authored scenery, not verified real fixture locations.
+
+Reference: [Kansas City, Missouri Performance Specification for LED Roadway Luminaires](https://www.kcmo.gov/home/showpublisheddocument/10525/638186262605400000#page=5), Type A, rev April 5, 2022. Its nominal 27.5 ft mounting height and 6 ft outreach were converted to metres. [FHWA Lighting Handbook, §7.2](https://highways.fhwa.dot.gov/safety/other/visibility/fhwa-lighting-handbook-august-2012/7-lighting-application) describes roadway-appropriate mast arms and context-sensitive height/optics. These are general physical references only. Original code and mesh design; no source model, document, specification artwork, photograph or logo redistributed. Not an actual Westport lighting audit, IES photometric simulation, survey, or road engineering recommendation.
+
+## Scoped asset and measurements
+- Original generated geometry (metre units); tapered steel pole, pedestal foot (radius 0.21 m, bottom -0.03 m), curved cantilever, oval housing and lens. Geometry is merged into two owned static batches, with post and arm physically meeting at their ends. Material: neutral metal PBR roughness 0.62, metalness 0.58, and opaque luminous basic lens; no texture downloads, atlas or GLB. Three.js vendored license remains unchanged. No collision addition or changes to mapped streets/obstacle or route logic.
+- Mount height 6.685 m bottom of old visible plate → 8.382 m nominal lens lower surface. Original 14 stations and coordinates retained. Inward arms 7/14 → 14/14; 1.8288 m reach. Six actual dynamic sources remain due to existing cap, aligned 0.045 m below lens. Preserve original artistic light color and 19 m range; scale the original intensity by height squared for approximate inverse-square nadir parity, not a measured lux claim. Far lamps remain decorative.
+- 42 mesh calls and 1,960 triangles (14 × 140) → two structural batches and 7,840 desktop triangles / 3,584 mobile triangles (coarse pointer, 54.3% lower geometry than desktop). Static compilation for this small stage, no extra textures; broad bounds can increase visible triangles because all lamps are batched together and culling is batch-based. Existing teardown disposes owned geometry and materials.
+- No new shared engine module, no other game changes. Existing car, camera, character, narration, scene design, route targets and save fields unchanged. No hardware timing, no actual lighting coverage measurement. No claims of photorealism.
+
+## Actual local runtime evidence
+Exact fetched source blobs verified against Git hashes. Local HTTP, Chromium 158 headless SwiftShader software WebGL, 960 × 540 desktop and 390 × 844 emulated touch. Muted/disabled voices and environmental sound for scoped test; no audio bytes loaded, no claim of audible playback. Fixed starting camera [-54.226723, 3.4, -2.872900] in all four runs; rain and dread are dynamic. Same viewport per pair.
+| Metric | Before desktop | After desktop | Before touch | After touch |
+|---|---:|---:|---:|---:|
+| Opening renderer calls | 438 | 412 | 243 | 227 |
+| Opening renderer triangles | 10,632 | 17,148 | 7,848 | 10,592 |
+| Scene 2 renderer calls | 432 | 432 | 371 | 371 |
+| Scene 2 renderer triangles | 36,217 | 36,217 | 32,481 | 32,481 |
+| Opening targets finished via QA route | 4/4 | 4/4 | 4/4 | 4/4 |
+| JS/console errors | 0 | 0 | 0 | 0 |
+
+Real keyboard W and true CDP touch-down/up each advanced initial distance; fixed QA movement then completed all four identical route targets in each of four cases; loaded Scene 2 successfully. Scene 2 performance counters remained exactly equal. Browser telemetry is draw/triangle counts only (no device FPS or frame pacing performance claim). Unit tests 8/8, including every arm orientation, base contact, finite geometry, normal length, dimensions, cap, material lifecycle and tier budgets. Node tests are scoped, not npm full suites. Full campaign, mobile devices, audio, CI and assembled shared build remain untested. Physical location/spacing, pole clearance, roadway lighting, dense city and accessibility audits are not inferred. No deployment.
+
+Evidence: [desktop before](before-desktop.jpg), [desktop after](after-desktop.jpg), [touch before](before-touch.jpg), [touch after](after-touch.jpg), [runtime results](browser-results.json), [unit results](node-results.txt), [portfolio ledger](coverage.md).
+Reproduce: checkout the exact parent and candidate into separately named staging folders, copy each `public/the-holler` to `before/the-holler` and `after/the-holler` within a scratch directory, then run `CHROMIUM=/path/to/chromium python /path/to/repo/deploy/test-holler-westport-browser.py` with Playwright Python installed. Assets used by the opening are committed JS and CSS; audio disabled. For geometry tests run `node --test tests/test-holler-westport-lamp.mjs` in candidate checkout.

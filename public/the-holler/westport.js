@@ -2,6 +2,7 @@
  * in local metres; buildings are authored scenery, not mapped footprints. */
 import * as T from './vendor/three.module.js';
 import * as A from './art.js';
+import {buildWestportLamps} from './westport-lamp.js';
 import {westportData} from './assets/kc-westport-map.js';
 const V=A.V;
 const ORIGIN=[-94.5909,39.0528], DEG=111319.49, LON=DEG*Math.cos(ORIGIN[1]*Math.PI/180);
@@ -47,7 +48,8 @@ export function buildWestport(root,m,r,flames,light){
   if(h>5.6)for(let i=0;i<3;i++){A.box(g,m.glass,(i-1)*ww*.27,h-.9,depth*.5+.085,ww*.17,1.0,.045)}
   let sign=A.sign(g,m,signage[(Math.floor(d/13)+side+signage.length)%signage.length],0,3.05,depth*.5+.19,Math.min(ww*.74,3.6),.62);sign.position.y=3.1;
  }}
- for(let d=8;d<totalLength;d+=21){const s=routeAt(d),n=V(-s.dir.z,0,s.dir.x),p=s.point.clone().addScaledVector(n,(Math.floor(d/21)%2?1:-1)*5.5);const lamp=A.centerpiece(root,m,'streetlamp',p.x,p.z,r,flames);lamp.rotation.y=-s.heading;if(d<135)light(p.x,6.2,p.z,0xc5cfb9,140,19)}
+ const lamps=[];for(let d=8;d<totalLength;d+=21){const s=routeAt(d),n=V(-s.dir.z,0,s.dir.x),side=Math.floor(d/21)%2?1:-1,p=s.point.clone().addScaledVector(n,side*5.5);lamps.push({x:p.x,z:p.z,heading:s.heading,side,lit:d<135})}
+ buildWestportLamps(root,lamps,light,typeof matchMedia==='function'&&matchMedia('(pointer:coarse)').matches);
  // Authentic street names assigned to the exact source intersections.
  for(const [d,label]of [[5,'WESTPORT ROAD'],[97,'BROADWAY BLVD'],[Math.max(0,totalLength-68),'ARCHIBALD AVE'],[totalLength-2,'PENNSYLVANIA AVE']]){
   const q=routeAt(d),p=q.point.clone().addScaledVector(V(-q.dir.z,0,q.dir.x),5.1);const sign=A.sign(root,m,label,p.x,2.3,p.z,2.8,.58);sign.rotation.y=-q.heading;

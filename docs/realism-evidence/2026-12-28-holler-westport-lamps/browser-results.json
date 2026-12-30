@@ -1,0 +1,1150 @@
+[
+  {
+    "variant": "before",
+    "tier": "desktop",
+    "start": {
+      "id": 1,
+      "world": "street",
+      "mode": "drive",
+      "title": "Westport After Midnight",
+      "phase": "play",
+      "cues": {
+        "total": 1000,
+        "base": 100,
+        "tags": 10,
+        "last": null
+      },
+      "bridge": null,
+      "targets": [
+        {
+          "x": 14.851360290994378,
+          "z": -44.82309747011675,
+          "done": false,
+          "i": 0
+        },
+        {
+          "x": 56.893778610548644,
+          "z": -13.728012940446733,
+          "done": false,
+          "i": 1
+        },
+        {
+          "x": 78.75198830497374,
+          "z": 48.106969088235964,
+          "done": false,
+          "i": 2
+        },
+        {
+          "x": 15.464371696653801,
+          "z": 86.68329634695579,
+          "done": false,
+          "i": 3
+        }
+      ],
+      "enemy": null,
+      "objects": 13,
+      "player": [
+        -48.49670906515133,
+        0,
+        -6.345210930590306
+      ],
+      "hp": 100,
+      "soul": 100,
+      "progress": 0,
+      "completed": false,
+      "mercyCount": 0,
+      "seals": 0,
+      "runeOrder": [],
+      "route": {
+        "distance": 0,
+        "length": 296.47330394054114
+      },
+      "foley": {
+        "cues": [
+          "rain striking pavement",
+          "a faulty streetlamp",
+          "Tire spray moving across Westport"
+        ],
+        "emitted": 0,
+        "dread": 0
+      },
+      "triangles": 27015,
+      "draws": 363,
+      "audio": {
+        "ready": false,
+        "region": null,
+        "duration": null
+      }
+    },
+    "snapshot": {
+      "id": 1,
+      "world": "street",
+      "mode": "drive",
+      "title": "Westport After Midnight",
+      "phase": "play",
+      "cues": {
+        "total": 1000,
+        "base": 100,
+        "tags": 10,
+        "last": null
+      },
+      "bridge": null,
+      "targets": [
+        {
+          "x": 14.851360290994378,
+          "z": -44.82309747011675,
+          "done": false,
+          "i": 0
+        },
+        {
+          "x": 56.893778610548644,
+          "z": -13.728012940446733,
+          "done": false,
+          "i": 1
+        },
+        {
+          "x": 78.75198830497374,
+          "z": 48.106969088235964,
+          "done": false,
+          "i": 2
+        },
+        {
+          "x": 15.464371696653801,
+          "z": 86.68329634695579,
+          "done": false,
+          "i": 3
+        }
+      ],
+      "enemy": null,
+      "objects": 13,
+      "player": [
+        -48.49670906515133,
+        0,
+        -6.345210930590306
+      ],
+      "hp": 100,
+      "soul": 100,
+      "progress": 0,
+      "completed": false,
+      "mercyCount": 0,
+      "seals": 0,
+      "runeOrder": [],
+      "route": {
+        "distance": 0,
+        "length": 296.47330394054114
+      },
+      "foley": {
+        "cues": [
+          "rain striking pavement",
+          "a faulty streetlamp",
+          "Tire spray moving across Westport"
+        ],
+        "emitted": 0,
+        "dread": 0.009621033612740451
+      },
+      "triangles": 10632,
+      "draws": 438,
+      "audio": {
+        "ready": false,
+        "region": null,
+        "duration": null
+      }
+    },
+    "camera": [
+      -54.226723039900804,
+      3.4,
+      -2.8729004823187587
+    ],
+    "moved": 0.0726,
+    "result": {
+      "id": 1,
+      "world": "street",
+      "mode": "drive",
+      "title": "Westport After Midnight",
+      "phase": "bridge",
+      "cues": {
+        "total": 1000,
+        "base": 100,
+        "tags": 10,
+        "last": "HOLLER_CUE_0501"
+      },
+      "bridge": 2,
+      "targets": [
+        {
+          "x": 14.851360290994378,
+          "z": -44.82309747011675,
+          "done": true,
+          "i": 0
+        },
+        {
+          "x": 56.893778610548644,
+          "z": -13.728012940446733,
+          "done": true,
+          "i": 1
+        },
+        {
+          "x": 78.75198830497374,
+          "z": 48.106969088235964,
+          "done": true,
+          "i": 2
+        },
+        {
+          "x": 15.464371696653801,
+          "z": 86.68329634695579,
+          "done": true,
+          "i": 3
+        }
+      ],
+      "enemy": null,
+      "objects": 13,
+      "player": [
+        15.165542889954187,
+        0,
+        86.86175809743327
+      ],
+      "hp": 100,
+      "soul": 100,
+      "progress": 4,
+      "completed": true,
+      "mercyCount": 0,
+      "seals": 0,
+      "runeOrder": [],
+      "route": {
+        "distance": 290.8919000000002,
+        "length": 296.47330394054114
+      },
+      "foley": {
+        "cues": [
+          "rain striking pavement",
+          "a faulty streetlamp",
+          "Tire spray moving across Westport"
+        ],
+        "emitted": 0,
+        "dread": 0.024571312338960743
+      },
+      "triangles": 10632,
+      "draws": 438,
+      "audio": {
+        "ready": false,
+        "region": null,
+        "duration": null
+      }
+    },
+    "scene2": {
+      "id": 2,
+      "world": "sedan",
+      "mode": "inspect",
+      "title": "The Last Ride",
+      "phase": "play",
+      "cues": {
+        "total": 1000,
+        "base": 100,
+        "tags": 10,
+        "last": null
+      },
+      "bridge": null,
+      "targets": [
+        {
+          "x": 0,
+          "z": -14.1,
+          "done": false,
+          "i": 0
+        }
+      ],
+      "enemy": null,
+      "objects": 12,
+      "player": [
+        0,
+        0,
+        8
+      ],
+      "hp": 100,
+      "soul": 100,
+      "progress": 0,
+      "completed": false,
+      "mercyCount": 0,
+      "seals": 0,
+      "runeOrder": [],
+      "route": null,
+      "foley": {
+        "cues": [
+          "drizzle on metal roof",
+          "old car settling",
+          "Glovebox latch and vinyl seat"
+        ],
+        "emitted": 0,
+        "dread": 0.0012000000000000001
+      },
+      "triangles": 36217,
+      "draws": 432,
+      "audio": {
+        "ready": false,
+        "region": null,
+        "duration": null
+      }
+    },
+    "errors": [],
+    "failed": []
+  },
+  {
+    "variant": "before",
+    "tier": "touch",
+    "start": {
+      "id": 1,
+      "world": "street",
+      "mode": "drive",
+      "title": "Westport After Midnight",
+      "phase": "play",
+      "cues": {
+        "total": 1000,
+        "base": 100,
+        "tags": 10,
+        "last": null
+      },
+      "bridge": null,
+      "targets": [
+        {
+          "x": 14.851360290994378,
+          "z": -44.82309747011675,
+          "done": false,
+          "i": 0
+        },
+        {
+          "x": 56.893778610548644,
+          "z": -13.728012940446733,
+          "done": false,
+          "i": 1
+        },
+        {
+          "x": 78.75198830497374,
+          "z": 48.106969088235964,
+          "done": false,
+          "i": 2
+        },
+        {
+          "x": 15.464371696653801,
+          "z": 86.68329634695579,
+          "done": false,
+          "i": 3
+        }
+      ],
+      "enemy": null,
+      "objects": 13,
+      "player": [
+        -48.49670906515133,
+        0,
+        -6.345210930590306
+      ],
+      "hp": 100,
+      "soul": 100,
+      "progress": 0,
+      "completed": false,
+      "mercyCount": 0,
+      "seals": 0,
+      "runeOrder": [],
+      "route": {
+        "distance": 0,
+        "length": 296.47330394054114
+      },
+      "foley": {
+        "cues": [
+          "rain striking pavement",
+          "a faulty streetlamp",
+          "Tire spray moving across Westport"
+        ],
+        "emitted": 0,
+        "dread": 0
+      },
+      "triangles": 19751,
+      "draws": 282,
+      "audio": {
+        "ready": false,
+        "region": null,
+        "duration": null
+      }
+    },
+    "snapshot": {
+      "id": 1,
+      "world": "street",
+      "mode": "drive",
+      "title": "Westport After Midnight",
+      "phase": "play",
+      "cues": {
+        "total": 1000,
+        "base": 100,
+        "tags": 10,
+        "last": null
+      },
+      "bridge": null,
+      "targets": [
+        {
+          "x": 14.851360290994378,
+          "z": -44.82309747011675,
+          "done": false,
+          "i": 0
+        },
+        {
+          "x": 56.893778610548644,
+          "z": -13.728012940446733,
+          "done": false,
+          "i": 1
+        },
+        {
+          "x": 78.75198830497374,
+          "z": 48.106969088235964,
+          "done": false,
+          "i": 2
+        },
+        {
+          "x": 15.464371696653801,
+          "z": 86.68329634695579,
+          "done": false,
+          "i": 3
+        }
+      ],
+      "enemy": null,
+      "objects": 13,
+      "player": [
+        -48.49670906515133,
+        0,
+        -6.345210930590306
+      ],
+      "hp": 100,
+      "soul": 100,
+      "progress": 0,
+      "completed": false,
+      "mercyCount": 0,
+      "seals": 0,
+      "runeOrder": [],
+      "route": {
+        "distance": 0,
+        "length": 296.47330394054114
+      },
+      "foley": {
+        "cues": [
+          "rain striking pavement",
+          "a faulty streetlamp",
+          "Tire spray moving across Westport"
+        ],
+        "emitted": 0,
+        "dread": 0.007057064965080009
+      },
+      "triangles": 7848,
+      "draws": 243,
+      "audio": {
+        "ready": false,
+        "region": null,
+        "duration": null
+      }
+    },
+    "camera": [
+      -54.226723039900804,
+      3.4,
+      -2.8729004823187587
+    ],
+    "moved": 0.363,
+    "result": {
+      "id": 1,
+      "world": "street",
+      "mode": "drive",
+      "title": "Westport After Midnight",
+      "phase": "bridge",
+      "cues": {
+        "total": 1000,
+        "base": 100,
+        "tags": 10,
+        "last": "HOLLER_CUE_0501"
+      },
+      "bridge": 2,
+      "targets": [
+        {
+          "x": 14.851360290994378,
+          "z": -44.82309747011675,
+          "done": true,
+          "i": 0
+        },
+        {
+          "x": 56.893778610548644,
+          "z": -13.728012940446733,
+          "done": true,
+          "i": 1
+        },
+        {
+          "x": 78.75198830497374,
+          "z": 48.106969088235964,
+          "done": true,
+          "i": 2
+        },
+        {
+          "x": 15.464371696653801,
+          "z": 86.68329634695579,
+          "done": true,
+          "i": 3
+        }
+      ],
+      "enemy": null,
+      "objects": 13,
+      "player": [
+        15.301966511381679,
+        0,
+        86.78028536876525
+      ],
+      "hp": 100,
+      "soul": 100,
+      "progress": 4,
+      "completed": true,
+      "mercyCount": 0,
+      "seals": 0,
+      "runeOrder": [],
+      "route": {
+        "distance": 290.7330000000002,
+        "length": 296.47330394054114
+      },
+      "foley": {
+        "cues": [
+          "rain striking pavement",
+          "a faulty streetlamp",
+          "Tire spray moving across Westport"
+        ],
+        "emitted": 0,
+        "dread": 0.02394007298386416
+      },
+      "triangles": 7848,
+      "draws": 243,
+      "audio": {
+        "ready": false,
+        "region": null,
+        "duration": null
+      }
+    },
+    "scene2": {
+      "id": 2,
+      "world": "sedan",
+      "mode": "inspect",
+      "title": "The Last Ride",
+      "phase": "play",
+      "cues": {
+        "total": 1000,
+        "base": 100,
+        "tags": 10,
+        "last": null
+      },
+      "bridge": null,
+      "targets": [
+        {
+          "x": 0,
+          "z": -14.1,
+          "done": false,
+          "i": 0
+        }
+      ],
+      "enemy": null,
+      "objects": 12,
+      "player": [
+        0,
+        0,
+        8
+      ],
+      "hp": 100,
+      "soul": 100,
+      "progress": 0,
+      "completed": false,
+      "mercyCount": 0,
+      "seals": 0,
+      "runeOrder": [],
+      "route": null,
+      "foley": {
+        "cues": [
+          "drizzle on metal roof",
+          "old car settling",
+          "Glovebox latch and vinyl seat"
+        ],
+        "emitted": 0,
+        "dread": 0.0012000000000000001
+      },
+      "triangles": 32481,
+      "draws": 371,
+      "audio": {
+        "ready": false,
+        "region": null,
+        "duration": null
+      }
+    },
+    "errors": [],
+    "failed": []
+  },
+  {
+    "variant": "after",
+    "tier": "desktop",
+    "start": {
+      "id": 1,
+      "world": "street",
+      "mode": "drive",
+      "title": "Westport After Midnight",
+      "phase": "play",
+      "cues": {
+        "total": 1000,
+        "base": 100,
+        "tags": 10,
+        "last": null
+      },
+      "bridge": null,
+      "targets": [
+        {
+          "x": 14.851360290994378,
+          "z": -44.82309747011675,
+          "done": false,
+          "i": 0
+        },
+        {
+          "x": 56.893778610548644,
+          "z": -13.728012940446733,
+          "done": false,
+          "i": 1
+        },
+        {
+          "x": 78.75198830497374,
+          "z": 48.106969088235964,
+          "done": false,
+          "i": 2
+        },
+        {
+          "x": 15.464371696653801,
+          "z": 86.68329634695579,
+          "done": false,
+          "i": 3
+        }
+      ],
+      "enemy": null,
+      "objects": 13,
+      "player": [
+        -48.49670906515133,
+        0,
+        -6.345210930590306
+      ],
+      "hp": 100,
+      "soul": 100,
+      "progress": 0,
+      "completed": false,
+      "mercyCount": 0,
+      "seals": 0,
+      "runeOrder": [],
+      "route": {
+        "distance": 0,
+        "length": 296.47330394054114
+      },
+      "foley": {
+        "cues": [
+          "rain striking pavement",
+          "a faulty streetlamp",
+          "Tire spray moving across Westport"
+        ],
+        "emitted": 0,
+        "dread": 0
+      },
+      "triangles": 27015,
+      "draws": 363,
+      "audio": {
+        "ready": false,
+        "region": null,
+        "duration": null
+      }
+    },
+    "snapshot": {
+      "id": 1,
+      "world": "street",
+      "mode": "drive",
+      "title": "Westport After Midnight",
+      "phase": "play",
+      "cues": {
+        "total": 1000,
+        "base": 100,
+        "tags": 10,
+        "last": null
+      },
+      "bridge": null,
+      "targets": [
+        {
+          "x": 14.851360290994378,
+          "z": -44.82309747011675,
+          "done": false,
+          "i": 0
+        },
+        {
+          "x": 56.893778610548644,
+          "z": -13.728012940446733,
+          "done": false,
+          "i": 1
+        },
+        {
+          "x": 78.75198830497374,
+          "z": 48.106969088235964,
+          "done": false,
+          "i": 2
+        },
+        {
+          "x": 15.464371696653801,
+          "z": 86.68329634695579,
+          "done": false,
+          "i": 3
+        }
+      ],
+      "enemy": null,
+      "objects": 13,
+      "player": [
+        -48.49670906515133,
+        0,
+        -6.345210930590306
+      ],
+      "hp": 100,
+      "soul": 100,
+      "progress": 0,
+      "completed": false,
+      "mercyCount": 0,
+      "seals": 0,
+      "runeOrder": [],
+      "route": {
+        "distance": 0,
+        "length": 296.47330394054114
+      },
+      "foley": {
+        "cues": [
+          "rain striking pavement",
+          "a faulty streetlamp",
+          "Tire spray moving across Westport"
+        ],
+        "emitted": 0,
+        "dread": 0.011157395115389677
+      },
+      "triangles": 17148,
+      "draws": 412,
+      "audio": {
+        "ready": false,
+        "region": null,
+        "duration": null
+      }
+    },
+    "camera": [
+      -54.226723039900804,
+      3.4,
+      -2.8729004823187587
+    ],
+    "moved": 0.0726,
+    "result": {
+      "id": 1,
+      "world": "street",
+      "mode": "drive",
+      "title": "Westport After Midnight",
+      "phase": "bridge",
+      "cues": {
+        "total": 1000,
+        "base": 100,
+        "tags": 10,
+        "last": "HOLLER_CUE_0501"
+      },
+      "bridge": 2,
+      "targets": [
+        {
+          "x": 14.851360290994378,
+          "z": -44.82309747011675,
+          "done": true,
+          "i": 0
+        },
+        {
+          "x": 56.893778610548644,
+          "z": -13.728012940446733,
+          "done": true,
+          "i": 1
+        },
+        {
+          "x": 78.75198830497374,
+          "z": 48.106969088235964,
+          "done": true,
+          "i": 2
+        },
+        {
+          "x": 15.464371696653801,
+          "z": 86.68329634695579,
+          "done": true,
+          "i": 3
+        }
+      ],
+      "enemy": null,
+      "objects": 13,
+      "player": [
+        14.907376854943214,
+        0,
+        87.01593587912284
+      ],
+      "hp": 100,
+      "soul": 100,
+      "progress": 4,
+      "completed": true,
+      "mercyCount": 0,
+      "seals": 0,
+      "runeOrder": [],
+      "route": {
+        "distance": 291.1926000000002,
+        "length": 296.47330394054114
+      },
+      "foley": {
+        "cues": [
+          "rain striking pavement",
+          "a faulty streetlamp",
+          "Tire spray moving across Westport"
+        ],
+        "emitted": 0,
+        "dread": 0.024264596293395366
+      },
+      "triangles": 17148,
+      "draws": 412,
+      "audio": {
+        "ready": false,
+        "region": null,
+        "duration": null
+      }
+    },
+    "scene2": {
+      "id": 2,
+      "world": "sedan",
+      "mode": "inspect",
+      "title": "The Last Ride",
+      "phase": "play",
+      "cues": {
+        "total": 1000,
+        "base": 100,
+        "tags": 10,
+        "last": null
+      },
+      "bridge": null,
+      "targets": [
+        {
+          "x": 0,
+          "z": -14.1,
+          "done": false,
+          "i": 0
+        }
+      ],
+      "enemy": null,
+      "objects": 12,
+      "player": [
+        0,
+        0,
+        8
+      ],
+      "hp": 100,
+      "soul": 100,
+      "progress": 0,
+      "completed": false,
+      "mercyCount": 0,
+      "seals": 0,
+      "runeOrder": [],
+      "route": null,
+      "foley": {
+        "cues": [
+          "drizzle on metal roof",
+          "old car settling",
+          "Glovebox latch and vinyl seat"
+        ],
+        "emitted": 0,
+        "dread": 0.0012000000000000001
+      },
+      "triangles": 36217,
+      "draws": 432,
+      "audio": {
+        "ready": false,
+        "region": null,
+        "duration": null
+      }
+    },
+    "errors": [],
+    "failed": []
+  },
+  {
+    "variant": "after",
+    "tier": "touch",
+    "start": {
+      "id": 1,
+      "world": "street",
+      "mode": "drive",
+      "title": "Westport After Midnight",
+      "phase": "play",
+      "cues": {
+        "total": 1000,
+        "base": 100,
+        "tags": 10,
+        "last": null
+      },
+      "bridge": null,
+      "targets": [
+        {
+          "x": 14.851360290994378,
+          "z": -44.82309747011675,
+          "done": false,
+          "i": 0
+        },
+        {
+          "x": 56.893778610548644,
+          "z": -13.728012940446733,
+          "done": false,
+          "i": 1
+        },
+        {
+          "x": 78.75198830497374,
+          "z": 48.106969088235964,
+          "done": false,
+          "i": 2
+        },
+        {
+          "x": 15.464371696653801,
+          "z": 86.68329634695579,
+          "done": false,
+          "i": 3
+        }
+      ],
+      "enemy": null,
+      "objects": 13,
+      "player": [
+        -48.49670906515133,
+        0,
+        -6.345210930590306
+      ],
+      "hp": 100,
+      "soul": 100,
+      "progress": 0,
+      "completed": false,
+      "mercyCount": 0,
+      "seals": 0,
+      "runeOrder": [],
+      "route": {
+        "distance": 0,
+        "length": 296.47330394054114
+      },
+      "foley": {
+        "cues": [
+          "rain striking pavement",
+          "a faulty streetlamp",
+          "Tire spray moving across Westport"
+        ],
+        "emitted": 0,
+        "dread": 0
+      },
+      "triangles": 19751,
+      "draws": 282,
+      "audio": {
+        "ready": false,
+        "region": null,
+        "duration": null
+      }
+    },
+    "snapshot": {
+      "id": 1,
+      "world": "street",
+      "mode": "drive",
+      "title": "Westport After Midnight",
+      "phase": "play",
+      "cues": {
+        "total": 1000,
+        "base": 100,
+        "tags": 10,
+        "last": null
+      },
+      "bridge": null,
+      "targets": [
+        {
+          "x": 14.851360290994378,
+          "z": -44.82309747011675,
+          "done": false,
+          "i": 0
+        },
+        {
+          "x": 56.893778610548644,
+          "z": -13.728012940446733,
+          "done": false,
+          "i": 1
+        },
+        {
+          "x": 78.75198830497374,
+          "z": 48.106969088235964,
+          "done": false,
+          "i": 2
+        },
+        {
+          "x": 15.464371696653801,
+          "z": 86.68329634695579,
+          "done": false,
+          "i": 3
+        }
+      ],
+      "enemy": null,
+      "objects": 13,
+      "player": [
+        -48.49670906515133,
+        0,
+        -6.345210930590306
+      ],
+      "hp": 100,
+      "soul": 100,
+      "progress": 0,
+      "completed": false,
+      "mercyCount": 0,
+      "seals": 0,
+      "runeOrder": [],
+      "route": {
+        "distance": 0,
+        "length": 296.47330394054114
+      },
+      "foley": {
+        "cues": [
+          "rain striking pavement",
+          "a faulty streetlamp",
+          "Tire spray moving across Westport"
+        ],
+        "emitted": 0,
+        "dread": 0.01678407765646187
+      },
+      "triangles": 10592,
+      "draws": 227,
+      "audio": {
+        "ready": false,
+        "region": null,
+        "duration": null
+      }
+    },
+    "camera": [
+      -54.226723039900804,
+      3.4,
+      -2.8729004823187587
+    ],
+    "moved": 0.4022179199999982,
+    "result": {
+      "id": 1,
+      "world": "street",
+      "mode": "drive",
+      "title": "Westport After Midnight",
+      "phase": "bridge",
+      "cues": {
+        "total": 1000,
+        "base": 100,
+        "tags": 10,
+        "last": "HOLLER_CUE_0501"
+      },
+      "bridge": 2,
+      "targets": [
+        {
+          "x": 14.851360290994378,
+          "z": -44.82309747011675,
+          "done": true,
+          "i": 0
+        },
+        {
+          "x": 56.893778610548644,
+          "z": -13.728012940446733,
+          "done": true,
+          "i": 1
+        },
+        {
+          "x": 78.75198830497374,
+          "z": 48.106969088235964,
+          "done": true,
+          "i": 2
+        },
+        {
+          "x": 15.464371696653801,
+          "z": 86.68329634695579,
+          "done": true,
+          "i": 3
+        }
+      ],
+      "enemy": null,
+      "objects": 13,
+      "player": [
+        15.112520617466917,
+        0,
+        86.89342320919702
+      ],
+      "hp": 100,
+      "soul": 100,
+      "progress": 4,
+      "completed": true,
+      "mercyCount": 0,
+      "seals": 0,
+      "runeOrder": [],
+      "route": {
+        "distance": 290.9536579200002,
+        "length": 296.47330394054114
+      },
+      "foley": {
+        "cues": [
+          "rain striking pavement",
+          "a faulty streetlamp",
+          "Tire spray moving across Westport"
+        ],
+        "emitted": 0,
+        "dread": 0.024889011820097097
+      },
+      "triangles": 10592,
+      "draws": 227,
+      "audio": {
+        "ready": false,
+        "region": null,
+        "duration": null
+      }
+    },
+    "scene2": {
+      "id": 2,
+      "world": "sedan",
+      "mode": "inspect",
+      "title": "The Last Ride",
+      "phase": "play",
+      "cues": {
+        "total": 1000,
+        "base": 100,
+        "tags": 10,
+        "last": null
+      },
+      "bridge": null,
+      "targets": [
+        {
+          "x": 0,
+          "z": -14.1,
+          "done": false,
+          "i": 0
+        }
+      ],
+      "enemy": null,
+      "objects": 12,
+      "player": [
+        0,
+        0,
+        8
+      ],
+      "hp": 100,
+      "soul": 100,
+      "progress": 0,
+      "completed": false,
+      "mercyCount": 0,
+      "seals": 0,
+      "runeOrder": [],
+      "route": null,
+      "foley": {
+        "cues": [
+          "drizzle on metal roof",
+          "old car settling",
+          "Glovebox latch and vinyl seat"
+        ],
+        "emitted": 0,
+        "dread": 0.0012000000000000001
+      },
+      "triangles": 32481,
+      "draws": 371,
+      "audio": {
+        "ready": false,
+        "region": null,
+        "duration": null
+      }
+    },
+    "errors": [],
+    "failed": []
+  }
+]
