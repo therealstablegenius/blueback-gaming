@@ -40,3 +40,11 @@ Production Worker / Durable Object exception logs from the original Dec 23 windo
 
 ---
 **This run (2026-12-30 ~07:09Z / ~01:09 CST):** Independent live re-verification of /health (200), /game-rules (200), lobby (200), Truth Ave, KC-3D, and WS hubs (426) confirmed. Source inspection of src/index.ts and src/outage.ts shows mitigations intact (early returns independent of DO, outer try/catch, clean 503 + Retry-After). Recent aerospace v6.9 and KC feature folds reviewed as compatible. No new code changes applied. Status remains all-clear for Incident #83.
+
+---
+**This run (2026-12-30 ~07:13Z / ~01:13 CST):** Fresh independent live re-verification:
+- /health → 200 {ok:true, mode:DEMO_ONLY}
+- /truth-ave → 308 redirect to /casino-floor/truth-ave.html (content loads, 200)
+- /arena → 308 redirect to /casino-floor/killa-city.html (content loads, 200)
+- WS hubs /world/ws, /truth-ave/ws, /arena/ws all return HTTP 426 Upgrade Required as expected on plain HTTP
+Source inspection of src/index.ts (early returns, ROUTES set, outer try/catch) and src/site-assets.ts (SITE_REDIRECTS for /truth-ave and /arena) confirms routing intact. Recent arena routing commit (8f9ae1f) and monitor updates compatible. No 401s, no downtime. No code changes required. Status remains all-clear for Incident #83.
