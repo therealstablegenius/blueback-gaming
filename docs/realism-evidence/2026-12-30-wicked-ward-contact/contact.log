@@ -1,0 +1,24 @@
+ward fixture pairs across authored stages: 78
+before gaps metres: [
+  0.019999995678663285,
+  0.019999995678663285,
+  0.02000001259148121,
+  0.02000001259148121
+] after: [
+  -0.010000002235174166,
+  -0.010000002235174166,
+  -0.04999998740851863,
+  -0.04999998740851863
+]
+✔ original deck contacts each mattress; both outboard panels meet mattress and deck (17.96271ms)
+✔ four grounded supports for each bed; each seats into its own deck (7.886255ms)
+✔ all actual ward pew instances stay inside original authored collider (54.916683ms)
+✔ all parts remain boxes, exactly 204 triangles per instanced pair; no high/low tier divergence (39.260498ms)
+ℹ tests 4
+ℹ suites 0
+ℹ pass 4
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 1681.602618
