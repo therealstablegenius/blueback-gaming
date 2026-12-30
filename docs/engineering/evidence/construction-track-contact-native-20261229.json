@@ -1,0 +1,52 @@
+{
+  "parent": "9575411e3d764c80a89860ff350e3d53624ad6f5",
+  "method": "native Three.js transformed vertex bounds; parent track from exact source literals, candidate production helper; wheel sweep 721 regular angles plus midpoint per tread segment",
+  "measurements": [
+    {
+      "variant": "parent",
+      "three": "170",
+      "angles": 722,
+      "wheelCount": 4,
+      "tieCount": 36,
+      "deckGapRangeM": [
+        0.007500001,
+        0.007500001
+      ],
+      "railGapRangeM": [
+        -0.012499999,
+        -0.012499999
+      ],
+      "railTopM": 0.089999999,
+      "wheelGapRangeM": [
+        0,
+        0.001723635
+      ],
+      "segments": 20,
+      "triangles": 1412,
+      "meshes": 61
+    },
+    {
+      "variant": "candidate",
+      "three": "170",
+      "angles": 722,
+      "wheelCount": 4,
+      "tieCount": 36,
+      "deckGapRangeM": [
+        1e-09,
+        1e-09
+      ],
+      "railGapRangeM": [
+        1e-09,
+        1e-09
+      ],
+      "railTopM": 0.089999999,
+      "wheelGapRangeM": [
+        -1e-09,
+        0.000168636
+      ],
+      "segments": 64,
+      "triangles": 2116,
+      "meshes": 61
+    }
+  ]
+}

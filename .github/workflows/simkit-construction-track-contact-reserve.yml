@@ -1,0 +1,60 @@
+name: SimKit construction track contact reserve QA
+on:
+  pull_request:
+    branches: ['reserve/simkit-construction-solid-clearance-20261229']
+    paths:
+      - '.github/workflows/simkit-construction-track-contact-reserve.yml'
+      - 'school-simulators/construction-contact-browser.py'
+      - 'school-simulators/construction-rig.test.mjs'
+      - 'school-simulators/construction/**'
+permissions:
+  contents: read
+jobs:
+  local-qa:
+    if: github.head_ref == 'reserve/simkit-construction-track-seating-20261229'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 25
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: ${{ github.event.pull_request.head.sha }}
+          fetch-depth: 0
+          persist-credentials: false
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 24
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: npm install --no-audit --no-fund
+      - name: Native Three geometry and trolley dynamics
+        run: node --test school-simulators/construction-rig.test.mjs school-simulators/construction-room.test.mjs
+      - name: School and Institute regression
+        if: success() || failure()
+        run: node --test school-simulators/*.test.mjs institute/test/*.test.mjs
+      - name: Candidate preview and exact paired parent
+        if: success() || failure()
+        run: |
+          node school-simulators/build.mjs
+          mkdir -p parent522
+          cp -a dist-school-preview parent522/dist-school-preview
+          git show 9575411e3d764c80a89860ff350e3d53624ad6f5:school-simulators/construction/construction-room.js > parent522/dist-school-preview/casino-floor/construction-room.js
+          git show 9575411e3d764c80a89860ff350e3d53624ad6f5:school-simulators/construction/construction-rig.js > parent522/dist-school-preview/casino-floor/construction-rig.js
+          git show 9575411e3d764c80a89860ff350e3d53624ad6f5:school-simulators/construction/construction-core.js | cmp - parent522/dist-school-preview/casino-floor/construction-core.js
+      - name: Loopback browser setup
+        if: success() || failure()
+        run: |
+          python -m pip install playwright==1.55.0
+          python -m playwright install --with-deps chromium
+      - name: Paired actual WebGL desktop and touch reduced-motion
+        if: success() || failure()
+        run: |
+          set -o pipefail
+          mkdir -p construction-track-contact-evidence
+          python school-simulators/construction-contact-browser.py | tee construction-track-contact-evidence/browser.jsonl
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: simkit-construction-track-contact-evidence
+          path: construction-track-contact-evidence
+          if-no-files-found: ignore

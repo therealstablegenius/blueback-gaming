@@ -1,6 +1,6 @@
 import * as THREE from './three.module.js';
 import {model} from './practice3d-models.js';
-import {makeTrolley} from './construction-rig.js';
+import {makeTrolley,makeTrack} from './construction-rig.js';
 import {DT,M,createRun,command,insertBarrier,canInsert,step,eligible,record,gap,report,dropSignal,sensorAge,sensorStatus} from './construction-core.js';
 const $=s=>document.querySelector(s),canvas=$('#view'),reduced=matchMedia('(prefers-reduced-motion: reduce)');
 const controls=['advance','reverse','brake','fault','dropSignal','record','reset','export','overview','detail'].map(x=>$('#'+x));
@@ -29,7 +29,7 @@ function build(){
  const base=mat(0x758282,.88),rail=mat(0x64747b,.36,.56),black=mat(0x253039,.65,.26),deck=mat(0x386e79,.45,.27),orange=mat(0xb97332,.55),green=mat(0x357854,.78);
  box(scene,8,.22,4.8,0,-.11,0,base);box(scene,M.bayMax-M.bayMin+.9,.012,1.42,(M.bayMin+M.bayMax)/2,.007,0,green);
  for(let i=0;i<12;i++){const x=M.bayMin-.43+i*.13;if(x>M.bayMax+.43)break;for(let z of [-.64,.64])box(scene,.075,.018,.055,x,.021,z,mat(0xc5dfbf));}
- for(let z of [-.34,.34]){box(scene,7.12,.06,.085,-.05,.06,z,rail);for(let x=-3.4;x<=3.4;x+=.4)box(scene,.065,.035,.18,x,.025,z,black);}
+ makeTrack(THREE,scene,{rail,black});
  for(let x=-3;x<=3;x+=.25)box(scene,.015,.015,.15,x,.014,.84,black);
  for(let x of [-3.54,3.44])box(scene,.12,.36,.96,x,.18,0,orange);
  ({cart,wheels,sensorLens,sensorBeam}=makeTrolley(THREE,{black,deck,rail,orange}));scene.add(cart);cart.position.x=s.x;
