@@ -65,9 +65,7 @@ def actual(browser,variant,touch):
         staticMeshes:scene.children.filter(m=>m.isMesh).length};
     }''')
     p.screenshot(path=str(out/f'{label}-chair.png'))
-    assert not errors,errors
-    assert not bad,bad
-    assert not external,external
+    assert not (errors or bad or external), {"label":label,"page":errors,"http":bad,"external":external}
     report.append({'variant':variant,'touch':touch,'states':states,'credibility':1,'cameraControl':'jury','metrics':metrics,'pageErrors':errors,'httpErrors':bad,'external':external})
     (out/'browser.json').write_text(json.dumps(report,indent=2))
     ctx.close()
