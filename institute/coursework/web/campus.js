@@ -27,7 +27,8 @@ let me=null, info=null, timer, turn=0, selected='', search='', requested='', las
 const admin=()=>!!me&&me.role!=='student';
 const message=text=>{$('feedback').textContent=text; if(text)$('feedback').scrollIntoView({block:'nearest'})};
 const view=html=>{box.innerHTML=html};
-const navigate=hash=>{if(location.hash==='#'+hash)render();else location.hash=hash};
+// Explicit in-place navigation can replace controls (e.g. restore a pass). Restore focus.
+const navigate=hash=>{if(location.hash==='#'+hash)render(true);else location.hash=hash};
 async function api(route,data){
   const result=await fetch('/api/institute/campus/'+route,{cache:'no-store',redirect:'error',
     ...(data?{method:'POST',headers:{'Content-Type':'application/json','X-BU-Request':'1'},body:JSON.stringify(data)}:{})});
@@ -877,7 +878,7 @@ async function session(){
   info=await api('info').catch(()=>null);
   me=info?await api('me').catch(()=>null):null;
 }
-async function render(){
+async function render(focusOnSameRoute=false){
   clearInterval(timer);careerSpeechGeneration++;window.speechSynthesis?.cancel();
   const n=++turn;
   let [page,id,sub]=(location.hash.slice(1)||'directory').split('/');
@@ -915,7 +916,7 @@ async function render(){
     else if(page==='goals')goals();
     else if(page==='signin'&&!me)signin();
     else directory();
-    if(n===turn&&lastRoute!==location.hash)$('content').focus({preventScroll:true});
+    if(n===turn&&(focusOnSameRoute===true||lastRoute!==location.hash))$('content').focus({preventScroll:true});
     lastRoute=location.hash;
   } catch(e){if(n===turn){view(link('directory','Return to directory'));message(e.message)}}
 }
@@ -1029,6 +1030,14 @@ box.addEventListener('submit',async event=>{
     if(kind!=='posts')await session();
     await render();message(kind==='submit'?'Submitted. Your next week opens after a passing review.':kind==='admin/review'?'Review recorded at '+response.score+'%.':'Saved.');
   }catch(e){message(e.message)}finally{button.disabled=false}
+});
+// The fragment is the campus route. Skip repeated navigation without changing that route
+// or rerendering a learner's in-progress work. Keep the semantic link for no-script use.
+document.querySelector('a.skip[href="#content"]').addEventListener('click',event=>{
+  event.preventDefault();
+  const main=$('content');
+  main.focus({preventScroll:true});
+  main.scrollIntoView({block:'start'});
 });
 window.addEventListener('hashchange',render);
 window.addEventListener('pageshow',event=>{if(event.persisted){me=null;view('');session().then(render)}});

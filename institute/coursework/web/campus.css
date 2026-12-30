@@ -12,9 +12,9 @@
 #restore-pass { margin: 24px 0; }
 #restore-pass input[type=file] { white-space: normal; }
 @media(max-width:720px) {
-  nav.wrap { flex-wrap: nowrap; overflow-x: auto; white-space: nowrap; scroll-padding-inline: 6px; }
+  nav.wrap { flex-wrap: wrap; overflow: visible; white-space: normal; }
   nav.wrap a { min-height: 44px; padding: 10px; }
-  nav.wrap a:focus-visible { outline-offset: -3px; }
+  nav.wrap a:focus-visible { outline-offset: 2px; }
 }
 
 /* One school laboratory: responsive room directory with clear release states. */
