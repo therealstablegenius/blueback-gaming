@@ -1,0 +1,12 @@
+Independent specialist (exact 6aa7f2729406ce446dca86d5e21cca4d48d88743):
+Native Node: seat and close at tick 50 -> three immediately accepted readings
+at tick 50 (clean: raw 990, 1000, 1010); accept advances check.
+Browser: actual local Chromium/SwiftShader with hash-matched parent modules
+and pinned Three r170. Desktop 1280x800 WebGL ready, actual Close control,
+three direct DOM clicks at tick 50 produce 1/3:1.110, 2/3:1.115, 3/3:1.120
+with bias; zero page errors. Separate orphan non-primary right-button pointerup
+at SEAT key also inserted a block without down; tracked as independent remaining
+defect, not touched by this dwell repair (#405 is shared Practice3D).
+No network other than loopback. Independent source probe available locally in
+/tmp/blueback-gauge-review-0347/probe.py (not committed; paired parent/candidate
+browser harness in school-simulators reproduces same-tick burst).

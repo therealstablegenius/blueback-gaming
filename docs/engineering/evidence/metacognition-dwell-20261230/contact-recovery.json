@@ -1,0 +1,82 @@
+[
+  {
+    "profile": "desktop",
+    "variant": "parent",
+    "burst": {
+      "tick": "50",
+      "raw": "1.120 / 0.020 (3/3)",
+      "blocked": true
+    },
+    "afterThreeReadingsTick": "50",
+    "canvas": {
+      "x": 21,
+      "y": 204.375,
+      "width": 751.84375,
+      "height": 464
+    },
+    "browser": "158.0.8127.0",
+    "pageErrors": [],
+    "external": []
+  },
+  {
+    "profile": "desktop",
+    "variant": "candidate",
+    "burst": {
+      "tick": "62",
+      "raw": "1.110 / 0.000 (1/3)",
+      "blocked": true
+    },
+    "afterThreeReadingsTick": "86",
+    "canvas": {
+      "x": 21,
+      "y": 204.375,
+      "width": 751.84375,
+      "height": 464
+    },
+    "browser": "158.0.8127.0",
+    "contextLossBlocked": true,
+    "reloadFreshReady": true,
+    "pageErrors": [],
+    "external": []
+  },
+  {
+    "profile": "mobile",
+    "variant": "parent",
+    "burst": {
+      "tick": "50",
+      "raw": "1.120 / 0.020 (3/3)",
+      "blocked": true
+    },
+    "afterThreeReadingsTick": "50",
+    "canvas": {
+      "x": 13,
+      "y": 320.3125,
+      "width": 364,
+      "height": 286.953125
+    },
+    "browser": "158.0.8127.0",
+    "pageErrors": [],
+    "external": []
+  },
+  {
+    "profile": "mobile",
+    "variant": "candidate",
+    "burst": {
+      "tick": "62",
+      "raw": "1.110 / 0.000 (1/3)",
+      "blocked": true
+    },
+    "afterThreeReadingsTick": "86",
+    "canvas": {
+      "x": 13,
+      "y": 343.5,
+      "width": 364,
+      "height": 286.953125
+    },
+    "browser": "158.0.8127.0",
+    "contextLossBlocked": true,
+    "reloadFreshReady": true,
+    "pageErrors": [],
+    "external": []
+  }
+]
