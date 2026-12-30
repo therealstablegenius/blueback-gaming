@@ -1,0 +1,146 @@
+[
+  {
+    "variant": "before",
+    "touch": false,
+    "movement": 0.5,
+    "doors": [
+      "/courtroom",
+      "/dungeon",
+      "/prison-sim",
+      "/prison-werewolf",
+      "/cave-world",
+      "/cave-kit",
+      "/crossing",
+      "/estates",
+      "/casino-floor/truth-ave.html?city=kc"
+    ],
+    "rosterGrids": 2,
+    "metrics": {
+      "cupInstances": 3,
+      "geometry": "CylinderGeometry",
+      "localHeight": 1,
+      "cupTriangles": 48,
+      "drawCalls": 25,
+      "triangles": 11890,
+      "camera": [
+        1.25,
+        1.75,
+        -4.15,
+        -0.48,
+        0
+      ],
+      "webgl": "WebGL 2.0 (OpenGL ES 3.0 Chromium)"
+    },
+    "pageErrors": [],
+    "httpErrors": [],
+    "external": []
+  },
+  {
+    "variant": "after",
+    "touch": false,
+    "movement": 0.5,
+    "doors": [
+      "/courtroom",
+      "/dungeon",
+      "/prison-sim",
+      "/prison-werewolf",
+      "/cave-world",
+      "/cave-kit",
+      "/crossing",
+      "/estates",
+      "/casino-floor/truth-ave.html?city=kc"
+    ],
+    "rosterGrids": 2,
+    "metrics": {
+      "cupInstances": 3,
+      "geometry": "LatheGeometry",
+      "localHeight": 0.10000000149011612,
+      "cupTriangles": 400,
+      "drawCalls": 25,
+      "triangles": 12946,
+      "camera": [
+        1.25,
+        1.75,
+        -4.15,
+        -0.48,
+        0
+      ],
+      "webgl": "WebGL 2.0 (OpenGL ES 3.0 Chromium)"
+    },
+    "pageErrors": [],
+    "httpErrors": [],
+    "external": []
+  },
+  {
+    "variant": "before",
+    "touch": true,
+    "movement": 0.5,
+    "doors": [
+      "/courtroom",
+      "/dungeon",
+      "/prison-sim",
+      "/prison-werewolf",
+      "/cave-world",
+      "/cave-kit",
+      "/crossing",
+      "/estates",
+      "/casino-floor/truth-ave.html?city=kc"
+    ],
+    "rosterGrids": 2,
+    "metrics": {
+      "cupInstances": 3,
+      "geometry": "CylinderGeometry",
+      "localHeight": 1,
+      "cupTriangles": 32,
+      "drawCalls": 24,
+      "triangles": 12160,
+      "camera": [
+        1.25,
+        1.75,
+        -4.15,
+        -0.48,
+        0
+      ],
+      "webgl": "WebGL 2.0 (OpenGL ES 3.0 Chromium)"
+    },
+    "pageErrors": [],
+    "httpErrors": [],
+    "external": []
+  },
+  {
+    "variant": "after",
+    "touch": true,
+    "movement": 0.5,
+    "doors": [
+      "/courtroom",
+      "/dungeon",
+      "/prison-sim",
+      "/prison-werewolf",
+      "/cave-world",
+      "/cave-kit",
+      "/crossing",
+      "/estates",
+      "/casino-floor/truth-ave.html?city=kc"
+    ],
+    "rosterGrids": 2,
+    "metrics": {
+      "cupInstances": 3,
+      "geometry": "LatheGeometry",
+      "localHeight": 0.10000000149011612,
+      "cupTriangles": 160,
+      "drawCalls": 24,
+      "triangles": 12544,
+      "camera": [
+        1.25,
+        1.75,
+        -4.15,
+        -0.48,
+        0
+      ],
+      "webgl": "WebGL 2.0 (OpenGL ES 3.0 Chromium)"
+    },
+    "pageErrors": [],
+    "httpErrors": [],
+    "external": []
+  }
+]

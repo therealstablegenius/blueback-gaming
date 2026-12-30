@@ -66,6 +66,12 @@ const trim=mat(0x291c17,.53),black=mat(0x242526,.63),ceiling=mat(0x24201d,.86),b
 const shade=mat(0x39261b,.48,.25),glow=new THREE.MeshBasicMaterial({color:0xffddaa,toneMapped:false});
 const bottleMats=[0x546844,0xa26c32,0x758f89,0x714d34,0x8f7060].map(c=>mat(c,.3,.05)),caps=mat(0x302a22,.45,.3),label=mat(0xc8b28a,.82);
 const boxGeo=new THREE.BoxGeometry(1,1,1),cylGeo=new THREE.CylinderGeometry(1,1,1,high?12:8),sphereGeo=new THREE.SphereGeometry(1,high?12:8,high?8:6);
+// Original opaque glazed tumbler, metric profile. Open lip and recessed interior,
+// not a transparent-glass/refraction simulation. Its shared mesh stays in the existing batch path.
+const tumblerGeo=new THREE.LatheGeometry([
+ [0,0],[.038,0],[.041,.004],[.044,.094],[.045,.098],[.043,.100],
+ [.040,.100],[.039,.098],[.036,.015],[.034,.012],[0,.012]
+].map(([r,y])=>new THREE.Vector2(r,y)),high?20:low?8:12);
 const batches=new Map(),m4=new THREE.Matrix4(),vv=new THREE.Vector3(),ss=new THREE.Vector3(),qq=new THREE.Quaternion(),ee=new THREE.Euler();
 function batch(geo,m,x,y,z,w,h,d,rx=0,ry=0,rz=0){
   let byMat=batches.get(geo);if(!byMat)batches.set(geo,byMat=new Map());let items=byMat.get(m);if(!items)byMat.set(m,items=[]);
@@ -76,7 +82,7 @@ const cyl=(x,y,z,r,h,m,rx=0,rz=0)=>batch(cylGeo,m,x,y,z,r,h,r,rx,0,rz);
 // Default diffuse fixture illumination is stored in instance colors and per-vertex
 // face variation. High quality retains full dynamic PBR for capable devices.
 const diffuseNormal=(x,y,z)=>.60+.36*Math.max(0,y)+.16*Math.max(0,z)+.15*Math.max(0,-x);
-if(!high)for(const geo of [boxGeo,cylGeo,sphereGeo]){
+if(!high)for(const geo of [boxGeo,cylGeo,sphereGeo,tumblerGeo]){
  const a=geo.attributes.normal,col=[];for(let i=0;i<a.count;i++){const k=diffuseNormal(a.getX(i),a.getY(i),a.getZ(i));col.push(k,k,k);}geo.setAttribute('color',new THREE.Float32BufferAttribute(col,3));
 }
 function flush(){
@@ -131,7 +137,12 @@ for(let row=0;row<2;row++)for(let i=0;i<21;i++){
  cyl(x,y+h*.43,z,r,h*.86,m);cyl(x,y+h*.94,z,r*.6,h*.2,m);cyl(x,y+h*1.07,z,r*.52,h*.13,caps);
  if(i%3!==1)cyl(x,y+h*.39,z,r*1.008,h*.24,label);
 }
-for(const x of [-2.8,1.25,3.2]){cyl(x,1.42,-5.15,.045,.35,brass);cyl(x,1.62,-5.05,.035,.25,brass,Math.PI/2);cyl(x,1.29,-4.87,.09,.055,glass);}
+// Seat each tumbler on the existing counter (1.16 + .17/2), under its outlet
+// (the existing horizontal spout ends at -5.05 + .25/2). No hit or navigation changes.
+for(const x of [-2.8,1.25,3.2]){
+ cyl(x,1.42,-5.15,.045,.35,brass);cyl(x,1.62,-5.05,.035,.25,brass,Math.PI/2);
+ batch(tumblerGeo,glass,x,1.245,-4.925,1,1,1);
+}
 box(0,3.22,-12.68,8.8,.44,.19,trim);
 function sign(text,x,y,z,color='#ffcf93',w=5,ry=0,parent=scene){
  const c=document.createElement('canvas');c.width=1024;c.height=160;const g=c.getContext('2d');g.clearRect(0,0,c.width,c.height);

@@ -1,0 +1,92 @@
+name: Burning Spear tumbler contact evidence
+on:
+  pull_request:
+    paths:
+      - 'axiom0-casino/floor/underground.js'
+      - 'tests/realism/underground-tumbler-*'
+      - '.github/workflows/realism-underground-tumbler.yml'
+permissions:
+  contents: read
+jobs:
+  pair:
+    if: github.head_ref == 'realism/underground-tumbler-20261230-0047'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 25
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: e2b1ba45c622f6fef03598554f8a8dddf795ab4d
+          path: baseline
+          persist-credentials: false
+          sparse-checkout-cone-mode: false
+          sparse-checkout: |
+            /axiom0-casino/floor/underground*
+            /axiom0-casino/floor/bb-speech.js
+            /axiom0-casino/floor/kc-municipal-justice.js
+            /axiom0-casino/floor/kc-souls.js
+            /axiom0-casino/floor/kc-grid.js
+            /axiom0-casino/floor/kc-society.js
+            /axiom0-casino/floor/kc-living-core.js
+            /axiom0-casino/floor/orbit-core.js
+            /test-underground.mjs
+            /package.json
+      - uses: actions/checkout@v4
+        with:
+          ref: ${{ github.event.pull_request.head.sha }}
+          path: candidate
+          persist-credentials: false
+          sparse-checkout-cone-mode: false
+          sparse-checkout: |
+            /axiom0-casino/floor/underground*
+            /axiom0-casino/floor/bb-speech.js
+            /axiom0-casino/floor/kc-municipal-justice.js
+            /axiom0-casino/floor/kc-souls.js
+            /axiom0-casino/floor/kc-grid.js
+            /axiom0-casino/floor/kc-society.js
+            /axiom0-casino/floor/kc-living-core.js
+            /axiom0-casino/floor/orbit-core.js
+            /test-underground.mjs
+            /package.json
+            /tests/realism/underground-tumbler-*
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 24
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: Prepare exact game and pinned renderer, loopback only
+        run: |
+          set -euo pipefail
+          mkdir -p "$RUNNER_TEMP/ug-deps" surface/{before,after} evidence
+          npm install --prefix "$RUNNER_TEMP/ug-deps" --ignore-scripts --no-audit --no-fund three@0.170.0
+          cp "$RUNNER_TEMP/ug-deps/node_modules/three/build/three.module.js" candidate/axiom0-casino/floor/three.module.js
+          for pair in baseline:before candidate:after; do
+            src="${pair%:*}/axiom0-casino/floor"
+            dest="surface/${pair#*:}"
+            for f in underground.js underground.html underground.css underground-core.js underground-store.js bb-speech.js kc-municipal-justice.js kc-souls.js kc-grid.js kc-society.js kc-living-core.js; do
+              cp "$src/$f" "$dest/"
+            done
+            cp "$RUNNER_TEMP/ug-deps/node_modules/three/build/three.module.js" "$dest/"
+            # Test-only readout in local served copy; never shipped to the game.
+            printf '\nwindow.__ugTest={scene,renderer,setView(){clear();camera.position.set(1.25,1.75,-4.15);yaw=0;pitch=-.48;}};\n' >> "$dest/underground.js"
+          done
+          for f in underground.html underground.css underground-core.js underground-store.js bb-speech.js kc-municipal-justice.js kc-souls.js kc-grid.js kc-society.js kc-living-core.js; do
+            cmp "surface/before/$f" "surface/after/$f"
+          done
+          cmp baseline/test-underground.mjs candidate/test-underground.mjs
+          cmp baseline/axiom0-casino/floor/orbit-core.js candidate/axiom0-casino/floor/orbit-core.js
+          python -m pip install playwright==1.56.0
+          python -m playwright install --with-deps chromium
+      - name: Native fixture and unchanged Underground rules
+        run: |
+          set -euo pipefail
+          (cd baseline && node --test test-underground.mjs) | tee evidence/baseline-rules.log
+          (cd candidate && node --test test-underground.mjs) | tee evidence/candidate-rules.log
+          (cd candidate && node tests/realism/underground-tumbler-native.mjs ../baseline/axiom0-casino/floor/underground.js) | tee evidence/native.json
+      - name: Paired actual game desktop and touch software-WebGL
+        run: python candidate/tests/realism/underground-tumbler-browser.py surface evidence
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: underground-tumbler-evidence
+          path: evidence/
