@@ -1,0 +1,50 @@
+{
+  "assertions": 183,
+  "rows": [
+    {
+      "low": false,
+      "fixtureCount": 7,
+      "baselineBatches": 14,
+      "candidateBatches": 5,
+      "baselineTriangles": 1736,
+      "candidateTriangles": 924,
+      "lights": 4
+    },
+    {
+      "low": true,
+      "fixtureCount": 7,
+      "baselineBatches": 14,
+      "candidateBatches": 5,
+      "baselineTriangles": 1736,
+      "candidateTriangles": 700,
+      "lights": 2
+    }
+  ],
+  "rejected": [
+    {
+      "name": "detached arm",
+      "reason": "arm intersects solid pole centerline"
+    },
+    {
+      "name": "detached lens",
+      "reason": "lens seated in housing"
+    },
+    {
+      "name": "floating base",
+      "reason": "ground plane contact"
+    },
+    {
+      "name": "offset point emitter",
+      "reason": "light below actual lens"
+    },
+    {
+      "name": "excess mobile lights",
+      "reason": "preserve exact tier light count"
+    }
+  ],
+  "threeRevision": "170",
+  "baseline": "26e9d8355c2e000f3901b760a326d3f97c985150",
+  "evidence": "Exact authored baseline/candidate functions executed in isolated V8 with upstream Three r170 geometry classes; no pixel rendering or native ESM.",
+  "browser": "pending; no local executor",
+  "release": "HOLD"
+}

@@ -60,6 +60,45 @@ export class Hands {
   update(dt, t, s) { const k = (n) => Math.min(1, dt * n); this.draw += ((s.blade ? 1 : 0) - this.draw) * k(6); this.show += ((s.figure ? 1 : 0) - this.show) * k(6); const w = s.swing > 0 ? 1 - s.swing : -1, e = s.side ? 1 : -1, x = s.tall ? 0.15 : 0.31; let P = [x, -0.3 + Math.sin(s.bob * 2) * 0.012, -0.55], Q = [-0.55, 0.12, -0.32]; if (w >= 0) { const a = Math.sin(Math.min(1, w * 1.5) * Math.PI); P = [x - e * (w * 1.5 - 0.6) * 0.42, -0.16 + a * 0.05, -0.62]; Q = [-1.35 - a * 0.25, 0, e * (1.5 - w * 3.2)]; } if (s.spin && w >= 0) { P = [0.1, -0.2, -0.5]; Q = [-1.5, 0, 2.6 - w * 5.4]; } if (s.guard) { P = [0.06, -0.12, -0.5]; Q = [-0.12, 0, 1.15]; } this.R.position.lerp(new THREE.Vector3(...P), k(w >= 0 || s.guard ? 40 : 12)); for (const [i, n] of ['x', 'y', 'z'].entries()) this.R.rotation[n] += (Q[i] - this.R.rotation[n]) * k(w >= 0 || s.guard ? 38 : 12); this.R.visible = this.draw > 0.05; this.g.position.y = (this.draw - 1) * 0 ; this.L.visible = this.show > 0.02; this.L.position.set(s.tall ? -0.12 : -0.2, -0.62 + this.show * 0.38, -0.46); this.L.rotation.set(-0.15, 0.25, 0.08); this.wood.emissiveIntensity = 0.12 + this.show * (0.5 + Math.sin(t * 5) * 0.35); if (s.wished) this.cold.color.lerp(ICE, k(0.8)); else this.cold.color.setHex(0x5a3825); this.palms.forEach((p, i) => { p.scale.setScalar(s.wished && i === 2 ? 0.55 : 1); }); this.steel.emissiveIntensity = s.lit ? 2.2 + Math.sin(t * 24) * 0.5 : s.guard ? 1.4 : 0.25; this.vein.color.setHSL(s.holy ? 0.12 : 0.98, 1, (s.lit ? 0.6 : 0.08) + (s.blood || 0) * 0.004); }
 }
 /** Everything a stage adds to the Queen's world. */
+/** Original fictional residential fixture; dimensions in the Veil's authored metres. Five shared batches,
+ * no textures or added lights. The underside lens, support arm and pole make continuous physical contact. */
+export function streetLights(low = false) {
+  const group = new THREE.Group(); group.name = 'veil-street-lights';
+  const n = 7, segments = low ? 8 : 12;
+  const batches = {
+    pole: new THREE.InstancedMesh(new THREE.CylinderGeometry(0.07, 0.10, 5.4, segments), M(0x241c1c, 0.68, 0.35), n),
+    base: new THREE.InstancedMesh(new THREE.CylinderGeometry(0.15, 0.18, 0.08, segments), M(0x302b29, 0.82, 0.18), n),
+    arm: new THREE.InstancedMesh(new THREE.BoxGeometry(0.32, 0.10, 0.10), M(0x292628, 0.62, 0.45), n),
+    housing: new THREE.InstancedMesh(new THREE.BoxGeometry(0.36, 0.16, 0.30), M(0x353336, 0.56, 0.55), n),
+    lens: new THREE.InstancedMesh(new THREE.BoxGeometry(0.29, 0.04, 0.23), new THREE.MeshBasicMaterial({ color: 0xffffff }), n),
+  };
+  const matrix = new THREE.Matrix4(), color = new THREE.Color();
+  const put = (key, i, x, y, z) => batches[key].setMatrixAt(i, matrix.makeTranslation(x, y, z));
+  for (let i = 0; i < n; i++) {
+    const e = i % 2 ? 1 : -1, z = -i * 14;
+    put('pole', i, e * 7.4, 2.7, z);
+    put('base', i, e * 7.4, 0.04, z);
+    put('arm', i, e * 7.28, 5.33, z);
+    put('housing', i, e * 7.1, 5.43, z);
+    put('lens', i, e * 7.1, 5.34, z);
+    batches.lens.setColorAt(i, color.setHex(i % 3 ? 0xffb060 : 0x501810).multiplyScalar(1.4));
+    // Keep the exact existing on/off pattern, low-tier light cap, intensity, range and decay.
+    if (i % 3 && (!low || i % 2)) {
+      const light = new THREE.PointLight(0xff9a50, 26, 15, 1.7);
+      light.name = 'veil-street-emitter-' + i;
+      light.position.set(e * 7.1, 5.28, z);
+      group.add(light);
+    }
+  }
+  for (const [key, mesh] of Object.entries(batches)) {
+    mesh.name = 'veil-street-' + key;
+    mesh.instanceMatrix.needsUpdate = true;
+    if (mesh.instanceColor) mesh.instanceColor.needsUpdate = true;
+    mesh.computeBoundingBox(); mesh.computeBoundingSphere();
+    group.add(mesh);
+  }
+  return group;
+}
 export class VeilZone {
   constructor(scene, stage, { low, still, weight = 0 }) {
     this.base = new Zone(scene, stage, stage.set, { low, still }); this.scene = scene; this.stage = stage; this.low = low; const g = this.g = new THREE.Group(), set = stage.set; this.set = set; scene.add(g); this.tick = []; if (set === 'glass') this.glass(stage); else if (set !== 'house') { this.base.sky.visible = false; const r = rift(weight); g.add(r); this.tick.push(r); } this.notes(stage.notes || []); if (stage.rings) this.chains(stage.rings); if (set === 'home') this.home(); if (set === 'veil') this.street(stage); if (set === 'veilroofs') this.roofs(stage); if (set === 'nave') this.nave(stage); if (set === 'house') this.house(stage); if (this.base.ball) { const m = this.base.ball.material; m.color.setHex(0x020202); m.roughness = 1; const eyes = lit(0xffe9c0, 1.4); for (const e of [-0.55, 0.55]) { const o = new THREE.Mesh(new THREE.SphereGeometry(0.09, 10, 8), eyes); o.position.x = e; g.add(o); (this.eyes ||= []).push(o); } }
@@ -78,7 +117,7 @@ export class VeilZone {
   windows(solids, z) { const list = []; for (const b of solids.filter((s) => s.house)) { const e = b.x0 < 0 ? 1 : -1, x = e > 0 ? b.x1 + 0.03 : b.x0 - 0.03, n = 3; for (let f = 0; f < Math.floor((b.y1 - 2) / 3); f++) for (let k = 0; k < n; k++) list.push([x, 2.1 + f * 3, b.z0 + (k + 0.5) * (b.z1 - b.z0) / n, e]); } void z; const geo = new THREE.BoxGeometry(0.1, 1.7, 1), frame = new THREE.InstancedMesh(new THREE.BoxGeometry(0.16, 0.2, 1.35), M(0x8a7a68, 0.9), list.length * 2), pane = new THREE.InstancedMesh(geo, new THREE.MeshBasicMaterial({ color: 0xffffff }), list.length), c = new THREE.Color(); list.forEach(([x, y, z2], i) => { O.rotation.set(0, 0, 0); O.scale.setScalar(1); O.position.set(x, y, z2); O.updateMatrix(); pane.setMatrixAt(i, O.matrix); const on = (i * 7) % 11; pane.setColorAt(i, c.setHex(on === 0 ? 0xff9a48 : on === 4 ? 0x5a1c14 : 0x0c0708)); O.position.y = y - 0.95; O.updateMatrix(); frame.setMatrixAt(i * 2, O.matrix); O.position.y = y + 0.95; O.updateMatrix(); frame.setMatrixAt(i * 2 + 1, O.matrix); }); this.eyes2 = list.filter((_, i) => i % 11 === 6).slice(0, 20).flatMap(([x, y, z2, e]) => [-0.2, 0.2].map((k) => [x + e * 0.12, y + 0.15, z2 + k, 0.13])); pane.frustumCulled = frame.frustumCulled = false; this.g.add(pane, frame); }
   street(s) {
     this.windows(s.solids); const g = this.g; s.solids.filter((b) => b.car).forEach((c, i) => { const long = c.z1 - c.z0 > c.x1 - c.x0, v = solo(['sedan', 'suv', 'sedan', 'pickup', 'taxi'][i % 5], [0x2a1512, 0x1c2126, 0x4a3f36, 0x30201a, 0x6a4a14][i % 5], { detail: !this.low, shadow: false }), { L, H } = v.userData; v.scale.set(0.94, (c.y1 - c.y0) / H, 4.4 / L); v.rotation.y = (long ? 0 : Math.PI / 2) + (i % 2 ? Math.PI : 0); v.position.set((c.x0 + c.x1) / 2, c.y0, (c.z0 + c.z1) / 2); g.add(v); }); // left where they stopped
-    for (let i = 0; i < 7; i++) { const e = i % 2 ? 1 : -1, z = 0 - i * 14, pole = this.mesh(new THREE.CylinderGeometry(0.07, 0.1, 5.4, 8), M(0x241c1c, 0.6, 0.4), e * 7.4, 2.7, z); void pole; this.mesh(new THREE.SphereGeometry(0.2, 12, 10), lit(i % 3 ? 0xffb060 : 0x501810, 1.4), e * 7.1, 5.4, z); if (i % 3) { const t = new THREE.PointLight(0xff9a50, 26, 15, 1.7); t.position.set(e * 6.6, 5, z); if (!this.low || i % 2) g.add(t); } } const sword = this.sword = new THREE.Group(), st = M(0xdfe6ee, 0.18, 0.95, { emissive: 0xff5a20, emissiveIntensity: 0.4 }); for (const [w, h, y] of [[0.05, 0.9, 0.45], [0.24, 0.03, 0.92], [0.035, 0.2, 1.03]]) { const m = new THREE.Mesh(new THREE.BoxGeometry(w, h, 0.02), y > 0.9 ? M(0xc98a3a, 0.35, 0.8) : st); m.position.y = y; sword.add(m); } sword.position.set(0, 0, -14); sword.rotation.z = 0.16; g.add(sword); const beam = this.mesh(new THREE.CylinderGeometry(0.5, 0.5, 9, 20, 1, true), new THREE.MeshBasicMaterial({ color: 0xff9a58, transparent: true, opacity: 0.13, side: THREE.DoubleSide, depthWrite: false, blending: THREE.AdditiveBlending }), 0, 4.5, -14); this.beam = beam;
+    this.streetLights = streetLights(this.low); g.add(this.streetLights); const sword = this.sword = new THREE.Group(), st = M(0xdfe6ee, 0.18, 0.95, { emissive: 0xff5a20, emissiveIntensity: 0.4 }); for (const [w, h, y] of [[0.05, 0.9, 0.45], [0.24, 0.03, 0.92], [0.035, 0.2, 1.03]]) { const m = new THREE.Mesh(new THREE.BoxGeometry(w, h, 0.02), y > 0.9 ? M(0xc98a3a, 0.35, 0.8) : st); m.position.y = y; sword.add(m); } sword.position.set(0, 0, -14); sword.rotation.z = 0.16; g.add(sword); const beam = this.mesh(new THREE.CylinderGeometry(0.5, 0.5, 9, 20, 1, true), new THREE.MeshBasicMaterial({ color: 0xff9a58, transparent: true, opacity: 0.13, side: THREE.DoubleSide, depthWrite: false, blending: THREE.AdditiveBlending }), 0, 4.5, -14); this.beam = beam;
     const smoke = this.man = new THREE.Group(), sm = new THREE.MeshStandardMaterial({ color: 0xb8b4c0, transparent: true, opacity: 0.55, roughness: 1, emissive: 0x6a7088, emissiveIntensity: 0.5 }); for (const [r, h, x, y, z, rx] of [[0.2, 0.4, 0, 0.72, 0, 0.25], [0.12, 0.02, 0, 1.2, 0.1, 0], [0.09, 0.36, -0.12, 0.46, 0.25, 1.5], [0.09, 0.36, 0.12, 0.46, 0.25, 1.5], [0.07, 0.36, -0.12, 0.2, 0.46, 0], [0.07, 0.36, 0.12, 0.2, 0.46, 0], [0.055, 0.34, -0.22, 0.75, 0.18, 0.9], [0.055, 0.34, 0.22, 0.75, 0.18, 0.9]]) { const m = new THREE.Mesh(new THREE.CapsuleGeometry(r, h, 6, 12), sm); m.position.set(x, y, z); m.rotation.x = rx; smoke.add(m); } this.mesh(new THREE.BoxGeometry(1.6, 0.3, 3), M(0x5a504c, 0.95), -7.2, 0.15, -54); smoke.position.set(-7, 0.12, -54); smoke.rotation.y = Math.PI / 2; g.add(smoke); const pole = this.mesh(new THREE.CylinderGeometry(0.04, 0.04, 2.7, 8), M(0x6a6a6a, 0.5, 0.5), -6.3, 1.35, -52); void pole; this.mesh(new THREE.BoxGeometry(0.05, 0.5, 0.42), M(0x24508a, 0.6, 0.1, { emissive: 0x102848, emissiveIntensity: 0.7 }), -6.3, 2.5, -52);
     const T = temple(this.low); T.position.set(26, 105, -230); T.scale.setScalar(1.7); T.rotation.z = Math.PI; T.rotation.y = 0.35; g.add(T); this.tick.push(T); const d = this.mesh(new THREE.PlaneGeometry(1.5, 2.6), lit(0xffc070, 1.3), 0, 3.7, -94.45); void d; const dl = new THREE.PointLight(0xffb060, 60, 18, 1.6); dl.position.set(0, 4.4, -92.5); g.add(dl); const c = clouds(-9); g.add(c); this.tick.push(c);
   }
@@ -168,5 +207,5 @@ export class VeilZone {
   }
   write([a, b]) { if (!this.notes) return; [a, b].forEach((text, i) => { const m = this.notes[i].material; m.map?.dispose(); m.map = canvas(1024, 256, (c) => { c.clearRect(0, 0, 1024, 256); c.font = 'italic 700 92px Georgia, serif'; c.textAlign = 'center'; c.textBaseline = 'middle'; const words = text.split(' '), mid = Math.ceil(words.length / 2), two = c.measureText(text).width > 960; c.fillStyle = '#d9c9ac'; if (two) { c.fillText(words.slice(0, mid).join(' '), 512, 74, 1000); c.fillText(words.slice(mid).join(' '), 512, 186, 1000); } else c.fillText(text, 512, 128, 1000); }); m.needsUpdate = true; }); }
   update(dt, t, play, at) { this.base.update(dt, t, play, at); for (const o of this.tick) o.userData.update(t, at); if (this.hand) this.hand.position.set(at.x, at.y + 1.8, at.z); const done = (id) => play.spots?.find((q) => q.id === id)?.done; if (this.leaf) { const a = done('figure') ? 0.38 + Math.sin(t * 0.7) * 0.05 : 0; this.leaf.rotation.y += (a - this.leaf.rotation.y) * Math.min(1, dt * 1.2); this.out.intensity = this.leaf.rotation.y * 9; } if (this.fig) { this.fig.visible = done('box') && !done('figure'); this.fig.rotation.y = t * 0.8; this.lid.position.set(done('box') ? 0.42 : 0, done('box') ? 0.83 : 1.01, -0.6); } if (this.sword) { this.sword.visible = this.beam.visible = !done('blade'); } if (this.man) { this.man.visible = !done('man'); } if (this.eyes && play.ball) { const b = play.ball; this.eyes.forEach((e, i) => { e.visible = b.on && !b.done; e.position.set((i ? 0.5 : -0.5), at.y + 2.4 + Math.sin(t * 9 + i) * 0.04, b.z - 2.15); }); } }
-  dispose() { this.base.dispose(); this.scene.remove(this.g); this.g.traverse((o) => { o.geometry?.dispose?.(); o.material?.map?.dispose?.(); o.material?.dispose?.(); }); }
+  dispose() { this.base.dispose(); this.scene.remove(this.g); this.streetLights?.traverse((o) => { if (o.isInstancedMesh) o.dispose(); }); this.g.traverse((o) => { o.geometry?.dispose?.(); o.material?.map?.dispose?.(); o.material?.dispose?.(); }); }
 }
