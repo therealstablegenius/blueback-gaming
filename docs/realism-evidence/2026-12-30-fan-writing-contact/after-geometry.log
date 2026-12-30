@@ -1,0 +1,19 @@
+Scripts "build/three.js" and "build/three.min.js" are deprecated with r150+, and will be removed with r160. Please use ES Modules or alternatives: https://threejs.org/docs/index.html#manual/en/introduction/Installation
+✔ all existing furniture, walls, and original typewriter meshes retain exact signatures (7.993957ms)
+✔ collision arrays and dynamics count do not change (0.566984ms)
+✔ original unsupported deck .91m and typewriter gap .02m remain measurable (1.910489ms)
+✔ ordinary: four shared-geometry legs physically contact floor and tray, inside existing deck (0.48467ms)
+✔ ordinary: two shared-geometry runners bridge tray/typewriter and stay within base footprint (0.405591ms)
+✔ night: four shared-geometry legs physically contact floor and tray, inside existing deck (0.724502ms)
+✔ night: two shared-geometry runners bridge tray/typewriter and stay within base footprint (0.45072ms)
+✔ underworld: four shared-geometry legs physically contact floor and tray, inside existing deck (0.785343ms)
+✔ underworld: two shared-geometry runners bridge tray/typewriter and stay within base footprint (0.494595ms)
+✔ budget: six original-model support meshes, +72 triangles, two shared geometries (0.752194ms)
+ℹ tests 10
+ℹ suites 0
+ℹ pass 10
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 113.096758

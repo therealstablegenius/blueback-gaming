@@ -287,8 +287,23 @@ function buildHouse(parent, opt) {
   box(bed, 0, 0.85, -1.8, 2.0, 0.25, 0.7, new THREE.MeshStandardMaterial({ color: 0xf0ead8 }));
   box(bed, 0, 1.05, 0, 2.5, 0.9, 0.15, MAT.wood);
   const tray = box(parent, HOUSE.typePos.x, 0.95, HOUSE.typePos.z, 1.5, 0.08, 1.0, MAT.wood);
+  // Original work-tray furniture: four legs meet the floor and the underside.
+  // Keep the tray, writing position, interaction radius and collision rules intact.
+  const trayLegGeometry = new THREE.BoxGeometry(0.075, 0.91, 0.075);
+  for (const x of [-0.625, 0.625]) for (const z of [-0.375, 0.375]) {
+    const leg = new THREE.Mesh(trayLegGeometry, MAT.wood);
+    leg.position.set(x, -0.495, z); leg.castShadow = leg.receiveShadow = true;
+    tray.add(leg);
+  }
   const typewriter = new THREE.Group(); typewriter.position.set(HOUSE.typePos.x, 1.12, HOUSE.typePos.z); parent.add(typewriter);
   box(typewriter, 0, 0, 0, 0.85, 0.22, 0.6, MAT.black); box(typewriter, 0, 0.22, -0.1, 0.7, 0.3, 0.08, new THREE.MeshStandardMaterial({ color: 0xe8e2d2 }));
+  // Rubber runners bridge the existing 20 mm gap without moving the typewriter.
+  const runnerGeometry = new THREE.BoxGeometry(0.065, 0.02, 0.44);
+  for (const x of [-0.32, 0.32]) {
+    const runner = new THREE.Mesh(runnerGeometry, MAT.black);
+    runner.position.set(x, -0.12, 0); runner.castShadow = runner.receiveShadow = true;
+    typewriter.add(runner);
+  }
   // medicine cabinet (west wall)
   box(parent, -12.7, 1.8, -3, 0.25, 1.1, 0.9, MAT.gold);
   // wheelchair (spare room corner)

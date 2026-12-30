@@ -1,0 +1,378 @@
+[
+  {
+    "mode": "baseline",
+    "device": "desktop",
+    "passed": true,
+    "start": {
+      "level": 3,
+      "pages": 0,
+      "x": -9.7,
+      "z": 3.2,
+      "save": {
+        "unlocked": 3,
+        "tagged": {},
+        "pages": 0,
+        "chapters": [],
+        "ending": null,
+        "l7warned": false
+      },
+      "joy": false,
+      "touchE": false,
+      "revision": "160",
+      "hud": "Level 3 \u2014 THE MANUSCRIPT"
+    },
+    "written": {
+      "level": 3,
+      "pages": 0.7194000000134111,
+      "x": -9.7,
+      "z": 3.2,
+      "save": {
+        "unlocked": 3,
+        "tagged": {},
+        "pages": 0,
+        "chapters": [],
+        "ending": null,
+        "l7warned": false
+      },
+      "joy": false,
+      "touchE": false,
+      "revision": "160",
+      "hud": "Level 3 \u2014 THE MANUSCRIPT"
+    },
+    "end": {
+      "level": 3,
+      "pages": 0.7194000000134111,
+      "x": -9.344120000009239,
+      "z": 3.2,
+      "save": {
+        "unlocked": 3,
+        "tagged": {},
+        "pages": 0,
+        "chapters": [],
+        "ending": null,
+        "l7warned": false
+      },
+      "joy": false,
+      "touchE": false,
+      "revision": "160",
+      "hud": "Level 3 \u2014 THE MANUSCRIPT"
+    },
+    "fixture": {
+      "calls": 4,
+      "triangles": 38,
+      "legs": 0,
+      "runners": 0,
+      "projection": [
+        1.823562345285661,
+        0,
+        0,
+        0,
+        0,
+        2.6050890646938014,
+        0,
+        0,
+        0,
+        0,
+        -1.0100502512562815,
+        -1,
+        0,
+        0,
+        -0.20100502512562815,
+        0
+      ],
+      "pose": [
+        2.6,
+        1.7,
+        2.8
+      ]
+    },
+    "pageErrors": [],
+    "httpErrors": [],
+    "blockedMedia": [
+      "https://www.youtube.com/iframe_api",
+      "https://www.youtube-nocookie.com/embed/kDFblpayFh4?autoplay=1&mute=1&rel=0&playsinline=1"
+    ]
+  },
+  {
+    "mode": "candidate",
+    "device": "desktop",
+    "passed": true,
+    "start": {
+      "level": 3,
+      "pages": 0,
+      "x": -9.7,
+      "z": 3.2,
+      "save": {
+        "unlocked": 3,
+        "tagged": {},
+        "pages": 0,
+        "chapters": [],
+        "ending": null,
+        "l7warned": false
+      },
+      "joy": false,
+      "touchE": false,
+      "revision": "160",
+      "hud": "Level 3 \u2014 THE MANUSCRIPT"
+    },
+    "written": {
+      "level": 3,
+      "pages": 0.6071999999955298,
+      "x": -9.7,
+      "z": 3.2,
+      "save": {
+        "unlocked": 3,
+        "tagged": {},
+        "pages": 0,
+        "chapters": [],
+        "ending": null,
+        "l7warned": false
+      },
+      "joy": false,
+      "touchE": false,
+      "revision": "160",
+      "hud": "Level 3 \u2014 THE MANUSCRIPT"
+    },
+    "end": {
+      "level": 3,
+      "pages": 0.6071999999955298,
+      "x": -9.545,
+      "z": 3.2,
+      "save": {
+        "unlocked": 3,
+        "tagged": {},
+        "pages": 0,
+        "chapters": [],
+        "ending": null,
+        "l7warned": false
+      },
+      "joy": false,
+      "touchE": false,
+      "revision": "160",
+      "hud": "Level 3 \u2014 THE MANUSCRIPT"
+    },
+    "fixture": {
+      "calls": 10,
+      "triangles": 110,
+      "legs": 4,
+      "runners": 2,
+      "projection": [
+        1.823562345285661,
+        0,
+        0,
+        0,
+        0,
+        2.6050890646938014,
+        0,
+        0,
+        0,
+        0,
+        -1.0100502512562815,
+        -1,
+        0,
+        0,
+        -0.20100502512562815,
+        0
+      ],
+      "pose": [
+        2.6,
+        1.7,
+        2.8
+      ]
+    },
+    "pageErrors": [],
+    "httpErrors": [],
+    "blockedMedia": [
+      "https://www.youtube.com/iframe_api",
+      "https://www.youtube-nocookie.com/embed/kDFblpayFh4?autoplay=1&mute=1&rel=0&playsinline=1"
+    ]
+  },
+  {
+    "mode": "baseline",
+    "device": "touch",
+    "passed": true,
+    "start": {
+      "level": 3,
+      "pages": 0,
+      "x": -9.7,
+      "z": 3.2,
+      "save": {
+        "unlocked": 3,
+        "tagged": {},
+        "pages": 0,
+        "chapters": [],
+        "ending": null,
+        "l7warned": false
+      },
+      "joy": false,
+      "touchE": false,
+      "revision": "160",
+      "hud": "Level 3 \u2014 THE MANUSCRIPT"
+    },
+    "written": {
+      "level": 3,
+      "pages": 1.2000000000000002,
+      "x": -9.7,
+      "z": 3.2,
+      "save": {
+        "unlocked": 3,
+        "tagged": {},
+        "pages": 0,
+        "chapters": [],
+        "ending": null,
+        "l7warned": false
+      },
+      "joy": false,
+      "touchE": false,
+      "revision": "160",
+      "hud": "Level 3 \u2014 THE MANUSCRIPT"
+    },
+    "end": {
+      "level": 3,
+      "pages": 1.2000000000000002,
+      "x": -9.290800003638633,
+      "z": 3.2,
+      "save": {
+        "unlocked": 3,
+        "tagged": {},
+        "pages": 0,
+        "chapters": [],
+        "ending": null,
+        "l7warned": false
+      },
+      "joy": false,
+      "touchE": false,
+      "revision": "160",
+      "hud": "Level 3 \u2014 THE MANUSCRIPT"
+    },
+    "fixture": {
+      "calls": 4,
+      "triangles": 38,
+      "legs": 0,
+      "runners": 0,
+      "projection": [
+        5.637679924619406,
+        0,
+        0,
+        0,
+        0,
+        2.6050890646938014,
+        0,
+        0,
+        0,
+        0,
+        -1.0100502512562815,
+        -1,
+        0,
+        0,
+        -0.20100502512562815,
+        0
+      ],
+      "pose": [
+        2.6,
+        1.7,
+        2.8
+      ]
+    },
+    "pageErrors": [],
+    "httpErrors": [],
+    "blockedMedia": [
+      "https://www.youtube.com/iframe_api",
+      "https://www.youtube-nocookie.com/embed/kDFblpayFh4?autoplay=1&mute=1&rel=0&playsinline=1"
+    ]
+  },
+  {
+    "mode": "candidate",
+    "device": "touch",
+    "passed": true,
+    "start": {
+      "level": 3,
+      "pages": 0,
+      "x": -9.7,
+      "z": 3.2,
+      "save": {
+        "unlocked": 3,
+        "tagged": {},
+        "pages": 0,
+        "chapters": [],
+        "ending": null,
+        "l7warned": false
+      },
+      "joy": false,
+      "touchE": false,
+      "revision": "160",
+      "hud": "Level 3 \u2014 THE MANUSCRIPT"
+    },
+    "written": {
+      "level": 3,
+      "pages": 1.2000000000000002,
+      "x": -9.7,
+      "z": 3.2,
+      "save": {
+        "unlocked": 3,
+        "tagged": {},
+        "pages": 0,
+        "chapters": [],
+        "ending": null,
+        "l7warned": false
+      },
+      "joy": false,
+      "touchE": false,
+      "revision": "160",
+      "hud": "Level 3 \u2014 THE MANUSCRIPT"
+    },
+    "end": {
+      "level": 3,
+      "pages": 1.2000000000000002,
+      "x": -9.290800003638633,
+      "z": 3.2,
+      "save": {
+        "unlocked": 3,
+        "tagged": {},
+        "pages": 0,
+        "chapters": [],
+        "ending": null,
+        "l7warned": false
+      },
+      "joy": false,
+      "touchE": false,
+      "revision": "160",
+      "hud": "Level 3 \u2014 THE MANUSCRIPT"
+    },
+    "fixture": {
+      "calls": 10,
+      "triangles": 110,
+      "legs": 4,
+      "runners": 2,
+      "projection": [
+        5.637679924619406,
+        0,
+        0,
+        0,
+        0,
+        2.6050890646938014,
+        0,
+        0,
+        0,
+        0,
+        -1.0100502512562815,
+        -1,
+        0,
+        0,
+        -0.20100502512562815,
+        0
+      ],
+      "pose": [
+        2.6,
+        1.7,
+        2.8
+      ]
+    },
+    "pageErrors": [],
+    "httpErrors": [],
+    "blockedMedia": [
+      "https://www.youtube.com/iframe_api",
+      "https://www.youtube-nocookie.com/embed/kDFblpayFh4?autoplay=1&mute=1&rel=0&playsinline=1"
+    ]
+  }
+]
