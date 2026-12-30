@@ -1,0 +1,42 @@
+{"baseline":true,"bone":false,"low":false,"meshes":33,"triangles":2116,"centerlineTubes":3,"hubs":0,"pedals":0,"minClearanceMm":null,"maxBearingError":null,"phases":144}
+{"baseline":true,"bone":true,"low":false,"meshes":33,"triangles":2116,"centerlineTubes":3,"hubs":0,"pedals":0,"minClearanceMm":null,"maxBearingError":null,"phases":144}
+✔ actual ordinary bicycle: supported wheels and free pedal bearings (desktop) (29.612241ms)
+✔ actual bone bicycle: supported wheels and free pedal bearings (desktop) (10.898682ms)
+ℹ tests 2
+ℹ suites 0
+ℹ pass 2
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 388.729828
+{"baseline":true,"bone":false,"low":true,"meshes":33,"triangles":2116,"centerlineTubes":3,"hubs":0,"pedals":0,"minClearanceMm":null,"maxBearingError":null,"phases":144}
+{"baseline":true,"bone":true,"low":true,"meshes":33,"triangles":2116,"centerlineTubes":3,"hubs":0,"pedals":0,"minClearanceMm":null,"maxBearingError":null,"phases":144}
+✔ actual ordinary bicycle: supported wheels and free pedal bearings (low) (28.54349ms)
+✔ actual bone bicycle: supported wheels and free pedal bearings (low) (12.630366ms)
+ℹ tests 2
+ℹ suites 0
+ℹ pass 2
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 343.64084
+# convoy, a decision every 0.35s: 60/60, 47s
+# convoy, a decision every 0.8s: 60/60, 41s
+# convoy, a decision every 1.2s: 60/60, 55s
+✔ wheels: they go, stop, and stay on the road (3.871975ms)
+✔ the horse walks only toward places you have seen, and its shadow leaves if you force it (26.377389ms)
+✔ the ferry: the surface goes nowhere, steering inverts below, and the dock is there only when you look away (48.151602ms)
+✔ the loop never ends until both wrong things are hit, and it can always be broken (20.379086ms)
+✔ the helicopter reaches the mouth, and nothing else is it (6.449279ms)
+✔ the convoy can be won by a person with ordinary hands, and lost by one who walks away (216.020886ms)
+✔ the words: everybody named is in the script, nothing is left blank, and old saves are safe (4.764069ms)
+ℹ tests 7
+ℹ suites 0
+ℹ pass 7
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 653.471404

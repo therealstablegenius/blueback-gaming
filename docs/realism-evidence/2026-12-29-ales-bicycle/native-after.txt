@@ -1,0 +1,42 @@
+{"baseline":false,"bone":false,"low":false,"meshes":33,"triangles":2636,"centerlineTubes":0,"hubs":2,"pedals":2,"minClearanceMm":20.99999907612801,"maxBearingError":0,"phases":144}
+{"baseline":false,"bone":true,"low":false,"meshes":33,"triangles":2636,"centerlineTubes":0,"hubs":2,"pedals":2,"minClearanceMm":11.999999463558199,"maxBearingError":0,"phases":144}
+✔ actual ordinary bicycle: supported wheels and free pedal bearings (desktop) (69.086309ms)
+✔ actual bone bicycle: supported wheels and free pedal bearings (desktop) (14.718719ms)
+ℹ tests 2
+ℹ suites 0
+ℹ pass 2
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 523.127017
+{"baseline":false,"bone":false,"low":true,"meshes":33,"triangles":2588,"centerlineTubes":0,"hubs":2,"pedals":2,"minClearanceMm":20.99999907612801,"maxBearingError":0,"phases":144}
+{"baseline":false,"bone":true,"low":true,"meshes":33,"triangles":2588,"centerlineTubes":0,"hubs":2,"pedals":2,"minClearanceMm":11.999999463558199,"maxBearingError":0,"phases":144}
+✔ actual ordinary bicycle: supported wheels and free pedal bearings (low) (76.452637ms)
+✔ actual bone bicycle: supported wheels and free pedal bearings (low) (21.277424ms)
+ℹ tests 2
+ℹ suites 0
+ℹ pass 2
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 467.654035
+# convoy, a decision every 0.35s: 60/60, 47s
+# convoy, a decision every 0.8s: 60/60, 41s
+# convoy, a decision every 1.2s: 60/60, 55s
+✔ wheels: they go, stop, and stay on the road (5.011132ms)
+✔ the horse walks only toward places you have seen, and its shadow leaves if you force it (19.924475ms)
+✔ the ferry: the surface goes nowhere, steering inverts below, and the dock is there only when you look away (22.142407ms)
+✔ the loop never ends until both wrong things are hit, and it can always be broken (31.207788ms)
+✔ the helicopter reaches the mouth, and nothing else is it (2.303592ms)
+✔ the convoy can be won by a person with ordinary hands, and lost by one who walks away (140.794814ms)
+✔ the words: everybody named is in the script, nothing is left blank, and old saves are safe (0.766805ms)
+ℹ tests 7
+ℹ suites 0
+ℹ pass 7
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 423.814444
