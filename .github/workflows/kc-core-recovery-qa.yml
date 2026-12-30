@@ -1,0 +1,69 @@
+name: KC exact kernel recovery validation (never deploy)
+on:
+  pull_request:
+    branches: ['reserve/kc-aerospace-core-recovery-20261230']
+    paths:
+      - '.github/workflows/kc-core-recovery-qa.yml'
+      - 'docs/engineering/kc-core-recovery-qa/**'
+permissions:
+  contents: read
+jobs:
+  checks:
+    if: github.head_ref == 'reserve/kc-aerospace-core-recovery-qa-20261230'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: ${{ github.event.pull_request.head.sha }}
+          persist-credentials: false
+          fetch-depth: 2
+      - name: Verify candidate and isolate test harness
+        run: |
+          test "$(git rev-parse HEAD^)" = 68ebe9dddd6b1d06d43159613f95bc1cec65d25c
+          test "$(git rev-parse HEAD^{tree})" != 2158b54772cd45b63ca9c0abcface644fda43b69
+          test "$(git diff --name-only HEAD^ HEAD | sort)" = "$(printf '%s\n' .github/workflows/kc-core-recovery-qa.yml docs/engineering/kc-core-recovery-qa/harness.mjs | sort)"
+          cp docs/engineering/kc-core-recovery-qa/harness.mjs "$RUNNER_TEMP/kc-core-harness.mjs"
+          git switch --detach 68ebe9dddd6b1d06d43159613f95bc1cec65d25c
+          test "$(git rev-parse HEAD^{tree})" = 2158b54772cd45b63ca9c0abcface644fda43b69
+          cp "$RUNNER_TEMP/kc-core-harness.mjs" deploy/check-kc-core-recovery.mjs
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '24'
+      - run: npm install --no-audit --no-fund
+      - run: npm ci && npx playwright install --with-deps chromium
+        working-directory: engine/axiom
+      - name: Build exact recovery candidate
+        id: build
+        run: npm run build:casino
+      - name: Desktop and mobile map, movement, controls, assets and WEBGL recovery
+        if: steps.build.outcome == 'success'
+        run: node deploy/check-kc-core-recovery.mjs
+      - name: Full root suite
+        if: always()
+        run: npm test
+      - name: Azure native checks
+        if: always()
+        run: npm run test:azure
+      - name: Genine
+        if: always()
+        run: npm run test:genine
+      - name: Full casino release suite
+        if: always()
+        run: npm run test:release
+      - name: SaaS regression suite
+        if: always()
+        run: npm run test:saas
+      - name: Lab audio and retained-media fixture checks
+        if: always()
+        run: node --test deploy/test-lab-audio.mjs deploy/test-retain-media.mjs
+      - name: Sovereign native chess tests
+        if: always()
+        working-directory: engines/sovereign
+        run: cargo test --release --lib
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: kc-core-recovery-browser-evidence
+          path: kc-patrol-build-stability-evidence/
+          if-no-files-found: warn
