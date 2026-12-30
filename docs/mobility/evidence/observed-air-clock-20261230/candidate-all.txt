@@ -1,0 +1,26 @@
+✔ clock moves backward: current buffer rejects positions beyond original +2s tolerance (4.947154ms)
+✔ forward expiry: last known track becomes STALE; fresh empty snapshot is AVAILABLE (0.243307ms)
+✔ mixed-age original tracks retain current eligible marker and state (2.90087ms)
+✔ existing actual Three view removes future model, releases geometry and reports stale (12.064155ms)
+✔ existing actual Three view ordinary expiry, empty and subsequent valid frame remain distinct (2.415319ms)
+✔ unchanged source mismatch, not configured, disable and late fetch response fail closed (1.688585ms)
+✔ unchanged rail view already rejects a future marker during clock rollback (control) (2.760249ms)
+✔ observed coordinates preserved; schedule never substituted (1.620612ms)
+✔ invalid, outside region, or old tracks rejected (0.213762ms)
+✔ unconfigured does not issue requests (7.601202ms)
+✔ only eligible fresh civilian tracks, identifiers never forwarded (3.991755ms)
+✔ stale and empty are explicitly distinct (0.701697ms)
+✔ not configured never calls upstream; errors never synthesize a track (12.953586ms)
+✔ concurrent request shares upstream snapshot; auth remains server-side (1.496665ms)
+✔ shortest-angle interpolation, no extrapolation, stale expiry and invalid source (0.808438ms)
+✔ runway endpoints agree with published lengths and map anchor (19.654921ms)
+✔ fictional KMKC cycle lands within 18 seconds, rolls out, takes off, and climbs on the runway axis (2.722472ms)
+✔ airport controls retain separate SIM and observed modes, with an external FlightAware window (14.582239ms)
+ℹ tests 18
+ℹ suites 0
+ℹ pass 18
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 728.611964

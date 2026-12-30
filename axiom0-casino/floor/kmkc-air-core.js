@@ -21,12 +21,17 @@ export class ObservedAirBuffer{
   }
   positions(now){
     if(this.state!=='AVAILABLE')return [];
-    const out=[];
+    const out=[], hadTracks=this.tracks.size>0;
     for(const [id,{a,b}] of this.tracks){
-      if(now-b.ts_ms>STALE_MS){this.tracks.delete(id);continue;}
+      // Reapply the ingress clock-skew bound on display; a wall-clock rollback
+      // must not keep a now-future observation rendered until time catches up.
+      if(b.ts_ms>now+2000||now-b.ts_ms>STALE_MS){this.tracks.delete(id);continue;}
       const t=a.ts_ms===b.ts_ms?1:Math.max(0,Math.min(1,(now-BUFFER_MS-a.ts_ms)/(b.ts_ms-a.ts_ms)));
       out.push({...b,lat:lerp(a.lat,b.lat,t),lon:lerp(a.lon,b.lon,t),alt_msl_m:lerp(a.alt_msl_m,b.alt_msl_m,t),heading_deg:(a.heading_deg+angle(a.heading_deg,b.heading_deg)*t+360)%360});
     }
+    // Distinguish a previously displayed observation that expired from a
+    // newly received AVAILABLE snapshot with zero eligible observations.
+    if(hadTracks&&!this.tracks.size)this.state='STALE';
     return out;
   }
   reset(){this.tracks.clear();this.state='NOT_CONFIGURED';this.attribution='';}
