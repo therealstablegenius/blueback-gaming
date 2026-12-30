@@ -1,0 +1,22 @@
+<!doctype html><html lang="en"><meta charset=utf-8><meta name=viewport content="width=device-width, initial-scale=1"><style>html,body{margin:0;background:#161921;overflow:hidden}canvas{display:block}</style><canvas id="view"></canvas>
+<script type=module>
+import * as THREE from './three.module.js';
+import {QueenRig} from './queen-rig.js';
+import {QueenGear} from './queen-gear.js';
+let seed=841; Math.random=()=>((seed=(seed*16807)%2147483647)-1)/2147483646;
+const low = new URLSearchParams(location.search).get('low')==='1';
+const scene=new THREE.Scene();scene.background=new THREE.Color(0x161921);
+const renderer=new THREE.WebGLRenderer({canvas:document.querySelector('#view'),antialias:true});
+renderer.setSize(innerWidth,innerHeight);renderer.setPixelRatio(1);
+renderer.toneMapping=THREE.ACESFilmicToneMapping;renderer.toneMappingExposure=1.3;
+scene.add(new THREE.HemisphereLight(0xeef2ff,0x535264,2.4));
+const key=new THREE.DirectionalLight(0xffdfb9,2.8);key.position.set(4,7,5);scene.add(key);
+const back=new THREE.DirectionalLight(0xc0d8ff,2.1);back.position.set(-5,4,-4);scene.add(back);
+const rig=new QueenRig({low}),gear=new QueenGear(rig,{low});scene.add(rig.root);
+for(let i=0;i<180;i++){rig.update(1/60,{speed:5,state:'glide',aim:false,wind:0.5});gear.update(1/60,{glide:true,speed:5,aim:false,bow:false});}
+const cam=new THREE.PerspectiveCamera(low?42:42,innerWidth/innerHeight,.05,100);
+cam.position.set(low?2.4:3.1,low?2.4:2.7,low?9.7:7.7);cam.lookAt(0,2.5,0);cam.updateProjectionMatrix();
+renderer.render(scene,cam);
+const q=gear.wing.pivot;
+window.result={revision:THREE.REVISION,low,camera:cam.position.toArray(),projection:cam.projectionMatrix.toArray(),view:cam.matrixWorldInverse.toArray(),wingOpen:gear.open,visible:q.visible,calls:renderer.info.render.calls,triangles:renderer.info.render.triangles,lines:renderer.info.render.lines,width:innerWidth,height:innerHeight};
+</script>
