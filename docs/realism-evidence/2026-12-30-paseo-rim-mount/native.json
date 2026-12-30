@@ -1,0 +1,12 @@
+{
+  "units": "authored model metres",
+  "baselineDirectGap": 0.16999999999999993,
+  "candidateBoardOverlap": 0.010000000000000009,
+  "candidateRimRearOverlap": 0.030000000000000027,
+  "innerApertureClearance": 0.010000000000000009,
+  "candidateContactSamples": 25,
+  "rulesCompared": 696,
+  "originalRimAndBoardRetained": true,
+  "additionalMeshes": 1,
+  "additionalBoxTriangles": 12
+}
