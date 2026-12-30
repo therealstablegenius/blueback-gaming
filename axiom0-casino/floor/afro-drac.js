@@ -28,15 +28,16 @@ export function createAfroDrac(scene) {
   });
   dracGroup.add(afroGroup);
 
+  const faceParts = [];
   const eyeMat = new THREE.MeshBasicMaterial({ color: 0xff1144 });
   [-0.085, 0.085].forEach((ex) => {
     const eye = new THREE.Mesh(new THREE.SphereGeometry(0.032, 6, 6), eyeMat);
-    eye.position.set(ex, 1.74, 0.24); dracGroup.add(eye);
+    eye.position.set(ex, 1.74, 0.24); dracGroup.add(eye); faceParts.push(eye);
   });
   const fangMat = new THREE.MeshBasicMaterial({ color: 0xffffff });
   [-0.045, 0.045].forEach((fx) => {
     const fang = new THREE.Mesh(new THREE.ConeGeometry(0.016, 0.055, 5), fangMat);
-    fang.rotation.x = Math.PI; fang.position.set(fx, 1.62, 0.24); dracGroup.add(fang);
+    fang.rotation.x = Math.PI; fang.position.set(fx, 1.62, 0.24); dracGroup.add(fang); faceParts.push(fang);
   });
 
   const capePivot = new THREE.Group();
@@ -73,7 +74,9 @@ export function createAfroDrac(scene) {
   scene.add(dracGroup);
 
   const state = { isMistDashing: false, mistTimer: 0, isHypnotizing: false, hypnoTimer: 0, isGliding: false, bloodEnergy: 100, time: 0 };
-  const bodyParts = [torso, head, afroGroup, capePivot];
+  // Every solid part vanishes together; the ability ring, mist and orbiting bats are independent effects.
+  // Keep direct child order intact (Prison Breakout adjusts the first torso mesh).
+  const bodyParts = [torso, medallion, head, afroGroup, capePivot, ...faceParts];
   const setBody = (v) => bodyParts.forEach((m) => { m.visible = v; });
 
   function triggerMistDash() {

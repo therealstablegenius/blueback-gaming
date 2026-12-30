@@ -1,0 +1,33 @@
+{"solidMeshes":15,"solidTriangles":2372,"leakedMeshes":5,"leakedTriangles":148,"mistMeshes":10,"bats":5}
+✖ solid body is one visual state; no detached eyes, fangs or medallion during mist (23.564907ms)
+✔ dash duration, repeat guard, energy accounting and complete restoration unchanged (22.380807ms)
+✔ independent hypnosis and cape controls retain their behavior (8.485412ms)
+ℹ tests 3
+ℹ suites 0
+ℹ pass 2
+ℹ fail 1
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 605.648731
+
+✖ failing tests:
+
+test at tests/prison-breakout-mist/mist.test.mjs:32:1
+✖ solid body is one visual state; no detached eyes, fangs or medallion during mist (23.564907ms)
+  AssertionError [ERR_ASSERTION]: Expected values to be strictly equal:
+  
+  5 !== 0
+  
+      at TestContext.<anonymous> (tests/prison-breakout-mist/mist.test.mjs:40:10)
+      at Test.runInAsyncScope (node:internal/test_runner/test:882:14)
+      at Test.run (node:internal/test_runner/test:1432:25)
+      at Test.start (node:internal/test_runner/test:1292:17)
+      at startSubtestAfterBootstrap (node:internal/test_runner/harness:358:17) {
+    generatedMessage: true,
+    code: 'ERR_ASSERTION',
+    actual: 5,
+    expected: 0,
+    operator: 'strictEqual',
+    diff: 'simple'
+  }
