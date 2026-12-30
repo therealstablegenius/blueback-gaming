@@ -1,0 +1,105 @@
+✔ 50 complete introductory mission records and unique stable IDs (26.67127ms)
+✔ every mission has finite 3D geometry, multiple labeled structures and usable dimensions (117.423564ms)
+✔ hypothalamus is schematically superior to pituitary and both superior to thyroid (0.431248ms)
+✔ Physical workflow aircraft (2.443665ms)
+✔ Physical workflow yard (0.311087ms)
+✔ Physical workflow cdl (0.165289ms)
+✔ Physical workflow atc (0.93038ms)
+✔ Physical workflow dump (0.267713ms)
+✔ Physical workflow law (0.132289ms)
+✔ Physical workflow swim (0.136666ms)
+✔ Physical workflow broker (0.156385ms)
+✔ Physical workflow barber (0.293741ms)
+✔ Physical workflow blockchain (0.495725ms)
+✔ Physical workflow aircraft-engine (0.190937ms)
+✔ Physical workflow helicopter (0.074602ms)
+✔ Physical workflow airplane-preflight (0.047722ms)
+✔ Physical workflow tugboat (0.083936ms)
+✔ Physical workflow maritime-duo (0.052889ms)
+✔ Physical workflow forklift (0.101613ms)
+✔ Physical workflow wind-turbine (0.088664ms)
+✔ Physical workflow blacksmith (0.101683ms)
+✔ Physical workflow construction (0.052049ms)
+✔ Physical workflow zoo (0.1793ms)
+✔ Physical workflow corrections (0.066981ms)
+✔ Physical workflow metacognition (0.049354ms)
+✔ Physical workflow metacognition_ops (0.201944ms)
+✔ Physical workflow anatomy (0.376376ms)
+✔ Physical workflow ekg (0.056725ms)
+✔ Physical workflow surgery (0.049444ms)
+✔ Physical workflow osats (0.043095ms)
+✔ Physical workflow city (0.052149ms)
+✔ Physical workflow diesel (0.044957ms)
+✔ Physical workflow riverboat (0.042003ms)
+✔ Physical workflow skyrun (0.043235ms)
+✔ Physical workflow courtroom (0.127993ms)
+✔ single real articulated movement and braking (26.095804ms)
+✔ doubles real articulated movement and braking (25.031007ms)
+✔ triples real articulated movement and braking (17.695591ms)
+✔ helicopter lifts, turns, translates and lands (23.824244ms)
+✔ fixed wing responds to pitch and bank (8.388645ms)
+✔ blocked obstacle contact and incorrect physical placements do not award credit (3.036176ms)
+{"stationarySamples":308,"hover":0,"maxAbsGap":2.719461766886866e-9,"maxHookGap":5.960463234089275e-10,"tools":3,"pallets":3}
+✔ both installed and both parking supports seat stationary cartridges across both repair paths (3.249407ms)
+✔ parked cartridge mesh stays outside original bay pads and guide rails (0.320221ms)
+✔ engaged hook touches actual cartridge top and original three pallets/three cartridges remain (0.153952ms)
+✔ only owning same-station primary release activates, exactly once (4.876935ms)
+✔ right button, non-primary and invalid coordinates never own (5.1736ms)
+✔ wrong station or disabled existing station rejects and clears (0.354232ms)
+✔ other pointer cannot acquire, move, release or cancel the owner (0.285229ms)
+✔ movement slop cancels irrevocably; small motor variation allowed (0.275685ms)
+✔ all cancellation paths clear; late release, wrong button fail closed (1.661809ms)
+✔ dispatch intent binds selected pallet, no state mutation on aborted gesture (17.944801ms)
+✔ source integrates actual mesh identity and lifecycle, no core change (1.240145ms)
+✔ dependency is locked until both deliveries (24.565893ms)
+✔ mutual exclusion on carriage and bay (0.482125ms)
+✔ fault halts B, reserve is conserved and repair resumes remaining work (8.831101ms)
+✔ deterministic complete operation 545 ticks, replay exact (125.757982ms)
+✔ alternate bay assignments conserve inventory (17.038373ms)
+✔ no-fault scenario uses no spare (28.124975ms)
+✔ pause freezes state and prevents progress (0.786974ms)
+✔ pallet lift path keeps authored clearance and docks (0.928096ms)
+✔ bounded trace and export only after finish (12.3135ms)
+✔ paused selected pallet cannot dispatch or modify trace; resume works (14.931305ms)
+✔ paused failed bay cannot reserve cartridge; resume repairs (20.31098ms)
+✔ explicit hook and load path is continuous at all six phase boundaries (0.681715ms)
+✔ pallet remains parked during approach then stays coupled to hook (8.492942ms)
+✔ successive dispatch starts at prior resting hook without teleport (1.161387ms)
+✔ two cartridge trips share a coherent midpoint and attached contact (3.786845ms)
+✔ all 545 fault-run ticks keep finite bounded gantry and positive cable (115.480791ms)
+✔ reset returns empty carriage and reserve to original stations (0.235694ms)
+✔ legacy links preserve the simulator and query string (5.987495ms)
+✔ canonical root and simulator asset map only to isolated assets (4.034577ms)
+✔ restricted tracks and source modules unavailable; no write API (2.006447ms)
+✔ only the school HTML gets the simulator navigation script; existing school scripts unchanged (2.318456ms)
+✖ configuration overlays only intended school routes, not game or APIs (0.693984ms)
+✔ hands-on simulations become primary paths; Q&A routes redirect to action-based simulations (1.391532ms)
+✔ Doctor Academy HTML opts out of edge transforms without affecting other rooms (0.492822ms)
+ℹ tests 76
+ℹ suites 0
+ℹ pass 75
+ℹ fail 1
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 1447.809009
+
+✖ failing tests:
+
+test at school-simulators/worker.test.mjs:34:1
+✖ configuration overlays only intended school routes, not game or APIs (0.693984ms)
+  Error: ENOENT: no such file or directory, open '<checkout>/candidate/wrangler.school-simulators.jsonc'
+      at Object.openSync (node:fs:625:18)
+      at readFileSync (node:fs:491:35)
+      at TestContext.<anonymous> (file://<checkout>/candidate/school-simulators/worker.test.mjs:35:26)
+      at Test.runInAsyncScope (node:internal/test_runner/test:882:14)
+      at Test.run (node:internal/test_runner/test:1432:25)
+      at Test.processPendingSubtests (node:internal/test_runner/test:1004:18)
+      at Test.postRun (node:internal/test_runner/test:1572:19)
+      at Test.run (node:internal/test_runner/test:1497:12)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:1004:7) {
+    errno: -2,
+    code: 'ENOENT',
+    syscall: 'open',
+    path: '<checkout>/candidate/wrangler.school-simulators.jsonc'
+  }
