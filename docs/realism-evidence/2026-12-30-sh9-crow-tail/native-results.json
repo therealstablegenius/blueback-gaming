@@ -1,0 +1,265 @@
+{
+  "rigs": [
+    {
+      "kind": "Crow",
+      "before": {
+        "draws": 5,
+        "triangles": 1544,
+        "featherCount": 0,
+        "contacts": [],
+        "bodyMinZ": -0.495111,
+        "bodyMaxX": 0.222333
+      },
+      "after": {
+        "draws": 5,
+        "triangles": 1724,
+        "featherCount": 5,
+        "contacts": [
+          {
+            "samples": 49,
+            "maxDepth": 0.038851
+          },
+          {
+            "samples": 91,
+            "maxDepth": 0.043627
+          },
+          {
+            "samples": 100,
+            "maxDepth": 0.044314
+          },
+          {
+            "samples": 91,
+            "maxDepth": 0.043627
+          },
+          {
+            "samples": 49,
+            "maxDepth": 0.038851
+          }
+        ],
+        "bodyMinZ": -0.971105,
+        "bodyMaxX": 0.228769
+      },
+      "identicalPoseSamples": 72,
+      "retainedOriginalTriangles": 1544
+    },
+    {
+      "kind": "Walker",
+      "before": {
+        "draws": 8,
+        "triangles": 1884,
+        "featherCount": 0,
+        "contacts": [],
+        "bodyMinZ": -0.5,
+        "bodyMaxX": 0.5
+      },
+      "after": {
+        "draws": 8,
+        "triangles": 1884,
+        "featherCount": 0,
+        "contacts": [],
+        "bodyMinZ": -0.5,
+        "bodyMaxX": 0.5
+      },
+      "identicalPoseSamples": 72,
+      "retainedOriginalTriangles": 1884
+    },
+    {
+      "kind": "Goat",
+      "before": {
+        "draws": 7,
+        "triangles": 1752,
+        "featherCount": 0,
+        "contacts": [],
+        "bodyMinZ": -0.962197,
+        "bodyMaxX": 0.426917
+      },
+      "after": {
+        "draws": 7,
+        "triangles": 1752,
+        "featherCount": 0,
+        "contacts": [],
+        "bodyMinZ": -0.962197,
+        "bodyMaxX": 0.426917
+      },
+      "identicalPoseSamples": 72,
+      "retainedOriginalTriangles": 1752
+    },
+    {
+      "kind": "Tiger",
+      "before": {
+        "draws": 7,
+        "triangles": 1744,
+        "featherCount": 0,
+        "contacts": [],
+        "bodyMinZ": -1.91901,
+        "bodyMaxX": 0.511301
+      },
+      "after": {
+        "draws": 7,
+        "triangles": 1744,
+        "featherCount": 0,
+        "contacts": [],
+        "bodyMinZ": -1.91901,
+        "bodyMaxX": 0.511301
+      },
+      "identicalPoseSamples": 72,
+      "retainedOriginalTriangles": 1744
+    }
+  ],
+  "identicalStateUpdates": 5760,
+  "renderCallbacks": 192,
+  "acts": [
+    {
+      "act": 1,
+      "status": {
+        "progress": 1,
+        "metric": "5 / 5",
+        "message": "Cave 1 clear · All infected down",
+        "result": "won",
+        "serial": 17,
+        "event": "radio",
+        "hit": 0,
+        "flash": 0,
+        "detail": "4 HP / Arrow ready",
+        "hp": 4,
+        "lane": 1,
+        "arrowCool": 0,
+        "bladeCool": 0,
+        "targetId": null
+      }
+    },
+    {
+      "act": 2,
+      "status": {
+        "progress": 0.8333333333333334,
+        "metric": "5 / 6",
+        "message": "CENTER · Walker · 6 m",
+        "result": "",
+        "serial": 23,
+        "event": "arrow",
+        "hit": 0,
+        "flash": 0,
+        "detail": "4 HP / Arrow 0.4s",
+        "hp": 4,
+        "lane": 1,
+        "arrowCool": 0.33333333333333276,
+        "bladeCool": 0,
+        "targetId": null
+      }
+    },
+    {
+      "act": 3,
+      "status": {
+        "progress": 1,
+        "metric": "7 / 7",
+        "message": "Passage clear",
+        "result": "",
+        "serial": 24,
+        "event": "radio",
+        "hit": 0,
+        "flash": 0.14133333333333342,
+        "detail": "4 HP / Arrow 0.4s",
+        "hp": 4,
+        "lane": 2,
+        "arrowCool": 0.33333333333333276,
+        "bladeCool": 0,
+        "targetId": null
+      }
+    },
+    {
+      "act": 4,
+      "status": {
+        "progress": 0.875,
+        "metric": "7 / 8",
+        "message": "LEFT · Crow · 7 m",
+        "result": "",
+        "serial": 24,
+        "event": "arrow",
+        "hit": 0,
+        "flash": 0,
+        "detail": "4 HP / Arrow 0.4s",
+        "hp": 4,
+        "lane": 1,
+        "arrowCool": 0.33333333333333276,
+        "bladeCool": 0,
+        "targetId": null
+      }
+    },
+    {
+      "act": 5,
+      "status": {
+        "progress": 0.8888888888888888,
+        "metric": "8 / 9",
+        "message": "Next wave",
+        "result": "",
+        "serial": 25,
+        "event": "radio",
+        "hit": 0,
+        "flash": 0,
+        "detail": "4 HP / Arrow 0.4s",
+        "hp": 4,
+        "lane": 1,
+        "arrowCool": 0.33333333333333276,
+        "bladeCool": 0,
+        "targetId": null
+      }
+    },
+    {
+      "act": 6,
+      "status": {
+        "progress": 0.8,
+        "metric": "8 / 10",
+        "message": "Arrow · Crow",
+        "result": "",
+        "serial": 25,
+        "event": "radio",
+        "hit": 0,
+        "flash": 0.33533333333333337,
+        "detail": "4 HP / Arrow 0.4s",
+        "hp": 4,
+        "lane": 1,
+        "arrowCool": 0.33333333333333276,
+        "bladeCool": 0,
+        "targetId": null
+      }
+    },
+    {
+      "act": 7,
+      "status": {
+        "progress": 0.8181818181818182,
+        "metric": "9 / 11",
+        "message": "Arrow · Goat",
+        "result": "",
+        "serial": 25,
+        "event": "radio",
+        "hit": 0,
+        "flash": 0.33533333333333337,
+        "detail": "4 HP / Arrow 0.4s",
+        "hp": 4,
+        "lane": 1,
+        "arrowCool": 0.33333333333333276,
+        "bladeCool": 0,
+        "targetId": null
+      }
+    },
+    {
+      "act": 8,
+      "status": {
+        "progress": 0.75,
+        "metric": "9 / 12",
+        "message": "Arrow · Crow",
+        "result": "",
+        "serial": 27,
+        "event": "radio",
+        "hit": 0,
+        "flash": 0.33533333333333337,
+        "detail": "3 HP / Arrow 0.4s",
+        "hp": 3,
+        "lane": 1,
+        "arrowCool": 0.33333333333333276,
+        "bladeCool": 0,
+        "targetId": null
+      }
+    }
+  ]
+}
