@@ -91,7 +91,8 @@ jobs:
               cp "$src/$f" "$dest/"
             done
             cp "$RUNNER_TEMP/court-deps/node_modules/three/build/three.module.js" "$dest/"
-            printf '\nwindow.__chairTest={camera,renderer,scene,high,ready:()=>!!people,setView(){tPos.set(4.35,1.45,-11.15);tLook.set(2.9,.77,-9.3);smoothPos.copy(tPos);look.copy(tLook);camera.position.copy(tPos);camera.lookAt(look);}};\n' >> "$dest/courtroom.js"
+            sed -i '/^flush();$/a const __chairFixtures=scene.children.filter(m=>m.isMesh);' "$dest/courtroom.js"
+            printf '\nwindow.__chairTest={camera,renderer,scene,high,fixtures:__chairFixtures,ready:()=>!!people,setView(){tPos.set(4.35,1.45,-11.15);tLook.set(2.9,.77,-9.3);smoothPos.copy(tPos);look.copy(tLook);camera.position.copy(tPos);camera.lookAt(look);}};\n' >> "$dest/courtroom.js"
           done
           for f in surface/before/*; do
             if [ "${f##*/}" != courtroom.js ]; then cmp "$f" "surface/after/${f##*/}"; fi

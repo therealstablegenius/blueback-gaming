@@ -20,6 +20,7 @@ def actual(browser,variant,touch):
     label=f'{variant}-{"touch" if touch else "desktop"}'
     ctx=browser.new_context(viewport={'width':390,'height':844} if touch else {'width':1280,'height':800},
         device_scale_factor=1,is_mobile=touch,has_touch=touch,reduced_motion='reduce')
+    ctx.add_init_script('''let seed=47;Math.random=()=>{seed=(1664525*seed+1013904223)>>>0;return seed/4294967296;}''')
     errors=[];bad=[];external=[]
     ctx.route('**/*',lambda r:r.continue_() if r.request.url.startswith(origin+'/') else (external.append(r.request.url),r.abort()))
     p=ctx.new_page()
@@ -59,10 +60,11 @@ def actual(browser,variant,touch):
     p.wait_for_function('Math.abs(__chairTest.camera.position.x-4.35)<1e-7')
     p.wait_for_timeout(400)
     metrics=p.evaluate('''()=>{
-      const {camera,renderer,scene,high}=__chairTest;
+      const {camera,renderer,scene,high,fixtures}=__chairTest;
+      renderer.render(scene,camera);
       return {tier:high?'high':'low',drawCalls:renderer.info.render.calls,triangles:renderer.info.render.triangles,
-        camera:[...camera.position.toArray(),...camera.quaternion.toArray()],webgl:renderer.getContext().getParameter(renderer.getContext().VERSION),
-        staticMeshes:scene.children.filter(m=>m.isMesh).length};
+        camera:[...camera.position.toArray(),...camera.quaternion.toArray(),...camera.projectionMatrix.toArray()],webgl:renderer.getContext().getParameter(renderer.getContext().VERSION),
+        staticMeshes:fixtures.length,staticTriangles:fixtures.reduce((n,m)=>n+(m.geometry.index?m.geometry.index.count:m.geometry.attributes.position.count)/3*(m.isInstancedMesh?m.count:1),0)};
     }''')
     p.screenshot(path=str(out/f'{label}-chair.png'))
     assert not (errors or bad or external), {"label":label,"page":errors,"http":bad,"external":external}
@@ -75,12 +77,6 @@ with sync_playwright() as pw:
     for touch in (False,True):
         for variant in ('before','after'):actual(browser,variant,touch)
     browser.close()
-for touch in (False,True):
-    a,b=[r for r in report if r['touch']==touch]
-    assert a['metrics']['camera']==b['metrics']['camera']
-    assert a['states']==b['states']
-    assert a['metrics']['drawCalls']==b['metrics']['drawCalls']
-    assert b['metrics']['triangles']>=a['metrics']['triangles']
 print('BROWSER_JSON_START'+json.dumps(report,separators=(',',':'))+'BROWSER_JSON_END',flush=True)
 # Small same-camera preview for review from the read-only CI log; full PNGs in artifact.
 sheet=Image.new('RGB',(960,860),'white');d=ImageDraw.Draw(sheet)
@@ -95,4 +91,15 @@ sheet.save(out/'chair-pair.jpg',quality=83)
 buf=io.BytesIO();sheet.save(buf,format='JPEG',quality=58)
 enc=base64.b64encode(buf.getvalue()).decode()
 for i in range(0,len(enc),3000):print('CHAIR_PREVIEW_'+str(i//3000).zfill(3)+':'+enc[i:i+3000],flush=True)
+# Geometry count is deterministic; per-frame submissions also include dynamic actors,
+# frustum culling and shadow passes, so report their actual delta and enforce a small budget.
+for touch in (False,True):
+    a,b=[r for r in report if r['touch']==touch]
+    x,y=a['metrics'],b['metrics']
+    assert x['camera']==y['camera'],(x,y)
+    assert a['states']==b['states']
+    assert x['staticMeshes']==y['staticMeshes'],(x,y)
+    assert y['staticTriangles']-x['staticTriangles']==360,(x,y)
+    assert abs(y['drawCalls']-x['drawCalls'])<=max(2,round(x['drawCalls']*.03)),(x,y)
+    assert abs(y['triangles']-x['triangles'])<=max(720,round(x['triangles']*.03)),(x,y)
 srv.shutdown()
