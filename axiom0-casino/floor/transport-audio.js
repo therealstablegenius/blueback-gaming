@@ -37,7 +37,10 @@ export class TransportAudio {
   for(const [kind,layer] of [['aircraft',air],['streetcar',rail]]){
    if(!layer.group.visible)continue;
    for(const [id,m] of layer.models){const q=m.object.position,d=Math.hypot(q.x-p.x,q.y-p.y,q.z-p.z);
-    if(d<(kind==='streetcar'?150:900))candidates.push({id:kind+':'+id,kind,q,d,speed:m.speed??0});}
+   // Reject malformed speed before constructing a voice or calling finite-only Web Audio params.
+   // Null/absent speed retains the existing idle sound; valid speeds retain the existing clamp.
+   const speed=m.speed??0;
+   if(Number.isFinite(speed)&&d<(kind==='streetcar'?150:900))candidates.push({id:kind+':'+id,kind,q,d,speed});}
   }
   candidates.sort((a,b)=>a.d-b.d);const seen=new Set();
   for(const a of candidates.slice(0,8)){seen.add(a.id);const v=this.voices.get(a.id)||this.create(a.id,a.kind),p=v.pan;
