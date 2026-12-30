@@ -1,0 +1,26 @@
+✔ rail clock rollback removes actual mesh and discarded observation cannot resurrect (7.169416ms)
+✔ age 30 seconds is inclusive; previously nonempty expiry is stale, not fresh empty (1.748114ms)
+✔ mixed samples retain only current source and original valid position (1.597878ms)
+✔ fictional schedule mode separately labeled, does not revive rejected sample (7.215495ms)
+✔ unconfigured and unavailable remain distinct; no request by disabled view (0.850982ms)
+✔ late response after toggle cannot restore a marker, no extra fetch (1.1478ms)
+✔ fresh observation with temporarily unavailable terrain is not prematurely discarded (0.781878ms)
+✔ observed coordinates preserved; schedule never substituted (4.253361ms)
+✔ invalid, outside region, or old tracks rejected (0.335125ms)
+✔ unconfigured does not issue requests (6.886489ms)
+✔ only eligible fresh civilian tracks, identifiers never forwarded (27.087876ms)
+✔ stale and empty are explicitly distinct (0.301925ms)
+✔ not configured never calls upstream; errors never synthesize a track (36.201125ms)
+✔ concurrent request shares upstream snapshot; auth remains server-side (14.515678ms)
+✔ shortest-angle interpolation, no extrapolation, stale expiry and invalid source (8.311256ms)
+✔ runway endpoints agree with published lengths and map anchor (86.446727ms)
+✔ fictional KMKC cycle lands within 18 seconds, rolls out, takes off, and climbs on the runway axis (1.066988ms)
+✔ airport controls retain separate SIM and observed modes, with an external FlightAware window (71.123609ms)
+ℹ tests 18
+ℹ suites 0
+ℹ pass 18
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 1446.76507

@@ -1,0 +1,34 @@
+✔ rail clock rollback removes actual mesh and discarded observation cannot resurrect (7.008621ms)
+✔ age 30 seconds is inclusive; previously nonempty expiry is stale, not fresh empty (1.124906ms)
+✔ mixed samples retain only current source and original valid position (1.3543ms)
+✔ fictional schedule mode separately labeled, does not revive rejected sample (4.228092ms)
+✔ unconfigured and unavailable remain distinct; no request by disabled view (0.605372ms)
+✔ late response after toggle cannot restore a marker, no extra fetch (0.891514ms)
+✔ fresh observation with temporarily unavailable terrain is not prematurely discarded (0.655168ms)
+✔ observed coordinates preserved; schedule never substituted (2.176099ms)
+✔ invalid, outside region, or old tracks rejected (0.353163ms)
+✔ unconfigured does not issue requests (5.585007ms)
+✔ snapshot timestamp and track age boundary are preserved on cached reads, without extra polls (5.138985ms)
+✔ cached mixed ages keep only fresh observations, then expire the last one (4.550057ms)
+✔ a genuinely empty fresh snapshot remains AVAILABLE, but its original snapshot time expires (1.573592ms)
+✔ a slow upstream response is checked against the delivery clock (0.925826ms)
+✔ concurrent waiting callers share one upstream acquisition but verify their own delivery age (1.41987ms)
+✔ credentials are isolated in cache selection and never included in response (3.060227ms)
+✔ simulation remains separately sourced and cannot fill LIVE after expiry (14.516897ms)
+✔ network outage and missing configuration stay fail-closed (3.007993ms)
+✔ only eligible fresh civilian tracks, identifiers never forwarded (7.300753ms)
+✔ stale and empty are explicitly distinct (2.978163ms)
+✔ not configured never calls upstream; errors never synthesize a track (22.124837ms)
+✔ concurrent request shares upstream snapshot; auth remains server-side (2.032493ms)
+✔ shortest-angle interpolation, no extrapolation, stale expiry and invalid source (0.767046ms)
+✔ runway endpoints agree with published lengths and map anchor (39.514204ms)
+✔ fictional KMKC cycle lands within 18 seconds, rolls out, takes off, and climbs on the runway axis (1.523526ms)
+✔ airport controls retain separate SIM and observed modes, with an external FlightAware window (3.152336ms)
+ℹ tests 26
+ℹ suites 0
+ℹ pass 26
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 1040.153527

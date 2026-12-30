@@ -1,0 +1,466 @@
+[
+  {
+    "profile": "desktop",
+    "build": "parent",
+    "browser": "158.0.8127.0",
+    "viewport": {
+      "width": 1280,
+      "height": 800
+    },
+    "dpr": 1,
+    "errors": [],
+    "nonLoopbackRequests": [],
+    "fresh": {
+      "count": 1,
+      "children": 1,
+      "state": "AVAILABLE",
+      "status": "Observed rail GPS \u00b7 1 shown \u00b7 Fictional QA only",
+      "buffer": 1,
+      "drawCalls": 7,
+      "requests": 1
+    },
+    "rollback": {
+      "count": 0,
+      "children": 0,
+      "state": "AVAILABLE",
+      "status": "Observed rail GPS \u00b7 0 shown \u00b7 Fictional QA only",
+      "buffer": 1,
+      "drawCalls": 0,
+      "requests": 1
+    },
+    "catchup": {
+      "count": 1,
+      "children": 1,
+      "state": "AVAILABLE",
+      "status": "Observed rail GPS \u00b7 1 shown \u00b7 Fictional QA only",
+      "buffer": 1,
+      "drawCalls": 7,
+      "requests": 1
+    },
+    "refreshed": {
+      "count": 1,
+      "children": 1,
+      "state": "AVAILABLE",
+      "status": "Observed rail GPS \u00b7 1 shown \u00b7 Fictional QA only",
+      "buffer": 1,
+      "drawCalls": 7,
+      "requests": 2
+    },
+    "expired": {
+      "count": 0,
+      "children": 0,
+      "state": "AVAILABLE",
+      "status": "Observed rail GPS \u00b7 0 shown \u00b7 Fictional QA only",
+      "buffer": 1,
+      "drawCalls": 0,
+      "requests": 2
+    },
+    "expiredRollback": {
+      "count": 1,
+      "children": 1,
+      "state": "AVAILABLE",
+      "status": "Observed rail GPS \u00b7 1 shown \u00b7 Fictional QA only",
+      "buffer": 1,
+      "drawCalls": 7,
+      "requests": 2
+    },
+    "empty": {
+      "count": 0,
+      "children": 0,
+      "state": "AVAILABLE",
+      "status": "Observed rail GPS \u00b7 0 shown \u00b7 Fictional QA only",
+      "buffer": 0,
+      "drawCalls": 0,
+      "requests": 3
+    },
+    "sim": {
+      "count": 1,
+      "children": 1,
+      "state": "AVAILABLE",
+      "status": "Schedule estimates \u00b7 1 shown \u00b7 Fictional QA only",
+      "buffer": 1,
+      "drawCalls": 7,
+      "requests": 4
+    },
+    "simRollback": {
+      "count": 0,
+      "children": 0,
+      "state": "AVAILABLE",
+      "status": "Schedule estimates \u00b7 0 shown \u00b7 Fictional QA only",
+      "buffer": 1,
+      "drawCalls": 0,
+      "requests": 4
+    },
+    "simCatchup": {
+      "count": 1,
+      "children": 1,
+      "state": "AVAILABLE",
+      "status": "Schedule estimates \u00b7 1 shown \u00b7 Fictional QA only",
+      "buffer": 1,
+      "drawCalls": 7,
+      "requests": 4
+    },
+    "disabled": {
+      "count": 0,
+      "children": 0,
+      "state": "NOT_CONFIGURED",
+      "status": "Rail off",
+      "buffer": 0,
+      "drawCalls": 0,
+      "requests": 4
+    },
+    "info": {
+      "renderer": "ANGLE (Google, Vulkan 1.3.0 (SwiftShader Device (Subzero) (0x0000C0DE)), SwiftShader driver)",
+      "webgl": "WebGL 2.0 (OpenGL ES 3.0 Chromium)",
+      "reduced": false
+    }
+  },
+  {
+    "profile": "desktop",
+    "build": "candidate",
+    "browser": "158.0.8127.0",
+    "viewport": {
+      "width": 1280,
+      "height": 800
+    },
+    "dpr": 1,
+    "errors": [],
+    "nonLoopbackRequests": [],
+    "fresh": {
+      "count": 1,
+      "children": 1,
+      "state": "AVAILABLE",
+      "status": "Observed rail GPS \u00b7 1 shown \u00b7 Fictional QA only",
+      "buffer": 1,
+      "drawCalls": 7,
+      "requests": 1
+    },
+    "rollback": {
+      "count": 0,
+      "children": 0,
+      "state": "STALE",
+      "status": "Rail feed stale \u00b7 Fictional QA only",
+      "buffer": 0,
+      "drawCalls": 0,
+      "requests": 1
+    },
+    "catchup": {
+      "count": 0,
+      "children": 0,
+      "state": "STALE",
+      "status": "Rail feed stale \u00b7 Fictional QA only",
+      "buffer": 0,
+      "drawCalls": 0,
+      "requests": 1
+    },
+    "refreshed": {
+      "count": 1,
+      "children": 1,
+      "state": "AVAILABLE",
+      "status": "Observed rail GPS \u00b7 1 shown \u00b7 Fictional QA only",
+      "buffer": 1,
+      "drawCalls": 7,
+      "requests": 2
+    },
+    "expired": {
+      "count": 0,
+      "children": 0,
+      "state": "STALE",
+      "status": "Rail feed stale \u00b7 Fictional QA only",
+      "buffer": 0,
+      "drawCalls": 0,
+      "requests": 2
+    },
+    "expiredRollback": {
+      "count": 0,
+      "children": 0,
+      "state": "STALE",
+      "status": "Rail feed stale \u00b7 Fictional QA only",
+      "buffer": 0,
+      "drawCalls": 0,
+      "requests": 2
+    },
+    "empty": {
+      "count": 0,
+      "children": 0,
+      "state": "AVAILABLE",
+      "status": "Observed rail GPS \u00b7 0 shown \u00b7 Fictional QA only",
+      "buffer": 0,
+      "drawCalls": 0,
+      "requests": 3
+    },
+    "sim": {
+      "count": 1,
+      "children": 1,
+      "state": "AVAILABLE",
+      "status": "Schedule estimates \u00b7 1 shown \u00b7 Fictional QA only",
+      "buffer": 1,
+      "drawCalls": 7,
+      "requests": 4
+    },
+    "simRollback": {
+      "count": 0,
+      "children": 0,
+      "state": "STALE",
+      "status": "Rail feed stale \u00b7 Fictional QA only",
+      "buffer": 0,
+      "drawCalls": 0,
+      "requests": 4
+    },
+    "simCatchup": {
+      "count": 0,
+      "children": 0,
+      "state": "STALE",
+      "status": "Rail feed stale \u00b7 Fictional QA only",
+      "buffer": 0,
+      "drawCalls": 0,
+      "requests": 4
+    },
+    "disabled": {
+      "count": 0,
+      "children": 0,
+      "state": "NOT_CONFIGURED",
+      "status": "Rail off",
+      "buffer": 0,
+      "drawCalls": 0,
+      "requests": 4
+    },
+    "info": {
+      "renderer": "ANGLE (Google, Vulkan 1.3.0 (SwiftShader Device (Subzero) (0x0000C0DE)), SwiftShader driver)",
+      "webgl": "WebGL 2.0 (OpenGL ES 3.0 Chromium)",
+      "reduced": false
+    }
+  },
+  {
+    "profile": "touch-reduced",
+    "build": "parent",
+    "browser": "158.0.8127.0",
+    "viewport": {
+      "width": 390,
+      "height": 844
+    },
+    "dpr": 1,
+    "errors": [],
+    "nonLoopbackRequests": [],
+    "fresh": {
+      "count": 1,
+      "children": 1,
+      "state": "AVAILABLE",
+      "status": "Observed rail GPS \u00b7 1 shown \u00b7 Fictional QA only",
+      "buffer": 1,
+      "drawCalls": 7,
+      "requests": 1
+    },
+    "rollback": {
+      "count": 0,
+      "children": 0,
+      "state": "AVAILABLE",
+      "status": "Observed rail GPS \u00b7 0 shown \u00b7 Fictional QA only",
+      "buffer": 1,
+      "drawCalls": 0,
+      "requests": 1
+    },
+    "catchup": {
+      "count": 1,
+      "children": 1,
+      "state": "AVAILABLE",
+      "status": "Observed rail GPS \u00b7 1 shown \u00b7 Fictional QA only",
+      "buffer": 1,
+      "drawCalls": 7,
+      "requests": 1
+    },
+    "refreshed": {
+      "count": 1,
+      "children": 1,
+      "state": "AVAILABLE",
+      "status": "Observed rail GPS \u00b7 1 shown \u00b7 Fictional QA only",
+      "buffer": 1,
+      "drawCalls": 7,
+      "requests": 2
+    },
+    "expired": {
+      "count": 0,
+      "children": 0,
+      "state": "AVAILABLE",
+      "status": "Observed rail GPS \u00b7 0 shown \u00b7 Fictional QA only",
+      "buffer": 1,
+      "drawCalls": 0,
+      "requests": 2
+    },
+    "expiredRollback": {
+      "count": 1,
+      "children": 1,
+      "state": "AVAILABLE",
+      "status": "Observed rail GPS \u00b7 1 shown \u00b7 Fictional QA only",
+      "buffer": 1,
+      "drawCalls": 7,
+      "requests": 2
+    },
+    "empty": {
+      "count": 0,
+      "children": 0,
+      "state": "AVAILABLE",
+      "status": "Observed rail GPS \u00b7 0 shown \u00b7 Fictional QA only",
+      "buffer": 0,
+      "drawCalls": 0,
+      "requests": 3
+    },
+    "sim": {
+      "count": 1,
+      "children": 1,
+      "state": "AVAILABLE",
+      "status": "Schedule estimates \u00b7 1 shown \u00b7 Fictional QA only",
+      "buffer": 1,
+      "drawCalls": 7,
+      "requests": 4
+    },
+    "simRollback": {
+      "count": 0,
+      "children": 0,
+      "state": "AVAILABLE",
+      "status": "Schedule estimates \u00b7 0 shown \u00b7 Fictional QA only",
+      "buffer": 1,
+      "drawCalls": 0,
+      "requests": 4
+    },
+    "simCatchup": {
+      "count": 1,
+      "children": 1,
+      "state": "AVAILABLE",
+      "status": "Schedule estimates \u00b7 1 shown \u00b7 Fictional QA only",
+      "buffer": 1,
+      "drawCalls": 7,
+      "requests": 4
+    },
+    "disabled": {
+      "count": 0,
+      "children": 0,
+      "state": "NOT_CONFIGURED",
+      "status": "Rail off",
+      "buffer": 0,
+      "drawCalls": 0,
+      "requests": 4
+    },
+    "info": {
+      "renderer": "ANGLE (Google, Vulkan 1.3.0 (SwiftShader Device (Subzero) (0x0000C0DE)), SwiftShader driver)",
+      "webgl": "WebGL 2.0 (OpenGL ES 3.0 Chromium)",
+      "reduced": true
+    }
+  },
+  {
+    "profile": "touch-reduced",
+    "build": "candidate",
+    "browser": "158.0.8127.0",
+    "viewport": {
+      "width": 390,
+      "height": 844
+    },
+    "dpr": 1,
+    "errors": [],
+    "nonLoopbackRequests": [],
+    "fresh": {
+      "count": 1,
+      "children": 1,
+      "state": "AVAILABLE",
+      "status": "Observed rail GPS \u00b7 1 shown \u00b7 Fictional QA only",
+      "buffer": 1,
+      "drawCalls": 7,
+      "requests": 1
+    },
+    "rollback": {
+      "count": 0,
+      "children": 0,
+      "state": "STALE",
+      "status": "Rail feed stale \u00b7 Fictional QA only",
+      "buffer": 0,
+      "drawCalls": 0,
+      "requests": 1
+    },
+    "catchup": {
+      "count": 0,
+      "children": 0,
+      "state": "STALE",
+      "status": "Rail feed stale \u00b7 Fictional QA only",
+      "buffer": 0,
+      "drawCalls": 0,
+      "requests": 1
+    },
+    "refreshed": {
+      "count": 1,
+      "children": 1,
+      "state": "AVAILABLE",
+      "status": "Observed rail GPS \u00b7 1 shown \u00b7 Fictional QA only",
+      "buffer": 1,
+      "drawCalls": 7,
+      "requests": 2
+    },
+    "expired": {
+      "count": 0,
+      "children": 0,
+      "state": "STALE",
+      "status": "Rail feed stale \u00b7 Fictional QA only",
+      "buffer": 0,
+      "drawCalls": 0,
+      "requests": 2
+    },
+    "expiredRollback": {
+      "count": 0,
+      "children": 0,
+      "state": "STALE",
+      "status": "Rail feed stale \u00b7 Fictional QA only",
+      "buffer": 0,
+      "drawCalls": 0,
+      "requests": 2
+    },
+    "empty": {
+      "count": 0,
+      "children": 0,
+      "state": "AVAILABLE",
+      "status": "Observed rail GPS \u00b7 0 shown \u00b7 Fictional QA only",
+      "buffer": 0,
+      "drawCalls": 0,
+      "requests": 3
+    },
+    "sim": {
+      "count": 1,
+      "children": 1,
+      "state": "AVAILABLE",
+      "status": "Schedule estimates \u00b7 1 shown \u00b7 Fictional QA only",
+      "buffer": 1,
+      "drawCalls": 7,
+      "requests": 4
+    },
+    "simRollback": {
+      "count": 0,
+      "children": 0,
+      "state": "STALE",
+      "status": "Rail feed stale \u00b7 Fictional QA only",
+      "buffer": 0,
+      "drawCalls": 0,
+      "requests": 4
+    },
+    "simCatchup": {
+      "count": 0,
+      "children": 0,
+      "state": "STALE",
+      "status": "Rail feed stale \u00b7 Fictional QA only",
+      "buffer": 0,
+      "drawCalls": 0,
+      "requests": 4
+    },
+    "disabled": {
+      "count": 0,
+      "children": 0,
+      "state": "NOT_CONFIGURED",
+      "status": "Rail off",
+      "buffer": 0,
+      "drawCalls": 0,
+      "requests": 4
+    },
+    "info": {
+      "renderer": "ANGLE (Google, Vulkan 1.3.0 (SwiftShader Device (Subzero) (0x0000C0DE)), SwiftShader driver)",
+      "webgl": "WebGL 2.0 (OpenGL ES 3.0 Chromium)",
+      "reduced": true
+    }
+  }
+]
