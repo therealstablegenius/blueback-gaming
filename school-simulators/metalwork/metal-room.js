@@ -1,6 +1,6 @@
 import * as THREE from './three.module.js';
 import {model} from './practice3d-models.js';
-import {buildContactRig,receiverCenter} from './metal-contact-rig.js';
+import {buildContactRig,buildContactBench,receiverCenter} from './metal-contact-rig.js';
 import {DT,MODEL,createRun,setTarget,injectFault,eligible,record,step,residual,report} from './metal-core.js';
 const $=s=>document.querySelector(s),canvas=$('#view'),reduced=matchMedia('(prefers-reduced-motion: reduce)');
 const controls=['gap','touch','separate','fault','record','reset','export','overview','detail'].map(x=>$('#'+x));
@@ -24,11 +24,8 @@ function build(){
  renderer=new THREE.WebGLRenderer({canvas,antialias:true,powerPreference:'low-power'});renderer.setPixelRatio(Math.min(devicePixelRatio,1.5));renderer.outputColorSpace=THREE.SRGBColorSpace;renderer.toneMapping=THREE.ACESFilmicToneMapping;renderer.toneMappingExposure=1.06;
  scene.add(new THREE.HemisphereLight(0xe8f6ff,0x626159,2.0));const key=new THREE.DirectionalLight(0xffe7c6,2.8);key.position.set(-4,6,4);scene.add(key);const fill=new THREE.DirectionalLight(0xc1e0ef,1.0);fill.position.set(4,3,-3);scene.add(fill);
  const dark=mat(0x293c47,.65,.35),steel=mat(0x849198,.37,.40),rail=mat(0x586c74,.38,.65);
- box(scene,5.0,.24,3.6,0,0,0,mat(0x667170,.85));box(scene,4.1,.20,1.28,0,.22,0,dark);
- for(const z of [-.46,.46]){
-  box(scene,3.75,.065,.12,0,.36,z,rail);
-  for(const x of [-1.75,-1.15,-.55,.05,.65,1.25,1.75]){const bolt=new THREE.Mesh(new THREE.CylinderGeometry(.035,.035,.025,8),mat(0xb0b9ba,.52,.5));bolt.position.set(x,.405,z);scene.add(bolt);}
- }
+ box(scene,5.0,.24,3.6,0,0,0,mat(0x667170,.85));
+ buildContactBench(THREE,scene,{dark,rail});
  // Build the original samples and inset supports from one geometry contract.
  sourceStrip=mat(0xb1b1b1,.58,.02);receiverStrip=mat(0xb1b1b1,.58,.02);
  ({receiver}=buildContactRig(THREE,scene,state.gap,{steel,sourceStrip,receiverStrip,rail,dark}));

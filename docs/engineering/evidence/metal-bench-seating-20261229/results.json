@@ -1,0 +1,61 @@
+{
+  "date": "2026-12-29",
+  "base": "7d068f80c8fc8793398107d1809fbe2feb1a0903",
+  "method": "Native Three.js 0.170.0 original bound meshes; baseline bench/rail constructed from exact parent room source literals; candidate bench built by same helper as actual room. 801 gap positions each. Fictional scene metres, no physical validation.",
+  "testCounts": {
+    "parent": 57,
+    "candidate": 58
+  },
+  "poseResults": [
+    {
+      "variant": "parent",
+      "poses": 801,
+      "three": "170",
+      "minX": 0.04,
+      "maxFaceError": 2.3841858043383013e-08,
+      "movingLift": 0.0375,
+      "movingTopGap": -0.0025,
+      "sourceLift": 0.0425,
+      "sourceSeam": -0.0175,
+      "sourceTopGap": -0.02,
+      "guideLift": [
+        0.0075,
+        0.0075
+      ],
+      "sourceSides": [
+        -0.01,
+        -0.01
+      ],
+      "receiverSides": [
+        0.005,
+        0.005
+      ]
+    },
+    {
+      "variant": "candidate",
+      "poses": 801,
+      "three": "170",
+      "minX": 0.04,
+      "maxFaceError": 2.3841858043383013e-08,
+      "movingLift": 0,
+      "movingTopGap": 0,
+      "sourceLift": 0,
+      "sourceSeam": 0,
+      "sourceTopGap": 0,
+      "guideLift": [
+        0,
+        0
+      ],
+      "sourceSides": [
+        0.005,
+        0.005
+      ],
+      "receiverSides": [
+        0.005,
+        0.005
+      ]
+    }
+  ],
+  "browser": "BLOCKED locally: /usr/bin/chromium wrapper exec /usr/lib/chromium/chromium not found; exit 127. Scoped PR-only paired run pending.",
+  "scope": "school only. No new map, production write, or deployment."
+}

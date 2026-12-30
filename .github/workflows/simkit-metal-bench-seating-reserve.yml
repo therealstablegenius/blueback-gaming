@@ -1,0 +1,57 @@
+name: SimKit metal bench seating reserve QA
+on:
+  pull_request:
+    branches: ['reserve/simkit-metal-contact-clearance-20261229']
+    paths:
+      - '.github/workflows/simkit-metal-bench-seating-reserve.yml'
+      - 'school-simulators/metal-bench-seating-browser.py'
+      - 'school-simulators/metal-contact-rig.test.mjs'
+      - 'school-simulators/metalwork/**'
+permissions:
+  contents: read
+jobs:
+  local-qa:
+    if: github.head_ref == 'reserve/simkit-metal-bench-seating-20261229'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 25
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: ${{ github.event.pull_request.head.sha }}
+          fetch-depth: 0
+          persist-credentials: false
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 24
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: npm install --no-audit --no-fund
+      - name: Native geometry and original energy model
+        run: node --test school-simulators/metal-contact-rig.test.mjs school-simulators/metal-room.test.mjs school-simulators/metalwork.test.mjs school-simulators/immersive.test.mjs
+      - name: School and Institute regression
+        if: success() || failure()
+        run: node --test school-simulators/*.test.mjs institute/test/*.test.mjs
+      - name: Isolated candidate preview and exact paired parent
+        if: success() || failure()
+        run: |
+          node school-simulators/build.mjs
+          cp -a dist-school-preview baseline-preview
+          for f in metal-room.js metal-contact-rig.js; do
+            git show 7d068f80c8fc8793398107d1809fbe2feb1a0903:school-simulators/metalwork/$f > baseline-preview/casino-floor/$f
+          done
+          git show 7d068f80c8fc8793398107d1809fbe2feb1a0903:school-simulators/metalwork/metal-core.js | cmp - baseline-preview/casino-floor/metal-core.js
+      - name: Local browser setup
+        if: success() || failure()
+        run: |
+          python -m pip install playwright==1.55.0
+          python -m playwright install --with-deps chromium
+      - name: Paired actual WebGL desktop and emulated touch
+        if: success() || failure()
+        run: python school-simulators/metal-bench-seating-browser.py
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: simkit-metal-bench-seating-evidence
+          path: metal-bench-seating-evidence
+          if-no-files-found: ignore
