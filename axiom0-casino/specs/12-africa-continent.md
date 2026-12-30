@@ -16,7 +16,25 @@ The entire African continent as a playable region of the Blueback living world, 
 
 **Phase 3 — The peoples.** Known peoples in their real homelands, named correctly, speaking real languages on wake-on-talk: Maasai (Kenya/Tanzania), Zulu (KwaZulu-Natal), Yoruba and Igbo and Hausa (Nigeria), Ashanti (Ghana), Berber/Amazigh (the Maghreb and Sahara), San (Kalahari), Himba (Namibia), Oromo and Amhara (Ethiopia), Swahili coast cities, Dogon (Mali), Nubians (the Nile), Malagasy peoples (Madagascar) — and the great cities as living places: Lagos, Cairo, Nairobi, Johannesburg, Accra, Addis Ababa, Marrakech, Dakar, Kinshasa, Cape Town. Cultural content built from real research and real sources; dress, architecture, music, and markets researched per people, never generic "Africa" dressing. Review pass for cultural accuracy is a gate, not a polish step.
 
-**Phase 4 — The living systems.** Blueback Radio / Mandingo Wave signals reach the continent; Truth Logistics routes (KC → Atlantic crossing → West Africa is a flagship run); Flight School long-haul routes; in-world time zones and a real day/night cycle per longitude; seasons flipped south of the equator, because the world is round and the map should know it.
+**Phase 3.5 — One million citizens (Howard's addition, 2026-12-29, approved by readback).** The continent carries **1,000,000 NPCs at Howard's semi-soul standard** — statistical in the mass, wake-on-talk to full conversation, never claimed as true sentience (same standard as Kansas City's 300,000). Divided by region and weighted by real population distribution, so Lagos is dense and the deep Sahara is sparse:
+
+- North Africa — 180,000
+- West Africa — 320,000
+- Central Africa — 140,000
+- East Africa — 260,000
+- Southern Africa — 80,000
+- Madagascar — 20,000
+
+Every citizen is **instilled with the customs of their own area**: their people's language (wake-on-talk in that language, subtitled), greetings and forms of respect, dress, food, markets and trades, faith and calendar, music, and daily rhythms — researched per people and per region. No generic "Africa" dressing anywhere. The cultural accuracy review in Phase 3 gates this phase too: no region ships until its customs pass review.
+
+**Phase 4 — The audio layer (Howard's addition, 2026-12-29, approved by readback).**
+
+- **Regional music per region**, sourced through Hidden Hands: real artists opt in, artists keep their rights, DJ/artist split on the Connect model — the beacon network travels with the map. No unlicensed music.
+- **Ambient sound true to each biome and place:** savanna wind and birdlife, rainforest, desert silence and wind, ocean coasts, river and waterfall water (Nile, Victoria Falls), and true city sound for the great cities (Lagos, Cairo, Nairobi, Johannesburg, Accra).
+- **Regional languages in the soundscape:** market chatter, street calls, calls to prayer where that is the real sound of the place, drums where drums belong — matched to the region the player is standing in.
+- **Narration under Rule A0:** Ziggy narrates every written part with feeling, emotion, and storytelling fervor; Ezmerelda hosts alongside, never alone. Howard's cast voice direction applies.
+
+**Phase 5 — The living systems.** Blueback Radio / Mandingo Wave signals reach the continent; Truth Logistics routes (KC → Atlantic crossing → West Africa is a flagship run); Flight School long-haul routes; in-world time zones and a real day/night cycle per longitude; seasons flipped south of the equator, because the world is round and the map should know it.
 
 ## What makes it unmatched (Howard asked for these suggestions by name)
 
