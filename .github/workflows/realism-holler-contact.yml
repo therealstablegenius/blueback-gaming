@@ -1,0 +1,39 @@
+name: Holler creature ground-contact reserve
+on:
+  pull_request:
+    paths:
+      - 'public/the-holler/creature.js'
+      - 'tests/realism/holler-contact-*'
+      - '.github/workflows/realism-holler-contact.yml'
+permissions:
+  contents: read
+jobs:
+  paired:
+    if: github.head_ref == 'realism/holler-creature-contact-20261229-0547'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: ${{ github.event.pull_request.head.sha }}
+          fetch-depth: 2
+          persist-credentials: false
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '24'
+      - name: Native exact-parent geometry and negative controls
+        run: |
+          node --check public/the-holler/creature.js
+          node --check tests/realism/holler-contact-fixture.mjs
+          node --check tests/realism/holler-contact-browser.mjs
+          node --test tests/realism/holler-contact-native.mjs
+      - run: npm ci --prefix engine/axiom --no-audit --no-fund
+      - run: engine/axiom/node_modules/.bin/playwright install --with-deps chromium
+      - name: Paired local WebGL and actual keyboard/touch scene smoke
+        run: node tests/realism/holler-contact-browser.mjs
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: holler-contact-paired
+          path: artifacts/holler-contact
+          if-no-files-found: warn

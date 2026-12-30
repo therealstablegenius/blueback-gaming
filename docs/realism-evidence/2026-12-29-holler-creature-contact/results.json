@@ -1,0 +1,182 @@
+{
+  "baseline": "a5f7d533f463c7d5369b0a731778f9340c81fb5c",
+  "execution": "V8 with exact fetched Three r170/art/rust/story/creature source and adapted ESM wrappers",
+  "result": {
+    "scenes": [
+      6,
+      9,
+      12,
+      14,
+      18,
+      24,
+      27,
+      30,
+      32,
+      36,
+      40,
+      42,
+      46,
+      48,
+      50,
+      54
+    ],
+    "poses": 3888,
+    "before": {
+      "min": -0.08139533757335732,
+      "max": 0.019792150640073794,
+      "maxAbs": 0.08139533757335732,
+      "gap": 1056,
+      "penetration": 2832,
+      "contact": 0
+    },
+    "after": {
+      "min": -2.498001805406602e-16,
+      "max": 3.608224830031759e-16,
+      "maxAbs": 3.608224830031759e-16,
+      "gap": 0,
+      "penetration": 0,
+      "contact": 3888
+    },
+    "meshTriangles": [
+      {
+        "id": 6,
+        "variant": "fallen-king",
+        "scale": 1.3,
+        "meshes": 77,
+        "triangles": 5840
+      },
+      {
+        "id": 9,
+        "variant": "watcher",
+        "scale": 0.91,
+        "meshes": 71,
+        "triangles": 5456
+      },
+      {
+        "id": 12,
+        "variant": "watcher",
+        "scale": 1.04,
+        "meshes": 71,
+        "triangles": 5456
+      },
+      {
+        "id": 14,
+        "variant": "hollow-host",
+        "scale": 0.91,
+        "meshes": 71,
+        "triangles": 5456
+      },
+      {
+        "id": 18,
+        "variant": "hollow-host",
+        "scale": 1.04,
+        "meshes": 71,
+        "triangles": 5456
+      },
+      {
+        "id": 24,
+        "variant": "double",
+        "scale": 1.04,
+        "meshes": 71,
+        "triangles": 5456
+      },
+      {
+        "id": 27,
+        "variant": "chain-keeper",
+        "scale": 0.91,
+        "meshes": 83,
+        "triangles": 6536
+      },
+      {
+        "id": 30,
+        "variant": "chain-keeper",
+        "scale": 1.04,
+        "meshes": 83,
+        "triangles": 6536
+      },
+      {
+        "id": 32,
+        "variant": "furnace-warden",
+        "scale": 0.91,
+        "meshes": 76,
+        "triangles": 5776
+      },
+      {
+        "id": 36,
+        "variant": "furnace-warden",
+        "scale": 1.04,
+        "meshes": 76,
+        "triangles": 5776
+      },
+      {
+        "id": 40,
+        "variant": "watcher",
+        "scale": 0.91,
+        "meshes": 71,
+        "triangles": 5456
+      },
+      {
+        "id": 42,
+        "variant": "watcher",
+        "scale": 1.04,
+        "meshes": 71,
+        "triangles": 5456
+      },
+      {
+        "id": 46,
+        "variant": "watcher",
+        "scale": 0.91,
+        "meshes": 71,
+        "triangles": 5456
+      },
+      {
+        "id": 48,
+        "variant": "watcher",
+        "scale": 1.04,
+        "meshes": 71,
+        "triangles": 5456
+      },
+      {
+        "id": 50,
+        "variant": "watcher",
+        "scale": 0.91,
+        "meshes": 71,
+        "triangles": 5456
+      },
+      {
+        "id": 54,
+        "variant": "fallen-king",
+        "scale": 1.65,
+        "meshes": 77,
+        "triangles": 5840
+      }
+    ],
+    "maxRigOffset": 0.04164127755559536,
+    "checks": 7875
+  },
+  "negativeControls": [
+    {
+      "name": "no-spawn-contact",
+      "rejected": "Error: sole contact scene 6 at -0.012999999999999845"
+    },
+    {
+      "name": "legacy-animation-bob",
+      "rejected": "Error: sole contact scene 6 at -0.012999999999999845"
+    },
+    {
+      "name": "wrong-sign",
+      "rejected": "Error: sole contact scene 6 at -0.025999999999999746"
+    },
+    {
+      "name": "wrong-foot",
+      "rejected": "Error: sole contact scene 6 at -0.013003446512244915"
+    },
+    {
+      "name": "omit-toe-depth",
+      "rejected": "Error: sole contact scene 6 at -0.00825737934026724"
+    }
+  ],
+  "nativeNodeCli": "not run: executor unavailable",
+  "browser": "pending isolated hosted read-only PR gate",
+  "release": "HOLD"
+}
