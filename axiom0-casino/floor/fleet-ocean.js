@@ -134,7 +134,23 @@ export function createFleetLinerGeometry(T) {
     const z=y=>side*(1.28-.23*(y-7.47)/.8+.016);
     const pts=[[3.7,7.84,z(7.84)],[6.65,7.84,z(7.84)],[6.65,8.13,z(8.13)],[3.7,8.13,z(8.13)]];
     quad(...(side>0?pts:pts.reverse()),0x2e4a56);
-    for(let i=0;i<4;i++)deck(-8+i*2.1,-6.55+i*2.1,4.49,4.89,.21,.17,0xc56b37,0xe9d9bd,side*2.08);
+    for(let i=0;i<4;i++){
+      const a=-8+i*2.1;
+      deck(a,-6.55+i*2.1,4.49,4.89,.21,.17,0xc56b37,0xe9d9bd,side*2.08);
+      // Original decorative cradles: the existing eight boat props had a
+      // 0.12 model-unit air gap above the promenade. Two inboard feet per
+      // prop seat on its roof and taper outward into the boat underside.
+      // Same indexed liner mesh/material and same original boat silhouette.
+      for(const x of [a+.50,a+1.00]){
+        const ring=(y,z0,z1)=>{
+          const mn=Math.min(side*z0,side*z1),mx=Math.max(side*z0,side*z1);
+          return [[x-.06,y,mn],[x-.06,y,mx],[x+.06,y,mx],[x+.06,y,mn]];
+        };
+        const lo=ring(4.355,1.935,2.00),hi=ring(4.505,1.99,2.18);
+        for(let j=0;j<4;j++){const k=(j+1)%4;quad(lo[j],lo[k],hi[k],hi[j],0x889493);}
+        poly(hi,0x889493);poly(lo.slice().reverse(),0x889493);
+      }
+    }
   }
   // Funnel, dark cap and communications mast — rings share the batched buffer.
   const cylinder=(x,z,y0,y1,r0,r1,col,n=12)=>{
