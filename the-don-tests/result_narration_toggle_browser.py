@@ -1,4 +1,4 @@
-"""Loopback-only paired playable result-screen diagnostic (requires Chromium).
+"""Loopback-only paired terminal narration diagnostic (baseline #705 versus candidate) (requires Chromium).
 The outcome stimulus is appended only to the intercepted local game script;
 no production debug API is added, and this does not prove campaign completion.
 """
@@ -9,7 +9,7 @@ from playwright.sync_api import sync_playwright
 
 p=argparse.ArgumentParser()
 p.add_argument("--root", required=True)
-p.add_argument("--expect", choices=["before","after"], required=True)
+p.add_argument("--expect", choices=["before","after","terminal"], required=True)
 p.add_argument("--shots", required=True)
 args=p.parse_args()
 root=pathlib.Path(args.root).resolve()
@@ -18,7 +18,7 @@ server=ThreadingHTTPServer(("127.0.0.1",0),partial(SimpleHTTPRequestHandler,dire
 threading.Thread(target=server.serve_forever,daemon=True).start()
 url=f"http://127.0.0.1:{server.server_port}/the-don/index.html"
 source=(root/"public/the-don/game.js").read_text()
-source+="\nwindow.__resultFixture=(status)=>{if(screen!=='playing')throw Error('not playing');state.status=status;end();};\n"
+source+="\nwindow.__resultFixture=(status)=>{if(screen!=='playing')throw Error('not playing');state.status=status;state.events.push(status==='complete'?'Mission complete.':'You are down. Replay this episode.');};\n"
 instrument="""(() => {
  const Native=window.Audio; const records=[]; window.__records=records;
  let ctx;
@@ -60,27 +60,30 @@ try:
      click("#sound");click("#play-ally");click("#continue");click("#launch")
      page.wait_for_function("window.TheDon.snapshot().screen==='playing'")
      page.evaluate("(status)=>window.__resultFixture(status)",outcome)
-     assert page.locator("#result").is_visible()
+     page.locator("#result").wait_for(state="visible")
      before=page.locator("#result").inner_text()
      count=page.evaluate("window.__records.length")
      click("#sound")
      expected="ending-1.mp3" if outcome=="complete" else "failure.mp3"
-     if args.expect=="after":
-      page.wait_for_function("(file)=>window.__sample()?.file===file&&window.__sample().t>.5&&window.__sample().rms>.005",
-                             arg=expected,timeout=15000)
-      sample=page.evaluate("window.__sample()")
-      assert sample["count"]==count+1 and not sample["error"],sample
-     else:
+     expected_files=(["cue-0217.mp3",expected] if outcome=="complete" and args.expect=="terminal" else [expected])
+     samples=[]
+     if args.expect=="before": # historical #699 negative control
       page.wait_for_timeout(1400)
-      sample=page.evaluate("window.__sample()")
       assert page.evaluate("window.__records.length")==count
+     else:
+      for idx,file in enumerate(expected_files):
+       page.wait_for_function("(file)=>window.__sample()?.file===file&&window.__sample().t>.5&&window.__sample().rms>.005",
+                              arg=file,timeout=15000)
+       sample=page.evaluate("window.__sample()")
+       assert sample["count"]==count+idx+1 and not sample["error"],sample
+       samples.append(sample)
      assert before==page.locator("#result").inner_text()
      page.screenshot(path=str(shots/f"{args.expect}-{profile}-{outcome}.png"))
      click("#sound")
-     if args.expect=="after":
+     if args.expect!="before":
       assert page.evaluate("window.__sample().paused")
      assert not errors,errors
-     print(json.dumps(dict(profile=profile,outcome=outcome,expect=args.expect,mediaBefore=count,media=sample,
+     print(json.dumps(dict(profile=profile,outcome=outcome,expect=args.expect,mediaBefore=count,media=samples,
                        resultTextUnchanged=True,pageErrors=errors)),flush=True)
     finally:
      context.close();browser.close()
