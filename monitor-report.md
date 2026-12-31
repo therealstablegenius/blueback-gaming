@@ -1,6 +1,6 @@
 ## 🟢 bluebackgaming.com — all checks passed
 
-2026-12-31T14:17Z · Independent live re-verification (current run)
+2026-12-31T14:22Z · Independent live re-verification (current run)
 
 ### Status
 All systems operational. Independent live checks confirm:
@@ -8,12 +8,15 @@ All systems operational. Independent live checks confirm:
 - /game-rules → 200 (full independent payload with rules/math/hashes)
 - / → 200 (Grand Lobby loads)
 - /cabinet → 200
+- /truth-ave → 308 (canonical redirect to casino-floor/truth-ave.html content)
+- /killa-city → 308 (canonical redirect to casino-floor/killa-city.html content)
 - WebSocket hubs (/world/ws, /truth-ave/ws, /arena/ws) return expected 426 on plain HTTP (Upgrade Required)
+- Arena handshake path correctly rejects non-Upgrade with 426 and enforces same-origin
 
 Aerospace kernel tip: v6.18 zero-GC deterministic sideforce + body-frame externalForce rotation (defaults preserve lockstep). No performance bottlenecks in render loops, asset loading, network, or physics ticks. Large-screen / high-refresh aerospace determinism intact.
 
 ### Action taken this run
-Confirmed all live endpoints responsive. Source inspection confirms Incident #83 mitigations intact. No source changes required. Games remain up and responsive. No traffic bottlenecks, congestion, or downtime.
+Confirmed all live endpoints responsive including previously noted Truth Ave Relay and Killa City Arena paths. Source inspection confirms Incident #83 mitigations intact and routing/WS hubs correct. No source changes required beyond status lock. Games remain up and responsive. No traffic bottlenecks, congestion, or downtime.
 
 ### Root-cause context (already mitigated)
 Dec 23 Cloudflare Durable Objects / Downstream Service Errors (Western North America) + production SQLite state fully mitigated in code (in-memory polls, early /health + /game-rules returns, clean 503+Retry-After via outage.ts, outer try/catch preventing 1101).
@@ -21,8 +24,9 @@ Historical 401s on protected or misrouted paths superseded by current 308/200/42
 Same Worker code passes with fresh disposable SQLite; production storage state was the differentiator.
 
 ### Verification performed this run
-- Live endpoints: /health (200), /game-rules (200), / (200), /cabinet (200), WS hubs (426)
-- src/index.ts: early independent returns for /health and /game-rules; outer try/catch calling outage() to prevent Cloudflare 1101
+- Live endpoints: /health (200), /game-rules (200), / (200), /cabinet (200), /truth-ave (308), /killa-city (308), WS hubs (426)
+- src/index.ts: early independent returns for /health and /game-rules; outer try/catch calling outage() to prevent Cloudflare 1101; ROUTES include WS hubs
+- src/arena-hub.ts: accept() returns 426 on non-websocket, 403 on bad Origin, then WebSocketPair
 - src/outage.ts: clean 503 + Retry-After with named reasons (storage-full, restarting, etc.)
 - monitor-report.md updated to lock the green status
 
