@@ -13,13 +13,21 @@ function runPhysicsSubsteps(substeps) {
   const dt = core.dt;
   for (let s = 0; s < substeps; s++) {
     // 1. Latest GNC / manual commands
-    const autopilot = sharedView[32] > 0.5; core.autopilotEngaged = autopilot;
-    if (autopilot) core.gnc.setTargetWaypoint(sharedView[33], sharedView[34], sharedView[35]);
-    else { core.force[0] = sharedView[36]; core.force[1] = sharedView[37]; core.force[2] = sharedView[38]; }
+    // This worker models actuators before integration. Feed their result to
+    // the core as explicit input so step() never replaces it with raw guidance.
+    if (sharedView[32] > 0.5) {
+      core.gnc.setTargetWaypoint(sharedView[33], sharedView[34], sharedView[35]);
+      core.gnc.computeGuidance(core.state, core.mass, core.maxThrust);
+      core.force.set(core.gnc.cmdForce);
+    } else {
+      core.force[0] = sharedView[36]; core.force[1] = sharedView[37]; core.force[2] = sharedView[38];
+      core.gnc.cmdTorque.fill(0);
+    }
     // 2. Propellant slosh from current linear accelerations
     slosh.step(core.force[0] / core.mass, core.force[1] / core.mass, core.force[2] / core.mass, dt);
     // 3. Reaction wheels from GNC attitude torque commands
-    const rwTorque = wheels.step(core.gnc.cmdTorque[0], core.gnc.cmdTorque[1], core.gnc.cmdTorque[2], dt);
+    // Wheel momentum changes in the opposite direction to the requested body torque.
+    const rwTorque = wheels.step(-core.gnc.cmdTorque[0], -core.gnc.cmdTorque[1], -core.gnc.cmdTorque[2], dt);
     // 4. Couple slosh + wheel torques into the 6-DOF solver
     core.force[0] += slosh.sloshForce[0]; core.force[2] += slosh.sloshForce[2];
     core.torque[0] = rwTorque[0] + slosh.sloshTorque[0]; core.torque[1] = rwTorque[1] + slosh.sloshTorque[1]; core.torque[2] = rwTorque[2] + slosh.sloshTorque[2];

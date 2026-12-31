@@ -68,3 +68,32 @@ test('the v6.20 lift limit and post-stall drag still act with guidance disabled'
   assert.equal(limited[4], stalled[4]);
   assert.ok(stalled[3] < limited[3]);
 });
+
+test('the flight worker reports the applied forces across control mode changes', async t => {
+  let advance, snapshot;
+  const original = Object.getOwnPropertyDescriptor(globalThis, 'self');
+  t.after(() => {
+    if (original) Object.defineProperty(globalThis, 'self', original);
+    else delete globalThis.self;
+  });
+  globalThis.self = { postMessage: msg => { snapshot = msg.stateSnapshot.slice(); } };
+  t.mock.method(globalThis, 'setInterval', callback => { advance = callback; return 1; });
+  await import('./axiom0-casino/floor/aerospace-worker.js');
+  const send = data => self.onmessage({data});
+  send({type: 'INIT', hz: 240, isShared: false});
+  send({type: 'CTRL', controls: [0,0,0,0, 200,0,0]});
+  advance();
+  assert.ok(snapshot[19] > 0 && snapshot[19] < 200);
+  send({type: 'CTRL', controls: [1,-50,100,0, 200,0,0]});
+  advance();
+  assert.ok(snapshot[19] < 0 && snapshot[20] > 0, 'the autopilot takes over from the previous thrust');
+  const initial = snapshot[1];
+  for (let i = 0; i < 180; i++) advance();
+  assert.ok(snapshot[1] > initial && snapshot[0] < 0);
+  assert.ok(snapshot.every(Number.isFinite));
+  assert.ok(snapshot.slice(25,28).every(v => Math.abs(v) <= 120));
+  send({type: 'CTRL', controls: [0,0,0,0, 0,300,0]});
+  advance();
+  assert.equal(snapshot[20], 300);
+  assert.equal(snapshot[41], 4 * 183);
+});
