@@ -16,7 +16,21 @@ try{
   const result=await handle(new Request(r.url(),{method:r.method()}),env,async()=>new Response('not part of the school asset bundle',{status:404}));
   await route.fulfill({status:result.status,headers:Object.fromEntries(result.headers),body:Buffer.from(await result.arrayBuffer())});
  });
+ // Wait for the new directory bundle to reach the edge. The subsequent
+ // navigation and all functional checks still run at the canonical public URL.
+ if(process.env.SIMULATOR_ORIGIN){
+   let ready=false;
+   for(let attempt=0;attempt<10;attempt++){
+     const res=await context.request.get(origin+'/bu-campus.js',{headers:{'cache-control':'no-cache'}});
+     if(res.ok()&&(await res.text()).includes('/blueback-university/ekg.html#monitor')){ready=true;break;}
+     console.log('Awaiting campus propagation',attempt+1,res.status());
+     await new Promise(resolve=>setTimeout(resolve,5000));
+   }
+   assert(ready,'Upgraded medical links missing from the live campus bundle');
+ }
+ page.on('response',r=>{if(r.status()>=400)console.log('Campus response',r.status(),new URL(r.url()).pathname);});
  await page.goto(origin+'/university-directory.html#labs');
+ await page.locator('a[href="/blueback-university/"]').waitFor();
  await page.locator('.lab-room').first().waitFor();assert.equal(await page.locator('.lab-room').count(),15);
  assert.equal(await page.locator('a[href="/simulation-lab/"]').count(),1);
  assert.equal(await page.locator('a[href="/simulation-lab/doctor-academy.html"]').count(),1);
@@ -31,3 +45,6 @@ try{
  assert.deepEqual(errors,[]);assert.deepEqual(writes,[]);
  console.log('PASS campus worker: 15 rooms, 29 gallery entrances, new formative modules, mobile reflow, Azure sign-in closed and zero writes.');
 }finally{await browser.close()}
+
+// Exercise the same medical bundle locally and on the published domain.
+await import('./medical/browser.mjs');

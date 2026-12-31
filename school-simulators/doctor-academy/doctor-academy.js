@@ -152,4 +152,5 @@ $('gasScore').onclick=()=>{
  gasExchangeLesson.items.forEach((item,i)=>$('gasItemFeedback'+i).textContent=(answers[i]===item.key?'Correct. ':'Review. ')+item.why);
  $('gasScoreStatus').textContent=result.correct+' of 6 correct. '+(result.mastered?'Practice target met.':'Practice target not yet met; review and retry.')+' Item-by-item explanations follow each question.';
 };
-init();load(0);if('ResizeObserver' in window)new ResizeObserver(draw).observe($('model'));
+const requestedMission=Number(new URLSearchParams(location.search).get('mission'));
+init();load(Number.isInteger(requestedMission)&&requestedMission>=1&&requestedMission<=missions.length?requestedMission-1:0);if('ResizeObserver' in window)new ResizeObserver(draw).observe($('model'));

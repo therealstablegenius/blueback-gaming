@@ -126,6 +126,30 @@
     {
       "pattern": "bluebackgaming.com/casino-floor/institute.html*",
       "zone_name": "bluebackgaming.com"
+    },
+    {
+      "pattern": "bluebackgaming.com/blueback-university/*",
+      "zone_name": "bluebackgaming.com"
+    },
+    {
+      "pattern": "bluebackgaming.com/medical-labs*",
+      "zone_name": "bluebackgaming.com"
+    },
+    {
+      "pattern": "bluebackgaming.com/ekg*",
+      "zone_name": "bluebackgaming.com"
+    },
+    {
+      "pattern": "bluebackgaming.com/anatomy*",
+      "zone_name": "bluebackgaming.com"
+    },
+    {
+      "pattern": "bluebackgaming.com/surgery*",
+      "zone_name": "bluebackgaming.com"
+    },
+    {
+      "pattern": "bluebackgaming.com/operating-room*",
+      "zone_name": "bluebackgaming.com"
     }
   ]
 }

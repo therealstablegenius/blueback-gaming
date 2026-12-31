@@ -41,7 +41,7 @@ test('school landing gains a simulator entry without replacing existing content'
 test('configuration overlays only intended school routes, not game or APIs',()=>{
  const config=JSON.parse(readFileSync(new URL('../wrangler.school-simulators.jsonc',import.meta.url)));
  assert.equal(config.name,'blueback-school-simulators');
- for(const route of config.routes)assert.match(route.pattern,/^bluebackgaming\.com\/(?:simulation-lab|university|university-directory\.html|casino-floor\/institute\.html|bu-campus\.(?:js|css)|bu-study-(?:view|pass)\.js|casino-floor\/diesel\.html|truck-driving-school|simkit|(?:casino-floor\/)?(?:cdl|flight|dump|law|swim|broker|barber|specialty|blockchain)-school(?:\.html)?)\*$/);
+ for(const route of config.routes)assert.match(route.pattern,/^bluebackgaming\.com\/(?:blueback-university\/|medical-labs|ekg|anatomy|surgery|operating-room|simulation-lab|university|university-directory\.html|casino-floor\/institute\.html|bu-campus\.(?:js|css)|bu-study-(?:view|pass)\.js|casino-floor\/diesel\.html|truck-driving-school|simkit|(?:casino-floor\/)?(?:cdl|flight|dump|law|swim|broker|barber|specialty|blockchain)-school(?:\.html)?)\*$/);
 });
 
 test('hands-on simulations become primary paths; Q&A routes redirect to action-based simulations',async()=>{
@@ -58,4 +58,18 @@ test('Doctor Academy HTML opts out of edge transforms without affecting other ro
  assert.match(doctor.headers.get('content-security-policy'),/script-src 'self'/);
  const other=await handle(request('/simulation-lab/practice3d.html'),env);
  assert.equal(other.headers.get('cache-control'),'no-cache');
+});
+test('Medical hub and assets stay in the school bundle and allow read-only access',async()=>{
+ for(const [resource,file] of [['','index.html'],['ekg.html','ekg.html'],['anatomy/heart.glb','anatomy/heart.glb'],['audio/b-a1c.mp3','audio/b-a1c.mp3'],['axiom0.wasm','axiom0.wasm']]){
+   const r=await handle(request('/blueback-university/'+resource),env);
+   assert.equal(r.status,200);assert.equal(calls.at(-1),'/medical/'+file);
+   assert.match(r.headers.get('cache-control'),/no-transform/);
+   assert.match(r.headers.get('content-security-policy'),/worker-src 'self' blob:/);
+ }
+ assert.equal((await handle(request('/blueback-university/ekg.html','POST'),env)).status,405);
+ assert.equal((await handle(request('/blueback-university/registrar/info.json'),env)).status,404);
+ assert.equal((await handle(request('/ekg?from=anatomy'),env)).headers.get('location'),origin+'/blueback-university/ekg.html?from=anatomy');
+ assert.equal(await (await handle(request('/ekg-something-else'),env,async()=>new Response('original'))).text(),'original');
+ const old='<p class="actions"><a href="#catalog">Browse classes</a></p>';
+ assert.match(patchSchoolLanding(old),/id="bu-medical-labs"/);assert.equal(patchSchoolLanding(patchSchoolLanding(old)),patchSchoolLanding(old));
 });

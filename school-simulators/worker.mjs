@@ -1,3 +1,4 @@
+import {medical} from './medical/routes.mjs';
 const ROOT='/simulation-lab/';
 const SCHOOL_HOST='bluebackgaming.com';
 const publicCampus=new Set(['/university-directory.html','/bu-campus.js','/bu-campus.css','/bu-study-view.js','/bu-study-pass.js']);
@@ -24,6 +25,14 @@ const csp="default-src 'self'; script-src 'self' 'wasm-unsafe-eval'; style-src '
 function redirect(url,path){url.pathname=path;return new Response(null,{status:302,headers:{location:url.toString(),'cache-control':'no-store'}})}
 function invalid(){return new Response('Simulator unavailable or restricted.',{status:404,headers:{'content-type':'text/plain;charset=utf-8','cache-control':'no-store'}})}
 export function patchSchoolLanding(source){
+ // Production can still serve the previous university page from the shared domain.
+ if(!source.includes('id="bu-medical-labs"')){
+   const labs='<a class="button ghost" id="bu-medical-labs" href="/blueback-university/">Medical Labs</a>';
+   const actions=/(<p class="actions">)([\s\S]*?)(<\/p>)/i;
+   source=actions.test(source)?source.replace(actions,'$1$2 '+labs+'$3'):
+     source.replace(/(<a[^>]+class="my-courses"[^>]*>[^<]*<\/a>)/i,'$1'+labs);
+ }
+ source=source.replace('href="/university-directory.html#labs">Hands-on simulator gallery','href="/simulation-lab/">Hands-on simulator gallery');
  const link='<a id="bu-simulator-gallery" href="/university-directory.html#labs">Simulation labs</a>';
  if(source.includes('id="bu-simulator-gallery"')||source.includes('href="/university-directory.html#labs"'))return source;
  return source.replace(/(<a[^>]+class="my-courses"[^>]*>[^<]*<\/a>)/i,'$1'+link);
@@ -35,6 +44,10 @@ export function patchCampusHtml(source){
 }
 export async function handle(request,env,upstream=fetch){
  const url=new URL(request.url); const path=url.pathname;
+ if(url.hostname===SCHOOL_HOST){
+   const result=await medical(request,env);
+   if(result)return result;
+ }
  if(publicCampus.has(path)&&url.hostname===SCHOOL_HOST){
    if(!['GET','HEAD'].includes(request.method))return new Response('Method not allowed',{status:405});
    url.pathname='/campus'+path;
@@ -77,9 +90,8 @@ export async function handle(request,env,upstream=fetch){
  headers.set('x-content-type-options','nosniff');
  headers.set('x-frame-options','DENY');
  headers.set('referrer-policy','strict-origin-when-cross-origin');
- // Doctor Academy is for young learners: prevent edge HTML transformations,
- // including Cloudflare's automatic RUM script injection. Do not change other rooms.
- headers.set('cache-control',file==='doctor-academy.html'?'public, no-cache, no-transform':'no-cache');
+ // Avoid injected third-party scripts on the gallery and children's lessons.
+ headers.set('cache-control',(file==='doctor-academy.html'||file==='index.html')?'public, no-cache, no-transform':'no-cache');
  return new Response(response.body,{status:response.status,headers});
 }
 export default {fetch: (request,env) => handle(request,env)};
