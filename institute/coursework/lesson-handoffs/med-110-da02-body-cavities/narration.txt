@@ -1,0 +1,15 @@
+MED-110-DA02 — Body Cavities: Compartments, Layers, and Evidence
+
+Welcome to the body-cavities action lab. This is educational anatomy, not diagnosis or treatment.
+
+Start in the neutral anatomical position. Choose the posterior view. The dorsal, or posterior, cavity is the parent compartment behind the body. Its two teaching subdivisions are the cranial cavity and the vertebral, or spinal, cavity.
+
+Select cranial. The model shows the brain layer inside the skull boundary. Hide the layer, observe that the cavity boundary remains, and restore it. This tests visibility state; it does not remove anatomy or interpret a patient.
+
+Now select the ventral, or anterior, cavity. Choose thoracic. The model places paired lung placeholders and a heart-space label in the chest region. These are representative teaching contents, not an exhaustive list.
+
+Choose abdominopelvic, then compare the abdominal and pelvic sublayers. Record one sentence with the cavity, subdivision, view, visible layers, and one limitation.
+
+If the three-dimensional view is unavailable, use the keyboard table. The same hierarchy is available in text: dorsal to cranial or vertebral; ventral to thoracic or abdominopelvic.
+
+Reset the model and repeat the sequence from another view. Your goal is to produce evidence that another learner could reproduce.
