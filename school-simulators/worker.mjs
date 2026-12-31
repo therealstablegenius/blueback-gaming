@@ -2,7 +2,7 @@ import {addSchoolNavigation,lobbyResponse} from './medical/entrances.mjs';
 import {medical} from './medical/routes.mjs';
 const ROOT='/simulation-lab/';
 const SCHOOL_HOST='bluebackgaming.com';
-const publicCampus=new Set(['/university-directory.html','/bu-campus.js','/bu-campus.css','/bu-study-view.js','/bu-study-pass.js']);
+const publicCampus=new Set(['/university-directory.html','/bu-campus.js','/bu-campus.css','/bu-course-list.js','/bu-study-view.js','/bu-study-pass.js']);
 const names=['cdl','flight','dump','law','swim','broker','barber','specialty','blockchain'];
 const legacy=new Map(names.flatMap(n=>[[`/${n}-school`,`${n}-school.html`],[`/casino-floor/${n}-school.html`,`${n}-school.html`]]));
 legacy.set('/truck-driving-school','cdl-school.html');

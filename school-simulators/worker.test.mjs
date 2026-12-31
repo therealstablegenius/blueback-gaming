@@ -23,7 +23,7 @@ test('restricted tracks and source modules unavailable; no write API',async()=>{
 });
 test('public campus assets come only from isolated static bundle; shared pages and requests remain untouched',async()=>{
  const upstream=async()=>new Response('existing game');
- for(const path of ['/university-directory.html','/bu-campus.js','/bu-campus.css','/bu-study-view.js','/bu-study-pass.js']){
+ for(const path of ['/university-directory.html','/bu-campus.js','/bu-campus.css','/bu-course-list.js','/bu-study-view.js','/bu-study-pass.js']){
   const r=await handle(request(path),env,upstream);assert.equal(r.status,200);
   assert.equal(calls.at(-1),'/campus'+path);assert.equal(r.headers.get('cache-control'),'no-cache, no-transform');
   assert.equal((await handle(request(path,'POST'),env,upstream)).status,405);
@@ -43,7 +43,7 @@ test('only the exact lobby and intended school routes can be overlaid',()=>{
  assert.equal(config.name,'blueback-school-simulators');
  const home='bluebackgaming.com/';
  assert.equal(config.routes.filter(r=>r.pattern===home&&r.zone_name==='bluebackgaming.com').length,1);
- for(const route of config.routes.filter(r=>r.pattern!==home))assert.match(route.pattern,/^bluebackgaming\.com\/(?:blueback-university\/|medical-labs|ekg|anatomy|surgery|operating-room|simulation-lab|university|university-directory\.html|casino-floor\/institute\.html|bu-campus\.(?:js|css)|bu-study-(?:view|pass)\.js|casino-floor\/diesel\.html|truck-driving-school|simkit|(?:casino-floor\/)?(?:cdl|flight|dump|law|swim|broker|barber|specialty|blockchain)-school(?:\.html)?)\*$/);
+ for(const route of config.routes.filter(r=>r.pattern!==home))assert.match(route.pattern,/^bluebackgaming\.com\/(?:blueback-university\/|medical-labs|ekg|anatomy|surgery|operating-room|simulation-lab|university|university-directory\.html|casino-floor\/institute\.html|bu-campus\.(?:js|css)|bu-course-list\.js|bu-study-(?:view|pass)\.js|casino-floor\/diesel\.html|truck-driving-school|simkit|(?:casino-floor\/)?(?:cdl|flight|dump|law|swim|broker|barber|specialty|blockchain)-school(?:\.html)?)\*$/);
 });
 
 test('hands-on simulations become primary paths; Q&A routes redirect to action-based simulations',async()=>{

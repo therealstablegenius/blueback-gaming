@@ -11,7 +11,8 @@ mkdirSync(campus+'/casino-floor',{recursive:true});
 copyFileSync('axiom0-casino/floor/practice.html',campus+'/casino-floor/practice.html');
 buildCampus(campus,'');
 rmSync(campus+'/casino-floor',{recursive:true,force:true});
-rmSync(campus+'/bu-course-list.js',{force:true});
+// The legacy University landing imports this generated public course list.
+// Keep it with the directory assets so both entry points can initialize.
 const dir='dist-school-preview/casino-floor';
 for(const file of ['doctor-academy.html','doctor-academy.css','doctor-academy.js','doctor-academy-data.js','doctor-academy-model.js'])copyFileSync('school-simulators/doctor-academy/'+file,dir+'/'+file);
 const roster=JSON.parse(readFileSync('institute/SIMKIT-WORKFORCE.json','utf8')).workstreams;

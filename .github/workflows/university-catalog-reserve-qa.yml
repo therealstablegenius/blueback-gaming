@@ -1,0 +1,38 @@
+name: University catalog reserve QA
+on:
+  push:
+    branches: ['reserve/university-catalog-route-20261231']
+permissions:
+  contents: read
+concurrency:
+  group: university-catalog-reserve-qa
+  cancel-in-progress: false
+jobs:
+  test-school:
+    if: github.ref == 'refs/heads/reserve/university-catalog-route-20261231'
+    runs-on: ubuntu-latest
+    timeout-minutes: 25
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 24
+      - run: npm install --no-audit --no-fund
+      - name: School and registrar tests with fictional data
+        run: |
+          npm --prefix institute run test:simkit
+          npm --prefix institute test
+          node --test institute/coursework/test/*.test.mjs school-simulators/worker.test.mjs school-simulators/immersive.test.mjs school-simulators/doctor-academy.test.mjs
+      - run: npm install --no-save --package-lock=false playwright
+      - run: npx playwright install --with-deps chromium
+      - name: Assemble and exercise the exact isolated school bundle
+        run: |
+          node school-simulators/build.mjs
+          node institute/coursework/test/metacognitive-algebra-browser.mjs
+          node institute/coursework/test/career-spreadsheet-browser.mjs
+          node institute/coursework/test/study-smart-browser.mjs
+          node institute/coursework/test/bridge-campus-browser.mjs
+          node institute/coursework/test/campus-navigation-browser.mjs
+          node school-simulators/campus-worker-browser.mjs
+          node school-simulators/doctor-academy-browser.mjs
+          node school-simulators/immersive-browser.mjs
