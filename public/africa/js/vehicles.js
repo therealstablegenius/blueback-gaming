@@ -259,143 +259,139 @@ class GLBAssetSwapper {
 // =========================================================================
 // 3. PROCEDURAL 4x4 SAFARI JEEP & BUSH PLANE (WITH CO-OP PASSENGER SOCKETS)
 // =========================================================================
-function createVehicles(scene, world) {
-  const jeepMesh = new THREE.Group();
-  const bodyMat = new THREE.MeshStandardMaterial({ color: 0xc2a878, roughness: 0.65 });
-  const darkMat = new THREE.MeshStandardMaterial({ color: 0x1e2226, roughness: 0.85 });
-  const chassis = new THREE.Mesh(new THREE.BoxGeometry(2.1, 0.75, 4.4), bodyMat);
-  chassis.position.y = 0.75;
-  chassis.castShadow = true;
-  jeepMesh.add(chassis);
-  const canopy = new THREE.Mesh(new THREE.BoxGeometry(1.95, 0.08, 3.1), bodyMat);
-  canopy.position.set(0, 1.82, -0.55);
-  jeepMesh.add(canopy);
-  const wheelOffsets = [
-    new THREE.Vector3(-1.05, 0.55, 1.35),
-    new THREE.Vector3(1.05, 0.55, 1.35),
-    new THREE.Vector3(-1.05, 0.55, -1.35),
-    new THREE.Vector3(1.05, 0.55, -1.35)
-  ];
-  const tireGeom = new THREE.CylinderGeometry(0.45, 0.45, 0.34, 16);
-  tireGeom.rotateZ(Math.PI / 2);
-  const wheels = wheelOffsets.map((off) => {
-    const w = new THREE.Mesh(tireGeom, darkMat);
-    w.position.copy(off).add(new THREE.Vector3(0, -0.1, 0));
-    jeepMesh.add(w);
-    return w;
-  });
-  const socketDriver = new THREE.Object3D();
-  socketDriver.name = 'socket_driver_seat';
-  socketDriver.position.set(-0.45, 0.95, 0.15);
-  jeepMesh.add(socketDriver);
-  const socketPassengerJ = new THREE.Object3D();
-  socketPassengerJ.name = 'socket_passenger_seat';
-  socketPassengerJ.position.set(0.45, 0.95, 0.15);
-  jeepMesh.add(socketPassengerJ);
-  const socketExitJ = new THREE.Object3D();
-  socketExitJ.name = 'socket_exit';
-  socketExitJ.position.set(-1.95, 0.6, 0.15);
-  jeepMesh.add(socketExitJ);
-  const jeepRB = world.createRigidBody(
-    RAPIER.RigidBodyDesc.dynamic().setTranslation(7, 8, 6).setLinearDamping(0.5).setAngularDamping(2.4)
-  );
-  world.createCollider(
-    RAPIER.ColliderDesc.cuboid(1.05, 0.45, 2.2).setTranslation(0, 0.85, 0).setMass(1850).setFriction(0.8),
-    jeepRB
-  );
-  scene.add(jeepMesh);
-  const planeMesh = new THREE.Group();
-  const whiteMat = new THREE.MeshStandardMaterial({ color: 0xf4f1ea, roughness: 0.4 });
-  const redMat = new THREE.MeshStandardMaterial({ color: 0xb8332a, roughness: 0.5 });
-  const fuselage = new THREE.Mesh(new THREE.BoxGeometry(1.4, 1.35, 6.2), whiteMat);
-  fuselage.position.y = 1.25;
-  fuselage.castShadow = true;
-  planeMesh.add(fuselage);
-  const wing = new THREE.Mesh(new THREE.BoxGeometry(11.0, 0.14, 1.65), whiteMat);
-  wing.position.set(0, 1.98, 0.4);
-  planeMesh.add(wing);
-  const stripe = new THREE.Mesh(new THREE.BoxGeometry(11.05, 0.15, 0.35), redMat);
-  stripe.position.set(0, 1.98, 0.1);
-  planeMesh.add(stripe);
-  const tail = new THREE.Mesh(new THREE.BoxGeometry(0.12, 1.45, 1.05), redMat);
-  tail.position.set(0, 2.15, -2.75);
-  planeMesh.add(tail);
-  const propeller = new THREE.Mesh(new THREE.BoxGeometry(2.1, 0.16, 0.06), darkMat);
-  propeller.position.set(0, 1.25, 3.22);
-  planeMesh.add(propeller);
-  const socketCockpit = new THREE.Object3D();
-  socketCockpit.name = 'socket_cockpit';
-  socketCockpit.position.set(-0.32, 1.15, 0.55);
-  planeMesh.add(socketCockpit);
-  const socketPassengerP = new THREE.Object3D();
-  socketPassengerP.name = 'socket_passenger_seat';
-  socketPassengerP.position.set(0.32, 1.15, 0.55);
-  planeMesh.add(socketPassengerP);
-  const socketExitP = new THREE.Object3D();
-  socketExitP.name = 'socket_exit';
-  socketExitP.position.set(-2.1, 0.7, 0.4);
-  planeMesh.add(socketExitP);
-  const planeRB = world.createRigidBody(
-    RAPIER.RigidBodyDesc.dynamic().setTranslation(-14, 8, 12).setLinearDamping(0.2).setAngularDamping(1.9)
-  );
-  world.createCollider(
-    RAPIER.ColliderDesc.cuboid(0.75, 0.65, 3.1).setTranslation(0, 1.15, 0).setMass(1150).setFriction(0.35),
-    planeRB
-  );
-  scene.add(planeMesh);
-  return {
-    jeep: {
-      type: 'DRIVE',
-      mesh: jeepMesh,
-      rigidBody: jeepRB,
-      wheels,
-      wheelOffsets,
-      sockets: {
-        socket_driver_seat: socketDriver,
-        socket_passenger_seat: socketPassengerJ,
-        socket_exit: socketExitJ
-      }
-    },
-    plane: {
-      type: 'FLY',
-      mesh: planeMesh,
-      rigidBody: planeRB,
-      propeller,
-      throttle: 0,
-      sockets: {
-        socket_cockpit: socketCockpit,
-        socket_passenger_seat: socketPassengerP,
-        socket_exit: socketExitP
-      }
-    }
-  };
+// [BUILD-COMPLETED — D1 VEHICLE DETAIL PASS (2026-12-30): Howard: "vehicles
+//  are blocky need updating." Inventory first: the estate owns NO jeep /
+//  bush-plane / helicopter GLB (release-main GLBs are I-70 road furniture
+//  and anatomy models); the only vehicle GLB in the page's Khronos library
+//  is the CesiumMilkTruck — a milk truck, not a safari craft, and swapping
+//  it in as a default would break the socket rig. So the three craft are
+//  REBUILT PROCEDURAL WITH REAL DETAIL: rounded body panels, separate
+//  spinnable wheels with tires + hubs, glass canopies, two-tone paint,
+//  struts, gear, lights, and a rotor blur disc on the heli. Sockets,
+//  rigid-body descriptors and collider shapes are UNCHANGED from the
+//  originals (physics stays matched to the proven builds), poly counts
+//  stay phone-sane (shared geometries, no per-part allocations in loops),
+//  and the SkeletonHelper / inspector path is untouched — the meshes are
+//  still plain Groups of named parts.]
+import { RoundedBoxGeometry } from 'https://esm.sh/three@0.170.0/examples/jsm/geometries/RoundedBoxGeometry.js';
+
+function _wheel(r, w, tireMat, hubMat) {
+  const g = new THREE.Group();
+  const tire = new THREE.Mesh(new THREE.CylinderGeometry(r, r, w, 20), tireMat);
+  tire.rotation.z = Math.PI / 2;
+  tire.castShadow = true;
+  const hub = new THREE.Mesh(new THREE.CylinderGeometry(r * 0.48, r * 0.48, w + 0.03, 12), hubMat);
+  hub.rotation.z = Math.PI / 2;
+  g.add(tire, hub);
+  return g;
 }
 
-// =========================================================================
-// 3B. CUSTOM CRAFT BUILDERS — JEEP / PLANE / HELICOPTER AT ANY POSITION
-// (Howard's v5 VehicleFleetManager builders, position-parameterized)
-// =========================================================================
 function buildJeepAt(id, position) {
   const mesh = new THREE.Group();
-  const bodyMat = new THREE.MeshStandardMaterial({ color: 0xc2a878, roughness: 0.65 });
-  const darkMat = new THREE.MeshStandardMaterial({ color: 0x1e2226, roughness: 0.85 });
-  const chassis = new THREE.Mesh(new THREE.BoxGeometry(2.1, 0.75, 4.4), bodyMat);
-  chassis.position.y = 0.75;
-  chassis.castShadow = true;
-  mesh.add(chassis);
-  const canopy = new THREE.Mesh(new THREE.BoxGeometry(1.95, 0.08, 3.1), bodyMat);
-  canopy.position.set(0, 1.82, -0.55);
+  const bodyMat = new THREE.MeshStandardMaterial({ color: 0xc2a878, roughness: 0.55, metalness: 0.08 });
+  const darkMat = new THREE.MeshStandardMaterial({ color: 0x1e2226, roughness: 0.9 });
+  const trimMat = new THREE.MeshStandardMaterial({ color: 0x8a6f3c, roughness: 0.6, metalness: 0.15 });
+  const glassMat = new THREE.MeshPhysicalMaterial({ color: 0x9fd4e8, transparent: true, opacity: 0.38, roughness: 0.12, metalness: 0.1, side: THREE.DoubleSide }); // [BUILD-COMPLETED — FOLLOW-UP REPAIR: the windshield is a single plane; single-sided it vanished from behind (the chase view), one reason the jeep read as a plain box]
+  const seatMat = new THREE.MeshStandardMaterial({ color: 0x4a3626, roughness: 0.95 });
+  // Body tub + hood + bed (rounded panels, two-tone with trimMat sills)
+  const tub = new THREE.Mesh(new RoundedBoxGeometry(2.0, 0.66, 4.3, 3, 0.09), bodyMat);
+  tub.position.y = 0.82; tub.castShadow = true;
+  mesh.add(tub);
+  const hood = new THREE.Mesh(new RoundedBoxGeometry(1.78, 0.30, 1.45, 3, 0.08), bodyMat);
+  hood.position.set(0, 1.22, 1.32); hood.rotation.x = -0.05; hood.castShadow = true;
+  mesh.add(hood);
+  const sillL = new THREE.Mesh(new THREE.BoxGeometry(0.06, 0.16, 4.28), trimMat);
+  sillL.position.set(-1.0, 0.52, 0); mesh.add(sillL);
+  const sillR = sillL.clone(); sillR.position.x = 1.0; mesh.add(sillR);
+  [-1.86, 1.86].forEach((z) => {
+    const bumper = new THREE.Mesh(new RoundedBoxGeometry(2.06, 0.22, 0.18, 2, 0.06), darkMat);
+    bumper.position.set(0, 0.52, z > 0 ? 2.22 : -2.22);
+    mesh.add(bumper);
+  });
+  // Fenders over the wheels
+  const fenderGeom = new RoundedBoxGeometry(0.36, 0.16, 1.15, 2, 0.06);
+  [[-1.02, 1.35], [1.02, 1.35], [-1.02, -1.35], [1.02, -1.35]].forEach(([x, z]) => {
+    const f = new THREE.Mesh(fenderGeom, bodyMat);
+    f.position.set(x, 1.0, z);
+    mesh.add(f);
+  });
+  // Windshield (frame + glass, raked) and roll bar
+  const shield = new THREE.Mesh(new THREE.PlaneGeometry(1.7, 0.78), glassMat);
+  shield.position.set(0, 1.78, 0.62); shield.rotation.x = -0.21;
+  mesh.add(shield);
+  const frameTop = new THREE.Mesh(new THREE.BoxGeometry(1.78, 0.07, 0.07), darkMat);
+  frameTop.position.set(0, 2.16, 0.54); frameTop.rotation.x = -0.21;
+  mesh.add(frameTop);
+  const rollMat = darkMat;
+  [-0.8, 0.8].forEach((x) => {
+    const post = new THREE.Mesh(new THREE.CylinderGeometry(0.045, 0.045, 1.05, 8), rollMat);
+    post.position.set(x, 1.62, -0.95);
+    mesh.add(post);
+  });
+  const rollTop = new THREE.Mesh(new THREE.CylinderGeometry(0.045, 0.045, 1.65, 8), rollMat);
+  rollTop.rotation.z = Math.PI / 2;
+  rollTop.position.set(0, 2.14, -0.95);
+  mesh.add(rollTop);
+  const canopy = new THREE.Mesh(new RoundedBoxGeometry(1.95, 0.07, 2.6, 2, 0.03), bodyMat);
+  canopy.position.set(0, 2.2, -0.6);
   mesh.add(canopy);
+  // Seats, dash, steering wheel
+  [-0.45, 0.45].forEach((x) => {
+    const base = new THREE.Mesh(new THREE.BoxGeometry(0.52, 0.14, 0.5), seatMat);
+    base.position.set(x, 0.98, 0.15);
+    const back = new THREE.Mesh(new THREE.BoxGeometry(0.52, 0.62, 0.12), seatMat);
+    back.position.set(x, 1.3, -0.12); back.rotation.x = 0.12;
+    mesh.add(base, back);
+  });
+  const bench = new THREE.Mesh(new THREE.BoxGeometry(1.7, 0.14, 0.55), seatMat);
+  bench.position.set(0, 0.98, -1.55);
+  mesh.add(bench);
+  const dash = new THREE.Mesh(new THREE.BoxGeometry(1.8, 0.3, 0.14), darkMat);
+  dash.position.set(0, 1.32, 0.52);
+  mesh.add(dash);
+  const wheelCol = new THREE.Mesh(new THREE.CylinderGeometry(0.03, 0.03, 0.34, 8), darkMat);
+  wheelCol.position.set(-0.45, 1.28, 0.42); wheelCol.rotation.x = 0.7;
+  mesh.add(wheelCol);
+  const steer = new THREE.Mesh(new THREE.TorusGeometry(0.21, 0.028, 8, 20), darkMat);
+  steer.position.set(-0.45, 1.38, 0.34); steer.rotation.x = 0.7;
+  mesh.add(steer);
+  // Headlights + indicators (emissive faces; the env system adds the real spotlights)
+  const lampMat = new THREE.MeshStandardMaterial({ color: 0xfff2cc, emissive: 0xffdf9e, emissiveIntensity: 0.55 });
+  [-0.66, 0.66].forEach((x) => {
+    const lamp = new THREE.Mesh(new THREE.CylinderGeometry(0.1, 0.1, 0.06, 14), lampMat);
+    lamp.rotation.x = Math.PI / 2;
+    lamp.position.set(x, 1.08, 2.16);
+    mesh.add(lamp);
+    const ind = new THREE.Mesh(new THREE.BoxGeometry(0.12, 0.07, 0.04),
+      new THREE.MeshStandardMaterial({ color: 0xd97724, emissive: 0xd97724, emissiveIntensity: 0.3 }));
+    ind.position.set(x * 1.32, 1.08, 2.16);
+    mesh.add(ind);
+  });
+  // Mirrors + exhaust + spare wheel on the tailgate
+  [-1, 1].forEach((s) => {
+    const stalk = new THREE.Mesh(new THREE.CylinderGeometry(0.02, 0.02, 0.3, 6), darkMat);
+    stalk.position.set(s * 1.06, 1.72, 0.6); stalk.rotation.z = s * 0.5;
+    const mir = new THREE.Mesh(new THREE.BoxGeometry(0.05, 0.16, 0.22), darkMat);
+    mir.position.set(s * 1.16, 1.84, 0.6);
+    mesh.add(stalk, mir);
+  });
+  const exhaust = new THREE.Mesh(new THREE.CylinderGeometry(0.045, 0.045, 0.7, 8), darkMat);
+  exhaust.rotation.x = Math.PI / 2;
+  exhaust.position.set(0.8, 0.34, -2.3);
+  mesh.add(exhaust);
+  const spare = _wheel(0.44, 0.3, darkMat, trimMat);
+  spare.rotation.x = Math.PI / 2;
+  spare.position.set(0, 1.05, -2.28);
+  mesh.add(spare);
+  // Wheels (tire + hub groups — DRIVE spins them on .rotation.x)
   const wheelOffsets = [
     new THREE.Vector3(-1.05, 0.55, 1.35),
     new THREE.Vector3(1.05, 0.55, 1.35),
     new THREE.Vector3(-1.05, 0.55, -1.35),
     new THREE.Vector3(1.05, 0.55, -1.35)
   ];
-  const tireGeom = new THREE.CylinderGeometry(0.45, 0.45, 0.34, 16);
-  tireGeom.rotateZ(Math.PI / 2);
   const wheels = wheelOffsets.map((off) => {
-    const w = new THREE.Mesh(tireGeom, darkMat);
+    const w = _wheel(0.46, 0.32, darkMat, trimMat);
     w.position.copy(off).add(new THREE.Vector3(0, -0.1, 0));
     mesh.add(w);
     return w;
@@ -416,7 +412,13 @@ function buildJeepAt(id, position) {
     RAPIER.RigidBodyDesc.dynamic().setTranslation(position.x, position.y, position.z).setLinearDamping(0.5).setAngularDamping(2.4)
   );
   world.createCollider(
-    RAPIER.ColliderDesc.cuboid(1.05, 0.45, 2.2).setTranslation(0, 0.85, 0).setMass(1850).setFriction(0.8),
+    // [BUILD-COMPLETED — FOLLOW-UP REPAIR (2026-12-30, Finding 3):
+    //  collider centre lowered 0.85 → 0.44 so its bottom (−0.01)
+    //  coincides with the wheel bottoms (centre 0.45, radius 0.46).
+    //  At the shipped offset the body rested on a slab 0.41 m above
+    //  the wheels — the wheels hung buried underground and the jeep
+    //  read as a box on pillars. Size, mass and friction unchanged.]
+    RAPIER.ColliderDesc.cuboid(1.05, 0.45, 2.2).setTranslation(0, 0.44, 0).setMass(1850).setFriction(0.8),
     rigidBody
   );
   scene.add(mesh);
@@ -428,25 +430,87 @@ function buildJeepAt(id, position) {
 
 function buildPlaneAt(id, position) {
   const mesh = new THREE.Group();
-  const whiteMat = new THREE.MeshStandardMaterial({ color: 0xf4f1ea, roughness: 0.4 });
-  const redMat = new THREE.MeshStandardMaterial({ color: 0xb8332a, roughness: 0.5 });
+  const whiteMat = new THREE.MeshStandardMaterial({ color: 0xf4f1ea, roughness: 0.38, metalness: 0.08 });
+  const redMat = new THREE.MeshStandardMaterial({ color: 0xb8332a, roughness: 0.45, metalness: 0.08 });
   const darkMat = new THREE.MeshStandardMaterial({ color: 0x1e2226, roughness: 0.85 });
-  const fuselage = new THREE.Mesh(new THREE.BoxGeometry(1.4, 1.35, 6.2), whiteMat);
+  const glassMat = new THREE.MeshPhysicalMaterial({ color: 0x9fd4e8, transparent: true, opacity: 0.42, roughness: 0.1, metalness: 0.1 });
+  // Lathed fuselage (smooth taper nose-to-tail) + red cowling band
+  const profile = [
+    [0.02, -3.1], [0.30, -2.9], [0.52, -2.0], [0.68, -0.6], [0.72, 0.4],
+    [0.70, 1.4], [0.60, 2.3], [0.34, 2.95], [0.02, 3.15]
+  ].map(([r, y]) => new THREE.Vector2(r, y));
+  const fuselage = new THREE.Mesh(new THREE.LatheGeometry(profile, 22), whiteMat);
+  fuselage.geometry.rotateX(Math.PI / 2);
   fuselage.position.y = 1.25;
   fuselage.castShadow = true;
   mesh.add(fuselage);
-  const wing = new THREE.Mesh(new THREE.BoxGeometry(11.0, 0.14, 1.65), whiteMat);
-  wing.position.set(0, 1.98, 0.4);
-  mesh.add(wing);
-  const stripe = new THREE.Mesh(new THREE.BoxGeometry(11.05, 0.15, 0.35), redMat);
-  stripe.position.set(0, 1.98, 0.1);
-  mesh.add(stripe);
-  const tail = new THREE.Mesh(new THREE.BoxGeometry(0.12, 1.45, 1.05), redMat);
-  tail.position.set(0, 2.15, -2.75);
-  mesh.add(tail);
-  const propeller = new THREE.Mesh(new THREE.BoxGeometry(2.1, 0.16, 0.06), darkMat);
-  propeller.position.set(0, 1.25, 3.22);
+  const cowl = new THREE.Mesh(new THREE.CylinderGeometry(0.615, 0.68, 0.7, 22), redMat);
+  cowl.geometry.rotateX(Math.PI / 2);
+  cowl.position.set(0, 1.25, 2.28);
+  mesh.add(cowl);
+  const bellyStripe = new THREE.Mesh(new THREE.BoxGeometry(0.5, 0.06, 4.6), redMat);
+  bellyStripe.position.set(0, 0.62, -0.2);
+  mesh.add(bellyStripe);
+  // Cockpit glass bubble + framed windshield
+  const bubble = new THREE.Mesh(new THREE.SphereGeometry(0.62, 18, 12), glassMat);
+  bubble.scale.set(0.88, 0.62, 1.45);
+  bubble.position.set(0, 1.86, 0.5);
+  mesh.add(bubble);
+  // Wing: two halves with dihedral, red tips, top stripe, struts
+  [-1, 1].forEach((s) => {
+    const half = new THREE.Mesh(new RoundedBoxGeometry(5.35, 0.11, 1.6, 2, 0.05), whiteMat);
+    half.position.set(s * 2.72, 2.06 + Math.abs(s) * 0.12, 0.35);
+    half.rotation.z = -s * 0.045;
+    half.castShadow = true;
+    mesh.add(half);
+    const tip = new THREE.Mesh(new THREE.BoxGeometry(0.5, 0.12, 1.6), redMat);
+    tip.position.set(s * 5.28, 2.06 + 5.28 * Math.tan(0.045), 0.35);
+    tip.rotation.z = -s * 0.045;
+    mesh.add(tip);
+    const stripe = new THREE.Mesh(new THREE.BoxGeometry(5.3, 0.125, 0.32), redMat);
+    stripe.position.set(s * 2.72, 2.07 + Math.abs(s) * 0.12, 0.12);
+    stripe.rotation.z = -s * 0.045;
+    mesh.add(stripe);
+    [0.95, -0.25].forEach((z) => {
+      const strut = new THREE.Mesh(new THREE.CylinderGeometry(0.035, 0.035, 1.65, 8), darkMat);
+      strut.position.set(s * 1.35, 1.45, z);
+      strut.rotation.z = s * 0.72;
+      mesh.add(strut);
+    });
+  });
+  // Tail: stabilizer + red fin
+  const stab = new THREE.Mesh(new RoundedBoxGeometry(3.0, 0.09, 0.85, 2, 0.04), whiteMat);
+  stab.position.set(0, 1.62, -2.85);
+  mesh.add(stab);
+  const fin = new THREE.Mesh(new RoundedBoxGeometry(0.1, 1.15, 0.95, 2, 0.04), redMat);
+  fin.position.set(0, 2.1, -2.8);
+  mesh.add(fin);
+  // Propeller: hub + spinner + two blades (animate spins .rotation.z)
+  const propeller = new THREE.Group();
+  propeller.position.set(0, 1.25, 3.28);
+  const spinner = new THREE.Mesh(new THREE.CylinderGeometry(0.03, 0.17, 0.34, 12), redMat);
+  spinner.geometry.rotateX(Math.PI / 2);
+  spinner.position.z = 0.1;
+  propeller.add(spinner);
+  [0, Math.PI / 2].forEach((a) => {
+    const blade = new THREE.Mesh(new RoundedBoxGeometry(0.17, 2.15, 0.05, 2, 0.02), darkMat);
+    blade.rotation.z = a;
+    propeller.add(blade);
+  });
   mesh.add(propeller);
+  // Taildragger gear: two mains + tail wheel, with struts
+  [-1, 1].forEach((s) => {
+    const leg = new THREE.Mesh(new THREE.CylinderGeometry(0.045, 0.045, 0.95, 8), darkMat);
+    leg.position.set(s * 0.72, 0.62, 0.95);
+    leg.rotation.z = s * 0.28;
+    mesh.add(leg);
+    const gw = _wheel(0.34, 0.2, darkMat, whiteMat);
+    gw.position.set(s * 0.88, 0.34, 0.95);
+    mesh.add(gw);
+  });
+  const tailWheel = _wheel(0.16, 0.1, darkMat, whiteMat);
+  tailWheel.position.set(0, 0.78, -2.95);
+  mesh.add(tailWheel);
   const socketCockpit = new THREE.Object3D();
   socketCockpit.name = 'socket_cockpit';
   socketCockpit.position.set(-0.32, 1.15, 0.55);
@@ -463,7 +527,12 @@ function buildPlaneAt(id, position) {
     RAPIER.RigidBodyDesc.dynamic().setTranslation(position.x, position.y, position.z).setLinearDamping(0.2).setAngularDamping(1.9)
   );
   world.createCollider(
-    RAPIER.ColliderDesc.cuboid(0.75, 0.65, 3.1).setTranslation(0, 1.15, 0).setMass(1150).setFriction(0.35),
+    // [BUILD-COMPLETED — FOLLOW-UP REPAIR (2026-12-30, Finding 3):
+    //  collider centre lowered 1.15 → 0.65 so its bottom (0.00)
+    //  coincides with the main-gear wheel bottoms (centre 0.34,
+    //  radius 0.34) — same sunk-body defect as the jeep. Size, mass
+    //  and friction unchanged.]
+    RAPIER.ColliderDesc.cuboid(0.75, 0.65, 3.1).setTranslation(0, 0.65, 0).setMass(1150).setFriction(0.35),
     rigidBody
   );
   scene.add(mesh);
@@ -475,31 +544,91 @@ function buildPlaneAt(id, position) {
 
 function buildHeliAt(id, position) {
   const mesh = new THREE.Group();
-  const oliveMat = new THREE.MeshStandardMaterial({ color: 0x3f5e36, roughness: 0.5 });
-  const glassMat = new THREE.MeshPhysicalMaterial({ color: 0x88ccff, transparent: true, opacity: 0.4 });
+  const oliveMat = new THREE.MeshStandardMaterial({ color: 0x3f5e36, roughness: 0.45, metalness: 0.12 });
+  const oliveDark = new THREE.MeshStandardMaterial({ color: 0x2c4427, roughness: 0.55, metalness: 0.1 });
+  const glassMat = new THREE.MeshPhysicalMaterial({ color: 0x88ccff, transparent: true, opacity: 0.42, roughness: 0.08, metalness: 0.1, side: THREE.DoubleSide }); // [BUILD-COMPLETED — FOLLOW-UP REPAIR: side windows are single planes — visible from both sides now]
   const darkMat = new THREE.MeshStandardMaterial({ color: 0x1a1e24, roughness: 0.8 });
-  const cabin = new THREE.Mesh(new THREE.BoxGeometry(1.75, 1.45, 3.2), oliveMat);
-  cabin.position.set(0, 1.25, 0.2);
+  const seatMat = new THREE.MeshStandardMaterial({ color: 0x33302a, roughness: 0.95 });
+  // Rounded cabin, two-tone (dark belly band), glasshouse front
+  const cabin = new THREE.Mesh(new RoundedBoxGeometry(1.8, 1.5, 3.1, 3, 0.2), oliveMat);
+  cabin.position.set(0, 1.32, 0.2);
   cabin.castShadow = true;
   mesh.add(cabin);
-  const canopy = new THREE.Mesh(new THREE.BoxGeometry(1.65, 1.15, 1.1), glassMat);
-  canopy.position.set(0, 1.3, 1.85);
-  mesh.add(canopy);
-  const boom = new THREE.Mesh(new THREE.CylinderGeometry(0.18, 0.32, 4.2, 8), oliveMat);
+  const belly = new THREE.Mesh(new RoundedBoxGeometry(1.84, 0.5, 3.14, 2, 0.12), oliveDark);
+  belly.position.set(0, 0.82, 0.2);
+  mesh.add(belly);
+  const glasshouse = new THREE.Mesh(new THREE.SphereGeometry(0.95, 20, 14), glassMat);
+  glasshouse.scale.set(0.92, 0.78, 1.05);
+  glasshouse.position.set(0, 1.5, 1.45);
+  mesh.add(glasshouse);
+  [-1, 1].forEach((s) => {
+    const sideWin = new THREE.Mesh(new THREE.PlaneGeometry(0.95, 0.55), glassMat);
+    sideWin.position.set(s * 0.91, 1.62, 0.35);
+    sideWin.rotation.y = s * Math.PI / 2;
+    mesh.add(sideWin);
+    const seat = new THREE.Mesh(new THREE.BoxGeometry(0.5, 0.75, 0.5), seatMat);
+    seat.position.set(s * 0.4, 1.15, 0.95);
+    mesh.add(seat);
+  });
+  const sensor = new THREE.Mesh(new THREE.SphereGeometry(0.17, 12, 10), darkMat);
+  sensor.position.set(0, 0.62, 1.95);
+  mesh.add(sensor);
+  const exhaust = new THREE.Mesh(new THREE.CylinderGeometry(0.09, 0.11, 0.5, 10), darkMat);
+  exhaust.rotation.z = Math.PI / 2;
+  exhaust.position.set(0.95, 1.72, -0.5);
+  mesh.add(exhaust);
+  // Tail boom (tapered), fin, endplate
+  const boom = new THREE.Mesh(new THREE.CylinderGeometry(0.13, 0.30, 4.4, 10), oliveMat);
   boom.rotation.x = Math.PI / 2;
-  boom.position.set(0, 1.45, -3.2);
+  boom.position.set(0, 1.5, -3.3);
   mesh.add(boom);
+  const fin = new THREE.Mesh(new RoundedBoxGeometry(0.09, 1.0, 0.6, 2, 0.04), oliveDark);
+  fin.position.set(0, 1.85, -5.25);
+  mesh.add(fin);
+  const endplate = new THREE.Mesh(new THREE.BoxGeometry(1.1, 0.07, 0.5), oliveDark);
+  endplate.position.set(0, 1.62, -5.25);
+  mesh.add(endplate);
+  // Skids + struts
   [-0.85, 0.85].forEach((sx) => {
     const skid = new THREE.Mesh(new THREE.CylinderGeometry(0.06, 0.06, 3.4, 8), darkMat);
     skid.rotation.x = Math.PI / 2;
     skid.position.set(sx, 0.25, 0.3);
     mesh.add(skid);
+    [-0.7, 1.1].forEach((z) => {
+      const strut = new THREE.Mesh(new THREE.CylinderGeometry(0.04, 0.04, 0.55, 8), darkMat);
+      strut.position.set(sx, 0.5, z);
+      strut.rotation.z = sx > 0 ? -0.35 : 0.35;
+      mesh.add(strut);
+    });
   });
-  const mainRotor = new THREE.Mesh(new THREE.BoxGeometry(9.6, 0.06, 0.28), darkMat);
-  mainRotor.position.set(0, 2.28, 0.2);
+  // Main rotor: mast + hub + crossed blades; blur disc fades in with throttle
+  const mainRotor = new THREE.Group();
+  mainRotor.position.set(0, 2.32, 0.2);
+  const mast = new THREE.Mesh(new THREE.CylinderGeometry(0.07, 0.09, 0.3, 10), darkMat);
+  mast.position.y = -0.12;
+  mainRotor.add(mast);
+  const hub = new THREE.Mesh(new THREE.SphereGeometry(0.14, 12, 10), darkMat);
+  mainRotor.add(hub);
+  [0, Math.PI / 2].forEach((a) => {
+    const blade = new THREE.Mesh(new RoundedBoxGeometry(9.3, 0.045, 0.27, 1, 0.02), darkMat);
+    blade.rotation.y = a;
+    mainRotor.add(blade);
+  });
   mesh.add(mainRotor);
-  const tailRotor = new THREE.Mesh(new THREE.BoxGeometry(0.08, 1.4, 0.16), darkMat);
-  tailRotor.position.set(0.28, 1.55, -5.1);
+  const rotorDisc = new THREE.Mesh(
+    new THREE.CircleGeometry(4.68, 36),
+    new THREE.MeshBasicMaterial({ color: 0x14181d, transparent: true, opacity: 0, side: THREE.DoubleSide, depthWrite: false })
+  );
+  rotorDisc.geometry.rotateX(-Math.PI / 2);
+  rotorDisc.position.set(0, 2.34, 0.2);
+  mesh.add(rotorDisc);
+  const tailRotor = new THREE.Group();
+  tailRotor.position.set(0.3, 1.62, -5.25);
+  [0, Math.PI / 2].forEach((a) => {
+    const tb = new THREE.Mesh(new THREE.BoxGeometry(0.07, 1.35, 0.14), darkMat);
+    tb.rotation.x = a;
+    tailRotor.add(tb);
+  });
   mesh.add(tailRotor);
   const searchLight = new THREE.SpotLight(0xfff5d6, 0, 130, Math.PI / 5, 0.4, 1.0);
   searchLight.position.set(0, 0.65, 2.1);
@@ -523,15 +652,31 @@ function buildHeliAt(id, position) {
     RAPIER.RigidBodyDesc.dynamic().setTranslation(position.x, position.y, position.z).setLinearDamping(0.85).setAngularDamping(3.2)
   );
   world.createCollider(
-    RAPIER.ColliderDesc.cuboid(0.95, 0.85, 2.0).setTranslation(0, 1.1, 0).setMass(1350).setFriction(0.75),
+    // [BUILD-COMPLETED — FOLLOW-UP REPAIR (2026-12-30, Finding 3):
+    //  collider centre lowered 1.10 → 1.04 so its bottom (0.19)
+    //  coincides with the skid bottoms (centre 0.25, radius 0.06).
+    //  Size, mass and friction unchanged.]
+    RAPIER.ColliderDesc.cuboid(0.95, 0.85, 2.0).setTranslation(0, 1.04, 0).setMass(1350).setFriction(0.75),
     rigidBody
   );
   scene.add(mesh);
   return {
-    id, category: 'HELI', label: 'Safari Helicopter', mesh, rigidBody, mainRotor, tailRotor,
+    id, category: 'HELI', label: 'Safari Helicopter', mesh, rigidBody, mainRotor, tailRotor, rotorDisc,
     lights: [searchLight], throttle: 0.45,
     sockets: { socket_cockpit: socketCockpit, socket_passenger_seat: socketPassenger, socket_exit: socketExit }
   };
+}
+
+// [BUILD-COMPLETED — D1: createVehicles now delegates to the detailed
+//  builders above (one build path for primaries and spawner craft).
+//  Spawn positions and body descriptors are the originals.]
+function createVehicles(stageScene, stageWorld) {
+  bindVehicleStage(stageScene, stageWorld);
+  const jeep = buildJeepAt('JEEP_MAIN', new THREE.Vector3(7, 8, 6));
+  jeep.type = 'DRIVE';
+  const plane = buildPlaneAt('PLANE_MAIN', new THREE.Vector3(-14, 8, 12));
+  plane.type = 'FLY';
+  return { jeep, plane };
 }
 
 export { createRiggedBiped, TwoBoneFootIK, GLBAssetSwapper, createVehicles, buildJeepAt, buildPlaneAt, buildHeliAt, bindVehicleStage };

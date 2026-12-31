@@ -41,7 +41,7 @@ export function localServer(core,options={}){
   for(const f of ['misfits-theatre.css','presented-by.css','presented-by.js','storefront.css','storefront.js','terms.html']){
     if(fs.existsSync(path.join(root,f)))assets['/'+f]=f;
   }
-  for(const name of ['blueback-university','hells-half-acre','hooligan-kc','hooligan-kc-3d','misfits',
+  for(const name of ['africa/js','blueback-university','hells-half-acre','hooligan-kc','hooligan-kc-3d','misfits',
     'night-shift-on-the-river','no-one-can-hear-you-scream','the-don-saga','the-holler',
     'what-the-mind-cannot','what-the-mind-cannot-3d']){
     const dir=path.join(root,name);

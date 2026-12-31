@@ -22,6 +22,9 @@
       backdrop-filter: blur(10px);
       border-radius: 10px;
       box-shadow: 0 10px 28px rgba(0, 0, 0, 0.5);
+      /* [BUILD-COMPLETED: panels may scroll vertically on touch —
+         body is touch-action:none for the game, panels opt back in.] */
+      touch-action: pan-y;
     }
 
     /* Top-Left: Continental Teleporter, Weather, GLB Loader & Multiplayer */
@@ -98,6 +101,13 @@
     #right-hud {
       position: fixed; top: 12px; right: 12px; z-index: 1000;
       width: 235px; padding: 10px; max-height: calc(100vh - 105px); overflow-y: auto;
+      transition: transform 0.2s ease;
+    }
+    /* [BUILD-COMPLETED: right panel collapse, mirroring the left.] */
+    #right-hud.collapsed { transform: translateX(262px); }
+    #toggle-right-btn {
+      position: fixed; top: 12px; right: 12px; z-index: 1001;
+      display: none; padding: 7px 10px;
     }
     #radar-canvas {
       width: 196px; height: 196px; border-radius: 50%;
@@ -136,6 +146,40 @@
       display: inline-block; padding: 2px 8px; border-radius: 4px;
       background: #2f855a; font-weight: 700; margin-right: 6px;
     }
+
+    /* [BUILD-COMPLETED — PHONE LAYOUT (Defect 1, 2026-12-30): at phone
+       widths the two fixed panels (315px + 235px) were wider than the
+       screen together and overlapped each other, the radar and the
+       Hide button. Under 640px: the left panel becomes a drawer that
+       starts closed (JS), the right panel compacts (118px radar,
+       shorter radio log), the status bar moves to the top so the
+       touch controls own the bottom, the desktop mouse-help line is
+       hidden, and the boot-diag panel is capped and moved clear of
+       the joystick. Desktop layout above is untouched.] */
+    @media (max-width: 640px) {
+      #left-hud {
+        width: min(84vw, 320px); max-height: 82vh; top: 10px; left: 10px;
+      }
+      #left-hud.collapsed { transform: translateX(calc(-84vw - 24px)); }
+      #right-hud {
+        width: 178px; padding: 8px; top: 10px; right: 10px; max-height: 64vh;
+      }
+      #right-hud.collapsed { transform: translateX(202px); }
+      #radar-canvas { width: 118px; height: 118px; }
+      .radar-legend { font-size: 8.5px; }
+      #radio-log { height: 42px; }
+      #mission-text { font-size: 11px; }
+      #status-hud {
+        top: 54px; bottom: auto; left: 10px; right: auto;
+        max-width: 60vw; padding: 6px 9px; font-size: 11px;
+      }
+      #status-hud .controls-help { display: none; }
+      #boot-diag {
+        top: 122px !important; bottom: auto !important; left: 8px !important;
+        max-width: 64vw !important; max-height: 24vh !important;
+      }
+      #toggle-left-btn, #toggle-right-btn { padding: 9px 12px; font-size: 12px; }
+    }
   </style>
 
   <script src="./js/diagnostics.js"></script>
@@ -145,6 +189,7 @@
 <body>
 
   <button id="toggle-left-btn" class="secondary">Menu</button>
+  <button id="toggle-right-btn" class="secondary">Radar</button>
 
   <!-- Top-Left Controls -->
   <div id="left-hud" class="panel">
@@ -161,6 +206,11 @@
       <input id="lat-input" class="half-input" type="number" step="0.0001" value="-2.3333" />
       <input id="lon-input" class="half-input" type="number" step="0.0001" value="34.8333" />
     </div>
+    <!-- [BUILD-COMPLETED — FOLLOW-UP REPAIR (2026-12-30): the terrain
+         status line. terrain.js writes the live state here — REAL with
+         its relief/imagery state, or PROCEDURAL FALLBACK with the
+         failure named. The base terrain never requires a key.] -->
+    <div id="terrain-status" style="font-size:10.5px; color:#e6b85c;">Terrain: loading real elevation (keyless)…</div>
     <div class="hud-row">
       <button id="teleport-btn" style="flex:1;">Jump & Re-Anchor</button>
       <button id="audio-btn" class="secondary">Audio: OFF</button>
@@ -239,10 +289,30 @@
       <button id="ws-connect-btn" class="secondary">Connect</button>
     </div>
     <div id="ws-status" style="font-size:10.5px; color:#9aa5b4;">Offline (Local Sandbox Mode)</div>
+
+    <!-- [BUILD-COMPLETED — D3: render quality (capability-gated) + overlay toggles] -->
+    <div class="hud-title">7. Render Quality & Overlays</div>
+    <div class="hud-row">
+      <span style="font-size:11px;">Render:</span>
+      <select id="quality-select" style="margin-bottom:0; flex:1;">
+        <option value="std">Standard (up to 2x)</option>
+        <option value="high">High (up to 2.5x)</option>
+        <option value="4k">4K where possible</option>
+      </select>
+    </div>
+    <div class="hud-row">
+      <button id="beacon-toggle-btn" class="secondary active" style="flex:1;">Beacon: ON</button>
+      <button id="diag-toggle-btn" class="secondary active" style="flex:1;">Diag: ON</button>
+    </div>
+    <div style="font-size:10.5px; color:#9aa5b4;">Overlays on by default: radar/minimap, mission beacon, waypoints, co-op pings, boot diagnostics. The base 3D terrain is REAL elevation from public tiles — no key needed (live status in section 1). Only the Google 3D Tiles overlay needs a key: add it in section 1 and press Stream.</div>
   </div>
 
   <!-- Top-Right Radar, Missions & Co-Op Radio -->
   <div id="right-hud" class="panel">
+    <div class="hud-title" style="margin-top:0;">
+      <span>Radar & Missions</span>
+      <button id="collapse-right-btn" class="secondary" style="padding:2px 6px; font-size:10px;">Hide</button>
+    </div>
     <canvas id="radar-canvas" width="196" height="196" title="Click radar to drop a tactical co-op ping"></canvas>
     <div class="radar-legend">
       <span><i class="dot" style="background:#f6ad55;"></i>Fauna</span>
@@ -280,7 +350,7 @@
   <div id="status-hud" class="panel">
     <span id="mode-badge">WALK</span>
     <span id="telemetry-text">Speed: 0 km/h | Alt: 0 m</span>
-    <div style="font-size:10.5px; color:#9aa5b4; margin-top:2px;">
+    <div class="controls-help" style="font-size:10.5px; color:#9aa5b4; margin-top:2px;">
       Click canvas to lock mouse &bull; <b>[WASD]</b> Move &bull; <b>[Shift]</b> Sprint &bull; <b>[F]</b> Enter/Co-Pilot &bull; <b>[Q/E]</b> Heli Yaw &bull; <b>[Space/Ctrl]</b> Collective (Heli) &bull; <b>[F]</b> Enter/Co-Pilot &bull; <b>[C]</b> Cockpit &bull; <b>[G]</b> Ping &bull; <b>[P]</b> Photo
     </div>
   </div>

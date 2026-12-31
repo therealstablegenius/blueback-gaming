@@ -11,7 +11,8 @@ import { CoopMultiplayerSystem } from './coop.js';
 import { EcosystemManager } from './ecosystem.js';
 import { EnvironmentWeatherSystem } from './environment.js';
 import { MissionWaypointManager } from './missions.js';
-import { TileHeightfieldStreamer, buildFallbackSavannaTerrain } from './terrain.js';
+import { TileHeightfieldStreamer, buildFallbackSavannaTerrain, terrainHeightAt, loadRealTerrainTiles } from './terrain.js';
+import { createGtaPlayer } from './player.js';
 import { GLBAssetSwapper, TwoBoneFootIK, bindVehicleStage, buildHeliAt, buildJeepAt, buildPlaneAt, createRiggedBiped, createVehicles } from './vehicles.js';
 
 // [BUILD-COMPLETED: boot diagnostic breadcrumb — reaching this line
@@ -22,66 +23,93 @@ if (window.__bootMark) window.__bootMark('module executing (imports resolved)');
 // =========================================================================
 // 9. MOBILE / TOUCH VIRTUAL JOYSTICK & FLIGHT-YOKE OVERLAY
 // =========================================================================
+// [BUILD-COMPLETED — TOUCH REWRITE (2026-12-30, Howard: "the controls
+//  dont work" on his phone). What was wrong with the shipped overlay:
+//   1. It bound ONLY legacy touch events (touchstart/touchmove) with no
+//      pointer capture — the input layer every modern phone browser
+//      handles worst, and a finger sliding off the stick base lost the
+//      stick mid-move.
+//   2. Its "look zone" was a fixed invisible slab (top:220px, right:0,
+//      48vw x 45vh, pointer-events:auto) sitting ON TOP of the right
+//      HUD — every mission / radio / ping button under it was dead to
+//      touch. The panels themselves were not broken; the overlay was
+//      eating them.
+//   3. The canvas itself had NO touch handling at all — dragging the
+//      scene (the natural gesture) did nothing.
+//   4. There was no Sprint input and no helicopter yaw input on touch
+//      (Shift / Q / E had no equivalents), so whole control axes were
+//      missing on a phone.
+//  This rewrite keeps the class name and the constructor contract
+//  (onInputChange / onAction into the SAME unified input state the
+//  keyboard writes) and rebuilds the mechanics on Pointer Events with
+//  setPointerCapture: joystick with capture, look-drag bound to the
+//  WebGL canvas itself (panel touches are never intercepted — the
+//  handler only engages when the pointer lands on the canvas), hold
+//  buttons for Sprint / throttle, tap buttons for Enter-Exit / Photo /
+//  Ping / Camera, and a heli cluster (yaw + collective) that appears
+//  only in HELI mode via setMode().]
 class TouchControlsOverlay {
   constructor({ onInputChange, onAction }) {
     this.onInputChange = onInputChange;
     this.onAction = onAction;
     this.visible = 'ontouchstart' in window || navigator.maxTouchPoints > 0;
+    this.mode = 'WALK';
     this._buildDOM();
   }
 
   _buildDOM() {
     const root = document.createElement('div');
     root.id = 'touch-overlay';
-    // [REPAIR: cssText template literal restored — the paste lost its backticks]
     root.style.cssText = `position: fixed; inset: 0; pointer-events: none; z-index: 1050; display: ${this.visible ? 'block' : 'none'};`;
-    // [REPAIR: innerHTML restored — the paste lost the entire template.
-    //  Source: Howard's standalone TouchControlsOverlay.js on disk (same
-    //  markup, same hooks), plus the v4 data-act="PING" button the v4
-    //  onAction handler expects; button labels per the paste fragments:
-    //  Ping, [P], [C], Enter / Exit, Down / Brake, Jump / Thrust +.]
     root.innerHTML = `
-  <!-- Left Analog Stick (Move / Steer / Flight Yoke) -->
   <div id="touch-joy-base" style="
-    position: fixed; bottom: 72px; left: 24px; width: 124px; height: 124px;
+    position: fixed; bottom: 92px; left: 20px; width: 124px; height: 124px;
     border-radius: 50%; background: rgba(14, 18, 24, 0.55);
     border: 2px solid rgba(230, 184, 92, 0.55); pointer-events: auto; touch-action: none;
   ">
     <div id="touch-joy-knob" style="
       position: absolute; top: 38px; left: 38px; width: 44px; height: 44px;
       border-radius: 50%; background: rgba(230, 184, 92, 0.88);
-      box-shadow: 0 4px 12px rgba(0,0,0,0.4);
+      box-shadow: 0 4px 12px rgba(0,0,0,0.4); pointer-events: none;
     "></div>
   </div>
 
-  <!-- Right Touch-Look Drag Zone -->
-  <div id="touch-look-zone" style="
-    position: fixed; top: 220px; right: 0; width: 48vw; height: 45vh;
-    pointer-events: auto; touch-action: none;
-  "></div>
+  <div id="touch-heli-cluster" style="
+    position: fixed; bottom: 196px; right: 20px; display: none; gap: 8px; pointer-events: auto;
+  ">
+    <button data-hold="yaw-left" style="padding: 13px 16px; border-radius: 12px; background: #2b3544; touch-action: none;">Yaw &#9664;</button>
+    <button data-hold="yaw-right" style="padding: 13px 16px; border-radius: 12px; background: #2b3544; touch-action: none;">Yaw &#9654;</button>
+  </div>
 
-  <!-- Bottom-Right Action Cluster -->
   <div style="
     position: fixed; bottom: 20px; right: 20px; display: flex; flex-direction: column;
     gap: 8px; pointer-events: auto;
   ">
     <div style="display: flex; gap: 8px; justify-content: flex-end;">
-      <button data-act="PING" style="padding: 12px 14px; border-radius: 50%; background: #c53030;">Ping</button>
-      <button data-act="PHOTO" style="padding: 12px 14px; border-radius: 50%; background: #805ad5;">[P]</button>
-      <button data-act="CAM" style="padding: 12px 14px; border-radius: 50%; background: #2b3544;">[C]</button>
-      <button data-act="MOUNT" style="padding: 12px 16px; border-radius: 24px; background: #d97724; font-weight: 700;">Enter / Exit</button>
+      <button data-act="PING" style="padding: 12px 14px; border-radius: 50%; background: #c53030; touch-action: none;">Ping</button>
+      <button data-act="PHOTO" style="padding: 12px 14px; border-radius: 50%; background: #805ad5; touch-action: none;">[P]</button>
+      <button data-act="CAM" style="padding: 12px 14px; border-radius: 50%; background: #2b3544; touch-action: none;">[C]</button>
+      <button data-hold="sprint" style="padding: 12px 14px; border-radius: 24px; background: #2b6cb0; font-weight: 700; touch-action: none;">Sprint</button>
     </div>
     <div style="display: flex; gap: 8px; justify-content: flex-end;">
-      <button id="btn-throttle-down" style="padding: 14px 18px; border-radius: 12px; background: #2b3544;">Down / Brake</button>
-      <button id="btn-throttle-up" style="padding: 14px 18px; border-radius: 12px; background: #2f855a; font-weight: 700;">Jump / Thrust +</button>
+      <button data-act="MOUNT" style="padding: 12px 16px; border-radius: 24px; background: #d97724; font-weight: 700; touch-action: none;">Enter / Exit</button>
+    </div>
+    <div style="display: flex; gap: 8px; justify-content: flex-end;">
+      <button data-hold="down" style="padding: 14px 18px; border-radius: 12px; background: #2b3544; touch-action: none;">Down / Brake</button>
+      <button data-hold="up" style="padding: 14px 18px; border-radius: 12px; background: #2f855a; font-weight: 700; touch-action: none;">Jump / Thrust +</button>
     </div>
   </div>
 `;
     document.body.appendChild(root);
     this.root = root;
+    this.heliCluster = root.querySelector('#touch-heli-cluster');
+
+    // --- Joystick (pointer capture: the stick keeps the finger even
+    //     when it slides off the base) ---
     const base = root.querySelector('#touch-joy-base');
     const knob = root.querySelector('#touch-joy-knob');
     const maxRadius = 40;
+    let joyPointer = null;
     const updateStick = (clientX, clientY) => {
       const rect = base.getBoundingClientRect();
       let dx = clientX - (rect.left + rect.width / 2);
@@ -91,40 +119,83 @@ class TouchControlsOverlay {
         dx = (dx / dist) * maxRadius;
         dy = (dy / dist) * maxRadius;
       }
-      knob.style.transform = `translate(${dx}px, ${dy}px)`; // [REPAIR: template literal restored]
+      knob.style.transform = `translate(${dx}px, ${dy}px)`;
       this.onInputChange({ forward: -dy / maxRadius, right: dx / maxRadius });
     };
     const resetStick = () => {
+      joyPointer = null;
       knob.style.transform = 'translate(0px, 0px)';
       this.onInputChange({ forward: 0, right: 0 });
     };
-    base.addEventListener('touchstart', (e) => { e.preventDefault(); updateStick(e.touches[0].clientX, e.touches[0].clientY); });
-    base.addEventListener('touchmove', (e) => { e.preventDefault(); updateStick(e.touches[0].clientX, e.touches[0].clientY); });
-    base.addEventListener('touchend', resetStick);
-    base.addEventListener('touchcancel', resetStick);
-    const lookZone = root.querySelector('#touch-look-zone');
-    let lastTouch = null;
-    lookZone.addEventListener('touchstart', (e) => { lastTouch = { x: e.touches[0].clientX, y: e.touches[0].clientY }; });
-    lookZone.addEventListener('touchmove', (e) => {
-      if (!lastTouch) return;
-      const dx = e.touches[0].clientX - lastTouch.x;
-      const dy = e.touches[0].clientY - lastTouch.y;
-      lastTouch = { x: e.touches[0].clientX, y: e.touches[0].clientY };
+    base.addEventListener('pointerdown', (e) => {
+      joyPointer = e.pointerId;
+      base.setPointerCapture(e.pointerId);
+      e.preventDefault();
+      updateStick(e.clientX, e.clientY);
+    });
+    base.addEventListener('pointermove', (e) => {
+      if (e.pointerId === joyPointer) updateStick(e.clientX, e.clientY);
+    });
+    base.addEventListener('pointerup', (e) => { if (e.pointerId === joyPointer) resetStick(); });
+    base.addEventListener('pointercancel', (e) => { if (e.pointerId === joyPointer) resetStick(); });
+
+    // --- Look-drag on the WebGL canvas itself. The handler engages
+    //     ONLY when the pointer lands on the render canvas (no id —
+    //     the radar canvas has one and lives inside a panel), so panel
+    //     buttons are never intercepted again. ---
+    let lookPointer = null;
+    let lastLook = null;
+    document.addEventListener('pointerdown', (e) => {
+      if (!this.visible || lookPointer !== null) return;
+      const t = e.target;
+      if (t && t.tagName === 'CANVAS' && !t.id) {
+        lookPointer = e.pointerId;
+        lastLook = { x: e.clientX, y: e.clientY };
+      }
+    });
+    document.addEventListener('pointermove', (e) => {
+      if (e.pointerId !== lookPointer || !lastLook) return;
+      const dx = e.clientX - lastLook.x;
+      const dy = e.clientY - lastLook.y;
+      lastLook = { x: e.clientX, y: e.clientY };
       this.onAction('LOOK', { dx, dy });
     });
-    lookZone.addEventListener('touchend', () => { lastTouch = null; });
-    const upBtn = root.querySelector('#btn-throttle-up');
-    const downBtn = root.querySelector('#btn-throttle-down');
-    upBtn.addEventListener('touchstart', (e) => { e.preventDefault(); this.onInputChange({ up: 1 }); });
-    upBtn.addEventListener('touchend', () => this.onInputChange({ up: 0 }));
-    downBtn.addEventListener('touchstart', (e) => { e.preventDefault(); this.onInputChange({ up: -1 }); });
-    downBtn.addEventListener('touchend', () => this.onInputChange({ up: 0 }));
+    const endLook = (e) => { if (e.pointerId === lookPointer) { lookPointer = null; lastLook = null; } };
+    document.addEventListener('pointerup', endLook);
+    document.addEventListener('pointercancel', endLook);
+
+    // --- Hold + tap buttons (pointer events, capture per button) ---
+    const bindHold = (el, down, up) => {
+      el.addEventListener('pointerdown', (e) => {
+        e.preventDefault();
+        try { el.setPointerCapture(e.pointerId); } catch (_) { /* capture is best-effort */ }
+        down();
+      });
+      const release = () => up();
+      el.addEventListener('pointerup', release);
+      el.addEventListener('pointercancel', release);
+      el.addEventListener('lostpointercapture', release);
+    };
+    root.querySelectorAll('[data-hold]').forEach((btn) => {
+      const kind = btn.dataset.hold;
+      if (kind === 'up') bindHold(btn, () => this.onInputChange({ up: 1 }), () => this.onInputChange({ up: 0 }));
+      if (kind === 'down') bindHold(btn, () => this.onInputChange({ up: -1 }), () => this.onInputChange({ up: 0 }));
+      if (kind === 'sprint') bindHold(btn, () => this.onInputChange({ sprint: 1 }), () => this.onInputChange({ sprint: 0 }));
+      if (kind === 'yaw-left') bindHold(btn, () => this.onInputChange({ yaw: 1 }), () => this.onInputChange({ yaw: 0 }));
+      if (kind === 'yaw-right') bindHold(btn, () => this.onInputChange({ yaw: -1 }), () => this.onInputChange({ yaw: 0 }));
+    });
     root.querySelectorAll('[data-act]').forEach((btn) => {
-      btn.addEventListener('touchstart', (e) => {
+      btn.addEventListener('pointerdown', (e) => {
         e.preventDefault();
         this.onAction(btn.dataset.act);
       });
     });
+  }
+
+  setMode(mode) {
+    if (mode === this.mode) return;
+    this.mode = mode;
+    if (this.heliCluster) this.heliCluster.style.display = mode === 'HELI' ? 'flex' : 'none';
   }
 
   toggle() {
@@ -238,6 +309,44 @@ renderer.setPixelRatio(Math.min(window.devicePixelRatio, 2));
 renderer.shadowMap.enabled = true;
 renderer.toneMapping = THREE.ACESFilmicToneMapping;
 document.body.appendChild(renderer.domElement);
+// [BUILD-COMPLETED — D3 RENDER QUALITY: capability-gated resolution.
+//  'std' is the shipped default (min(devicePixelRatio, 2)); 'high'
+//  raises the cap; '4k' targets a 3840-px long edge where the hardware
+//  offers it (on a desktop with a 1920 CSS-px window that is a true 4K
+//  drawing buffer; on a phone it is capped at 3x so the frame rate is
+//  not cratered — "4K where possible", chosen by the player in the
+//  panel, never hard-forced).]
+let renderQuality = 'std';
+function applyRenderQuality(q) {
+  renderQuality = q;
+  const dpr = window.devicePixelRatio || 1;
+  const iw = Math.max(1, window.innerWidth);
+  const ih = Math.max(1, window.innerHeight);
+  let pr = Math.min(dpr, 2);
+  if (q === 'high') pr = Math.min(dpr, 2.5);
+  if (q === '4k') {
+    // [BUILD-COMPLETED 2026-12-31 — 4K TIER hardened to Howard's spec
+    //  ("4k tier", desktop/TV first, phones protected): honor
+    //  devicePixelRatio and hard-cap the drawing buffer at a true
+    //  3840x2160 — supersample up toward 4K but never past it on
+    //  either axis (the previous formula ignored dpr and could push
+    //  height past 2160 on squarer windows). On phone-class viewports
+    //  (<=640 CSS px, this build's own phone breakpoint) '4k' falls
+    //  back to the shipped 'std' caps — and the option is disabled in
+    //  the select at wiring time below — so the phone default and
+    //  phone experience are exactly the shipped behavior.]
+    if (iw <= 640) {
+      pr = Math.min(dpr, 2);
+    } else {
+      const capW = 3840 / iw;
+      const capH = 2160 / ih;
+      const target = Math.max(dpr, Math.min(capW, capH));
+      pr = Math.min(target, capW, capH, 3);
+    }
+  }
+  renderer.setPixelRatio(Math.max(1, pr));
+  renderer.setSize(window.innerWidth, window.innerHeight);
+}
 if (window.__bootMark) window.__bootMark('renderer created'); // [BUILD-COMPLETED: boot diagnostic breadcrumb]
 
 const scene = new THREE.Scene();
@@ -352,6 +461,20 @@ const charController = world.createCharacterController(0.05);
 charController.enableAutostep(0.45, 0.25, true);
 charController.enableSnapToGround(0.5);
 
+// [BUILD-COMPLETED: GTA PLAYER (player.js — the NUMBER ONE FAN rig).
+//  Default WALK controller from this build on. The legacy Rapier
+//  character-controller walk above stays in code, unselected — flip
+//  USE_GTA_PLAYER to false and the old path runs exactly as before.
+//  The player module owns walk movement + ground-following; main.js
+//  mirrors its position into charBody and ranger.root every frame so
+//  mount ranges, missions, co-op and photo capture read the position
+//  they have always read.]
+const USE_GTA_PLAYER = true;
+const playerCtl = createGtaPlayer({ heightAt: (x, z) => terrainHeightAt(x, z) });
+playerCtl.teleportTo(0, 0);
+scene.add(playerCtl.root);
+if (window.__bootMark) window.__bootMark('GTA player ready (NUMBER ONE FAN rig)');
+
 const { jeep, plane } = createVehicles(scene, world);
 // [BUILD-COMPLETED: primary helicopter + fleet registry for the v5 spawner]
 jeep.category = 'JEEP'; jeep.label = '4x4 Safari Jeep'; jeep.id = 'JEEP_MAIN';
@@ -396,8 +519,10 @@ let camYaw = 0;
 let camPitch = 0.22;
 const camPos = new THREE.Vector3(0, 10, -6);
 const camLook = new THREE.Vector3();
+const _posePos = new THREE.Vector3();
+const _poseLook = new THREE.Vector3();
 const keys = {};
-const touchState = { forward: 0, right: 0, up: 0 };
+const touchState = { forward: 0, right: 0, up: 0, sprint: 0, yaw: 0 };
 
 const touchUI = new TouchControlsOverlay({
   onInputChange: (patch) => Object.assign(touchState, patch),
@@ -439,6 +564,16 @@ window.addEventListener('keydown', (e) => {
   if (e.code === 'KeyG') coop.spawnPing(coop.playerId, getActivePosition(), `${mode} Marker`); // [REPAIR: template literal restored]
 });
 window.addEventListener('keyup', (e) => { keys[e.code] = false; });
+// [BUILD-COMPLETED — FOLLOW-UP REPAIR (2026-12-30, Finding 2): a key
+//  held when the window loses focus (a device takeover mid-drive did
+//  exactly this in the gameplay test) never receives its keyup, so it
+//  latched ON and the craft kept driving under "no input" — and S
+//  then only neutralised the latched W instead of braking. Blur now
+//  clears every held key and the touch state.]
+window.addEventListener('blur', () => {
+  for (const k of Object.keys(keys)) keys[k] = false;
+  Object.assign(touchState, { forward: 0, right: 0, up: 0, sprint: 0, yaw: 0 });
+});
 
 function toggleMount() {
   const badge = document.getElementById('mode-badge');
@@ -448,6 +583,7 @@ function toggleMount() {
     mount.sockets.socket_exit.getWorldPosition(exitPos);
     scene.attach(ranger.root);
     charBody.setNextKinematicTranslation(exitPos);
+    if (USE_GTA_PLAYER) playerCtl.teleportTo(exitPos.x, exitPos.z);
     charCollider.setEnabled(true);
     activeCraft = null;
     mode = 'WALK';
@@ -510,6 +646,53 @@ toggleLeftBtn.addEventListener('click', () => {
   toggleLeftBtn.style.display = 'none';
 });
 
+// [BUILD-COMPLETED — PHONE LAYOUT (Defect 1): the right panel gets the
+//  same collapse pattern as the left, and on phone-width screens the
+//  left drawer starts closed so the scene and the touch controls own
+//  the screen; both panels reopen from their floating buttons.]
+const rightHud = document.getElementById('right-hud');
+const toggleRightBtn = document.getElementById('toggle-right-btn');
+document.getElementById('collapse-right-btn').addEventListener('click', () => {
+  rightHud.classList.add('collapsed');
+  toggleRightBtn.style.display = 'block';
+});
+toggleRightBtn.addEventListener('click', () => {
+  rightHud.classList.remove('collapsed');
+  toggleRightBtn.style.display = 'none';
+});
+if (window.innerWidth <= 640) {
+  leftHud.classList.add('collapsed');
+  toggleLeftBtn.style.display = 'block';
+}
+
+// [BUILD-COMPLETED — D3: render quality + overlay toggles, wired to the
+//  section-7 controls in the panel. Overlays default ON (mission
+//  beacon, boot diagnostics); each stays individually toggleable.]
+const qualitySelect = document.getElementById('quality-select');
+qualitySelect.addEventListener('change', () => applyRenderQuality(qualitySelect.value));
+// [BUILD-COMPLETED 2026-12-31 — the 4K tier is desktop/TV-class only:
+//  on a phone-class viewport the option is disabled so it is never
+//  offered there; the shipped phone default ('std') is untouched.]
+if (window.innerWidth <= 640) {
+  const opt4k = qualitySelect.querySelector('option[value="4k"]');
+  if (opt4k) opt4k.disabled = true;
+}
+const diagToggleBtn = document.getElementById('diag-toggle-btn');
+diagToggleBtn.addEventListener('click', () => {
+  const el = document.getElementById('boot-diag');
+  if (!el) return;
+  const show = el.style.display === 'none';
+  el.style.display = show ? 'block' : 'none';
+  diagToggleBtn.classList.toggle('active', show);
+  diagToggleBtn.textContent = show ? 'Diag: ON' : 'Diag: OFF';
+});
+const beaconToggleBtn = document.getElementById('beacon-toggle-btn');
+beaconToggleBtn.addEventListener('click', () => {
+  missions.beacon.visible = !missions.beacon.visible;
+  beaconToggleBtn.classList.toggle('active', missions.beacon.visible);
+  beaconToggleBtn.textContent = missions.beacon.visible ? 'Beacon: ON' : 'Beacon: OFF';
+});
+
 const landmarkSelect = document.getElementById('landmark-select');
 const latInput = document.getElementById('lat-input');
 const lonInput = document.getElementById('lon-input');
@@ -536,6 +719,7 @@ document.getElementById('teleport-btn').addEventListener('click', async () => {
   const key = document.getElementById('api-key-input').value.trim();
   if (mode !== 'WALK') toggleMount();
   charBody.setNextKinematicTranslation({ x: 0, y: 18, z: 0 });
+  if (USE_GTA_PLAYER) playerCtl.teleportTo(0, 0);
   verticalVel = 0;
   jeep.rigidBody.setTranslation({ x: 7, y: 18, z: 6 }, true);
   jeep.rigidBody.setLinvel({ x: 0, y: 0, z: 0 }, true);
@@ -580,17 +764,108 @@ rainBtn.addEventListener('click', () => {
 });
 
 // Fleet Spawner UI (Howard's v5 paste)
+// [BUILD-COMPLETED — SPAWN REWORK (2026-12-30, Howard: "the spawn for
+//  vehicles needs work"). The old handler dropped every craft from
+//  3.5 m above the ground at a fixed (+6, +4, +6) offset — floating or
+//  buried on slopes, inside trees/huts/herds half the time, unrotated,
+//  and the fleet grew forever. The rework: candidate spots are searched
+//  on a ring around the anchor (player or ping); each candidate must
+//  be ground-snapped (terrain height function), clear of trees,
+//  village huts, herd animals and other craft, and gentle-sloped; the
+//  craft is placed AT its physics rest height with its body created at
+//  the spawn transform, zero velocity, facing the anchor; Near-Me
+//  distances sit inside the existing F-key mount ranges (<= 7.2 m) so
+//  a fresh spawn is immediately enterable; and spawning a craft
+//  replaces the previously spawned craft of the same category (the
+//  three primaries are never removed).]
+const groundYAt = (x, z) => (tilesRenderer ? ecosystem.sampleY(x, z, terrainHeightAt(x, z)) : terrainHeightAt(x, z));
+// [BUILD-COMPLETED — FOLLOW-UP REPAIR (2026-12-30, Finding 3):
+//  restDrop values re-derived from the corrected collider bottoms in
+//  vehicles.js — a craft now spawns at the pose where its wheels /
+//  skids touch the ground (jeep origin +0.01, plane origin 0.00, heli
+//  origin −0.19), instead of resting on a collider slab floating
+//  0.40–0.50 m above the gear, which buried the wheels underground
+//  and made the detailed models read as boxes on pillars.]
+const SPAWN_SPEC = {
+  JEEP: { dist: 5.0, clearance: 3.6, restDrop: 0.0 },
+  PLANE: { dist: 6.2, clearance: 7.5, restDrop: 0.0 },
+  HELI: { dist: 6.5, clearance: 5.5, restDrop: 0.19 }
+};
+function collectTreePositions() {
+  const out = [];
+  activeTerrainRoot.traverse((node) => {
+    if (node.userData && Array.isArray(node.userData.treePositions)) out.push(...node.userData.treePositions);
+  });
+  return out;
+}
+function findSpawnTransform(cat, anchor) {
+  const spec = SPAWN_SPEC[cat] || SPAWN_SPEC.JEEP;
+  const trees = collectTreePositions();
+  const isClear = (x, z) => {
+    for (const t of trees) { const d = Math.hypot(t.x - x, t.z - z); if (d < spec.clearance) return false; }
+    for (const b of ecosystem.buildings) { const d = Math.hypot(b.x - x, b.z - z); if (d < spec.clearance + 2.5) return false; }
+    for (const a of ecosystem.animals) { const d = Math.hypot(a.position.x - x, a.position.z - z); if (d < spec.clearance) return false; }
+    for (const v of allCraft()) { const d = Math.hypot(v.mesh.position.x - x, v.mesh.position.z - z); if (d < spec.clearance + 2.0) return false; }
+    return true;
+  };
+  const baseAngle = Math.random() * Math.PI * 2;
+  let fallback = null;
+  for (let i = 0; i < 10; i++) {
+    const ang = baseAngle + (i / 10) * Math.PI * 2;
+    const x = anchor.x + Math.cos(ang) * spec.dist;
+    const z = anchor.z + Math.sin(ang) * spec.dist;
+    const gy = groundYAt(x, z);
+    if (!fallback) fallback = { x, z, gy };
+    const slope = Math.max(
+      Math.abs(groundYAt(x + 2, z) - gy), Math.abs(groundYAt(x - 2, z) - gy),
+      Math.abs(groundYAt(x, z + 2) - gy), Math.abs(groundYAt(x, z - 2) - gy));
+    if (slope > 1.6) continue;
+    if (!isClear(x, z)) continue;
+    return { x, z, gy };
+  }
+  return fallback;
+}
+function removeSpawnedCraft(craft) {
+  const idx = spawnedFleet.indexOf(craft);
+  if (idx >= 0) spawnedFleet.splice(idx, 1);
+  if (craft.lights) {
+    for (const l of craft.lights) {
+      const li = envWeather.vehicleLights.indexOf(l);
+      if (li >= 0) envWeather.vehicleLights.splice(li, 1);
+    }
+  }
+  scene.remove(craft.mesh);
+  world.removeRigidBody(craft.rigidBody);
+}
 document.getElementById('spawn-vehicle-btn').addEventListener('click', () => {
   const cat = document.getElementById('spawn-type-select').value;
   const locMode = document.getElementById('spawn-loc-select').value;
   const pingPos = coop.getLatestPingPosition();
-  let spawnPos = getActivePosition().clone().add(new THREE.Vector3(6, 4, 6));
-  if (locMode === 'PING' && pingPos) {
-    spawnPos = pingPos.clone().add(new THREE.Vector3(0, 4, 0));
+  const atPing = locMode === 'PING' && !!pingPos;
+  const anchor = atPing ? pingPos.clone() : getActivePosition().clone();
+  // Replacement cleanup: one spawned craft per category.
+  const prev = spawnedFleet.find((c) => c.category === cat);
+  if (prev) {
+    if (activeCraft === prev && mode !== 'WALK') toggleMount();
+    removeSpawnedCraft(prev);
   }
-  spawnPos.y = Math.max(spawnPos.y, ecosystem.sampleY(spawnPos.x, spawnPos.z, 0) + 3.5);
+  const spec = SPAWN_SPEC[cat] || SPAWN_SPEC.JEEP;
+  const savedDist = spec.dist;
+  if (atPing) spec.dist = savedDist * 1.6;
+  const spot = findSpawnTransform(cat, anchor);
+  spec.dist = savedDist;
+  const spawnPos = new THREE.Vector3(spot.x, spot.gy - spec.restDrop + 0.01, spot.z);
   const id = `craft_${++craftSeq}`;
   const spawned = cat === 'JEEP' ? buildJeepAt(id, spawnPos) : cat === 'PLANE' ? buildPlaneAt(id, spawnPos) : buildHeliAt(id, spawnPos);
+  // [BUILD-COMPLETED: body created AT the spawn transform — oriented
+  //  toward the anchor, zero velocity, mesh snapped in the same frame.]
+  const yaw = Math.atan2(anchor.x - spot.x, anchor.z - spot.z);
+  const quat = new THREE.Quaternion().setFromEuler(new THREE.Euler(0, yaw, 0));
+  spawned.rigidBody.setRotation({ x: quat.x, y: quat.y, z: quat.z, w: quat.w }, true);
+  spawned.rigidBody.setLinvel({ x: 0, y: 0, z: 0 }, true);
+  spawned.rigidBody.setAngvel({ x: 0, y: 0, z: 0 }, true);
+  spawned.mesh.position.copy(spawnPos);
+  spawned.mesh.quaternion.copy(quat);
   spawnedFleet.push(spawned);
   if (spawned.lights) envWeather.vehicleLights.push(...spawned.lights);
   updateFleetBadge();
@@ -751,7 +1026,7 @@ document.getElementById('ws-connect-btn').addEventListener('click', () => {
 window.addEventListener('resize', () => {
   camera.aspect = window.innerWidth / window.innerHeight;
   camera.updateProjectionMatrix();
-  renderer.setSize(window.innerWidth, window.innerHeight);
+  applyRenderQuality(renderQuality);
 });
 
 // =========================================================================
@@ -774,7 +1049,28 @@ function animate() {
   let activeYaw = ranger.root.rotation.y;
   let currentSpeed = 0;
 
-  if (mode === 'WALK') {
+  // [BUILD-COMPLETED: GTA PLAYER PATH — the default walk. The module
+  //  integrates movement + ground-following; here we mirror its
+  //  position into the physics body and the ranger node (missions,
+  //  co-op, photo capture and mount ranges all read those), and take
+  //  speed from the module for telemetry.]
+  if (mode === 'WALK' && USE_GTA_PLAYER) {
+    playerCtl.update(dt, {
+      forward: fwdInput,
+      right: rightInput,
+      sprint: !!(keys['ShiftLeft'] || keys['ShiftRight'] || touchState.sprint),
+      jump: upInput,
+      camYaw
+    });
+    const pp = playerCtl.position;
+    charBody.setNextKinematicTranslation({ x: pp.x, y: pp.y + 1.0, z: pp.z });
+    ranger.root.position.copy(pp);
+    currentSpeed = playerCtl.speed;
+    activePos = ranger.root.position;
+    activeYaw = playerCtl.yaw;
+  }
+
+  if (mode === 'WALK' && !USE_GTA_PLAYER) {
     const speed = keys['ShiftLeft'] ? 8.5 : 4.2;
     const forward = new THREE.Vector3(0, 0, -1).applyQuaternion(camera.quaternion).setY(0).normalize();
     const right = new THREE.Vector3().crossVectors(forward, THREE.Object3D.DEFAULT_UP).normalize();
@@ -828,17 +1124,50 @@ function animate() {
     const quat = new THREE.Quaternion(q.x, q.y, q.z, q.w);
     const forward = new THREE.Vector3(0, 0, 1).applyQuaternion(quat);
     const up = new THREE.Vector3(0, 1, 0).applyQuaternion(quat);
+    // [BUILD-COMPLETED — FOLLOW-UP REPAIR (2026-12-30, Finding 2): the
+    //  shipped suspension rays start exactly ON the jeep collider's
+    //  side faces (wheelOffsets x = ±1.05 = the cuboid half-extent
+    //  1.05), so castRay grazed the jeep's OWN body and returned
+    //  timeOfImpact 0 — maximum suspension force (0.85 × 24000 per
+    //  wheel) every frame, on the ground or in mid-air. A controlled
+    //  Rapier reproduction with the exact body + this loop showed
+    //  ZERO input climbing past 300 m at a terminal ~88 km/h vertical
+    //  (yaw-dependent grazing), which is the flight the gameplay test
+    //  saw. Repairs, all verified in that harness:
+    //   (1) the wheel rays now EXCLUDE the driven craft's own rigid
+    //       body — suspension only ever pushes on the ground;
+    //   (2) a 0.10 m preload + a damper term, so the springs balance
+    //       the 1,850 kg body exactly at the pose where the wheels
+    //       touch (harness: parked at rest, ≤0.3 km/h, at both spawn
+    //       yaws; driving stays at ground level, maxY 0.05 m);
+    //   (3) the touch "Down / Brake" control (upInput < 0) now acts
+    //       as brake/reverse in DRIVE — it was silently ignored here
+    //       before, which is why the test's brake presses did nothing;
+    //   (4) quadratic drag — the term FLY and HELI already had and
+    //       DRIVE lacked — caps full throttle at ≈71 km/h on the flat
+    //       instead of ~195 km/h and climbing, and a brake press now
+    //       stops the jeep from top speed in about a second.]
+    const driveInput = upInput < 0 ? Math.min(fwdInput, -1) : fwdInput;
+    const lvNow = b.linvel();
+    const upVel = lvNow.x * up.x + lvNow.y * up.y + lvNow.z * up.z;
     jc.wheelOffsets.forEach((off, idx) => {
       const wp = off.clone().applyQuaternion(quat).add(b.translation());
-      const hit = world.castRay(new RAPIER.Ray(wp, { x: -up.x, y: -up.y, z: -up.z }), 0.85, true);
+      const hit = world.castRay(new RAPIER.Ray(wp, { x: -up.x, y: -up.y, z: -up.z }), 0.85, true, undefined, undefined, undefined, b);
       if (hit) {
-        const comp = 0.85 - hit.timeOfImpact;
-        b.applyImpulseAtPoint(up.clone().multiplyScalar(comp * 24000 * dt), wp, true);
-        b.applyImpulseAtPoint(forward.clone().multiplyScalar(fwdInput * 15000 * dt), wp, true);
+        const comp = Math.max(0, 0.85 - hit.timeOfImpact - 0.10);
+        const spring = Math.max(0, comp * 24000 - upVel * 1500);
+        b.applyImpulseAtPoint(up.clone().multiplyScalar(spring * dt), wp, true);
+        b.applyImpulseAtPoint(forward.clone().multiplyScalar(driveInput * 15000 * dt), wp, true);
       }
-      if (jc.wheels[idx]) jc.wheels[idx].rotation.x += fwdInput * 12 * dt;
+      if (jc.wheels[idx]) jc.wheels[idx].rotation.x += driveInput * 12 * dt;
     });
     b.applyTorqueImpulse({ x: 0, y: -rightInput * 3400 * dt, z: 0 }, true);
+    const lvDrag = b.linvel();
+    const hSpeed = Math.hypot(lvDrag.x, lvDrag.z);
+    if (hSpeed > 0.01) {
+      const dragImp = 96 * hSpeed * dt;
+      b.applyImpulse({ x: -lvDrag.x * dragImp, y: 0, z: -lvDrag.z * dragImp }, true);
+    }
     const lv = b.linvel();
     currentSpeed = Math.hypot(lv.x, lv.y, lv.z);
     activePos = jc.mesh.position;
@@ -881,7 +1210,7 @@ function animate() {
     const lift = new THREE.Vector3(0, hc.throttle * 30500 * dt, 0);
     const drag = new THREE.Vector3(-lv.x, 0, -lv.z).multiplyScalar(0.22 * dt);
     b.applyImpulse(lift.add(drag), true);
-    const yawInput = ((keys['KeyQ'] ? 1 : 0) - (keys['KeyE'] ? 1 : 0));
+    const yawInput = ((keys['KeyQ'] ? 1 : 0) - (keys['KeyE'] ? 1 : 0)) || touchState.yaw;
     const torque = new THREE.Vector3(
       fwdInput * 2600 * dt,
       -yawInput * 2600 * dt,
@@ -909,6 +1238,8 @@ function animate() {
     if (v.mainRotor) {
       v.mainRotor.rotation.y += dt * (2 + (v.throttle || 0) * 42);
       if (v.tailRotor) v.tailRotor.rotation.x += dt * (2 + (v.throttle || 0) * 42);
+      // [BUILD-COMPLETED — D1: blur disc fades in as the rotor spools up]
+      if (v.rotorDisc) v.rotorDisc.material.opacity = THREE.MathUtils.clamp(((v.throttle || 0) - 0.06) * 0.4, 0, 0.16);
     }
   });
 
@@ -939,12 +1270,29 @@ function animate() {
   timeLabel.textContent = `${String(hrs).padStart(2, '0')}:${String(mins).padStart(2, '0')}`; // [REPAIR: template literal restored]
   if (envWeather.autoAdvance) timeSlider.value = envWeather.timeOfDay;
 
+  // [BUILD-COMPLETED: exactly one on-foot character is visible — the
+  //  GTA rig on foot, the ranger (the seated figure) when mounted.]
+  if (USE_GTA_PLAYER) {
+    const onFoot = mode === 'WALK';
+    playerCtl.root.visible = onFoot;
+    ranger.root.visible = !onFoot;
+    touchUI.setMode(mode);
+  }
+
   // Multi-Mode Camera Rig
   const targetPivot = new THREE.Vector3();
   const targetQuat = new THREE.Quaternion();
   const offset = new THREE.Vector3();
   const lookOff = new THREE.Vector3();
-  if (mode === 'WALK') {
+  if (mode === 'WALK' && USE_GTA_PLAYER) {
+    // [BUILD-COMPLETED: GTA follow camera (player.js cameraPose — the
+    //  NUMBER ONE FAN follow math); the rig's existing lerp smoothing
+    //  below carries the camera to the pose.]
+    playerCtl.root.getWorldPosition(targetPivot);
+    playerCtl.cameraPose(camYaw, camPitch, firstPerson, _posePos, _poseLook);
+    offset.copy(_posePos).sub(targetPivot);
+    lookOff.copy(_poseLook).sub(targetPivot);
+  } else if (mode === 'WALK') {
     ranger.root.getWorldPosition(targetPivot);
     const orbit = new THREE.Quaternion().setFromEuler(new THREE.Euler(camPitch, camYaw, 0, 'YXZ'));
     if (firstPerson) {
@@ -1010,6 +1358,40 @@ ecosystem.populateRegion(LANDMARKS[0].lat, LANDMARKS[0].lon)
   .catch((surveyErr) => {
     console.warn('[Africa] Live survey refresh failed; local survey data stays.', surveyErr);
     missions._syncUI();
+  });
+
+// [BUILD-COMPLETED — D2 REAL TERRAIN SWAP: real elevation + satellite
+//  imagery for the Serengeti region load in the background (bounded,
+//  fail-soft — a null result leaves the procedural savanna exactly as
+//  it is). On success the fallback group is REMOVED from the terrain
+//  root (not merely hidden — the heightfield streamer and the
+//  ecosystem sample by raycast, and a hidden mesh would still
+//  intercept their rays), the world is re-seated on real heights:
+//  herds/village rebuild through the same sampleY path, parked craft
+//  are set down at their rest heights, the heightfield collider chunk
+//  is rebuilt, and the player re-grounds. The Google 3D Tiles attach
+//  path above is untouched and still available with Howard's key.]
+loadRealTerrainTiles({ lat: LANDMARKS[0].lat, lon: LANDMARKS[0].lon })
+  .then((realGroup) => {
+    if (!realGroup) return;
+    activeTerrainRoot.add(realGroup);
+    activeTerrainRoot.remove(fallbackTerrain);
+    if (window.__bootMark) window.__bootMark('real terrain live — re-seating world on real heights');
+    ecosystem.populateLocal(LANDMARKS[0].lat, LANDMARKS[0].lon);
+    terrainStreamer.update(getActivePosition(), true);
+    for (const v of allCraft()) {
+      const cp = v.mesh.position;
+      const drop = v.category === 'HELI' ? 0.19 : 0.0; // [BUILD-COMPLETED — FOLLOW-UP REPAIR: matches SPAWN_SPEC rest heights (corrected collider bottoms)]
+      v.rigidBody.setTranslation({ x: cp.x, y: terrainHeightAt(cp.x, cp.z) - drop + 0.02, z: cp.z }, true);
+      v.rigidBody.setLinvel({ x: 0, y: 0, z: 0 }, true);
+      v.rigidBody.setAngvel({ x: 0, y: 0, z: 0 }, true);
+    }
+    if (mode === 'WALK' && USE_GTA_PLAYER) playerCtl.teleportTo(playerCtl.position.x, playerCtl.position.z);
+    missions._syncUI();
+    if (window.__bootMark) window.__bootMark('real terrain seated (imagery ' + (realGroup.userData.hasImagery ? 'on' : 'off') + ')');
+  })
+  .catch((terrErr) => {
+    console.warn('[Africa] Real terrain swap failed; procedural savanna stays.', terrErr);
   });
 }
 startSimulation().catch((err) => {

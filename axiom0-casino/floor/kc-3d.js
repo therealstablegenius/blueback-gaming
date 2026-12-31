@@ -110,6 +110,50 @@ function qualityProbe() {
 const software=qualityProbe(), LOW=params.get('quality')==='low'||touch||(params.get('quality')!=='high'&&software);
 const renderer = new THREE.WebGLRenderer({ canvas: $('view'), antialias: !LOW, logarithmicDepthBuffer: true });
 renderer.setPixelRatio(Math.min(devicePixelRatio, LOW ? 1.25 : 1.75)); renderer.toneMapping = THREE.ACESFilmicToneMapping;
+// [BUILD-COMPLETED 2026-12-31 — RENDER QUALITY TIERS (Howard: "4k tier",
+//  approved follow-on to Africa's live 4K tier; mirrors Africa's hardened
+//  applyRenderQuality math): 'standard' is the shipped behavior exactly
+//  (pixel-ratio cap LOW ? 1.25 : 1.75, and it stays the default); 'high'
+//  raises the cap to min(devicePixelRatio, 2.5); '4k' honors
+//  devicePixelRatio and hard-caps the drawing buffer at 3840x2160 on both
+//  axes — supersample up toward 4K, never past it. On phone-class
+//  viewports (<=640 CSS px, Africa's breakpoint) the 4K option is disabled
+//  in the control and falls back to the Standard caps, so the phone
+//  default and phone experience are unchanged. Rendering resolution only:
+//  no gameplay, vehicle, map, or module behavior changes.]
+let kcRenderQuality = 'standard';
+function kcStdCap() { return LOW ? 1.25 : 1.75; }
+function applyRenderQuality(q) {
+  kcRenderQuality = q;
+  const dpr = window.devicePixelRatio || 1;
+  const iw = Math.max(1, window.innerWidth), ih = Math.max(1, window.innerHeight);
+  let pr = Math.min(dpr, kcStdCap());
+  if (q === 'high') pr = Math.min(dpr, 2.5);
+  if (q === '4k') {
+    if (iw <= 640) { pr = Math.min(dpr, kcStdCap()); }
+    else {
+      const capW = 3840 / iw, capH = 2160 / ih;
+      const target = Math.max(dpr, Math.min(capW, capH));
+      pr = Math.min(target, capW, capH, 3);
+    }
+  }
+  renderer.setPixelRatio(Math.max(1, pr));
+  renderer.setSize(iw, ih, false);
+}
+safeFeature('Render quality control', () => {
+  const host = document.querySelector('#tools .kc-view') || $('tools');
+  if (!host) return;
+  const sel = document.createElement('select');
+  sel.id = 'kc-quality';
+  sel.setAttribute('aria-label', 'Render quality');
+  sel.title = 'Render quality — 4K targets a 3840x2160 frame on desktop and TV screens';
+  for (const [v, t] of [['standard', 'Standard'], ['high', 'High'], ['4k', '4K']]) { const o = document.createElement('option'); o.value = v; o.textContent = t; sel.appendChild(o); }
+  sel.value = kcRenderQuality;
+  if (Math.max(1, window.innerWidth) <= 640) { const o4 = sel.querySelector('option[value="4k"]'); if (o4) o4.disabled = true; }
+  sel.style.cssText = 'font:inherit;min-height:44px;background:#141b29;color:#e8ecf4;border:1px solid #343d4d;border-radius:8px;padding:6px 8px;';
+  sel.addEventListener('change', () => applyRenderQuality(sel.value));
+  host.appendChild(sel);
+});
 const scene = new THREE.Scene(), camera = new THREE.PerspectiveCamera(55, 1, 0.3, 9000); camera.rotation.order = 'YXZ';
 scene.fog = new THREE.Fog(0xffffff, 500, 1500); scene.background = new THREE.Color();
 const hemi = new THREE.HemisphereLight(0xffffff, 0x4c4a42, 1), sun = new THREE.DirectionalLight(0xffffff, 2); scene.add(hemi, sun, sun.target);
