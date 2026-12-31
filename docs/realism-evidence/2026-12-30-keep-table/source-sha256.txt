@@ -1,0 +1,6 @@
+f66fac6f7c9be6b6ce143b98fbce0f782ebf1fca19dba3936f2e4cb89b301531  .local/base/keep-view.js
+3d927f20226d6713f1e289471f4866e0ddaadf5a787e08fe5578d98c1ffb2344  .local/candidate/keep-view.js
+ce1fa418de16a19495a9f72495580e3015d7745c296d3ce0485897f902ddedfb  .deps/package/build/three.module.js
+
+Git base blob: 4115f24ef7948c64c0450ded06ffeb22ed13cc14
+Git candidate blob: 04be562acf40d22008b88645e92918cc35d5c491

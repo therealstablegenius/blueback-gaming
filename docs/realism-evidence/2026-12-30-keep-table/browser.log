@@ -1,0 +1,5 @@
+base desktop tables 3 valid [False, False, False] moved 1.096 calls 21 triangles 494
+base touch tables 3 valid [False, False, False] moved 2.0 calls 20 triangles 482
+candidate desktop tables 3 valid [True, True, True] moved 1.096 calls 23 triangles 518
+candidate touch tables 3 valid [True, True, True] moved 1.604 calls 22 triangles 506
+PASS: 4 actual local title cases; 3 furniture variants per device/candidate.

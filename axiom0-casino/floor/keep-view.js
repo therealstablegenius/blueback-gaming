@@ -164,7 +164,18 @@ export class View {
       case 'lamp': { add(rod, metal, at(0.6), 0.7, -1.9, 0.02, 1.4, 0.02); const s = add(cone, std(0xe8d8b0, 0.8, 0, { emissive: 0x6a4a20, side: THREE.DoubleSide }), at(0.6), 1.5, -1.9, 0.25, 0.3, 0.25); s.rotation.x = Math.PI; break; }
       case 'stove': case 'stove-hot': case 'stove-roast': { add(box, white, at(0.3), 0.45, -1.9, 0.9, 0.9, 0.7); add(box, std(0x1a1a1a, 0.4), at(0.3), 0.92, -1.9, 0.86, 0.04, 0.66); if (k !== 'stove') { for (let i = 0; i < 2; i++) { const s = glow(0xff6a20, 0.5, 0.6); s.position.set(at(0.3) - 0.2 + 0.4 * i, 0.95, -1.8); this.set.add(s); } this.steam(at(0.3), 1.1, -1.8); } break; }
       case 'fridge': add(box, white, at(0.55), 0.9, -2.0, 0.8, 1.8, 0.7); break;
-      case 'table': case 'table-full': case 'table-six': { add(box, wood, at(0.25), 0.75, -1.7, 1.6, 0.06, 0.9); for (const dx of [-0.7, 0.7]) add(box, wood, at(0.25) + dx, 0.37, -1.7, 0.06, 0.75, 0.06); if (k !== 'table') for (let i = 0; i < 6; i++) add(rod, white, at(0.25) - 0.6 + 0.24 * i, 0.8, -1.7 + (i % 2 ? 0.2 : -0.2), 0.1, 0.02, 0.1); break; }
+      case 'table': case 'table-full': case 'table-six': {
+        // Decorative furniture only: all authored horizontal positions and the separate climbable platforms remain unchanged.
+        const x = at(0.25), z = -1.7, top = 0.76, thickness = 0.06, underside = top - thickness, plateHeight = 0.02;
+        add(box, wood, x, top - thickness / 2, z, 1.6, thickness, 0.9);
+        for (const dx of [-0.7, 0.7]) for (const dz of [-0.35, 0.35]) {
+          add(box, wood, x + dx, underside / 2, z + dz, 0.06, underside, 0.06);
+        }
+        if (k !== 'table') for (let i = 0; i < 6; i++) {
+          add(rod, white, x - 0.6 + 0.24 * i, top + plateHeight / 2, z + (i % 2 ? 0.2 : -0.2), 0.1, plateHeight, 0.1);
+        }
+        break;
+      }
       case 'pots': case 'pots-full': case 'lids': for (let i = 0; i < 4; i++) { add(rod, metal, at(0.4) + i * 0.3, 1.02, -1.9, 0.12, 0.18, 0.12); if (k === 'pots-full') this.steam(at(0.4) + i * 0.3, 1.2, -1.9); } break;
       case 'closet': { add(box, std(0x2a1a12, 0.8), at(0.6), 1.2, BACK + 0.35, 1.3, 2.4, 0.5); const l = new THREE.PointLight(0xff3a10, 3, 4, 1.6); l.position.set(at(0.6), 2, BACK + 0.8); this.set.add(l); this.lamps.push({ l, base: 3, ph: 3 }); break; }
       case 'heatlamp': { add(cone, std(0x2a2a2a, 0.4, 0.5), at(0.6), 2.2, BACK + 0.8, 0.18, 0.25, 0.18); const s = glow(0xff4a10, 1.2, 0.7); s.position.set(at(0.6), 2.05, BACK + 0.85); this.set.add(s); break; }
