@@ -98,7 +98,7 @@ function doInteraction(){
  // An ordinary repeat check-in must not cut off the current recorded reply.
  // Core objectives above and urgent/downed/distant context retain priority;
  // no extra cooldown is consumed, and silent/blocked/ended media never locks input.
- if(state.ally.hp>=35&&Math.hypot(state.player.x-state.ally.x,state.player.z-state.ally.z)<=5
+ if(state.player.hp>=35&&state.ally.hp>=35&&Math.hypot(state.player.x-state.ally.x,state.player.z-state.ally.z)<=5
    &&captions.active?.context==='checkin'&&narration.isSpeakingCaption(captions.active.text))return;
  const line=nextCharacterLine(character,state,{manual:true});
  if(line){

@@ -75,3 +75,31 @@ test('downed, wounded and out-of-range companions retain existing contextual int
   if(kind==='wounded')assert.equal(f.snap().context,'injured');
  }
 });
+
+test('a wounded player gets the existing urgent fictional reply despite a recorded check-in',()=>{
+ for(const [playerHp,allyHp] of [[34,100],[20,35]]){
+  const f=run();f.doInteraction();f.at(4.5);
+  const speech=f.made[0];speech.currentTime=4.5;
+  const initial=f.snap();f.state.player.hp=playerHp;f.state.ally.hp=allyHp;
+  f.doInteraction();const after=f.snap();
+  assert.equal(after.context,'wounded');
+  assert.equal(after.text,'THE DON: You look hurt. We can regroup. [fictional dialogue]');
+  assert.equal(after.gestures,initial.gestures+1);
+  assert.equal(after.trust,initial.trust+1);
+  assert.equal(after.nextTalk,8.5);
+  assert.equal(speech.paused,true);
+  assert.equal(f.narration.status().captionOnly,true);
+  assert.equal(f.narration.status().problem,'');
+  assert.equal(f.narration.speechLevel(initial.text),0);
+  assert.equal(f.made.length,1,'do not invent missing audio');
+ }
+});
+test('the health boundary and pre-existing cooldown still protect a healthy turn and prevent spam',()=>{
+ for(const [playerHp,t] of [[35,4.5],[34,3.5]]){
+  const f=run();f.doInteraction();f.at(t);
+  const speech=f.made[0];speech.currentTime=t;
+  f.state.player.hp=playerHp;const before=f.snap();
+  f.doInteraction();assert.deepEqual(f.snap(),before);
+  assert.equal(speech.paused,false);assert.equal(f.made.length,1);
+ }
+});

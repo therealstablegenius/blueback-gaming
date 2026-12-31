@@ -1,0 +1,23 @@
+127.0.0.1 - - [31/Dec/2026 12:49:30] "GET /the-don/index.html HTTP/1.1" 200 -
+127.0.0.1 - - [31/Dec/2026 12:49:31] "GET /the-don/the-don.css HTTP/1.1" 200 -
+127.0.0.1 - - [31/Dec/2026 12:49:31] "GET /the-don/game-core.js HTTP/1.1" 200 -
+127.0.0.1 - - [31/Dec/2026 12:49:31] "GET /the-don/campaign.js HTTP/1.1" 200 -
+127.0.0.1 - - [31/Dec/2026 12:49:31] "GET /the-don/render.js HTTP/1.1" 200 -
+127.0.0.1 - - [31/Dec/2026 12:49:31] "GET /the-don/atlas.js HTTP/1.1" 200 -
+127.0.0.1 - - [31/Dec/2026 12:49:31] "GET /the-don/narration-player.js HTTP/1.1" 200 -
+127.0.0.1 - - [31/Dec/2026 12:49:31] "GET /the-don/caption-timeline.js HTTP/1.1" 200 -
+127.0.0.1 - - [31/Dec/2026 12:49:31] "GET /the-don/companion-presentation.js HTTP/1.1" 200 -
+127.0.0.1 - - [31/Dec/2026 12:49:31] "GET /the-don/character-runtime.js HTTP/1.1" 200 -
+127.0.0.1 - - [31/Dec/2026 12:49:31] "GET /casino-floor/three.module.js HTTP/1.1" 200 -
+127.0.0.1 - - [31/Dec/2026 12:49:31] "GET /the-don/character-rig.js HTTP/1.1" 200 -
+127.0.0.1 - - [31/Dec/2026 12:49:31] "GET /the-don/environment-crate.js HTTP/1.1" 200 -
+127.0.0.1 - - [31/Dec/2026 12:49:31] "GET /the-don/speech-envelope.js HTTP/1.1" 200 -
+127.0.0.1 - - [31/Dec/2026 12:49:31] "GET /the-don/environment-palm.js HTTP/1.1" 200 -
+127.0.0.1 - - [31/Dec/2026 12:49:31] "GET /the-don/character-humor.js HTTP/1.1" 200 -
+127.0.0.1 - - [31/Dec/2026 12:49:31] "GET /the-don/character-spirit.js HTTP/1.1" 200 -
+127.0.0.1 - - [31/Dec/2026 12:49:33] "GET /the-don/narration/manifest.json HTTP/1.1" 200 -
+127.0.0.1 - - [31/Dec/2026 12:49:33] "GET /casino-floor/game-input.js HTTP/1.1" 200 -
+127.0.0.1 - - [31/Dec/2026 12:49:40] "GET /the-don/narration/opening.mp3 HTTP/1.1" 200 -
+127.0.0.1 - - [31/Dec/2026 12:49:48] "GET /the-don/narration/line-0020.mp3 HTTP/1.1" 200 -
+{"profile": "touch", "expect": "blocked", "before": {"before": 0.5634000000000032, "after": 4.343300000000001, "nextTalk": 4.333300000000001, "trust": 51.112680000000005, "checkins": 1, "wounded": 0, "caption": "THE DON: I am listening. What matters now is getting everyone home. [fictional dialogue]", "context": "checkin", "playerHp": 34, "companionHp": 100, "player": {"x": 0, "z": 31}, "camera": {"view": "close", "player": {"height": 147, "onScreen": true}, "ally": {"height": 171, "onScreen": true}}, "sound": "Narration on"}, "after": {"before": 4.5832999999999995, "after": 4.5832999999999995, "nextTalk": 4.333300000000001, "trust": 51.16868000000001, "checkins": 1, "wounded": 0, "caption": "THE DON: I am listening. What matters now is getting everyone home. [fictional dialogue]", "context": "checkin", "playerHp": 34, "companionHp": 100, "player": {"x": 0, "z": 31}, "camera": {"view": "close", "player": {"height": 147, "onScreen": true}, "ally": {"height": 168, "onScreen": true}}, "sound": "Narration on"}, "mediaBefore": {"file": "line-0020.mp3", "t": 0.522667, "paused": false, "ended": false, "duration": 6.68, "peak": 0.24462814011216055, "blocks": 3, "events": [{"type": "playing", "t": 0}], "error": null}, "mediaAfter": {"file": "line-0020.mp3", "t": 2.610259, "paused": false, "ended": false, "duration": 6.68, "peak": 0.24703347101086048, "blocks": 20, "events": [{"type": "playing", "t": 0}], "error": null}}
+{"profile": "touch", "browser": "138.0.7204.0", "expect": "blocked", "firstAperture": 0.013, "saveUnchanged": true, "uiPause": true, "pageErrors": [], "failedRequests": []}
