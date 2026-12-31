@@ -1,0 +1,17 @@
+{
+  "baseline": {
+    "dungeon-chamber.js": "16cc83a5175d22dab07b7cdc31e1c3c1ac5a54f2dd5aba4b2d80458f7adc9011",
+    "dungeon-chamber.html": "68e0ac38d92b5805d3ae1698143e2b839a0aeac4388d909c11dfae80633c5150",
+    "dungeon-chamber.css": "e47a890107f97710e14930d453a02469451ee555707b7411dd591d0c13f69c93",
+    "three.module.js": "ce1fa418de16a19495a9f72495580e3015d7745c296d3ce0485897f902ddedfb"
+  },
+  "candidate": {
+    "dungeon-chamber.js": "cd86c631983a6ef0e35f817a66ac49d64b1e82a546184574207208ebf21dd34c",
+    "dungeon-chamber.html": "68e0ac38d92b5805d3ae1698143e2b839a0aeac4388d909c11dfae80633c5150",
+    "dungeon-chamber.css": "e47a890107f97710e14930d453a02469451ee555707b7411dd591d0c13f69c93",
+    "three.module.js": "ce1fa418de16a19495a9f72495580e3015d7745c296d3ce0485897f902ddedfb"
+  },
+  "candidateGitBlob": "6c6b52bca6cc608dd6117c1054a863c0b224586a",
+  "parentGitBlob": "61066a12ec4fc7dfd98eb78195d54be76d590a81",
+  "mainGitBlob": "43e8bdb2c569d811fdeea38676e2b39c926c273c"
+}

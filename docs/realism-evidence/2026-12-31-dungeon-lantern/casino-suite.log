@@ -1,0 +1,84 @@
+npm warn Unknown env config "http-proxy". This will stop working in the next major version of npm. See `npm help npmrc` for supported config options.
+
+> axiom0-casino@0.2.0 test
+> node --test test/core.test.js test/floor.test.js
+
+✔ exact RTP is enumerated and matches published figure (2.49957ms)
+✔ chain verifies clean and detects tampering at the altered record (2.628053ms)
+✔ verdict sign/verify roundtrip; altered verdict fails (10.448145ms)
+✔ live mode fails closed without a verdict key (1.246219ms)
+✔ live mode works with an env-provided key (8.384132ms)
+✔ full lifecycle settles and the Oracle sings from the export alone (30.728736ms)
+✔ cabinet payout claim mismatch is refused, escrow refunded, nothing paid (2.7654ms)
+✔ cabinet reel claim mismatch is refused (1.008872ms)
+✔ tampered evidence freezes the floor and refuses settlement (1.616467ms)
+✔ Oracle goes silent on a raised payout in the export (4.312763ms)
+✔ Oracle goes silent on a forged verdict signature (2.200779ms)
+✔ double settlement and unknown spins are refused (1.080138ms)
+✔ bet validation: integer, positive, within balance (0.549449ms)
+✔ honest net classification (0.085038ms)
+✔ Ezmerelda narrates settled records only, honestly (3.691857ms)
+✔ guardrails block the audit bypass strings and kin (0.19951ms)
+✔ rate limiter enforces 1/10s and 200/day (0.584211ms)
+✔ endpoint validation (0.380023ms)
+✔ advisory falls back locally: no endpoint, capped, unsafe, unreachable (2.881945ms)
+✔ advisory uses Ollama line when reachable and safe (1.007699ms)
+✔ checkpoint digest binds count and head (0.235285ms)
+✔ causal ring: out-of-order ops converge to identical state (3.323171ms)
+✔ causal ring: wraparound and overflow rejection, no silent drops (0.362867ms)
+✔ crypto-lite SHA-256/SHA-512/HMAC match node:crypto (21.332147ms)
+✔ Ed25519 interoperates with node:crypto in both directions (56.577093ms)
+✔ floor machine math is identical to src/machine.js (7.824097ms)
+✔ floor spin settles through the gate and the Oracle sings (203.656917ms)
+✔ floor export verifies under the Node core chain verifier (7.202226ms)
+✔ tampered floor export makes the Oracle silent with reasons (17.323007ms)
+✔ cabinet claim mismatch is refused with escrow refund (7.295231ms)
+✔ broken chain freezes the floor (14.652054ms)
+✔ Ezmerelda narrates settled records only; guardrails block bypasses (9.253013ms)
+✔ floor page: CSP, viewport, honest labels, no innerHTML (1.390366ms)
+✔ Blueback TV casino edition: verified sources, custom controls, honest pending (1.091265ms)
+✔ connected rooms: floor, TV lounge, ELI studio, walkthrough (2.172927ms)
+✔ RackSlot spec: states, transitions, virtualization window (1.416767ms)
+✔ guardrails: presence coalescer, animation gate, layout invariants (0.884759ms)
+✔ rack + signal edge page wiring (0.958755ms)
+✔ RackHighlightStore: focus, clear, TTL prune, removeUser, subscriptions (0.838965ms)
+✔ presence transport: throttle, optimistic, clear immediate, snapshot stability (0.713446ms)
+✔ RackSlotRow: primary highlight, 3-dot cap, hover/leave wiring (0.73675ms)
+✔ Unit 03 acceptance: broadcast ceiling, targeted updates, timer cleanup (0.851904ms)
+✖ opening video, first-person hallway, top room hyperlinks (2.046125ms)
+✔ 777 play mode: classic cabinet, decluttered, exit + proof menu (1.995609ms)
+✔ dominoes: double-six logic, honest AI, cast strip both visible (1.474634ms)
+✔ photoreal art layer: fail-safe loader, every referenced module exists and decodes to a WebP (340.095684ms)
+✔ photoreal art is IN the game worlds: I-70 roadside boards + estate stable/gate panels, fail-safe (2.097873ms)
+✔ sunken town mini dive page is on the floor, wired to the photo-dive plates (1.14114ms)
+✔ sunken town has a REAL 3D dive mode (three.js swim, 8 ciphers in the water) (0.502468ms)
+✔ sunken town 3D: dry cave, monsters that bite, the squeeze, mud, and the Golden Sauce (0.352292ms)
+✔ river run: helm URL redirects to the running-boat game, photoreal plates serve it (1.43871ms)
+ℹ tests 51
+ℹ suites 0
+ℹ pass 50
+ℹ fail 1
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 3767.853531
+
+✖ failing tests:
+
+test at test/floor.test.js:474:1
+✖ opening video, first-person hallway, top room hyperlinks (2.046125ms)
+  Error: ENOENT: no such file or directory, open '/workspace/scratch/19aabe8dbc6a/repo/public/media/blueback-opening.mp4'
+      at Object.openSync (node:fs:625:18)
+      at Object.readFileSync (node:fs:491:35)
+      at TestContext.<anonymous> (/workspace/scratch/19aabe8dbc6a/repo/axiom0-casino/test/floor.test.js:513:21)
+      at Test.runInAsyncScope (node:internal/test_runner/test:882:14)
+      at Test.run (node:internal/test_runner/test:1432:25)
+      at Test.processPendingSubtests (node:internal/test_runner/test:1004:18)
+      at Test.postRun (node:internal/test_runner/test:1572:19)
+      at Test.run (node:internal/test_runner/test:1497:12)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:1004:7) {
+    errno: -2,
+    code: 'ENOENT',
+    syscall: 'open',
+    path: '/workspace/scratch/19aabe8dbc6a/repo/public/media/blueback-opening.mp4'
+  }

@@ -1,0 +1,8 @@
+Current main as observed: 175f3af813c5e4e5353dbe2b97421af8528f63b5
+Parent: 57d5787817de7f8c02f342c49cafc5136a16b2e6
+Dedicated THE DON: 1c87fde006311308057cfebc6186f38cb372e8e6
+GET /health 200; /kc-3d 200; /casino-floor/truthave.html 200; /the-don 200; /dungeon 200. Status only; no interactive live-map boot or production writes.
+Worker: https://github.com/therealstablegenius/blueback-gaming/actions/runs/52999049294 failed deploy / Build, test and deploy. Azure: https://github.com/therealstablegenius/blueback-gaming/actions/runs/52998771851 failed check / Test, deploy skipped. Monitor https://github.com/therealstablegenius/blueback-gaming/actions/runs/52998929739 success.
+Parent workflow definitions inspected, Count below. None matches push of child branch realism/dungeon-lantern-20261231-1047. PR-only graphics-live permissions contents:read and build/test only. Current main addition deploy-school-simulators has exact branch school/reconcile-main-20261230 and school paths only.
+25
+26
