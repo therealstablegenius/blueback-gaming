@@ -1,0 +1,4 @@
+GET KC3D: 200
+GET Truth Ave: 200
+GET Hell’s Half Acre: 200 (redirect to index.html)
+Availability only; no live boot or movement claim.
