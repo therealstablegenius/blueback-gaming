@@ -1,6 +1,6 @@
-/** 
+** 
  * ============================================================================
- * BLUEBACK GAMING — HYPER-AEROSPACE SIMULATION KERNEL (v6.19) · Howard Rice
+ * BLUEBACK GAMING — HYPER-AEROSPACE SIMULATION KERNEL (v6.20) · Howard Rice
  * ============================================================================
  * Architecture Standards:
  *  - NASA Power-of-Ten Flight Software Rules (zero dynamic allocation in step,
@@ -43,6 +43,10 @@
  *           Aero/external forces produce additional body moments via r × F (zero-alloc). Defaults
  *           (cgShiftPerMass=0, mass=refMass) preserve exact prior short-run/lockstep numerical behavior.
  *           Advances variable-mass 6DOF fidelity, fuel-burn realism, edge-case robustness, zero-GC, model/controller separation.
+ *  - v6.20: Zero-GC deterministic stall CL clamp (optional clMax > 0) + post-stall drag increment (stallDrag * excess alpha).
+ *           Applied after base CL computation (incl. ground effect/compress). Defaults (clMax=0, stallDrag=0)
+ *           preserve exact prior short-run/lockstep. Advances high-alpha edge-case robustness, stall fidelity,
+ *           zero-GC, determinism, model/controller separation.
  * ============================================================================
  */
 
@@ -290,6 +294,8 @@ export class HyperAerospaceCore {
     this.refSpan = 12.0;
     this.groundEffect = 0.0;
     this.compressibility = false; // v6.15 optional Prandtl-Glauert
+    this.clMax = 0.0; // v6.20 optional stall CL limit (0 = unlimited, preserves prior)
+    this.stallDrag = 0.0; // v6.20 post-stall drag scale on excess |CL| or alpha
     this.maxThrust = 48000.0;
     this.invInertia = new Float64Array([1.0 / 3200.0, 1.0 / 5400.0, 1.0 / 4800.0]);
     this.geodesy = new GeodesyFrame();
@@ -359,6 +365,22 @@ export class HyperAerospaceCore {
         if (this.compressibility && mach < 0.75 && mach > 0.0) {
           const pg = 1.0 / Math.sqrt(Math.max(0.1, 1.0 - mach * mach));
           cl *= pg;
+        }
+        // v6.20 zero-GC deterministic stall CL clamp + post-stall drag. Defaults (clMax=0, stallDrag=0) preserve lockstep.
+        if (this.clMax > 0.0) {
+          const clAbs = Math.abs(cl);
+          if (clAbs > this.clMax) {
+            cl = Math.sign(cl) * this.clMax;
+            if (this.stallDrag > 0.0) {
+              const excess = clAbs - this.clMax;
+              const stallCd = this.stallDrag * excess * excess;
+              const stallDragForce = qBar * this.refArea * stallCd;
+              const stallScale = stallDragForce / relSpeed;
+              fx -= relVx * stallScale;
+              fy -= relVy * stallScale;
+              fz -= relVz * stallScale;
+            }
+          }
         }
         const lift = qBar * this.refArea * cl;
         // Proper lift direction: perpendicular to V_rel, biased toward world-up (Gram-Schmidt). Zero-GC.
