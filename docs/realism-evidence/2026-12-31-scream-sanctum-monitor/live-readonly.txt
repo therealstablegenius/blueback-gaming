@@ -1,0 +1,5 @@
+health 200 https://bluebackgaming.com/health
+kc-3d 200 https://bluebackgaming.com/casino-floor/kc-3d.html
+truth-ave 200 https://bluebackgaming.com/casino-floor/truth-ave.html
+no-one-can-hear-you-scream 200 https://bluebackgaming.com/no-one-can-hear-you-scream/index.html
+the-don 200 https://bluebackgaming.com/the-don/index.html

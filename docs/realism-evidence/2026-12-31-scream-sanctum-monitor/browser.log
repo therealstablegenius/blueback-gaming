@@ -1,0 +1,33 @@
+starting baseline False
+page opened
+navigated
+chapter 9 loaded
+moved
+reentered
+restored
+{"name": "baseline-desktop", "fixture": {"calls": 32, "triangles": 372, "geometries": 12, "camera": [0.7592566023652965, 1.3877787807814457e-17, 0.6507913734559686, 0, 0.09086583845693277, 0.9902046498511906, -0.10601014486642155, 0, -0.6444166440791427, 0.13962360621714756, 0.751819418092333, 0, 4, 1.65, 16.3, 1], "projection": [1.3668692277195307, 0, 0, 0, 0, 2.050303841579296, 0, 0, 0, 0, -1.002002002002002, -1, 0, 0, -0.20020020020020018, 0], "webgl": "WebGL 2.0 (OpenGL ES 3.0 Chromium)", "lost": false}, "movement": {"x": 2.0500000000000003, "y": 0, "z": 11.924999999999999}, "voiceRequests": [[200, "9.mp3"], [200, "2.mp3"], [200, "9.mp3"], [200, "9.mp3"]]}
+starting baseline True
+page opened
+navigated
+chapter 9 loaded
+moved
+reentered
+restored
+{"name": "baseline-touch", "fixture": {"calls": 14, "triangles": 156, "geometries": 11, "camera": [0.7592566023652965, 1.3877787807814457e-17, 0.6507913734559686, 0, 0.09086583845693277, 0.9902046498511906, -0.10601014486642155, 0, -0.6444166440791427, 0.13962360621714756, 0.751819418092333, 0, 4, 1.65, 16.3, 1], "projection": [3.89032010966328, 0, 0, 0, 0, 2.050303841579296, 0, 0, 0, 0, -1.002002002002002, -1, 0, 0, -0.20020020020020018, 0], "webgl": "WebGL 2.0 (OpenGL ES 3.0 Chromium)", "lost": false}, "movement": {"x": 2.596529999999997, "y": 0, "z": 11.788469999999995}, "voiceRequests": [[200, "9.mp3"], [200, "2.mp3"], [200, "9.mp3"], [200, "9.mp3"]]}
+starting candidate False
+page opened
+navigated
+chapter 9 loaded
+moved
+reentered
+restored
+{"name": "candidate-desktop", "fixture": {"calls": 33, "triangles": 588, "geometries": 13, "camera": [0.7592566023652965, 1.3877787807814457e-17, 0.6507913734559686, 0, 0.09086583845693277, 0.9902046498511906, -0.10601014486642155, 0, -0.6444166440791427, 0.13962360621714756, 0.751819418092333, 0, 4, 1.65, 16.3, 1], "projection": [1.3668692277195307, 0, 0, 0, 0, 2.050303841579296, 0, 0, 0, 0, -1.002002002002002, -1, 0, 0, -0.20020020020020018, 0], "webgl": "WebGL 2.0 (OpenGL ES 3.0 Chromium)", "lost": false}, "movement": {"x": 2.1869399999999986, "y": 0, "z": 11.993060000000009}, "voiceRequests": [[200, "9.mp3"], [200, "2.mp3"], [200, "9.mp3"], [200, "9.mp3"]]}
+starting candidate True
+page opened
+navigated
+chapter 9 loaded
+moved
+reentered
+restored
+{"name": "candidate-touch", "fixture": {"calls": 15, "triangles": 372, "geometries": 12, "camera": [0.7592566023652965, 1.3877787807814457e-17, 0.6507913734559686, 0, 0.09086583845693277, 0.9902046498511906, -0.10601014486642155, 0, -0.6444166440791427, 0.13962360621714756, 0.751819418092333, 0, 4, 1.65, 16.3, 1], "projection": [3.89032010966328, 0, 0, 0, 0, 2.050303841579296, 0, 0, 0, 0, -1.002002002002002, -1, 0, 0, -0.20020020020020018, 0], "webgl": "WebGL 2.0 (OpenGL ES 3.0 Chromium)", "lost": false}, "movement": {"x": 2.391939999999999, "y": 0, "z": 11.583059999999993}, "voiceRequests": [[200, "9.mp3"], [200, "2.mp3"], [200, "9.mp3"], [200, "9.mp3"]]}
+4 paired game sessions and 4 fixed-camera WebGL renders passed.
