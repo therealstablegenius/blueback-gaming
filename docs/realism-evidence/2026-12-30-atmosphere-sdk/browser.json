@@ -1,0 +1,81 @@
+{
+  "chromium": "158.0.8127.0",
+  "cases": [
+    {
+      "mode": "legacy",
+      "device": "desktop",
+      "inputChanged": true,
+      "geometricKm": 80,
+      "values": {
+        "t": "243.65 K",
+        "p": "99.035 Pa",
+        "rho": "1.4160e-3 kg/m\u00b3",
+        "a": "312.92 m/s"
+      },
+      "viewport": {
+        "width": 980,
+        "height": 870
+      },
+      "pageErrors": [],
+      "failedRequests": [],
+      "blockedRequests": []
+    },
+    {
+      "mode": "legacy",
+      "device": "touch",
+      "inputChanged": true,
+      "geometricKm": 80,
+      "values": {
+        "t": "243.65 K",
+        "p": "99.035 Pa",
+        "rho": "1.4160e-3 kg/m\u00b3",
+        "a": "312.92 m/s"
+      },
+      "viewport": {
+        "width": 390,
+        "height": 844
+      },
+      "pageErrors": [],
+      "failedRequests": [],
+      "blockedRequests": []
+    },
+    {
+      "mode": "standard",
+      "device": "desktop",
+      "inputChanged": true,
+      "geometricKm": 80,
+      "values": {
+        "t": "198.64 K",
+        "p": "1.0525 Pa",
+        "rho": "1.8458e-5 kg/m\u00b3",
+        "a": "282.54 m/s"
+      },
+      "viewport": {
+        "width": 980,
+        "height": 870
+      },
+      "pageErrors": [],
+      "failedRequests": [],
+      "blockedRequests": []
+    },
+    {
+      "mode": "standard",
+      "device": "touch",
+      "inputChanged": true,
+      "geometricKm": 80,
+      "values": {
+        "t": "198.64 K",
+        "p": "1.0525 Pa",
+        "rho": "1.8458e-5 kg/m\u00b3",
+        "a": "282.54 m/s"
+      },
+      "viewport": {
+        "width": 390,
+        "height": 844
+      },
+      "pageErrors": [],
+      "failedRequests": [],
+      "blockedRequests": []
+    }
+  ]
+}

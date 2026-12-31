@@ -1,0 +1,10 @@
+{
+  "schema": "Blueback dependency inventory v1 (SPDX identifiers or documented LicenseRef)",
+  "components": [
+    {"file":"vendor/pdas-atmosphere.f90","name":"PDAS Atmosphere Fortran routine","version":"unversioned public source; normalized capture 2026-12-30","license":"LicenseRef-PDAS-Public-Domain","source":"https://www.pdas.com/programs/atmos.f90","licenseEvidence":"https://www.pdas.com/","sha256":"441e26ebabf5761a7913fd9ba78d49f2a89d0c06b35158773c757407eb9e1e68","role":"reference only; not compiled"},
+    {"file":"vendor/pdas-reference.mjs","name":"Blueback JavaScript adaptation of PDAS Atmosphere","version":"2026-12-30","license":"LicenseRef-PDAS-Public-Domain","sha256":"10fdf8c6dc4b2ca32544cbb1c135c482ae0c140927cfa18eb471f3d9153381ec","role":"executed test oracle only"},
+    {"file":"standard-atmosphere.mjs","name":"Original Blueback lower-atmosphere SDK","version":"reserve 2026-12-30","license":"NOASSERTION","reference":"https://ntrs.nasa.gov/citations/19770009539","role":"standalone educational SDK, no runtime integration"}
+  ],
+  "productionDependencies":[],
+  "licenseRefPDASPublicDomain":"Public-domain statement at https://www.pdas.com/; see PROVENANCE.md. No claim that Blueback original work has been independently relicensed."
+}

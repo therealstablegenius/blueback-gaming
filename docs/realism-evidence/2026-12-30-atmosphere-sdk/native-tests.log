@@ -1,0 +1,28 @@
+✔ NASA geopotential boundary 0 m (8.634868ms)
+✔ NASA geopotential boundary 11000 m (0.403268ms)
+✔ NASA geopotential boundary 20000 m (2.16377ms)
+✔ NASA geopotential boundary 32000 m (2.393876ms)
+✔ NASA geopotential boundary 47000 m (0.16569ms)
+✔ NASA geopotential boundary 51000 m (0.094292ms)
+✔ NASA geopotential boundary 71000 m (0.075805ms)
+✔ independent PDAS geometric table at 0 m (5.506525ms)
+✔ independent PDAS geometric table at 10000 m (1.30088ms)
+✔ independent PDAS geometric table at 20000 m (2.096669ms)
+✔ independent PDAS geometric table at 32000 m (1.404506ms)
+✔ independent PDAS geometric table at 40000 m (0.607765ms)
+✔ independent PDAS geometric table at 48000 m (0.111378ms)
+✔ independent PDAS geometric table at 60000 m (0.0666ms)
+✔ independent PDAS geometric table at 72000 m (0.043806ms)
+✔ independent PDAS geometric table at 80000 m (0.056425ms)
+✔ continuity at all six internal boundaries and changing upper-layer gradients (0.975349ms)
+✔ 8001 geometric samples: ordering, positivity, monotonic static pressure/density and PDAS comparison (100.78054ms)
+✔ explicit domain, output buffer and reproducibility (2.503811ms)
+✔ same tuple order, scoped measured legacy omissions, no mutation of existing solver (0.288985ms)
+ℹ tests 20
+ℹ suites 0
+ℹ pass 20
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 423.583095
