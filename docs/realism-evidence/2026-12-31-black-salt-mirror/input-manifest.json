@@ -1,0 +1,98 @@
+{
+  "parent": "94d07b1f1764c08b67a4fa445c5c01f9d2b8b743",
+  "threeTarballSha256": "4a608a355dcaba72e0e5383cdc814303f5b6060b43c238cdf6932dceb699238d",
+  "files": [
+    {
+      "path": "axiom0-casino/floor/black-salt.html",
+      "sha": "1669cfb72b95d4046be79179f93ec7c02cf17816"
+    },
+    {
+      "path": "axiom0-casino/floor/black-salt.js",
+      "sha": "4e9bc8b145f14305dd8411d5fb17d78412579770"
+    },
+    {
+      "path": "axiom0-casino/floor/walk-kit.css",
+      "sha": "3365852edb51e930a5fe57ddba7ab3871c70f809"
+    },
+    {
+      "path": "axiom0-casino/floor/ales-circle.css",
+      "sha": "a1e7ea166d8c5d1f908153d3de0c13cf44a86989"
+    },
+    {
+      "path": "axiom0-casino/floor/black-salt.css",
+      "sha": "4abefb449dab07c188681af7ecc19d4ad1311639"
+    },
+    {
+      "path": "axiom0-casino/floor/bb-sight.css",
+      "sha": "6132572dbdda274365e67ddf8aa7a51a251f9f60"
+    },
+    {
+      "path": "test-salt.mjs",
+      "sha": "b6ec9e18f79a4695ddbaae92fc060295aa5cbdab"
+    },
+    {
+      "path": "package.json",
+      "sha": "50e709172ccbe95844280089abfc03dcaf234451"
+    },
+    {
+      "path": "axiom0-casino/floor/story-kit.js",
+      "sha": "80989a23618e9406441ebeb668beda7ac15d987a"
+    },
+    {
+      "path": "axiom0-casino/floor/truth-ave-humans.js",
+      "sha": "15fef2ee2b4e7b633adc85ffbe0aad881670bb3f"
+    },
+    {
+      "path": "axiom0-casino/floor/ales-core.js",
+      "sha": "1f743a72a7b56e746d0fa67f0ef31f67d3a0832d"
+    },
+    {
+      "path": "axiom0-casino/floor/ales-models.js",
+      "sha": "1215b8dd327c5d39fe8370f8d7c66a81863e8081"
+    },
+    {
+      "path": "axiom0-casino/floor/walk-kit.js",
+      "sha": "dc9bf3332161244efafc8c4e6ee6f47f38d87518"
+    },
+    {
+      "path": "axiom0-casino/floor/bb-sight.js",
+      "sha": "c6ff2a5d181d1291b124eebc806790d2b0ca93b4"
+    },
+    {
+      "path": "axiom0-casino/floor/bb-sight-core.js",
+      "sha": "90e0ce5f8d92e2b3c07431705b2e7d90ed6da696"
+    },
+    {
+      "path": "axiom0-casino/floor/salt-core.js",
+      "sha": "09999bd5f3dfca64c3718386e549b0ab2f40ab22"
+    },
+    {
+      "path": "axiom0-casino/floor/noir-models.js",
+      "sha": "d92be7814b195e1f30938a95151e358175ec741b"
+    },
+    {
+      "path": "axiom0-casino/floor/motor-pool.js",
+      "sha": "1ccf52151d3c2ad0f9b59886e985e42b3989e116"
+    },
+    {
+      "path": "axiom0-casino/floor/i70-fleet.js",
+      "sha": "085372ec0f841055499e7d022f4af438afc6b60a"
+    },
+    {
+      "path": "axiom0-casino/floor/i70-bike.js",
+      "sha": "b6a32046591ab5168ff3f509421875ac6ea974fa"
+    },
+    {
+      "path": "axiom0-casino/floor/i70-vehicle.js",
+      "sha": "10b978d0328bde035ce31d9b6c713b7b755920d0"
+    },
+    {
+      "path": "axiom0-casino/floor/i70-car.js",
+      "sha": "b74a8ee7c1451fe4ce5c48f9906b49171db9fff1"
+    },
+    {
+      "path": "axiom0-casino/floor/i70-light.js",
+      "sha": "106176cbae4e43fd6f0f5ef58e958403e82189d6"
+    }
+  ]
+}

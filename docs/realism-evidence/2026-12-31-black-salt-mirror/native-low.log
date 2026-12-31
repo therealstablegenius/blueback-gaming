@@ -1,0 +1,12 @@
+{"quality":"low","lab":false,"before":{"gapM":0.29,"roofBottomM":2.95,"frameTopM":2.66,"stemLengthM":null,"stemRadiusM":null,"lowerOverlapM":null,"upperOverlapM":null,"jointOverlapM":null,"mirrorViewRayHits":0,"meshCount":66,"triangles":3542,"glassPosition":[-0.08,2.58,-3.3],"glassQuaternion":[0,-0.08987854919801104,0,0.9959527330119943],"cameraPosition":[-0.1,2.52,-3.35],"cameraQuaternion":[1.836694665590505e-18,0.9995500337489875,0.02999550020249566,6.120478747091633e-17],"target":[320,100]},"after":{"gapM":0,"roofBottomM":2.95,"frameTopM":2.66,"stemLengthM":0.289,"stemRadiusM":0.014,"lowerOverlapM":0.007,"upperOverlapM":0.004,"jointOverlapM":0.006,"mirrorViewRayHits":0,"meshCount":68,"triangles":3586,"glassPosition":[-0.08,2.58,-3.3],"glassQuaternion":[0,-0.08987854919801104,0,0.9959527330119943],"cameraPosition":[-0.1,2.52,-3.35],"cameraQuaternion":[1.836694665590505e-18,0.9995500337489875,0.02999550020249566,6.120478747091633e-17],"target":[320,100]}}
+{"quality":"low","lab":true,"before":{"gapM":0.29,"roofBottomM":2.95,"frameTopM":2.66,"stemLengthM":null,"stemRadiusM":null,"lowerOverlapM":null,"upperOverlapM":null,"jointOverlapM":null,"mirrorViewRayHits":0,"meshCount":97,"triangles":5870,"glassPosition":[-0.08,2.58,-3.3],"glassQuaternion":[0,-0.08987854919801104,0,0.9959527330119943],"cameraPosition":[-0.1,2.52,-3.35],"cameraQuaternion":[1.836694665590505e-18,0.9995500337489875,0.02999550020249566,6.120478747091633e-17],"target":[320,100]},"after":{"gapM":0,"roofBottomM":2.95,"frameTopM":2.66,"stemLengthM":0.289,"stemRadiusM":0.014,"lowerOverlapM":0.007,"upperOverlapM":0.004,"jointOverlapM":0.006,"mirrorViewRayHits":0,"meshCount":99,"triangles":5914,"glassPosition":[-0.08,2.58,-3.3],"glassQuaternion":[0,-0.08987854919801104,0,0.9959527330119943],"cameraPosition":[-0.1,2.52,-3.35],"cameraQuaternion":[1.836694665590505e-18,0.9995500337489875,0.02999550020249566,6.120478747091633e-17],"target":[320,100]}}
+✔ existing mirror is supported at both ends without blocking viewing rays (222.541965ms)
+✔ only the title-local mount is added, original grip and all other source inputs unchanged (2.240854ms)
+ℹ tests 2
+ℹ suites 0
+ℹ pass 2
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 280.978905
