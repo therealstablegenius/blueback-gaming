@@ -1,0 +1,39 @@
+name: Keeper rack grounding reserve evidence
+on:
+  pull_request:
+    paths:
+      - 'axiom0-casino/floor/keeper-view.js'
+      - 'tests/realism/keeper-rack-*'
+      - '.github/workflows/realism-keeper-rack.yml'
+permissions:
+  contents: read
+jobs:
+  paired:
+    runs-on: ubuntu-latest
+    timeout-minutes: 25
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+          ref: ${{ github.event.pull_request.head.sha }}
+          persist-credentials: false
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 24
+      - run: node --input-type=module --check < axiom0-casino/floor/keeper-view.js && node --check tests/realism/keeper-rack-geometry.mjs && node --check tests/realism/keeper-rack-browser.mjs
+      - run: node tests/realism/keeper-rack-geometry.mjs
+      - run: npm install --no-audit --no-fund
+        id: dependencies
+      - run: npm run build:casino
+      - run: npm ci --prefix engine/axiom --no-audit --no-fund
+      - run: engine/axiom/node_modules/.bin/playwright install --with-deps chromium
+      - run: node tests/realism/keeper-rack-browser.mjs
+      # Keep the existing full regression blocking, but allow independent paired visual evidence first.
+      - run: node --test test-keeper.mjs
+        if: ${{ !cancelled() && steps.dependencies.outcome == 'success' }}
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: keeper-rack-paired
+          path: artifacts/keeper-rack
+          if-no-files-found: ignore

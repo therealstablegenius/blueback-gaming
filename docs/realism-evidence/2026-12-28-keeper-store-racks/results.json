@@ -1,0 +1,160 @@
+{
+  "baseline": "8d458c7e3d1f57eb7161152016daa184ecbc1c3d",
+  "method": "in-memory exact source-level V8 with recording callbacks; native and browser pending",
+  "assertions": 32248,
+  "rows": [
+    {
+      "series": 1,
+      "endM": 74.83870967741936,
+      "bays": 25,
+      "boards": 75,
+      "goods": 525,
+      "originalSupportedBoards": 0,
+      "newSupportedBoards": 75,
+      "groundedFeet": 100,
+      "frameBoxes": 350,
+      "addedTriangles": 4200,
+      "addedMeshBatches": 1,
+      "maxFootGapM": 0
+    },
+    {
+      "series": 2,
+      "endM": 74.83870967741936,
+      "bays": 25,
+      "boards": 75,
+      "goods": 525,
+      "originalSupportedBoards": 0,
+      "newSupportedBoards": 75,
+      "groundedFeet": 100,
+      "frameBoxes": 350,
+      "addedTriangles": 4200,
+      "addedMeshBatches": 1,
+      "maxFootGapM": 0
+    },
+    {
+      "series": 3,
+      "endM": 74.83870967741936,
+      "bays": 25,
+      "boards": 75,
+      "goods": 525,
+      "originalSupportedBoards": 0,
+      "newSupportedBoards": 75,
+      "groundedFeet": 100,
+      "frameBoxes": 350,
+      "addedTriangles": 4200,
+      "addedMeshBatches": 1,
+      "maxFootGapM": 0
+    },
+    {
+      "series": 4,
+      "endM": 74.83870967741936,
+      "bays": 25,
+      "boards": 75,
+      "goods": 525,
+      "originalSupportedBoards": 0,
+      "newSupportedBoards": 75,
+      "groundedFeet": 100,
+      "frameBoxes": 350,
+      "addedTriangles": 4200,
+      "addedMeshBatches": 1,
+      "maxFootGapM": 0
+    },
+    {
+      "series": 5,
+      "endM": 74.83870967741936,
+      "bays": 25,
+      "boards": 75,
+      "goods": 525,
+      "originalSupportedBoards": 0,
+      "newSupportedBoards": 75,
+      "groundedFeet": 100,
+      "frameBoxes": 350,
+      "addedTriangles": 4200,
+      "addedMeshBatches": 1,
+      "maxFootGapM": 0
+    },
+    {
+      "series": 6,
+      "endM": 74.83870967741936,
+      "bays": 25,
+      "boards": 75,
+      "goods": 525,
+      "originalSupportedBoards": 0,
+      "newSupportedBoards": 75,
+      "groundedFeet": 100,
+      "frameBoxes": 350,
+      "addedTriangles": 4200,
+      "addedMeshBatches": 1,
+      "maxFootGapM": 0
+    },
+    {
+      "series": 7,
+      "endM": 74.83870967741936,
+      "bays": 25,
+      "boards": 75,
+      "goods": 525,
+      "originalSupportedBoards": 0,
+      "newSupportedBoards": 75,
+      "groundedFeet": 100,
+      "frameBoxes": 350,
+      "addedTriangles": 4200,
+      "addedMeshBatches": 1,
+      "maxFootGapM": 0
+    },
+    {
+      "series": 8,
+      "endM": 74.83870967741936,
+      "bays": 25,
+      "boards": 75,
+      "goods": 525,
+      "originalSupportedBoards": 0,
+      "newSupportedBoards": 75,
+      "groundedFeet": 100,
+      "frameBoxes": 350,
+      "addedTriangles": 4200,
+      "addedMeshBatches": 1,
+      "maxFootGapM": 0
+    },
+    {
+      "series": 9,
+      "endM": 74.83870967741936,
+      "bays": 25,
+      "boards": 75,
+      "goods": 525,
+      "originalSupportedBoards": 0,
+      "newSupportedBoards": 75,
+      "groundedFeet": 100,
+      "frameBoxes": 350,
+      "addedTriangles": 4200,
+      "addedMeshBatches": 1,
+      "maxFootGapM": 0
+    }
+  ],
+  "negativeControls": [
+    [
+      "floating plate",
+      true,
+      "plate grounds to deck"
+    ],
+    [
+      "disconnected beam",
+      true,
+      "beam top meets board underside"
+    ],
+    [
+      "post collides merchandise",
+      true,
+      "beam supported by two posts"
+    ],
+    [
+      "changed goods",
+      true,
+      "shelves and goods unchanged byte-for-byte as tuples"
+    ],
+    [
+      "unrelated edit",
+      true,
+      "only s1 body changes"
+    ]
+  ]
+}

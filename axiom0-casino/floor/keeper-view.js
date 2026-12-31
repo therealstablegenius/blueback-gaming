@@ -90,8 +90,28 @@ export class View {
   s0(L, end) { this.power = []; const add = this.add.bind(this); L.floors.forEach(([a, z], i) => { const x0 = i ? M(a) : -16, x1 = i === L.floors.length - 1 ? end + 16 : M(z); add(box, world('industrial_concrete', 0xb0a69a), (x0 + x1) / 2, 0.45, -7.2, x1 - x0, 0.9, 0.3); for (let x = x0 + 1; x < x1 - 2; x += 5) add(box, lit(0xd8c28a, 0.6), x + 1, 0.014, -2.3, 2, 0.01, 0.13); });
     const kinds = ['sedan', 'suv', 'pickup', 'bigsuv', 'cargo', 'coupe', 'minivan', 'taxi'], paint = [0x8d9298, 0x15171a, 0x6d1518, 0xd8dadd, 0x1d3050, 0xb9b2a2]; for (let x = -9, i = 0; x < end + 10; x += PHONE ? 10 : 6.4, i++) { if (!L.floors.some(([a, z], q) => x - 2.6 > (q ? M(a) : -16) && x + 2.6 < (q === L.floors.length - 1 ? end + 16 : M(z)))) continue; const c = solo(kinds[i % 8], paint[(i * 5) % 6], { detail: false, shadow: false }); c.rotation.y = Math.PI / 2; c.position.set(x, 0, -4.6); c.userData.brake?.(true); this.set.add(c); }
     const s = sign('I-70  EAST   Prospect Ave', 1.05, { bg: '#0a5c43', fg: '#ffffff' }); s.position.set(16, 6.4, -6.9); this.set.add(s); for (const x of [10.5, 21.5]) add(rod, std(0x6a7078, 0.5, 0.6), x, 3.4, -7.1, 0.11, 6.8, 0.11); add(box, std(0x6a7078, 0.5, 0.6), 16, 6.9, -7.1, 11, 0.14, 0.14); this.lamps(end, -6.9, 18); }
-  s1(L, end) { this.power = []; this.room(end, std(0x6a5246, 0.95)); const shelf = [], goods = [], col = [0xb5562c, 0x3f7a70, 0xc7a23a, 0x8a2b3a, 0x4a5a9a, 0xd8d2c0]; for (let x = -4, i = 0; x < end; x += 2.6, i++) if (i % 5 !== 4) for (const y of [0.55, 1.2, 1.85]) { shelf.push([x, y, -2.85, 2.4, 0.05, 0.6]); for (let j = 0; j < 7; j++) { const h = 0.2 + hash(i * 9 + j + y) * 0.28; goods.push([x - 1 + j * 0.33, y + h / 2 + 0.02, -2.8, 0.24, h, 0.26, col[Math.floor(hash(i * 3 + j * 7 + y) * 6)]]); } } else { this.add(box, std(0x2a3a44, 0.2, 0.3), x, 1.15, -2.85, 2.1, 2.3, 0.6); this.add(box, lit(0xbfe6ee, 0.35), x, 1.2, -2.53, 1.9, 2, 0.02); } this.many(box, std(0x3a2f28), shelf); this.many(box, std(0xffffff, 0.7), goods);
-    for (const [x, t, bg] of [[7, 'CORNER STORE', '#7a1a1e'], [24, 'PRICES CHANGE WHILE YOU LOOK', '#c9b35a'], [40, 'CARD READER DOWN', '#c9b35a'], [56, 'OPEN LATE', '#7a1a1e']]) if (x < end) { const s = sign(t, 0.62, { bg, fg: bg === '#7a1a1e' ? '#ffe9c4' : '#17130a' }); s.position.set(x, 4, -3.05); this.set.add(s); } }
+  s1(L, end) {
+    this.power = []; this.room(end, std(0x6a5246, 0.95));
+    const shelf = [], goods = [], frame = [], col = [0xb5562c, 0x3f7a70, 0xc7a23a, 0x8a2b3a, 0x4a5a9a, 0xd8d2c0];
+    for (let x = -4, i = 0; x < end; x += 2.6, i++) {
+      if (i % 5 !== 4) {
+        // Original freestanding retail rack. Four grounded steel uprights, base plates
+        // and front/rear ledger beams carry the existing shelf boards; all metres.
+        for (const dx of [-1.15, 1.15]) for (const z of [-3.095, -2.605]) {
+          frame.push([x + dx, 0.006, z, 0.09, 0.012, 0.09]);
+          frame.push([x + dx, 0.956, z, 0.045, 1.9, 0.045]);
+        }
+        for (const y of [0.55, 1.2, 1.85]) {
+          shelf.push([x, y, -2.85, 2.4, 0.05, 0.6]);
+          for (const z of [-3.095, -2.605]) frame.push([x, y - 0.05, z, 2.35, 0.05, 0.045]);
+          for (let j = 0; j < 7; j++) { const h = 0.2 + hash(i * 9 + j + y) * 0.28; goods.push([x - 1 + j * 0.33, y + h / 2 + 0.02, -2.8, 0.24, h, 0.26, col[Math.floor(hash(i * 3 + j * 7 + y) * 6)]]); }
+        }
+      } else { this.add(box, std(0x2a3a44, 0.2, 0.3), x, 1.15, -2.85, 2.1, 2.3, 0.6); this.add(box, lit(0xbfe6ee, 0.35), x, 1.2, -2.53, 1.9, 2, 0.02); }
+    }
+    this.many(box, std(0x3a2f28), shelf); this.many(box, std(0xffffff, 0.7), goods);
+    this.many(box, std(0x514d48, 0.52, 0.45), frame);
+    for (const [x, t, bg] of [[7, 'CORNER STORE', '#7a1a1e'], [24, 'PRICES CHANGE WHILE YOU LOOK', '#c9b35a'], [40, 'CARD READER DOWN', '#c9b35a'], [56, 'OPEN LATE', '#7a1a1e']]) if (x < end) { const s = sign(t, 0.62, { bg, fg: bg === '#7a1a1e' ? '#ffe9c4' : '#17130a' }); s.position.set(x, 4, -3.05); this.set.add(s); }
+  }
   s2(L, end) { this.power = []; this.room(end, std(0x594653, 0.95)); const frame = [], things = []; for (let x = -4, i = 0; x < end; x += 3.4, i++) { frame.push([x, 1.95, -3.1, 3, 2.3, 0.08]); for (let j = 0; j < 4; j++) { const q = x - 1.1 + j * 0.74, a = hash(i * 5 + j); if (a > 0.6) { this.add(ball, std(0x8a5526, 0.35), q, 1.5, -2.95, 0.26, 0.32, 0.08); this.add(box, std(0x3a2414), q, 2.25, -2.95, 0.07, 1, 0.05); } else if (a > 0.3) things.push([q, 1.4 + a, -2.95, 0.5, 0.36, 0.2, [0x24272d, 0x6b5a34, 0x3a4a5a][i % 3]]); else things.push([q, 2.2, -2.95, 0.3, 0.5, 0.12, 0x9a7a2a]); } } this.many(box, std(0x2a2027), frame); this.many(box, std(0xffffff, 0.5, 0.2), things);
     for (const [x, t] of [[8, 'PAWN  CHECKS CASHED'], [27, 'WE BUY TIME'], [46, 'ALL OFFERS FINAL'], [64, 'NO REFUNDS']]) if (x < end) { const s = sign(t, 0.62, { bg: '#c9992a', fg: '#17130a' }); s.position.set(x, 4, -3.05); this.set.add(s); } }
   s3(L, end) { this.power = []; const wall = world('limestone', 0xa8b0ae); L.floors.forEach(([a, z], i) => { const x0 = i ? M(a) : -16, x1 = i === L.floors.length - 1 ? end + 16 : M(z); this.add(box, wall, (x0 + x1) / 2, 0.75, -3.1, x1 - x0, 1.5, 0.6); }); for (let x = 5; x < end; x += 6.5) if (L.floors.some(([a, z]) => x > M(a) + 1 && x < M(z) - 1)) for (const [dx, z] of [[0, 1.5], [1.4, -2]]) { const c = new THREE.Mesh(new THREE.ConeGeometry(0.2, 0.75, 16), std(0xe8641b, 0.6)); c.position.set(x + dx, 0.38, z); this.set.add(c); this.add(box, std(0x22252a), x + dx, 0.03, z, 0.46, 0.05, 0.46); this.add(rod, std(0xf0ece2), x + dx, 0.42, z, 0.12, 0.1, 0.12); } const s = sign('ROAD CLOSED', 0.8, { bg: '#e88a25', fg: '#17130a' }); s.position.set(13, 2.4, -2.9); this.set.add(s);
