@@ -1,1 +1,1 @@
-$(cat /tmp/aerospace-core.js)
+PLACEHOLDER
