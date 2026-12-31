@@ -38,10 +38,12 @@ test('school landing gains a simulator entry without replacing existing content'
  const r=await handle(request('/university'),env,async()=>new Response(html,{headers:{'content-type':'text/html'}}));assert.equal(await r.text(),patched);
  const different=await handle(request('/university-news'),env,async()=>new Response('untouched'));assert.equal(await different.text(),'untouched');
 });
-test('configuration overlays only intended school routes, not game or APIs',()=>{
+test('only the exact lobby and intended school routes can be overlaid',()=>{
  const config=JSON.parse(readFileSync(new URL('../wrangler.school-simulators.jsonc',import.meta.url)));
  assert.equal(config.name,'blueback-school-simulators');
- for(const route of config.routes)assert.match(route.pattern,/^bluebackgaming\.com\/(?:blueback-university\/|medical-labs|ekg|anatomy|surgery|operating-room|simulation-lab|university|university-directory\.html|casino-floor\/institute\.html|bu-campus\.(?:js|css)|bu-study-(?:view|pass)\.js|casino-floor\/diesel\.html|truck-driving-school|simkit|(?:casino-floor\/)?(?:cdl|flight|dump|law|swim|broker|barber|specialty|blockchain)-school(?:\.html)?)\*$/);
+ const home='bluebackgaming.com/';
+ assert.equal(config.routes.filter(r=>r.pattern===home&&r.zone_name==='bluebackgaming.com').length,1);
+ for(const route of config.routes.filter(r=>r.pattern!==home))assert.match(route.pattern,/^bluebackgaming\.com\/(?:blueback-university\/|medical-labs|ekg|anatomy|surgery|operating-room|simulation-lab|university|university-directory\.html|casino-floor\/institute\.html|bu-campus\.(?:js|css)|bu-study-(?:view|pass)\.js|casino-floor\/diesel\.html|truck-driving-school|simkit|(?:casino-floor\/)?(?:cdl|flight|dump|law|swim|broker|barber|specialty|blockchain)-school(?:\.html)?)\*$/);
 });
 
 test('hands-on simulations become primary paths; Q&A routes redirect to action-based simulations',async()=>{
@@ -72,4 +74,35 @@ test('Medical hub and assets stay in the school bundle and allow read-only acces
  assert.equal(await (await handle(request('/ekg-something-else'),env,async()=>new Response('original'))).text(),'original');
  const old='<p class="actions"><a href="#catalog">Browse classes</a></p>';
  assert.match(patchSchoolLanding(old),/id="bu-medical-labs"/);assert.equal(patchSchoolLanding(patchSchoolLanding(old)),patchSchoolLanding(old));
+});
+
+test('grand lobby: upgrade only the university, keep games, headers and upstream requests intact',async()=>{
+ const prefix='<header>Keep this</header>',suffix='<a href="/kc-3d">City</a><script src="/lobby.js"></script>';
+ const menu='<section id="university" class="uni"><div class="uni-cta"><a href="/university">Enroll</a></div><div class="uni-grid"><a class="uni-card uni-wide" href="/institute">School</a><a class="uni-card" href="/ekg">EKG</a><a class="uni-card" href="/osats">Score</a></div></section>';
+ const original=prefix+menu+suffix;
+ const response=html=>new Response(html,{headers:{'content-type':'text/html;charset=utf-8','etag':'"old"','content-security-policy':"default-src 'self'"}});
+ const changed=await handle(request('/'),env,async r=>{assert.equal(r.url,origin+'/');return response(original);});
+ const patched=await changed.text();assert(patched.startsWith(prefix));assert(patched.endsWith(suffix));
+ assert.equal(changed.headers.get('etag'),null);assert.equal(changed.headers.get('content-security-policy'),"default-src 'self'");
+ assert.equal((await handle(request('/'),env,async()=>response(patched))).headers.get('etag'),'"old"');
+ for(const href of ['/university','/institute','/osats','/blueback-university/','/blueback-university/ekg.html#monitor',
+   '/blueback-university/surgery.html','/blueback-university/health.html#ems','/simulation-lab/doctor-academy.html','/simulation-lab/']){
+   assert.equal(patched.split('href="'+href+'"').length,2,href);
+ }
+ for(const path of ['/kc-3d','/api/rooms','/lobby.js','/casino-floor/','/another'])assert.equal(await (await handle(request(path),env,async()=>response(original))).text(),original);
+ for(const method of ['POST','HEAD','OPTIONS'])assert.equal(await (await handle(request('/',method),env,async()=>response(original))).text(),original);
+ for(const r of [new Response(original,{status:404}),Response.redirect(origin+'/elsewhere'),new Response(original,{headers:{'content-type':'application/json'}})])assert.equal(await handle(request('/'),env,async()=>r),r);
+});
+
+test('both Institute layouts expose simulation links without a floating radio over the student menu',()=>{
+ const old=readFileSync(new URL('../axiom0-casino/floor/institute.html',import.meta.url),'utf8');
+ const current='<html><head><script src="/casino-floor/narrator.js" data-narrator></script></head><body class="school"><nav aria-label="Student links"><a class="my-courses">My Courses</a></nav><p class="actions"><a href="#catalog">Browse classes</a></p><nav class="quick"></nav><footer></footer></body></html>';
+ for(const original of [old,current]){
+   const html=patchSchoolLanding(original);
+   assert.equal(patchSchoolLanding(html),html);
+   assert.equal(html.split('id="bu-simulator-gallery"').length,2);
+   assert.equal(html.split('id="bu-medical-labs"').length,2);
+   for(const marker of ['sx8-directory-only','college.css','/blueback-university/surgery.html','/simulation-lab/doctor-academy.html','/blueback-university/health.html#blood','/blueback-university/health.html#ems','/blueback-university/health.html#house','/mandingo-wave-radio'])assert(html.includes(marker),marker);
+ }
+ assert.match(patchSchoolLanding(current),/data-narrator/);
 });

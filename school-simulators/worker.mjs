@@ -1,3 +1,4 @@
+import {addSchoolNavigation,lobbyResponse} from './medical/entrances.mjs';
 import {medical} from './medical/routes.mjs';
 const ROOT='/simulation-lab/';
 const SCHOOL_HOST='bluebackgaming.com';
@@ -33,6 +34,7 @@ export function patchSchoolLanding(source){
      source.replace(/(<a[^>]+class="my-courses"[^>]*>[^<]*<\/a>)/i,'$1'+labs);
  }
  source=source.replace('href="/university-directory.html#labs">Hands-on simulator gallery','href="/simulation-lab/">Hands-on simulator gallery');
+ source=addSchoolNavigation(source);
  const link='<a id="bu-simulator-gallery" href="/university-directory.html#labs">Simulation labs</a>';
  if(source.includes('id="bu-simulator-gallery"')||source.includes('href="/university-directory.html#labs"'))return source;
  return source.replace(/(<a[^>]+class="my-courses"[^>]*>[^<]*<\/a>)/i,'$1'+link);
@@ -45,6 +47,8 @@ export function patchCampusHtml(source){
 export async function handle(request,env,upstream=fetch){
  const url=new URL(request.url); const path=url.pathname;
  if(url.hostname===SCHOOL_HOST){
+   // Only the exact Grand Lobby URL. Game, map, API and asset routes stay upstream.
+   if(path==='/')return lobbyResponse(request,upstream);
    const result=await medical(request,env);
    if(result)return result;
  }

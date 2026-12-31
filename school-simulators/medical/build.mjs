@@ -25,7 +25,7 @@ export function buildMedical(){
   for(const folder of ['audio','anatomy'])mkdirSync(join(dest,folder),{recursive:true});
   const put=(name,body)=>write(join(dest,name),body);
   const load=(root,name)=>read(join(root,name),'utf8');
-  for(const name of ['campus.css','three.txt','meshoptimizer.txt','read-aloud.css','read-aloud.js'])copy(join(here,name),join(dest,name));
+  for(const name of ['campus.css','college.css','three.txt','meshoptimizer.txt','read-aloud.css','read-aloud.js'])copy(join(here,name),join(dest,name));
   put('index.html',addSpeech(load(here,'index.html'),true));
   for(const name of pages){
     const html=load(src,name+'.html').replace(/href="(?:https:\/\/bluebackgaming\.com)?\/institute"/g,'href="/university"');
