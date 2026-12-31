@@ -1,0 +1,20 @@
+{
+  "desktop": {
+    "dimensions": [
+      652,
+      301
+    ],
+    "pixelsChanged": 30934,
+    "pixelsChangedMoreThan8": 28726,
+    "totalPixels": 196252
+  },
+  "touch": {
+    "dimensions": [
+      340,
+      211
+    ],
+    "pixelsChanged": 15277,
+    "pixelsChangedMoreThan8": 13950,
+    "totalPixels": 71740
+  }
+}

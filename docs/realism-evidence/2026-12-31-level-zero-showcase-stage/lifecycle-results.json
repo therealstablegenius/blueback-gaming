@@ -1,0 +1,18 @@
+[
+  {
+    "mode": "desktop",
+    "quality": "medium",
+    "uniqueContactTexturesDisposed": 3,
+    "complete": true,
+    "errors": [],
+    "outside": []
+  },
+  {
+    "mode": "touch",
+    "quality": "low",
+    "uniqueContactTexturesDisposed": 3,
+    "complete": true,
+    "errors": [],
+    "outside": []
+  }
+]

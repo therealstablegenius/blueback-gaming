@@ -1,0 +1,37 @@
+{"high":{"triangles":1396,"batches":18,"materials":4},"low":{"triangles":764,"batches":18,"materials":4}}
+✔ high exactly grounded and same human-scale envelope (33.367878ms)
+✔ high named contact paths connected at actual geometry bounds (12.244498ms)
+✔ high conformal visor, seated rune, finite owned PBR geometry (13.935846ms)
+✔ low exactly grounded and same human-scale envelope (2.533352ms)
+✔ low named contact paths connected at actual geometry bounds (4.24171ms)
+✔ low conformal visor, seated rune, finite owned PBR geometry (2.532285ms)
+✔ quality levels bound geometry, materials and batch costs; low shares scale (5.44284ms)
+✔ existing encounter DOM handler preserves turn state, win/continue and cleanup (Node EventTarget fixture) (3.008177ms)
+{"tier":"low","triangles":292,"batches":5,"materials":4,"uniqueGeometries":4,"textureBytes":4096}
+{"tier":"medium","triangles":388,"batches":5,"materials":4,"uniqueGeometries":4,"textureBytes":16384}
+{"tier":"high","triangles":484,"batches":5,"materials":4,"uniqueGeometries":4,"textureBytes":16384}
+✔ low deck has continuous layers and exact previous metric envelope (22.189111ms)
+✔ low shared analytic contact stays within deck and tracks both figures (13.30828ms)
+✔ low stage budget is bounded and shares texture/buffers (4.797397ms)
+✔ medium deck has continuous layers and exact previous metric envelope (12.134488ms)
+✔ medium shared analytic contact stays within deck and tracks both figures (4.675615ms)
+✔ medium stage budget is bounded and shares texture/buffers (0.794417ms)
+✔ high deck has continuous layers and exact previous metric envelope (1.535003ms)
+✔ high shared analytic contact stays within deck and tracks both figures (0.916ms)
+✔ high stage budget is bounded and shares texture/buffers (0.847858ms)
+✔ nine missions with unique scenes, rank and education-combat-mastery sequence (7.145215ms)
+✔ historical lessons and 18 questions with good answer indices and original source URLs (0.567685ms)
+✔ Howard and custom character validation (1.789596ms)
+✔ every level beatable in each role and difficulty with telegraphed choices (0.986747ms)
+✔ defeat and retry possible, illegal actions and resolved battles unchanged (2.056178ms)
+✔ mastery locked behind both answers and battle victory; retry does not inflate first-try scores (3.041853ms)
+✔ engine entry is opt-in and profile and encounter DOM hooks exist (4.143904ms)
+✔ production release packages every Level Zero asset, routes to its real folder and leaves its own audio in control (0.88272ms)
+ℹ tests 25
+ℹ suites 0
+ℹ pass 25
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 662.641474
