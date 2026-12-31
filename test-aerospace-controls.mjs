@@ -1,6 +1,12 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import { HyperAerospaceCore, ISA } from './axiom0-casino/floor/aerospace-core.js';
+import { readFileSync } from 'node:fs';
+
+// The casino package is CommonJS, while the flight code runs as browser modules.
+// Load the same source as test-aerospace.mjs, resolving the worker's local imports.
+const read = name => readFileSync(new URL('./axiom0-casino/floor/' + name, import.meta.url), 'utf8');
+const inline = source => 'data:text/javascript;base64,' + Buffer.from(source).toString('base64');
+const { HyperAerospaceCore, ISA } = await import(inline(read('aerospace-core.js')));
 
 test('switching out of autopilot restores manual force and torque without a stale command', () => {
   const c = new HyperAerospaceCore();
@@ -78,7 +84,10 @@ test('the flight worker reports the applied forces across control mode changes',
   });
   globalThis.self = { postMessage: msg => { snapshot = msg.stateSnapshot.slice(); } };
   t.mock.method(globalThis, 'setInterval', callback => { advance = callback; return 1; });
-  await import('./axiom0-casino/floor/aerospace-worker.js');
+  const worker = read('aerospace-worker.js').replace(
+    /from ['"]\.\/(aerospace-[\w-]+\.js)['"]/g, (_, name) => "from '" + inline(read(name)) + "'"
+  );
+  await import(inline(worker));
   const send = data => self.onmessage({data});
   send({type: 'INIT', hz: 240, isShared: false});
   send({type: 'CTRL', controls: [0,0,0,0, 200,0,0]});
