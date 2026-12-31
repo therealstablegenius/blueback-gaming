@@ -1,6 +1,6 @@
 ## 🟢 bluebackgaming.com — all checks passed
 
-2026-12-31T12:10Z · Independent live re-verification (Incident #83 dedicated response)
+2026-12-31T12:15Z · Independent live re-verification
 
 ### Status
 All systems operational. Independent live checks confirm:
@@ -12,7 +12,7 @@ All systems operational. Independent live checks confirm:
 - WebSocket hubs (/world/ws, /truth-ave/ws, /arena/ws) return expected 426 on plain HTTP (Upgrade Required)
 
 ### Action taken this run
-Confirmed all live endpoints responsive. Source inspection of src/index.ts confirms Incident #83 mitigations intact:
+Confirmed all live endpoints responsive (308 for game pages, 426 for WS hubs, 200 for health/rules). Source inspection of src/index.ts confirms Incident #83 mitigations intact:
 - Early return for /health and /game-rules (no DO/SQLite dependency)
 - Outer try/catch on Worker fetch that routes any unhandled exception to outage() → controlled 503 + Retry-After (never Cloudflare 1101)
 - outage.ts maps SQLITE_FULL / storage-full / overloaded / daily-limit to clean 503
@@ -24,9 +24,8 @@ Historical 401s on protected or misrouted paths superseded by current 308/200/42
 Same Worker code passes with fresh disposable SQLite; production storage state was the differentiator.
 
 ### Verification performed this run
-- Live endpoints: /health (200), /game-rules (200), lobby and asset paths up
-- WS hubs: expected 426 on non-upgrade HTTP
-- Source: src/index.ts early returns + outer try/catch; src/outage.ts clean error mapping
+- Live endpoints: /health (200), /game-rules (200), /truth-ave (308), /arena (308), WS hubs (426)
+- Source: src/index.ts early returns + outer try/catch; ROUTES includes /world/ws /truth-ave/ws /arena/ws; Machine DO accepts them
 - monitor-report.md updated to lock the green status
 
 ### Remaining
