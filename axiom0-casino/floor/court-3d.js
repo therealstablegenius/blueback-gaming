@@ -99,10 +99,18 @@ function happened(k) {
 function finish() { if (wait) return; if (!(ball.scored && ball.made)) { score.streak = 0; show(); } wait = 0.6; }
 stand(0, -8.7, -1); setCam('player'); show();
 const clock = new THREE.Clock();
+// Visual backspin follows the launch plane, not the court's fixed X axis.
+// Keep this world-space axis through flight; the Ball solver is untouched.
+const spinAxis = new THREE.Vector3(-1, 0, 0);
 function step(dt) {
   if (hold >= 0) { hold += dt; const f = hold / 0.9 % 2; $('meter').lastElementChild.style.transform = `scaleX(${Math.min(1, f > 1 ? 2 - f : f)})`; if (hold > 1.3) release(); }
+  if (ball.live && ball.age === 0) {
+    spinAxis.set(-ball.v.z, 0, ball.v.x);
+    if (spinAxis.lengthSq() > 0) spinAxis.normalize();
+    else spinAxis.set(-ball.side, 0, 0);
+  }
   for (const k of ball.step(dt)) happened(k); if (ball.live && ball.age > 2.6 && ball.p.y < 1) { ball.live = false; finish(); } if (wait) { wait -= dt; if (wait <= 0) stand(ball.spot.x, ball.spot.z, ball.side); }
-  const p = ball.p; if (ball.live) { ball3.rotation.x -= dt * ball.spin * ball.side; } follow = Math.max(0, follow - dt * 0.8); const load = hold >= 0 ? Math.min(1, hold / 0.65) : 0, r = man.userData.rig; animateHuman(man, dt, 0); // knees bend while you hold, then the arm goes up and stays up
+  const p = ball.p; if (ball.live) { ball3.rotateOnWorldAxis(spinAxis, dt * ball.spin); } follow = Math.max(0, follow - dt * 0.8); const load = hold >= 0 ? Math.min(1, hold / 0.65) : 0, r = man.userData.rig; animateHuman(man, dt, 0); // knees bend while you hold, then the arm goes up and stays up
   const air = follow > 0.55 ? Math.sin((1 - follow) / 0.45 * Math.PI) * 0.32 : 0; man.position.y = air; r.hips.position.y -= load * 0.12; for (const L of r.legs) { L.hip.rotation.x = -load * 0.55; L.knee.rotation.x = load * 1.05; L.ankle.rotation.x = -load * 0.5; } const free = !follow && !ball.live; r.arms.forEach((A) => { const main = A.side < 0; A.sh.rotation.x = follow ? -2.75 : free ? -1.5 - load * 0.75 : -0.2; A.sh.rotation.z = A.side * (follow || free ? -0.12 : 0.1); A.elbow.rotation.x = follow ? (main ? -0.15 : -0.6) : free ? -1.45 : -0.3; });
   if (free) { const d = ball.dir(); p.x = ball.spot.x + d.x * 0.27; p.z = ball.spot.z + d.z * 0.27; p.y = 1.62 + load * 0.42; } ball3.position.set(p.x, p.y, p.z); if (hold < 0 && !free && ball.live === false) ball3.position.set(p.x, p.y, p.z);
   for (const s of [-1, 1]) { const n = nets[s]; if (n.kick > 0.01) { n.t += dt; n.kick *= Math.exp(-3.2 * dt); drawNet(n); } }

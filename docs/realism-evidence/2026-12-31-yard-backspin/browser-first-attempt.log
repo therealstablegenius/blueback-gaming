@@ -1,0 +1,5 @@
+Traceback (most recent call last):
+  File "/workspace/scratch/a695ed35eeda/tests/realism/yard-backspin-browser.py", line 97, in <module>
+    assert x['initial']['p']==y['initial']['p'] and x['initial']['v']==y['initial']['v']
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError
