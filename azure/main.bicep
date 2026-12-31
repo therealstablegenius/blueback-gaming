@@ -4,7 +4,7 @@
 param location string = resourceGroup().location
 @description('Public name: <dnsLabel>.<region>.cloudapp.azure.com')
 param dnsLabel string = 'blueback-${uniqueString(resourceGroup().id)}'
-param vmSize string = 'Standard_B2ats_v2'
+param vmSize string = 'Standard_D2als_v7'
 param diskSku string = 'Premium_LRS'
 param githubRepo string = 'therealstablegenius/blueback-gaming'
 @description('Azure requires a key to create a Linux VM; no SSH port is open.')
@@ -156,7 +156,8 @@ resource trust 'Microsoft.ManagedIdentity/userAssignedIdentities/federatedIdenti
   name: 'github-azure-environment'
   properties: {
     issuer: 'https://token.actions.githubusercontent.com'
-    subject: 'repo:${githubRepo}:environment:azure'
+    // GitHub immutable owner and repository IDs from the approved Azure deployment.
+    subject: githubRepo == 'therealstablegenius/blueback-gaming' ? 'repo:therealstablegenius@46168668/blueback-gaming@1501697270:environment:azure' : 'repo:${githubRepo}:environment:azure'
     audiences: ['api://AzureADTokenExchange']
   }
 }
