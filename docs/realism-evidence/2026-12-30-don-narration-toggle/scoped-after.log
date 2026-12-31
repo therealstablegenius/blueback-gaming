@@ -1,0 +1,12 @@
+✔ enabling during a still-visible recorded check-in starts exactly one original recording with measured display time (4.015362ms)
+✔ enabling while paused defers the still-visible recorded check-in until explicit resume (1.439319ms)
+✔ restoring audio for a text-only cue accurately reports text-only without inventing media or extending it (0.65676ms)
+✔ expired cues are never started, and disabling a deferred request before resume cancels it (0.903772ms)
+ℹ tests 4
+ℹ suites 0
+ℹ pass 4
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 226.89426
