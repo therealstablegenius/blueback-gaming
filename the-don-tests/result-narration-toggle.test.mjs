@@ -42,16 +42,17 @@ function fixture(episode,status,enabled,banter='Unrecorded fictional debrief [fi
 }
 const unchangedOutcome=(before,after)=>assert.deepEqual(
  {...after,narration:before.narration,saveWrites:before.saveWrites},before);
-test('all nine completed episodes restore their installed ending on result-screen opt-in, without completing twice',t=>{
+test('all nine completed episodes restore their installed success cue and ending on result-screen opt-in, without completing twice',t=>{
  const evidence=[];
  for(const ep of EPISODES){
   const f=fixture(ep,'complete',false);f.finish();
   const before=f.snapshot();assert.equal(f.made.length,0);
   f.toggle();const after=f.snapshot();unchangedOutcome(before,after);
   assert.equal(after.saveWrites,before.saveWrites+1);assert.equal(after.narration,true);
-  evidence.push([ep.id,f.made.length,f.made[0]?.file??null]);
+  const first=f.made[0];first?.finish();
+  evidence.push([ep.id,...f.made.map(a=>a.file)]);
  }
- t.diagnostic(JSON.stringify(evidence));assert.deepEqual(evidence,EPISODES.map(e=>[e.id,1,'ending-'+e.id+'.mp3']));
+ t.diagnostic(JSON.stringify(evidence));assert.deepEqual(evidence,EPISODES.map(e=>[e.id,'cue-0217.mp3','ending-'+e.id+'.mp3']));
 });
 test('all nine failed episode results replay the original failure clip on opt-in, without inventing unlocks',t=>{
  const evidence=[];
@@ -66,15 +67,15 @@ test('all nine failed episode results replay the original failure clip on opt-in
 test('a result that initially narrated stops on mute and starts from zero on each explicit opt-in only',()=>{
  const f=fixture(EPISODES[8],'complete',true);f.finish();const first=f.made[0];first.currentTime=2;
  f.toggle();assert.equal(first.paused,true);assert.equal(first.currentTime,0);assert.equal(f.made.length,1);
- f.toggle();assert.equal(f.made.length,2);assert.equal(f.made[1].file,'ending-9.mp3');
+ f.toggle();assert.equal(f.made.length,2);assert.equal(f.made[1].file,'cue-0217.mp3');
  assert.equal(f.made[1].currentTime,0);assert.equal(f.made[1].paused,false);
- f.made[1].finish();assert.equal(f.made.length,2);assert.equal(f.narration.status().playing,false);
+ f.made[1].finish();assert.equal(f.made[2].file,'ending-9.mp3');f.made[2].finish();assert.equal(f.made.length,3);assert.equal(f.narration.status().playing,false);
  assert.equal(f.snapshot().scoreWrites,1);assert.equal(f.snapshot().memoryWrites,1);
 });
 test('outcome playback honors existing exact recording lookup; unrecorded banter remains visible and never generates media',()=>{
  const f=fixture(EPISODES[0],'complete',true);f.finish();
- assert.equal(f.made[0].file,'ending-1.mp3');assert.equal(f.narration.pending.length,0);
- f.made[0].finish();assert.equal(f.made.length,1);assert.match(f.snapshot().banter,/Unrecorded fictional/);
- f.depart();f.toggle();f.toggle();assert.equal(f.made.length,1);
+ assert.equal(f.made[0].file,'cue-0217.mp3');assert.equal(f.narration.pending.length,1);
+ f.made[0].finish();assert.equal(f.made[1].file,'ending-1.mp3');f.made[1].finish();assert.equal(f.made.length,2);assert.match(f.snapshot().banter,/Unrecorded fictional/);
+ f.depart();f.toggle();f.toggle();assert.equal(f.made.length,2);
  assert.equal(f.snapshot().screen,'catalog');
 });

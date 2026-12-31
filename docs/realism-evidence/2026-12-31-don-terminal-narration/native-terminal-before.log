@@ -1,0 +1,55 @@
+✖ actual terminal frame: every successful episode and both roles play the existing completion cue once without preempting it, then the ending (47.576185ms)
+ℹ [{"episode":1,"role":"don","files":["cue-0217.mp3","ending-1.mp3"],"preempted":true},{"episode":1,"role":"ally","files":["cue-0217.mp3","ending-1.mp3"],"preempted":true},{"episode":2,"role":"don","files":["cue-0217.mp3","ending-2.mp3"],"preempted":true},{"episode":2,"role":"ally","files":["cue-0217.mp3","ending-2.mp3"],"preempted":true},{"episode":3,"role":"don","files":["cue-0217.mp3","ending-3.mp3"],"preempted":true},{"episode":3,"role":"ally","files":["cue-0217.mp3","ending-3.mp3"],"preempted":true},{"episode":4,"role":"don","files":["cue-0217.mp3","ending-4.mp3"],"preempted":true},{"episode":4,"role":"ally","files":["cue-0217.mp3","ending-4.mp3"],"preempted":true},{"episode":5,"role":"don","files":["cue-0217.mp3","ending-5.mp3"],"preempted":true},{"episode":5,"role":"ally","files":["cue-0217.mp3","ending-5.mp3"],"preempted":true},{"episode":6,"role":"don","files":["cue-0217.mp3","ending-6.mp3"],"preempted":true},{"episode":6,"role":"ally","files":["cue-0217.mp3","ending-6.mp3"],"preempted":true},{"episode":7,"role":"don","files":["cue-0217.mp3","ending-7.mp3"],"preempted":true},{"episode":7,"role":"ally","files":["cue-0217.mp3","ending-7.mp3"],"preempted":true},{"episode":8,"role":"don","files":["cue-0217.mp3","ending-8.mp3"],"preempted":true},{"episode":8,"role":"ally","files":["cue-0217.mp3","ending-8.mp3"],"preempted":true},{"episode":9,"role":"don","files":["cue-0217.mp3","ending-9.mp3"],"preempted":true},{"episode":9,"role":"ally","files":["cue-0217.mp3","ending-9.mp3"],"preempted":true}]
+✖ muted successful result opt-in plays the same complete two-clip sequence and never completes again (22.062874ms)
+ℹ [{"episode":1,"role":"don","files":["ending-1.mp3"]},{"episode":1,"role":"ally","files":["ending-1.mp3"]},{"episode":2,"role":"don","files":["ending-2.mp3"]},{"episode":2,"role":"ally","files":["ending-2.mp3"]},{"episode":3,"role":"don","files":["ending-3.mp3"]},{"episode":3,"role":"ally","files":["ending-3.mp3"]},{"episode":4,"role":"don","files":["ending-4.mp3"]},{"episode":4,"role":"ally","files":["ending-4.mp3"]},{"episode":5,"role":"don","files":["ending-5.mp3"]},{"episode":5,"role":"ally","files":["ending-5.mp3"]},{"episode":6,"role":"don","files":["ending-6.mp3"]},{"episode":6,"role":"ally","files":["ending-6.mp3"]},{"episode":7,"role":"don","files":["ending-7.mp3"]},{"episode":7,"role":"ally","files":["ending-7.mp3"]},{"episode":8,"role":"don","files":["ending-8.mp3"]},{"episode":8,"role":"ally","files":["ending-8.mp3"]},{"episode":9,"role":"don","files":["ending-9.mp3"]},{"episode":9,"role":"ally","files":["ending-9.mp3"]}]
+✔ failed results never play a success cue, never unlock a chapter, and retain failure narration (19.49181ms)
+ℹ tests 3
+ℹ suites 0
+ℹ pass 1
+ℹ fail 2
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 324.453096
+
+✖ failing tests:
+
+test at the-don-tests/terminal-narration.test.mjs:55:1
+✖ actual terminal frame: every successful episode and both roles play the existing completion cue once without preempting it, then the ending (47.576185ms)
+  AssertionError [ERR_ASSERTION]: Expected values to be strictly equal:
+  
+  0 !== 18
+  
+      at TestContext.<anonymous> (file:///workspace/scratch/ae8adb5598d8/don-audit/baseline/the-don-tests/terminal-narration.test.mjs:67:9)
+      at Test.runInAsyncScope (node:internal/test_runner/test:882:14)
+      at Test.run (node:internal/test_runner/test:1432:25)
+      at Test.start (node:internal/test_runner/test:1292:17)
+      at startSubtestAfterBootstrap (node:internal/test_runner/harness:358:17) {
+    generatedMessage: true,
+    code: 'ERR_ASSERTION',
+    actual: 0,
+    expected: 18,
+    operator: 'strictEqual',
+    diff: 'simple'
+  }
+
+test at the-don-tests/terminal-narration.test.mjs:69:1
+✖ muted successful result opt-in plays the same complete two-clip sequence and never completes again (22.062874ms)
+  AssertionError [ERR_ASSERTION]: Expected values to be strictly equal:
+  
+  0 !== 18
+  
+      at TestContext.<anonymous> (file:///workspace/scratch/ae8adb5598d8/don-audit/baseline/the-don-tests/terminal-narration.test.mjs:78:9)
+      at Test.runInAsyncScope (node:internal/test_runner/test:882:14)
+      at Test.run (node:internal/test_runner/test:1432:25)
+      at Test.processPendingSubtests (node:internal/test_runner/test:1004:18)
+      at Test.postRun (node:internal/test_runner/test:1572:19)
+      at Test.run (node:internal/test_runner/test:1497:12)
+      at async startSubtestAfterBootstrap (node:internal/test_runner/harness:358:3) {
+    generatedMessage: true,
+    code: 'ERR_ASSERTION',
+    actual: 0,
+    expected: 18,
+    operator: 'strictEqual',
+    diff: 'simple'
+  }
