@@ -51,8 +51,10 @@ test('rescue and escort rigs follow simulation heading, articulate, settle and p
 
 test('data marker keeps its original non-character presentation and coordinate mapping',()=>{
  const m=adapter.marker('data');assert.equal(m.userData.civilian,undefined);
- const ob={kind:'data',x:9,z:8,state:'waiting'};
- adapter.positionObjective(m,ob,.02,true);
- assert.deepEqual(m.position.toArray(),[9,0,8]);
+ const ep=EPISODES[4],ob=createRun(ep,'ally').objects[1];
+ const before=JSON.stringify(ob);
+ adapter.positionObjective.call({ep},m,ob,.02,true);
+ assert.equal(JSON.stringify(ob),before);
+ assert.deepEqual(m.position.toArray(),[ob.x,.045,ob.z]);
  assert.equal(m.children.filter(o=>o.isMesh).length,3);
 });

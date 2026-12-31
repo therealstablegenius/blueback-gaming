@@ -4,6 +4,14 @@ import {buildCharacterRig,updateCharacterRig,rigSnapshot} from './character-rig.
 import {buildPalm} from './environment-palm.js';
 import {createCrateFactory} from './environment-crate.js';
 const TAU=Math.PI*2;
+// The existing fictional arena surfaces are unchanged. Share their heights
+// and footprint bounds with the pickup presentation so the case and ring sit
+// on the visible surface rather than hover over sand or sink into the road.
+const FLOOR_Y=-.06,ROAD_Y=.005,ROAD_THICKNESS=.08;
+const cityTheme=theme=>['port','city','island','fortress','river'].includes(theme);
+const dataGroundY=(ep,x,z)=>cityTheme(ep.theme)&&
+ ((Math.abs(x)<=4.5&&Math.abs(z)<=51)||(Math.abs(x)<=51&&Math.abs(z-8)<=3.5))
+ ?ROAD_Y+ROAD_THICKNESS/2:FLOOR_Y;
 const materials={};
 const mat=(color,roughness=.8,metalness=0)=>new T.MeshStandardMaterial({color,roughness,metalness});
 const mesh=(geo,m,x=0,y=0,z=0)=>{const o=new T.Mesh(geo,m);o.position.set(x,y,z);o.castShadow=true;o.receiveShadow=true;return o};
@@ -22,10 +30,10 @@ export class WorldRenderer{
  const ambient=new T.HemisphereLight(0xdce6ed,ep.ground,2.05);this.world.add(ambient);
  const sun=new T.DirectionalLight(ep.light,3.0);sun.position.set(-26,54,24);sun.castShadow=!this.low;sun.shadow.mapSize.set(1024,1024);sun.shadow.camera.left=-54;sun.shadow.camera.right=54;sun.shadow.camera.top=54;sun.shadow.camera.bottom=-54;sun.shadow.bias=-.0003;this.world.add(sun);
  const r=rng(ep.id*1007),m=mat(ep.ground,.95),colorTexture=terrainTexture(ep.id,ep.ground);m.map=colorTexture;
- let floor=mesh(new T.PlaneGeometry(190,190),m,0,-.06,0);floor.rotation.x=-Math.PI/2;floor.castShadow=false;this.world.add(floor);
+ let floor=mesh(new T.PlaneGeometry(190,190),m,0,FLOOR_Y,0);floor.rotation.x=-Math.PI/2;floor.castShadow=false;this.world.add(floor);
  // Low-cost perimeter silhouettes differ by environment, never actual battle-site geometry.
- const city=['port','city','island','fortress','river'].includes(ep.theme),walls=mat(city?0x8b8473:0x9e825e),road=mat(0x575f60,.95),lineM=mat(0xbaad79);
- if(city){this.world.add(box(9,.08,102,road,0,.005,0),box(102,.08,7,road,0,.005,8));for(let z=-46;z<45;z+=6)this.world.add(box(.18,.01,2.5,lineM,0,.06,z));}
+ const city=cityTheme(ep.theme),walls=mat(city?0x8b8473:0x9e825e),road=mat(0x575f60,.95),lineM=mat(0xbaad79);
+ if(city){this.world.add(box(9,ROAD_THICKNESS,102,road,0,ROAD_Y,0),box(102,ROAD_THICKNESS,7,road,0,ROAD_Y,8));for(let z=-46;z<45;z+=6)this.world.add(box(.18,.01,2.5,lineM,0,.06,z));}
  for(let i=0;i<(this.low?16:28);i++){const a=i/(this.low?16:28)*TAU;const dist=50+r()*13;const x=Math.cos(a)*dist,z=Math.sin(a)*dist;if(city){building(this.world,x,z,5+r()*8,5+r()*8,ep.theme==='city'?12+r()*28:5+r()*12,walls,ep.theme==='city')}else{rocks(this.world,x,z,4+r()*8,7+r()*11)}}
  if(['coast','island','port','river'].includes(ep.theme)){const water=mesh(new T.PlaneGeometry(60,190),new T.MeshStandardMaterial({color:0x416f79,roughness:.28,metalness:.2}),-68,-.025,0);water.rotation.x=-Math.PI/2;this.world.add(water)}
  // Props only outside the central objective corridor.
@@ -47,11 +55,11 @@ export class WorldRenderer{
   // A civilian's rig is its world-space root; the interaction ring shares that
   // root, not the animated body, so it stays on the ground during the gait.
   const g=kind==='data'?new T.Group():buildCharacterRig(false,true);
-  if(kind==='data')g.add(box(.95,.65,.75,mat(0x485651),0,.39,0),box(.62,.18,.6,new T.MeshStandardMaterial({color:0xf0ce75,emissive:0xbf8c30,emissiveIntensity:1}),0,.78,0));
+  if(kind==='data')g.add(box(.95,.65,.75,mat(0x485651),0,.325,0),box(.62,.18,.6,new T.MeshStandardMaterial({color:0xf0ce75,emissive:0xbf8c30,emissiveIntensity:1}),0,.715,0));
   const ring=new T.Mesh(new T.RingGeometry(1.2,1.35,30),new T.MeshBasicMaterial({color:0xf4d17d,side:T.DoubleSide}));ring.rotation.x=-Math.PI/2;ring.position.y=.03;g.add(ring);return g;
  }
  positionObjective(o,ob,dt,instant=false){
-  if(ob.kind==='data'){o.position.set(ob.x,0,ob.z);return}
+  if(ob.kind==='data'){o.position.set(ob.x,dataGroundY(this.ep,ob.x,ob.z),ob.z);return}
   // Movement is still owned by game-core. Use its measured displacement
   // and heading to animate rescue/escort participants, without inventing a
   // second navigation system or changing objective positions.

@@ -1,0 +1,9 @@
+200 https://bluebackgaming.com/health
+200 https://bluebackgaming.com/casino-floor/kc-3d.html
+200 https://bluebackgaming.com/casino-floor/truth-ave.html
+200 https://bluebackgaming.com/the-don/index.html
+200 https://bluebackgaming.com/the-don/narration/manifest.json
+Live original narration manifest files: 0
+GitHub map-worker.yml: disabled_manually (read-only API)
+Current main efc95ff21561009557f1aeead637278f9a551e57; Worker deploy success 53032221702; Azure deploy failure 53032221635.
+No map boot, hardware, context recovery or deployment tested.

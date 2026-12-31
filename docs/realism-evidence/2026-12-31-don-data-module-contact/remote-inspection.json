@@ -1,0 +1,80 @@
+{
+  "main": "efc95ff21561009557f1aeead637278f9a551e57",
+  "dedicated": "1c87fde006311308057cfebc6186f38cb372e8e6",
+  "parent": "0cd8eaa8b273ec3a394759419db912ba3c019721",
+  "runs": [
+    {
+      "name": "Monitor bluebackgaming.com",
+      "status": "completed",
+      "conclusion": "success",
+      "sha": "efc95ff21561009557f1aeead637278f9a551e57",
+      "url": "https://github.com/therealstablegenius/blueback-gaming/actions/runs/53049474311"
+    },
+    {
+      "name": "Monitor bluebackgaming.com",
+      "status": "completed",
+      "conclusion": "success",
+      "sha": "efc95ff21561009557f1aeead637278f9a551e57",
+      "url": "https://github.com/therealstablegenius/blueback-gaming/actions/runs/53032521506"
+    },
+    {
+      "name": "Deploy casino (bluebackgaming worker)",
+      "status": "completed",
+      "conclusion": "success",
+      "sha": "efc95ff21561009557f1aeead637278f9a551e57",
+      "url": "https://github.com/therealstablegenius/blueback-gaming/actions/runs/53032221702"
+    },
+    {
+      "name": "Deploy casino to Azure",
+      "status": "completed",
+      "conclusion": "failure",
+      "sha": "efc95ff21561009557f1aeead637278f9a551e57",
+      "url": "https://github.com/therealstablegenius/blueback-gaming/actions/runs/53032221635"
+    },
+    {
+      "name": "Monitor bluebackgaming.com",
+      "status": "completed",
+      "conclusion": "success",
+      "sha": "247e5397b588292bb5bbce5ae4756d0f84e1a3c9",
+      "url": "https://github.com/therealstablegenius/blueback-gaming/actions/runs/53032121887"
+    }
+  ],
+  "branchWorkflowFiles": [
+    "deploy-azure.yml",
+    "deploy-casino.yml",
+    "don-caption-handoff-reserve.yml",
+    "don-caption-status-reserve.yml",
+    "in-the-margin.yml",
+    "map-worker.yml",
+    "monitor.yml",
+    "voice-worker.yml"
+  ],
+  "mainWorkflowFiles": [
+    "anatomy-build.yml",
+    "court-audit-gate.yml",
+    "deploy-azure.yml",
+    "deploy-casino.yml",
+    "deploy-school-simulators.yml",
+    "graphics-aerospace-npc.yml",
+    "graphics-bullet-cab.yml",
+    "graphics-domino-inspect.yml",
+    "graphics-doobe-classroom.yml",
+    "graphics-floor-domino.yml",
+    "graphics-gate.yml",
+    "graphics-i70-focus.yml",
+    "graphics-i70-road-wear.yml",
+    "graphics-live.yml",
+    "graphics-truth-modal.yml",
+    "homes-worker.yml",
+    "in-the-margin.yml",
+    "kc-municipal-release.yml",
+    "london-gauge.yml",
+    "map-worker.yml",
+    "misfits-two-preview-gate.yml",
+    "monitor.yml",
+    "reserve-voices.yml",
+    "scream-release-gate.yml",
+    "the-don-release-gate.yml",
+    "voice-worker.yml"
+  ]
+}
