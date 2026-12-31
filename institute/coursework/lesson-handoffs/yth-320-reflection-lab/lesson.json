@@ -1,0 +1,258 @@
+{
+  "schemaVersion": 1,
+  "id": "BBU-STEM-016",
+  "version": "0.1.0-reserve",
+  "status": "written-reserve",
+  "studentReady": false,
+  "publishReady": false,
+  "title": "Reflection Lab: Aim the Ray",
+  "subtitle": "Use a surface normal to predict and test reflected light.",
+  "audience": {
+    "grades": "6–8",
+    "level": "introductory",
+    "durationMinutes": 45
+  },
+  "prerequisites": [
+    "Represent a light path as a straight ray.",
+    "Read whole-number angles with a protractor or virtual angle tool.",
+    "Know that a right angle is 90°."
+  ],
+  "safetyAndScope": [
+    "Use a virtual ray or a low-power classroom flashlight; never aim a laser at a person, vehicle, aircraft, or reflective sky surface.",
+    "This is a physics learning model, not an optical engineering qualification."
+  ],
+  "outcomes": [
+    {
+      "id": "O1",
+      "measurable": "Draw or identify the surface normal at the point where a ray strikes a plane surface."
+    },
+    {
+      "id": "O2",
+      "measurable": "Measure incidence and reflection from the normal and predict the reflected direction in at least four of five trials."
+    },
+    {
+      "id": "O3",
+      "measurable": "Distinguish specular reflection from diffuse reflection using surface evidence rather than brightness alone."
+    },
+    {
+      "id": "O4",
+      "measurable": "Record a reproducible evidence table with input angle, predicted angle, observed angle, error, and a limitation."
+    }
+  ],
+  "sources": [
+    {
+      "title": "OpenStax University Physics Volume 3, §1.2 The Law of Reflection",
+      "url": "https://openstax.org/books/university-physics-volume-3/pages/1-2-the-law-of-reflection",
+      "accessed": "2026-12-31",
+      "use": "Law of reflection, normal reference, smooth versus rough surfaces, and corner-reflector extension."
+    },
+    {
+      "title": "NASA Glenn Research Center, Reflection glossary entry",
+      "url": "https://www.grc.nasa.gov/www/k-12/TRC/laefs/laefs_r.html",
+      "accessed": "2026-12-31",
+      "use": "Plain-language corroboration that a plane reflector returns a ray at the same angle relative to the normal."
+    }
+  ],
+  "lesson": [
+    {
+      "heading": "1. Start with a ray",
+      "instruction": "In this lesson, a ray is a straight arrow showing the direction light travels. The ray that arrives at a surface is the incident ray. The ray that leaves after bouncing is the reflected ray. We are using a geometric model: real light also has wavelength and can scatter, but the ray model is useful for a controlled first test.",
+      "check": "Point to the incident ray in a diagram with one arrow arriving at a mirror and one arrow leaving it.",
+      "answer": "The incident ray is the arrow moving toward the surface."
+    },
+    {
+      "heading": "2. Draw the normal before measuring",
+      "instruction": "At the exact contact point, draw an imaginary line perpendicular to the surface. That line is the normal. The incidence angle is measured between the incoming ray and the normal, not between the ray and the mirror face. The reflection angle is measured between the outgoing ray and the same normal.",
+      "workedExample": "If the incident ray makes 30° with the normal, the ideal reflected ray makes 30° with the normal on the other side. If you measure from the surface instead, the complementary angle is 60°; label which reference you used.",
+      "check": "A ray is 25° above the mirror face. What is its angle from the normal?",
+      "answer": "65°, because the face and normal form 90° and 90° − 25° = 65°."
+    },
+    {
+      "heading": "3. Apply the law",
+      "instruction": "For a smooth plane surface, the law of reflection is θr = θi. The equality does not mean the ray returns along its incoming path. It means the two angles are equal when each is measured from the normal. Draw the normal, copy the incidence angle to the opposite side, and extend the reflected ray.",
+      "workedExample": "For θi = 40°, predict θr = 40°. If a virtual protractor reports 42°, the absolute measurement error is |42 − 40| = 2°.",
+      "check": "A predicted reflection is 55° and the observed value is 51°. What is the absolute error?",
+      "answer": "4°."
+    },
+    {
+      "heading": "4. Compare surfaces",
+      "instruction": "A polished mirror has many local surface normals that are nearly parallel, so a bundle of rays reflects in a controlled direction; this is specular reflection. Paper, fabric, and an uneven lake surface have changing local normals, so rays spread into many directions; this is diffuse reflection. A bright spot alone does not prove a surface is smooth.",
+      "check": "Why can a sheet of paper be seen from many positions while a mirror reflection is angle-dependent?",
+      "answer": "The paper scatters light from many local surface orientations; the mirror redirects light mostly into a more limited direction."
+    },
+    {
+      "heading": "5. Test and explain",
+      "instruction": "Run five virtual trials. Choose an incidence angle, draw or activate the normal, predict the reflection, then reveal the model ray. Record the predicted angle, observed angle, error, surface type, and one limitation. A good explanation names the reference line and separates model prediction from observation.",
+      "activeLab": {
+        "controls": [
+          "angle slider 10°–80°",
+          "mirror rotation in 5° steps",
+          "surface toggle: polished / rough",
+          "show-normal toggle",
+          "reveal-model-ray button"
+        ],
+        "keyboardAlternative": "Tab through controls; use arrow keys for angle and rotation; the evidence table is editable without the canvas.",
+        "nonVisualAlternative": "For each trial, provide the angle and surface in a labeled table, then choose the predicted reflection angle from a text list and record the revealed observed angle."
+      }
+    }
+  ],
+  "workedExamples": [
+    {
+      "prompt": "The incidence angle from the normal is 15°. Predict the reflection angle.",
+      "reasoning": "Use θr = θi.",
+      "answer": "15°."
+    },
+    {
+      "prompt": "The ray is 70° from the normal. The surface is rotated but remains plane. What changes?",
+      "reasoning": "The normal rotates with the surface; the equality still uses the new normal.",
+      "answer": "The reflected ray rotates with the surface, while θr remains 70° in the ideal model."
+    },
+    {
+      "prompt": "A rough surface gives observed angles 18°, 24°, 31°, and 39° for a parallel beam. What is the evidence?",
+      "reasoning": "A spread of outgoing directions is consistent with varying local normals.",
+      "answer": "The surface produces diffuse reflection; the data do not support one single reflected direction."
+    }
+  ],
+  "activeLearning": {
+    "task": "Complete five trials, including two polished and two rough trials plus one student-designed trial.",
+    "evidenceFields": [
+      "trial",
+      "surface",
+      "incidence angle from normal",
+      "predicted reflection angle",
+      "observed angle",
+      "absolute error",
+      "claim",
+      "limitation"
+    ],
+    "successCondition": "All five rows complete, reference line named in every angle field, and at least four ideal polished trials have error ≤ 5° in the virtual model."
+  },
+  "remediation": {
+    "trigger": "If fewer than 5 of 6 assessment items are correct or either critical item is missed.",
+    "steps": [
+      "Redraw the surface and normal on a blank coordinate grid.",
+      "Convert two angles from the surface to the normal using 90° − face angle.",
+      "Repeat one polished and one rough trial with the normal visible.",
+      "Explain the difference between a prediction and an observation in one sentence."
+    ],
+    "retryRule": "Retry the same learning target with a fresh angle set; do not combine answers across attempts for a summative claim."
+  },
+  "assessment": {
+    "formId": "BBU-STEM-016-FORM-A",
+    "type": "formative",
+    "items": [
+      {
+        "id": 1,
+        "prompt": "A ray strikes a plane mirror at 32° from the normal. What is the ideal reflection angle from the normal?",
+        "choices": [
+          "16°",
+          "32°",
+          "58°",
+          "64°"
+        ],
+        "answer": "32°",
+        "rationale": "The law of reflection sets θr equal to θi when both are measured from the normal.",
+        "critical": true
+      },
+      {
+        "id": 2,
+        "prompt": "A ray is 20° from the mirror face. What is its angle from the normal?",
+        "choices": [
+          "20°",
+          "70°",
+          "90°",
+          "110°"
+        ],
+        "answer": "70°",
+        "rationale": "The face and normal are perpendicular, so 90° − 20° = 70°.",
+        "critical": false
+      },
+      {
+        "id": 3,
+        "prompt": "Which evidence best supports diffuse reflection?",
+        "choices": [
+          "One bright spot",
+          "Outgoing rays spread over several directions",
+          "A darker color",
+          "A larger mirror"
+        ],
+        "answer": "Outgoing rays spread over several directions",
+        "rationale": "Roughness creates varying local normals and spreads reflected rays.",
+        "critical": false
+      },
+      {
+        "id": 4,
+        "prompt": "A predicted angle is 45° and an observed angle is 41°. What is the absolute error?",
+        "choices": [
+          "−4°",
+          "4°",
+          "41°",
+          "86°"
+        ],
+        "answer": "4°",
+        "rationale": "Absolute error is |observed − predicted| = |41 − 45| = 4°.",
+        "critical": true
+      },
+      {
+        "id": 5,
+        "prompt": "When a mirror rotates, what must be redrawn before measuring the new angles?",
+        "choices": [
+          "The ray color",
+          "The surface normal at the contact point",
+          "The table title",
+          "The room background"
+        ],
+        "answer": "The surface normal at the contact point",
+        "rationale": "The normal is defined by the current surface orientation.",
+        "critical": false
+      },
+      {
+        "id": 6,
+        "prompt": "Which statement is a limitation of this lab model?",
+        "choices": [
+          "It records no angle",
+          "It assumes an ideal ray and plane surface",
+          "It proves every real material is smooth",
+          "It measures student identity"
+        ],
+        "answer": "It assumes an ideal ray and plane surface",
+        "rationale": "The model simplifies wavelength, texture, and measurement uncertainty.",
+        "critical": false
+      }
+    ],
+    "mastery": "At least 5/6 on one complete attempt, including items 1 and 4; otherwise assign remediation. This is a course practice gate, not accreditation or professional qualification."
+  },
+  "narration": {
+    "transcriptPath": "narration.txt",
+    "cues": [
+      "pause after each vocabulary term",
+      "announce the reference line before every angle",
+      "read the evidence-table headers in order"
+    ],
+    "durationTargetMinutes": 5,
+    "generatedAudio": false
+  },
+  "accessibility": {
+    "transcriptIncluded": true,
+    "keyboardPath": true,
+    "nonVisualTableAlternative": true,
+    "colorOnlyInformation": false,
+    "captions": "Transcript is the source for captions; audio playback remains unverified.",
+    "focusAndStatusRequirements": [
+      "visible focus",
+      "text status for trial result",
+      "no canvas-only control",
+      "error message tied to the relevant field"
+    ]
+  },
+  "privacy": {
+    "learnerData": "device-local practice only",
+    "namesEmailsTelemetry": false,
+    "syntheticTestingOnly": true
+  },
+  "integration": {
+    "courseIdBasis": "BBU-STEM-016 is the provisional optics target named in academic-catalog-crosswalk-20261229.json; no exact existing repository match was found during this read-only audit.",
+    "simulatorRoom": "Do not place formal assessment UI inside a simulator room; the lesson may link to an action-based lab and keep this assessment outside it.",
+    "status": "reserve for independent source, content, browser, mobile, keyboard, transcript, and privacy QA"
+  }
+}
