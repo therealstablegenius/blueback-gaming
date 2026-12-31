@@ -1,5 +1,6 @@
 // Blueback Gaming on Azure: the full casino, every 3D game, and live multiplayer
 // in one process. Play credits only. Exactly one copy may run per data disk.
+import {counters} from './traffic.mjs';
 import path from 'node:path';
 import {fileURLToPath} from 'node:url';
 import {createAwsApp} from '../aws/server.mjs';
@@ -13,13 +14,16 @@ export function createAzureApp(options){
  // binding, and the games fall back to their scripted lines.
  // Blueback Institute registrar: its own SQLite file beside the ledger.
  const institute=mountInstitute({dataDir:options.dataDir,env:options.instituteEnv||process.env});
+ let traffic;
+ try{traffic=counters(options.dataDir,options.assetsDir)}catch{console.warn('Traffic counters unavailable')}
  const [serve]=app.server.listeners('request');app.server.removeListener('request',serve);
  app.server.on('request',(req,res)=>{
+  traffic?.track(req,res);
   if(req.url==='/api/street-talk'){req.resume();res.writeHead(503,{'Content-Type':'application/json','Cache-Control':'no-store'});res.end('{"ok":false,"error":"ai binding not configured"}');return;}
   if(institute.matches(req.url.split('?')[0])){institute.handle(req,res);return;}
   serve(req,res);
  });
- return {server:app.server,realtime,close(){realtime.close();institute.close();return app.close();}};
+ return {server:app.server,realtime,close(){realtime.close();institute.close();return Promise.resolve(app.close()).finally(()=>traffic?.close());}};
 }
 if(process.argv[1]&&path.resolve(process.argv[1])===fileURLToPath(import.meta.url)){
  const {MODE,TENANT_HOSTS,TENANT_SECRETS,DATA_DIR,CASINO_ASSETS_DIR,PORT}=process.env;
