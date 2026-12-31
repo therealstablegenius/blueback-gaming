@@ -1,0 +1,46 @@
+{
+  "results": [
+    {
+      "scenario": "raise",
+      "totalDv": 2011.4150927731553,
+      "coastSeconds": 6529.677711243185,
+      "midpoint": {
+        "x": -7737768.126125122,
+        "y": 10750879.630588295,
+        "radius": 13245922.708708374,
+        "elapsedSeconds": 3264.8388556215923,
+        "speed": 5202.173603683862,
+        "eccentricAnomaly": 1.8875471555661179
+      },
+      "tierSegments": {
+        "mobile": 24,
+        "medium": 48,
+        "high": 96
+      }
+    },
+    {
+      "scenario": "lower",
+      "totalDv": 2011.4150927731553,
+      "coastSeconds": 6529.677711243185,
+      "midpoint": {
+        "x": 7737768.126125123,
+        "y": 10750879.630588293,
+        "radius": 13245922.708708374,
+        "elapsedSeconds": 3264.8388556215923,
+        "speed": 5202.173603683862,
+        "eccentricAnomaly": 1.2540454980236753
+      },
+      "tierSegments": {
+        "mobile": 24,
+        "medium": 48,
+        "high": 96
+      }
+    }
+  ],
+  "benchmark": {
+    "calls": 100000,
+    "hostNodeWallMs": 157.30270800000005,
+    "checksum": 1266266666666.6829,
+    "notFrameRate": true
+  }
+}

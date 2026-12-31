@@ -1,0 +1,18 @@
+{
+  "name": "poliastro",
+  "version": "0.17.0",
+  "license": "MIT",
+  "commit": "c7d12e9b715d3fd60f2be233af707d5b97617d39",
+  "source": {
+    "path": "src/poliastro/core/maneuver.py",
+    "gitBlob": "7c187c3ef92ad9c7da14f5ffd90fb68eb1bc8a50",
+    "scope": "a_trans, dv_a, dv_b, t_trans scalar expressions only"
+  },
+  "licenseBlob": "b27c9562a643906503fde92f6a219ec9b3801270",
+  "upstreamArchived": true,
+  "upstreamDependencies": "NumPy, numba, internal poliastro; none installed or used; adapted scalar source to ECMAScript",
+  "runtimeDependencies": [],
+  "attribution": "Copyright (c) 2012-2021 Juan Luis Cano Rodríguez and the poliastro development team",
+  "url": "https://github.com/poliastro/poliastro/tree/c7d12e9b715d3fd60f2be233af707d5b97617d39",
+  "limitations": "No vectors, orientation, targeting, ephemerides, real objects, or operational mission planning; archived project, no runtime dependency."
+}
