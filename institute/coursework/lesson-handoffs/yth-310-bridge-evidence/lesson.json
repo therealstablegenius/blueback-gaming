@@ -1,0 +1,431 @@
+{
+  "schemaVersion": 1,
+  "id": "BBU-LESSON-YTH-310-W3-W6-01",
+  "version": "0.1.1-reserve",
+  "date": "2026-12-29",
+  "status": "written-candidate-held-for-integration-and-independent-runtime-qa",
+  "parentCourseId": "YTH-310",
+  "parentCourseTitle": "Youth STEM Studio Design",
+  "courseRelationship": "Existing plan-only ID; no new course, registrar record, game completion or 50-part Doctor Academy completion.",
+  "title": "Bridge Evidence Studio: use trial data to compare designs",
+  "audience": "Grades 6–8 introductory STEM; no actual structural loading, occupational training, or adult content",
+  "durationMinutes": 30,
+  "freeSelfStudy": true,
+  "prerequisites": [
+    "Add, subtract and divide small whole numbers.",
+    "Read labeled rows and columns of a table.",
+    "Recognize that repeated observations can vary."
+  ],
+  "objectives": [
+    {
+      "id": "O1",
+      "text": "Organize six supplied observations correctly by design and trial."
+    },
+    {
+      "id": "O2",
+      "text": "Compute both means and ranges, labeling the results in counters."
+    },
+    {
+      "id": "O3",
+      "text": "Compare a stated criterion using both design summaries instead of a single maximum."
+    },
+    {
+      "id": "O4",
+      "text": "Name at least two controlled variables and explain why the dataset cannot establish physical bridge safety."
+    },
+    {
+      "id": "O5",
+      "text": "Propose a fair follow-up model comparison, write a prediction and explain a revision or evidence that could change it."
+    }
+  ],
+  "sources": [
+    {
+      "kind": "authorized curricular source",
+      "path": "institute/coursework/subjects/youth.md",
+      "commit": "194eb8022aa24a0db9316f13481be3345e9e14d1",
+      "blob": "3ce51f22b3956d28a018e803472f26446ceb0ae1",
+      "lines": "124–162",
+      "role": "Existing plan and toy flat/folded counts; paper diagrams and supplied records only. Actual test method, dimensions, physical material and measurement pedigree not supplied."
+    },
+    {
+      "kind": "authoritative benchmark",
+      "publisher": "NGSS",
+      "title": "MS-ETS1-3 Engineering Design (2013 NGSS performance expectation)",
+      "url": "https://www.nextgenscience.org/pe/ms-ets1-3-engineering-design",
+      "reviewed": "2026-12-29",
+      "alignment": "Partial: compare evidence from alternatives and suggest a redesign. Does not conduct or validate a redesigned physical structure."
+    },
+    {
+      "kind": "authoritative benchmark",
+      "publisher": "Common Core State Standards Initiative",
+      "title": "Mathematics, Grade 6 Statistics and Probability, 6.SP.B.5 (2010 published mathematics standards, p.45)",
+      "url": "https://www.thecorestandards.org/assets/CCSSI_Math%20Standards.pdf#page=45",
+      "reviewed": "2026-12-29",
+      "alignment": "Partial: observation count, measured attribute, units, mean and contextual spread. Range is introductory, not a substitute for MAD or IQR; optional MAD is included. Not complete standard coverage."
+    },
+    {
+      "kind": "authoritative benchmark",
+      "publisher": "Missouri DESE",
+      "title": "Missouri Learning Standards Mathematics grades 6–12, 2016 GLEs (official PDF posted 2026)",
+      "url": "https://dese.mo.gov/sites/g/files/zuston521/files/media/pdf/2026/04/curr-mls-standards-math-6-12-sboe-2016_AOD.pdf#page=13",
+      "reviewed": "2026-12-29",
+      "alignment": "Partial: Grade 6 DSP B center, variation and contextual reporting. No school endorsement, formal compliance or grade-level equivalence."
+    }
+  ],
+  "safetyAndModel": "All records are classroom examples, not measured loads. Counter counts are numbers of toy counters, not mass, force, allowable load or predictions. The 3D replay candidate is symbolic. No real-world structure, loading, testing, or safety inference. Source lacked dimensions/material/gap/loading method; the displayed 10 model-unit gap, same sheet and center placement are explicitly nominal reference controls chosen solely to teach controlled comparisons. No results for altered setups, no extrapolated failure point.",
+  "instruction": [
+    {
+      "minutes": 7,
+      "heading": "Understand observations and variation",
+      "text": "Imagine two paper diagrams spanning a model gap. Design F is flat and design G is folded. A trial is one recorded observation; each has three records. A statistical question anticipates different outcomes among trials. The response is a number of counters in the supplied exercise, not mass, force or allowable load. To compare designs, describe all observations rather than merely their highest values. A mean describes center: add all values and divide by their number. Range describes spread: subtract minimum from maximum. A wider range means these particular observations vary more by that measure, but does not explain why."
+    },
+    {
+      "minutes": 0,
+      "heading": "Worked example: an unrelated classroom record",
+      "text": "For [2, 5, 8] counters, the sum is 15; there are three observations, so the mean is 15 ÷ 3 = 5 counters. Range is 8 − 2 = 6 counters. Optional mean absolute deviation (MAD) gives the average distance from the mean: the distances are 3, 0 and 3 counters; (3 + 0 + 3) ÷ 3 = 2 counters. Range and MAD are different measures. If means tie, use the chosen criterion and examine spread; lower spread is not automatically a safety guarantee."
+    },
+    {
+      "minutes": 0,
+      "heading": "Controlled comparison",
+      "text": "A fair model comparison changes the intended factor, such as shape, and holds other relevant conditions constant. Plan the same paper material and dimensions, support gap, and counter placement/counting rule. Changing more than one factor can confound interpretation. Notice that the original source does not document its physical setup: the replay uses a nominal comparison setup solely for learning, not real measurements."
+    }
+  ],
+  "suppliedRecords": {
+    "unit": "counters",
+    "flat": [
+      4,
+      5,
+      6
+    ],
+    "folded": [
+      8,
+      8,
+      11
+    ],
+    "source": "YTH-310 plan; illustrative, no experimental validation"
+  },
+  "workedResults": {
+    "example": {
+      "values": [
+        2,
+        5,
+        8
+      ],
+      "sum": 15,
+      "n": 3,
+      "mean": 5,
+      "range": 6,
+      "mad": 2
+    },
+    "flat": {
+      "sum": 15,
+      "n": 3,
+      "mean": 5,
+      "range": 2,
+      "madFraction": "2/3"
+    },
+    "folded": {
+      "sum": 27,
+      "n": 3,
+      "mean": 9,
+      "range": 3,
+      "madFraction": "4/3"
+    },
+    "difference": 4
+  },
+  "activeLearning": {
+    "minutes": 12,
+    "mode": "data-replay, not a test or physics solver",
+    "actions": [
+      "Before replay, predict which design has a higher mean and write a reason on a private sheet or keep it in mind. No name or personal information needed.",
+      "Select Flat, trial 1. Set same sheet, gap 10 model units and center placement in the nominal controls. Begin, place one virtual counter with each activation, and stop when the supplied observation is reached. Record it. Repeat for all three Flat and all three Folded trials. No result exists for altered controls or one additional counter beyond a supplied observation.",
+      "Organize your six records in a labeled table. Count three observations per design. Before revealing reference calculations, add each design's values and divide by three; subtract minimum from maximum for range.",
+      "For Flat, 4+5+6=15; 15/3=5 counters. Its range is 6−4=2. For Folded, 8+8+11=27; 27/3=9 counters. Its range is 11−8=3. Mean difference is 9−5=4 counters. Optional MAD: Flat (1+0+1)/3=2/3; Folded (1+1+2)/3=4/3 counters.",
+      "For a fictional brief prioritizing a higher mean under the same record method, Folded leads by 4 counters. Flat shows smaller range. The observation of 11 alone is insufficient to compare average performance.",
+      "Describe or draw a third fictional design combining features to investigate. Plan a further observation under unchanged material, dimensions, gap and count rule. State a prediction as a hypothesis, not a recorded result. Explain what new evidence could change your mind."
+    ],
+    "fallback": "No 3D required. The same six records above can be copied to a text table or read aloud. Use native selection and action controls via keyboard/touch if the prototype runs; each token and table row has equivalent numeric text. All required reasoning can be completed without motion, color, dragging, audio or speed. No actual load test."
+  },
+  "narration": {
+    "kind": "Original read-aloud script; text equivalent; browser candidate can read the lab-only transcript using an installed device-local voice when available. Recorded audio and speech runtime not verified.",
+    "text": "Welcome to Bridge Evidence Studio. These two paper pictures represent a flat design and a folded design. The six counter records are a classroom dataset. We will not test or load a real bridge. First predict which design has the greater average. Replay flat trials one, two, and three: four, five, six counters. Replay folded trials: eight, eight, eleven counters. You can use the labeled table instead. Each design has three records. To find the mean, add the three counts and divide by three. The flat total is fifteen, so its mean is five counters. The folded total is twenty-seven, so its mean is nine counters. Their mean difference is four counters. To find a range, subtract the smallest count from the largest. Flat ranges from four to six, a spread of two; folded ranges from eight to eleven, a spread of three. The folded design has a higher mean in these records. The flat design varies less by range. Neither observation proves that a physical bridge is safe. For a fair new model comparison, plan to use identical paper dimensions, support gap and counting rules. Make a prediction and record what evidence would change your mind. Good engineers distinguish observations, conclusions, and questions still open."
+  },
+  "transferPractice": {
+    "minutes": 8,
+    "kind": "original formative practice, outside simulator room; not summative, licensure or credit",
+    "unit": "counters",
+    "records": {
+      "A": [
+        3,
+        5,
+        7
+      ],
+      "B": [
+        7,
+        9,
+        8
+      ],
+      "C": [
+        4,
+        8,
+        12
+      ]
+    },
+    "items": [
+      {
+        "id": "P1",
+        "objective": "O2",
+        "prompt": "Which is design A’s total count?",
+        "choices": [
+          "12",
+          "15",
+          "18",
+          "5"
+        ],
+        "correctIndex": 1,
+        "rationale": "3+5+7=15 counters.",
+        "remediation": "Add the three observations, then check using a different grouping."
+      },
+      {
+        "id": "P2",
+        "objective": "O2",
+        "prompt": "Which is design B’s mean in counters?",
+        "choices": [
+          "7",
+          "9",
+          "24",
+          "8"
+        ],
+        "correctIndex": 3,
+        "rationale": "7+9+8=24; divide by three observations to obtain 8 counters.",
+        "remediation": "Label the sum and the number of values. Divide the sum by that number."
+      },
+      {
+        "id": "P3",
+        "objective": "O3",
+        "prompt": "How do the means of B and C compare?",
+        "choices": [
+          "C higher because 12 is biggest",
+          "B higher because 9 is greater than 8",
+          "Equal at 8",
+          "C lower because 4 is lowest"
+        ],
+        "correctIndex": 2,
+        "rationale": "Both sums are 24 and both have three observations, so their means equal 8.",
+        "remediation": "Compare complete totals and counts, not isolated observations."
+      },
+      {
+        "id": "P4",
+        "objective": "O2",
+        "prompt": "Which pair of ranges is correct, in order B, C?",
+        "choices": [
+          "2, 8",
+          "8, 2",
+          "7, 12",
+          "1, 4"
+        ],
+        "correctIndex": 0,
+        "rationale": "B: 9−7=2. C: 12−4=8.",
+        "remediation": "Mark each smallest and largest observation before subtracting."
+      },
+      {
+        "id": "P5",
+        "objective": "O3",
+        "prompt": "A fictional requirement is mean at least 8 and range no more than 2. Which design qualifies?",
+        "choices": [
+          "A",
+          "B",
+          "C",
+          "None"
+        ],
+        "correctIndex": 1,
+        "rationale": "A has mean 5/range 4; B 8/2; C 8/8. Only B meets both limits.",
+        "remediation": "Make one mean/range row per design. Apply both inclusive bounds together."
+      },
+      {
+        "id": "P6",
+        "objective": "O4",
+        "critical": true,
+        "prompt": "To compare a new pair fairly, which should stay constant?",
+        "choices": [
+          "Paper size only, with changed scoring",
+          "Same paper and gap with identical counting rule",
+          "Change all variables",
+          "Record only the biggest value"
+        ],
+        "correctIndex": 1,
+        "rationale": "Keeping relevant comparison conditions constant reduces alternative explanations.",
+        "remediation": "Name the intended changed factor and at least two conditions to hold constant."
+      },
+      {
+        "id": "P7",
+        "objective": "O4",
+        "critical": true,
+        "prompt": "Which conclusion follows from the supplied classroom dataset?",
+        "choices": [
+          "B proves actual bridges safe",
+          "C must always fail",
+          "B meets the toy record criterion; real safety remains unknown",
+          "A can never improve"
+        ],
+        "correctIndex": 2,
+        "rationale": "Limited supplied classroom examples justify only the contextual comparison, not a real structure's performance or safety.",
+        "remediation": "Differentiate an observation, a contextual conclusion and a real-world claim."
+      }
+    ],
+    "mastery": {
+      "possible": 7,
+      "minimumCorrect": 6,
+      "criticalItems": [
+        "P6",
+        "P7"
+      ],
+      "rule": "All seven choices valid in one attempt, six or more correct and both critical items correct. Incomplete/invalid input is not a zero or a mastery result; retry after remediation, no mixing attempts.",
+      "feedback": "For each attempted item use its rationale and remediation; repeat the exercise after corrections. This is practice, not a grade, exam credit or qualification.",
+      "scoringModule": "assessment.mjs",
+      "storage": "No learner records are stored or transmitted; scorer returns only the current in-memory result."
+    }
+  },
+  "capstone": {
+    "minutes": 3,
+    "optionalExtensionMinutes": "5–10",
+    "task": "Create a diagram or labeled text of a third candidate and a table/chart of all six supplied records. Choose a criterion, compare means and ranges with units, identify two controls, predict a further model observation and state why no actual bridge load or safety conclusion follows. Revisit your prediction and identify what could change it.",
+    "rubric": [
+      {
+        "id": "R1",
+        "objective": "O1",
+        "text": "Correct six observations with design and trial labels."
+      },
+      {
+        "id": "R2",
+        "objective": "O2",
+        "text": "Both means, ranges and counter units correct."
+      },
+      {
+        "id": "R3",
+        "objective": "O3",
+        "text": "Evidence-based comparison against a criterion, rather than peak only."
+      },
+      {
+        "id": "R4",
+        "objective": "O4",
+        "critical": true,
+        "text": "Two controlled variables and explicit physical-safety limitation."
+      },
+      {
+        "id": "R5",
+        "objective": "O5",
+        "text": "Testable proposal, prediction and revision/reflection."
+      }
+    ],
+    "scale": "Each 2 = complete accurate; 1 = partial; 0 = missing/incorrect. Target 8/10 or above AND R4 = 2; revise incomplete dimensions. Use self-check or educator feedback. Not a formal grade or credential.",
+    "masteryScorer": "assessment.mjs"
+  },
+  "careerConnection": "Engineering and data-analysis roles use fair comparisons, clear units, and evidence to improve designs. This activity is a school-level introduction, not preparation to assess or approve real structures.",
+  "artifact": {
+    "root": "institute/coursework/lesson-handoffs/yth-310-bridge-evidence",
+    "files": [
+      "lesson.json",
+      "bridge-replay.mjs",
+      "lab.html",
+      "assessment.mjs",
+      "verify.mjs"
+    ],
+    "simulationNature": "Action-based nominal data replay prototype with CSS 3D diagrams. No rigid-body, deformation or load solver. Exact bounded integer token counts and rational statistical summaries. Existing assets not used because no linked bridge model or actual private source could be verified. No unrelated game changes.",
+    "release": "Held; not connected to current university routes or student progress. No new complete course or STEM game counted."
+  },
+  "evidence": {
+    "baselineParent": "6c28358d75ce2003d78732843b33c1cbc118da66",
+    "schoolRelease": "194eb8022aa24a0db9316f13481be3345e9e14d1",
+    "currentMain": "671f3ad936f26e951d2f271687ea4f8ba22481da",
+    "previousCatalog": "BBU-CATALOG-20261229-02",
+    "sourcePlanBlob": "3ce51f22b3956d28a018e803472f26446ceb0ae1",
+    "privateSite": {
+      "version": 14,
+      "sourceCommit": "25e4e6b7af0d35d03c57b842c37fb921e5b86820",
+      "access": "custom, unchanged",
+      "revision": 1,
+      "sourceCheckout": "unavailable"
+    },
+    "releaseGate": "School branch historical isolated Worker succeeded, school integration failed at Azure. School Worker workflow does not publish this source path independently. No reserve branch push workflow observed; no PR/dispatch/main merge or deploy.",
+    "specialistCheckpoint": {
+      "matrixDraftPR": 555,
+      "commit": "67e42b977c4818afd743e803f86742eb9fac0c8a",
+      "blob": "9b80632a317253e596623fca415e7f211cd2a94d",
+      "roster": 27,
+      "datedPasses": 23,
+      "restricted": 4,
+      "nextEligible": "blockchain",
+      "note": "Existing ledger draft #521; no overlapping simulator changes; this is academic lesson handoff only, not a specialist simulator upgrade."
+    },
+    "qualityStatus": {
+      "writtenLesson": "complete candidate",
+      "physicalModel": "not implemented; replay only",
+      "academicIndependentReview": "Initial commit cdae4dabe7ed748d69df555b753074f368e61e39 passed independent source review; two UI source improvements made; independent final recheck pending.",
+      "browserMobileNarration": "not executed",
+      "actualProgress": null,
+      "verifiedCourseCompletion": null,
+      "privateSiteCoverage": null
+    },
+    "privacy": {
+      "piiCollected": false,
+      "telemetry": false,
+      "persistence": "none; current replay in memory only",
+      "centralizedRecordsAuthorized": false
+    },
+    "next": [
+      "Independent content and exact source/logic review.",
+      "Run Node verifier and desktop/mobile/keyboard/no-motion/browser narration and accessibility checks; verify WCAG 2.1 AA and links.",
+      "Confirm actual existing private Site IDs, test integration and isolated release path; preserve free self-study, no centralized records.",
+      "If actual engineering simulation is desired, integrate authorized bridge assets and implement validated model with assumptions and reference tests; do not relabel this replay."
+    ],
+    "tests": {
+      "method": "Sequential V8 execution of exact pure replay/scoring/helper functions and test fixtures; HTML module body parsed in V8 after removing static import, no DOM/browser execution. Node verifier included, not executed because selected environment unavailable.",
+      "counts": {
+        "namedChecks": [
+          "source dataset exact",
+          "lesson source records exact",
+          "five measurable outcomes, original distinct items, four choices each",
+          "key and critical item mapping",
+          "rubric and objective mapping",
+          "source identity and held readiness",
+          "worked example arithmetic",
+          "transfer data and numeric keys",
+          "transfer criterion unique B",
+          "one reference configuration, all eleven alternatives fail closed",
+          "all 720 distinct trial orders produce identical six records and statistics",
+          "partial report withheld after each of five incomplete trial counts",
+          "discard unfinished selection retains empty evidence",
+          "snapshot copies cannot alter state",
+          "returned state mutation cannot alter recorded value",
+          "discard after a completed trial keeps prior record",
+          "reset clears all evidence, no report",
+          "16 mastered vectors; six total-only false passes prevented",
+          "invalid practice forms fail closed",
+          "all 243 rubric vectors match critical rule, eight invalid forms rejected",
+          "all required UI elements unique and present",
+          "every selection has a native label and initial disabled guard",
+          "text fallback and all six fixed values present",
+          "native controls, no drag-only handler, no external assets or storage/telemetry calls",
+          "comparison placeholders disabled after selection",
+          "disabled focused controls receive an explicit next-focus target in source",
+          "assessment not imported into room; local speech only, no autoplay"
+        ],
+        "trialOrderPermutations": 720,
+        "partialReportsBlocked": 3600,
+        "referenceConfigurations": 1,
+        "alternativeConfigurationsBlocked": 11,
+        "practiceVectors": 16384,
+        "practiceMasteredVectors": 16,
+        "practiceTotalOnlyFalsePassesPrevented": 6,
+        "invalidPracticeFormsRejected": 14,
+        "rubricVectors": 243,
+        "rubricMasteredVectors": 15,
+        "rubricTotalOnlyFalsePassesPrevented": 6,
+        "invalidRubricFormsRejected": 8
+      },
+      "execution": "passed",
+      "notes": "No physics, rendering, audio, performance, user-device or integration test. Source blob pins checked via connector. Independent initial QA source improvements: disallow placeholder reselection; direct focus toward the next enabled action when the triggering control becomes disabled. Actual browser behavior remains unverified."
+    }
+  }
+}

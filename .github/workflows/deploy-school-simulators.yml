@@ -1,0 +1,59 @@
+name: Deploy school simulators only
+on:
+  push:
+    branches: ['school/reconcile-main-20261230']
+    paths:
+      - 'school-simulators/**'
+      - 'institute/**'
+      - 'axiom0-casino/floor/*-school.*'
+      - 'wrangler.school-simulators*.jsonc'
+      - '.github/workflows/deploy-school-simulators.yml'
+  workflow_dispatch:
+permissions:
+  contents: read
+concurrency:
+  group: deploy-blueback-school-simulators
+  cancel-in-progress: false
+jobs:
+  publish-school:
+    if: github.ref == 'refs/heads/school/reconcile-main-20261230' || github.ref == 'refs/heads/main'
+    runs-on: ubuntu-latest
+    timeout-minutes: 25
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 24
+      - run: npm install --no-audit --no-fund
+      - name: School and registrar regression tests using fictional data
+        run: |
+          npm --prefix institute run test:simkit
+          npm --prefix institute test
+          node --test institute/coursework/test/*.test.mjs school-simulators/worker.test.mjs school-simulators/immersive.test.mjs school-simulators/doctor-academy.test.mjs
+      - run: npm install --no-save --package-lock=false playwright
+      - run: npx playwright install --with-deps chromium
+      - name: Assemble and independently test school assets
+        run: |
+          node school-simulators/build.mjs
+          node institute/coursework/test/metacognitive-algebra-browser.mjs
+          node institute/coursework/test/career-spreadsheet-browser.mjs
+          node institute/coursework/test/study-smart-browser.mjs
+          node institute/coursework/test/bridge-campus-browser.mjs
+          node institute/coursework/test/campus-navigation-browser.mjs
+          node school-simulators/campus-worker-browser.mjs
+          node school-simulators/doctor-academy-browser.mjs
+          node school-simulators/immersive-browser.mjs
+      - name: Deploy isolated school Worker only
+        env:
+          CLOUDFLARE_API_TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN }}
+          WRANGLER_SEND_METRICS: 'false'
+        run: |
+          test -n "$CLOUDFLARE_API_TOKEN" || { echo '::error::Cloudflare token is not configured'; exit 1; }
+          npx wrangler deploy --config wrangler.school-simulators.jsonc
+      - name: Verify published campus and laboratory
+        env:
+          SIMULATOR_ORIGIN: https://bluebackgaming.com
+        run: |
+          node school-simulators/campus-worker-browser.mjs
+          node school-simulators/doctor-academy-browser.mjs
+          node school-simulators/immersive-browser.mjs

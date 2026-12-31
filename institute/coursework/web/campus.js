@@ -1,5 +1,8 @@
 import { studyPass, publicSite } from './bu-study-pass.js';
 import { studyView } from './bu-study-view.js';
+// Public formative definitions are included by buildCampus in the existing asset.
+const algebraCourse='XCR-201';
+const careerCourse='CORE-140',careerRoute='resources/CORE-140/spreadsheet';
 
 const passes = studyPass(catalog.directory);
 const studyLink = (id, saved = passes.read().pass?.courses) => saved?.[id]
@@ -24,7 +27,8 @@ let me=null, info=null, timer, turn=0, selected='', search='', requested='', las
 const admin=()=>!!me&&me.role!=='student';
 const message=text=>{$('feedback').textContent=text; if(text)$('feedback').scrollIntoView({block:'nearest'})};
 const view=html=>{box.innerHTML=html};
-const navigate=hash=>{if(location.hash==='#'+hash)render();else location.hash=hash};
+// Explicit in-place navigation can replace controls (e.g. restore a pass). Restore focus.
+const navigate=hash=>{if(location.hash==='#'+hash)render(true);else location.hash=hash};
 async function api(route,data){
   const result=await fetch('/api/institute/campus/'+route,{cache:'no-store',redirect:'error',
     ...(data?{method:'POST',headers:{'Content-Type':'application/json','X-BU-Request':'1'},body:JSON.stringify(data)}:{})});
@@ -107,6 +111,8 @@ async function lesson(c,n){
     (required.length?'<p>Prerequisites · '+required.map(id=>'<a href="#course/'+id+'">'+id+(me?.completed.includes(id)?' ✓':'')+'</a>').join(' · ')+'</p>':'')+
     '<p>'+esc(c.preview)+'</p><p>'+(isProject?'Three reviewed milestones':'Nine weekly assessments and one five-question test')+' · 80% on every step. '+(c.credit?'Extra credit never replaces a required pass.':'')+'</p>'+
     labs.filter(x=>x[2]===c.id).map(([label,url])=>'<a class="btn alt" href="'+url+'" target="_blank" rel="noopener">'+esc(label)+' ↗</a> ').join('')+
+    (c.id===careerCourse?link(careerRoute,'Spreadsheet work sample')+' ':'')+
+    (c.id===bridgeCourse?link(bridgeRoute,'Bridge evidence lesson')+' ':'')+
     (!isProject?link('practice/'+c.id,'Practice test')+' ':'')+(!me?(!isProject?studyLink(c.id)+' ':'')+link('signin','Sign in for graded work'):!open?'Locked · Complete your prerequisites or contact advising.':'')+
     (data?'<p>'+ (admin()?'Staff sandbox · No credit recorded':passed?'All required assessments passed':(data.week-1)+' passed · Next requirement is '+esc(data.checks[data.week-1]?.label))+'</p>':'')+
     (diagnostic?link('diagnostic/'+c.id,'Request placement for applied experience'):'')+
@@ -137,7 +143,11 @@ function practiceCenter(id){
     };
     $('practice-search').oninput=draw;box.querySelector('[name=practice-track]').onchange=draw;draw();return;
   }
-  view('<a href="#practice">← All practice tests</a> '+(passes.read().pass?.courses[id]?link('study/'+id,'Return to class'):'')+header(c.id+' · ungraded public practice',c.title)+'<section class="focus"><p>'+esc(c.preview)+'</p><p>Answer all five questions. Choose a confidence level before checking your score. This is practice only; it never affects your course grade.</p></section>'+
+  const bridgeExtension=id===bridgeCourse?'<section><h2>STEM evidence studio</h2><p>Replay six supplied records, compare their statistics, then use the separate transfer check.</p>'+link(bridgeRoute,'Open bridge evidence lesson')+' '+link(bridgePracticeRoute,'Open seven-item transfer practice')+'</section>':'';
+  const careerExtension=id===careerCourse?'<section><h2>Applied career practice</h2><p>Build and audit a fictional stockroom sheet before taking these five starter checks.</p>'+link(careerRoute,'Open spreadsheet work sample')+'</section>':'';
+  const deep=id===algebraCourse?'<section aria-label="Extended algebra practice"><h2>Deep practice · diagnose, solve and verify</h2><p>Two optional six-item forms with a separate applied capstone. No score or course credit is recorded.</p><div class="row">'+link('practice/'+id+'/deep-a','Start Form A')+link('practice/'+id+'/deep-b','Start Form B')+'</div></section>':'';
+  const smart=id===studySmartCourse?'<section aria-label="Extended Study Smart practice"><h2>Study Smart · predict, check and revise</h2><p>Two optional six-item checks with a worked review, locked pre-question prediction and applied self-check. No score or course credit is recorded.</p><div class="row">'+link(studySmartRoute('A'),'Start Study Smart Form A')+link(studySmartRoute('B'),'Start Study Smart Form B')+'</div></section>':'';
+  view('<a href="#practice">← All practice tests</a> '+(passes.read().pass?.courses[id]?link('study/'+id,'Return to class'):'')+header(c.id+' · ungraded public practice',c.title)+'<section class="focus"><p>'+esc(c.preview)+'</p><p>Answer all five questions. Choose a confidence level before checking your score. This is practice only; it never affects your course grade.</p></section>'+deep+careerExtension+bridgeExtension+smart+
     form('public-practice',qs.map((q,i)=>'<fieldset><legend>'+ (i+1)+'. '+esc(q.q)+'</legend>'+q.choices.map((choice,j)=>'<label><input required type="radio" name="q'+i+'" value="'+j+'"> '+esc(choice)+'</label>').join('')+action('speak','Read aloud')+'</fieldset>').join('')+
       select('confidence','How many answers do you expect to get right?',[['','Choose a prediction'],...Array.from({length:6},(_,i)=>[String(i),i+' of 5'])],'').replace('<select','<select required'),'Check practice answers',c.id));
 }
@@ -152,6 +162,39 @@ function practiceResult(id,data){
     '<section class="focus" role="status"><p>'+ (score>=80?'Practice target met.':'Review the explanations and try again.')+'</p><p>Your prediction: '+prediction+' of 5. Actual: '+correct+' of 5. '+(prediction===correct?'Your prediction matched.':prediction>correct?'Review the questions you were most confident about.':'You did better than you expected.')+'</p></section>'+
     result.map((x,i)=>'<section><h2>'+ (i+1)+'. '+(x.ok?'Correct':'Review')+'</h2><p>'+esc(x.q.q)+'</p><p>Your answer: '+esc(x.chosen)+'</p><p><b>Correct answer:</b> '+esc(x.q.choices[x.q.a])+'</p><p>'+esc(x.q.why)+'</p></section>').join('')+
     '<div class="row">'+action('practice-retry','Retry practice',id)+link((passes.read().pass?.courses[id]?'study/':'course/')+id,'Review course')+link('practice','All practice tests')+'</div>');
+  window.scrollTo(0,0);$('content').focus({preventScroll:true});
+}
+// XCR-201 deep practice: public, session-only results; never route to api().
+let algebraSpeechGeneration=0;
+const algebraAudio=()=>'<div class="row">'+action('algebra-speak','Read aloud')+action('algebra-stop','Stop narration')+'<span data-algebra-audio-status role="status" aria-live="polite"></span></div>';
+const algebraFormRoute=formId=>'practice/'+algebraPractice.course+'/deep-'+formId.toLowerCase();
+function algebraPage(formId){
+  algebraSpeechGeneration++;window.speechSynthesis?.cancel();
+  const items=Object.hasOwn(algebraPractice.forms,formId)?algebraPractice.forms[formId]:null,c=catalog.directory.find(x=>x.id===algebraPractice.course);
+  if(!items||!c)return practiceCenter(algebraPractice.course);
+  view(link('practice/'+c.id,'Return to five starter checks')+' '+header(c.id+' · optional formative practice','Metacognitive algebra · Form '+formId)+
+    '<section class="focus"><p>'+esc(algebraPractice.level)+'</p><p><b>Prerequisites:</b> '+esc(algebraPractice.prerequisites)+'</p><h2>Learning outcomes</h2><ol>'+algebraPractice.outcomes.map(o=>'<li>'+esc(o)+'</li>').join('')+'</ol><p>Try all six items. Practice target: at least 5 correct, with both critical checks (1 and 5) correct in the same attempt. No grades, account, credit or personal data are recorded. Each form covers related skills; difficulty and equivalence are not validated.</p></section>'+
+    '<section><h2>Worked review and narration transcript</h2><p>'+esc(algebraPractice.review)+'</p>'+algebraAudio()+'<details><summary>Study references</summary><ul>'+algebraPractice.sources.map(([label,url])=>'<li><a href="'+esc(url)+'" target="_blank" rel="noopener noreferrer">'+esc(label)+'</a></li>').join('')+'</ul><p>These are design references, not endorsements or certificates of full standards attainment.</p></details></section>'+
+    form('algebra-practice',select('prediction','Optional prediction: how many of six will you get right?',[['','Skip prediction'],...Array.from({length:7},(_,i)=>[String(i),i+' of 6'])],'')+
+      items.map((q,i)=>'<fieldset><legend>'+(i+1)+'. '+esc(q.q)+(q.critical?' (critical check)':'')+'</legend>'+q.choices.map((choice,j)=>'<label><input required type="radio" name="a'+i+'" value="'+j+'"> '+esc(choice)+'</label>').join('')+algebraAudio()+'</fieldset>').join(''),'Check this attempt',c.id+':'+formId)+
+    '<p>'+link(algebraFormRoute(formId==='A'?'B':'A'),'Switch to the other form (start afresh)')+'</p>');
+}
+function algebraResult(formId,data){
+  const items=Object.hasOwn(algebraPractice.forms,formId)?algebraPractice.forms[formId]:null;
+  if(!items)return practiceCenter(algebraPractice.course);
+  const answers=items.map((_,i)=>typeof data['a'+i]==='string'&&/^[0-3]$/.test(data['a'+i])?Number(data['a'+i]):null);
+  const prediction=data.prediction===''?null:typeof data.prediction==='string'&&/^[0-6]$/.test(data.prediction)?Number(data.prediction):NaN;
+  const result=scoreAlgebraPractice(formId,answers,prediction);
+  if(!result)return message('Complete all six items with valid choices before checking. Prediction may be skipped.');
+  algebraSpeechGeneration++;window.speechSynthesis?.cancel();
+  const next=formId==='A'?'B':'A',cap=algebraPractice.capstone;
+  const calibration=result.prediction===null?'You skipped the optional prediction.':('Predicted '+result.prediction+' of 6; observed '+result.correct+' of 6. '+(result.gap===0?'Prediction matched this attempt.':result.gap>0?'Review the skills you overestimated on this attempt.':'You answered more correctly than predicted on this attempt.'));
+  view(header('Formative practice · no official grade',result.correct+' of 6 correct')+
+    '<section class="focus" role="status" aria-live="polite"><p><b>'+(result.mastered?'Practice target met.':'Practice target not yet met.')+'</b> '+(result.critical?'Both critical checks passed.':'Review critical checks 1 and 5; total score alone cannot satisfy the target.')+'</p><p>'+esc(calibration)+'</p><p>Feedback is shown below each question. This single unvalidated attempt does not measure your overall ability.</p></section>'+
+    result.review.map((x,i)=>'<section><h2>'+(i+1)+'. '+(x.correct?'Correct':'Review')+(x.item.critical?' · critical':'')+'</h2><p>'+esc(x.item.q)+'</p><p>Your answer: '+esc(x.chosen)+'</p><p><b>Correct answer:</b> '+esc(x.item.choices[x.item.a])+'</p><p>'+esc(x.item.why)+'</p></section>').join('')+
+    '<section><h2>Applied capstone · optional self-check</h2><p>'+esc(cap.prompt)+'</p><details><summary>Compare with a worked solution after you try</summary><p>'+esc(cap.sample)+'</p></details><p>Rate each criterion: 0 incorrect or missing; 1 partial; 2 correct and reproducible. Target: 8 of 10 or more, with criteria 2 and 4 both at 2. This is private self-evaluation, not an instructor grade.</p>'+
+    form('algebra-capstone',cap.criteria.map((criterion,i)=>select('r'+i,(i+1)+'. '+criterion,[['','Choose a rating'],['0','0 · Incorrect or missing'],['1','1 · Partial'],['2','2 · Complete and correct']],'').replace('<select','<select required')).join(''),'Check my rubric')+'<p id="algebra-capstone-result" role="status" aria-live="polite"></p></section>'+
+    '<div class="row">'+action('algebra-retry','Retry Form '+formId,formId)+link(algebraFormRoute(next),'Try Form '+next)+link('practice/'+algebraPractice.course,'Return to starter checks')+'</div>');
   window.scrollTo(0,0);$('content').focus({preventScroll:true});
 }
 async function exam(c,n,diagnostic){
@@ -183,19 +226,566 @@ const labs=[
   ['Sky Run','/sky-run','PIL-410','Repeat a virtual segment. Record elapsed time, conditions and one reason the comparison could be unfair.'],
   ['Courtroom','/courtroom','CORE-150','Record one claim, a piece of supporting evidence and a plausible alternative interpretation.']
 ];
-function simulations(){
-  view(header('Blueback University · Howard Rice','Simulation labs')+
-    '<section class="focus"><p>Howard Rice created Blueback’s simulator program to put students in the middle of a problem. Start with a prediction. Run a virtual exercise twice, changing one condition. Bring the results back to class.</p><p>These models support guided study. Use fictional data. Simulation results never award a grade automatically.</p></section><div class="grid">'+
-    labs.map(([name,path,id,challenge])=>'<article><div class="eyebrow">'+id+' · '+esc(trackName(course(id).track))+'</div><h2>'+name+'</h2><p>'+challenge+'</p><div class="row"><a class="btn" href="'+path+'" target="_blank" rel="noopener">Launch lab ↗</a><a href="#course/'+id+'">Assignment</a></div></article>').join('')+'</div><p class="muted">Anatomical models use BodyParts3D, © The Database Center for Life Science, under CC BY 4.0. See the individual labs for acknowledgments.</p>');
+const simulationRooms=[
+  {
+    "id": "anatomy",
+    "name": "Anatomy & Cardiology",
+    "description": "Explore the human body, its signals, and its physiological systems.",
+    "tone": "teal",
+    "open": [
+      0,
+      1
+    ],
+    "planned": [
+      [
+        "3D cardiac conduction",
+        "Animate the heart's conduction system using EKG rhythm models.",
+        "MED-140"
+      ],
+      [
+        "Pharmacokinetics",
+        "Compare compartment models, dose and half-life in a simulated bloodstream.",
+        "MED-120"
+      ]
+    ]
+  },
+  {
+    "id": "surgery",
+    "name": "Surgery & Clinical Skills",
+    "description": "Practice surgical decision-making, technique, and measured performance.",
+    "tone": "rose",
+    "open": [
+      2,
+      3
+    ],
+    "planned": [
+      [
+        "Suturing and knot tying",
+        "Practice needle handling and intracorporeal knots.",
+        "MED-220"
+      ],
+      [
+        "Laparoscopic box trainer",
+        "Camera-guided peg transfer and cutting with motion metrics.",
+        "MED-220"
+      ]
+    ]
+  },
+  {
+    "id": "emergency",
+    "name": "Emergency Medicine & Imaging",
+    "description": "Develop structured clinical observation, triage and imaging skills.",
+    "tone": "blue",
+    "open": [],
+    "planned": [
+      [
+        "EMT scene triage",
+        "Fictional START triage exercises in the city.",
+        "MED-210"
+      ],
+      [
+        "Ultrasound physics",
+        "Explore waves, echoes, depth and Doppler in a model.",
+        "MED-230"
+      ],
+      [
+        "3D CT cross-section anatomy",
+        "Explore anatomical slices in three planes.",
+        "MED-110"
+      ]
+    ]
+  },
+  {
+    "id": "ground",
+    "name": "Transportation & Heavy Equipment",
+    "description": "Build commercial driving, inspection and equipment-operation skills.",
+    "tone": "amber",
+    "open": [
+      5
+    ],
+    "planned": [
+      [
+        "CDL pre-trip inspection",
+        "Identify defects in a virtual tractor-trailer; a reserve build was reported with 38 narrated stations and six air/brake checks.",
+        "CDL-101"
+      ]
+    ],
+    "reserve": [
+      [
+        "CDL and route hazards",
+        "Interactive prototype. Browser/device and expert review pending.",
+        null,
+        "/cdl-school",
+        "cdl"
+      ],
+      [
+        "Articulated driving yard",
+        "Interactive prototype. Browser/device and expert review pending.",
+        null,
+        "/casino-floor/flight-school.html?lab=truck",
+        "yard"
+      ],
+      [
+        "Heavy equipment and dump truck",
+        "Interactive prototype. Browser/device and expert review pending.",
+        null,
+        "/dump-school",
+        "dump"
+      ],
+      [
+        "Small & Large Lift Academy",
+        "Decision lab. Browser/device and expert review pending.",
+        null,
+        "/casino-floor/specialty-school.html?track=forklift",
+        "forklift"
+      ]
+    ]
+  },
+  {
+    "id": "maritime",
+    "name": "Sailing & Maritime Operations",
+    "description": "Explore vessel handling, marine navigation, and captain training.",
+    "tone": "ocean",
+    "open": [
+      6
+    ],
+    "planned": [
+      [
+        "Navigation lights & rules of the road",
+        "Practice interpreting lights and navigation scenarios.",
+        "CAP-101"
+      ]
+    ],
+    "reserve": [
+      [
+        "Tugboat Harbor Decision Lab",
+        "Decision lab. Browser/device and expert review pending.",
+        null,
+        "/casino-floor/specialty-school.html?track=tugboat",
+        "tugboat"
+      ],
+      [
+        "Cruise & Cargo Bridge Academy",
+        "Decision lab. Browser/device and expert review pending.",
+        null,
+        "/casino-floor/specialty-school.html?track=maritime-duo",
+        "maritime-duo"
+      ],
+      [
+        "Sailing laboratory",
+        "Owner-reported existing lab; detailed manifest and launch route still to be verified.",
+        null,
+        null,
+        "owner-sailing"
+      ]
+    ]
+  },
+  {
+    "id": "aviation",
+    "name": "Aviation & Aerospace",
+    "description": "Study flight performance, aircraft inspection and drone operations.",
+    "tone": "violet",
+    "open": [
+      7
+    ],
+    "planned": [
+      [
+        "Part 107 airspace & METAR",
+        "Practice interpretation of airspace and aviation weather.",
+        "PIL-101"
+      ]
+    ],
+    "reserve": [
+      [
+        "Fixed-wing aviation",
+        "Interactive prototype. Partial browser QA recorded; physical device and instructor review remain open.",
+        null,
+        "/flight-school",
+        "aircraft"
+      ],
+      [
+        "Tower decision lab",
+        "Interactive prototype. Browser/device and expert review pending.",
+        null,
+        "/casino-floor/flight-school.html?lab=atc",
+        "atc"
+      ],
+      [
+        "Aircraft Engine Maintenance Lab",
+        "Decision lab. Partial browser QA recorded; physical device and instructor review remain open.",
+        null,
+        "/casino-floor/specialty-school.html?track=aircraft-engine",
+        "aircraft-engine"
+      ],
+      [
+        "Rotorcraft Safety & Decision Lab",
+        "Decision lab. Browser/device and expert review pending.",
+        null,
+        "/casino-floor/specialty-school.html?track=helicopter",
+        "helicopter"
+      ],
+      [
+        "Airplane Preflight Academy",
+        "Decision lab. Browser/device and expert review pending.",
+        null,
+        "/casino-floor/specialty-school.html?track=airplane-preflight",
+        "airplane-preflight"
+      ]
+    ]
+  },
+  {
+    "id": "logistics",
+    "name": "Logistics & Civic Systems",
+    "description": "Study freight planning, real-world routes, and civic access.",
+    "tone": "green",
+    "open": [
+      4
+    ],
+    "planned": [
+      [
+        "Freight rate negotiation & load board",
+        "Practice freight decisions with simulated loads.",
+        "BRK-101"
+      ]
+    ],
+    "reserve": [
+      [
+        "Blueback Earth Geo Lab",
+        "Verified saved offline package with 40 demonstration activities; campus integration pending.",
+        null,
+        null,
+        "earth-geo"
+      ]
+    ]
+  },
+  {
+    "id": "law",
+    "name": "Law & Justice",
+    "description": "Evaluate evidence, alternative interpretations, and courtroom procedure.",
+    "tone": "charcoal",
+    "open": [
+      8
+    ],
+    "planned": [
+      [
+        "Courtroom objections",
+        "Mock-trial drills: hearsay, leading questions and relevance."
+      ]
+    ],
+    "reserve": [
+      [
+        "Law and moot court",
+        "Interactive prototype. Browser/device and expert review pending.",
+        null,
+        "/law-school",
+        "law"
+      ],
+      [
+        "Corrections: Humane Accountability",
+        "Decision lab. Browser/device and expert review pending.",
+        null,
+        "/casino-floor/specialty-school.html?track=corrections",
+        "corrections"
+      ]
+    ]
+  },
+  {
+    "id": "research",
+    "name": "Engineering & Research",
+    "description": "Measure, compare and improve virtual models through experiments.",
+    "tone": "indigo",
+    "open": [],
+    "planned": [
+      [
+        "Surgical research mode",
+        "Compare saved runs, learning curves and exported results."
+      ],
+      [
+        "Advanced soft-tissue physics",
+        "Optional WebGPU soft-tissue simulation path."
+      ]
+    ],
+    "reserve": [
+      [
+        "Wind Turbine Energy-Isolation Lab",
+        "Decision lab. Browser/device and expert review pending.",
+        null,
+        "/casino-floor/specialty-school.html?track=wind-turbine",
+        "wind-turbine"
+      ],
+      [
+        "Decorative Metalwork Heat & Safety Lab",
+        "Decision lab. Browser/device and expert review pending.",
+        null,
+        "/casino-floor/specialty-school.html?track=blacksmith",
+        "blacksmith"
+      ],
+      [
+        "Construction Site Safety Academy",
+        "Decision lab. Browser/device and expert review pending.",
+        null,
+        "/casino-floor/specialty-school.html?track=construction",
+        "construction"
+      ]
+    ]
+  },
+  {
+    "id": "barber",
+    "name": "Barber Academy",
+    "description": "Practice barber services using the previously developed mannequin-based training prototype.",
+    "tone": "rose",
+    "open": [],
+    "planned": [],
+    "reserve": [
+      [
+        "Barber academy",
+        "Interactive prototype. Browser/device and expert review pending.",
+        null,
+        "/barber-school",
+        "barber"
+      ]
+    ]
+  },
+  {
+    "id": "aquatics",
+    "name": "Swimming Academy",
+    "description": "Explore the school's documented virtual swimming and technique exercises.",
+    "tone": "ocean",
+    "open": [],
+    "planned": [],
+    "reserve": [
+      [
+        "Swimming academy",
+        "Interactive prototype. Browser/device and expert review pending.",
+        null,
+        "/swim-school",
+        "swim"
+      ]
+    ]
+  },
+  {
+    "id": "finance",
+    "name": "Finance & Blockchain",
+    "description": "Practice paper-market decisions and educational ledger verification without real funds.",
+    "tone": "green",
+    "open": [],
+    "planned": [],
+    "reserve": [
+      [
+        "Paper market execution",
+        "Interactive prototype. Browser/device and expert review pending.",
+        null,
+        "/broker-school",
+        "broker"
+      ],
+      [
+        "Blockchain and ledger",
+        "Interactive prototype. Browser/device and expert review pending.",
+        null,
+        "/blockchain-school",
+        "blockchain"
+      ]
+    ]
+  },
+  {
+    "id": "animal",
+    "name": "Animal Care & Biosecurity",
+    "description": "Explore fictional zoo enclosure observation and animal welfare decisions.",
+    "tone": "teal",
+    "open": [],
+    "planned": [],
+    "reserve": [
+      [
+        "Zoo Enclosure & Biosecurity",
+        "Decision lab. Browser/device and expert review pending.",
+        null,
+        "/casino-floor/specialty-school.html?track=zoo",
+        "zoo"
+      ]
+    ]
+  },
+  {
+    "id": "adult",
+    "name": "Adult Vocational Safety & Ethics",
+    "description": "Restricted adult curriculum inventory: consent, boundaries, safety and custody. No launch access from this public page.",
+    "tone": "charcoal",
+    "open": [],
+    "planned": [],
+    "reserve": [
+      [
+        "Touch & Bodywork: Boundaries",
+        "Decision lab. Browser/device and expert review pending.",
+        null,
+        "/casino-floor/specialty-school.html?track=bodywork",
+        "bodywork"
+      ],
+      [
+        "Adult Consent & Pacing",
+        "Decision lab. Browser/device and expert review pending.",
+        null,
+        "/casino-floor/specialty-school.html?track=consent",
+        "consent"
+      ],
+      [
+        "Range Safety & Custody",
+        "Decision lab. Browser/device and expert review pending.",
+        null,
+        "/casino-floor/specialty-school.html?track=range",
+        "range"
+      ],
+      [
+        "Vault Custody & Audit",
+        "Decision lab. Browser/device and expert review pending.",
+        null,
+        "/casino-floor/specialty-school.html?track=vault",
+        "vault"
+      ]
+    ]
+  },
+  {
+    "id": "learning",
+    "name": "Metacognition & Operational Reasoning",
+    "description": "Practice evidence evaluation, uncertainty and calibrated decision-making.",
+    "tone": "indigo",
+    "open": [],
+    "planned": [],
+    "reserve": [
+      [
+        "Metacognition: Evidence & Calibration",
+        "Decision lab. Browser/device and expert review pending.",
+        null,
+        "/casino-floor/specialty-school.html?track=metacognition",
+        "metacognition"
+      ],
+      [
+        "Metacognition: Operational Reasoning",
+        "Decision lab. Browser/device and expert review pending.",
+        null,
+        "/casino-floor/specialty-school.html?track=metacognition_ops",
+        "metacognition_ops"
+      ]
+    ]
+  }
+];
+const roomLink=(r)=>'#labs/'+r.id;
+const restrictedSimKit=new Set(['bodywork','consent','range','vault']);
+const canLaunchSpecialist=x=>Boolean(x[3])&&!restrictedSimKit.has(x[4]);
+const roomTotals=(r)=>({live:r.open.length+(r.reserve||[]).filter(canLaunchSpecialist).length,planned:r.planned?.length||0,reserve:(r.reserve||[]).filter(x=>!canLaunchSpecialist(x)).length,newLabs:(r.reserve||[]).filter(canLaunchSpecialist).length});
+function simulationCard([name,path,id,challenge]){
+  return '<article class="lab-station"><div class="lab-meta"><span class="lab-status live">Available</span><span class="eyebrow">'+esc(id)+' · '+esc(trackName(course(id)?.track))+'</span></div><h3>'+esc(name)+'</h3><p>'+esc(challenge)+'</p><div class="row"><a class="btn" href="'+esc(path)+'" target="_blank" rel="noopener">Launch simulator ↗</a><a href="#course/'+esc(id)+'">Assignment</a></div></article>';
 }
+function pendingStation(entry,stage){
+  const [name,description,id,path,key]=entry;
+  if(stage==='reserve'&&canLaunchSpecialist(entry)){return '<article class="lab-station"><div class="lab-meta"><span class="lab-status live">Practice lab</span></div><h3>'+esc(name)+'</h3><p>'+esc(description.replace('Browser/device and expert review pending.','Device and instructor review pending.'))+'</p><div class="row"><a class="btn" href="'+esc(path)+'" target="_blank" rel="noopener">Launch practice lab ↗</a></div></article>'; }
+  if(stage==='reserve'&&restrictedSimKit.has(key))return '<article class="lab-station"><div class="lab-meta"><span class="lab-status reserve">Restricted · not open</span></div><h3>'+esc(name)+'</h3><p>Not available in the public school. Requires verified adult access and separate review.</p></article>';
+  return '<article class="lab-station"><div class="lab-meta"><span class="lab-status '+stage+'">'+(stage==='planned'?'Planned':'Reserve / verify')+'</span>'+(id?'<span class="eyebrow">'+esc(id)+'</span>':'')+'</div><h3>'+esc(name)+'</h3><p>'+esc(description)+'</p>'+(id&&course(id)?'<a href="#course/'+esc(id)+'">Related course</a>':'')+'</article>';
+}
+function simulations(roomId){
+  const room=simulationRooms.find(r=>r.id===roomId);
+  const total=simulationRooms.reduce((a,r)=>{const v=roomTotals(r);return {live:a.live+v.live,planned:a.planned+v.planned,reserve:a.reserve+v.reserve}},{live:0,planned:0,reserve:0});
+  const intro='<section class="lab-hero"><div><p class="eyebrow">Blueback University · Virtual campus</p><h1>Blueback Simulation Laboratory</h1><p>One laboratory. Multiple training rooms. Learn by doing with virtual environments, guided exercises, and evidence-based coursework.</p><p><a class="btn" href="/simulation-lab/">Open hands-on simulator gallery</a> <a class="btn alt" href="/simulation-lab/doctor-academy.html">Doctor Academy · 50 missions</a></p></div><div class="lab-counts" aria-label="Laboratory inventory"><div><strong>'+total.live+'</strong><span>Available entrances</span></div><div><strong>'+simulationRooms.length+'</strong><span>Training rooms</span></div><div><strong>'+total.planned+'</strong><span>Planned modules</span></div><div><strong>27</strong><span>SimKit specialist tracks</span></div></div></section>';
+  if(room){
+    const counts=roomTotals(room);
+    view('<div class="lab-shell"><a class="lab-back" href="#labs">← All training rooms</a><section class="lab-room-head tone-'+esc(room.tone)+'"><p class="eyebrow">Blueback Simulation Laboratory</p><h1>'+esc(room.name)+'</h1><p>'+esc(room.description)+'</p><div class="lab-pills"><span>'+counts.live+' available</span><span>'+counts.planned+' planned</span>'+(counts.reserve?'<span>'+counts.reserve+' restricted / pending</span>':'')+'</div></section>'+
+      (room.open.length?'<h2 class="lab-heading">Available simulators</h2><div class="lab-stations">'+room.open.map(i=>simulationCard(labs[i])).join('')+'</div>':'')+
+      (counts.newLabs?'<h2 class="lab-heading">Specialist practice labs</h2><div class="lab-stations">'+room.reserve.filter(canLaunchSpecialist).map(x=>pendingStation(x,'reserve')).join('')+'</div>':'')+
+      (counts.reserve?'<h2 class="lab-heading">Restricted or awaiting integration</h2><div class="lab-stations">'+room.reserve.filter(x=>!canLaunchSpecialist(x)).map(x=>pendingStation(x,'reserve')).join('')+'</div>':'')+
+      (counts.planned?'<h2 class="lab-heading">In development</h2><div class="lab-stations">'+room.planned.map(x=>pendingStation(x,'planned')).join('')+'</div>':'')+
+      '<p class="muted">These are educational models. Interactive prototypes and decision labs are formative practice; restricted and planned entries are not playable from this directory. Simulation results do not automatically award grades or professional credit.</p></div>');
+    return;
+  }
+  view('<div class="lab-shell">'+intro+'<div class="lab-room-grid">'+simulationRooms.map(r=>{const t=roomTotals(r);return '<a class="lab-room tone-'+esc(r.tone)+'" href="'+roomLink(r)+'"><div class="lab-rule"></div><h2>'+esc(r.name)+'</h2><p>'+esc(r.description)+'</p><div class="lab-pills"><span>'+t.live+' available</span><span>'+t.planned+' planned</span>'+(t.reserve?'<span>'+t.reserve+' restricted / pending</span>':'')+'</div><span class="lab-enter">Enter room →</span></a>'}).join('')+'</div><section class="lab-note"><h2>From simulation to coursework</h2><p>Start with a prediction, run a virtual exercise, change one condition, and bring your measurements back to the course assignment. Use fictional data. Explore the 23 connected specialist practice labs alongside the nine existing campus simulators. Restricted and planned modules are clearly marked.</p><p class="muted">Anatomical models use BodyParts3D, © The Database Center for Life Science, under CC BY 4.0. See individual labs for acknowledgments. No professional licence, accredited degree or clinical hours are conferred.</p></section></div>');
+}
+
 function services(data){
   const topics=['Extension','Regrade appeal','Tutoring','Authorship response','Advising','Accessibility','Academic support','Careers','Safety or conduct'];
   view(header('Student services','Advising & support')+'<div class="grid"><article><h2>Academic planning</h2><p>Choose a track, plan one assignment per week and ask for feedback on your first draft. After a missed test, identify the assumption that led to your error.</p><a href="/university#programs">Programs and admissions</a></article><article><h2>Access & learning</h2><p>Use Tab to move between controls. Read aloud uses a voice available on your device. Ask for a text-based alternative or a different assessment format.</p><a href="#resources">Learning resources</a></article></div>'+
     (!me?link('signin','Sign in for private support'):admin()?'':form('support',select('topic','Request type',topics.map(t=>[t,t]))+area('What help do you need? Omit private records and medical details.'),'Send to faculty'))+
     data.map(t=>'<section><h3>'+esc(t.topic)+' · '+esc(t.alias||date(t.at))+'</h3><p>'+esc(t.body)+'</p><p>'+esc(t.response||'Waiting for a reply')+'</p>'+(admin()?form('admin/respond',area('Reply',1600,'response'),'Send response',t.id):'')+'</section>').join(''));
 }
+// CORE-140 applied learning, outside all simulator rooms and Azure grading.
+let careerWork=newSpreadsheetWork(),careerSpeechGeneration=0;
+const careerAudio=()=>'<div class="row">'+action('career-speak','Read this section')+action('career-stop','Stop narration')+'<span data-career-audio role="status" aria-live="polite"></span></div>';
+const careerTable=(rows,caption)=>'<table><caption>'+esc(caption)+'</caption><thead><tr><th scope="col">Item ID</th><th scope="col">Item</th><th scope="col">Count (units)</th></tr></thead><tbody>'+rows.map(r=>'<tr><th scope="row">'+esc(r.id)+'</th><td>'+esc(r.item)+'</td><td>'+esc(r.count)+'</td></tr>').join('')+'</tbody></table>';
+const careerNum=(name,label)=>field(name,label,'number','min="0" max="999" step="1" inputmode="numeric"');
+const careerReadInt=v=>typeof v==='string'&&/^[0-9]{1,3}$/.test(v)?Number(v):NaN;
+function careerPage(){
+ careerWork=newSpreadsheetWork();careerSpeechGeneration++;window.speechSynthesis?.cancel();
+ const l=careerSpreadsheet;
+ view(link('resources','Career center')+' '+link('course/'+careerCourse,'CORE-140 course')+header(careerCourse+' · open applied lesson',l.title)+
+ '<section class="focus"><p>'+esc(l.level)+'</p><p><b>Prerequisites:</b> '+esc(l.prerequisites)+'</p><h2>Learning outcomes</h2><ol>'+l.outcomes.map(o=>'<li>'+esc(o)+'</li>').join('')+'</ol><p>Use the built-in fictional table or paper. No account, personal information, external spreadsheet or official grade is required. All inputs reset when you leave or refresh.</p></section>'+
+ l.sections.map(section=>'<section><h2>'+esc(section.title)+'</h2><div data-career-transcript><p>'+esc(section.body)+'</p></div>'+careerAudio()+'</section>').join('')+
+ '<section><h2>Hands-on workbench</h2><p>Source version <b>Stock-v1</b> (read only)</p>'+careerTable(l.original,'Original fictional stockroom records')+
+ '<p>'+esc(l.recount.source)+'</p><div id="career-workbench"></div><p id="career-work-status" role="status" aria-live="polite" tabindex="-1"></p>'+action('career-reset','Reset work sample')+'</section>'+
+ '<section><h2>Separate formative check</h2><p>Try after the hands-on task. Target: 4 of 5 plus both critical checks. This is ungraded practice; errors receive a repair suggestion and you can retry without limit.</p><div id="career-check"></div></section>'+
+ '<section><h2>Applied capstone & interview rehearsal</h2><p>'+esc(l.capstone.prompt)+'</p><details><summary>Compare a sample response after you try</summary><p>'+esc(l.capstone.sample)+'</p></details><p>Rate your own fictional work: 0 = missing or incorrect; 1 = partial; 2 = correct and reproducible. Target: 8/10 and criteria 2 and 4 both at 2. Keep any notes offline.</p>'+form('career-rubric',l.capstone.criteria.map((c,i)=>select('cr'+i,(i+1)+'. '+esc(c),[['','Choose rating'],['0','0 · Missing or incorrect'],['1','1 · Partial'],['2','2 · Complete and correct']],'').replace('<select','<select required')).join(''),'Check capstone rubric')+'<p id="career-rubric-status" role="status" aria-live="polite"></p></section>'+
+ '<section><h2>Source notes and career connections</h2><ul>'+l.sources.map(([label,url])=>'<li><a href="'+esc(url)+'" target="_blank" rel="noopener noreferrer">'+esc(label)+'</a></li>').join('')+'</ul><p>Occupational examples are information, not certification, hiring guarantees or a substitute for an employer’s requirements. The work sample uses no actual inventory or employer records.</p>'+link('practice/'+careerCourse,'Return to CORE-140 starter practice')+'</section>');
+ careerDraw();careerCheckDraw();
+}
+function careerDraw(){
+ const container=$('career-workbench'),s=careerWork;if(!container)return;
+ let html='<h3>Working copy · '+(s.stage==='original'?'not created':'Stock-v2')+'</h3>';
+ if(s.rows)html+=careerTable(s.rows,'Working copy records');
+ if(s.stage==='original')html+=action('career-copy','Create working copy');
+ if(['copy','corrected','sorted'].includes(s.stage))html+='<div class="row">'+action('career-sort','Sort complete rows: low to high','ascending')+action('career-sort','Sort complete rows: high to low','descending')+'</div>';
+ if(s.stage==='copy')html+='<p>Before editing, predict the new total. '+(s.prediction===null?'':'Your prediction: '+s.prediction+'.')+'</p>'+
+ form('career-work',careerNum('prediction','Predicted revised total (units)'),'Record prediction','CORE-140:predict')+
+ form('career-work',select('item','Record ID to correct',[['','Select item'],...careerSpreadsheet.original.map(r=>[r.id,r.id+' · '+r.item])],'').replace('<select','<select required')+careerNum('count','Recount value (units)'),'Apply correction to copy','CORE-140:correct');
+ if(s.stage==='corrected')html+='<p>Now sort complete corrected records. Verify the ID and label move along with the count.</p>';
+ if(s.stage==='sorted')html+=form('career-work',careerNum('total','Corrected total (units)')+careerNum('average','Corrected average (units per item row)'),'Verify handoff','CORE-140:verify');
+ if(s.stage==='verified')html+='<h3>Verified fictional work sample</h3><p>'+esc(spreadsheetHandoff(s))+'</p><p>Prediction '+s.prediction+'; observed 44. Explain the difference and why sorting counts alone could hide a record error.</p>';
+ container.innerHTML=html;
+}
+function careerChange(type,value){
+ const result=spreadsheetAction(careerWork,type,value);careerWork=result.state;
+ if(result.ok){careerDraw();const next=$('career-workbench').querySelector(type==='copy'?'input[name=prediction]':type==='predict'?'select[name=item]':type==='correct'?'button[data-act=career-sort]':type==='sort'&&careerWork.stage==='sorted'?'input[name=total]':'button[data-act=career-sort]');if(next)next.focus({preventScroll:true});}
+ $('career-work-status').textContent=result.message;
+ if(result.ok&&careerWork.stage==='verified')$('career-work-status').focus({preventScroll:true});
+}
+function careerSubmit(sub,data){
+ if(sub==='predict')return careerChange('predict',careerReadInt(data.prediction));
+ if(sub==='correct')return careerChange('correct',{id:data.item,count:careerReadInt(data.count)});
+ if(sub==='verify')return careerChange('verify',{total:careerReadInt(data.total),average:careerReadInt(data.average)});
+}
+function careerClick(act,value,button){
+ if(act==='career-copy')return careerChange('copy');
+ if(act==='career-sort')return careerChange('sort',value);
+ if(act==='career-reset'){careerWork=newSpreadsheetWork();careerDraw();$('career-workbench').querySelector('button').focus({preventScroll:true});$('career-work-status').textContent='Work sample reset. Original unchanged.';return;}
+ if(act==='career-retry')return careerCheckDraw(true);
+ if(!['career-speak','career-stop'].includes(act))return;
+ const section=button.closest('section'),status=section?.querySelector('[data-career-audio]'),speech=window.speechSynthesis;
+ if(!status)return;
+ if(!speech||!window.SpeechSynthesisUtterance){status.textContent='Speech unavailable. The full transcript is above.';return;}
+ const generation=++careerSpeechGeneration;speech.cancel();box.querySelectorAll('[data-career-audio]').forEach(el=>el.textContent='');
+ if(act==='career-stop'){status.textContent='Narration stopped.';return;}
+ const voice=speech.getVoices().find(v=>v.localService&&/^en(?:$|[-_])/i.test(v.lang));
+ if(!voice){status.textContent='No local English voice available. The full transcript is above.';return;}
+ const utterance=new SpeechSynthesisUtterance(section.querySelector('[data-career-transcript]').innerText);utterance.voice=voice;utterance.lang=voice.lang;
+ status.textContent='Narration requested. Use Stop narration to stop.';
+ utterance.onend=()=>{if(generation===careerSpeechGeneration)status.textContent='Narration finished.';};
+ utterance.onerror=()=>{if(generation===careerSpeechGeneration)status.textContent='Narration unavailable. The full transcript is above.';};
+ speech.speak(utterance);
+}
+function careerCheckDraw(focus=false){
+ const el=$('career-check');if(!el)return;
+ el.innerHTML=form('career-check',careerSpreadsheet.questions.map((q,i)=>'<fieldset><legend>'+(i+1)+'. '+esc(q.q)+(q.critical?' (critical check)':'')+'</legend>'+q.choices.map((c,j)=>'<label><input required type="radio" name="cq'+i+'" value="'+j+'"> '+esc(c)+'</label>').join('')+'</fieldset>').join(''),'Check answers')+'<p id="career-check-status" role="status"></p>';
+ if(focus)el.querySelector('input').focus({preventScroll:true});
+}
+function careerCheck(data){
+ const answers=careerSpreadsheet.questions.map((q,i)=>typeof data['cq'+i]==='string'&&/^[0-3]$/.test(data['cq'+i])?Number(data['cq'+i]):null);
+ const result=scoreCareerCheck(answers);if(!result){$('career-check-status').textContent='Answer all five items before checking.';return;}
+ $('career-check').innerHTML='<h3 tabindex="-1" id="career-check-result">'+result.correct+' of 5 correct</h3><p role="status">'+(result.mastered?'Practice target met.':'Practice target not met; review feedback, including both critical checks.')+'</p>'+
+ result.review.map((x,i)=>'<p><b>'+(i+1)+'. '+(x.correct?'Correct':'Review')+'</b> '+esc(x.item.q)+'<br>Your answer: '+esc(x.chosen)+'<br>Correct answer: '+esc(x.item.choices[x.item.a])+'<br>'+esc(x.item.why)+'</p>').join('')+action('career-retry','Retry formative check');
+ $('career-check-result').focus({preventScroll:true});
+}
+function careerRubric(data){
+ const ratings=Array.from({length:5},(_,i)=>typeof data['cr'+i]==='string'&&/^[0-2]$/.test(data['cr'+i])?Number(data['cr'+i]):null);
+ const result=scoreCareerRubric(ratings);$('career-rubric-status').textContent=result?result.total+' of 10. '+(result.target?'Self-check target met.':'Revise; criteria 2 and 4 must both be complete.'):'Choose all five ratings.';
+}
+
 function resources(){
   view(header('From the Third District to your neighborhood','Career & learning center')+
+    '<section><h2>Spreadsheet work sample · CORE-140</h2><p>Create a working copy, correct a fictional stockroom count, sort records and check a handoff.</p>'+link(careerRoute,'Open spreadsheet work sample')+'</section>'+
     '<section class="focus"><h2>Make your project useful locally</h2><p>Pick a transit stop, library or training center on a public map. Compare two routes to an evening class by time and cost. Recommend one change that helps people who work late. Include a source, a limitation and a one-page sample for an interview. Keep home addresses out of your work.</p></section><div class="grid">'+[
       ['Kansas City districts','Map the area you hope to serve.','https://www.kcmo.gov/city-hall/kcmo-council-districts-map'],
       ['Kansas City Job Center','Explore the Full Employment Council on Paseo.','https://jobs.mo.gov/job-centers/kansas-city-full-employment-council-paseo'],
@@ -291,10 +881,11 @@ async function session(){
   info=await api('info').catch(()=>null);
   me=info?await api('me').catch(()=>null):null;
 }
-async function render(){
-  clearInterval(timer);window.speechSynthesis?.cancel();
+async function render(focusOnSameRoute=false){
+  leaveBridge();leaveStudySmart();clearInterval(timer);careerSpeechGeneration++;window.speechSynthesis?.cancel();
   const n=++turn;
   let [page,id,sub]=(location.hash.slice(1)||'directory').split('/');
+  if(page!=='resources'||id!==careerCourse||sub!=='spreadsheet')careerWork=newSpreadsheetWork();
   if(['test','diagnostic','groups','records','admin'].includes(page)&&!me)page='signin';
   const items=[['directory','Courses'],['study','My Courses'],['practice','Practice tests'],['labs','Simulation labs'],['goals','Capstones'],['records','Gradebook'],['calendar','Calendar'],['groups','Groups & chat'],['tv','Blueback TV'],['resources','Career center'],['support','Support']];
   if(admin())items.push(['admin','Admin desk']);
@@ -315,7 +906,7 @@ async function render(){
         }
       } catch {}
     }
-    else if(page==='practice')practiceCenter(id);
+    else if(page==='practice'){if(id===algebraCourse&&['deep-a','deep-b'].includes(sub))algebraPage(sub==='deep-a'?'A':'B');else if(id===bridgeCourse&&sub==='bridge-check')bridgePracticePage();else if(id===studySmartCourse&&['calibration-a','calibration-b'].includes(sub))studySmartPage(sub==='calibration-a'?'A':'B');else practiceCenter(id);}
     else if(['test','diagnostic'].includes(page)&&course(id))await exam(course(id),n,page==='diagnostic');
     else if(page==='admin'&&admin()){const d=await api('admin/desk');if(n===turn)desk(d)}
     else if(page==='records')records();
@@ -323,12 +914,12 @@ async function render(){
     else if(page==='support'){const d=me?await api('support'):[];if(n===turn)services(d)}
     else if(page==='calendar')await calendar(n);
     else if(page==='tv')television();
-    else if(page==='resources')resources();
-    else if(page==='labs')simulations();
+    else if(page==='resources'){if(id===careerCourse&&sub==='spreadsheet')careerPage();else if(id===bridgeCourse&&sub==='bridge-evidence')bridgePage();else resources();}
+    else if(page==='labs')simulations(id);
     else if(page==='goals')goals();
     else if(page==='signin'&&!me)signin();
     else directory();
-    if(n===turn&&lastRoute!==location.hash)$('content').focus({preventScroll:true});
+    if(n===turn&&(focusOnSameRoute===true||lastRoute!==location.hash))$('content').focus({preventScroll:true});
     lastRoute=location.hash;
   } catch(e){if(n===turn){view(link('directory','Return to directory'));message(e.message)}}
 }
@@ -351,7 +942,26 @@ box.addEventListener('click',async event=>{
     catch(e){message(e.message)}
     return;
   }
+  if(act.startsWith('career-'))return careerClick(act,value,button);
+  if(act==='bridge-retry'){bridgePracticePage();$('content').focus({preventScroll:true});return;}
   if(act==='practice-retry'){practiceCenter(id);$('content').focus({preventScroll:true});return;}
+  if(act==='algebra-retry'){if(['A','B'].includes(id))algebraPage(id);$('content').focus({preventScroll:true});return;}
+  if(act==='algebra-speak'||act==='algebra-stop'){
+    const group=button.closest('fieldset,section'),status=group?.querySelector('[data-algebra-audio-status]'),speech=window.speechSynthesis;
+    if(!status)return;
+    if(!speech||!window.SpeechSynthesisUtterance){status.textContent='Speech is unavailable. Read the text above.';return;}
+    const generation=++algebraSpeechGeneration;speech.cancel();
+    box.querySelectorAll('[data-algebra-audio-status]').forEach(el=>el.textContent='');
+    if(act==='algebra-stop'){status.textContent='Narration stopped.';return;}
+    const voice=speech.getVoices().find(v=>v.localService&&/^en(?:$|[-_])/i.test(v.lang));
+    if(!voice){status.textContent='No local English voice is available. Read the text above.';return;}
+    const words=Array.from(group.querySelectorAll('legend,label,p')).filter(e=>!e.closest('details')).map(e=>e.innerText).join('. ');
+    const utterance=new SpeechSynthesisUtterance(words);utterance.voice=voice;utterance.lang=voice.lang;
+    status.textContent='Narration requested. To stop, use Stop narration.';
+    utterance.onend=()=>{if(generation===algebraSpeechGeneration)status.textContent='Narration finished.';};
+    utterance.onerror=()=>{if(generation===algebraSpeechGeneration)status.textContent='Narration unavailable. Read the text above.';};
+    speech.speak(utterance);return;
+  }
   if(act==='print')return window.print();
   if(act==='restart'){requested='';return signin()}
   if(act==='reply'){$('reply').innerHTML='Replying to #'+Number(id)+' <input type="hidden" name="reply" value="'+Number(id)+'"> '+action('clear','Cancel');box.querySelector('textarea').focus();return}
@@ -374,7 +984,18 @@ box.addEventListener('click',async event=>{
 box.addEventListener('submit',async event=>{
   event.preventDefault();
   const node=event.target,{kind,ref}=node.dataset, data=Object.fromEntries(new FormData(node)),[id,sub]=ref.split(':');
+  if(kind==='bridge-transfer'||kind==='bridge-rubric')return bridgeSubmit(kind,data);
+  if(kind==='career-work')return careerSubmit(sub,data);
+  if(kind==='career-check')return careerCheck(data);
+  if(kind==='career-rubric')return careerRubric(data);
   if(kind==='public-practice')return practiceResult(id,data);
+  if(kind==='algebra-practice')return algebraResult(sub,data);
+  if(kind==='algebra-capstone'){
+    const ratings=Array.from({length:5},(_,i)=>typeof data['r'+i]==='string'&&/^[0-2]$/.test(data['r'+i])?Number(data['r'+i]):null);
+    const result=scoreAlgebraCapstone(ratings);
+    $('algebra-capstone-result').textContent=result?result.total+' of 10. '+(result.target?'Self-check target met.':'Review the rubric and revise; criteria 2 and 4 are required.'):'Choose a valid rating for each criterion.';
+    return;
+  }
   const button=node.querySelector('button:not([type=button])');if(button.disabled)return;
   button.disabled=true;
   try{
@@ -415,6 +1036,16 @@ box.addEventListener('submit',async event=>{
     await render();message(kind==='submit'?'Submitted. Your next week opens after a passing review.':kind==='admin/review'?'Review recorded at '+response.score+'%.':'Saved.');
   }catch(e){message(e.message)}finally{button.disabled=false}
 });
+// The fragment is the campus route. Skip repeated navigation without changing that route
+// or rerendering a learner's in-progress work. Keep the semantic link for no-script use.
+document.querySelector('a.skip[href="#content"]').addEventListener('click',event=>{
+  event.preventDefault();
+  const main=$('content');
+  main.focus({preventScroll:true});
+  main.scrollIntoView({block:'start'});
+});
 window.addEventListener('hashchange',render);
+window.addEventListener('pagehide',leaveBridge);
+window.addEventListener('pagehide',leaveStudySmart);
 window.addEventListener('pageshow',event=>{if(event.persisted){me=null;view('');session().then(render)}});
 session().then(render);

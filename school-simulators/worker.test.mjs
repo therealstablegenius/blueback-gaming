@@ -1,0 +1,61 @@
+import test from 'node:test';
+import assert from 'node:assert/strict';
+import {readFileSync} from 'node:fs';
+import {handle,patchSchoolLanding,patchCampusHtml,patchTruckHtml} from './worker.mjs';
+const origin='https://bluebackgaming.com';
+const calls=[];
+const env={ASSETS:{fetch:async r=>{calls.push(new URL(r.url).pathname);return new Response('asset',{headers:{'content-type':'text/html'}})}}};
+const request=(path,method='GET')=>new Request(origin+path,{method});
+test('legacy links preserve the simulator and query string',async()=>{
+ const r=await handle(request('/casino-floor/flight-school.html?lab=atc'),env);
+ assert.equal(r.status,302);assert.equal(r.headers.get('location'),origin+'/simulation-lab/flight-school.html?lab=atc');
+ const p=await handle(request('/barber-school'),env);assert.equal(p.headers.get('location'),origin+'/simulation-lab/barber-school.html');
+});
+test('canonical root and simulator asset map only to isolated assets',async()=>{
+ for(const [path,file] of [['/simulation-lab/','index.html'],['/simulation-lab/engine-study.html','engine-study.html'],['/simulation-lab/simkit-aviation.js','simkit-aviation.js']]){
+  const r=await handle(request(path),env);assert.equal(r.status,200);assert.equal(calls.at(-1),'/casino-floor/'+file);assert.match(r.headers.get('content-security-policy'),/frame-ancestors 'none'/);
+ }
+});
+test('restricted tracks and source modules unavailable; no write API',async()=>{
+ for(const id of ['bodywork','consent','vault','range'])assert.equal((await handle(request('/simulation-lab/specialty-school.html?track='+id),env)).status,404);
+ for(const file of ['simkit-technical-tracks.js','simkit-human-tracks.js'])assert.equal((await handle(request('/simulation-lab/'+file),env)).status,404);
+ assert.equal((await handle(request('/simulation-lab/','POST'),env)).status,405);
+});
+test('public campus assets come only from isolated static bundle; shared pages and requests remain untouched',async()=>{
+ const upstream=async()=>new Response('existing game');
+ for(const path of ['/university-directory.html','/bu-campus.js','/bu-campus.css','/bu-study-view.js','/bu-study-pass.js']){
+  const r=await handle(request(path),env,upstream);assert.equal(r.status,200);
+  assert.equal(calls.at(-1),'/campus'+path);assert.equal(r.headers.get('cache-control'),'no-cache, no-transform');
+  assert.equal((await handle(request(path,'POST'),env,upstream)).status,405);
+ }
+ const other=await handle(request('/kc-3d'),env,upstream);assert.equal(await other.text(),'existing game');
+ const api=await handle(request('/api/institute/campus/info'),env,upstream);assert.equal(await api.text(),'existing game');
+ const unknown=await handle(request('/bu-campus.js-extra'),env,upstream);assert.equal(await unknown.text(),'existing game');
+});
+test('school landing gains a simulator entry without replacing existing content',async()=>{
+ const html='<nav><a href="/university-directory.html#study" class="my-courses">My Courses</a></nav><a href="/blueback-university/health.html#blood">Blood Tests</a>';
+ const patched=patchSchoolLanding(html);assert.match(patched,/bu-simulator-gallery/);assert.match(patched,/Blood Tests/);assert.equal(patchSchoolLanding(patched),patched);
+ const r=await handle(request('/university'),env,async()=>new Response(html,{headers:{'content-type':'text/html'}}));assert.equal(await r.text(),patched);
+ const different=await handle(request('/university-news'),env,async()=>new Response('untouched'));assert.equal(await different.text(),'untouched');
+});
+test('configuration overlays only intended school routes, not game or APIs',()=>{
+ const config=JSON.parse(readFileSync(new URL('../wrangler.school-simulators.jsonc',import.meta.url)));
+ assert.equal(config.name,'blueback-school-simulators');
+ for(const route of config.routes)assert.match(route.pattern,/^bluebackgaming\.com\/(?:simulation-lab|university|university-directory\.html|casino-floor\/institute\.html|bu-campus\.(?:js|css)|bu-study-(?:view|pass)\.js|casino-floor\/diesel\.html|truck-driving-school|simkit|(?:casino-floor\/)?(?:cdl|flight|dump|law|swim|broker|barber|specialty|blockchain)-school(?:\.html)?)\*$/);
+});
+
+test('hands-on simulations become primary paths; Q&A routes redirect to action-based simulations',async()=>{
+ for(const [legacy,dest] of [['flight-school.html?lab=truck','vehicle-practice.html?vehicle=triples'],['flight-school.html','vehicle-practice.html?vehicle=aircraft'],['specialty-school.html?track=helicopter','vehicle-practice.html?vehicle=helicopter'],['specialty-school.html?track=aircraft-engine','practice3d.html?lab=aircraft-engine'],['specialty-school.html?track=airplane-preflight','practice3d.html?lab=airplane-preflight'],['cdl-school.html','practice3d.html?lab=cdl'],['swim-school.html','practice3d.html?lab=swim']]){
+  const r=await handle(request('/simulation-lab/'+legacy),env);assert.equal(r.status,302);assert.equal(r.headers.get('location'),origin+'/simulation-lab/'+dest);
+ }
+ const html='<body><div id="sd-setup"><button type="button" id="sd-start">START</button></div><script src="diesel.js"></script></body>';
+ const t=patchTruckHtml(html);assert(t.includes('id="blueback-fleet-mode"'));assert(t.includes('src="diesel.js"'));assert.equal(patchTruckHtml(t),t);
+ const r=await handle(request('/casino-floor/diesel.html'),env,async()=>new Response(html,{headers:{'content-type':'text/html'}}));assert.equal(await r.text(),t);
+});
+test('Doctor Academy HTML opts out of edge transforms without affecting other rooms',async()=>{
+ const doctor=await handle(request('/simulation-lab/doctor-academy.html'),env);
+ assert.equal(doctor.headers.get('cache-control'),'public, no-cache, no-transform');
+ assert.match(doctor.headers.get('content-security-policy'),/script-src 'self'/);
+ const other=await handle(request('/simulation-lab/practice3d.html'),env);
+ assert.equal(other.headers.get('cache-control'),'no-cache');
+});

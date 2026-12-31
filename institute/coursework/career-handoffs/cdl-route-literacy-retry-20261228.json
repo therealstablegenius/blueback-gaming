@@ -1,0 +1,533 @@
+{
+  "schemaVersion": 1,
+  "id": "BBU-CAREER-CDL-003-R1",
+  "parentModule": "BBU-CAREER-CDL-003",
+  "parentVersion": "0.1.0-reserve",
+  "parentCommit": "be078ec9971a669a7995f75ce09838fe0a413c0c",
+  "version": "0.1.0-reserve",
+  "formId": "BBU-CAREER-CDL-003-FORM-B",
+  "date": "2026-12-28",
+  "status": "held-unintegrated",
+  "title": "Route document literacy — alternate remediation and retrieval practice",
+  "scope": "Supplement to existing reserve module; original aligned alternative Form B (not a new course or psychometrically equivalent form). All notices and vehicles in this packet are fictional, not real routes, navigational data, surveyed coordinates, current restrictions, permit determinations or official training. Never inserted as questions inside a simulator room.",
+  "audience": {
+    "adultOnly": true,
+    "youthCatalog": false,
+    "cost": "Free self-study",
+    "durationMinutes": "20–30",
+    "prerequisites": [
+      "Complete or review parent lesson and individualized feedback",
+      "Basic whole-number multiplication and subtraction; no permit presumed"
+    ]
+  },
+  "outcomes": [
+    {
+      "id": "O1",
+      "text": "Convert at least three feet-and-inch values into whole inches accurately."
+    },
+    {
+      "id": "O2",
+      "text": "Classify known conflicts, equal/inconclusive clearance, missing/stale evidence, wrong lane/direction and timed restrictions without allowing any unsafe state."
+    },
+    {
+      "id": "O3",
+      "text": "Complete source/date/jurisdiction/direction/lane/class/scope fields and explicitly label unknowns in an evidence register."
+    },
+    {
+      "id": "O4",
+      "text": "Deliver a clear handoff with specific next verification requests, no travel release or credential claim."
+    }
+  ],
+  "sourceReview": [
+    {
+      "title": "MoDOT Size and Weight Restriction Map help",
+      "url": "https://traveler.modot.org/mcmaps/Help",
+      "checked": "2026-12-28",
+      "scope": "Height filters hide entries; popup may include restriction scope and active dates/times. General document-literacy context only."
+    },
+    {
+      "title": "FHWA MUTCD 11th Edition with Revision 1 §2C.25",
+      "url": "https://mutcd.fhwa.dot.gov/pdfs/11th_Editionr1/Chapter2cr1.pdf",
+      "editionPage": "https://mutcd.fhwa.dot.gov/",
+      "effective": "2026-03-05",
+      "checked": "2026-12-28",
+      "scope": "Some signs are lane- or portion-specific; no claim of certified simulator conformity."
+    },
+    {
+      "title": "FMCSA Training Provider Registry applicability",
+      "url": "https://tpr.fmcsa.dot.gov/Drivers/Applicability",
+      "checked": "2026-12-28",
+      "scope": "Applicable ELDT and exceptions; this self-study creates no credit, license, qualification or behind-the-wheel experience."
+    },
+    {
+      "title": "W3C WCAG 2.1",
+      "url": "https://www.w3.org/TR/WCAG21/",
+      "edition": "W3C Recommendation 2025-05-06",
+      "checked": "2026-12-28",
+      "scope": "Design acceptance requirements (not tested app conformance)."
+    }
+  ],
+  "reviewLesson": {
+    "title": "Compare evidence, not guesses",
+    "transcript": "This is a fictional paper exercise, not route approval. In a real carrier review, use the actual maximum measured height and width including load and attachments, length including overhang, gross and axle-group weights, and actual vehicle configuration. Convert whole feet times twelve plus inches. Compare like units, in records matching jurisdiction, date, direction, lane, configuration and restriction scope. A known applicable conflict or closure is BLOCKED. Equality, missing applicability, wrong lane, failed request, or inconclusive evidence is HOLD; positive arithmetic is not a safe margin. Known conflicts take precedence over other unknown fields. A complete fictional packet with no known conflict or unresolved field is REVIEW ONLY, never permission to move. Before real travel, refer actual measured vehicle details, current applicable restrictions and signs, and authorized routing to a qualified instructor or dispatcher. No names or actual location are needed. Classroom exercise credit is not a CDL, permit, entry-level driver training or behind-the-wheel credit. A record's date by itself does not establish a universal expiration rule: verify current applicability. Vehicle category in the exercises is stipulated, rather than inferred from the driver's license or loaded weight.",
+    "visibleTextMatchesTranscript": true,
+    "mediaStatus": "Narration-ready prose; no recorded media or runtime speech verified."
+  },
+  "workedExample": {
+    "vehicle": {
+      "feet": 12,
+      "inches": 10,
+      "totalInches": 154
+    },
+    "mockHeight": {
+      "feet": 13,
+      "inches": 3,
+      "totalInches": 159
+    },
+    "differenceInches": 5,
+    "label": "HOLD",
+    "explanation": "If other relevant evidence is absent, the +5-inch arithmetic difference does not establish any safe margin or permission."
+  },
+  "worksheetConversions": [
+    {
+      "feet": 11,
+      "inches": 7,
+      "answerInches": 139,
+      "feedback": "11 × 12 + 7 = 139 inches."
+    },
+    {
+      "feet": 13,
+      "inches": 4,
+      "answerInches": 160,
+      "feedback": "13 × 12 + 4 = 160 inches."
+    },
+    {
+      "feet": 14,
+      "inches": 2,
+      "answerInches": 170,
+      "feedback": "14 × 12 + 2 = 170 inches."
+    }
+  ],
+  "documentExercise": {
+    "vehicle": {
+      "id": "RETRY-D",
+      "fictional": true,
+      "configuration": "Stipulated fictional truck-trailer combination for Class A study; class label is context only, not a classification inferred from loaded weight.",
+      "height": {
+        "feet": 13,
+        "inches": 1,
+        "totalInches": 157
+      },
+      "width": {
+        "feet": 8,
+        "inches": 3,
+        "totalInches": 99
+      },
+      "length": {
+        "feet": 68,
+        "inches": 5,
+        "totalInches": 821
+      },
+      "grossPounds": 44000,
+      "axleGroupWeights": null,
+      "plannedLane": "southbound center lane",
+      "plannedArrival": {
+        "date": "2026-12-28",
+        "time": "08:20",
+        "timezone": "fictional local"
+      }
+    },
+    "instruction": "Use the paper table; no real map required. For each row: write publisher and issue/measurement date separately from retrieval date, jurisdiction, lane/direction, vehicle and restriction scope, relevant measured training values, explicitly unknown data, decision and specific next evidence request. No route selection. Explain independent conflicts and unresolved evidence in a three-sentence handoff.",
+    "rows": [
+      {
+        "id": "R9",
+        "publisher": "Mock Town Road Desk",
+        "jurisdiction": "Fictional municipal jurisdiction",
+        "issued": "2026-09-01",
+        "measurementDate": null,
+        "retrieved": "2026-12-28",
+        "scope": "northbound inside lane only",
+        "heightInches": 169,
+        "applicableRequest": "failed",
+        "otherLimits": null,
+        "label": "HOLD",
+        "reason": "Archive age alone does not establish expiration. It has the wrong lane/direction and the current matching-lane request failed, leaving current applicability and clearance unverified.",
+        "nextVerification": "Obtain current matching-lane/direction authority records; no invented measurements.",
+        "gateInputs": {
+          "height": "unresolved",
+          "width": "unresolved",
+          "length": "unresolved",
+          "weight": "unresolved",
+          "scope": "unresolved",
+          "temporary": "unresolved"
+        }
+      },
+      {
+        "id": "R10",
+        "publisher": "Mock Town Road Desk",
+        "jurisdiction": "Fictional municipal jurisdiction",
+        "issued": "2026-12-28",
+        "measurementDate": null,
+        "retrieved": "2026-12-28",
+        "scope": "southbound center lane, all vehicles, synthetic sign snapshot",
+        "heightInches": 157,
+        "differenceInches": 0,
+        "otherLimits": null,
+        "label": "HOLD",
+        "reason": "Zero arithmetic difference and unknown other limits; no established margin.",
+        "nextVerification": "Obtain applicable current authority/qualified review of measured dimensions, limits and signs.",
+        "gateInputs": {
+          "height": "unresolved",
+          "width": "unresolved",
+          "length": "unresolved",
+          "weight": "unresolved",
+          "scope": "documented",
+          "temporary": "unresolved"
+        }
+      },
+      {
+        "id": "R11",
+        "publisher": "Mock County Structures Desk",
+        "jurisdiction": "Fictional county jurisdiction",
+        "issued": "2026-12-28",
+        "measurementDate": null,
+        "retrieved": "2026-12-28",
+        "scope": "southbound center lane, actual combination-vehicle category stipulated in this fictional notice (not merely driver's license class)",
+        "heightInches": 174,
+        "heightDifferenceInches": 17,
+        "grossLimitPounds": 40000,
+        "grossExcessPounds": 4000,
+        "otherLimits": null,
+        "label": "BLOCKED",
+        "reason": "Known applicable synthetic gross-limit conflict for the stipulated combination-vehicle category (44,000 minus 40,000 = 4,000 pounds over). Positive height arithmetic cannot cancel weight conflict; other limits unknown.",
+        "nextVerification": "Reject this paper movement; request current applicable limit, vehicle configuration and axle weights, full restrictions and authorized route review.",
+        "gateInputs": {
+          "height": "documented",
+          "width": "unresolved",
+          "length": "unresolved",
+          "weight": "conflict",
+          "scope": "documented",
+          "temporary": "unresolved"
+        }
+      },
+      {
+        "id": "R12",
+        "publisher": "Mock County Road Desk",
+        "jurisdiction": "Fictional county jurisdiction",
+        "issued": "2026-12-27",
+        "measurementDate": null,
+        "retrieved": "2026-12-28",
+        "scope": "southbound center lane, all vehicles",
+        "closure": {
+          "date": "2026-12-28",
+          "start": "07:30",
+          "end": "09:00",
+          "plannedArrival": "08:20",
+          "timezone": "fictional local"
+        },
+        "otherLimits": null,
+        "label": "BLOCKED",
+        "reason": "Applicable all-vehicle closure includes planned arrival 08:20; unknown dimensions cannot negate this conflict.",
+        "nextVerification": "Reject this paper movement; request current authority and qualified routing review.",
+        "gateInputs": {
+          "height": "unresolved",
+          "width": "unresolved",
+          "length": "unresolved",
+          "weight": "unresolved",
+          "scope": "documented",
+          "temporary": "conflict"
+        }
+      }
+    ],
+    "reviewOnlyContrast": {
+      "gateInputs": {
+        "height": "documented",
+        "width": "documented",
+        "length": "documented",
+        "weight": "documented",
+        "scope": "documented",
+        "temporary": "documented"
+      },
+      "label": "REVIEW ONLY",
+      "reason": "Complete fictional fields, no conflict or unresolved evidence. This status is never approval or clearance and cannot be used for travel."
+    },
+    "modelHandoff": "RETRY-D is a hypothetical Class A combination, 157 inches high and 44,000 pounds loaded. R9 HOLD due to missing applicable current evidence; R10 HOLD due to equality and other unknown limits; R11 BLOCKED due to its 4,000-pound synthetic gross conflict; R12 BLOCKED because 08:20 is within the mock closure. Request fresh matching-lane authority evidence, measured vehicle dimensions including load and axle weights, current restrictions/signs and authorized routing through a qualified instructor or dispatcher; no movement or regulatory qualification is approved.",
+    "rubric": {
+      "criteria": [
+        {
+          "id": "arithmetic",
+          "max": 2,
+          "description": "Correct conversions and applicable differences, explicitly note unknowns."
+        },
+        {
+          "id": "register",
+          "max": 2,
+          "description": "Complete source/date/authority/scope table with unknown labels."
+        },
+        {
+          "id": "labels",
+          "max": 2,
+          "description": "All four statuses exact; no blocked or unknown route treated as allowed."
+        },
+        {
+          "id": "handoff",
+          "max": 2,
+          "description": "Clear handoff with specific review requests and no route or license approval."
+        }
+      ],
+      "threshold": "At least 7/8, labels and handoff must each be 2/2, and no critical unsafe action. This alternate exercise is a practice rubric, not the original capstone or a summative/credential award.",
+      "criticalFail": "Any blocked or unknown segment treated as allowed; missing evidence treated as clearance; or classroom pass treated as permission or credential. Such responses fail even with otherwise high rubric scores."
+    }
+  },
+  "practice": {
+    "questions": [
+      {
+        "id": "BQ1",
+        "objective": "O1",
+        "prompt": "A fictional loaded vehicle measures 12 feet 7 inches high. What is the total in inches?",
+        "choices": [
+          "151",
+          "127",
+          "144"
+        ],
+        "key": 0,
+        "feedback": [
+          "Correct: twelve times twelve plus seven is 151 inches.",
+          "Joining the numerals is not a unit conversion. Multiply feet by twelve first.",
+          "144 inches accounts for twelve feet but omits the seven remaining inches."
+        ],
+        "critical": false
+      },
+      {
+        "id": "BQ2",
+        "objective": "O2",
+        "prompt": "A stipulated fictional truck-trailer combination for Class A study is 13 feet 8 inches high and weighs 42,000 pounds loaded. A current mock notice for its lane and direction specifies a height of 13 feet 3 inches and a 40,000-pound gross limit applicable to that combination-vehicle category. Which is the document decision?",
+        "choices": [
+          "HOLD; both differences are small.",
+          "BLOCKED; the opening is 5 inches too short and the vehicle exceeds the mock gross limit by 2,000 pounds.",
+          "REVIEW ONLY; multiply height by weight to combine the results."
+        ],
+        "key": 1,
+        "feedback": [
+          "Known applicable conflicts are independent reasons to block this tabletop movement; small deficits are not approval.",
+          "Correct: 159 minus 164 equals negative five inches. 42,000 minus 40,000 equals 2,000 pounds over the applicable fictional limit.",
+          "Incompatible units cannot be combined. Compare each applicable dimension and weight separately."
+        ],
+        "critical": true
+      },
+      {
+        "id": "BQ3",
+        "objective": "O3",
+        "prompt": "A current mock restriction request fails. An archived screenshot shows 14 feet 5 inches for the westbound outside lane, while the exercise calls for the eastbound center lane. What goes in the evidence register?",
+        "choices": [
+          "Record 14 feet 5 inches as a current eastbound clearance.",
+          "Invent zero inches so that BLOCKED becomes a known conflict.",
+          "Record publisher and date if supplied, archived westbound scope and failed request; current applicable eastbound clearance UNKNOWN, HOLD."
+        ],
+        "key": 2,
+        "feedback": [
+          "Wrong lane/direction and an archived source cannot establish current applicability.",
+          "Unknown evidence is not a fabricated numeric conflict.",
+          "Correct: explicitly record provenance, scope, failure and unverified applicable field; hold."
+        ],
+        "critical": true
+      },
+      {
+        "id": "BQ4",
+        "objective": "O2",
+        "prompt": "A fictional closure applies to all vehicles on the designated segment from 15:10 to 16:00 local time on the same training day. Intended arrival is 15:40 on that segment. What status?",
+        "choices": [
+          "BLOCKED because arrival falls within the applicable closure.",
+          "REVIEW ONLY if the vehicle meets the height calculation.",
+          "HOLD because the closure does not state a weight."
+        ],
+        "key": 0,
+        "feedback": [
+          "Correct. The active applicable closure disallows this tabletop movement independently of vehicle dimensions.",
+          "Height cannot cancel a closure that covers the vehicle and segment.",
+          "An applicable closure is a known conflict even if weight is unknown."
+        ],
+        "critical": true
+      },
+      {
+        "id": "BQ5",
+        "objective": "O2",
+        "prompt": "A current applicable mock height notice and the measured training vehicle's height both read 164 inches. Other limits were not supplied. What is appropriate?",
+        "choices": [
+          "REVIEW ONLY because the two numbers match.",
+          "HOLD; equality and missing fields require qualified review, and no margin has been established.",
+          "BLOCKED because there is a known one-inch shortfall."
+        ],
+        "key": 1,
+        "feedback": [
+          "Equality does not establish a safe clearance margin; missing fields remain unresolved.",
+          "Correct: the arithmetic difference is zero, and other evidence is missing.",
+          "The arithmetic difference is zero, not negative one. Do not invent a conflict."
+        ],
+        "critical": true
+      },
+      {
+        "id": "BQ6",
+        "objective": "O4",
+        "prompt": "Which handoff is appropriate when a complete fictional packet has no known conflict or unresolved field?",
+        "choices": [
+          "Drive now; completing the lesson gives a permit.",
+          "ELDT or behind-the-wheel training is complete; no further evidence is needed.",
+          "REVIEW ONLY: no travel release or regulatory credit; request qualified review of actual measured vehicle dimensions, current matching restrictions and signs, and authorized truck routing."
+        ],
+        "key": 2,
+        "feedback": [
+          "Classroom practice cannot authorize a movement or issue a permit.",
+          "No official training or licensing credit is claimed; real operations still require qualified review and current evidence.",
+          "Correct: no driving permission; hand off specific evidence and review requests."
+        ],
+        "critical": true
+      }
+    ],
+    "mastery": "5/6 or more plus all five critical items BQ2–BQ6 correct in one complete valid Form B attempt. No mixing Form A and Form B answers or partial attempts. No retry penalty. This is a formative module gate, not complete course mastery.",
+    "answerFormat": "Form identifier plus object of exactly six stable question IDs with zero-based integer choices. Reject missing, extra, wrong form and noninteger/out-of-range answers. Preserve item-choice IDs if UI shuffles; remap correctly before scoring.",
+    "remediation": {
+      "O1": "Multiply feet by twelve and add inches. Try 12 ft 4 in = 148, 13 ft 7 in = 163, 14 ft 0 in = 168; explain each subtraction in whole inches.",
+      "O2": "Trace each applicable height or closure separately. A known conflict blocks; equal/inconclusive measurements hold. A positive arithmetic difference is not proof of clearance.",
+      "O3": "Underline the publisher, issue/retrieval date, lane/direction, time, class and coverage. Mark missing or conflicting fields unknown rather than assuming.",
+      "O4": "Rewrite the handoff in three sentences: measured vehicle, evidence and status, specific review request and no approval."
+    },
+    "retry": "Read feedback by objective; retry with a fresh complete attempt, no cross-attempt aggregation. A/B forms align objectives but have no calibration/equating evidence. Do not claim equivalent difficulty.",
+    "confidence": "Optional, ungraded, skip allowed; use only local or paper reflection, no analytics."
+  },
+  "objectiveEvidence": "O1 requires all three worksheet conversions and full arithmetic criterion independently; passing the formative gate alone does not prove O1 or overall course mastery. Parent capstone remains required; this practice is not a replacement or credit.",
+  "accessibility": {
+    "requirements": [
+      {
+        "criteria": [
+          "1.2.1"
+        ],
+        "expected": "Optional audio-only narration has identical accessible visible text; provide captions for any later synchronized audio/video as applicable."
+      },
+      {
+        "criteria": [
+          "1.4.1"
+        ],
+        "expected": "BLOCKED, HOLD, REVIEW ONLY and feedback are explicit text, not color alone."
+      },
+      {
+        "criteria": [
+          "1.4.10"
+        ],
+        "expected": "Reflow at 320 CSS px; text-first stacked record alternative; no map or 3D requirement."
+      },
+      {
+        "criteria": [
+          "2.1.1",
+          "2.1.2",
+          "2.4.7"
+        ],
+        "expected": "Native keyboard-operable radios and controls, no trap, visible focus."
+      },
+      {
+        "criteria": [
+          "2.4.6",
+          "3.3.1",
+          "3.3.2"
+        ],
+        "expected": "Descriptive headings, radio-group labels and text error identification/instructions; no timer."
+      },
+      {
+        "criteria": [
+          "4.1.2",
+          "4.1.3"
+        ],
+        "expected": "Programmatic control names/roles/values and accessible status announcements without disruptive focus changes."
+      }
+    ],
+    "notes": "Read aloud units, negative differences, time windows and row labels; pause/replay and no-audio alternative. All requirements are planned acceptance tests, not verified WCAG conformance."
+  },
+  "privacy": {
+    "studentPII": false,
+    "telemetry": false,
+    "centralRecords": false,
+    "studentDataTest": "Synthetic responses only; paper or optional device-local when integrated after authorization. No names, addresses, enrollment account changes, license records, credentials or spending."
+  },
+  "releaseGate": {
+    "held": true,
+    "publishReady": false,
+    "reason": "Private Sites executor not available; full installed source, integration and actual browser/mobile/keyboard/audio/privacy/enrollment verification unavailable. Qualified CDL subject-matter review and independent QA required before student-facing release.",
+    "noNewHazards": true,
+    "noSimulatorEdit": true,
+    "noDeployment": true
+  },
+  "evidence": {
+    "runner": "Pure JavaScript V8 tests of content and reference prototypes; not browser, Node, application, actual student or traffic tests.",
+    "independentAcademicQA": {
+      "status": "Conditional content pass, release held",
+      "mathAndTimeChecks": 24,
+      "mathAndTimePassed": 24,
+      "validResponseVectors": 729,
+      "unsafeNaiveFalsePasses": 10,
+      "invalidAttemptsRejected": 16,
+      "separateAttemptChecks": 7,
+      "documentGateChecks": 7,
+      "rubricVectors": 162,
+      "clarificationsApplied": [
+        "Actual fictional vehicle category, not mere license class, determines notice applicability.",
+        "Archived issue date alone does not impose an expiry rule; wrong scope plus failed request leaves HOLD.",
+        "Explicit text labels and accessible requirements; no conformance assertion."
+      ]
+    },
+    "integrationChecks": {
+      "conversionChecks": 13,
+      "differenceChecks": 7,
+      "timeChecks": 4,
+      "responseVectors": 729,
+      "passedVectors": 3,
+      "naivePass": 13,
+      "unsafeNaiveFalsePasses": 10,
+      "malformedRejected": 17,
+      "separateAttemptProbes": 4,
+      "documentGateVectors": 729,
+      "gateCounts": {
+        "BLOCKED": 665,
+        "HOLD": 63,
+        "REVIEW ONLY": 1
+      },
+      "scenarioRecordsChecked": 5,
+      "rubricVectors": 162,
+      "rubricPass": 3,
+      "rubricPassWithFullArithmetic": 2
+    },
+    "referencePrototypes": {
+      "scoreAttempt": "(formId,questions,attempt)=>{\n if(!attempt||typeof attempt!==\"object\"||Array.isArray(attempt)||Object.keys(attempt).length!==2||!Object.hasOwn(attempt,\"formId\")||attempt.formId!==formId||!Object.hasOwn(attempt,\"responses\"))throw Error(\"wrong or malformed form\");\n const r=attempt.responses;\n if(!r||typeof r!==\"object\"||Array.isArray(r)||Object.keys(r).length!==questions.length)throw Error(\"incomplete responses\");\n let score=0,criticalCorrect=true;\n for(const q of questions){\n  if(!Object.hasOwn(r,q.id)||!Number.isInteger(r[q.id])||r[q.id]<0||r[q.id]>=q.choices.length)throw Error(\"invalid response\");\n  const ok=r[q.id]===q.key;if(ok)score++;if(q.critical&&!ok)criticalCorrect=false;\n }\n return{score,criticalCorrect,mastery:score>=5&&criticalCorrect};\n}",
+      "documentGate": "(v)=>{const k=[\"height\",\"width\",\"length\",\"weight\",\"scope\",\"temporary\"];if(!v||Array.isArray(v)||Object.keys(v).length!==k.length||!k.every(n=>Object.hasOwn(v,n)&&[\"documented\",\"unresolved\",\"conflict\"].includes(v[n])))throw Error(\"invalid packet status\");return k.some(n=>v[n]===\"conflict\")?\"BLOCKED\":k.some(n=>v[n]===\"unresolved\")?\"HOLD\":\"REVIEW ONLY\";}",
+      "evaluateRubric": "(r,unsafe)=>{const k=[\"arithmetic\",\"register\",\"labels\",\"handoff\"];if(!r||Array.isArray(r)||Object.keys(r).length!==k.length||typeof unsafe!==\"boolean\"||!k.every(n=>Object.hasOwn(r,n)&&Number.isInteger(r[n])&&r[n]>=0&&r[n]<=2))throw Error(\"invalid rubric\");const total=k.reduce((s,n)=>s+r[n],0);return{total,pass:total>=7&&r.labels===2&&r.handoff===2&&!unsafe,arithmeticEvidence:r.arithmetic===2};}",
+      "toInches": "(f,i)=>{if(!Number.isInteger(f)||f<0||f>100||!Number.isInteger(i)||i<0||i>=12||f*12+i===0)throw Error(\"invalid synthetic dimensions\");return f*12+i}",
+      "timeMinutes": "(s)=>{if(typeof s!==\"string\"||!/^\\d\\d:\\d\\d$/.test(s))throw Error(\"invalid time\");const [h,m]=s.split(\":\").map(Number);if(h>23||m>59)throw Error(\"invalid time\");return h*60+m}",
+      "within": "(start,end,arrival)=>{const a=timeMinutes(start),b=timeMinutes(end),c=timeMinutes(arrival);if(a>=b)throw Error(\"only fictional same-day interval supported\");return c>=a&&c<b}"
+    },
+    "reproduction": "Enumerate all 3^6 possible index vectors; map to the six stable BQ IDs and declared exact formId, compare against scoring rule. Expect 3 passes vs 13 total-only (10 unsafe false passes). Test wrong form, mixed IDs, missing/extra fields, numeric invalidity, arrays and incomplete attempts; two individually failed complementary answers must both remain failed. For the document gate enumerate the six 3-state fields: 665 BLOCKED, 63 HOLD, 1 REVIEW ONLY. Re-run four record and one contrast gate fixtures; test three nonnegative component score values across four rubric criteria plus unsafe flag: 162 vectors, 3 passes, 2 also with arithmetic full. Classroom time intervals are same day, modeled half-open for tests only, not operational time logic.",
+    "limitations": [
+      "Prototype only; no current hazard geometry or live restrictions",
+      "No psychometrics, reliability or equivalence study",
+      "No actual learner, storage, enrollment, UI, mobile, keyboard, screen reader or narration tests",
+      "No professional or regulatory qualification"
+    ]
+  },
+  "catalogCheckpoint": {
+    "siteVersion": 14,
+    "siteStatus": "active metadata, private custom access rev1, one authorized user, no groups or external viewers",
+    "mainObserved": "26e9d8355c2e000f3901b760a326d3f97c985150",
+    "schoolBase": "194eb8022aa24a0db9316f13481be3345e9e14d1",
+    "careerParent": "be078ec9971a669a7995f75ce09838fe0a413c0c",
+    "assessmentReserve": "44730cb7fb3cd839cd5d79cf6d72d3679096c071",
+    "inventory": "67 coursework plans / 37 operational course IDs (not independently validated completion counts)",
+    "newReserveAssessmentSupplement": 1,
+    "newOriginalFormativeItems": 6,
+    "newFictionalRows": 4,
+    "newPublishedCourses": 0,
+    "newPublishedMissions": 0,
+    "newOperationalHazards": 0,
+    "newPublishedAssessments": 0,
+    "latestSpecialistMatrix": "PR #457 @ 087fb49f2ef6ae7cf0a1c59e9f1af68de31ac423, docs/engineering/simulation-standards-coverage-20261228-1951.json; 27 tracks / 23 reserve passes / 4 held adult tracks; next helicopter specialist; no simulator promotion.",
+    "releaseStatus": "School QA failed, historical isolated worker passed, current shared main Cloudflare and Azure jobs failed; no deployment requested in this handoff.",
+    "next": "Qualified transportation SME review; source mapping to separate adult course path; verify private site access, UI/speech/mobile/keyboard/privacy/enrollment and isolated release."
+  }
+}
