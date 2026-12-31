@@ -1,20 +1,28 @@
 // Isolated, real Chromium QA. Fixtures are exact repository sources and campus build.
 // No production requests, real learner data, or registrar calls.
 import assert from 'node:assert/strict';
-import {mkdtempSync,mkdirSync,copyFileSync,readFileSync,rmSync,existsSync} from 'node:fs';
+import {mkdtempSync,mkdirSync,copyFileSync,readFileSync,writeFileSync,rmSync,existsSync} from 'node:fs';
 import {tmpdir} from 'node:os';
 import {join,basename} from 'node:path';
 import {chromium} from 'playwright';
 import {buildCampus} from '../build.mjs';
 import {publicPractice} from '../public-practice.mjs';
+import {patchSchoolLanding} from '../../../school-simulators/worker.mjs';
 const out=mkdtempSync(join(tmpdir(),'bu-campus-navigation-'));
 mkdirSync(join(out,'casino-floor'));
-for(const f of ['practice.html','institute.html','institute.js','institute.css','institute-catalog.js'])
+for(const f of ['practice.html','institute.html','institute.js','institute.css','institute-catalog.js','narrator.js','sexchun8.js','sexchun8.css','bb-music.js','sexchun8-lines.js'])
  copyFileSync(new URL('../../../axiom0-casino/floor/'+f,import.meta.url),join(out,'casino-floor',f));
+// Model the actual school-only landing overlay, preserving the real optional
+// narrator and directory-only radio scripts. Media playback is out of scope.
+const landing=join(out,'casino-floor/institute.html');
+writeFileSync(landing,patchSchoolLanding(readFileSync(landing,'utf8')));
+mkdirSync(join(out,'blueback-university'));
+copyFileSync(new URL('../../../school-simulators/medical/college.css',import.meta.url),join(out,'blueback-university/college.css'));
 buildCampus(out);
 const origin='https://bluebackgaming.com',campus=origin+'/university-directory.html',career='#resources/CORE-140/spreadsheet';
 const allowed=new Set(['university-directory.html','bu-campus.js','bu-campus.css','bu-study-pass.js','bu-study-view.js','bu-course-list.js',
- 'casino-floor/institute.html','casino-floor/institute.css','casino-floor/institute.js','casino-floor/institute-catalog.js']);
+ 'casino-floor/institute.html','casino-floor/institute.css','casino-floor/institute.js','casino-floor/institute-catalog.js',
+ 'casino-floor/narrator.js','casino-floor/sexchun8.js','casino-floor/sexchun8.css','casino-floor/bb-music.js','casino-floor/sexchun8-lines.js','blueback-university/college.css']);
 let browser;
 async function open(opts={}){
  const context=await browser.newContext(opts),page=await context.newPage(),errors=[],blocked=[],requests=[],unverifiedMedia=[];
@@ -26,6 +34,8 @@ async function open(opts={}){
   if(['casino-floor/university-share.jpg','casino-floor/university-commercial.mp4'].includes(name)){
    unverifiedMedia.push(name);return r.fulfill({status:204,body:''});
   }
+  // Explicitly synthetic narration index: no audio retrieval in navigation QA.
+  if(name==='casino-floor/said.json'){unverifiedMedia.push(name);return r.fulfill({status:200,contentType:'application/json',body:'{"said":""}'});}
   if(!allowed.has(name)||!existsSync(join(out,name))){blocked.push(req.method()+' '+u.href);return r.abort();}
   requests.push(name);return r.fulfill({status:200,contentType:name.endsWith('.js')?'text/javascript':name.endsWith('.css')?'text/css':'text/html',body:readFileSync(join(out,name))});
  });
@@ -84,6 +94,8 @@ try{
  const s=await open({viewport:{width:390,height:844},isMobile:true,hasTouch:true}),p=s.page;
  await p.goto(origin+'/casino-floor/institute.html#enroll/CORE-140');
  await p.locator('#study-class option[value=CORE-140]').waitFor({state:'attached'});
+ assert.equal(await p.locator('meta[name=sx8-directory-only]').count(),1);
+ assert.equal(await p.evaluate(()=>Boolean(globalThis.BBStation)),false);
  assert.equal(await p.locator('#study-class').inputValue(),'CORE-140');
  assert.equal(await p.locator('#apply-form').count(),0);assert.equal(await p.locator('#remember').isChecked(),false);
  await p.locator('#study-form button').click();assert.equal(await p.locator('#adult').evaluate(e=>e.validity.valueMissing),true);assert.match(p.url(),/enroll\/CORE-140/);

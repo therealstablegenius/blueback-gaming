@@ -17,7 +17,9 @@ try{
   // The rest of the game bundle is deliberately excluded.
   const result=await handle(new Request(r.url(),{method:r.method()}),env,async request=>{
    const path=new URL(request.url).pathname;
-   if(!/^\/casino-floor\/institute(?:-catalog)?\.(?:html|js|css)$/.test(path))return new Response('not part of the school asset bundle',{status:404});
+   if(path==='/casino-floor/said.json')return new Response('{"said":""}',{headers:{'content-type':'application/json'}});
+   if(['/casino-floor/university-share.jpg','/casino-floor/university-commercial.mp4'].includes(path))return new Response(null,{status:204});
+   if(!/^\/casino-floor\/institute(?:-catalog)?\.(?:html|js|css)$/.test(path)&&!['/casino-floor/narrator.js','/casino-floor/sexchun8.js','/casino-floor/sexchun8.css','/casino-floor/bb-music.js','/casino-floor/sexchun8-lines.js'].includes(path))return new Response('not part of the school asset bundle',{status:404});
    return new Response(await readFile(resolve('axiom0-casino/floor',path.split('/').pop())),{headers:{'content-type':mime[extname(path)]}});
   });
   await route.fulfill({status:result.status,headers:Object.fromEntries(result.headers),body:Buffer.from(await result.arrayBuffer())});
@@ -68,6 +70,8 @@ try{
  // Exercise its actual module graph in both local and published checks.
  await page.goto(origin+'/casino-floor/institute.html#catalog');
  await page.getByText('67 of 67 classes',{exact:true}).waitFor();
+ assert.equal(await page.locator('meta[name=sx8-directory-only]').count(),1);
+ assert.equal(await page.evaluate(()=>Boolean(globalThis.BBStation)),false);
  await page.locator('#tab-enroll').click();
  await page.locator('#study-class').waitFor();
  assert.equal(await page.locator('#tab-enroll').getAttribute('aria-selected'),'true');
