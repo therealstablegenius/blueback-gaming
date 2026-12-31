@@ -1,0 +1,65 @@
+{
+  "schemaVersion": 1,
+  "lessonId": "BBU-STEM-016",
+  "version": "0.1.0-reserve",
+  "checked": "2026-12-31",
+  "status": "reserve-content-check",
+  "checks": [
+    {
+      "name": "outcomes-prerequisites-level",
+      "result": "pass",
+      "evidence": "4 measurable outcomes, 3 prerequisites, grades 6–8 level present"
+    },
+    {
+      "name": "instruction-worked-examples-active-learning",
+      "result": "pass",
+      "evidence": "5 authored sections, 3 worked examples, 5-trial evidence table, remediation path"
+    },
+    {
+      "name": "assessment-alignment",
+      "result": "pass",
+      "evidence": "6 original items map to outcomes; answer/rationale/critical flag present"
+    },
+    {
+      "name": "narration-transcript",
+      "result": "pass",
+      "evidence": "narration.txt included; audio playback not tested or claimed"
+    },
+    {
+      "name": "accessibility-plan",
+      "result": "pass",
+      "evidence": "keyboard path, nonvisual table alternative, text status and focus requirements documented"
+    },
+    {
+      "name": "source-provenance",
+      "result": "pass",
+      "evidence": "OpenStax and NASA references with access date and use stated"
+    },
+    {
+      "name": "privacy",
+      "result": "pass",
+      "evidence": "device-local practice, no names/emails/telemetry, synthetic testing only"
+    },
+    {
+      "name": "browser-mobile-screen-reader",
+      "result": "unknown",
+      "evidence": "not executed in this run"
+    },
+    {
+      "name": "qualified-human-review",
+      "result": "pending",
+      "evidence": "educator review still required before publication"
+    },
+    {
+      "name": "site-mapping-and-school-release",
+      "result": "blocked",
+      "evidence": "authorized private Site source/mapping not available for this run; reserve only"
+    }
+  ],
+  "releaseDecision": "HOLD",
+  "limitations": [
+    "This artifact is a complete written lesson candidate, not a published course.",
+    "No audio file, browser execution, mobile test, screen-reader test, or student outcome is claimed.",
+    "The provisional course ID must be reconciled against the authorized Site before integration."
+  ]
+}
