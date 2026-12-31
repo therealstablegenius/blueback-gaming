@@ -1,6 +1,6 @@
 /**
  * ============================================================================
- * BLUEBACK GAMING — HYPER-AEROSPACE SIMULATION KERNEL (v6.13) · Howard Rice
+ * BLUEBACK GAMING — HYPER-AEROSPACE SIMULATION KERNEL (v6.14) · Howard Rice
  * ============================================================================
  * Architecture Standards:
  *  - NASA Power-of-Ten Flight Software Rules (zero dynamic allocation in step,
@@ -19,6 +19,9 @@
  *          externalForceBodyFrame default false preserves bit-compatible ENU lockstep.
  *  - v6.13: Zero-GC deterministic ground effect: optional groundEffect (default 0) scales CL by 1 + groundEffect * exp(-h / (0.3 * refSpan))
  *           when altitude above ground < refSpan. Applied in aero force block. Defaults preserve exact prior numerical behavior.
+ *  - v6.14: Zero-GC deterministic relative airspeed: subtract ENU wind + altitude-proportional shear + tick-locked multi-band gust
+ *           from inertial velocity before qBar/Cd/Cl/drag/lift. Defaults (zero wind/shear/gust) preserve exact prior lockstep.
+ *           Advances aero fidelity under wind/turbulence while keeping zero-GC, determinism, and model/controller separation.
  * ============================================================================
  */
 
@@ -282,19 +285,32 @@ export class HyperAerospaceCore {
     let fy = this.externalForce[1] - this.mass * g;
     let fz = this.externalForce[2];
     const vx = s[3], vy = s[4], vz = s[5];
-    const speed = Math.hypot(vx, vy, vz);
-    if (speed > 1.0) {
-      const qBar = 0.5 * env[2] * speed * speed;
-      const cd = this.atmo.computeDragCoefficient(this.cd0, speed / env[3]);
+
+    // Zero-GC deterministic relative air velocity (wind + shear + multi-band gust). Defaults=0 preserve prior lockstep.
+    const hNorm = Math.max(0.0, alt) / 1000.0;
+    const shearX = this.windShear[0] * hNorm;
+    const shearY = this.windShear[1] * hNorm;
+    const shearZ = this.windShear[2] * hNorm;
+    const phase = this.simTime * this.gustOmega;
+    const gustV = this.gustAmp * Math.sin(phase);
+    const gustL = this.gustAmpLat * Math.sin(phase * 1.7);
+    const relVx = vx - (this.wind[0] + shearX + gustL);
+    const relVy = vy - (this.wind[1] + shearY + gustV);
+    const relVz = vz - (this.wind[2] + shearZ);
+    const relSpeed = Math.hypot(relVx, relVy, relVz);
+
+    if (relSpeed > 1.0) {
+      const qBar = 0.5 * env[2] * relSpeed * relSpeed;
+      const cd = this.atmo.computeDragCoefficient(this.cd0, relSpeed / env[3]);
       const drag = qBar * this.refArea * cd;
-      const scale = drag / speed;
-      fx -= vx * scale;
-      fy -= vy * scale;
-      fz -= vz * scale;
+      const scale = drag / relSpeed;
+      fx -= relVx * scale;
+      fy -= relVy * scale;
+      fz -= relVz * scale;
       // Ground-effect lift (zero-GC, default off preserves prior lockstep)
       if (this.cla !== 0.0 || this.cl0 !== 0.0 || this.groundEffect !== 0.0) {
-        const horiz = Math.hypot(vx, vz);
-        const alpha = horiz > 0.1 ? Math.atan2(vy, horiz) : 0.0;
+        const horiz = Math.hypot(relVx, relVz);
+        const alpha = horiz > 0.1 ? Math.atan2(relVy, horiz) : 0.0;
         let cl = this.cl0 + this.cla * alpha;
         const h = Math.max(0.0, alt);
         if (h < this.refSpan && this.groundEffect > 0.0) {
