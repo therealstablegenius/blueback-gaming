@@ -148,10 +148,10 @@ for(const x of [-.14,.14])part(body,sphere,skin,x,.82,.005,.032,.055,.027);
 const limbs=[];
 for(const side of [-1,1]){
  const shoulder=pivot(body,side*.26,.5,0);part(shoulder,sphere,attire,side*.025,-.14,0,.09,.19,.09);
- const elbow=pivot(shoulder,0,-.28,0);part(elbow,sphere,attire,0,-.13,0,.065,.17,.065);part(elbow,sphere,skin,0,-.27,.025,.056,.075,.048);
+ const elbow=pivot(shoulder,0,-.28,0);part(elbow,sphere,attire,0,-.13,0,.065,.17,.065);const hand=part(elbow,sphere,skin,0,-.27,.025,.056,.075,.048);
  const hip=pivot(body,side*.132,0,0);part(hip,sphere,attire,0,-.23,0,.112,.255,.105);
  const knee=pivot(hip,0,-.42,0);part(knee,sphere,attire,0,-.18,0,.078,.21,.075);const ankle=pivot(knee,0,-.40,0);const foot=part(ankle,sphere,leather,0,0,.065,.082,.08,.155);
- limbs.push({side,shoulder,elbow,hip,knee,ankle,foot});
+ limbs.push({side,shoulder,elbow,hand,hip,knee,ankle,foot});
 }
 const shadowBytes=new Uint8Array(64*64*4);for(let y=0;y<64;y++)for(let x=0;x<64;x++){const i=(y*64+x)*4,r=Math.hypot((x+.5)/32-1,(y+.5)/32-1);shadowBytes[i+3]=Math.round(180*Math.max(0,1-r)**.80);}
 const shadowTex=new THREE.DataTexture(shadowBytes,64,64);shadowTex.needsUpdate=true;shadowTex.magFilter=shadowTex.minFilter=THREE.LinearFilter;
@@ -192,10 +192,22 @@ function pose(distance){
   l.shoulder.rotation.x=-wave*.42;l.elbow.rotation.x=-.12-lift*.25;
  }
 }
-const lantern = new THREE.PointLight(0xffe3a9, high?20:7, 15, 2); lantern.position.set(.42, 1.75, .52); player.add(lantern);
-const lamp=pivot(player,.42,1.13,.22),glass=new THREE.MeshBasicMaterial({color:0xffc669,toneMapped:false});
+const lantern = new THREE.PointLight(0xffe3a9, high?20:7, 15, 2);
+const lamp=pivot(player,0,0,0),glass=new THREE.MeshBasicMaterial({color:0xffc669,toneMapped:false});
 part(lamp,cyl,leather,0,-.12,0,.10,.05,.10);part(lamp,cyl,glass,0,0,0,.065,.18,.065);part(lamp,cyl,leather,0,.12,0,.10,.05,.10);
 for(const x of [-.079,.079])for(const z of [-.079,.079])part(lamp,boxGeo,leather,x,0,z,.017,.22,.017);
+// Original wire bail meets both top-cap edges; the hand grips its apex.
+// Keep the suspended housing upright as the existing articulated arm swings.
+const bailRadius=.095,bailY=.145,bailTube=.010,gripHeight=bailY+bailRadius;
+const bail=new THREE.Mesh(new THREE.TorusGeometry(bailRadius,bailTube,low?5:8,low?8:14,Math.PI),steelMat);
+bail.position.y=bailY;lamp.add(bail);
+lamp.add(lantern); // Light originates in the existing glowing glass, not above the character.
+const rightHand=limbs.find(l=>l.side===1).hand,gripPoint=new THREE.Vector3();
+function placeLantern(){
+ rightHand.getWorldPosition(gripPoint);
+ player.worldToLocal(gripPoint);
+ lamp.position.set(gripPoint.x,gripPoint.y-gripHeight,gripPoint.z);
+}
 scene.add(player);
 
 const st = { open: false, claimed: false, wolf: false, t: 0 };
@@ -234,6 +246,7 @@ function step(dt) {
   player.position.x = THREE.MathUtils.clamp(player.position.x, -7.8, 7.8);
   player.position.z = THREE.MathUtils.clamp(player.position.z, st.claimed ? -23 : -18.8, 10.8);
   pose(Math.hypot(player.position.x-oldX,player.position.z-oldZ));
+  placeLantern();
   if (st.claimed && player.position.z < -22.5 && !st.leaving) { st.leaving = true; badge.textContent = 'LEAVING THE DUNGEON…'; setTimeout(() => { location.href = '/underground'; }, 700); }
   const near = player.position.distanceTo(maiden.position) < 3.4 && !st.claimed;
   promptEl.hidden=!near; $('interact').disabled=!near;
