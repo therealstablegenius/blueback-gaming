@@ -2,6 +2,7 @@
 import { DatabaseSync } from 'node:sqlite';
 import { closeSync, lstatSync, openSync } from 'node:fs';
 import { resolve } from 'node:path';
+import { createHash } from 'node:crypto';
 import { EconomyPilot, MAX_COMMANDS, VERSION } from './pilot.mjs';
 
 const FORMAT = 'blueback-fictional-economy-journal-v1';
@@ -56,7 +57,7 @@ function readPilot(db, worldId) {
       throw new Error('Journal receipt or command replay mismatch');
     ids.add(row.cmd_id);
   }
-  return { pilot, ids };
+  return { pilot, ids, rows };
 }
 
 // Trusted, local fixture controller only. The database is the authority for this toy
@@ -110,6 +111,44 @@ export class LocalEconomyJournal {
   quote() { return this.#read(pilot => pilot.quote()); }
   snapshot() { return this.#read(pilot => pilot.snapshot()); }
   exportReplay() { return this.#read(pilot => pilot.exportReplay()); }
+  // The already committed journal is the outbox; no second mutable queue.
+  // Page through a validated prefix, but disclose only the fictional shop
+  // result. All other activity advances the cursor without leaking details.
+  receiptPage(cursor = null, limit = 64) {
+    if (!Number.isSafeInteger(limit) || limit < 1 || limit > 128)
+      throw new TypeError('Invalid receipt page limit');
+    return transaction(this.#db, 'BEGIN', () => {
+      const { rows } = readPilot(this.#db, this.#worldId);
+      const hash = value => createHash('sha256').update(value).digest('hex');
+      let digest = hash(JSON.stringify(['economy-receipt-feed-v1', this.#worldId]));
+      const at = cursor === null ? 0 : cursor?.seq;
+      if (!Number.isSafeInteger(at) || at < 0 || at > rows.length ||
+          (cursor !== null && (cursor.worldId !== this.#worldId ||
+            cursor.format !== 'economy-receipt-feed-v1' ||
+            typeof cursor.digest !== 'string' ||
+            !/^[a-f0-9]{64}$/.test(cursor.digest))))
+        throw new Error('Receipt cursor world, format or sequence mismatch');
+      for (let i = 0; i < at; i++) digest = hash(JSON.stringify([digest, rows[i].receipt_json]));
+      if (cursor !== null && cursor.digest !== digest)
+        throw new Error('Receipt cursor prefix mismatch');
+      const end = Math.min(rows.length, at + limit), sales = [];
+      for (let i = at; i < end; i++) {
+        const r = JSON.parse(rows[i].receipt_json);
+        digest = hash(JSON.stringify([digest, rows[i].receipt_json]));
+        if (r.command.kind === 'buy') sales.push(Object.freeze({
+          seq: i + 1, receiptId: r.id, status: r.status, reason: r.reason,
+          shopId: r.shopId, productId: r.productId, quantity: r.command.quantity,
+          charged: r.charged, tax: r.tax
+        }));
+      }
+      return Object.freeze({
+        worldId: this.#worldId, fictional: true, realCheckoutEnabled: false,
+        scanned: end - at, remaining: rows.length - end,
+        cursor: Object.freeze({format: 'economy-receipt-feed-v1', worldId: this.#worldId, seq: end, digest}),
+        sales: Object.freeze(sales)
+      });
+    });
+  }
   execute(command) {
     // Load after obtaining SQLite's write lock: no stale in-memory balance can win
     // a race. Persist refusals as well as commits, before exposing either receipt.
