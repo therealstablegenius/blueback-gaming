@@ -1,0 +1,74 @@
+[
+  {
+    "path": "/kc-3d",
+    "result": "200\ttext/html; charset=utf-8\t14567\thttps://bluebackgaming.com/casino-floor/kc-3d.html",
+    "exit": 0,
+    "error": ""
+  },
+  {
+    "path": "/truth-ave",
+    "result": "200\ttext/html; charset=utf-8\t32713\thttps://bluebackgaming.com/casino-floor/truth-ave.html",
+    "exit": 0,
+    "error": ""
+  },
+  {
+    "path": "/casino-floor/kc-bodycam.js",
+    "result": "200\ttext/javascript; charset=utf-8\t8871\thttps://bluebackgaming.com/casino-floor/kc-bodycam.js",
+    "exit": 0,
+    "error": ""
+  },
+  {
+    "path": "/casino-floor/kc-living-code.js",
+    "result": "200\ttext/javascript; charset=utf-8\t7873\thttps://bluebackgaming.com/casino-floor/kc-living-code.js",
+    "exit": 0,
+    "error": ""
+  },
+  {
+    "path": "/casino-floor/kc-truth-logistics.js",
+    "result": "200\ttext/javascript; charset=utf-8\t27882\thttps://bluebackgaming.com/casino-floor/kc-truth-logistics.js",
+    "exit": 0,
+    "error": ""
+  },
+  {
+    "path": "/casino-floor/kc-marinas-desk.js",
+    "result": "200\ttext/javascript; charset=utf-8\t4992\thttps://bluebackgaming.com/casino-floor/kc-marinas-desk.js",
+    "exit": 0,
+    "error": ""
+  },
+  {
+    "path": "/casino-floor/kc-member-identity.js",
+    "result": "200\ttext/javascript; charset=utf-8\t15568\thttps://bluebackgaming.com/casino-floor/kc-member-identity.js",
+    "exit": 0,
+    "error": ""
+  },
+  {
+    "path": "/casino-floor/kc-premium-members.js",
+    "result": "200\ttext/javascript; charset=utf-8\t8518\thttps://bluebackgaming.com/casino-floor/kc-premium-members.js",
+    "exit": 0,
+    "error": ""
+  },
+  {
+    "path": "/casino-floor/kc-exchange.js",
+    "result": "200\ttext/javascript; charset=utf-8\t22089\thttps://bluebackgaming.com/casino-floor/kc-exchange.js",
+    "exit": 0,
+    "error": ""
+  },
+  {
+    "path": "/casino-floor/kc-offense-copy.js",
+    "result": "200\ttext/javascript; charset=utf-8\t3445\thttps://bluebackgaming.com/casino-floor/kc-offense-copy.js",
+    "exit": 0,
+    "error": ""
+  },
+  {
+    "path": "/casino-floor/kc-gameplay-capture.js",
+    "result": "200\ttext/javascript; charset=utf-8\t5102\thttps://bluebackgaming.com/casino-floor/kc-gameplay-capture.js",
+    "exit": 0,
+    "error": ""
+  },
+  {
+    "path": "/casino-floor/flight-school-narration.js",
+    "result": "200\ttext/javascript; charset=utf-8\t8948\thttps://bluebackgaming.com/casino-floor/flight-school-narration.js",
+    "exit": 0,
+    "error": ""
+  }
+]

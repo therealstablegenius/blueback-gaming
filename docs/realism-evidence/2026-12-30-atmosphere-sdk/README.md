@@ -1,0 +1,28 @@
+# Civilian aerospace realism: seven-layer dry standard atmosphere (reserve)
+
+**Base:** `61238d251361098b10dc3b52aae296c15af5895b`, exact existing `axiom0-casino/floor/aerospace-core.js` blob `057ac2138c8c656cc50e2c975dd70e3007c6ac0c`. No game, existing source, geometry, map, route, terrain, public data, asset manifest, build or deployment file changed. Only additive `reserve/aerospace-atmosphere-lab/**` and this evidence folder. Module is unimported by games. This is a code-only SDK qualification, not a new space level or integration. Existing SGP4, solar/lunar, frame transform and orbital-bay reserves remain untouched.
+
+## Measured state comparison (SI, geometric altitude)
+
+| Altitude | Legacy T (K) | SDK T (K) | Legacy p (Pa) | SDK p (Pa) | PDAS tabulated p (Pa) |
+|---:|---:|---:|---:|---:|---:|
+| 0 km | 288.15 | 288.15 | 101325 | 101325 | 101325 (standard) |
+| 32 km | 228.65 | 228.4897 | 868.0178 | 889.0644 | 889.0 |
+| 40 km | 236.65 | 250.3496 | 268.0962 | 287.1440 | 287.1 |
+| 48 km | 243.65 | 270.65 | 99.0347 | 102.2956 | 102.3 |
+| 60 km | 243.65 | 247.0209 | 99.0347 | 21.9587 | 21.96 |
+| 80 km | 243.65 | 198.6386 | 99.0347 | 1.05247 | 1.052 |
+
+Baseline clamps all 47–80 km to one state; at 80 km pressure is about 94.1 times the rounded published comparison, while candidate is within about 0.045% of that rounded pressure. Candidate density 0.0000184580 kg/m³ vs legacy 0.0014159865 kg/m³ at 80 km. These are **model outputs, not real measurements/weather**. Reference table is rounded and differs slightly in effective radius; do not infer exact actual accuracy. The code computes geopotential height with 6,356,766 m reference radius, uses the seven layer lapse rates, and iteratively derives base pressure to ensure continuity. Range 0–80 km geometric (all seven layers sampled, no extrapolation above bound); no variable-composition, humidity, weather or real vehicle/launch guidance.
+
+## Tests actually run
+
+- Native Node v24.24.0: **20/20** scoped test cases using exact current baseline source, seven NASA geopotential boundary samples, nine published PDAS geometric samples (0.3% tolerance), six internal continuity boundaries, monotonic pressure/density, explicit range/output-buffer checks, and 8,001 evenly spaced 10 m samples. Largest deviation vs PDAS source adaptation across sweep: pressure 0.03245%, density 0.03048%, temperature 0.00199%; independent table also tested. The comparator uses near-identical underlying 1976 physics, not independent measured atmospheric truth.
+- Chromium 158.0.8127.0: **4/4** actual local loopback SDK lab cases, legacy and standard each with real keyboard (End key) or emulated touch tapping the altitude slider, fixed 80 km identical plot axes for JPEG evidence. Zero page errors/failed requests/external network. Responsive layout checked. No map, actual game or WebGL pipeline is loaded. Not a full-game playability or physical handset test.
+- Actual local CPU benchmark: five measured 1,000,000-sample runs per model after one warmup, same input sequence, reused Float64Array, median legacy 88.71 ms and new 236.55 ms (see native-metrics.json). New model is about 2.67× slower in this tight loop; absolute median ~0.237 microseconds/sample on that host, not a runtime FPS/device promise. No GPU, dense scene, memory profile or quality-tier changes. Latency is measured for the SDK only.
+- Explicitly ran five original main kernel groups from `test-aerospace.mjs`: **4 pass, 1 pre-existing fail** (autopilot/ground-stop group; `closer: 1946.2`). Because the active kernel is byte-identical and the SDK is not imported, this is an unchanged release blocker, not fixed or waived. Other existing tests were not run. No full build, production playable-map boot, graphics/audio, CI, hardware FPS or any full game claimed. Existing KC recovery PRs own that work.
+- Source code acquisition: one public-domain PDAS Fortran routine captured in normalized text and a zero-dependency JS adapter tested as a reference; Fortran not compiled and no raw archive byte verification. See vendor provenance and SPDX inventory. No model/texture/map/terrain assets acquired. No protected material, trademarks or proprietary vehicle data.
+
+## Hold and deployment evidence
+
+All 26 current `.github/workflows` inspected. The `realism/aerospace-atmosphere-sdk-20261230-2147` reserve branch is not eligible for production push triggers (main, Azure main/azure-**, exact school, voice, release branches). No workflow content changed. Stable main remains `61238d251361098b10dc3b52aae296c15af5895b`. Worker deploy [52887003032](https://github.com/therealstablegenius/blueback-gaming/actions/runs/52887003032) failed; latest observed Azure deployment [52882281207](https://github.com/therealstablegenius/blueback-gaming/actions/runs/52882281207) failed on earlier main; monitor [52886937535](https://github.com/therealstablegenius/blueback-gaming/actions/runs/52886937535) succeeded but is not independent proof of playable map health. Map worker workflow `disabled_manually`. Direct search-tool fetch was unavailable, but separate read-only HTTPS GET probes at approximately 21:54 Central succeeded: KC 3D and Truth Ave returned HTTP 200 HTML after redirect, and all ten previously reported missing KC modules returned HTTP 200 JavaScript with body lengths matching the pinned main listing. See read-only-http-probes.json. This verifies HTTP availability of those 12 endpoints, not bytes, execution, full dependency closure, movement or WebGL recovery. No new map expansion, production write, rollback, deploy or release. Any game integration and certified release checks remain separate and gated.
