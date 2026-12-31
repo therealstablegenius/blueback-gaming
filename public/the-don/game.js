@@ -90,6 +90,11 @@ function toggleGameplayCamera(){if(!['playing','paused'].includes(screen)||inspe
 function togglePause(){if(screen==='playing'){playingBeforePause=true;captions.suspend(performance.now(),{keepActive:narration.holdsGameplayCaption(captions.active?.text)});screen='paused';narration.pause();keys.clear();input.fire=false;$('pause').textContent='Resume';$('inspect-character').hidden=false;caption('Paused. Select Resume to continue.',120)}else if(screen==='paused'){closeInspection();$('inspect-character').hidden=true;screen='playing';narration.resume();$('pause').textContent='Pause';last=performance.now();restorePlayingCaption()}}
 function doInteraction(){
  if(screen!=='playing'||interact(state))return;
+ // An ordinary repeat check-in must not cut off the current recorded reply.
+ // Core objectives above and urgent/downed/distant context retain priority;
+ // no extra cooldown is consumed, and silent/blocked/ended media never locks input.
+ if(state.ally.hp>=35&&Math.hypot(state.player.x-state.ally.x,state.player.z-state.ally.z)<=5
+   &&captions.active?.context==='checkin'&&narration.isSpeakingCaption(captions.active.text))return;
  const line=nextCharacterLine(character,state,{manual:true});
  if(line){
   caption(line,5,character.lastContext);

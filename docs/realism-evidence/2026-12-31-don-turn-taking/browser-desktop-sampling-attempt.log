@@ -1,0 +1,41 @@
+127.0.0.1 - - [31/Dec/2026 07:57:37] "GET /the-don/index.html HTTP/1.1" 200 -
+127.0.0.1 - - [31/Dec/2026 07:57:37] "GET /the-don/the-don.css HTTP/1.1" 200 -
+127.0.0.1 - - [31/Dec/2026 07:57:37] "GET /the-don/campaign.js HTTP/1.1" 200 -
+127.0.0.1 - - [31/Dec/2026 07:57:37] "GET /the-don/game-core.js HTTP/1.1" 200 -
+127.0.0.1 - - [31/Dec/2026 07:57:37] "GET /the-don/render.js HTTP/1.1" 200 -
+127.0.0.1 - - [31/Dec/2026 07:57:37] "GET /the-don/atlas.js HTTP/1.1" 200 -
+127.0.0.1 - - [31/Dec/2026 07:57:37] "GET /the-don/narration-player.js HTTP/1.1" 200 -
+127.0.0.1 - - [31/Dec/2026 07:57:37] "GET /the-don/caption-timeline.js HTTP/1.1" 200 -
+127.0.0.1 - - [31/Dec/2026 07:57:37] "GET /the-don/companion-presentation.js HTTP/1.1" 200 -
+127.0.0.1 - - [31/Dec/2026 07:57:37] "GET /the-don/character-runtime.js HTTP/1.1" 200 -
+127.0.0.1 - - [31/Dec/2026 07:57:37] "GET /the-don/character-rig.js HTTP/1.1" 200 -
+127.0.0.1 - - [31/Dec/2026 07:57:37] "GET /casino-floor/three.module.js HTTP/1.1" 200 -
+127.0.0.1 - - [31/Dec/2026 07:57:37] "GET /the-don/environment-palm.js HTTP/1.1" 200 -
+127.0.0.1 - - [31/Dec/2026 07:57:37] "GET /the-don/environment-crate.js HTTP/1.1" 200 -
+127.0.0.1 - - [31/Dec/2026 07:57:37] "GET /the-don/speech-envelope.js HTTP/1.1" 200 -
+127.0.0.1 - - [31/Dec/2026 07:57:37] "GET /the-don/character-humor.js HTTP/1.1" 200 -
+127.0.0.1 - - [31/Dec/2026 07:57:37] "GET /the-don/character-spirit.js HTTP/1.1" 200 -
+127.0.0.1 - - [31/Dec/2026 07:57:41] "GET /the-don/narration/manifest.json HTTP/1.1" 200 -
+127.0.0.1 - - [31/Dec/2026 07:57:41] "GET /casino-floor/game-input.js HTTP/1.1" 200 -
+127.0.0.1 - - [31/Dec/2026 07:57:52] "GET /the-don/narration/opening.mp3 HTTP/1.1" 200 -
+127.0.0.1 - - [31/Dec/2026 07:57:55] "GET /the-don/narration/line-0020.mp3 HTTP/1.1" 200 -
+127.0.0.1 - - [31/Dec/2026 07:57:56] "GET /the-don/narration/line-0021.mp3 HTTP/1.1" 200 -
+Traceback (most recent call last):
+  File "/workspace/scratch/0d8a0b471e6b/the-don-tests/checkin_turn_taking_browser.py", line 100, in <module>
+    pg.wait_for_function("window.TheDon.snapshot().rig.ally.expression.mouthAperture>.007",timeout=15000)
+  File "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/lib/python3.12/site-packages/playwright/sync_api/_generated.py", line 12761, in wait_for_function
+    self._sync(
+  File "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/lib/python3.12/site-packages/playwright/_impl/_sync_base.py", line 115, in _sync
+    return task.result()
+           ^^^^^^^^^^^^^
+  File "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/lib/python3.12/site-packages/playwright/_impl/_page.py", line 1151, in wait_for_function
+    return await self._main_frame.wait_for_function(**locals_to_params(locals()))
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/lib/python3.12/site-packages/playwright/_impl/_frame.py", line 940, in wait_for_function
+    await self._channel.send("waitForFunction", self._timeout, params)
+  File "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/lib/python3.12/site-packages/playwright/_impl/_connection.py", line 76, in send
+    return await self._connection.wrap_api_call(
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/lib/python3.12/site-packages/playwright/_impl/_connection.py", line 632, in wrap_api_call
+    raise rewrite_error(error, f"{parsed_st['apiName']}: {error}") from None
+playwright._impl._errors.TimeoutError: Page.wait_for_function: Timeout 15000ms exceeded.

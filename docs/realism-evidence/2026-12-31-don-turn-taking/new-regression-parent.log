@@ -1,0 +1,52 @@
+✖ both original recorded check-ins finish before another conversational request can replace them (12.035359ms)
+✔ the real objective interaction still wins even during a recorded conversational turn (2.592467ms)
+✔ text-only, muted, or stalled speech never locks the ordinary interaction (20.746447ms)
+✔ downed, wounded and out-of-range companions retain existing contextual interaction behavior (4.024345ms)
+ℹ tests 4
+ℹ suites 0
+ℹ pass 3
+ℹ fail 1
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 423.749853
+
+✖ failing tests:
+
+test at the-don-tests/checkin-turn-taking.test.mjs:37:1
+✖ both original recorded check-ins finish before another conversational request can replace them (12.035359ms)
+  AssertionError [ERR_ASSERTION]: no new fictional line, gesture, trust or cooldown until current media ends
+  + actual - expected
+  
+    {
+      context: 'checkin',
+      counters: {
+  +     checkin: 2
+  -     checkin: 1
+      },
+  +   gestures: 2,
+  +   nextAuto: 12.5,
+  +   nextTalk: 8.5,
+  +   text: 'THE DON: We are still here. Let us keep checking in. [fictional dialogue]',
+  +   trust: 52,
+  +   until: 12310
+  -   gestures: 1,
+  -   nextAuto: 9,
+  -   nextTalk: 4,
+  -   text: 'THE DON: I am listening. What matters now is getting everyone home. [fictional dialogue]',
+  -   trust: 51,
+  -   until: 7830
+    }
+  
+      at TestContext.<anonymous> (file:///workspace/scratch/0d8a0b471e6b/the-don-tests/checkin-turn-taking.test.mjs:44:10)
+      at Test.runInAsyncScope (node:internal/test_runner/test:882:14)
+      at Test.run (node:internal/test_runner/test:1432:25)
+      at Test.start (node:internal/test_runner/test:1292:17)
+      at startSubtestAfterBootstrap (node:internal/test_runner/harness:358:17) {
+    generatedMessage: false,
+    code: 'ERR_ASSERTION',
+    actual: { text: 'THE DON: We are still here. Let us keep checking in. [fictional dialogue]', until: 12310, context: 'checkin', gestures: 2, trust: 52, nextTalk: 8.5, nextAuto: 12.5, counters: { checkin: 2 } },
+    expected: { text: 'THE DON: I am listening. What matters now is getting everyone home. [fictional dialogue]', until: 7830, context: 'checkin', gestures: 1, trust: 51, nextTalk: 4, nextAuto: 9, counters: { checkin: 1 } },
+    operator: 'deepStrictEqual',
+    diff: 'simple'
+  }
