@@ -1,0 +1,67 @@
+name: THE DON metric crew and HUD gate
+on:
+  push:
+    branches: [the-don-hud-scale-v1]
+concurrency:
+  group: the-don-hud-scale-${{ github.ref }}
+  cancel-in-progress: true
+permissions:
+  contents: read
+jobs:
+  full-release:
+    runs-on: ubuntu-latest
+    timeout-minutes: 40
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '24'
+      - run: npm install
+      - run: npm test
+      - run: npm --prefix axiom0-casino test && node axiom0-casino/src/demo.js
+      - run: npm run build:casino
+      - run: npm run test:release
+      - run: npm run test:saas
+  browser:
+    strategy:
+      fail-fast: false
+      matrix:
+        suite: [hud_scale_browser, mobility_controller_browser, mobility_browser, mobility_lod_browser, cave_scenery_browser]
+    runs-on: ubuntu-latest
+    timeout-minutes: 45
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '24'
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: npm install
+      - run: npm run build:casino
+      - if: matrix.suite == 'hud_scale_browser'
+        run: |
+          mkdir -p public/casino-floor
+          cp dist-casino/casino-floor/{three.module.js,game-input.js} public/casino-floor/
+          node --test the-don-tests/*.test.mjs
+      - run: |
+          python -m pip install playwright
+          python -m playwright install --with-deps chromium
+      - if: matrix.suite == 'hud_scale_browser'
+        run: python the-don-tests/hud_scale_browser.py --prepare dist-casino
+      - name: Browser against actual built site
+        env:
+          BROWSER_TEST: ${{ matrix.suite }}
+        run: |
+          export PORT=8784
+          export CASINO_ASSETS_DIR="$PWD/dist-casino"
+          export DATA_DIR="$(mktemp -d)"
+          export THE_DON_BASE_URL=http://127.0.0.1:8784/the-don/index.html
+          node local.mjs & server=$!
+          trap 'kill "$server" || true' EXIT
+          for i in $(seq 1 40); do
+            if curl -fsS "$THE_DON_BASE_URL" >/dev/null; then break; fi
+            sleep 1
+          done
+          curl -fsS "$THE_DON_BASE_URL" >/dev/null
+          python "the-don-tests/$BROWSER_TEST.py"

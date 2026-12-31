@@ -32,13 +32,13 @@ export function createMobility(id,role='ally',episode=1){
  const y=cave?2:sub?-30:surface?3:65;
  const caveId=clamp(Math.floor(safe(episode)||1),1,9);
  const gates=Array.from({length:5},(_,i)=>({x:[0,18,-15,12,0][i],y:y+(cave||surface?0:[0,5,-5,6,0][i]),z:-(i+1)*100,r:cave?15:surface?17:22}));
- return {craft,role:role==='don'?'don':'ally',episode:caveId,cave:cave?CAVES[caveId-1]:null,player:{x:0,y,z:0},wing:{x:-12,y:y+(!cave&&!sub&&!surface?2:0),z:-25},speed:craft.speed*.75,throttle:.55,bank:0,pitch:0,time:0,status:'ready',view:'station',gates,gate:0,cleared:0,missed:0,energy:100,auxCooldown:0,auxTime:0,auxUses:0,auxMode:'primary',lights:true};
+ return {craft,role:role==='don'?'don':'ally',episode:caveId,cave:cave?CAVES[caveId-1]:null,player:{x:0,y,z:0},wing:{x:-12,y:y+(!cave&&!sub&&!surface?2:0),z:-25},speed:craft.speed*.75,throttle:.55,bank:0,pitch:0,time:0,status:'ready',view:'station',gates,gate:0,cleared:0,missed:0,energy:100,auxCooldown:0,auxTime:0,auxUses:0,auxMode:'primary',rescueUsed:false,lights:true};
 }
 export function begin(s){if(s.status==='ready')s.status='playing';return s;}
 export function toggleMobilityPause(s){if(s.status==='playing')s.status='paused';else if(s.status==='paused')s.status='playing';return s;}
 export function useAux(s,mode='primary'){
  if(s.status!=='playing'||s.auxCooldown>0||s.energy<10)return false;
- s.energy-=10;s.auxCooldown=2;s.auxTime=.8;s.auxUses++;s.auxMode=s.craft.kind==='sub'&&mode==='rescue'?'rescue':'primary';return true;
+ s.energy-=10;s.auxCooldown=2;s.auxTime=.8;s.auxUses++;s.auxMode=s.craft.kind==='sub'&&mode==='rescue'?'rescue':'primary';if(s.auxMode==='rescue'||s.craft.kind==='surface')s.rescueUsed=true;return true;
 }
 export const auxiliaryName=s=>s.craft.kind==='sub'?'Survey pulse':s.craft.kind==='land'?'Fictional rapid pulse':s.craft.kind==='surface'?'Rescue beacon':'Signal beacon';
 export function stepMobility(s,dt,input={}){
@@ -66,4 +66,4 @@ export function stepMobility(s,dt,input={}){
  return s;
 }
 export const partnerName=s=>s.role==='ally'?'THE DON':'COALITION PARTNER';
-export function mobilitySnapshot(s){return {id:s.craft.id,kind:s.craft.kind,station:s.craft.station,role:s.role,partner:partnerName(s),episode:s.episode,cave:s.cave?.name??null,status:s.status,view:s.view,player:{...s.player},wing:{...s.wing},speed:s.speed,throttle:s.throttle,gate:s.gate,cleared:s.cleared,energy:s.energy,auxUses:s.auxUses,auxMode:s.auxMode,lights:s.lights}}
+export function mobilitySnapshot(s){return {id:s.craft.id,kind:s.craft.kind,station:s.craft.station,role:s.role,partner:partnerName(s),episode:s.episode,cave:s.cave?.name??null,status:s.status,view:s.view,player:{...s.player},wing:{...s.wing},speed:s.speed,throttle:s.throttle,gate:s.gate,cleared:s.cleared,missed:s.missed,time:s.time,rescueUsed:s.rescueUsed,energy:s.energy,auxUses:s.auxUses,auxMode:s.auxMode,lights:s.lights}}

@@ -1,5 +1,9 @@
 // Original low-poly fleet and fictional scenery; no maps or real aircraft systems.
 import * as T from '../casino-floor/three.module.js';
+import {buildCharacterRig} from './character-rig.js';
+import {normalizeHumanScale,mountPlayerInCockpit,scaleVehicleVisuals,measureObject} from './PlayerScaleManager.js';
+import {createSuitCharacter,setSeatedPose,updateSteeringPose,batchStaticCharacter,batchSeatedLowerBody} from './DonCharacterFactory.js';
+import {HumanScaleCameraRig,CAMERA_PRESETS} from './HumanScaleCameraRig.js';
 const mat=(color,roughness=.7,metalness=.2,emissive=0)=>new T.MeshStandardMaterial({color,roughness,metalness,emissive,emissiveIntensity:emissive?0.7:0});
 const part=(g,geo,m,x=0,y=0,z=0,rx=0,ry=0,rz=0)=>{const a=new T.Mesh(geo,m);a.position.set(x,y,z);a.rotation.set(rx,ry,rz);g.add(a);return a};
 const box=(g,m,x,y,z,w,h,d,rx=0,ry=0,rz=0)=>part(g,new T.BoxGeometry(w,h,d),m,x,y,z,rx,ry,rz);
@@ -16,14 +20,14 @@ export function aircraft(c,detail='standard'){
  const cylinder=(g,m,x,y,z,r1,r2,l,rx=0,rz=0)=>part(g,new T.CylinderGeometry(r1,r2,l,detailed?20:reduced?6:10),m,x,y,z,rx,0,rz);
  const duct=(g,m,x,y,z,r,t=.1,rx=0)=>part(g,new T.TorusGeometry(r,t,detailed?8:reduced?4:6,detailed?32:reduced?10:24),m,x,y,z,rx);
  const variant=detail!=='standard';
- const g=new T.Group(),shell=mat(c.paint,.45,.44),dark=mat(0x202f35,.78,.15),glass=mat(0x6ab2c9,.22,.35),light=mat(0x85e4d4,.4,.2,0x52cbb2);g.userData.spin=[];
+ const g=new T.Group(),shell=mat(c.paint,.45,.44),dark=mat(0x202f35,.78,.15),glass=mat(0x6ab2c9,.22,.35),light=mat(0x85e4d4,.4,.2,0x52cbb2);g.userData.spin=[];if(variant){glass.transparent=true;glass.opacity=.35;glass.depthWrite=false;}
  const spinner=(x,y,z,r)=>{const q=new T.Group();q.position.set(x,y,z);g.add(q);box(q,dark,0,0,0,r*2,.07,.14);box(q,light,0,0,0,.12,.07,r*2);g.userData.spin.push(q)};
  const wings=(w,d,y=0)=>{wing(g,shell,0,y,.4,w,d,1);wing(g,shell,0,y,.4,w,d,-1)};
  switch(c.style){
  case 'jet':case 'delta':case 'cargo':
   const cargo=c.style==='cargo',uncrewed=variant&&c.id==='kite',wide=variant&&c.id==='aster';
   ellipsoid(g,shell,0,0,0,cargo?1.1:wide?.85:uncrewed?.44:.65,uncrewed?.38:.6,cargo?3.7:uncrewed?1.95:3.1);
-  ellipsoid(g,glass,0,uncrewed?.28:.48,uncrewed?-.6:-1.1,uncrewed?.24:.45,uncrewed?.15:.38,uncrewed?.36:.8);
+  ellipsoid(g,glass,0,uncrewed?.28:.48,uncrewed?-.6:-1.1,uncrewed?.24:.45,uncrewed?.15:.38,uncrewed?.36:.8).name='cockpit-canopy';
   wings(cargo?4.8:uncrewed?2.3:wide?3.6:c.style==='delta'?3.5:3.1,uncrewed?1.8:2.8,.05);
   for(const x of [-.8,.8]){
    ellipsoid(g,dark,x,-.1,uncrewed?.6:1.0,uncrewed?.18:.35,uncrewed?.18:.35,uncrewed?.55:1.15);
@@ -72,8 +76,8 @@ export function aircraft(c,detail='standard'){
   if(detailed){for(const x of [-.69,.69])box(g,light,x,.37,-1.24,.24,.14,.08);box(g,dark,0,.55,.97,.78,.08,.49)}
   break;
  case 'sub':
-  ellipsoid(g,shell,0,0,0,1.1,1,3.5);box(g,shell,0,1.05,.1,.75,.9,1.0);box(g,dark,0,1.7,.1,.14,.65,.14);
-  for(const x of [-1.2,1.2]){box(g,shell,x,0,1.85,.85,.14,1.2);ellipsoid(g,light,x*.6,-.1,-2.05,.17,.17,.12)}
+  if(variant){ellipsoid(g,shell,0,0,.45,1.1,1.1,2.85);(()=>{const dome=part(g,new T.SphereGeometry(1,reduced?8:16,reduced?5:10),glass,0,0,-2.25);dome.scale.set(1.02,.95,1.05);dome.name='cockpit-dome'})()}else ellipsoid(g,shell,0,0,0,1.1,1,3.5);box(g,shell,0,1.05,.1,.75,.9,1.0);box(g,dark,0,1.7,.1,.14,.65,.14);
+  for(const x of [-1.2,1.2]){box(g,shell,x,0,1.85,.85,.14,1.2);reduced?box(g,light,x*.6,-.1,-2.05,.22,.22,.18):ellipsoid(g,light,x*.6,-.1,-2.05,.17,.17,.12)}
   duct(g,dark,0,0,2.95,.62,.12);
   if(detailed){for(const x of [-.94,.94]){box(g,light,x,.31,-.25,.09,.13,2.15);box(g,dark,x,.36,1.25,.1,.35,.85)}box(g,glass,0,1.33,-.43,.50,.24,.07)}
   break;
@@ -87,7 +91,8 @@ export const vehicleModelBudget=root=>{
 export function createVehicleLOD(c){
  const root=new T.Group(),high=aircraft(c,'detailed'),low=aircraft(c,'reduced');
  root.add(high,low);low.visible=false;
- root.userData={high,low,level:'detailed',budgets:{detailed:vehicleModelBudget(high),reduced:vehicleModelBudget(low)}};
+ const sizing=scaleVehicleVisuals(high,low,c);
+ root.userData={high,low,sizing,level:'detailed',budgets:{detailed:vehicleModelBudget(high),reduced:vehicleModelBudget(low)}};
  return root;
 }
 export function setVehicleLOD(root,mode,distance){
@@ -148,16 +153,49 @@ export function createCaveScenery(color){
  return root;
 }
 
+// Full-size, articulated pilot in both quality tiers. Keep the existing sculpted
+// rig in detail mode and the standalone procedural factory in Reduced mode.
+export function attachPilot(root,c,don,reduced=false){
+ if(c.id==='kite')return null; // uncrewed remote station
+ const k=root.userData.sizing.factor,seat=new T.Group(),style=c.style;
+ let y=.1,z=-1.1;
+ if(c.kind==='land'){y=.65;z=.4}
+ else if(c.kind==='sub'){y=-.5;z=-2.35}
+ else if(c.kind==='surface'){y=.42;z=-.65}
+ else if(style==='rotor'||style==='tandem'){y=.06;z=-1.25}
+ else if(c.kind==='personal'){y=.25;z=.05}
+ seat.position.set(0,y*k.y,z*k.z);root.add(seat);
+ const standing=style==='board'||style==='wing'||style==='canopy';
+ const pilot=reduced?createSuitCharacter({don,detail:'reduced'}):buildCharacterRig(don);
+ // Detach the old handheld prop before measuring bounds or posing pilot hands.
+ if(!reduced){const wrist=pilot.userData.arms?.[1]?.wrist;const prop=wrist?.children.find(o=>o.isGroup);if(prop)wrist.remove(prop)}
+ if(standing){normalizeHumanScale(pilot);seat.add(pilot);pilot.rotation.y=Math.PI}
+ else{mountPlayerInCockpit(pilot,seat,{pose:r=>setSeatedPose(r,true),forwardOffset:.05});if(reduced)batchSeatedLowerBody(pilot)}
+ root.userData.pilot={model:pilot,seat,standing,height:pilot.userData.normalizedStandingHeight??1.82};
+ return root.userData.pilot;
+}
+function launchReferences(world,c,reduced){
+ if(c.kind!=='land')return;const root=new T.Group();world.add(root);
+ const metal=mat(0x495c5e),yellow=mat(0xd6a74c),floor=-.3;
+ // Human scale reference props outside the central launch path; no collision or course changes.
+ for(const side of [-1,1]){
+  const figure=createSuitCharacter({don:false,detail:'reduced'});figure.position.set(side*6,floor,-4.2);figure.rotation.y=side*Math.PI/2;root.add(figure);
+  box(root,metal,side*7.6,floor+1.1,-8,.14,2.2,.14);box(root,metal,side*5.7,floor+1.1,-8,.14,2.2,.14);box(root,metal,side*6.65,floor+2.13,-8,2.04,.14,.20);
+  box(root,yellow,side*9,floor+.5,-4,3,1,.12);
+ }
+ // 24 metre wide launch frame provides a visual tunnel reference without narrowing physics.
+ box(root,metal,-12,floor+3,-12,.3,6,.5);box(root,metal,12,floor+3,-12,.3,6,.5);box(root,metal,0,floor+6,-12,24,.25,.5);batchStaticCharacter(root);
+}
 function dispose(root){const gs=new Set(),ms=new Set();root.traverse(o=>{if(o.isInstancedMesh)o.dispose();if(o.geometry)gs.add(o.geometry);if(o.material)for(const m of (Array.isArray(o.material)?o.material:[o.material]))ms.add(m)});gs.forEach(g=>g.dispose());ms.forEach(m=>m.dispose());root.clear()}
 export class MobilityRenderer{
  constructor(host,quality='auto'){
   this.quality=mobilityQuality(quality,matchMedia('(pointer:coarse)').matches||matchMedia('(max-width:700px)').matches,devicePixelRatio);this.host=host;this.renderer=new T.WebGLRenderer({antialias:true,powerPreference:'high-performance'});this.renderer.setPixelRatio(this.quality.pixelRatio);this.renderer.outputColorSpace=T.SRGBColorSpace;this.renderer.toneMapping=T.ACESFilmicToneMapping;this.renderer.toneMappingExposure=1.15;host.append(this.renderer.domElement);
-  this.renderer.domElement.setAttribute('aria-label','3D fictional mobility simulation');this.scene=new T.Scene();this.camera=new T.PerspectiveCamera(66,1,.1,1100);this.scene.add(this.camera);this.root=new T.Group();this.scene.add(this.root);this.station=new T.Group();this.camera.add(this.station);
+  this.renderer.domElement.setAttribute('aria-label','3D fictional mobility simulation');this.scene=new T.Scene();this.camera=new T.PerspectiveCamera(60,1,.1,2500);this.cameraRig=new HumanScaleCameraRig(this.camera);this.scene.add(this.camera);this.root=new T.Group();this.scene.add(this.root);this.station=new T.Group();this.camera.add(this.station);
   this.observer=new ResizeObserver(()=>this.resize());this.observer.observe(host);this.resize();
  }
  resize(){const w=Math.max(this.host.clientWidth,1),h=Math.max(this.host.clientHeight,1);this.renderer.setSize(w,h,false);this.camera.aspect=w/h;this.camera.updateProjectionMatrix()}
  setup(s){
-  dispose(this.root);dispose(this.station);
+  dispose(this.root);dispose(this.station);this.cameraRig.reset();this.lastRenderTime=undefined;
   const cave=s.craft.kind==='land',sub=s.craft.kind==='sub',surf=s.craft.kind==='surface';
   const sky=cave?0x15232a:sub?0x123a4d:0x9bbed0;
   this.scene.background=new T.Color(sky);this.scene.fog=new T.Fog(sky,cave?35:sub?40:190,cave?340:sub?180:850);
@@ -180,6 +218,7 @@ export class MobilityRenderer{
     if(surf){const wake=mat(0x8abbbd,.55);for(let i=0;i<26;i++)box(this.root,wake,(i*23)%140-70,.01,-i*25,12,.04,.2)}
   }
   this.player=createVehicleLOD(s.craft);this.wing=createVehicleLOD(s.craft);this.root.add(this.player,this.wing);
+  attachPilot(this.player,s.craft,s.role==='don',this.quality.tier==='reduced');attachPilot(this.wing,s.craft,s.role==='ally',this.quality.tier==='reduced');launchReferences(this.root,s.craft,this.quality.tier==='reduced');
   const frame=mat(0x222e33,.55,.3),trim=mat(s.craft.paint,.55,.38),screen=mat(0x65bdb2,.45,.15,0x25967c);
   const open=s.craft.station==='open flight deck',remote=s.craft.station==='remote station';
   // Camera-local instrument shroud, canopy pillars and visible stick. Distinct station layouts follow the vehicle class.
@@ -193,18 +232,26 @@ export class MobilityRenderer{
   this.render(s);
  }
  render(s){
-  for(const [obj,p] of [[this.player,s.player],[this.wing,s.wing]]){obj.position.set(p.x,p.y,p.z);obj.rotation.set(s.pitch*.5,0,s.bank*.7);animateVehicleLOD(obj,s.time)}
+  for(const [obj,p] of [[this.player,s.player],[this.wing,s.wing]]){const y=s.craft.kind==='land'?-.3-obj.userData.sizing.bounds.min.y:p.y;obj.position.set(p.x,y,p.z);obj.rotation.set(s.pitch*.5,0,s.bank*.7);animateVehicleLOD(obj,s.time)}
   const first=s.view==='station';this.player.visible=!first;this.station.visible=first;
-  if(first){this.camera.position.set(s.player.x,s.player.y+.45,s.player.z-.25);this.camera.rotation.set(s.pitch*.25,0,s.bank*.35)}
-  else{this.camera.position.set(s.player.x,s.player.y+7,s.player.z+17);this.camera.lookAt(s.player.x,s.player.y+1,s.player.z-15)}
+  const kind=s.craft.kind,pilot=this.player.userData.pilot;
+  for(const obj of [this.player,this.wing]){const p=obj.userData.pilot;if(p&&!p.standing)updateSteeringPose(p.model,-s.bank/.26,s.pitch/.18)}
+  this.cameraRig.setMode(first?'cockpit':'chase');
+  const dt=this.lastRenderTime===undefined?.016:Math.max(0,s.time-this.lastRenderTime);this.lastRenderTime=s.time;
+  const floorY=this.player.userData.sizing.bounds.min.y;
+  // Calibrate the station to the real seat/floor rather than a scaled hull origin.
+  const preset=CAMERA_PRESETS[kind==='land'?'ground':kind]||CAMERA_PRESETS.air;
+  const cockpitFloor=kind==='land'?floorY:pilot?pilot.seat.position.y-(pilot.standing?0:.53):floorY;
+  const stationEye=new T.Vector3(0,cockpitFloor+(pilot?.standing?1.65:preset.eye),pilot?.seat.position.z??-.25);
+  this.cameraRig.update(this.player,kind,dt,s.speed/s.craft.speed,{floorY,stationEye});
   for(const obj of [this.player,this.wing])setVehicleLOD(obj,this.quality.tier,obj.position.distanceTo(this.camera.position));
   for(let i=0;i<this.gateMeshes.length;i++)this.gateMeshes[i].visible=i>=s.gate;
   this.sun.intensity=s.lights?2.3:.65;this.pulse.visible=s.auxTime>0&&s.craft.kind==='land';this.pulse.position.set(s.player.x,s.player.y+1,s.player.z-5-(.8-s.auxTime)*8);this.aux.material.color.setHex(s.auxMode==='rescue'?0xf4bc7d:0x9be9df);this.aux.visible=s.auxTime>0&&s.craft.kind!=='land';this.aux.position.set(s.player.x,s.player.y,s.player.z-8);this.aux.scale.setScalar(1+(1-s.auxTime/.8)*2);
   this.renderer.render(this.scene,this.camera);
  }
  telemetry(){
-  const describe=o=>({level:o.userData.level,visible:o.visible,...o.userData.budgets[o.userData.level]});
-  return {quality:this.quality.preference,tier:this.quality.tier,pixelRatio:this.renderer.getPixelRatio(),player:describe(this.player),partner:describe(this.wing),sceneTriangles:this.renderer.info.render.triangles,drawCalls:this.renderer.info.render.calls,caveScenery:this.caveScenery?{...this.caveScenery.userData.stats}:null};
+  const describe=o=>({level:o.userData.level,visible:o.visible,...o.userData.budgets[o.userData.level],dimensionsM:{x:+o.userData.sizing.size.x.toFixed(2),y:+o.userData.sizing.size.y.toFixed(2),z:+o.userData.sizing.size.z.toFixed(2)},pilotHeightM:o.userData.pilot?+o.userData.pilot.height.toFixed(3):null,pilotMounted:!!o.userData.pilot,pilotPose:o.userData.pilot?{standing:o.userData.pilot.standing,steering:o.userData.pilot.model.userData.arms.map(a=>+a.shoulder.rotation.x.toFixed(3))}:null});
+  return {quality:this.quality.preference,tier:this.quality.tier,pixelRatio:this.renderer.getPixelRatio(),player:describe(this.player),partner:describe(this.wing),camera:{fov:this.camera.fov,near:this.camera.near,mode:this.cameraRig.mode,offsetM:+this.camera.position.distanceTo(this.player.position).toFixed(2)},sceneTriangles:this.renderer.info.render.triangles,drawCalls:this.renderer.info.render.calls,caveScenery:this.caveScenery?{...this.caveScenery.userData.stats}:null};
  }
  close(){this.observer.disconnect();dispose(this.root);dispose(this.station);this.renderer.dispose();this.renderer.forceContextLoss();this.renderer.domElement.remove()}
 }
