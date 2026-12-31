@@ -1,0 +1,122 @@
+[
+  {
+    "variant": "before",
+    "profile": "desktop",
+    "canvas": [
+      800,
+      560
+    ],
+    "movement": 1.3250000000000028,
+    "inventoryHash": "e749a688c6195c3d3de092bf99bac88a90bd63e1cf51d0cf0430e9963fb40cd4",
+    "clockHashes": {
+      "0": "db5c224663e75d5c95d0ec27b60d21369f0a35f2e8feb6e679c99f9398cfafd7",
+      "15": "db5c224663e75d5c95d0ec27b60d21369f0a35f2e8feb6e679c99f9398cfafd7",
+      "30": "db5c224663e75d5c95d0ec27b60d21369f0a35f2e8feb6e679c99f9398cfafd7"
+    },
+    "bounds": [
+      23,
+      32,
+      118,
+      117,
+      8256
+    ],
+    "sceneHash": "060e95a9a001d1337219489f4160f9bd157238e242cb5ef670d5f478bbd999a2",
+    "pauseFreeze": true,
+    "goalsCleared": 2,
+    "checkpoint": {
+      "scene": 1,
+      "clues": [],
+      "done": false
+    }
+  },
+  {
+    "variant": "before",
+    "profile": "touch",
+    "canvas": [
+      320,
+      591
+    ],
+    "movement": 1.3250000000000028,
+    "inventoryHash": "e749a688c6195c3d3de092bf99bac88a90bd63e1cf51d0cf0430e9963fb40cd4",
+    "clockHashes": {
+      "0": "db5c224663e75d5c95d0ec27b60d21369f0a35f2e8feb6e679c99f9398cfafd7",
+      "15": "db5c224663e75d5c95d0ec27b60d21369f0a35f2e8feb6e679c99f9398cfafd7",
+      "30": "db5c224663e75d5c95d0ec27b60d21369f0a35f2e8feb6e679c99f9398cfafd7"
+    },
+    "bounds": [
+      23,
+      32,
+      118,
+      117,
+      8256
+    ],
+    "sceneHash": "89e6d3a60c9f629bf3a5446d082f392459d7006a40e9d2fd66e4fc85dc5a86f8",
+    "pauseFreeze": true,
+    "goalsCleared": 2,
+    "checkpoint": {
+      "scene": 1,
+      "clues": [],
+      "done": false
+    }
+  },
+  {
+    "variant": "after",
+    "profile": "desktop",
+    "canvas": [
+      800,
+      560
+    ],
+    "movement": 1.3250000000000028,
+    "inventoryHash": "e749a688c6195c3d3de092bf99bac88a90bd63e1cf51d0cf0430e9963fb40cd4",
+    "clockHashes": {
+      "0": "9847b597e5240ea059319b3beac4670a03b90d5cfda32c5f8ade4b01ce51d02c",
+      "15": "54be17701743027bc5eab01350c1bdd5513508c08d02a3a39ca543540890da74",
+      "30": "e802b76513949a4e6ea880a1e4a1dd73b4b909e61c6c5c3f099ba8764f563d1f"
+    },
+    "bounds": [
+      23,
+      32,
+      118,
+      117,
+      8256
+    ],
+    "sceneHash": "a0451d940ee20f773968038f44ab1ae77e0b17b2c07859ed8449afd077caca96",
+    "pauseFreeze": true,
+    "goalsCleared": 2,
+    "checkpoint": {
+      "scene": 1,
+      "clues": [],
+      "done": false
+    }
+  },
+  {
+    "variant": "after",
+    "profile": "touch",
+    "canvas": [
+      320,
+      591
+    ],
+    "movement": 1.3250000000000028,
+    "inventoryHash": "e749a688c6195c3d3de092bf99bac88a90bd63e1cf51d0cf0430e9963fb40cd4",
+    "clockHashes": {
+      "0": "9847b597e5240ea059319b3beac4670a03b90d5cfda32c5f8ade4b01ce51d02c",
+      "15": "54be17701743027bc5eab01350c1bdd5513508c08d02a3a39ca543540890da74",
+      "30": "e802b76513949a4e6ea880a1e4a1dd73b4b909e61c6c5c3f099ba8764f563d1f"
+    },
+    "bounds": [
+      23,
+      32,
+      118,
+      117,
+      8256
+    ],
+    "sceneHash": "a6a5422584aa7cb14211506708f47040de53c6c7cc4052a779a1ac2d5ac2e8a2",
+    "pauseFreeze": true,
+    "goalsCleared": 2,
+    "checkpoint": {
+      "scene": 1,
+      "clues": [],
+      "done": false
+    }
+  }
+]

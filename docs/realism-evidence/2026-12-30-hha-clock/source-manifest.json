@@ -1,0 +1,166 @@
+{
+  "baseline": "20317faae3469baf5d5e27eeedc2754fb9a20490",
+  "files": [
+    {
+      "path": "docs/hells-half-acre/sequence_manifest.json",
+      "baselineGitBlob": "08509d775e9cbb6e6c403185d8ca55d4ad59187a",
+      "candidateGitBlob": "08509d775e9cbb6e6c403185d8ca55d4ad59187a",
+      "baselineSHA256": "cf02373431c160f013c9546f6f328a185855cd22a8bf2a3b6fd36930ca9d17ae",
+      "candidateSHA256": "cf02373431c160f013c9546f6f328a185855cd22a8bf2a3b6fd36930ca9d17ae"
+    },
+    {
+      "path": "package.json",
+      "baselineGitBlob": "445d0517385aa1b07dd3e85e70d49d2a86aa146b",
+      "candidateGitBlob": "445d0517385aa1b07dd3e85e70d49d2a86aa146b",
+      "baselineSHA256": "b0973f0bb550d671f7a879e9c1a5dcb917f0305197387433796084fe12d87345",
+      "candidateSHA256": "b0973f0bb550d671f7a879e9c1a5dcb917f0305197387433796084fe12d87345"
+    },
+    {
+      "path": "public/hells-half-acre/audio/02_one_shots_sfx/ACT1_clock_tick_dry.mp3",
+      "baselineGitBlob": "6d800b90a1dd478792f426dc6d43c4d67db6c97f",
+      "candidateGitBlob": "6d800b90a1dd478792f426dc6d43c4d67db6c97f",
+      "baselineSHA256": "27e037900a0aa21a32fd2f028b30c39bd1c89836f2758a6b76b106511db1af73",
+      "candidateSHA256": "27e037900a0aa21a32fd2f028b30c39bd1c89836f2758a6b76b106511db1af73"
+    },
+    {
+      "path": "public/hells-half-acre/audio/02_one_shots_sfx/ACT1_fridge_60hz_hum.mp3",
+      "baselineGitBlob": "c02f164d07ec12fce3eb433a38fa9a8edd48faab",
+      "candidateGitBlob": "c02f164d07ec12fce3eb433a38fa9a8edd48faab",
+      "baselineSHA256": "1f39e82da421eab4a5bbf443cb5dae790e8f5da0b300ceefe6a246cca4e90b7d",
+      "candidateSHA256": "1f39e82da421eab4a5bbf443cb5dae790e8f5da0b300ceefe6a246cca4e90b7d"
+    },
+    {
+      "path": "public/hells-half-acre/audio/02_one_shots_sfx/ACT1_sub_pulse_40hz.mp3",
+      "baselineGitBlob": "6fa34f80b2ec5d5f689895c9da00b46c5621ac6f",
+      "candidateGitBlob": "6fa34f80b2ec5d5f689895c9da00b46c5621ac6f",
+      "baselineSHA256": "c445edcdebec0f4a3d2359e6e9fd9a986297feb19edb3628c7dbd596a6fa728d",
+      "candidateSHA256": "c445edcdebec0f4a3d2359e6e9fd9a986297feb19edb3628c7dbd596a6fa728d"
+    },
+    {
+      "path": "public/hells-half-acre/audio/02_one_shots_sfx/ACT1_table_breach_LR.mp3",
+      "baselineGitBlob": "c0a6a75d9d1b821ab7ef72adcbaff8c96d2f6e44",
+      "candidateGitBlob": "c0a6a75d9d1b821ab7ef72adcbaff8c96d2f6e44",
+      "baselineSHA256": "dd1dea40cd81474db1945ad1d649da6f0a98c5ad7b3139d473e5075fb41a278b",
+      "candidateSHA256": "dd1dea40cd81474db1945ad1d649da6f0a98c5ad7b3139d473e5075fb41a278b"
+    },
+    {
+      "path": "public/hells-half-acre/audio/02_one_shots_sfx/ACT2_brush_snuffle_R.mp3",
+      "baselineGitBlob": "b61f602354c29b68b035550aa9525cee7bbb3579",
+      "candidateGitBlob": "b61f602354c29b68b035550aa9525cee7bbb3579",
+      "baselineSHA256": "d3e140b921e27385f0822e325ff3d4f7c50bf93fc85621364ef44a2e0b0a9ca0",
+      "candidateSHA256": "d3e140b921e27385f0822e325ff3d4f7c50bf93fc85621364ef44a2e0b0a9ca0"
+    },
+    {
+      "path": "public/hells-half-acre/audio/02_one_shots_sfx/ACT2_cave_stone_scrape_binaural.mp3",
+      "baselineGitBlob": "090b0b54f8ca471f6c0755f6c7d60b1f6ce4130e",
+      "candidateGitBlob": "090b0b54f8ca471f6c0755f6c7d60b1f6ce4130e",
+      "baselineSHA256": "64c3e0067bfa860a9b48b4eed4390e1813ff3d831e25299a8787c982ab041101",
+      "candidateSHA256": "64c3e0067bfa860a9b48b4eed4390e1813ff3d831e25299a8787c982ab041101"
+    },
+    {
+      "path": "public/hells-half-acre/audio/02_one_shots_sfx/ACT2_creek_slapback_bed.mp3",
+      "baselineGitBlob": "e3ba259828add53ee6f551af60c11977d1b38de4",
+      "candidateGitBlob": "e3ba259828add53ee6f551af60c11977d1b38de4",
+      "baselineSHA256": "79d329877f79a12ff0b26297bb0598a6402e6a837e9b9d25d82f2bc4e42263a3",
+      "candidateSHA256": "79d329877f79a12ff0b26297bb0598a6402e6a837e9b9d25d82f2bc4e42263a3"
+    },
+    {
+      "path": "public/hells-half-acre/audio/02_one_shots_sfx/ACT2_pebble_drop_3s_tail.mp3",
+      "baselineGitBlob": "8de06f0102a9e8660ec255dee79a0b63ff8dc0e4",
+      "candidateGitBlob": "8de06f0102a9e8660ec255dee79a0b63ff8dc0e4",
+      "baselineSHA256": "8e1549f7bdbc342d850727591f7980ec9cefc243a3553f4be84ab7b360003d61",
+      "candidateSHA256": "8e1549f7bdbc342d850727591f7980ec9cefc243a3553f4be84ab7b360003d61"
+    },
+    {
+      "path": "public/hells-half-acre/audio/02_one_shots_sfx/ACT2_swarm_chitin_4_9khz.mp3",
+      "baselineGitBlob": "259b8d7e73c1aae7621dd7bcd0236457720ce900",
+      "candidateGitBlob": "259b8d7e73c1aae7621dd7bcd0236457720ce900",
+      "baselineSHA256": "dac6afb13eb7059caee0df8330fdb8e23da4a99574fdc23349adf5a5fb3c1486",
+      "candidateSHA256": "dac6afb13eb7059caee0df8330fdb8e23da4a99574fdc23349adf5a5fb3c1486"
+    },
+    {
+      "path": "public/hells-half-acre/audio/02_one_shots_sfx/ACT3_jump_lpf300_thump.mp3",
+      "baselineGitBlob": "931cc9856bdb9a53bff5327915fbbd25899efd5d",
+      "candidateGitBlob": "931cc9856bdb9a53bff5327915fbbd25899efd5d",
+      "baselineSHA256": "a9b7bae3c44bb080b76e3d7b12b16d4ab336f7660acb15d58c3fea3872aa25dd",
+      "candidateSHA256": "a9b7bae3c44bb080b76e3d7b12b16d4ab336f7660acb15d58c3fea3872aa25dd"
+    },
+    {
+      "path": "public/hells-half-acre/audio/02_one_shots_sfx/ACT3_latch_click_dry.mp3",
+      "baselineGitBlob": "0c7ea4fe5b0f920db3df9854abf60a9b8e57bd8b",
+      "candidateGitBlob": "0c7ea4fe5b0f920db3df9854abf60a9b8e57bd8b",
+      "baselineSHA256": "079b76c567f30d565c898dfa38f9f942a4ad3b44d5fdfa46399bb707bc26f17b",
+      "candidateSHA256": "079b76c567f30d565c898dfa38f9f942a4ad3b44d5fdfa46399bb707bc26f17b"
+    },
+    {
+      "path": "public/hells-half-acre/audio/02_one_shots_sfx/ACT3_tinnitus_8khz_decay6s.mp3",
+      "baselineGitBlob": "9ef2a775f98fed0be98aa635ceb7fbe9051451f9",
+      "candidateGitBlob": "9ef2a775f98fed0be98aa635ceb7fbe9051451f9",
+      "baselineSHA256": "3d4b86c153b79fe8fd0c25566b8f49be486cb45a87f01f50e652af52f917bc55",
+      "candidateSHA256": "3d4b86c153b79fe8fd0c25566b8f49be486cb45a87f01f50e652af52f917bc55"
+    },
+    {
+      "path": "public/hells-half-acre/audio/02_one_shots_sfx/ACT4_ballast_120hz_buzz.mp3",
+      "baselineGitBlob": "943d6403ec49dbc6fecf9799dea952c63c8d8ac0",
+      "candidateGitBlob": "943d6403ec49dbc6fecf9799dea952c63c8d8ac0",
+      "baselineSHA256": "2c7cae774d670941d1e6a7ebedb192923d49abe89bda6f75c9e73d5536f445d6",
+      "candidateSHA256": "2c7cae774d670941d1e6a7ebedb192923d49abe89bda6f75c9e73d5536f445d6"
+    },
+    {
+      "path": "public/hells-half-acre/audio/02_one_shots_sfx/ACT4_hollow_heartbeat_110hz.mp3",
+      "baselineGitBlob": "7ed3b4baf87c45b6ddba4b5a2bd8042be084a81c",
+      "candidateGitBlob": "7ed3b4baf87c45b6ddba4b5a2bd8042be084a81c",
+      "baselineSHA256": "fc2329b987c66c8519b9d99dd76508ec53bbeb99bcd769035f9839f4fdee7684",
+      "candidateSHA256": "fc2329b987c66c8519b9d99dd76508ec53bbeb99bcd769035f9839f4fdee7684"
+    },
+    {
+      "path": "public/hells-half-acre/audio/02_one_shots_sfx/ACT4_suction_pump_1hz.mp3",
+      "baselineGitBlob": "039a8cf12ddecb2fea7ae2b537a039d384dd4d76",
+      "candidateGitBlob": "039a8cf12ddecb2fea7ae2b537a039d384dd4d76",
+      "baselineSHA256": "6df77116b0bbc91d139e23e52f5953e3ca746e892232382c8a25af3139c8358b",
+      "candidateSHA256": "6df77116b0bbc91d139e23e52f5953e3ca746e892232382c8a25af3139c8358b"
+    },
+    {
+      "path": "public/hells-half-acre/game.css",
+      "baselineGitBlob": "9adaa38c2e3c580853d06966d4eabde57ec8b773",
+      "candidateGitBlob": "9adaa38c2e3c580853d06966d4eabde57ec8b773",
+      "baselineSHA256": "6f09b596ce875ed95bda6859d07a8fd78625e8a3612b69910010bddd959243fc",
+      "candidateSHA256": "6f09b596ce875ed95bda6859d07a8fd78625e8a3612b69910010bddd959243fc"
+    },
+    {
+      "path": "public/hells-half-acre/game.js",
+      "baselineGitBlob": "f575b74aa3bab3e2e97699f58dab95a0864d0dc0",
+      "candidateGitBlob": "3ca9c7b0c7c5bf59499e65f321d8aa238283f144",
+      "baselineSHA256": "2e7e8c79c85e08507af7c2de9a1f1d746bb0f4b88153ba60569de554c4ddeba2",
+      "candidateSHA256": "d993dec2165e2e958fe5183eaeea46148eda5953e5b089d63a437920f18145ee"
+    },
+    {
+      "path": "public/hells-half-acre/index.html",
+      "baselineGitBlob": "3e6449c20efdf0c0a7c3e58fbf5fadc2f5fca93e",
+      "candidateGitBlob": "3e6449c20efdf0c0a7c3e58fbf5fadc2f5fca93e",
+      "baselineSHA256": "5ed6c8819bfd2e230d34294c77c7d6405f94829c403aa79c44aa2f05f477e08c",
+      "candidateSHA256": "5ed6c8819bfd2e230d34294c77c7d6405f94829c403aa79c44aa2f05f477e08c"
+    },
+    {
+      "path": "public/index.html",
+      "baselineGitBlob": "c9a8dc924e55b3c908e5a8daca7b6d7643a7da87",
+      "candidateGitBlob": "c9a8dc924e55b3c908e5a8daca7b6d7643a7da87",
+      "baselineSHA256": "25d8f319e1e6c50f9c400c48c3b9e2247926047f34199924026c0f1e1627674d",
+      "candidateSHA256": "25d8f319e1e6c50f9c400c48c3b9e2247926047f34199924026c0f1e1627674d"
+    },
+    {
+      "path": "src/site-assets.ts",
+      "baselineGitBlob": "4d8f5f3dab8baa88b608996ee43cafac90053c15",
+      "candidateGitBlob": "4d8f5f3dab8baa88b608996ee43cafac90053c15",
+      "baselineSHA256": "9fed6cb255d088763c8f64b7e0dbe55cdf9445283efbf93a6e405248ec3eabe5",
+      "candidateSHA256": "9fed6cb255d088763c8f64b7e0dbe55cdf9445283efbf93a6e405248ec3eabe5"
+    },
+    {
+      "path": "tests/hells-half-acre/release.test.mjs",
+      "baselineGitBlob": "241cbea6d8196f5e5d90e14ffb9c509a24169d5c",
+      "candidateGitBlob": "241cbea6d8196f5e5d90e14ffb9c509a24169d5c",
+      "baselineSHA256": "7f8f842f5f3cf288f3110d8c89630e93e231decb02c0c94921b262247602de45",
+      "candidateSHA256": "7f8f842f5f3cf288f3110d8c89630e93e231decb02c0c94921b262247602de45"
+    }
+  ]
+}
