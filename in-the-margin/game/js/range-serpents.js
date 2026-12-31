@@ -287,31 +287,45 @@ export class MandingoJungleSerpents {
     this.pythonTongueInstanced.instanceMatrix.needsUpdate = true;
 
     // B. Update Coiled Canopy Emerald Boas
+    // Keep the authored coil, head location, taper and instance counts. Fit each
+    // original cylinder between neighbouring half-step curve samples instead of
+    // using the same short length for every part of a variable-radius helix.
+    const coilStart = new THREE.Vector3(), coilEnd = new THREE.Vector3();
+    const coilPoint = (b, t, out) => {
+      const angle = t * Math.PI * 5.5 + elapsed * 0.65 + b.phase;
+      const r = b.coilRadius * (0.45 + 0.55 * Math.sin(t * Math.PI));
+      return out.set(b.x + Math.cos(angle) * r,
+        b.y - t * 3.8 + Math.sin(elapsed * 1.8 + t * 6.0) * 0.25,
+        b.z + Math.sin(angle) * r);
+    };
+    // The source geometry is 0.65 m along its local Z axis. An extra 40 mm
+    // at each end seats both adjacent cylinders around their shared knot.
+    const bodyLength = this.bodySegGeo.parameters.height;
+    const overlap = 0.08;
     for (let bIdx = 0; bIdx < this.canopyBoas.length; bIdx++) {
       const b = this.canopyBoas[bIdx];
-      let prevX = b.x, prevY = b.y, prevZ = b.z;
+      coilPoint(b, 0, coilStart);
       for (let j = 0; j < this.boaSegs; j++) {
         const t = j / this.boaSegs;
-        const angle = t * Math.PI * 5.5 + elapsed * 0.65 + b.phase;
-        const r = b.coilRadius * (0.45 + 0.55 * Math.sin(t * Math.PI));
-        const segX = b.x + Math.cos(angle) * r;
-        const segZ = b.z + Math.sin(angle) * r;
-        const segY = b.y - t * 3.8 + Math.sin(elapsed * 1.8 + t * 6.0) * 0.25;
+        const endT = Math.min(j + 0.5, this.boaSegs - 1) / this.boaSegs;
+        coilPoint(b, endT, coilEnd);
         const girth = 0.28 * (1.0 - t * 0.75);
-        dummy.position.set(segX, segY, segZ);
-        dummy.lookAt(prevX, prevY, prevZ);
-        dummy.scale.set(girth * 2.0, girth * 2.0, 0.55);
+        dummy.position.copy(coilStart).lerp(coilEnd, 0.5);
+        dummy.lookAt(coilStart);
+        dummy.scale.set(girth * 2.0, girth * 2.0,
+          (coilStart.distanceTo(coilEnd) + overlap) / bodyLength);
         dummy.updateMatrix();
         this.boaBodyInstanced.setMatrixAt(bIdx * this.boaSegs + j, dummy.matrix);
 
         if (j === 0) {
-          // Head tracks player if nearby
+          // Keep head placement and player-facing orientation unchanged.
+          dummy.position.copy(coilStart);
           dummy.lookAt(player.pos.x, player.pos.y, player.pos.z);
           dummy.scale.set(0.65, 0.45, 0.85);
           dummy.updateMatrix();
           this.boaHeadInstanced.setMatrixAt(bIdx, dummy.matrix);
         }
-        prevX = segX; prevY = segY; prevZ = segZ;
+        coilStart.copy(coilEnd);
       }
     }
     this.boaBodyInstanced.instanceMatrix.needsUpdate = true;

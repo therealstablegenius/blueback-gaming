@@ -1,0 +1,18 @@
+<!doctype html><html lang="en"><head><meta name="viewport" content="width=device-width,initial-scale=1"><title>Existing boa geometry QA</title></head>
+<body style="margin:0;background:#25332c"><script type="module">
+import * as T from './js/three.module.js';
+import {MandingoJungleSerpents} from './js/range-serpents.js';
+const scene=new T.Scene();scene.background=new T.Color(0x26342d);
+const system=new MandingoJungleSerpents(scene,{sample:()=>0});
+const b=system.canopyBoas[2], elapsed=2.5;
+system.update(0,elapsed,{pos:new T.Vector3(b.x+8,b.y+2,b.z+8),vel:new T.Vector3(),stamina:100});
+scene.add(new T.HemisphereLight(0xe5f4d9,0x50422e,2.2));
+const sun=new T.DirectionalLight(0xffeed5,3);sun.position.set(b.x-4,b.y+8,b.z+6);sun.target.position.set(b.x,b.y,b.z);scene.add(sun,sun.target);
+const renderer=new T.WebGLRenderer({antialias:true});
+renderer.setSize(innerWidth,innerHeight);renderer.toneMapping=T.ACESFilmicToneMapping;
+document.body.appendChild(renderer.domElement);
+const camera=new T.PerspectiveCamera(innerWidth<500?55:38,innerWidth/innerHeight,.1,60);
+camera.position.set(b.x+6,b.y+3,b.z+8);camera.lookAt(b.x,b.y-1.75,b.z);
+renderer.render(scene,camera);
+window.evidence={calls:renderer.info.render.calls,triangles:renderer.info.render.triangles,body:system.boaBodyInstanced.count,heads:system.boaHeadInstanced.count,camera:camera.position.toArray(),fov:camera.fov};
+</script></body></html>
