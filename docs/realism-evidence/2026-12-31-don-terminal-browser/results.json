@@ -1,0 +1,430 @@
+[
+  {
+    "log": "browser-after.log",
+    "profile": "desktop",
+    "outcome": "complete",
+    "expect": "terminal",
+    "mediaBefore": 0,
+    "media": [
+      {
+        "file": "cue-0217.mp3",
+        "t": 0.633914,
+        "paused": false,
+        "rms": 0.10171565126850914,
+        "error": null,
+        "count": 1
+      },
+      {
+        "file": "ending-1.mp3",
+        "t": 1.717333,
+        "paused": false,
+        "rms": 0.014192220708447707,
+        "error": null,
+        "count": 2
+      }
+    ],
+    "resultTextUnchanged": true,
+    "pageErrors": []
+  },
+  {
+    "log": "browser-after.log",
+    "profile": "desktop",
+    "outcome": "failed",
+    "expect": "terminal",
+    "mediaBefore": 0,
+    "media": [
+      {
+        "file": "failure.mp3",
+        "t": 0.810667,
+        "paused": false,
+        "rms": 0.04905732611237918,
+        "error": null,
+        "count": 1
+      }
+    ],
+    "resultTextUnchanged": true,
+    "pageErrors": []
+  },
+  {
+    "log": "browser-before.log",
+    "profile": "desktop",
+    "outcome": "complete",
+    "expect": "after",
+    "mediaBefore": 0,
+    "media": [
+      {
+        "file": "ending-1.mp3",
+        "t": 0.873283,
+        "paused": false,
+        "rms": 0.2044932096942361,
+        "error": null,
+        "count": 1
+      }
+    ],
+    "resultTextUnchanged": true,
+    "pageErrors": []
+  },
+  {
+    "log": "browser-before.log",
+    "profile": "desktop",
+    "outcome": "failed",
+    "expect": "after",
+    "mediaBefore": 0,
+    "media": [
+      {
+        "file": "failure.mp3",
+        "t": 0.745216,
+        "paused": false,
+        "rms": 0.12173785720925902,
+        "error": null,
+        "count": 1
+      }
+    ],
+    "resultTextUnchanged": true,
+    "pageErrors": []
+  },
+  {
+    "log": "browser-before.log",
+    "profile": "touch",
+    "outcome": "complete",
+    "expect": "after",
+    "mediaBefore": 0,
+    "media": [
+      {
+        "file": "ending-1.mp3",
+        "t": 4.03136,
+        "paused": false,
+        "rms": 0.1967762012547682,
+        "error": null,
+        "count": 1
+      }
+    ],
+    "resultTextUnchanged": true,
+    "pageErrors": []
+  },
+  {
+    "log": "browser-before.log",
+    "profile": "touch",
+    "outcome": "failed",
+    "expect": "after",
+    "mediaBefore": 0,
+    "media": [
+      {
+        "file": "failure.mp3",
+        "t": 1.082196,
+        "paused": false,
+        "rms": 0.21188006092749276,
+        "error": null,
+        "count": 1
+      }
+    ],
+    "resultTextUnchanged": true,
+    "pageErrors": []
+  },
+  {
+    "log": "enabled-after-desktop.log",
+    "profile": "desktop",
+    "outcome": "complete",
+    "expect": "after",
+    "mediaBefore": 1,
+    "media": [
+      {
+        "file": "ending-1.mp3",
+        "t": 0.532981,
+        "paused": false,
+        "rms": 0.1441840573584495,
+        "error": null,
+        "count": 3
+      }
+    ],
+    "sequence": [
+      {
+        "file": "cue-0217.mp3",
+        "events": [
+          {
+            "type": "pause",
+            "t": 0
+          }
+        ],
+        "ended": false
+      },
+      {
+        "file": "ending-1.mp3",
+        "events": [
+          {
+            "type": "playing",
+            "t": 0
+          }
+        ],
+        "ended": false
+      }
+    ],
+    "movement": 0.6000000000000014,
+    "pauseFrozen": true,
+    "resultTextUnchanged": true,
+    "saveUnchanged": true,
+    "pageErrors": [],
+    "failedRequests": []
+  },
+  {
+    "log": "enabled-after-touch.log",
+    "profile": "touch",
+    "outcome": "complete",
+    "expect": "after",
+    "mediaBefore": 1,
+    "media": [
+      {
+        "file": "ending-1.mp3",
+        "t": 0.451972,
+        "paused": false,
+        "ended": false,
+        "peak": 0.23181298511828818,
+        "blocks": 2,
+        "events": [
+          {
+            "type": "playing",
+            "t": 0
+          }
+        ],
+        "error": null,
+        "count": 3
+      }
+    ],
+    "sequence": [
+      {
+        "file": "cue-0217.mp3",
+        "events": [
+          {
+            "type": "pause",
+            "t": 0
+          }
+        ],
+        "ended": false
+      },
+      {
+        "file": "ending-1.mp3",
+        "events": [
+          {
+            "type": "playing",
+            "t": 0
+          }
+        ],
+        "ended": false
+      }
+    ],
+    "movement": 1.8000000000000043,
+    "pauseFrozen": true,
+    "resultTextUnchanged": true,
+    "saveUnchanged": true,
+    "pageErrors": [],
+    "failedRequests": []
+  },
+  {
+    "log": "enabled-terminal-desktop.log",
+    "profile": "desktop",
+    "outcome": "complete",
+    "expect": "terminal",
+    "mediaBefore": 1,
+    "media": [
+      {
+        "file": "cue-0217.mp3",
+        "t": 0.496,
+        "paused": false,
+        "rms": 0.27713630210204593,
+        "error": null,
+        "count": 2
+      },
+      {
+        "file": "ending-1.mp3",
+        "t": 0.565333,
+        "paused": false,
+        "rms": 0.12776746493147786,
+        "error": null,
+        "count": 3
+      }
+    ],
+    "sequence": [
+      {
+        "file": "cue-0217.mp3",
+        "events": [
+          {
+            "type": "playing",
+            "t": 0
+          },
+          {
+            "type": "pause",
+            "t": 2.68
+          },
+          {
+            "type": "ended",
+            "t": 2.68
+          }
+        ],
+        "ended": true
+      },
+      {
+        "file": "ending-1.mp3",
+        "events": [
+          {
+            "type": "playing",
+            "t": 0
+          }
+        ],
+        "ended": false
+      }
+    ],
+    "movement": 0.6000000000000014,
+    "pauseFrozen": true,
+    "resultTextUnchanged": true,
+    "saveUnchanged": true,
+    "pageErrors": [],
+    "failedRequests": []
+  },
+  {
+    "log": "enabled-terminal-touch.log",
+    "profile": "touch",
+    "outcome": "complete",
+    "expect": "terminal",
+    "mediaBefore": 1,
+    "media": [
+      {
+        "file": "cue-0217.mp3",
+        "t": 0.461191,
+        "paused": false,
+        "ended": false,
+        "peak": 0.2379336043072003,
+        "blocks": 4,
+        "events": [
+          {
+            "type": "playing",
+            "t": 0
+          }
+        ],
+        "error": null,
+        "count": 2
+      },
+      {
+        "file": "ending-1.mp3",
+        "t": 0.432,
+        "paused": false,
+        "ended": false,
+        "peak": 0.23128864228690843,
+        "blocks": 3,
+        "events": [
+          {
+            "type": "playing",
+            "t": 0
+          }
+        ],
+        "error": null,
+        "count": 3
+      }
+    ],
+    "sequence": [
+      {
+        "file": "cue-0217.mp3",
+        "events": [
+          {
+            "type": "playing",
+            "t": 0
+          },
+          {
+            "type": "pause",
+            "t": 2.68
+          },
+          {
+            "type": "ended",
+            "t": 2.68
+          }
+        ],
+        "ended": true
+      },
+      {
+        "file": "ending-1.mp3",
+        "events": [
+          {
+            "type": "playing",
+            "t": 0
+          }
+        ],
+        "ended": false
+      }
+    ],
+    "movement": 1.2000000000000028,
+    "pauseFrozen": true,
+    "resultTextUnchanged": true,
+    "saveUnchanged": true,
+    "pageErrors": [],
+    "failedRequests": []
+  },
+  {
+    "log": "history-terminal-touch.log",
+    "profile": "touch",
+    "outcome": "complete",
+    "expect": "terminal",
+    "mediaBefore": 0,
+    "media": [
+      {
+        "file": "cue-0217.mp3",
+        "t": 0.56448,
+        "paused": false,
+        "ended": false,
+        "peak": 0.2439169077391957,
+        "blocks": 6,
+        "events": [
+          {
+            "type": "playing",
+            "t": 0
+          }
+        ],
+        "error": null,
+        "count": 1
+      },
+      {
+        "file": "ending-1.mp3",
+        "t": 0.629333,
+        "paused": false,
+        "ended": false,
+        "peak": 0.2500540650096165,
+        "blocks": 7,
+        "events": [
+          {
+            "type": "playing",
+            "t": 0
+          }
+        ],
+        "error": null,
+        "count": 2
+      }
+    ],
+    "resultTextUnchanged": true,
+    "pageErrors": []
+  },
+  {
+    "log": "history-terminal-touch.log",
+    "profile": "touch",
+    "outcome": "failed",
+    "expect": "terminal",
+    "mediaBefore": 0,
+    "media": [
+      {
+        "file": "failure.mp3",
+        "t": 4.497053,
+        "paused": false,
+        "ended": false,
+        "peak": 0.28413149297162194,
+        "blocks": 68,
+        "events": [
+          {
+            "type": "playing",
+            "t": 0
+          }
+        ],
+        "error": null,
+        "count": 1
+      }
+    ],
+    "resultTextUnchanged": true,
+    "pageErrors": []
+  }
+]
