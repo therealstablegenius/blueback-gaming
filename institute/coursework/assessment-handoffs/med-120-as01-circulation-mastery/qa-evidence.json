@@ -17,7 +17,8 @@
   "tests": [
     {
       "command": "node verify.mjs",
-      "result": "pending until branch checkout"
+      "result": "passed",
+      "evidence": "MED-120-AS01 verify passed: 8 items, rationales, retries, mastery, capstone, and metacognition."
     }
   ],
   "pending": [
@@ -34,5 +35,5 @@
     "student outcomes or activity",
     "production publication"
   ],
-  "nextAction": "Run verify.mjs, then obtain independent assessment QA before any publish decision."
+  "nextAction": "Independent answer-key and accessibility review before any publish decision."
 }
