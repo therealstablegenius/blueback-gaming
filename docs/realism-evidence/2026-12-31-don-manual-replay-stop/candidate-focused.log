@@ -1,0 +1,11 @@
+✔ stop one-time original opening and all nine briefing replays without opting in or restarting the recording (8.780607ms)
+✔ a pending one-time replay can be cancelled before the manifest arrives; no delayed audio or preference mutation (0.456879ms)
+✔ a natural one-time ending restores the preference toggle, and enabled narration continues normal toggle behavior (0.866085ms)
+ℹ tests 3
+ℹ suites 0
+ℹ pass 3
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 215.832893

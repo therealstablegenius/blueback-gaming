@@ -34,7 +34,10 @@ export class NarrationPlayer{
  // not a playback failure. The current playable caption still owns its display.
  hasTextOnlyCue(){return !!(this.enabled&&!this.loading&&this.clips.size&&this.gameplayCaption!==null
    &&!captionKeys(this.gameplayCaption).some(key=>this.clips.has(key)));}
- status(){return {available:this.clips.size,loading:this.loading,enabled:this.enabled,playing:this.started&&!this.paused&&mediaCanAdvance(this.active),problem:this.problem,captionOnly:this.hasTextOnlyCue()};}
+ // Even when automatic narration is off, an explicit force replay can own
+ // active or deferred media. Expose its cancellable lifecycle separately
+ // from the saved preference and from confirmed media playback.
+ status(){return {available:this.clips.size,loading:this.loading,enabled:this.enabled,playing:this.started&&!this.paused&&mediaCanAdvance(this.active),problem:this.problem,captionOnly:this.hasTextOnlyCue(),oneShot:!this.enabled&&!!(this.active||this.pending.length||this.waiting.length)};}
  notify(){this.onStatus(this.status());}
  beginLoad(){
   if(this.loading)return;
