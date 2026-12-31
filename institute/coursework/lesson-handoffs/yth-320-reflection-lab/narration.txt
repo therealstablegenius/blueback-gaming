@@ -1,0 +1,25 @@
+Reflection Lab: Aim the Ray — narration transcript
+
+[Intro]
+Today we will use a ray model to predict reflected light. This is a virtual learning model, not a safety or engineering qualification.
+
+[Ray]
+A ray is an arrow showing the direction light travels. The incident ray arrives at the surface. The reflected ray leaves after the bounce.
+
+[Normal]
+Before measuring, find the contact point and draw the normal. The normal is perpendicular to the surface. Say the reference line aloud: angles in this lesson are measured from the normal unless the lesson says otherwise.
+
+[Law]
+For a smooth plane surface, the angle of reflection equals the angle of incidence. If incidence is thirty degrees from the normal, reflection is thirty degrees on the opposite side.
+
+[Complement]
+If a ray is twenty degrees from the mirror face, it is seventy degrees from the normal. The face and normal make ninety degrees.
+
+[Surfaces]
+A polished mirror sends a bundle of rays in controlled directions. A rough surface has changing local normals, so rays spread. That spread is diffuse reflection.
+
+[Lab]
+Choose an angle. Show the normal. Predict the reflection. Reveal the model ray. Record the trial, surface, incidence angle, predicted angle, observed angle, error, claim, and limitation. Use the keyboard table if the canvas is unavailable.
+
+[Close]
+A good explanation names the reference line, states the prediction, reports the evidence, and admits a limitation.
