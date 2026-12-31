@@ -1,0 +1,23 @@
+127.0.0.1 - - [31/Dec/2026 07:59:37] "GET /the-don/index.html HTTP/1.1" 200 -
+127.0.0.1 - - [31/Dec/2026 07:59:37] "GET /the-don/the-don.css HTTP/1.1" 200 -
+127.0.0.1 - - [31/Dec/2026 07:59:38] "GET /the-don/campaign.js HTTP/1.1" 200 -
+127.0.0.1 - - [31/Dec/2026 07:59:38] "GET /the-don/game-core.js HTTP/1.1" 200 -
+127.0.0.1 - - [31/Dec/2026 07:59:38] "GET /the-don/render.js HTTP/1.1" 200 -
+127.0.0.1 - - [31/Dec/2026 07:59:38] "GET /the-don/atlas.js HTTP/1.1" 200 -
+127.0.0.1 - - [31/Dec/2026 07:59:38] "GET /the-don/narration-player.js HTTP/1.1" 200 -
+127.0.0.1 - - [31/Dec/2026 07:59:38] "GET /the-don/caption-timeline.js HTTP/1.1" 200 -
+127.0.0.1 - - [31/Dec/2026 07:59:38] "GET /the-don/companion-presentation.js HTTP/1.1" 200 -
+127.0.0.1 - - [31/Dec/2026 07:59:38] "GET /the-don/character-runtime.js HTTP/1.1" 200 -
+127.0.0.1 - - [31/Dec/2026 07:59:38] "GET /casino-floor/three.module.js HTTP/1.1" 200 -
+127.0.0.1 - - [31/Dec/2026 07:59:38] "GET /the-don/environment-palm.js HTTP/1.1" 200 -
+127.0.0.1 - - [31/Dec/2026 07:59:38] "GET /the-don/environment-crate.js HTTP/1.1" 200 -
+127.0.0.1 - - [31/Dec/2026 07:59:38] "GET /the-don/character-rig.js HTTP/1.1" 200 -
+127.0.0.1 - - [31/Dec/2026 07:59:38] "GET /the-don/speech-envelope.js HTTP/1.1" 200 -
+127.0.0.1 - - [31/Dec/2026 07:59:38] "GET /the-don/character-spirit.js HTTP/1.1" 200 -
+127.0.0.1 - - [31/Dec/2026 07:59:38] "GET /the-don/character-humor.js HTTP/1.1" 200 -
+127.0.0.1 - - [31/Dec/2026 07:59:41] "GET /the-don/narration/manifest.json HTTP/1.1" 200 -
+127.0.0.1 - - [31/Dec/2026 07:59:41] "GET /casino-floor/game-input.js HTTP/1.1" 200 -
+127.0.0.1 - - [31/Dec/2026 07:59:54] "GET /the-don/narration/opening.mp3 HTTP/1.1" 200 -
+127.0.0.1 - - [31/Dec/2026 07:59:59] "GET /the-don/narration/line-0020.mp3 HTTP/1.1" 200 -
+127.0.0.1 - - [31/Dec/2026 08:00:08] "GET /the-don/narration/line-0021.mp3 HTTP/1.1" 200 -
+{"profile": "touch", "browser": "158.0.8127.0", "expect": "finish", "eligibility": {"before": 0.5466999999999971, "after": 4.316699999999997, "nextTalk": 4.3066999999999975, "trust": 51.10934, "checkins": 1, "caption": "THE DON: I am listening. What matters now is getting everyone home. [fictional dialogue]", "context": "checkin"}, "post": {"before": 4.573399999999993, "after": 4.573399999999993, "nextTalk": 4.3066999999999975, "trust": 51.16868000000001, "checkins": 1, "caption": "THE DON: I am listening. What matters now is getting everyone home. [fictional dialogue]", "context": "checkin"}, "firstBefore": {"file": "line-0020.mp3", "t": 2.892214, "paused": false, "ended": false, "duration": 6.68, "peak": 0.2624213046691043, "blocks": 21, "events": [{"type": "playing", "t": 0}], "error": null}, "firstAfter": {"file": "line-0020.mp3", "t": 6.68, "paused": true, "ended": true, "duration": 6.68, "peak": 0.2624213046691043, "blocks": 68, "events": [{"type": "playing", "t": 0}, {"type": "pause", "t": 6.68}, {"type": "ended", "t": 6.68}], "error": null}, "second": {"file": "line-0021.mp3", "t": 0.619801, "paused": false, "ended": false, "duration": 6.66, "peak": 0.2800242854909315, "blocks": 8, "events": [{"type": "playing", "t": 0}], "error": null}, "firstAperture": 0.014, "saveUnchangedBeforeMute": true, "pageErrors": [], "failedRequests": []}
