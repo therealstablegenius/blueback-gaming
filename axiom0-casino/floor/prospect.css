@@ -35,10 +35,6 @@ html, body { margin: 0; height: 100%; overflow: hidden; background: #08080a; col
 .pr-cam-bar { position: absolute; bottom: 22px; left: 0; right: 0; display: flex; gap: 10px; justify-content: center; pointer-events: auto; z-index: 1; }
 .pr-camming .pr-tag, .pr-camming .pr-prompt, .pr-camming .pr-help, .pr-camming .pr-cross, .pr-camming .pr-touch { display: none !important; }
 
-/* Episodes: the Ledger's numbered nights, set apart from the street jobs. */
-.pr-jobs li.ep { border-left: 3px solid var(--gold); background: rgba(212,165,74,.07); }
-.pr-jobs li.ep b { color: #ffd36b; }
-
 /* Keep mission controls inside the actual viewport on compact touch screens. */
 .pr-panel { box-sizing: border-box; }
 .pr-btn:focus-visible, .pr-jobs button:focus-visible, .pr-jobs a:focus-visible, .pr-panel select:focus-visible, .pr-panel input:focus-visible, .pr-touch button:focus-visible { outline: 3px solid #fde68a; outline-offset: 3px; }

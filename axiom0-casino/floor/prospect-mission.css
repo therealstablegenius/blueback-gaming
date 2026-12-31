@@ -1,11 +1,6 @@
 /* PROSPECT street job overlay inside Truth Ave */
 .pm-job { position: fixed; top: 74px; right: 14px; z-index: 60; white-space: pre-line; background: rgba(10,8,4,.86); border: 2px solid #d4a54a; border-radius: 12px; padding: 8px 12px; font: 800 13px/1.45 ui-monospace, Menlo, monospace; color: #fde68a; letter-spacing: .04em; max-width: 340px; }
 .pm-job.late { border-color: #ff3b3b; color: #fecaca; }
-.pm-banner { position: fixed; top: max(64px, 12vh); left: 50%; transform: translateX(-50%); z-index: 70; pointer-events: none; text-align: center; background: rgba(10,8,4,.92); border: 2px solid #d4a54a; border-radius: 14px; padding: 12px 22px; max-width: min(520px, 92vw); box-shadow: 0 18px 50px rgba(0,0,0,.55); }
-.pm-banner b { display: block; font: 900 clamp(19px, 4.6vw, 30px)/1.15 Georgia, serif; color: #ffd36b; letter-spacing: .03em; }
-.pm-banner span { display: block; margin-top: 4px; font: 800 11px/1.4 ui-monospace, Menlo, monospace; letter-spacing: .14em; color: #fde68a; }
-@media (max-width: 700px) { .pm-job { font-size: 12px; max-width: min(340px, 80vw); } }
-@media (max-height: 480px) { .pm-banner { top: 8px; max-width: 60vw; padding: 8px 12px; } .pm-banner b { font-size: 19px; } }
 .pm-end { position: fixed; left: 50%; top: 50%; transform: translate(-50%, -50%); z-index: 80; width: min(460px, 92vw); background: rgba(10,8,4,.95); border: 2px solid #d4a54a; border-radius: 16px; padding: 16px 20px; color: #fff; font: 500 15px/1.45 system-ui; text-align: center; }
 .pm-end h2 { margin: 0 0 6px; font: 900 30px Georgia, serif; color: #ffd36b; }
 .pm-end .pm-back, .pm-end button { display: inline-block; margin: 10px 6px 0; padding: 9px 14px; border-radius: 10px; font: 800 14px system-ui; text-decoration: none; cursor: pointer; }
