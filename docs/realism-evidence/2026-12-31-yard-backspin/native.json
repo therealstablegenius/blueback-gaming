@@ -1,0 +1,53 @@
+{
+  "revision": "170",
+  "axisTests": [
+    {
+      "x": 6,
+      "z": -9,
+      "side": -1,
+      "beforeDegrees": 60.280834939891534,
+      "afterDegrees": 0
+    },
+    {
+      "x": -6,
+      "z": -9,
+      "side": -1,
+      "beforeDegrees": 60.28083493989157,
+      "afterDegrees": 0
+    },
+    {
+      "x": 6,
+      "z": 9,
+      "side": 1,
+      "beforeDegrees": 60.28083493989155,
+      "afterDegrees": 0
+    },
+    {
+      "x": -6,
+      "z": 9,
+      "side": 1,
+      "beforeDegrees": 60.28083493989155,
+      "afterDegrees": 0
+    },
+    {
+      "x": 0,
+      "z": -8.7,
+      "side": -1,
+      "beforeDegrees": 0,
+      "afterDegrees": 0
+    },
+    {
+      "x": 0,
+      "z": 8.7,
+      "side": 1,
+      "beforeDegrees": 0,
+      "afterDegrees": 0
+    }
+  ],
+  "freshLaunches": 3,
+  "perfectReleases": 435,
+  "poorReleases": 200,
+  "poorMade": 37,
+  "bytePreservation": "pass",
+  "result": "pass"
+}
