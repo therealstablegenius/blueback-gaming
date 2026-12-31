@@ -1,4 +1,4 @@
-** 
+/**
  * ============================================================================
  * BLUEBACK GAMING — HYPER-AEROSPACE SIMULATION KERNEL (v6.20) · Howard Rice
  * ============================================================================
@@ -262,6 +262,8 @@ export class HyperAerospaceCore {
     this._k4 = new Float64Array(13);
     this._tmp = new Float64Array(13);
     this.force = new Float64Array(3);
+    this.autopilotEngaged = false;
+    this.groundHeight = 0.0;
     this.telemetry = new Float64Array(6); // v5.x compatibility surface, updated at the end of step(): [0] altitude MSL, [1] speed, [2] Mach, [3] qBar, [4] vertical accel in g, [5] deterministic state hash. Paramotor, jet and KC-3D flight consumers read telemetry[5] — the v6 rewrite dropped this array and every one of them threw on its first airborne step.
     this.torque = new Float64Array(3);
     this.externalForce = new Float64Array(3);
@@ -328,6 +330,12 @@ export class HyperAerospaceCore {
       fy = fy + 2.0 * (qw * uvy + uuvy);
       fz = fz + 2.0 * (qw * uvz + uuvz);
     }
+    // Only the external force may be body-relative. Control forces are world-space.
+    const force = this.autopilotEngaged ? this.gnc.cmdForce : this.force;
+    const torque = this.autopilotEngaged ? this.gnc.cmdTorque : this.torque;
+    fx += force[0];
+    fy += force[1];
+    fz += force[2];
     fy -= this.mass * g;
     const vx = s[3], vy = s[4], vz = s[5];
 
@@ -493,12 +501,14 @@ export class HyperAerospaceCore {
       cgMy = cgOffset * bodyFz;
       cgMz = -cgOffset * bodyFy;
     }
-    outK[10] = (this.torque[0] + aeroTx + cgMx) * this.invInertia[0] * invScale;
-    outK[11] = (this.torque[1] + aeroTy + cgMy) * this.invInertia[1] * invScale;
-    outK[12] = (this.torque[2] + aeroTz + cgMz) * this.invInertia[2] * invScale;
+    outK[10] = (torque[0] + aeroTx + cgMx) * this.invInertia[0] * invScale;
+    outK[11] = (torque[1] + aeroTy + cgMy) * this.invInertia[1] * invScale;
+    outK[12] = (torque[2] + aeroTz + cgMz) * this.invInertia[2] * invScale;
   }
 
   step() {
+    // Hold one guidance command across all four RK4 stages, preserving manual inputs.
+    if (this.autopilotEngaged) this.gnc.computeGuidance(this.state, this.mass, this.maxThrust);
     this.geodesy.computeLocalOmega(this._omega);
     this._evalDerivative(this.state, this._k1);
     for (let i = 0; i < 13; i++) this._tmp[i] = this.state[i] + 0.5 * this.dt * this._k1[i];
@@ -509,6 +519,10 @@ export class HyperAerospaceCore {
     this._evalDerivative(this._tmp, this._k4);
     for (let i = 0; i < 13; i++) {
       this.state[i] += (this.dt / 6.0) * (this._k1[i] + 2*this._k2[i] + 2*this._k3[i] + this._k4[i]);
+    }
+    if (this.state[1] <= this.groundHeight) {
+      this.state[1] = this.groundHeight;
+      if (this.state[4] < 0) this.state[4] = 0;
     }
     if (this.normalizeQuat) {
       const qw = this.state[6], qx = this.state[7], qy = this.state[8], qz = this.state[9];
