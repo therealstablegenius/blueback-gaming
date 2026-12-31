@@ -1,0 +1,13 @@
+{
+  "asset": "Number One Fan original work tray and typewriter support",
+  "source": "Original procedural boxes authored for Howard Rice Media's existing game; no external reference image or model acquired. Existing game dimensions are authored not a verified real-world measurement.",
+  "scope": "Existing non-geospatial narrative prop, no new map geometry or acquisition",
+  "parts": [
+    {"purpose":"wood supports","quantity":4,"sizeMetres":[0.075,0.91,0.075],"geometry":"shared BoxGeometry","material":{"existing":"MAT.wood","albedo":"#6e4f2a","roughness":0.85,"metalness":0}},
+    {"purpose":"typewriter runners","quantity":2,"sizeMetres":[0.065,0.02,0.44],"geometry":"shared BoxGeometry","material":{"existing":"MAT.black","albedo":"#0d0d0f","roughness":0.6,"metalness":0}}
+  ],
+  "geometryObjectsAdded":2,"renderedTrianglesAdded":72,"addedMeshCount":6,
+  "quality":"same procedural parts at desktop and mobile; no textures, tier switching or new dependencies",
+  "collider":"unchanged; no additional blocking collision",
+  "redistribution":"Original new project-authored primitives; existing Three license/dependency unchanged"
+}
