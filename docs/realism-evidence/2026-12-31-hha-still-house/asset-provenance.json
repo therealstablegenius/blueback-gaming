@@ -1,0 +1,20 @@
+{
+  "asset": "still-house wedding band and mug",
+  "title": "Hell's Half Acre",
+  "source": "Original Blueback sprite and opening story in parent cd5a15666cc912854da166b3b319bca0790f61be; new hand-authored Canvas2D vector-like raster shapes; no external asset, copied model, imagery, trademark or audio.",
+  "assetClass": "stylized original 2D sprite; no real-world mapping or PBR",
+  "canvasPixels": [144,144],
+  "existingCache": true,
+  "newImagesDownloaded": 0,
+  "newRuntimeAssetBytes": 0,
+  "newTextureObjects": 0,
+  "beforeRingOuterWidthPixels": 28,
+  "afterRingOuterWidthPixels": 16.6,
+  "tabletopStartY": 79,
+  "ringLowerEdgeY": 79.2,
+  "mugFootLowerEdgeY": 80.3,
+  "metricCalibration": false,
+  "collision": "unchanged decorative objective sprite",
+  "qualityTiers": "same existing adaptive canvas caps; no new tiers",
+  "limits": "original artistic proportions, no hardware/device performance claim"
+}

@@ -67,7 +67,23 @@ function sprite(type){
  else if(type==='debris'){for(let i=0;i<12;i++){let x=10+hash(i*4)*124,y=94+hash(i*4+1)*40;line(x,y,x+8+hash(i+30)*17,y-6,i%2?'#a2a19a':'#614939',3)}}
  else if(type==='boxcar'){rect(4,25,136,87,'#6b4536');for(let i=7;i<137;i+=9)rect(i,27,2,80,'#49382f');rect(47,26,53,85,'#543c33');rect(0,109,144,9,'#252a26');oval(32,123,14,10,'#1b221f');oval(112,123,14,10,'#1b221f');}
  else if(type==='door'||type==='fence'){rect(19,10,106,128,'#503f2f');rect(25,16,94,119,'#252a24');for(let i=28;i<120;i+=8)line(i,18,i,135,'#737566',1);for(let i=22;i<135;i+=8)line(26,i,119,i,'#636b5e',1);line(22,12,22,139,'#a18e69',4);line(122,12,122,139,'#a18e69',4);oval(107,78,4,4,'#ce9a58');}
- else if(type==='table'||type==='ring'||type==='ledger'){rect(18,85,108,9,'#644634');rect(25,94,8,40,'#4a3225');rect(111,94,8,40,'#4a3225');rect(15,79,114,8,'#907052');if(type==='ring'){g.strokeStyle='#fac96a';g.lineWidth=4;g.beginPath();g.ellipse(65,74,12,5,0,0,TAU);g.stroke();rect(82,66,30,14,'#c2bda3');for(let i=68;i<79;i+=3)line(86,i,107,i,'#665e4b',1)}if(type==='ledger'){rect(35,61,77,18,'#2a1915');rect(40,64,66,12,'#6f5a43');line(72,64,72,76,'#33271d',2);rect(45,65,20,2,'#bcac81');line(80,67,101,67,'#9c8e6c',1)}}
+ else if(type==='table'||type==='ring'||type==='ledger'){rect(18,85,108,9,'#644634');rect(25,94,8,40,'#4a3225');rect(111,94,8,40,'#4a3225');rect(15,79,114,8,'#907052');if(type==='ring'){
+  // The Still House: original stylized brass wedding band and stoneware mug.
+  // All art stays in this existing sprite; the contact shadows meet the
+  // painted tabletop at y=79, not a new floor, collider, or world object.
+  line(19,83,48,83,'#705139',.8);line(70,85,123,85,'#806044',.8);
+  oval(63,80,10,1.2,'#3b2a1d66');oval(94,80,11,1.5,'#3b2a1d88');
+  // A slightly foreshortened band: dark lower edge and restrained warm glint.
+  g.strokeStyle='#785323';g.lineWidth=2.6;g.beginPath();g.ellipse(62,75.2,7,2.7,0,0,TAU);g.stroke();
+  g.strokeStyle='#d7ab5a';g.lineWidth=1.8;g.beginPath();g.ellipse(62,74.6,7,2.7,0,0,TAU);g.stroke();
+  g.strokeStyle='#ffe6a0';g.lineWidth=1;g.beginPath();g.ellipse(62,74.6,7,2.7,0,Math.PI,Math.PI*1.76);g.stroke();
+  // Hollow, attached handle first, then the body occludes the left join.
+  g.strokeStyle='#70685c';g.lineWidth=2.8;g.beginPath();g.ellipse(101,69,5,5.1,0,0,TAU);g.stroke();
+  g.strokeStyle='#b8b1a0';g.lineWidth=1;g.beginPath();g.ellipse(101,68.6,5,5.1,0,Math.PI*1.5,Math.PI*2.5);g.stroke();
+  oval(92,77.7,8,2.6,'#777365');rect(84,62,16,15.7,'#a69f8d');rect(85,63,2,13,'#c7beaa');rect(97,63,3,13,'#817b6d');
+  oval(92,62,8,3.3,'#d0c6b1');oval(92,62,6.5,2.1,'#594638');
+  line(87,61.2,92,60.6,'#e7dcc1',.8);
+ }if(type==='ledger'){rect(35,61,77,18,'#2a1915');rect(40,64,66,12,'#6f5a43');line(72,64,72,76,'#33271d',2);rect(45,65,20,2,'#bcac81');line(80,67,101,67,'#9c8e6c',1)}}
  else if(type==='rope'||type==='shaft'){rect(3,104,138,31,'#161e19');oval(72,111,56,19,'#050a09');if(type==='rope'){for(let i=17;i<125;i+=4){line(72,i,72+Math.sin(i*.2)*2,i+5,i%8?'#ac8850':'#5c4831',5)}line(48,17,92,17,'#7c4b39',6)}}
  else if(type==='rock'||type==='roots'||type==='bones'){for(let i=0;i<9;i++){let x=15+hash(i+3)*112,y=100+hash(i+1)*30;oval(x,y,11+hash(i+15)*24,7+hash(i+14)*12,i%2?'#414c40':'#303d35')}if(type==='roots')for(let i=0;i<13;i++){let x=hash(i+41)*144;line(x,4,x+Math.sin(i)*18,110,'#4b4c30',3)}if(type==='bones'){for(let i=0;i<5;i++)line(25+i*16,110,40+i*16,128,'#a79c7b',4);oval(82,106,13,10,'#9c9076');oval(78,105,2,2,'#1a1d18');oval(86,105,2,2,'#1a1d18')}}
  else if(type==='reeds'||type==='web'){for(let i=0;i<18;i++){let x=hash(i+9)*144,y=60+hash(i+19)*65;line(x,135,x+Math.sin(i)*12,y,'#6a7451',1.6)}if(type==='web'){let x=72,y=35;for(let i=0;i<9;i++){let a=i*TAU/9;line(x,y,x+Math.cos(a)*68,y+Math.sin(a)*47,'#b1baab88',1)}for(let r=1;r<=5;r++){g.beginPath();for(let i=0;i<=9;i++){let a=i*TAU/9;let p=x+Math.cos(a)*r*12,q=y+Math.sin(a)*r*8;i?g.lineTo(p,q):g.moveTo(p,q)}g.strokeStyle='#ccd2c099';g.lineWidth=1;g.stroke()}}}

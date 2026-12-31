@@ -1,0 +1,144 @@
+{
+  "main": "2b898fc0e8bc270590b61d79be41f597d593ea67",
+  "parent": "cd5a15666cc912854da166b3b319bca0790f61be",
+  "parentWorkflowCount": 26,
+  "parentWorkflowBlobsMatchMain": true,
+  "review": [
+    {
+      "name": "anatomy-build.yml",
+      "sha": "b3ffc63391301558af70483e7c0d6ddb8cac3bc8",
+      "trigger": "# Builds the 3D human body for the Blueback Institute anatomy explorer from\n# BodyParts3D (© The Database Center for Life Science, CC BY 4.0).\n# Howard approved (Dec 25, 2026) having GitHub's runners download the public\n# source data; only the compact converted .glb files are committed.\nname: Anatomy build\non:\n  workflow_dispatch:\n    inputs:\n      mode: {description: 'probe (list the data) or build', default: 'probe'}"
+    },
+    {
+      "name": "court-audit-gate.yml",
+      "sha": "11b43dd95d5930a7e26d24828931344681c924b2",
+      "trigger": "name: Fictional Court Audit Gate\non:\n  pull_request:\n    paths:\n      - \"sim/court/**\"\n      - \".github/workflows/court-audit-gate.yml\"\n      - \"package-lock.json\"\n      - \"package.json\"\n  push:\n    branches: [main]\n    paths:\n      - \"sim/court/**\"\n      - \".github/workflows/court-audit-gate.yml\"\n      - \"package-lock.json\"\n      - \"package.json\""
+    },
+    {
+      "name": "deploy-azure.yml",
+      "sha": "8f89adea795d554b68d193a7144aa66c1ebd32d0",
+      "trigger": "name: Deploy casino to Azure\n\n# Separate from the Cloudflare deploy. Every push builds and tests the real\n# container; only main deploys, and only once azure/setup.sh has been run and\n# its values are saved as repository variables.\non:\n  push:\n    branches: [main, 'azure-**']\n  workflow_dispatch:\n"
+    },
+    {
+      "name": "deploy-casino.yml",
+      "sha": "13b0b8aec1fb606b8a7c4757243d94d3ed641f12",
+      "trigger": "name: Deploy casino (bluebackgaming worker)\n\non:\n  push:\n    branches: [main]\n  workflow_dispatch:\n"
+    },
+    {
+      "name": "deploy-school-simulators.yml",
+      "sha": "83c849a92297af9c509fb0c543ed4dc392fdd6f2",
+      "trigger": "name: Deploy school simulators only\non:\n  push:\n    branches: ['school/reconcile-main-20261230']\n    paths:\n      - 'school-simulators/**'\n      - 'institute/**'\n      - 'axiom0-casino/floor/*-school.*'\n      - 'wrangler.school-simulators*.jsonc'\n      - '.github/workflows/deploy-school-simulators.yml'\n  workflow_dispatch:"
+    },
+    {
+      "name": "graphics-aerospace-npc.yml",
+      "sha": "b12ed6ed86a1d6f95edc9d1e88e63fe1ceef1363",
+      "trigger": "name: KC3D optional civil NPC aerospace\non:\n  pull_request:\n    paths:\n      - 'axiom0-casino/floor/npc-aerospace-core.js'\n      - 'axiom0-casino/floor/kc-air-npcs.js'\n      - 'axiom0-casino/floor/kc-3d.js'\n      - 'axiom0-casino/floor/kc-3d.html'\n      - 'deploy/check-kc-air-npcs.mjs'\n      - '.github/workflows/graphics-aerospace-npc.yml'"
+    },
+    {
+      "name": "graphics-bullet-cab.yml",
+      "sha": "9d4060084b9c85c66b54759131eee8ccc0f1d47c",
+      "trigger": "name: Show-Me Bullet cab display regression\non:\n  pull_request:\n    paths:\n      - 'axiom0-casino/floor/bullet-cab.js'\n      - 'deploy/bullet-cab-paired.mjs'\n      - '.github/workflows/graphics-bullet-cab.yml'"
+    },
+    {
+      "name": "graphics-domino-inspect.yml",
+      "sha": "aa402b827251de76e7f66a8a88dd323211a6db27",
+      "trigger": "name: Domino chain paired evidence\non:\n  pull_request:\n    paths:\n      - 'public/room.js'\n      - 'public/room.css'\n      - 'deploy/domino-inspect-pair.mjs'\n      - '.github/workflows/graphics-domino-inspect.yml'"
+    },
+    {
+      "name": "graphics-doobe-classroom.yml",
+      "sha": "b23b6e14a8df923534b71fe0dc5e7163d7223843",
+      "trigger": "name: Mr DooBeFlunkin classroom visual pair\non:\n  pull_request:\n    paths:\n      - 'axiom0-casino/floor/story-engine.js'\n      - 'axiom0-casino/floor/doobeflunkin.html'\n      - 'axiom0-casino/floor/misfits.css'\n      - 'deploy/check-doobe-classroom.mjs'\n      - '.github/workflows/graphics-doobe-classroom.yml'"
+    },
+    {
+      "name": "graphics-floor-domino.yml",
+      "sha": "90b368982dc91363e562cad2076cf7e3a426afcf",
+      "trigger": "name: Floor domino face and navigation\non:\n  pull_request:\n    paths:\n      - 'axiom0-casino/floor/dominoes.js'\n      - 'axiom0-casino/floor/floor.css'\n      - 'deploy/check-floor-domino-*.mjs'\n      - '.github/workflows/graphics-floor-domino.yml'"
+    },
+    {
+      "name": "graphics-gate.yml",
+      "sha": "afa7e9edd0c9dcd845a972ec73f5eb068baaf02d",
+      "trigger": "name: Graphics gate (AXIOM pipeline)\n\n# Rebuilds the compressed assets and re-renders fixed views on every pull request that touches the\n# graphics pipeline or its source models. A visible change fails the check until the new baseline is\n# reviewed and committed. This never deploys anything.\non:\n  pull_request:\n    paths:\n      - 'engine/axiom/**'\n      - 'assets/photoreal/**'\n      - 'axiom0-casino/floor/kc3d/*.glb'\n      - '.github/workflows/graphics-gate.yml'\n  workflow_dispatch:\n"
+    },
+    {
+      "name": "graphics-i70-focus.yml",
+      "sha": "9d4edad576834d0174773690b7c9385691b56de6",
+      "trigger": "name: I-70 focus and input paired gate\non:\n  pull_request:\n    paths:\n      - 'axiom0-casino/floor/i70.js'\n      - 'deploy/test-i70-focus.mjs'\n      - 'deploy/i70-focus-pair.mjs'\n      - '.github/workflows/graphics-i70-focus.yml'"
+    },
+    {
+      "name": "graphics-i70-road-wear.yml",
+      "sha": "a620e38030de9ee5afc628d57fdcceb09b11d00c",
+      "trigger": "name: I-70 fallback road wear evidence\non:\n  pull_request:\n    paths:\n      - 'axiom0-casino/floor/i70.js'\n      - 'deploy/check-i70-road-wear.mjs'\n      - '.github/workflows/graphics-i70-road-wear.yml'"
+    },
+    {
+      "name": "graphics-live.yml",
+      "sha": "7368d73599b081af0e7db90e55d18ea04b60a140",
+      "trigger": "name: Graphics gate (live games)\n\n# Screenshots real casino pages from the built site, plus the engine bundles under the production CSP.\n# The lab gate is graphics-gate.yml. This never deploys anything and does not gate deploys.\non:\n  pull_request:\n    paths:\n      - 'axiom0-casino/floor/**'\n      - 'engine/axiom/**'\n      - 'deploy/build-*.mjs'\n      - 'deploy/basis-csp.mjs'\n      - 'src/site-assets.ts'\n      - 'local.mjs'\n      - 'package.json'\n      - '.github/workflows/graphics-live.yml'\n  workflow_dispatch:\n"
+    },
+    {
+      "name": "graphics-truth-modal.yml",
+      "sha": "79309a307b72a4bfe2f2fb69eb84157d7c5556f2",
+      "trigger": "name: Truth modal priority evidence\non:\n  pull_request:\n    paths:\n      - 'axiom0-casino/floor/truth-ave.*'\n      - 'axiom0-casino/floor/sexchun8.js'\n      - 'deploy/check-truth-modal-priority.mjs'\n      - '.github/workflows/graphics-truth-modal.yml'"
+    },
+    {
+      "name": "homes-worker.yml",
+      "sha": "0378bad464f202c505f68e24993bf690616f1ef3",
+      "trigger": "# Homes for sale in Kansas City 3D, looked after around the clock. See tools/homes/worker.py and tools/homes/README.md.\n# It changes only the HOMES store at Cloudflare. It never commits, deploys or touches a game.\nname: Homes worker\non:\n  schedule:\n    - cron: '17 * * * *'   # every hour, all day, every day\n  workflow_dispatch:\n    inputs:\n      force: { description: 'Load the drop even if it is unchanged or much smaller', type: boolean, default: false }"
+    },
+    {
+      "name": "in-the-margin.yml",
+      "sha": "ad9f3ffa8037b94481afdf2cd391468e7bbc87bd",
+      "trigger": "# The In the Margin worker. A machine plays the whole game before anything goes live, and plays the live game every day.\n# If the live game breaks it puts the last version that passed back up, and opens an issue.\nname: In the Margin\non:\n  push:\n    branches: [main]\n    paths: ['in-the-margin/**', '.github/workflows/in-the-margin.yml']\n  schedule:\n    - cron: '17 11 * * *'   # 5:17 AM Central (6:17 in summer)\n  workflow_dispatch:"
+    },
+    {
+      "name": "kc-municipal-release.yml",
+      "sha": "0c88bcf067af0cabcf0b2632590ea341eaf32d46",
+      "trigger": "name: KC municipal release verification\non:\n  pull_request:\n    paths:\n      - 'axiom0-casino/floor/kc-*.js'\n      - 'axiom0-casino/floor/kc-*.html'\n      - 'axiom0-casino/floor/kc-*.css'\n      - 'axiom0-casino/floor/public-safety-manager.js'\n      - 'axiom0-casino/floor/courtroom.js'\n      - 'axiom0-casino/floor/underground-store.js'\n      - 'axiom0-casino/floor/prison-sim.js'\n      - 'test-kc-map.mjs'\n      - 'test-public-safety-manager.mjs'\n      - 'deploy/build-casino.mjs'\n      - '.github/workflows/kc-municipal-release.yml'"
+    },
+    {
+      "name": "london-gauge.yml",
+      "sha": "60e468263b51494354a56257ab5864f7ecf59d15",
+      "trigger": "name: Regional public water levels\non:\n  pull_request:\n    paths:\n      - 'axiom0-casino/floor/live-feeds.js'\n      - 'deploy/test-london-gauge.mjs'\n      - 'deploy/check-london-gauge.mjs'\n      - 'deploy/check-anchorage-gauge.mjs'\n      - 'deploy/check-stl-gauge.mjs'\n      - '.github/workflows/london-gauge.yml'"
+    },
+    {
+      "name": "map-worker.yml",
+      "sha": "9d29c694fd84960affbc27a524c3b67b81aa7daf",
+      "trigger": "# Adds real streets for the games: St. Louis first, then the world. See maps/README.md and deploy/map-worker.mjs.\nname: Map worker\non:\n  schedule:\n    - cron: '41 4 * * *'   # 10:41 PM Central (11:41 PM in summer), before the night's episodes are made\n  workflow_dispatch:\n    inputs:\n      count: { description: 'How many places', default: '8' }\n      only: { description: 'Or just these ids, with commas', default: '' }"
+    },
+    {
+      "name": "misfits-two-preview-gate.yml",
+      "sha": "4b98ccb92a69f8317a8720513dd77cfc14f74d81",
+      "trigger": "name: Misfits two games publication gate\non:\n  push:\n    branches: ['release/misfits-two-preview-games-20261229']\n  workflow_dispatch:"
+    },
+    {
+      "name": "monitor.yml",
+      "sha": "cba2aa988240025d6a5998c5a45479cda78239a1",
+      "trigger": "name: Monitor bluebackgaming.com\n\n# Every 10 minutes: pages, game code, APIs and live hubs. After every deploy: a deep run that also\n# joins the Arena for a moment. Anything red opens (or updates) one \"Site monitor\" issue — GitHub emails\n# Howard — and the issue closes itself when everything is green again.\non:\n  schedule:\n    - cron: '*/10 * * * *'\n    - cron: '7 * * * *'   # hourly: real-browser game boot test\n  workflow_run:\n    workflows: ['Deploy casino (bluebackgaming worker)']\n    types: [completed]\n  workflow_dispatch:\n"
+    },
+    {
+      "name": "reserve-voices.yml",
+      "sha": "6569ba03851a0ffcc8c3866dcbc92c8ab866fcae",
+      "trigger": "# Puts every reserve recording in Azure, and records any that don't exist yet. Does nothing until azure/voices.sh has been run.\n# It never changes the repository or the live site.\nname: Reserve voices to Azure\non:\n  push:\n    branches: [main]\n    paths: ['reserve/**', '.github/workflows/reserve-voices.yml']\n  workflow_dispatch:"
+    },
+    {
+      "name": "scream-release-gate.yml",
+      "sha": "351c73f4fb08966c709e56db1b0a2cd1450455eb",
+      "trigger": "name: No One Can Hear You Scream release gate\non:\n  pull_request:\n    paths:\n      - 'public/no-one-can-hear-you-scream/**'\n      - 'tests/no-one-can-hear-you-scream/**'\n      - '.github/workflows/scream-release-gate.yml'"
+    },
+    {
+      "name": "the-don-release-gate.yml",
+      "sha": "c6595d8d89a6e383b2e1029f70438503de25ab36",
+      "trigger": "name: THE DON release gate\non:\n  push:\n    branches: [the-don-release]"
+    },
+    {
+      "name": "voice-worker.yml",
+      "sha": "d6973fbcb17abd0307ced6890545eca5500da073",
+      "trigger": "# Every game narrated: records any line that is new or changed, on ten machines at once. See deploy/narrate-lines.mjs.\nname: Voice worker\non:\n  schedule:\n    - cron: '23 9 * * *'   # 3:23 AM Central\n  workflow_dispatch:\n  push:\n    branches: [voices]     # record there first, so nothing goes live half voiced"
+    }
+  ],
+  "candidateWorkflow": "pull_request only on exact parent; job requires exact feature head and same repo; contents read; no deployments",
+  "mapWorkerState": "disabled_manually",
+  "productionWorkflows": [
+    "main Worker success 53054582603",
+    "main Azure failure 53054582503"
+  ]
+}

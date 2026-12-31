@@ -1,0 +1,56 @@
+✔ original analog dial contains 60 interval marks and three coaxial hands on same-sized canvas (15.662088ms)
+✔ hands follow physically proportional clockwise periods, including hour and 12-hour wrap (8.728857ms)
+✔ only one clock canvas; no repaint during same whole second, reduced motion freezes at midnight (5.039477ms)
+✔ unrelated static table sprite still uses its original single cache entry (2.483373ms)
+✔ Hell’s Half Acre route, CSP and isolated Misfits release card (11.250598ms)
+✔ 23 sequences, 46 objectives, same-world lore and all 15 web guide assets (11.596189ms)
+✖ the ring is a compact foreshortened original band seated against the existing tabletop (15.244788ms)
+✖ stoneware mug has a hollow handle attached to body, interior rim, foot and contact shadow (45.062282ms)
+✔ static art caches once, table and ledger keep their existing tabletop and 144px canvas (20.332837ms)
+ℹ tests 9
+ℹ suites 0
+ℹ pass 7
+ℹ fail 2
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 495.351486
+
+✖ failing tests:
+
+test at tests/hells-half-acre/still-house-prop.test.mjs:21:1
+✖ the ring is a compact foreshortened original band seated against the existing tabletop (15.244788ms)
+  AssertionError [ERR_ASSERTION]: band has lower contact edge
+      at TestContext.<anonymous> (file:///workspace/scratch/85ac98e392ba/tests/hells-half-acre/still-house-prop.test.mjs:27:10)
+      at Test.runInAsyncScope (node:internal/test_runner/test:882:14)
+      at Test.run (node:internal/test_runner/test:1432:25)
+      at Test.start (node:internal/test_runner/test:1292:17)
+      at startSubtestAfterBootstrap (node:internal/test_runner/harness:358:17) {
+    generatedMessage: false,
+    code: 'ERR_ASSERTION',
+    actual: null,
+    expected: true,
+    operator: '==',
+    diff: 'simple'
+  }
+
+test at tests/hells-half-acre/still-house-prop.test.mjs:35:1
+✖ stoneware mug has a hollow handle attached to body, interior rim, foot and contact shadow (45.062282ms)
+  AssertionError [ERR_ASSERTION]: The expression evaluated to a falsy value:
+  
+    assert.ok(handle&&body&&foot&&interior&&shadow)
+  
+      at TestContext.<anonymous> (file:///workspace/scratch/85ac98e392ba/tests/hells-half-acre/still-house-prop.test.mjs:42:10)
+      at Test.runInAsyncScope (node:internal/test_runner/test:882:14)
+      at Test.run (node:internal/test_runner/test:1432:25)
+      at Test.processPendingSubtests (node:internal/test_runner/test:1004:18)
+      at Test.postRun (node:internal/test_runner/test:1572:19)
+      at Test.run (node:internal/test_runner/test:1497:12)
+      at async startSubtestAfterBootstrap (node:internal/test_runner/harness:358:3) {
+    generatedMessage: true,
+    code: 'ERR_ASSERTION',
+    actual: undefined,
+    expected: true,
+    operator: '==',
+    diff: 'simple'
+  }
