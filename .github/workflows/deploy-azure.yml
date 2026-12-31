@@ -29,6 +29,7 @@ jobs:
           npm install --no-audit --no-fund
           npm test
           npm run test:azure
+          node --test azure/test-traffic.mjs
       - name: Validate infrastructure
         run: for f in main budget voices; do az bicep build --file azure/$f.bicep --stdout > /dev/null; done
       - name: Build and smoke-test the container
@@ -59,7 +60,7 @@ jobs:
 
   deploy:
     needs: check
-    if: github.ref == 'refs/heads/main' && vars.AZURE_CLIENT_ID != ''
+    if: github.ref == 'refs/heads/azure-games-efc95ff-check' && vars.AZURE_RESOURCE_GROUP == 'rg-blueback-games-efc95ff' && vars.AZURE_CLIENT_ID != ''
     permissions:
       contents: read
       id-token: write
