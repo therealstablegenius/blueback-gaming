@@ -151,6 +151,10 @@ th {font-size:.85rem; color:#324d68; background:#f0f5f9}
 #playStatus {font-size:.9rem}
 #importBench {margin-top:10px; font-size:.9rem}
 #importBench::file-selector-button {background:#eef4ff; color:#1545b7; border:1px solid #b9cfef; border-radius:8px; padding:11px 14px; cursor:pointer; font:inherit; font-weight:650}
+#importPilot {margin-top:10px; font-size:.9rem}
+#importPilot::file-selector-button {background:#eef4ff; color:#1545b7; border:1px solid #b9cfef; border-radius:8px; padding:11px 14px; cursor:pointer; font:inherit; font-weight:650}
+.desk-list {margin:10px 0 0; padding-left:20px}
+.desk-list li {margin-top:5px}
 #speechStatus:not(:empty) {position:sticky; bottom:14px; width:fit-content; max-width:100%; margin:12px auto 0; background:var(--navy); color:white; padding:11px 18px; border-radius:10px; z-index:3; box-shadow:0 3px 16px #12324e33}
 .reflection label {margin:0; font-size:1.18rem; letter-spacing:-.025em}
 .reflection .toprow {margin-top:8px}
@@ -304,6 +308,11 @@ footer {padding-block:26px 40px; color:var(--muted); font-size:.9rem}
   <label for="importBench">Load local benchmark JSON</label><input id="importBench" type="file" accept=".json,application/json" multiple>
   <p id="importStatus" role="status" class="muted">No results loaded. Files stay on this device. Hardware details come from the file and are not independently verified.</p>
   <div id="bench"></div>
+ </div>
+ <div class="panel notes"><h2>Migration pilot desk · Preflight, policy and cost</h2><p>Load the pilot tools' JSON reports — the preflight report, a policy verdict, a cost review, the migration gates and the Part B rehearsal — and read them together in one place. Run the tools in the pilot package and load their output here. Files stay on this device. Figures come from the files and are not independently verified.</p>
+  <label for="importPilot">Load local pilot JSON reports</label><input id="importPilot" type="file" accept=".json,application/json" multiple>
+  <p id="pilotStatus" role="status" class="muted">No reports loaded.</p>
+  <div id="desk"></div>
  </div>
 </section>
 <div id="speechStatus" role="status"></div>
@@ -1102,5 +1111,135 @@ footer {padding-block:26px 40px; color:var(--muted); font-size:.9rem}
   show();
 })();
 
+</script>
+<script>
+// [BUILD-COMPLETED 2026-12-31] Migration pilot desk: aggregate the pilot
+// tools' JSON reports (preflight, policy, cost review, gates, rehearsal)
+// into one read-only view. Files are read locally; nothing is sent anywhere.
+(() => {
+  'use strict';
+  const $ = id => document.getElementById(id);
+  const node = (tag, content) => {
+    const e = document.createElement(tag);
+    if (content !== undefined) e.textContent = String(content);
+    return e;
+  };
+  function table(labels, rows) {
+    const wrap = node('div'), t = node('table');
+    wrap.className = 'table-wrap';
+    const head = node('thead'), hr = node('tr'), body = node('tbody');
+    for (const title of labels) { const th = node('th', title); th.scope = 'col'; hr.append(th); }
+    head.append(hr);
+    for (const row of rows) {
+      const tr = node('tr');
+      for (const v of row) tr.append(node('td', v));
+      body.append(tr);
+    }
+    t.append(head, body); wrap.append(t); return wrap;
+  }
+  const isObj = v => v !== null && typeof v === 'object' && !Array.isArray(v);
+  const str = (v, fallback = '—') => (typeof v === 'string' && v.trim()) ? v : fallback;
+  const num = v => (typeof v === 'number' && Number.isFinite(v)) ? v : null;
+
+  function classify(data) {
+    if (!isObj(data)) return null;
+    if (typeof data.mode === 'string' && data.mode.startsWith('Read-only rehearsal') && Array.isArray(data.steps)) return 'rehearsal';
+    if (typeof data.mode === 'string' && isObj(data.policy) && Array.isArray(data.model)) return 'preflight';
+    if (typeof data.decision === 'string' && isObj(data.unverified_by_row)) return 'policy';
+    if (typeof data.month === 'string' && Array.isArray(data.rows) && isObj(data.total)) return 'cost';
+    if (Array.isArray(data.gates) && typeof data.checked_on === 'string') return 'gates';
+    return null;
+  }
+
+  function policyBlocks(p, title) {
+    const blocks = [node('h3', title || 'Policy verdict')];
+    blocks.push(table(['Check', 'Result'], [
+      ['Decision', str(p.decision)],
+      ['Unverified services', num(p.unverified_services) ?? '—'],
+      ['All access marked verified', p.all_access_marked_verified === true ? 'Yes' : 'No'],
+      ['Spending authorized', p.spending_authorized === true ? 'Yes' : 'No'],
+      ['Cloud integration authorized', p.cloud_integration_authorized === true ? 'Yes' : 'No']
+    ]));
+    if (isObj(p.unverified_by_row)) {
+      const pending = Object.entries(p.unverified_by_row).filter(([, v]) => Array.isArray(v) && v.length);
+      if (pending.length) blocks.push(table(['Row', 'Still unverified'], pending.map(([r, v]) => [r, v.join(', ')])));
+    }
+    return blocks;
+  }
+
+  function gatesBlocks(g) {
+    const rows = (Array.isArray(g.gates) ? g.gates : []).filter(isObj).map(e => [
+      str(e.gate), str(e.name),
+      str(e.status) + (e.gate === 'CREDIT' && num(e.days_remaining) !== null ? ' · ' + e.days_remaining + ' days to ' + str(e.expires) : '')
+    ]);
+    return [node('h3', 'Migration gates · checked ' + str(g.checked_on)), table(['Gate', 'Name', 'Status'], rows)];
+  }
+
+  function preflightBlocks(data) {
+    const blocks = [node('h3', 'Preflight · ' + str(data.mode))];
+    const list = node('ul'); list.className = 'desk-list';
+    for (const line of [
+      'Pilot status: ' + str(data.pilot_status),
+      'Services reviewed locally: ' + (num(data.services_reviewed_locally) ?? '—'),
+      'New cloud spend in the report: $' + (num(data.new_cloud_spend_usd) ?? '—'),
+      'Account access: ' + str(data.account_access)
+    ]) list.append(node('li', line));
+    blocks.push(list);
+    if (isObj(data.policy)) blocks.push(...policyBlocks(data.policy, 'Policy verdict (inside the preflight report)'));
+    return blocks;
+  }
+
+  function costBlocks(c) {
+    const blocks = [node('h3', 'Cost review · ' + str(c.month) + ' (previous ' + str(c.previous_month) + ')')];
+    const t = c.total;
+    blocks.push(table(['', 'USD'], [
+      ['Total spend', str(t.spend_usd)], ['Total budget', str(t.budget_usd)],
+      ['Against budget', str(t.vs_budget_usd)],
+      ['Change vs previous', str(t.change_usd) + (t.change_pct ? ' (' + t.change_pct + '%)' : '')]
+    ]));
+    const flagged = c.rows.filter(r => isObj(r) && Array.isArray(r.flags) && r.flags.length);
+    if (flagged.length) blocks.push(table(['Row', 'Spend (USD)', 'Flags'], flagged.map(r => [str(r.blueprintRow), str(r.spend_usd), r.flags.join(', ')])));
+    if (Array.isArray(c.warnings) && c.warnings.length) {
+      const list = node('ul'); list.className = 'desk-list';
+      for (const w of c.warnings) if (typeof w === 'string') list.append(node('li', w));
+      blocks.push(list);
+    }
+    return blocks;
+  }
+
+  function rehearsalBlocks(r) {
+    const blocks = [node('h3', 'Part B rehearsal · ' + str(r.checked_on))];
+    if (Array.isArray(r.steps)) {
+      blocks.push(table(['Time', 'State', 'Step'], r.steps.filter(isObj).map(s => [str(s.time), str(s.state), str(s.step)])));
+    }
+    if (typeof r.verdict === 'string') blocks.push(node('p', r.verdict));
+    return blocks;
+  }
+
+  const builders = {preflight: preflightBlocks, policy: p => policyBlocks(p), cost: costBlocks, gates: gatesBlocks, rehearsal: rehearsalBlocks};
+  const labels = {preflight: 'preflight report', policy: 'policy verdict', cost: 'cost review', gates: 'migration gates', rehearsal: 'Part B rehearsal'};
+  let batch = 0;
+  $('importPilot').onchange = async e => {
+    const ticket = ++batch, files = Array.from(e.target.files);
+    const blocks = [], loaded = [];
+    $('desk').replaceChildren();
+    try {
+      if (!files.length || files.length > 12) throw new Error('File count');
+      for (const f of files) {
+        if (f.size > 262144) throw new Error('Size');
+        const data = JSON.parse(await f.text());
+        const kind = classify(data);
+        if (!kind) throw new Error('Unknown report shape');
+        blocks.push(...builders[kind](data));
+        loaded.push(labels[kind]);
+      }
+      if (ticket !== batch) return;
+      $('desk').replaceChildren(...blocks);
+      $('pilotStatus').textContent = 'Loaded ' + files.length + ' local report(s): ' + loaded.join(', ') + '. Figures are supplied by the files and are not independently verified.';
+    } catch {
+      if (ticket === batch) $('pilotStatus').textContent = 'Invalid report file. Choose unmodified JSON output from the pilot tools (preflight, policy, cost review, gates or rehearsal), each 256 KiB or less. Nothing imported.';
+    }
+  };
+})();
 </script>
 </body></html>
