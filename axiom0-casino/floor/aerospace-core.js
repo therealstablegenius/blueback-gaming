@@ -1,6 +1,6 @@
 /**
  * ============================================================================
- * BLUEBACK GAMING — HYPER-AEROSPACE SIMULATION KERNEL (v6.4) · Howard Rice
+ * BLUEBACK GAMING — HYPER-AEROSPACE SIMULATION KERNEL (v6.13) · Howard Rice
  * ============================================================================
  * Architecture Standards:
  *  - NASA Power-of-Ten Flight Software Rules (zero dynamic allocation in step,
@@ -17,6 +17,8 @@
  *          zero-allocation local ENU Coriolis acceleration (-2ω×v) using GeodesyFrame.computeLocalOmega in RK4 derivative.
  *          Defaults (zero residual, origin omega) preserve short-run/lockstep numerical behavior; improves edge-case robustness & 6DOF fidelity for extended simulations without allocation.
  *          externalForceBodyFrame default false preserves bit-compatible ENU lockstep.
+ *  - v6.13: Zero-GC deterministic ground effect: optional groundEffect (default 0) scales CL by 1 + groundEffect * exp(-h / (0.3 * refSpan))
+ *           when altitude above ground < refSpan. Applied in aero force block. Defaults preserve exact prior numerical behavior.
  * ============================================================================
  */
 
@@ -262,6 +264,7 @@ export class HyperAerospaceCore {
     this.cnR = 0.0;
     this.refChord = 2.4;
     this.refSpan = 12.0;
+    this.groundEffect = 0.0;
     this.maxThrust = 48000.0;
     this.invInertia = new Float64Array([1.0 / 3200.0, 1.0 / 5400.0, 1.0 / 4800.0]);
     this.geodesy = new GeodesyFrame();
@@ -288,6 +291,18 @@ export class HyperAerospaceCore {
       fx -= vx * scale;
       fy -= vy * scale;
       fz -= vz * scale;
+      // Ground-effect lift (zero-GC, default off preserves prior lockstep)
+      if (this.cla !== 0.0 || this.cl0 !== 0.0 || this.groundEffect !== 0.0) {
+        const horiz = Math.hypot(vx, vz);
+        const alpha = horiz > 0.1 ? Math.atan2(vy, horiz) : 0.0;
+        let cl = this.cl0 + this.cla * alpha;
+        const h = Math.max(0.0, alt);
+        if (h < this.refSpan && this.groundEffect > 0.0) {
+          cl *= 1.0 + this.groundEffect * Math.exp(-h / (0.3 * this.refSpan));
+        }
+        const lift = qBar * this.refArea * cl;
+        fy += lift;
+      }
     }
     // Zero-GC local ENU Coriolis (-2 ω × v)
     const ox = this._omega[0], oy = this._omega[1], oz = this._omega[2];
