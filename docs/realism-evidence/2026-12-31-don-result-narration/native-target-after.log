@@ -1,0 +1,14 @@
+✔ all nine completed episodes restore their installed ending on result-screen opt-in, without completing twice (9.708198ms)
+ℹ [[1,1,"ending-1.mp3"],[2,1,"ending-2.mp3"],[3,1,"ending-3.mp3"],[4,1,"ending-4.mp3"],[5,1,"ending-5.mp3"],[6,1,"ending-6.mp3"],[7,1,"ending-7.mp3"],[8,1,"ending-8.mp3"],[9,1,"ending-9.mp3"]]
+✔ all nine failed episode results replay the original failure clip on opt-in, without inventing unlocks (9.282996ms)
+ℹ [[1,1,"failure.mp3"],[2,1,"failure.mp3"],[3,1,"failure.mp3"],[4,1,"failure.mp3"],[5,1,"failure.mp3"],[6,1,"failure.mp3"],[7,1,"failure.mp3"],[8,1,"failure.mp3"],[9,1,"failure.mp3"]]
+✔ a result that initially narrated stops on mute and starts from zero on each explicit opt-in only (1.924892ms)
+✔ outcome playback honors existing exact recording lookup; unrecorded banter remains visible and never generates media (1.138637ms)
+ℹ tests 4
+ℹ suites 0
+ℹ pass 4
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 460.141976

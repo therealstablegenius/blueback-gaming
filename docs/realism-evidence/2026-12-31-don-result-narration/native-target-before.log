@@ -1,0 +1,207 @@
+✖ all nine completed episodes restore their installed ending on result-screen opt-in, without completing twice (28.461125ms)
+ℹ [[1,0,null],[2,0,null],[3,0,null],[4,0,null],[5,0,null],[6,0,null],[7,0,null],[8,0,null],[9,0,null]]
+✖ all nine failed episode results replay the original failure clip on opt-in, without inventing unlocks (10.767642ms)
+ℹ [[1,0,null],[2,0,null],[3,0,null],[4,0,null],[5,0,null],[6,0,null],[7,0,null],[8,0,null],[9,0,null]]
+✖ a result that initially narrated stops on mute and starts from zero on each explicit opt-in only (1.533542ms)
+✔ outcome playback honors existing exact recording lookup; unrecorded banter remains visible and never generates media (3.231011ms)
+ℹ tests 4
+ℹ suites 0
+ℹ pass 1
+ℹ fail 3
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 419.342664
+
+✖ failing tests:
+
+test at the-don-tests/result-narration-toggle.test.mjs:45:1
+✖ all nine completed episodes restore their installed ending on result-screen opt-in, without completing twice (28.461125ms)
+  AssertionError [ERR_ASSERTION]: Expected values to be strictly deep-equal:
+  + actual - expected
+  
+    [
+      [
+        1,
+  +     0,
+  +     null
+  -     1,
+  -     'ending-1.mp3'
+      ],
+      [
+        2,
+  +     0,
+  +     null
+  -     1,
+  -     'ending-2.mp3'
+      ],
+      [
+        3,
+  +     0,
+  +     null
+  -     1,
+  -     'ending-3.mp3'
+      ],
+      [
+        4,
+  +     0,
+  +     null
+  -     1,
+  -     'ending-4.mp3'
+      ],
+      [
+        5,
+  +     0,
+  +     null
+  -     1,
+  -     'ending-5.mp3'
+      ],
+      [
+        6,
+  +     0,
+  +     null
+  -     1,
+  -     'ending-6.mp3'
+      ],
+      [
+        7,
+  +     0,
+  +     null
+  -     1,
+  -     'ending-7.mp3'
+      ],
+      [
+        8,
+  +     0,
+  +     null
+  -     1,
+  -     'ending-8.mp3'
+      ],
+      [
+        9,
+  +     0,
+  +     null
+  -     1,
+  -     'ending-9.mp3'
+      ]
+    ]
+  
+      at TestContext.<anonymous> (file://<local-fixture>/the-don-tests/result-narration-toggle.test.mjs:54:48)
+      at Test.runInAsyncScope (node:internal/test_runner/test:882:14)
+      at Test.run (node:internal/test_runner/test:1432:25)
+      at Test.start (node:internal/test_runner/test:1292:17)
+      at startSubtestAfterBootstrap (node:internal/test_runner/harness:358:17) {
+    generatedMessage: true,
+    code: 'ERR_ASSERTION',
+    actual: [ [ 1, 0, null ], [ 2, 0, null ], [ 3, 0, null ], [ 4, 0, null ], [ 5, 0, null ], [ 6, 0, null ], [ 7, 0, null ], [ 8, 0, null ], [ 9, 0, null ] ],
+    expected: [ [ 1, 1, 'ending-1.mp3' ], [ 2, 1, 'ending-2.mp3' ], [ 3, 1, 'ending-3.mp3' ], [ 4, 1, 'ending-4.mp3' ], [ 5, 1, 'ending-5.mp3' ], [ 6, 1, 'ending-6.mp3' ], [ 7, 1, 'ending-7.mp3' ], [ 8, 1, 'ending-8.mp3' ], [ 9, 1, 'ending-9.mp3' ] ],
+    operator: 'deepStrictEqual',
+    diff: 'simple'
+  }
+
+test at the-don-tests/result-narration-toggle.test.mjs:56:1
+✖ all nine failed episode results replay the original failure clip on opt-in, without inventing unlocks (10.767642ms)
+  AssertionError [ERR_ASSERTION]: Expected values to be strictly deep-equal:
+  + actual - expected
+  
+    [
+      [
+        1,
+  +     0,
+  +     null
+  -     1,
+  -     'failure.mp3'
+      ],
+      [
+        2,
+  +     0,
+  +     null
+  -     1,
+  -     'failure.mp3'
+      ],
+      [
+        3,
+  +     0,
+  +     null
+  -     1,
+  -     'failure.mp3'
+      ],
+      [
+        4,
+  +     0,
+  +     null
+  -     1,
+  -     'failure.mp3'
+      ],
+      [
+        5,
+  +     0,
+  +     null
+  -     1,
+  -     'failure.mp3'
+      ],
+      [
+        6,
+  +     0,
+  +     null
+  -     1,
+  -     'failure.mp3'
+      ],
+      [
+        7,
+  +     0,
+  +     null
+  -     1,
+  -     'failure.mp3'
+      ],
+      [
+        8,
+  +     0,
+  +     null
+  -     1,
+  -     'failure.mp3'
+      ],
+      [
+        9,
+  +     0,
+  +     null
+  -     1,
+  -     'failure.mp3'
+      ]
+    ]
+  
+      at TestContext.<anonymous> (file://<local-fixture>/the-don-tests/result-narration-toggle.test.mjs:64:48)
+      at Test.runInAsyncScope (node:internal/test_runner/test:882:14)
+      at Test.run (node:internal/test_runner/test:1432:25)
+      at Test.processPendingSubtests (node:internal/test_runner/test:1004:18)
+      at Test.postRun (node:internal/test_runner/test:1572:19)
+      at Test.run (node:internal/test_runner/test:1497:12)
+      at async startSubtestAfterBootstrap (node:internal/test_runner/harness:358:3) {
+    generatedMessage: true,
+    code: 'ERR_ASSERTION',
+    actual: [ [ 1, 0, null ], [ 2, 0, null ], [ 3, 0, null ], [ 4, 0, null ], [ 5, 0, null ], [ 6, 0, null ], [ 7, 0, null ], [ 8, 0, null ], [ 9, 0, null ] ],
+    expected: [ [ 1, 1, 'failure.mp3' ], [ 2, 1, 'failure.mp3' ], [ 3, 1, 'failure.mp3' ], [ 4, 1, 'failure.mp3' ], [ 5, 1, 'failure.mp3' ], [ 6, 1, 'failure.mp3' ], [ 7, 1, 'failure.mp3' ], [ 8, 1, 'failure.mp3' ], [ 9, 1, 'failure.mp3' ] ],
+    operator: 'deepStrictEqual',
+    diff: 'simple'
+  }
+
+test at the-don-tests/result-narration-toggle.test.mjs:66:1
+✖ a result that initially narrated stops on mute and starts from zero on each explicit opt-in only (1.533542ms)
+  AssertionError [ERR_ASSERTION]: Expected values to be strictly equal:
+  
+  1 !== 2
+  
+      at TestContext.<anonymous> (file://<local-fixture>/the-don-tests/result-narration-toggle.test.mjs:69:20)
+      at Test.runInAsyncScope (node:internal/test_runner/test:882:14)
+      at Test.run (node:internal/test_runner/test:1432:25)
+      at Test.processPendingSubtests (node:internal/test_runner/test:1004:18)
+      at Test.postRun (node:internal/test_runner/test:1572:19)
+      at Test.run (node:internal/test_runner/test:1497:12)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:1004:7) {
+    generatedMessage: true,
+    code: 'ERR_ASSERTION',
+    actual: 1,
+    expected: 2,
+    operator: 'strictEqual',
+    diff: 'simple'
+  }
