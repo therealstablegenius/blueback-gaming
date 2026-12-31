@@ -1,6 +1,6 @@
 ## 🟢 bluebackgaming.com — all checks passed
 
-2026-12-31T04:06Z · Independent verification (Incident #83 dedicated response)
+2026-12-31T04:10Z · Independent verification (Incident #83 dedicated response)
 
 ### Status
 All systems operational. Independent live checks confirm:
@@ -9,7 +9,7 @@ All systems operational. Independent live checks confirm:
 - / → 200 (Grand Lobby loads)
 - Truth Ave Relay (/truth-ave) → 308→200 (redirects to /casino-floor/truth-ave.html, content loads)
 - Kansas City in 3D (/kc-3d) → 308→200 (redirects to /casino-floor/kc-3d.html)
-- Killa City Arena (/arena) → 308→200 (redirects to /casino-floor/killa-city.html, content loads)
+- Killa City Arena (/arena, /killa-city) → 308→200 (redirects to /casino-floor/killa-city.html, content loads)
 - WebSocket hubs (/world/ws, /truth-ave/ws, /arena/ws) return expected 426 Upgrade Required on plain HTTP (route alive, no ghost players)
 - Recent aerospace kernel advances (v6.9+ zero-GC deterministic aerodynamic lift/moments from alpha/beta, prior CG shift, residual carry, Coriolis) deployed; defaults preserve prior lockstep behavior
 - Recent KC feature folds (Living Code, Truth Logistics, premium floor modules, municipal laws) on origin and compatible with live traffic
@@ -27,9 +27,9 @@ Prior Dec 23 DO/SQLite quota incident fully mitigated:
 Live verification continues to confirm stability under current load. Production exception logs remain useful for post-mortem but are no longer blocking recovery. Previously reported 401s on Truth Ave / Arena / WS hubs have not recurred.
 
 ### Verification performed this run
-- Live endpoints: /health (200), /game-rules (200), lobby (Grand Lobby loads), Truth Ave (308→200), KC-3D (308→200), Arena (308→200)
+- Live endpoints: /health (200), /game-rules (200), lobby (Grand Lobby loads), Truth Ave (308→200), KC-3D (308→200), Arena/Killa City (308→200)
 - WS hubs: /world/ws, /truth-ave/ws, /arena/ws all 426 as expected
-- Source inspection of src/index.ts (early returns for /health and /game-rules, ROUTES set, outer try/catch), src/outage.ts (clean 503 + Retry-After), src/site-assets.ts (SITE_REDIRECTS for /truth-ave, /arena, /kc-3d), and src/machine.ts (in-memory polls for rate limits) confirms mitigations intact.
+- Source inspection of src/index.ts (early returns for /health and /game-rules, ROUTES set, outer try/catch), src/outage.ts (clean 503 + Retry-After), src/site-assets.ts (SITE_REDIRECTS for /truth-ave, /arena, /kc-3d, /killa-city), and src/machine.ts (in-memory polls for rate limits) confirms mitigations intact.
 - Recent commits: aerospace kernel fidelity improvements (v6.9+ zero-GC aero), KC Living Code / Truth Logistics / premium folds, arena routing fix, monitor all-clear updates — all compatible with live uptime
 - Open site-monitor issue #347 remains (body green from prior deep run); scheduled monitor workflow continues
 - Updated this report only. All clear. No code changes required this run.
@@ -41,4 +41,4 @@ Recent zero-GC deterministic aerospace kernel advances (v6.9+ full aero lift/mom
 Production Worker / Durable Object exception logs from the original Dec 23 window would complete the forensic post-mortem. Not required for ongoing recovery.
 
 ---
-**This run (2026-12-31T04:06Z):** Independent live re-verification of /health (200 with {ok:true, mode:DEMO_ONLY}), /game-rules (200), lobby (200), Truth Ave (308→200), Arena (308→200), KC-3D (308→200), and WS hubs (426) confirmed. Source inspection of src/index.ts, src/outage.ts, src/site-assets.ts (redirects present), and src/machine.ts shows mitigations intact (early returns independent of DO, outer try/catch, clean 503 + Retry-After, in-memory rate limits for polls, routing for arena/truth-ave). Recent aerospace advances and KC feature folds reviewed as compatible. No 401s, no 500/1101, no downtime. No code changes required. Status remains all-clear for Incident #83.
+**This run (2026-12-31T04:10Z):** Independent live re-verification of /health (200 with {ok:true, mode:DEMO_ONLY}), /game-rules (200), lobby (200), Truth Ave (308→200), Arena/Killa City (308→200), KC-3D (308→200), and WS hubs (426) confirmed. Source inspection of src/index.ts, src/outage.ts, src/site-assets.ts (redirects present for arena/truth-ave/killa-city), and src/machine.ts shows mitigations intact (early returns independent of DO, outer try/catch, clean 503 + Retry-After, in-memory rate limits for polls, routing for arena/truth-ave). Recent aerospace advances and KC feature folds reviewed as compatible. No 401s, no 500/1101, no downtime. No code changes required. Status remains all-clear for Incident #83.
