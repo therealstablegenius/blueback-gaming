@@ -1,0 +1,85 @@
+✖ failed shield input during an exact recorded line keeps its caption, owner, and media clock (21.623967ms)
+✖ a failed repeat during the original field-activation recording preserves that recorded feedback too (4.297488ms)
+✔ normal failed input outside advancing recorded audio still shows the current text caption (1.610848ms)
+✔ valid shield activation still reaches the original core and clears obsolete side feedback (1.057544ms)
+✖ the separate feedback is an accessible status and is cleared on pause and scene changes (0.5771ms)
+ℹ tests 5
+ℹ suites 0
+ℹ pass 2
+ℹ fail 3
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 553.482721
+
+✖ failing tests:
+
+test at the-don-tests/shield-feedback.test.mjs:35:1
+✖ failed shield input during an exact recorded line keeps its caption, owner, and media clock (21.623967ms)
+  AssertionError [ERR_ASSERTION]: Expected values to be strictly deep-equal:
+  + actual - expected
+  
+    {
+  +   context: null,
+  -   context: 'checkin',
+      feedback: '',
+  +   text: 'Protective field is recharging.',
+  +   until: 3000
+  -   text: 'THE DON: I am listening. What matters now is getting everyone home. [fictional dialogue]',
+  -   until: 7830
+    }
+  
+      at TestContext.<anonymous> (file:///workspace/scratch/8f259ee6e164/baseline/the-don-tests/shield-feedback.test.mjs:37:22)
+      at Test.runInAsyncScope (node:internal/test_runner/test:882:14)
+      at Test.run (node:internal/test_runner/test:1432:25)
+      at Test.start (node:internal/test_runner/test:1292:17)
+      at startSubtestAfterBootstrap (node:internal/test_runner/harness:358:17) {
+    generatedMessage: true,
+    code: 'ERR_ASSERTION',
+    actual: { text: 'Protective field is recharging.', until: 3000, context: null, feedback: '' },
+    expected: { text: 'THE DON: I am listening. What matters now is getting everyone home. [fictional dialogue]', until: 7830, context: 'checkin', feedback: '' },
+    operator: 'deepStrictEqual',
+    diff: 'simple'
+  }
+
+test at the-don-tests/shield-feedback.test.mjs:44:1
+✖ a failed repeat during the original field-activation recording preserves that recorded feedback too (4.297488ms)
+  AssertionError [ERR_ASSERTION]: Expected values to be strictly equal:
+  + actual - expected
+  
+  + 'Protective field is recharging.'
+  - 'Protective field active.'
+                      ^
+  
+      at TestContext.<anonymous> (file:///workspace/scratch/8f259ee6e164/baseline/the-don-tests/shield-feedback.test.mjs:47:22)
+      at Test.runInAsyncScope (node:internal/test_runner/test:882:14)
+      at Test.run (node:internal/test_runner/test:1432:25)
+      at Test.processPendingSubtests (node:internal/test_runner/test:1004:18)
+      at Test.postRun (node:internal/test_runner/test:1572:19)
+      at Test.run (node:internal/test_runner/test:1497:12)
+      at async startSubtestAfterBootstrap (node:internal/test_runner/harness:358:3) {
+    generatedMessage: true,
+    code: 'ERR_ASSERTION',
+    actual: 'Protective field is recharging.',
+    expected: 'Protective field active.',
+    operator: 'strictEqual',
+    diff: 'simple'
+  }
+
+test at the-don-tests/shield-feedback.test.mjs:64:1
+✖ the separate feedback is an accessible status and is cleared on pause and scene changes (0.5771ms)
+  AssertionError [ERR_ASSERTION]: missing separate live status
+      at TestContext.<anonymous> (file:///workspace/scratch/8f259ee6e164/baseline/the-don-tests/shield-feedback.test.mjs:65:9)
+      at Test.runInAsyncScope (node:internal/test_runner/test:882:14)
+      at Test.run (node:internal/test_runner/test:1432:25)
+      at Test.processPendingSubtests (node:internal/test_runner/test:1004:18)
+      at Test.postRun (node:internal/test_runner/test:1572:19)
+      at Test.run (node:internal/test_runner/test:1497:12)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:1004:7) {
+    generatedMessage: false,
+    code: 'ERR_ASSERTION',
+    actual: false,
+    expected: true,
+    operator: '==',
+    diff: 'simple'
+  }

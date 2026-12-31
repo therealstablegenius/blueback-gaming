@@ -1,0 +1,6 @@
+December 31, 2026 Central — GET, no login, no writes, no browser play or map boot.
+/health 200 https://bluebackgaming.com/health
+/kc-3d 200 https://bluebackgaming.com/casino-floor/kc-3d.html
+/truth-ave 200 https://bluebackgaming.com/casino-floor/truth-ave.html
+/the-don 200 https://bluebackgaming.com/the-don/index.html
+Main at c945bf4fe3e63882c06e586489df43d79c5c4762 as checked twice. Worker 52988635613 completed/success; Azure 52988635606 completed/failure. Map worker disabled_manually. Main full-casino release test remains unconditional assert.ok(true) placeholder. None of this establishes actual boot, controls, WebGL recovery, or full deployment gates.
