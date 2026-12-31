@@ -1,0 +1,71 @@
+{
+  "browser": "158.0.8127.0",
+  "cases": [
+    {
+      "label": "baseline",
+      "mobile": false,
+      "error": "SyntaxError: Unexpected token '**'",
+      "buttonDisabled": true,
+      "pageErrors": []
+    },
+    {
+      "label": "baseline",
+      "mobile": true,
+      "error": "SyntaxError: Unexpected token '**'",
+      "buttonDisabled": true,
+      "pageErrors": []
+    },
+    {
+      "label": "candidate",
+      "mobile": false,
+      "result": {
+        "craft": [
+          -6.01105354248893e-05,
+          100.00003317468531,
+          32.149771080793926
+        ],
+        "wing": [
+          7.907549771122557,
+          101.64300079233237,
+          -21.84137039606915
+        ],
+        "ticks": [
+          120,
+          120
+        ],
+        "hashes": [
+          1848334233,
+          2534351401
+        ],
+        "telemetryFinite": true
+      },
+      "pageErrors": []
+    },
+    {
+      "label": "candidate",
+      "mobile": true,
+      "result": {
+        "craft": [
+          -6.01105354248893e-05,
+          100.00003317468531,
+          32.149771080793926
+        ],
+        "wing": [
+          7.907549771122557,
+          101.64300079233237,
+          -21.84137039606915
+        ],
+        "ticks": [
+          120,
+          120
+        ],
+        "hashes": [
+          1848334233,
+          2534351401
+        ],
+        "telemetryFinite": true
+      },
+      "pageErrors": []
+    }
+  ]
+}

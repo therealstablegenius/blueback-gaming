@@ -1,0 +1,13 @@
+✔ deterministic 30/60/120Hz partitions over 180 seconds (123.086152ms)
+✔ envelope, bounded history and continuous motion through turns (56.031748ms)
+✔ higher ID adapts intent, remembers yield, and resumes after fictional encounter (15.046756ms)
+✔ wind drift, bounded catch-up and invalid input (3.210199ms)
+✔ civilian flight adapters import, advance and return finite telemetry (77.622248ms)
+ℹ tests 5
+ℹ suites 0
+ℹ pass 5
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 494.196553

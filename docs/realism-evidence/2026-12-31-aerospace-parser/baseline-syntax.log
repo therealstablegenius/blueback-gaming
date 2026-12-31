@@ -1,0 +1,8 @@
+/workspace/scratch/c0147531f649/fixture/axiom0-casino/floor/aerospace-core.js:1
+** 
+^^
+
+SyntaxError: Unexpected token '**'
+    at checkSyntax (node:internal/main/check_syntax:84:5)
+
+Node.js v24.24.0
