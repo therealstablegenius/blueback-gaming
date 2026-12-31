@@ -1,0 +1,276 @@
+127.0.0.1 - - [31/Dec/2026 13:52:08] "GET /before/level-zero.html?kit=off&quality=high HTTP/1.1" 200 -
+127.0.0.1 - - [31/Dec/2026 13:52:08] "GET /before/walk-kit.css HTTP/1.1" 200 -
+127.0.0.1 - - [31/Dec/2026 13:52:08] "GET /before/misfits.css HTTP/1.1" 200 -
+127.0.0.1 - - [31/Dec/2026 13:52:08] "GET /before/level-zero.css HTTP/1.1" 200 -
+127.0.0.1 - - [31/Dec/2026 13:52:08] "GET /before/level-zero.js HTTP/1.1" 200 -
+127.0.0.1 - - [31/Dec/2026 13:52:08] "GET /before/story-engine.js HTTP/1.1" 200 -
+127.0.0.1 - - [31/Dec/2026 13:52:08] "GET /before/level-zero-book.js HTTP/1.1" 200 -
+127.0.0.1 - - [31/Dec/2026 13:52:08] "GET /before/story-kit.js HTTP/1.1" 200 -
+127.0.0.1 - - [31/Dec/2026 13:52:08] "GET /before/level-zero-lessons.js HTTP/1.1" 200 -
+127.0.0.1 - - [31/Dec/2026 13:52:08] "GET /before/level-zero-core.js HTTP/1.1" 200 -
+127.0.0.1 - - [31/Dec/2026 13:52:08] "GET /before/level-zero-ui.js HTTP/1.1" 200 -
+127.0.0.1 - - [31/Dec/2026 13:52:08] "GET /before/truth-ave-humans.js HTTP/1.1" 200 -
+127.0.0.1 - - [31/Dec/2026 13:52:08] "GET /before/truth-ave-core.js HTTP/1.1" 200 -
+127.0.0.1 - - [31/Dec/2026 13:52:08] "GET /before/ales-core.js HTTP/1.1" 200 -
+127.0.0.1 - - [31/Dec/2026 13:52:08] "GET /before/ales-models.js HTTP/1.1" 200 -
+127.0.0.1 - - [31/Dec/2026 13:52:08] "GET /before/kc-live.js HTTP/1.1" 200 -
+127.0.0.1 - - [31/Dec/2026 13:52:08] "GET /before/misfits-world.js HTTP/1.1" 200 -
+127.0.0.1 - - [31/Dec/2026 13:52:08] "GET /before/walk-kit.js HTTP/1.1" 200 -
+127.0.0.1 - - [31/Dec/2026 13:52:08] "GET /before/three.module.js HTTP/1.1" 200 -
+127.0.0.1 - - [31/Dec/2026 13:52:08] "GET /before/motor-pool.js HTTP/1.1" 200 -
+127.0.0.1 - - [31/Dec/2026 13:52:08] "GET /before/kc-grid.js HTTP/1.1" 200 -
+127.0.0.1 - - [31/Dec/2026 13:52:08] "GET /before/kc-traffic.js HTTP/1.1" 200 -
+127.0.0.1 - - [31/Dec/2026 13:52:08] "GET /before/kc-people.js HTTP/1.1" 200 -
+127.0.0.1 - - [31/Dec/2026 13:52:08] "GET /before/kc-shops.js HTTP/1.1" 200 -
+127.0.0.1 - - [31/Dec/2026 13:52:08] "GET /before/kc-signs.js HTTP/1.1" 200 -
+127.0.0.1 - - [31/Dec/2026 13:52:08] "GET /before/kc-today.js HTTP/1.1" 200 -
+127.0.0.1 - - [31/Dec/2026 13:52:08] "GET /before/i70-fleet.js HTTP/1.1" 200 -
+127.0.0.1 - - [31/Dec/2026 13:52:08] "GET /before/i70-bike.js HTTP/1.1" 200 -
+127.0.0.1 - - [31/Dec/2026 13:52:08] "GET /before/i70-vehicle.js HTTP/1.1" 200 -
+127.0.0.1 - - [31/Dec/2026 13:52:09] "GET /before/bb-campaign.js HTTP/1.1" 200 -
+127.0.0.1 - - [31/Dec/2026 13:52:09] "GET /before/i70-car.js HTTP/1.1" 200 -
+127.0.0.1 - - [31/Dec/2026 13:52:09] "GET /before/i70-light.js HTTP/1.1" 200 -
+127.0.0.1 - - [31/Dec/2026 13:52:09] "GET /before/campaign/pack.json HTTP/1.1" 503 -
+127.0.0.1 - - [31/Dec/2026 13:52:09] "GET /media/dealer-howard.jpg HTTP/1.1" 200 -
+127.0.0.1 - - [31/Dec/2026 13:52:09] "GET /api/kc-today HTTP/1.1" 503 -
+127.0.0.1 - - [31/Dec/2026 13:52:10] "GET /api/kc/tile/46/64 HTTP/1.1" 503 -
+127.0.0.1 - - [31/Dec/2026 13:52:10] "GET /api/kc/tile/45/64 HTTP/1.1" 503 -
+127.0.0.1 - - [31/Dec/2026 13:52:10] "GET /api/kc/tile/46/63 HTTP/1.1" 503 -
+127.0.0.1 - - [31/Dec/2026 13:52:10] "GET /api/kc/tile/46/65 HTTP/1.1" 503 -
+127.0.0.1 - - [31/Dec/2026 13:52:11] "GET /api/kc/tile/45/63 HTTP/1.1" 503 -
+127.0.0.1 - - [31/Dec/2026 13:52:11] "GET /api/kc/tile/47/64 HTTP/1.1" 503 -
+127.0.0.1 - - [31/Dec/2026 13:52:11] "GET /api/kc/tile/45/65 HTTP/1.1" 503 -
+127.0.0.1 - - [31/Dec/2026 13:52:11] "GET /api/kc/tile/47/63 HTTP/1.1" 503 -
+127.0.0.1 - - [31/Dec/2026 13:52:11] "GET /api/kc/tile/47/65 HTTP/1.1" 503 -
+127.0.0.1 - - [31/Dec/2026 13:52:11] "GET /api/kc/tile/44/64 HTTP/1.1" 503 -
+127.0.0.1 - - [31/Dec/2026 13:52:11] "GET /api/kc/tile/46/62 HTTP/1.1" 503 -
+127.0.0.1 - - [31/Dec/2026 13:52:12] "GET /api/kc/tile/46/66 HTTP/1.1" 503 -
+127.0.0.1 - - [31/Dec/2026 13:52:12] "GET /api/kc/tile/48/64 HTTP/1.1" 503 -
+127.0.0.1 - - [31/Dec/2026 13:52:12] "GET /api/kc/tile/44/65 HTTP/1.1" 503 -
+127.0.0.1 - - [31/Dec/2026 13:52:12] "GET /api/kc/tile/44/63 HTTP/1.1" 503 -
+127.0.0.1 - - [31/Dec/2026 13:52:12] "GET /api/kc/tile/45/62 HTTP/1.1" 503 -
+127.0.0.1 - - [31/Dec/2026 13:52:12] "GET /api/kc/tile/45/66 HTTP/1.1" 503 -
+127.0.0.1 - - [31/Dec/2026 13:52:12] "GET /api/kc/tile/47/66 HTTP/1.1" 503 -
+127.0.0.1 - - [31/Dec/2026 13:52:12] "GET /api/kc/tile/47/62 HTTP/1.1" 503 -
+127.0.0.1 - - [31/Dec/2026 13:52:12] "GET /api/kc/tile/48/63 HTTP/1.1" 503 -
+127.0.0.1 - - [31/Dec/2026 13:52:12] "GET /api/kc/tile/48/65 HTTP/1.1" 503 -
+127.0.0.1 - - [31/Dec/2026 13:52:12] "GET /api/kc/tile/44/62 HTTP/1.1" 503 -
+127.0.0.1 - - [31/Dec/2026 13:52:12] "GET /api/kc/tile/48/62 HTTP/1.1" 503 -
+127.0.0.1 - - [31/Dec/2026 13:52:12] "GET /api/kc/tile/44/66 HTTP/1.1" 503 -
+127.0.0.1 - - [31/Dec/2026 13:52:12] "GET /api/kc/tile/48/66 HTTP/1.1" 503 -
+127.0.0.1 - - [31/Dec/2026 13:52:14] "GET /api/kc/tile/42/62 HTTP/1.1" 503 -
+127.0.0.1 - - [31/Dec/2026 13:52:14] "GET /api/kc/tile/41/62 HTTP/1.1" 503 -
+127.0.0.1 - - [31/Dec/2026 13:52:14] "GET /api/kc/tile/42/61 HTTP/1.1" 503 -
+127.0.0.1 - - [31/Dec/2026 13:52:14] "GET /api/kc/tile/42/63 HTTP/1.1" 503 -
+127.0.0.1 - - [31/Dec/2026 13:52:14] "GET /api/kc/tile/43/62 HTTP/1.1" 503 -
+127.0.0.1 - - [31/Dec/2026 13:52:14] "GET /api/kc/tile/41/61 HTTP/1.1" 503 -
+127.0.0.1 - - [31/Dec/2026 13:52:14] "GET /api/kc/tile/41/63 HTTP/1.1" 503 -
+127.0.0.1 - - [31/Dec/2026 13:52:14] "GET /api/kc/tile/43/61 HTTP/1.1" 503 -
+127.0.0.1 - - [31/Dec/2026 13:52:14] "GET /api/kc/tile/43/63 HTTP/1.1" 503 -
+127.0.0.1 - - [31/Dec/2026 13:52:14] "GET /api/kc/tile/40/62 HTTP/1.1" 503 -
+127.0.0.1 - - [31/Dec/2026 13:52:14] "GET /api/kc/tile/42/60 HTTP/1.1" 503 -
+127.0.0.1 - - [31/Dec/2026 13:52:14] "GET /api/kc/tile/42/64 HTTP/1.1" 503 -
+127.0.0.1 - - [31/Dec/2026 13:52:14] "GET /api/kc/tile/40/61 HTTP/1.1" 503 -
+127.0.0.1 - - [31/Dec/2026 13:52:15] "GET /api/kc/tile/40/63 HTTP/1.1" 503 -
+127.0.0.1 - - [31/Dec/2026 13:52:15] "GET /api/kc/tile/41/60 HTTP/1.1" 503 -
+127.0.0.1 - - [31/Dec/2026 13:52:15] "GET /api/kc/tile/43/60 HTTP/1.1" 503 -
+127.0.0.1 - - [31/Dec/2026 13:52:15] "GET /api/kc/tile/41/64 HTTP/1.1" 503 -
+127.0.0.1 - - [31/Dec/2026 13:52:15] "GET /api/kc/tile/43/64 HTTP/1.1" 503 -
+127.0.0.1 - - [31/Dec/2026 13:52:15] "GET /api/kc/tile/44/61 HTTP/1.1" 503 -
+127.0.0.1 - - [31/Dec/2026 13:52:15] "GET /api/kc/tile/40/60 HTTP/1.1" 503 -
+127.0.0.1 - - [31/Dec/2026 13:52:15] "GET /api/kc/tile/40/64 HTTP/1.1" 503 -
+127.0.0.1 - - [31/Dec/2026 13:52:16] "GET /api/kc/tile/44/60 HTTP/1.1" 503 -
+127.0.0.1 - - [31/Dec/2026 13:52:36] "GET /media/dealer-howard.jpg HTTP/1.1" 200 -
+{"variant": "before", "mode": "desktop", "dialogueAdvances": 7, "objectivesUsed": 7, "opponent": "The Initiator", "victorySaved": true, "pageErrors": [], "runtimeConsoleErrors": [], "unexpectedHTTPFailures": [], "externalRequestsBlocked": [], "save": [["level-zero.profile.v2", "{\"mode\":\"howard\",\"name\":\"Howard Rice\",\"role\":\"guardian\",\"skin\":\"warm\",\"suit\":\"onyx\",\"hair\":\"black\",\"build\":\"strong\",\"height\":178}"], ["level-zero.record.v2", "{\"version\":2,\"answers\":{},\"victories\":[1],\"completed\":[]}"], ["level-zero.difficulty.v2", "\"standard\""]]}
+127.0.0.1 - - [31/Dec/2026 13:52:51] "GET /before/level-zero.html?kit=off&quality=low HTTP/1.1" 200 -
+127.0.0.1 - - [31/Dec/2026 13:52:51] "GET /before/walk-kit.css HTTP/1.1" 200 -
+127.0.0.1 - - [31/Dec/2026 13:52:51] "GET /before/level-zero.css HTTP/1.1" 200 -
+127.0.0.1 - - [31/Dec/2026 13:52:51] "GET /before/misfits.css HTTP/1.1" 200 -
+127.0.0.1 - - [31/Dec/2026 13:52:51] "GET /before/level-zero.js HTTP/1.1" 200 -
+127.0.0.1 - - [31/Dec/2026 13:52:51] "GET /before/story-kit.js HTTP/1.1" 200 -
+127.0.0.1 - - [31/Dec/2026 13:52:51] "GET /before/level-zero-book.js HTTP/1.1" 200 -
+127.0.0.1 - - [31/Dec/2026 13:52:51] "GET /before/story-engine.js HTTP/1.1" 200 -
+127.0.0.1 - - [31/Dec/2026 13:52:51] "GET /before/level-zero-lessons.js HTTP/1.1" 200 -
+127.0.0.1 - - [31/Dec/2026 13:52:51] "GET /before/level-zero-core.js HTTP/1.1" 200 -
+127.0.0.1 - - [31/Dec/2026 13:52:51] "GET /before/level-zero-ui.js HTTP/1.1" 200 -
+127.0.0.1 - - [31/Dec/2026 13:52:51] "GET /before/ales-core.js HTTP/1.1" 200 -
+127.0.0.1 - - [31/Dec/2026 13:52:51] "GET /before/walk-kit.js HTTP/1.1" 200 -
+127.0.0.1 - - [31/Dec/2026 13:52:51] "GET /before/truth-ave-humans.js HTTP/1.1" 200 -
+127.0.0.1 - - [31/Dec/2026 13:52:51] "GET /before/truth-ave-core.js HTTP/1.1" 200 -
+127.0.0.1 - - [31/Dec/2026 13:52:51] "GET /before/kc-live.js HTTP/1.1" 200 -
+127.0.0.1 - - [31/Dec/2026 13:52:51] "GET /before/ales-models.js HTTP/1.1" 200 -
+127.0.0.1 - - [31/Dec/2026 13:52:51] "GET /before/misfits-world.js HTTP/1.1" 200 -
+127.0.0.1 - - [31/Dec/2026 13:52:51] "GET /before/three.module.js HTTP/1.1" 200 -
+127.0.0.1 - - [31/Dec/2026 13:52:51] "GET /before/kc-grid.js HTTP/1.1" 200 -
+127.0.0.1 - - [31/Dec/2026 13:52:51] "GET /before/motor-pool.js HTTP/1.1" 200 -
+127.0.0.1 - - [31/Dec/2026 13:52:51] "GET /before/kc-people.js HTTP/1.1" 200 -
+127.0.0.1 - - [31/Dec/2026 13:52:51] "GET /before/kc-traffic.js HTTP/1.1" 200 -
+127.0.0.1 - - [31/Dec/2026 13:52:51] "GET /before/kc-shops.js HTTP/1.1" 200 -
+127.0.0.1 - - [31/Dec/2026 13:52:51] "GET /before/kc-today.js HTTP/1.1" 200 -
+127.0.0.1 - - [31/Dec/2026 13:52:51] "GET /before/kc-signs.js HTTP/1.1" 200 -
+127.0.0.1 - - [31/Dec/2026 13:52:51] "GET /before/i70-fleet.js HTTP/1.1" 200 -
+127.0.0.1 - - [31/Dec/2026 13:52:51] "GET /before/i70-bike.js HTTP/1.1" 200 -
+127.0.0.1 - - [31/Dec/2026 13:52:51] "GET /before/i70-vehicle.js HTTP/1.1" 200 -
+127.0.0.1 - - [31/Dec/2026 13:52:51] "GET /before/bb-campaign.js HTTP/1.1" 200 -
+127.0.0.1 - - [31/Dec/2026 13:52:51] "GET /before/i70-car.js HTTP/1.1" 200 -
+127.0.0.1 - - [31/Dec/2026 13:52:51] "GET /before/i70-light.js HTTP/1.1" 200 -
+127.0.0.1 - - [31/Dec/2026 13:52:51] "GET /before/campaign/pack.json HTTP/1.1" 503 -
+127.0.0.1 - - [31/Dec/2026 13:52:51] "GET /api/kc-today HTTP/1.1" 503 -
+127.0.0.1 - - [31/Dec/2026 13:52:51] "GET /media/dealer-howard.jpg HTTP/1.1" 200 -
+127.0.0.1 - - [31/Dec/2026 13:52:51] "GET /api/kc/tile/45/64 HTTP/1.1" 503 -
+127.0.0.1 - - [31/Dec/2026 13:52:51] "GET /api/kc/tile/46/64 HTTP/1.1" 503 -
+127.0.0.1 - - [31/Dec/2026 13:52:51] "GET /api/kc/tile/46/63 HTTP/1.1" 503 -
+127.0.0.1 - - [31/Dec/2026 13:52:51] "GET /api/kc/tile/46/65 HTTP/1.1" 503 -
+127.0.0.1 - - [31/Dec/2026 13:52:51] "GET /api/kc/tile/47/64 HTTP/1.1" 503 -
+127.0.0.1 - - [31/Dec/2026 13:52:51] "GET /api/kc/tile/45/63 HTTP/1.1" 503 -
+127.0.0.1 - - [31/Dec/2026 13:52:51] "GET /api/kc/tile/45/65 HTTP/1.1" 503 -
+127.0.0.1 - - [31/Dec/2026 13:52:51] "GET /api/kc/tile/47/63 HTTP/1.1" 503 -
+127.0.0.1 - - [31/Dec/2026 13:52:51] "GET /api/kc/tile/47/65 HTTP/1.1" 503 -
+127.0.0.1 - - [31/Dec/2026 13:52:54] "GET /api/kc/tile/42/62 HTTP/1.1" 503 -
+127.0.0.1 - - [31/Dec/2026 13:52:54] "GET /api/kc/tile/42/61 HTTP/1.1" 503 -
+127.0.0.1 - - [31/Dec/2026 13:52:54] "GET /api/kc/tile/42/63 HTTP/1.1" 503 -
+127.0.0.1 - - [31/Dec/2026 13:52:54] "GET /api/kc/tile/41/62 HTTP/1.1" 503 -
+127.0.0.1 - - [31/Dec/2026 13:52:54] "GET /api/kc/tile/43/62 HTTP/1.1" 503 -
+127.0.0.1 - - [31/Dec/2026 13:52:54] "GET /api/kc/tile/41/61 HTTP/1.1" 503 -
+127.0.0.1 - - [31/Dec/2026 13:52:54] "GET /api/kc/tile/41/63 HTTP/1.1" 503 -
+127.0.0.1 - - [31/Dec/2026 13:52:54] "GET /api/kc/tile/43/61 HTTP/1.1" 503 -
+127.0.0.1 - - [31/Dec/2026 13:52:54] "GET /api/kc/tile/43/63 HTTP/1.1" 503 -
+{"variant": "before", "mode": "touch", "dialogueAdvances": 7, "objectivesUsed": 7, "opponent": "The Initiator", "victorySaved": true, "pageErrors": [], "runtimeConsoleErrors": [], "unexpectedHTTPFailures": [], "externalRequestsBlocked": [], "save": [["level-zero.profile.v2", "{\"mode\":\"howard\",\"name\":\"Howard Rice\",\"role\":\"guardian\",\"skin\":\"warm\",\"suit\":\"onyx\",\"hair\":\"black\",\"build\":\"strong\",\"height\":178}"], ["level-zero.record.v2", "{\"version\":2,\"answers\":{},\"victories\":[1],\"completed\":[]}"], ["level-zero.difficulty.v2", "\"standard\""]]}
+127.0.0.1 - - [31/Dec/2026 13:53:11] "GET /after/level-zero.html?kit=off&quality=high HTTP/1.1" 200 -
+127.0.0.1 - - [31/Dec/2026 13:53:11] "GET /after/walk-kit.css HTTP/1.1" 200 -
+127.0.0.1 - - [31/Dec/2026 13:53:11] "GET /after/misfits.css HTTP/1.1" 200 -
+127.0.0.1 - - [31/Dec/2026 13:53:11] "GET /after/level-zero.js HTTP/1.1" 200 -
+127.0.0.1 - - [31/Dec/2026 13:53:11] "GET /after/level-zero.css HTTP/1.1" 200 -
+127.0.0.1 - - [31/Dec/2026 13:53:11] "GET /after/story-engine.js HTTP/1.1" 200 -
+127.0.0.1 - - [31/Dec/2026 13:53:11] "GET /after/story-kit.js HTTP/1.1" 200 -
+127.0.0.1 - - [31/Dec/2026 13:53:11] "GET /after/level-zero-lessons.js HTTP/1.1" 200 -
+127.0.0.1 - - [31/Dec/2026 13:53:11] "GET /after/level-zero-book.js HTTP/1.1" 200 -
+127.0.0.1 - - [31/Dec/2026 13:53:11] "GET /after/level-zero-core.js HTTP/1.1" 200 -
+127.0.0.1 - - [31/Dec/2026 13:53:11] "GET /after/level-zero-ui.js HTTP/1.1" 200 -
+127.0.0.1 - - [31/Dec/2026 13:53:11] "GET /after/truth-ave-humans.js HTTP/1.1" 200 -
+127.0.0.1 - - [31/Dec/2026 13:53:11] "GET /after/truth-ave-core.js HTTP/1.1" 200 -
+127.0.0.1 - - [31/Dec/2026 13:53:11] "GET /after/kc-live.js HTTP/1.1" 200 -
+127.0.0.1 - - [31/Dec/2026 13:53:11] "GET /after/ales-core.js HTTP/1.1" 200 -
+127.0.0.1 - - [31/Dec/2026 13:53:11] "GET /after/ales-models.js HTTP/1.1" 200 -
+127.0.0.1 - - [31/Dec/2026 13:53:11] "GET /after/misfits-world.js HTTP/1.1" 200 -
+127.0.0.1 - - [31/Dec/2026 13:53:11] "GET /after/walk-kit.js HTTP/1.1" 200 -
+127.0.0.1 - - [31/Dec/2026 13:53:11] "GET /after/three.module.js HTTP/1.1" 200 -
+127.0.0.1 - - [31/Dec/2026 13:53:11] "GET /after/kc-grid.js HTTP/1.1" 200 -
+127.0.0.1 - - [31/Dec/2026 13:53:11] "GET /after/kc-people.js HTTP/1.1" 200 -
+127.0.0.1 - - [31/Dec/2026 13:53:11] "GET /after/kc-traffic.js HTTP/1.1" 200 -
+127.0.0.1 - - [31/Dec/2026 13:53:11] "GET /after/kc-signs.js HTTP/1.1" 200 -
+127.0.0.1 - - [31/Dec/2026 13:53:11] "GET /after/kc-shops.js HTTP/1.1" 200 -
+127.0.0.1 - - [31/Dec/2026 13:53:11] "GET /after/kc-today.js HTTP/1.1" 200 -
+127.0.0.1 - - [31/Dec/2026 13:53:11] "GET /after/motor-pool.js HTTP/1.1" 200 -
+127.0.0.1 - - [31/Dec/2026 13:53:11] "GET /after/bb-campaign.js HTTP/1.1" 200 -
+127.0.0.1 - - [31/Dec/2026 13:53:11] "GET /after/i70-fleet.js HTTP/1.1" 200 -
+127.0.0.1 - - [31/Dec/2026 13:53:11] "GET /after/i70-bike.js HTTP/1.1" 200 -
+127.0.0.1 - - [31/Dec/2026 13:53:11] "GET /after/i70-vehicle.js HTTP/1.1" 200 -
+127.0.0.1 - - [31/Dec/2026 13:53:11] "GET /after/i70-car.js HTTP/1.1" 200 -
+127.0.0.1 - - [31/Dec/2026 13:53:11] "GET /after/i70-light.js HTTP/1.1" 200 -
+127.0.0.1 - - [31/Dec/2026 13:53:11] "GET /after/campaign/pack.json HTTP/1.1" 503 -
+127.0.0.1 - - [31/Dec/2026 13:53:11] "GET /api/kc-today HTTP/1.1" 503 -
+127.0.0.1 - - [31/Dec/2026 13:53:11] "GET /media/dealer-howard.jpg HTTP/1.1" 200 -
+127.0.0.1 - - [31/Dec/2026 13:53:12] "GET /api/kc/tile/46/64 HTTP/1.1" 503 -
+127.0.0.1 - - [31/Dec/2026 13:53:12] "GET /api/kc/tile/45/64 HTTP/1.1" 503 -
+127.0.0.1 - - [31/Dec/2026 13:53:12] "GET /api/kc/tile/46/63 HTTP/1.1" 503 -
+127.0.0.1 - - [31/Dec/2026 13:53:12] "GET /api/kc/tile/46/65 HTTP/1.1" 503 -
+127.0.0.1 - - [31/Dec/2026 13:53:14] "GET /api/kc/tile/47/64 HTTP/1.1" 503 -
+127.0.0.1 - - [31/Dec/2026 13:53:14] "GET /api/kc/tile/45/63 HTTP/1.1" 503 -
+127.0.0.1 - - [31/Dec/2026 13:53:14] "GET /api/kc/tile/45/65 HTTP/1.1" 503 -
+127.0.0.1 - - [31/Dec/2026 13:53:14] "GET /api/kc/tile/47/63 HTTP/1.1" 503 -
+127.0.0.1 - - [31/Dec/2026 13:53:14] "GET /api/kc/tile/47/65 HTTP/1.1" 503 -
+127.0.0.1 - - [31/Dec/2026 13:53:14] "GET /api/kc/tile/44/64 HTTP/1.1" 503 -
+127.0.0.1 - - [31/Dec/2026 13:53:14] "GET /api/kc/tile/46/62 HTTP/1.1" 503 -
+127.0.0.1 - - [31/Dec/2026 13:53:14] "GET /api/kc/tile/46/66 HTTP/1.1" 503 -
+127.0.0.1 - - [31/Dec/2026 13:53:14] "GET /api/kc/tile/48/64 HTTP/1.1" 503 -
+127.0.0.1 - - [31/Dec/2026 13:53:14] "GET /api/kc/tile/44/63 HTTP/1.1" 503 -
+127.0.0.1 - - [31/Dec/2026 13:53:14] "GET /api/kc/tile/44/65 HTTP/1.1" 503 -
+127.0.0.1 - - [31/Dec/2026 13:53:14] "GET /api/kc/tile/45/66 HTTP/1.1" 503 -
+127.0.0.1 - - [31/Dec/2026 13:53:14] "GET /api/kc/tile/45/62 HTTP/1.1" 503 -
+127.0.0.1 - - [31/Dec/2026 13:53:14] "GET /api/kc/tile/47/62 HTTP/1.1" 503 -
+127.0.0.1 - - [31/Dec/2026 13:53:14] "GET /api/kc/tile/47/66 HTTP/1.1" 503 -
+127.0.0.1 - - [31/Dec/2026 13:53:14] "GET /api/kc/tile/48/63 HTTP/1.1" 503 -
+127.0.0.1 - - [31/Dec/2026 13:53:14] "GET /api/kc/tile/48/65 HTTP/1.1" 503 -
+127.0.0.1 - - [31/Dec/2026 13:53:14] "GET /api/kc/tile/44/62 HTTP/1.1" 503 -
+127.0.0.1 - - [31/Dec/2026 13:53:14] "GET /api/kc/tile/44/66 HTTP/1.1" 503 -
+127.0.0.1 - - [31/Dec/2026 13:53:14] "GET /api/kc/tile/48/62 HTTP/1.1" 503 -
+127.0.0.1 - - [31/Dec/2026 13:53:14] "GET /api/kc/tile/48/66 HTTP/1.1" 503 -
+127.0.0.1 - - [31/Dec/2026 13:53:15] "GET /api/kc/tile/42/62 HTTP/1.1" 503 -
+127.0.0.1 - - [31/Dec/2026 13:53:16] "GET /api/kc/tile/41/62 HTTP/1.1" 503 -
+127.0.0.1 - - [31/Dec/2026 13:53:16] "GET /api/kc/tile/42/61 HTTP/1.1" 503 -
+127.0.0.1 - - [31/Dec/2026 13:53:16] "GET /api/kc/tile/42/63 HTTP/1.1" 503 -
+127.0.0.1 - - [31/Dec/2026 13:53:16] "GET /api/kc/tile/43/62 HTTP/1.1" 503 -
+127.0.0.1 - - [31/Dec/2026 13:53:16] "GET /api/kc/tile/41/61 HTTP/1.1" 503 -
+127.0.0.1 - - [31/Dec/2026 13:53:16] "GET /api/kc/tile/41/63 HTTP/1.1" 503 -
+127.0.0.1 - - [31/Dec/2026 13:53:16] "GET /api/kc/tile/43/61 HTTP/1.1" 503 -
+127.0.0.1 - - [31/Dec/2026 13:53:16] "GET /api/kc/tile/43/63 HTTP/1.1" 503 -
+127.0.0.1 - - [31/Dec/2026 13:53:16] "GET /api/kc/tile/40/62 HTTP/1.1" 503 -
+127.0.0.1 - - [31/Dec/2026 13:53:16] "GET /api/kc/tile/42/64 HTTP/1.1" 503 -
+127.0.0.1 - - [31/Dec/2026 13:53:16] "GET /api/kc/tile/42/60 HTTP/1.1" 503 -
+127.0.0.1 - - [31/Dec/2026 13:53:16] "GET /api/kc/tile/40/61 HTTP/1.1" 503 -
+127.0.0.1 - - [31/Dec/2026 13:53:16] "GET /api/kc/tile/40/63 HTTP/1.1" 503 -
+127.0.0.1 - - [31/Dec/2026 13:53:16] "GET /api/kc/tile/41/60 HTTP/1.1" 503 -
+127.0.0.1 - - [31/Dec/2026 13:53:16] "GET /api/kc/tile/41/64 HTTP/1.1" 503 -
+127.0.0.1 - - [31/Dec/2026 13:53:16] "GET /api/kc/tile/43/60 HTTP/1.1" 503 -
+127.0.0.1 - - [31/Dec/2026 13:53:17] "GET /api/kc/tile/43/64 HTTP/1.1" 503 -
+127.0.0.1 - - [31/Dec/2026 13:53:17] "GET /api/kc/tile/44/61 HTTP/1.1" 503 -
+127.0.0.1 - - [31/Dec/2026 13:53:17] "GET /api/kc/tile/40/60 HTTP/1.1" 503 -
+127.0.0.1 - - [31/Dec/2026 13:53:17] "GET /api/kc/tile/40/64 HTTP/1.1" 503 -
+127.0.0.1 - - [31/Dec/2026 13:53:17] "GET /api/kc/tile/44/60 HTTP/1.1" 503 -
+127.0.0.1 - - [31/Dec/2026 13:53:48] "GET /api/kc/tile/42/62 HTTP/1.1" 503 -
+127.0.0.1 - - [31/Dec/2026 13:53:48] "GET /api/kc/tile/42/61 HTTP/1.1" 503 -
+127.0.0.1 - - [31/Dec/2026 13:53:48] "GET /api/kc/tile/41/62 HTTP/1.1" 503 -
+127.0.0.1 - - [31/Dec/2026 13:53:48] "GET /api/kc/tile/42/63 HTTP/1.1" 503 -
+127.0.0.1 - - [31/Dec/2026 13:53:48] "GET /api/kc/tile/43/62 HTTP/1.1" 503 -
+127.0.0.1 - - [31/Dec/2026 13:53:48] "GET /api/kc/tile/41/61 HTTP/1.1" 503 -
+127.0.0.1 - - [31/Dec/2026 13:53:48] "GET /api/kc/tile/41/63 HTTP/1.1" 503 -
+127.0.0.1 - - [31/Dec/2026 13:53:48] "GET /api/kc/tile/43/61 HTTP/1.1" 503 -
+127.0.0.1 - - [31/Dec/2026 13:53:48] "GET /api/kc/tile/43/63 HTTP/1.1" 503 -
+127.0.0.1 - - [31/Dec/2026 13:53:48] "GET /api/kc/tile/40/62 HTTP/1.1" 503 -
+127.0.0.1 - - [31/Dec/2026 13:53:48] "GET /api/kc/tile/42/60 HTTP/1.1" 503 -
+127.0.0.1 - - [31/Dec/2026 13:53:48] "GET /api/kc/tile/42/64 HTTP/1.1" 503 -
+127.0.0.1 - - [31/Dec/2026 13:53:48] "GET /api/kc/tile/44/62 HTTP/1.1" 503 -
+127.0.0.1 - - [31/Dec/2026 13:53:48] "GET /api/kc/tile/40/61 HTTP/1.1" 503 -
+127.0.0.1 - - [31/Dec/2026 13:53:48] "GET /api/kc/tile/40/63 HTTP/1.1" 503 -
+127.0.0.1 - - [31/Dec/2026 13:53:48] "GET /api/kc/tile/41/60 HTTP/1.1" 503 -
+127.0.0.1 - - [31/Dec/2026 13:53:48] "GET /api/kc/tile/41/64 HTTP/1.1" 503 -
+127.0.0.1 - - [31/Dec/2026 13:53:48] "GET /api/kc/tile/43/60 HTTP/1.1" 503 -
+127.0.0.1 - - [31/Dec/2026 13:53:48] "GET /api/kc/tile/43/64 HTTP/1.1" 503 -
+127.0.0.1 - - [31/Dec/2026 13:53:48] "GET /api/kc/tile/44/61 HTTP/1.1" 503 -
+127.0.0.1 - - [31/Dec/2026 13:53:48] "GET /api/kc/tile/44/63 HTTP/1.1" 503 -
+127.0.0.1 - - [31/Dec/2026 13:53:48] "GET /api/kc/tile/40/60 HTTP/1.1" 503 -
+127.0.0.1 - - [31/Dec/2026 13:53:49] "GET /api/kc/tile/40/64 HTTP/1.1" 503 -
+127.0.0.1 - - [31/Dec/2026 13:53:49] "GET /api/kc/tile/44/60 HTTP/1.1" 503 -
+127.0.0.1 - - [31/Dec/2026 13:53:49] "GET /api/kc/tile/44/64 HTTP/1.1" 503 -
+127.0.0.1 - - [31/Dec/2026 13:53:49] "GET /media/dealer-howard.jpg HTTP/1.1" 200 -
+Traceback (most recent call last):
+  File "/workspace/scratch/38ca317d37d7/evidence/full-route.py", line 56, in <module>
+    page.locator('#lz-combat-stage').screenshot(path=str(out/f'actual-{tag}-{mode}.jpg'),type='jpeg',quality=88)
+  File "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/lib/python3.12/site-packages/playwright/sync_api/_generated.py", line 19850, in screenshot
+    self._sync(
+  File "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/lib/python3.12/site-packages/playwright/_impl/_sync_base.py", line 115, in _sync
+    return task.result()
+           ^^^^^^^^^^^^^
+  File "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/lib/python3.12/site-packages/playwright/_impl/_locator.py", line 583, in screenshot
+    return await self._with_element(
+           ^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/lib/python3.12/site-packages/playwright/_impl/_locator.py", line 118, in _with_element
+    return await task(
+           ^^^^^^^^^^^
+  File "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/lib/python3.12/site-packages/playwright/_impl/_element_handle.py", line 352, in screenshot
+    encoded_binary = await self._channel.send(
+                     ^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/lib/python3.12/site-packages/playwright/_impl/_connection.py", line 76, in send
+    return await self._connection.wrap_api_call(
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/lib/python3.12/site-packages/playwright/_impl/_connection.py", line 632, in wrap_api_call
+    raise rewrite_error(error, f"{parsed_st['apiName']}: {error}") from None
+playwright._impl._errors.TimeoutError: Locator.screenshot: Timeout 9821ms exceeded.
+Call log:
+  - taking element screenshot
+  - waiting for fonts to load...
+  - fonts loaded
+  - attempting scroll into view action
+    - waiting for element to be stable
+

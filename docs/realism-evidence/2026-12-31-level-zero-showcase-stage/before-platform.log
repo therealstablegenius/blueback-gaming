@@ -1,0 +1,116 @@
+✖ low deck has continuous layers and exact previous metric envelope (1.744448ms)
+✖ low shared analytic contact stays within deck and tracks both figures (0.357659ms)
+✖ low stage budget is bounded and shares texture/buffers (0.209666ms)
+✖ medium deck has continuous layers and exact previous metric envelope (0.209265ms)
+✖ medium shared analytic contact stays within deck and tracks both figures (0.197488ms)
+✖ medium stage budget is bounded and shares texture/buffers (0.458661ms)
+✖ high deck has continuous layers and exact previous metric envelope (0.121964ms)
+✖ high shared analytic contact stays within deck and tracks both figures (0.28505ms)
+✖ high stage budget is bounded and shares texture/buffers (0.63714ms)
+ℹ tests 9
+ℹ suites 0
+ℹ pass 0
+ℹ fail 9
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 371.257794
+
+✖ failing tests:
+
+test at test-level-zero-platform.mjs:18:3
+✖ low deck has continuous layers and exact previous metric envelope (1.744448ms)
+  TypeError [Error]: makeShowcasePlatform is not a function
+      at TestContext.<anonymous> (file:///workspace/scratch/38ca317d37d7/before/test-level-zero-platform.mjs:20:15)
+      at Test.runInAsyncScope (node:internal/test_runner/test:882:14)
+      at Test.run (node:internal/test_runner/test:1432:25)
+      at Test.start (node:internal/test_runner/test:1292:17)
+      at startSubtestAfterBootstrap (node:internal/test_runner/harness:358:17)
+
+test at test-level-zero-platform.mjs:30:3
+✖ low shared analytic contact stays within deck and tracks both figures (0.357659ms)
+  TypeError [Error]: makeShowcasePlatform is not a function
+      at TestContext.<anonymous> (file:///workspace/scratch/38ca317d37d7/before/test-level-zero-platform.mjs:31:13)
+      at Test.runInAsyncScope (node:internal/test_runner/test:882:14)
+      at Test.run (node:internal/test_runner/test:1432:25)
+      at Test.processPendingSubtests (node:internal/test_runner/test:1004:18)
+      at Test.postRun (node:internal/test_runner/test:1572:19)
+      at Test.run (node:internal/test_runner/test:1497:12)
+      at async startSubtestAfterBootstrap (node:internal/test_runner/harness:358:3)
+
+test at test-level-zero-platform.mjs:45:3
+✖ low stage budget is bounded and shares texture/buffers (0.209666ms)
+  TypeError [Error]: makeShowcasePlatform is not a function
+      at TestContext.<anonymous> (file:///workspace/scratch/38ca317d37d7/before/test-level-zero-platform.mjs:46:13)
+      at Test.runInAsyncScope (node:internal/test_runner/test:882:14)
+      at Test.run (node:internal/test_runner/test:1432:25)
+      at Test.processPendingSubtests (node:internal/test_runner/test:1004:18)
+      at Test.postRun (node:internal/test_runner/test:1572:19)
+      at Test.run (node:internal/test_runner/test:1497:12)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:1004:7)
+
+test at test-level-zero-platform.mjs:18:3
+✖ medium deck has continuous layers and exact previous metric envelope (0.209265ms)
+  TypeError [Error]: makeShowcasePlatform is not a function
+      at TestContext.<anonymous> (file:///workspace/scratch/38ca317d37d7/before/test-level-zero-platform.mjs:20:15)
+      at Test.runInAsyncScope (node:internal/test_runner/test:882:14)
+      at Test.run (node:internal/test_runner/test:1432:25)
+      at Test.processPendingSubtests (node:internal/test_runner/test:1004:18)
+      at Test.postRun (node:internal/test_runner/test:1572:19)
+      at Test.run (node:internal/test_runner/test:1497:12)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:1004:7)
+
+test at test-level-zero-platform.mjs:30:3
+✖ medium shared analytic contact stays within deck and tracks both figures (0.197488ms)
+  TypeError [Error]: makeShowcasePlatform is not a function
+      at TestContext.<anonymous> (file:///workspace/scratch/38ca317d37d7/before/test-level-zero-platform.mjs:31:13)
+      at Test.runInAsyncScope (node:internal/test_runner/test:882:14)
+      at Test.run (node:internal/test_runner/test:1432:25)
+      at Test.processPendingSubtests (node:internal/test_runner/test:1004:18)
+      at Test.postRun (node:internal/test_runner/test:1572:19)
+      at Test.run (node:internal/test_runner/test:1497:12)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:1004:7)
+
+test at test-level-zero-platform.mjs:45:3
+✖ medium stage budget is bounded and shares texture/buffers (0.458661ms)
+  TypeError [Error]: makeShowcasePlatform is not a function
+      at TestContext.<anonymous> (file:///workspace/scratch/38ca317d37d7/before/test-level-zero-platform.mjs:46:13)
+      at Test.runInAsyncScope (node:internal/test_runner/test:882:14)
+      at Test.run (node:internal/test_runner/test:1432:25)
+      at Test.processPendingSubtests (node:internal/test_runner/test:1004:18)
+      at Test.postRun (node:internal/test_runner/test:1572:19)
+      at Test.run (node:internal/test_runner/test:1497:12)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:1004:7)
+
+test at test-level-zero-platform.mjs:18:3
+✖ high deck has continuous layers and exact previous metric envelope (0.121964ms)
+  TypeError [Error]: makeShowcasePlatform is not a function
+      at TestContext.<anonymous> (file:///workspace/scratch/38ca317d37d7/before/test-level-zero-platform.mjs:20:15)
+      at Test.runInAsyncScope (node:internal/test_runner/test:882:14)
+      at Test.run (node:internal/test_runner/test:1432:25)
+      at Test.processPendingSubtests (node:internal/test_runner/test:1004:18)
+      at Test.postRun (node:internal/test_runner/test:1572:19)
+      at Test.run (node:internal/test_runner/test:1497:12)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:1004:7)
+
+test at test-level-zero-platform.mjs:30:3
+✖ high shared analytic contact stays within deck and tracks both figures (0.28505ms)
+  TypeError [Error]: makeShowcasePlatform is not a function
+      at TestContext.<anonymous> (file:///workspace/scratch/38ca317d37d7/before/test-level-zero-platform.mjs:31:13)
+      at Test.runInAsyncScope (node:internal/test_runner/test:882:14)
+      at Test.run (node:internal/test_runner/test:1432:25)
+      at Test.processPendingSubtests (node:internal/test_runner/test:1004:18)
+      at Test.postRun (node:internal/test_runner/test:1572:19)
+      at Test.run (node:internal/test_runner/test:1497:12)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:1004:7)
+
+test at test-level-zero-platform.mjs:45:3
+✖ high stage budget is bounded and shares texture/buffers (0.63714ms)
+  TypeError [Error]: makeShowcasePlatform is not a function
+      at TestContext.<anonymous> (file:///workspace/scratch/38ca317d37d7/before/test-level-zero-platform.mjs:46:13)
+      at Test.runInAsyncScope (node:internal/test_runner/test:882:14)
+      at Test.run (node:internal/test_runner/test:1432:25)
+      at Test.processPendingSubtests (node:internal/test_runner/test:1004:18)
+      at Test.postRun (node:internal/test_runner/test:1572:19)
+      at Test.run (node:internal/test_runner/test:1497:12)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:1004:7)

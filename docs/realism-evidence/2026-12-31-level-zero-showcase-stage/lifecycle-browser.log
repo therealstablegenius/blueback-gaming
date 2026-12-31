@@ -1,0 +1,40 @@
+127.0.0.1 - - [31/Dec/2026 13:53:20] "GET /floor/level-zero.html?kit=off&quality=medium HTTP/1.1" 200 -
+127.0.0.1 - - [31/Dec/2026 13:53:20] "GET /floor/walk-kit.css HTTP/1.1" 200 -
+127.0.0.1 - - [31/Dec/2026 13:53:20] "GET /floor/misfits.css HTTP/1.1" 200 -
+127.0.0.1 - - [31/Dec/2026 13:53:20] "GET /floor/level-zero.css HTTP/1.1" 200 -
+127.0.0.1 - - [31/Dec/2026 13:53:20] "GET /floor/fixture.js HTTP/1.1" 200 -
+127.0.0.1 - - [31/Dec/2026 13:53:21] "GET /floor/walk-kit.js HTTP/1.1" 200 -
+127.0.0.1 - - [31/Dec/2026 13:53:21] "GET /floor/level-zero-ui.js HTTP/1.1" 200 -
+127.0.0.1 - - [31/Dec/2026 13:53:21] "GET /floor/level-zero-core.js HTTP/1.1" 200 -
+127.0.0.1 - - [31/Dec/2026 13:53:21] "GET /floor/three.module.js HTTP/1.1" 200 -
+127.0.0.1 - - [31/Dec/2026 13:53:21] "GET /floor/truth-ave-humans.js HTTP/1.1" 200 -
+127.0.0.1 - - [31/Dec/2026 13:53:21] "GET /media/dealer-howard.jpg HTTP/1.1" 200 -
+127.0.0.1 - - [31/Dec/2026 13:53:27] "GET /floor/level-zero.html?kit=off&quality=low HTTP/1.1" 200 -
+127.0.0.1 - - [31/Dec/2026 13:53:27] "GET /floor/walk-kit.css HTTP/1.1" 200 -
+127.0.0.1 - - [31/Dec/2026 13:53:27] "GET /floor/misfits.css HTTP/1.1" 200 -
+127.0.0.1 - - [31/Dec/2026 13:53:27] "GET /floor/level-zero.css HTTP/1.1" 200 -
+127.0.0.1 - - [31/Dec/2026 13:53:27] "GET /floor/fixture.js HTTP/1.1" 200 -
+127.0.0.1 - - [31/Dec/2026 13:53:27] "GET /floor/walk-kit.js HTTP/1.1" 200 -
+127.0.0.1 - - [31/Dec/2026 13:53:27] "GET /floor/level-zero-ui.js HTTP/1.1" 200 -
+127.0.0.1 - - [31/Dec/2026 13:53:27] "GET /floor/level-zero-core.js HTTP/1.1" 200 -
+127.0.0.1 - - [31/Dec/2026 13:53:27] "GET /floor/three.module.js HTTP/1.1" 200 -
+127.0.0.1 - - [31/Dec/2026 13:53:27] "GET /floor/truth-ave-humans.js HTTP/1.1" 200 -
+127.0.0.1 - - [31/Dec/2026 13:53:27] "GET /media/dealer-howard.jpg HTTP/1.1" 200 -
+[
+  {
+    "mode": "desktop",
+    "quality": "medium",
+    "uniqueContactTexturesDisposed": 3,
+    "complete": true,
+    "errors": [],
+    "outside": []
+  },
+  {
+    "mode": "touch",
+    "quality": "low",
+    "uniqueContactTexturesDisposed": 3,
+    "complete": true,
+    "errors": [],
+    "outside": []
+  }
+]
