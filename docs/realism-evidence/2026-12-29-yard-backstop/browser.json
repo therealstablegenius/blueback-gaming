@@ -1,0 +1,113 @@
+{
+  "browser": "141.0.7390.37",
+  "cases": [
+    {
+      "case": "before-desktop",
+      "stats": {
+        "version": "WebGL 2.0 (OpenGL ES 3.0 Chromium)",
+        "calls": 47,
+        "triangles": 37252
+      },
+      "readings": {
+        "score": {
+          "home": 2,
+          "away": 0,
+          "shots": 1,
+          "streak": 1
+        },
+        "events": [
+          "score",
+          "net",
+          "floor"
+        ],
+        "probeSeen": true,
+        "side": -1
+      },
+      "switchedSide": 1,
+      "errors": [],
+      "http_errors": [],
+      "external": []
+    },
+    {
+      "case": "before-touch",
+      "stats": {
+        "version": "WebGL 2.0 (OpenGL ES 3.0 Chromium)",
+        "calls": 33,
+        "triangles": 35832
+      },
+      "readings": {
+        "score": {
+          "home": 2,
+          "away": 0,
+          "shots": 1,
+          "streak": 1
+        },
+        "events": [
+          "score",
+          "net",
+          "floor"
+        ],
+        "probeSeen": true,
+        "side": -1
+      },
+      "switchedSide": 1,
+      "errors": [],
+      "http_errors": [],
+      "external": []
+    },
+    {
+      "case": "after-desktop",
+      "stats": {
+        "version": "WebGL 2.0 (OpenGL ES 3.0 Chromium)",
+        "calls": 47,
+        "triangles": 37252
+      },
+      "readings": {
+        "score": {
+          "home": 2,
+          "away": 0,
+          "shots": 1,
+          "streak": 1
+        },
+        "events": [
+          "score",
+          "net",
+          "floor"
+        ],
+        "probeSeen": true,
+        "side": -1
+      },
+      "switchedSide": 1,
+      "errors": [],
+      "http_errors": [],
+      "external": []
+    },
+    {
+      "case": "after-touch",
+      "stats": {
+        "version": "WebGL 2.0 (OpenGL ES 3.0 Chromium)",
+        "calls": 33,
+        "triangles": 35832
+      },
+      "readings": {
+        "score": {
+          "home": 2,
+          "away": 0,
+          "shots": 1,
+          "streak": 1
+        },
+        "events": [
+          "score",
+          "net",
+          "floor"
+        ],
+        "probeSeen": true,
+        "side": -1
+      },
+      "switchedSide": 1,
+      "errors": [],
+      "http_errors": [],
+      "external": []
+    }
+  ]
+}

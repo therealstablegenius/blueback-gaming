@@ -1,0 +1,146 @@
+name: Yard-only release isolation
+on:
+  pull_request:
+    paths:
+      - 'axiom0-casino/floor/court-3d.js'
+      - '.github/workflows/yard-only-release-isolation.yml'
+permissions:
+  contents: read
+jobs:
+  isolation:
+    if: github.head_ref == 'realism/yard-backstop-20261229-2247'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 25
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: ${{ github.event.pull_request.head.sha }}
+          fetch-depth: 12
+          persist-credentials: false
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 24
+      - name: Confirm exact baseline and only authorized runtime delta
+        run: |
+          set -euo pipefail
+          git cat-file -e e2b1ba45c622f6fef03598554f8a8dddf795ab4d^{commit}
+          git diff --name-only e2b1ba45c622f6fef03598554f8a8dddf795ab4d HEAD > "$RUNNER_TEMP/paths.txt"
+          cat "$RUNNER_TEMP/paths.txt"
+          test "$(git diff --name-only e2b1ba45c622f6fef03598554f8a8dddf795ab4d HEAD -- axiom0-casino/floor)" = axiom0-casino/floor/court-3d.js
+          if grep -Ev '^(axiom0-casino/floor/court-3d\.js|docs/realism-evidence/2026-12-29-yard-backstop/|deploy/check-yard-release-map\.mjs|tests/realism/yard-backstop-|\.github/workflows/(realism-yard-backstop|yard-only-release-isolation)\.yml)' "$RUNNER_TEMP/paths.txt"; then exit 1; fi
+          test "$(git hash-object axiom0-casino/floor/court-3d.js)" = e47060baa940bed8f986dd1d7107a6d70882ba71
+      - run: npm install --no-audit --no-fund
+      - name: Exact candidate release regressions (no deployment)
+        run: |
+          npm run build:casino
+          npm run verify:saas
+          npm run test:genine
+          npm run test:azure
+          node --test deploy/test-lab-audio.mjs deploy/test-retain-media.mjs
+      - name: Rebuild and compare actual payload, validating only documented build stamps
+        run: |
+          set -euo pipefail
+          git rev-parse HEAD > "$RUNNER_TEMP/candidate-rev"
+          cat > "$RUNNER_TEMP/yard-manifest.py" <<'PY'
+          # Verify every file and normalize only the documented deploy/stamp.mjs fields.
+          import hashlib, json, pathlib, sys
+          root=pathlib.Path('dist-casino')
+          mode=sys.argv[1]
+          dest=pathlib.Path(sys.argv[2])
+          build=json.loads((root/'build.json').read_text())
+          rev=sys.argv[3]
+          assert build['commit']==rev and build['id']==rev[:12]
+          id=build['id']; date=build['builtAt']
+          sha=lambda b:hashlib.sha256(b).hexdigest()
+          pages=['index.html','room.html','cabinet.html','casino-floor/index.html','orbital.html','slots.html','verify-audio.html']
+          scripts=[f for f in build['controls'] if f.endswith('.js')]+['verify-audio.js','room.js','casino-floor/tv.js']
+          header=f'// Blueback Gaming build {id} | {date} | /build.json\n'.encode()
+          for filename,digest in build['sha256'].items():
+              assert filename.startswith('/') and sha((root/filename[1:]).read_bytes())==digest, filename
+          raw={}; normalized={}
+          for p in sorted(root.rglob('*')):
+              if not p.is_file(): continue
+              name=p.relative_to(root).as_posix(); body=p.read_bytes()
+              raw[name]=sha(body)
+              if name in scripts:
+                  assert body.startswith(header), name
+                  body=body[len(header):]
+              elif name in pages:
+                  marker=f'<meta name="blueback-build" content="{id}">'.encode()
+                  assert body.count(marker)==1, name
+                  body=body.replace(marker,b'<meta name="blueback-build" content="REV">')
+                  for path in scripts:
+                      src=path[13:] if name.startswith('casino-floor/') and path.startswith('casino-floor/') else '/'+path
+                      body=body.replace(f'src="{src}?build={id}"'.encode(),f'src="{src}?build=REV"'.encode())
+                  if name!='verify-audio.html':
+                      badge=f'Build {id} · Check audio'.encode()
+                      assert body.count(badge)==1, name
+                      body=body.replace(badge,'Build REV · Check audio'.encode())
+              elif name=='build.json':
+                  # Raw checksums all validated against actual payload above. Retain semantic
+                  # manifest fields, file key inventory, fingerprint, controls and schema.
+                  body=json.dumps({**build,'id':'REV','commit':'REV','builtAt':'TIME','sha256':sorted(build['sha256'])},sort_keys=True).encode()
+              normalized[name]=sha(body)
+          dest.write_text(json.dumps({'mode':mode,'commit':rev,'raw':raw,'normalized':normalized,'stamp_scripts':scripts,'stamp_pages':pages},sort_keys=True))
+          PY
+          WORKERS_CI_COMMIT_SHA="$(cat "$RUNNER_TEMP/candidate-rev")" npm run build:casino
+          python "$RUNNER_TEMP/yard-manifest.py" candidate "$RUNNER_TEMP/candidate.json" "$(cat "$RUNNER_TEMP/candidate-rev")"
+          git switch --detach e2b1ba45c622f6fef03598554f8a8dddf795ab4d
+          WORKERS_CI_COMMIT_SHA="e2b1ba45c622f6fef03598554f8a8dddf795ab4d" npm run build:casino
+          python "$RUNNER_TEMP/yard-manifest.py" baseline "$RUNNER_TEMP/baseline.json" "e2b1ba45c622f6fef03598554f8a8dddf795ab4d"
+          python - <<'PY'
+          import json,os,pathlib
+          t=pathlib.Path(os.environ['RUNNER_TEMP'])
+          a,b=[json.loads((t/(s+'.json')).read_text()) for s in ('baseline','candidate')]
+          x,y=a['normalized'],b['normalized']
+          rawx,rawy=a['raw'],b['raw']
+          changed=sorted(k for k in x.keys()&y.keys() if x[k]!=y[k])
+          raw_changed=sorted(k for k in rawx.keys()&rawy.keys() if rawx[k]!=rawy[k])
+          added=sorted(y.keys()-x.keys());removed=sorted(x.keys()-y.keys())
+          court='casino-floor/court-3d.js'
+          maps=['casino-floor/'+f for f in ('kc-3d.html','kc-3d.js','truth-ave.html','truth-ave.js','i70.html','i70.js')]
+          allowed=set(a['stamp_scripts']+a['stamp_pages']+['build.json',court])
+          report={'base':a['commit'],'candidate':b['commit'],'baseline_count':len(x),'candidate_count':len(y),'raw_changed':raw_changed,'normalized_changed':changed,'added':added,'removed':removed,'map_examples':{p:{'baseline':rawx[p],'candidate':rawy[p]} for p in maps}}
+          (t/'yard-isolation.json').write_text(json.dumps(report,indent=2))
+          print(json.dumps(report,indent=2))
+          assert not added and not removed and changed==[court], 'Unexpected normalized payload difference'
+          assert set(raw_changed)<=allowed and court in raw_changed, 'Unexpected raw payload difference'
+          assert all(rawx[p]==rawy[p] for p in maps), 'Map payload changed'
+          PY
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: yard-isolation
+          path: ${{ runner.temp }}/yard-isolation.json
+          if-no-files-found: ignore
+  kc-map-preservation:
+    if: github.head_ref == 'realism/yard-backstop-20261229-2247'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 18
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: ${{ github.event.pull_request.head.sha }}
+          persist-credentials: false
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 24
+      - run: npm install --no-audit --no-fund
+      - run: npm ci && npx playwright install --with-deps chromium
+        working-directory: engine/axiom
+      - name: Exact unchanged existing map browser gate
+        run: |
+          set -euo pipefail
+          test "$(git hash-object deploy/check-yard-release-map.mjs)" = 23afd2627a067a39ffef082047cb472579c1fe51
+          test "$(git hash-object axiom0-casino/floor/court-3d.js)" = e47060baa940bed8f986dd1d7107a6d70882ba71
+          # Reuse the pinned #563 test without source changes; only correct the evidence label
+          # in a disposable copy, no weakening of the browser assertions.
+          sed "s/ae35d3e95b35d56969e3403bc2101511ec133dbc/$(git rev-parse HEAD)/" deploy/check-yard-release-map.mjs > deploy/.yard-map-exact-check.mjs
+          npm run build:casino
+          node deploy/.yard-map-exact-check.mjs
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: yard-existing-map-browser
+          path: kc-map-stability-evidence/
+          if-no-files-found: warn

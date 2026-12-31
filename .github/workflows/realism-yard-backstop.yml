@@ -1,0 +1,58 @@
+name: Yard Court original backstop paired evidence
+on:
+  pull_request:
+    paths:
+      - 'axiom0-casino/floor/court-3d.js'
+      - 'tests/realism/yard-backstop-*'
+      - '.github/workflows/realism-yard-backstop.yml'
+permissions:
+  contents: read
+jobs:
+  pair:
+    if: github.head_ref == 'realism/yard-backstop-20261229-2247'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 25
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: e2b1ba45c622f6fef03598554f8a8dddf795ab4d
+          path: baseline
+          persist-credentials: false
+          sparse-checkout: axiom0-casino/floor
+      - uses: actions/checkout@v4
+        with:
+          ref: ${{ github.event.pull_request.head.sha }}
+          path: candidate
+          persist-credentials: false
+          sparse-checkout: |
+            axiom0-casino/floor
+            tests/realism
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 24
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: Prepare isolated loopback surface and pinned renderer
+        run: |
+          mkdir -p "$RUNNER_TEMP/yard-deps" parent-floor candidate-floor evidence
+          npm install --prefix "$RUNNER_TEMP/yard-deps" --ignore-scripts --no-audit --no-fund three@0.170.0
+          for pair in baseline:parent-floor candidate:candidate-floor; do
+            src="${pair%:*}/axiom0-casino/floor"
+            dest="${pair#*:}"
+            for f in court-3d.js court-3d-core.js court-3d.html court-3d.css truth-ave-humans.js simkit-core.js; do cp "$src/$f" "$dest/"; done
+            cp "$RUNNER_TEMP/yard-deps/node_modules/three/build/three.module.js" "$dest/"
+            printf '{"type":"module"}\n' > "$dest/package.json"
+          done
+          python -m pip install playwright==1.56.0
+          python -m playwright install --with-deps chromium
+      - name: Native geometry and ball rules
+        run: |
+          node candidate/tests/realism/yard-backstop-native.mjs parent-floor candidate-floor | tee evidence/native.json
+      - name: Paired actual WebGL desktop and touch
+        run: python candidate/tests/realism/yard-backstop-browser.py parent-floor candidate-floor evidence
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: yard-backstop-evidence
+          path: evidence/

@@ -46,7 +46,9 @@ for (const s of [-1, 1]) for (const z of [-7, 0, 7]) { box(0.4, 0.07, 3.6, M(0x7
 const nets = {};
 function basket(s) {
   const g = new THREE.Group(); scene.add(g); const steel = M(0x39424b, 0.42, 0.75), pad = M(0x1c305c, 0.7), rz = rimZ(s), bz = boardZ(s), back = s * (C.L / 2 + 1.1);
-  mesh(new THREE.CylinderGeometry(0.1, 0.12, 3.5, 18), steel, 0, 1.75, back, g); mesh(new THREE.CylinderGeometry(0.24, 0.24, 2, 20), pad, 0, 1, back, g); for (const y of [3.05, 3.75]) { const a = box(0.12, 0.12, Math.abs(back - bz) + 0.1, steel, 0, y, (back + bz) / 2 + s * 0.05, g); a.rotation.x = s * (y > 3.3 ? 0.06 : -0.1); }
+  // The top brace must seat inside the post, rather than hang above it. Retain the existing brace angles and glass/rim placement.
+  const postHeight = 3.83;
+  mesh(new THREE.CylinderGeometry(0.1, 0.12, postHeight, 18), steel, 0, postHeight / 2, back, g); mesh(new THREE.CylinderGeometry(0.24, 0.24, 2, 20), pad, 0, 1, back, g); for (const y of [3.05, 3.75]) { const a = box(0.12, 0.12, Math.abs(back - bz) + 0.1, steel, 0, y, (back + bz) / 2 + s * 0.05, g); a.rotation.x = s * (y > 3.3 ? 0.06 : -0.1); }
   const y = C.BOARD_Y + C.BOARD_H / 2; const glass = mesh(new THREE.BoxGeometry(C.BOARD_W, C.BOARD_H, 0.03), new THREE.MeshPhysicalMaterial({ color: 0xdfeaf2, transparent: true, opacity: 0.32, roughness: 0.05, metalness: 0, clearcoat: 1 }), 0, y, bz + s * 0.015, g, false); glass.renderOrder = 1;
   const white = M(0xf6f6f2, 0.5), line = (w, h, x, yy) => box(w, h, 0.034, white, x, yy, bz + s * 0.015, g); line(C.BOARD_W, 0.05, 0, C.BOARD_Y + 0.025); line(C.BOARD_W, 0.05, 0, C.BOARD_Y + C.BOARD_H - 0.025); for (const x of [-1, 1]) { line(0.05, C.BOARD_H, x * (C.BOARD_W / 2 - 0.025), y); line(0.05, 0.45, x * 0.27, C.RIM_Y + 0.225); } line(0.59, 0.05, 0, C.RIM_Y + 0.025); line(0.59, 0.05, 0, C.RIM_Y + 0.425); box(C.BOARD_W, 0.07, 0.09, pad, 0, C.BOARD_Y - 0.035, bz + s * 0.015, g);
   const orange = M(0xd9541a, 0.38, 0.55), ring = mesh(new THREE.TorusGeometry(C.RIM_R + C.TUBE, C.TUBE, 12, 48), orange, 0, C.RIM_Y, rz, g); ring.rotation.x = Math.PI / 2; box(0.16, 0.1, 0.16, orange, 0, C.RIM_Y - 0.03, (rz + s * C.RIM_R + bz) / 2, g);

@@ -1,0 +1,192 @@
+{
+  "three": "170",
+  "before": [
+    {
+      "side": -1,
+      "postBase": 0,
+      "postTop": 3.5,
+      "postRadiusTop": 0.1,
+      "postRadiusBottom": 0.12,
+      "padBounds": [
+        -0.24,
+        0,
+        -15.34,
+        0.24,
+        2,
+        -14.86
+      ],
+      "attachments": [
+        {
+          "section": [
+            3.100067,
+            3.220669
+          ],
+          "gap": 0,
+          "overlap": 0.120603
+        },
+        {
+          "section": [
+            3.623813,
+            3.744029
+          ],
+          "gap": 0.123813,
+          "overlap": 0
+        }
+      ],
+      "meshCount": 16,
+      "triangles": 1460,
+      "ringAndGlass": {
+        "glass": [
+          -0.9,
+          2.9,
+          -12.83,
+          0.9,
+          3.95,
+          -12.8
+        ]
+      }
+    },
+    {
+      "side": 1,
+      "postBase": 0,
+      "postTop": 3.5,
+      "postRadiusTop": 0.1,
+      "postRadiusBottom": 0.12,
+      "padBounds": [
+        -0.24,
+        0,
+        14.86,
+        0.24,
+        2,
+        15.34
+      ],
+      "attachments": [
+        {
+          "section": [
+            3.100067,
+            3.220669
+          ],
+          "gap": 0,
+          "overlap": 0.120603
+        },
+        {
+          "section": [
+            3.623813,
+            3.744029
+          ],
+          "gap": 0.123813,
+          "overlap": 0
+        }
+      ],
+      "meshCount": 16,
+      "triangles": 1460,
+      "ringAndGlass": {
+        "glass": [
+          -0.9,
+          2.9,
+          12.8,
+          0.9,
+          3.95,
+          12.83
+        ]
+      }
+    }
+  ],
+  "after": [
+    {
+      "side": -1,
+      "postBase": 0,
+      "postTop": 3.83,
+      "postRadiusTop": 0.1,
+      "postRadiusBottom": 0.12,
+      "padBounds": [
+        -0.24,
+        0,
+        -15.34,
+        0.24,
+        2,
+        -14.86
+      ],
+      "attachments": [
+        {
+          "section": [
+            3.100067,
+            3.220669
+          ],
+          "gap": 0,
+          "overlap": 0.120603
+        },
+        {
+          "section": [
+            3.623813,
+            3.744029
+          ],
+          "gap": 0,
+          "overlap": 0.120216
+        }
+      ],
+      "meshCount": 16,
+      "triangles": 1460,
+      "ringAndGlass": {
+        "glass": [
+          -0.9,
+          2.9,
+          -12.83,
+          0.9,
+          3.95,
+          -12.8
+        ]
+      }
+    },
+    {
+      "side": 1,
+      "postBase": 0,
+      "postTop": 3.83,
+      "postRadiusTop": 0.1,
+      "postRadiusBottom": 0.12,
+      "padBounds": [
+        -0.24,
+        0,
+        14.86,
+        0.24,
+        2,
+        15.34
+      ],
+      "attachments": [
+        {
+          "section": [
+            3.100067,
+            3.220669
+          ],
+          "gap": 0,
+          "overlap": 0.120603
+        },
+        {
+          "section": [
+            3.623813,
+            3.744029
+          ],
+          "gap": 0,
+          "overlap": 0.120216
+        }
+      ],
+      "meshCount": 16,
+      "triangles": 1460,
+      "ringAndGlass": {
+        "glass": [
+          -0.9,
+          2.9,
+          12.8,
+          0.9,
+          3.95,
+          12.83
+        ]
+      }
+    }
+  ],
+  "perfectReleases": 435,
+  "poorReleases": 200,
+  "poorMade": 37,
+  "coreUnchanged": true,
+  "allChecks": "pass"
+}
