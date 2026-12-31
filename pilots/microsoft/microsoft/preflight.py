@@ -121,7 +121,7 @@ def report(scenarios):
         "mode": "Offline planning only", "new_cloud_spend_usd": 0,
         "services_reviewed_locally": len(EXPECTED), "account_access": "No live verification",
         "policy": policy,
-        "pilot_status": "Unprovisioned", "template": "Bicep source checks passed, compilation and provider validation pending",
+        "pilot_status": "Unprovisioned", "template": "Bicep source checks passed. Compilation is a separate GitHub check. Azure provider validation is pending.",
         "blueprint_rows": BLUEPRINT, "owner": "Howard Rice", "environment": "pilot",
         "assumptions": {"sockets_per_unit": PER_UNIT, "target_pct": TARGET_PCT,
                         "simulation_limit": LIMIT, "target_by_units": {t: t*USABLE for t in TIERS}},

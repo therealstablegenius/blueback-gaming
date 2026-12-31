@@ -52,7 +52,7 @@
     "scope": "Local inventory review only. No Azure billing controls are applied."
   },
   "pilot_status": "Unprovisioned",
-  "template": "Bicep source checks passed, compilation and provider validation pending",
+  "template": "Bicep source checks passed. Compilation is a separate GitHub check. Azure provider validation is pending.",
   "blueprint_rows": [
     "School",
     "Registrar",

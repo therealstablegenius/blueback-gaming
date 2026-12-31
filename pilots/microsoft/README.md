@@ -19,6 +19,6 @@ From this directory, use Python 3.9 or later. The checks require no account, net
 (cd cost-review && python3 -B review.py --month 2026-02 synthetic-costs.csv --budget budget.json)
 ```
 
-The [service inventory](microsoft/services.csv) lists 20 proposed services across seven areas. All 20 have unverified access and remain unprovisioned for this pilot. The [Microsoft review](microsoft/README.md) covers the proposed resource groups, optional school storage and the Power Query import for aggregate data. Both deployment switches default to false. The checks inspect Bicep source locally. They do not compile it or verify Azure permissions.
+The [service inventory](microsoft/services.csv) lists 20 proposed services across seven areas. All 20 have unverified access and remain unprovisioned for this pilot. The [Microsoft review](microsoft/README.md) covers the proposed resource groups, optional school storage and the Power Query import for aggregate data. Both deployment switches default to false. The Python checks inspect Bicep source locally. The [GitHub check](../../.github/workflows/microsoft-pilot-check.yml) also compiles both templates and verifies the disabled switches in the compiled output. Neither step signs in to Azure or verifies subscription permissions.
 
 The [cost review](cost-review/README.md) uses synthetic data. The local policy rejects cloud activation and new spending, including a simulated one-cent request. It has no connection to Azure billing and cannot enforce a subscription limit.
