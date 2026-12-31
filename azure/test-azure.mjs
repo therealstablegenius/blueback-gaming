@@ -42,12 +42,37 @@ test('the existing public Africa page has exact static-path parity without widen
   assert.deepEqual(r.body,expected);
   const h=await call(app,file,{method:'HEAD'});
   assert.equal(h.status,200);assert.equal(Number(h.headers['content-length']),expected.length);assert.equal(h.body.length,0);
+  for(const name of fs.readdirSync(path.join(out,'africa','js')).filter(f=>f.endsWith('.js'))){
+   const url='/africa/js/'+name,source=fs.readFileSync(path.join(out,'africa','js',name));
+   const module=await call(app,url);
+   assert.equal(module.status,200,url);
+   assert.match(module.headers['content-type'],/^text\/javascript/);
+   assert.deepEqual(module.body,source);
+   const head=await call(app,url,{method:'HEAD'});
+   assert.equal(head.status,200);assert.equal(Number(head.headers['content-length']),source.length);assert.equal(head.body.length,0);
+  }
   for(const alias of ['/africa','/africa/']){
    const moved=await call(app,alias);assert.equal(moved.status,308);assert.equal(moved.headers.location.split('?')[0],file);
   }
   const unknown=await call(app,'/africa/never-allowlisted-private.txt');
   assert.ok([401,404].includes(unknown.status),'unknown sibling must remain unserved');
  }finally{await app.close();}
+});
+test('unlisted Africa scripts remain private even if present on disk',async()=>{
+ const assetsDir=fs.mkdtempSync(path.join(os.tmpdir(),'blueback-assets-'));
+ let app;
+ try{
+  fs.mkdirSync(path.join(assetsDir,'casino-floor'));
+  fs.mkdirSync(path.join(assetsDir,'africa','js'),{recursive:true});
+  const file='/africa/js/unlisted.js';
+  fs.writeFileSync(path.join(assetsDir,file),'// private fixture');
+  app=createAzureApp({registry:JSON.stringify({[host]:'blueback'}),dataDir,assetsDir});
+  await new Promise(r=>app.server.listen(0,'127.0.0.1',r));
+  for(const method of ['GET','HEAD']){
+   const r=await call(app,file,{method});
+   assert.ok([401,404].includes(r.status),method+' must reject an unlisted file');
+  }
+ }finally{await app?.close();fs.rmSync(assetsDir,{recursive:true,force:true});}
 });
 test('two players see each other in Truth Ave, the Oracle world and the arena',async()=>{
  const app=await start();
