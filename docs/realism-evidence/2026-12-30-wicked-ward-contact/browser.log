@@ -1,0 +1,12 @@
+desktop before loaded {'world': 'ward', 'form': 'A', 'n': 20}
+desktop before geometry {'episode': 19, 'world': 'ward', 'form': 'A', 'pews': 20, 'triangles': 108, 'installed': True, 'instances': 20, 'gaps': [0.02, 0.02, 0.02, 0.02], 'supported': 0, 'legs': 0, 'p': {'x': 0, 'y': 0, 'z': 4}, 'renderer': {'rev': '170', 'webgl2': True, 'fx': True}}
+desktop before movement {'x': 0, 'y': 0, 'z': 4} {'x': 0, 'y': 0, 'z': 3.103807872870438} pause False
+desktop after loaded {'world': 'ward', 'form': 'A', 'n': 20}
+desktop after geometry {'episode': 19, 'world': 'ward', 'form': 'A', 'pews': 20, 'triangles': 204, 'installed': True, 'instances': 20, 'gaps': [-0.01, -0.01, -0.05, -0.05], 'supported': 8, 'legs': 8, 'p': {'x': 0, 'y': 0, 'z': 4}, 'renderer': {'rev': '170', 'webgl2': True, 'fx': True}}
+desktop after movement {'x': 0, 'y': 0, 'z': 4} {'x': 0, 'y': 0, 'z': 3.103807872870438} pause False
+touch before loaded {'world': 'ward', 'form': 'A', 'n': 20}
+touch before geometry {'episode': 19, 'world': 'ward', 'form': 'A', 'pews': 20, 'triangles': 108, 'installed': True, 'instances': 20, 'gaps': [0.02, 0.02, 0.02, 0.02], 'supported': 0, 'legs': 0, 'p': {'x': 0, 'y': 0, 'z': 4}, 'renderer': {'rev': '170', 'webgl2': True, 'fx': False}}
+touch before movement {'x': 0, 'y': 0, 'z': 4} {'x': 0, 'y': 0, 'z': 3.1598198808160354} pause True
+touch after loaded {'world': 'ward', 'form': 'A', 'n': 20}
+touch after geometry {'episode': 19, 'world': 'ward', 'form': 'A', 'pews': 20, 'triangles': 204, 'installed': True, 'instances': 20, 'gaps': [-0.01, -0.01, -0.05, -0.05], 'supported': 8, 'legs': 8, 'p': {'x': 0, 'y': 0, 'z': 4}, 'renderer': {'rev': '170', 'webgl2': True, 'fx': False}}
+touch after movement {'x': 0, 'y': 0, 'z': 4} {'x': 0, 'y': 0, 'z': 3.1598198808160354} pause True

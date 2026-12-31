@@ -1,0 +1,24 @@
+# straight through: 68 minutes
+# hell: out 18+23+41+50+42+19+22+17+38 s, 0 falls
+# hell, third time round: out 0 falls
+# 1000 runs: states BARGAINING DORMANT_ECHO JUDGING OBSERVING SUNDERING | stuck 0 | gate opened 820 | arc locks 2900
+# streets: {"Kansas City":12,"St. Louis":8}
+# company: 1 2 3 4 5 6
+✔ nine series of nine, and every one can be finished (186039.895705ms)
+✔ Take Me to Hell: nine circles down, the Sovereign beaten, and it opens again harder (33065.764367ms)
+✔ the pack is sound, and his mind never gets stuck: a thousand runs reach every state (1166.718199ms)
+✔ he catches you out, a finished series buys something, and the grid takes your time away (0.882791ms)
+✔ the swarm: costs blood, turns the Ushers, puts the lights off you, and won’t come for nothing (1.128661ms)
+✔ real blocks: every corner is where the map says, and the level stands on it (0.817101ms)
+✔ only the open series can be played, every word is there, and every open episode has its recordings (2.672909ms)
+✔ arc lock: at 75 he can’t purge, a rift lets go, and putting out an Usher is a rift (8.857545ms)
+✔ company: they come up behind him, never in front, one more each time, and they never touch him (15.305101ms)
+✔ the warning stands in front, and says what is in there (2.466678ms)
+ℹ tests 10
+ℹ suites 0
+ℹ pass 10
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 221176.939357

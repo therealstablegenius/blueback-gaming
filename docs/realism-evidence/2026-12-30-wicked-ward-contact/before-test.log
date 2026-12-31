@@ -1,0 +1,43 @@
+# straight through: 68 minutes
+# hell: out 18+23+41+50+42+19+22+17+38 s, 0 falls
+# hell, third time round: out 0 falls
+# 1000 runs: states BARGAINING DORMANT_ECHO JUDGING OBSERVING SUNDERING | stuck 0 | gate opened 820 | arc locks 2900
+# streets: {"Kansas City":12,"St. Louis":8}
+# company: 1 2 3 4 5 6
+✔ nine series of nine, and every one can be finished (168794.003486ms)
+✔ Take Me to Hell: nine circles down, the Sovereign beaten, and it opens again harder (44935.952774ms)
+✔ the pack is sound, and his mind never gets stuck: a thousand runs reach every state (2246.667123ms)
+✔ he catches you out, a finished series buys something, and the grid takes your time away (0.637801ms)
+✔ the swarm: costs blood, turns the Ushers, puts the lights off you, and won’t come for nothing (0.901909ms)
+✔ real blocks: every corner is where the map says, and the level stands on it (0.706265ms)
+✖ only the open series can be played, every word is there, and every open episode has its recordings (1.885451ms)
+✔ arc lock: at 75 he can’t purge, a rift lets go, and putting out an Usher is a rift (3.347234ms)
+✔ company: they come up behind him, never in front, one more each time, and they never touch him (11.250776ms)
+✔ the warning stands in front, and says what is in there (0.808959ms)
+ℹ tests 10
+ℹ suites 0
+ℹ pass 9
+ℹ fail 1
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 217988.451033
+
+✖ failing tests:
+
+test at test-wicked.mjs:66:1
+✖ only the open series can be played, every word is there, and every open episode has its recordings (1.885451ms)
+  Error: ENOENT: no such file or directory, scandir 'axiom0-casino/floor/wicked-voice'
+      at readdirSync (node:fs:1634:26)
+      at TestContext.<anonymous> (file:///workspace/scratch/5dddf9a7cbfb/localcheck/before/test-wicked.mjs:67:323)
+      at Test.runInAsyncScope (node:internal/test_runner/test:882:14)
+      at Test.run (node:internal/test_runner/test:1432:25)
+      at Test.processPendingSubtests (node:internal/test_runner/test:1004:18)
+      at Test.postRun (node:internal/test_runner/test:1572:19)
+      at Test.run (node:internal/test_runner/test:1497:12)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:1004:7) {
+    errno: -2,
+    code: 'ENOENT',
+    syscall: 'scandir',
+    path: 'axiom0-casino/floor/wicked-voice'
+  }
