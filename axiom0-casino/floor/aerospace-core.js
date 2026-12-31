@@ -1,6 +1,6 @@
 ** 
  * ============================================================================
- * BLUEBACK GAMING — HYPER-AEROSPACE SIMULATION KERNEL (v6.20) · Howard Rice
+ * BLUEBACK GAMING — HYPER-AEROSPACE SIMULATION KERNEL (v6.21) · Howard Rice
  * ============================================================================
  * Architecture Standards:
  *  - NASA Power-of-Ten Flight Software Rules (zero dynamic allocation in step,
@@ -47,6 +47,11 @@
  *           Applied after base CL computation (incl. ground effect/compress). Defaults (clMax=0, stallDrag=0)
  *           preserve exact prior short-run/lockstep. Advances high-alpha edge-case robustness, stall fidelity,
  *           zero-GC, determinism, model/controller separation.
+ *  - v6.21: Zero-GC deterministic landing-gear ground reaction (optional). When gearEnabled and altitude
+ *           below gearContactAlt, apply vertical spring-damper force (gearStiffness, gearDamping) +
+ *           optional lateral friction (gearFriction) opposing horizontal velocity. Defaults
+ *           (gearEnabled=false) preserve exact prior short-run/lockstep. Advances touchdown/runway
+ *           edge-case robustness, ground-handling fidelity, zero-GC, determinism, model/controller separation.
  * ============================================================================
  */
 
@@ -296,6 +301,11 @@ export class HyperAerospaceCore {
     this.compressibility = false; // v6.15 optional Prandtl-Glauert
     this.clMax = 0.0; // v6.20 optional stall CL limit (0 = unlimited, preserves prior)
     this.stallDrag = 0.0; // v6.20 post-stall drag scale on excess |CL| or alpha
+    this.gearEnabled = false; // v6.21 optional landing gear (false preserves prior lockstep)
+    this.gearContactAlt = 0.5; // meters AGL where contact begins
+    this.gearStiffness = 120000.0; // N/m
+    this.gearDamping = 8000.0; // N/(m/s)
+    this.gearFriction = 0.6; // optional lateral friction coefficient
     this.maxThrust = 48000.0;
     this.invInertia = new Float64Array([1.0 / 3200.0, 1.0 / 5400.0, 1.0 / 4800.0]);
     this.geodesy = new GeodesyFrame();
@@ -460,6 +470,21 @@ export class HyperAerospaceCore {
     fx += this.mass * corX;
     fy += this.mass * corY;
     fz += this.mass * corZ;
+    // v6.21 zero-GC deterministic landing-gear ground reaction. Defaults (gearEnabled=false) preserve lockstep.
+    if (this.gearEnabled && alt < this.gearContactAlt) {
+      const penetration = this.gearContactAlt - alt;
+      const vVert = vy; // positive up
+      const gearFy = this.gearStiffness * penetration - this.gearDamping * Math.min(0.0, vVert);
+      fy += gearFy;
+      if (this.gearFriction > 0.0 && relSpeed > 0.1) {
+        const horizSpeed = Math.hypot(relVx, relVz);
+        if (horizSpeed > 0.1) {
+          const fricScale = (this.gearFriction * Math.abs(gearFy)) / horizSpeed;
+          fx -= relVx * fricScale;
+          fz -= relVz * fricScale;
+        }
+      }
+    }
     outK[0] = vx;
     outK[1] = vy;
     outK[2] = vz;
