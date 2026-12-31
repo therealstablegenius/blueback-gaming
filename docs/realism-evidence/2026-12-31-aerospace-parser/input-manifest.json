@@ -1,0 +1,28 @@
+{
+  "main": "175f3af813c5e4e5353dbe2b97421af8528f63b5",
+  "sourceGitBlobs": {
+    "axiom0-casino/floor/aerospace-core.js": "6f653f735c6f231c8d6808f289addef1bb39c35c",
+    "test-aerospace.mjs": "2ccd09ecf8babeefe13fd4c03ab2aa1d2d1d554b",
+    "test-npc-aerospace.mjs": "1b74999907dbf2f6e2dcd970821c6f7a29591542",
+    "src/site-assets.ts": "4d8f5f3dab8baa88b608996ee43cafac90053c15",
+    "axiom0-casino/floor/aerospace-subsystems.js": "29b1f5e8b5f4757a8306e1e4a8116666e813808e",
+    "axiom0-casino/floor/jet-core.js": "da733e7d035fd0fa21629ac611f4f07d4e1ad8ff",
+    "axiom0-casino/floor/kc-flight.js": "24a5ea442f989ba76c2d60d9e7d52c01312a538d",
+    "axiom0-casino/floor/kc-3d.js": "44f1aca8eb4a7e2c174ed59dd09ac90dd1855716",
+    "axiom0-casino/floor/npc-aerospace-core.js": "cedd39e064d43c226e7faa5b7d23f949eedf4878",
+    "axiom0-casino/floor/aero-models.js": "d13f3ecadba455456ce02695c3a9553a8b9b284b",
+    "axiom0-casino/floor/paramotor-core.js": "1643d967103a5f15a24b2f9df0d6f91ff2ca2d1a",
+    "axiom0-casino/floor/paramotor.js": "d02149b6294a9a5388ecb21f92e9e17667d4dc8c",
+    "axiom0-casino/floor/paramotor.html": "5cb72da216a755d2fc8172e0d90bcd7ffbd4a357",
+    "axiom0-casino/floor/estates.js": "0bf9a37d965f37696e58b0c4025c992d14b77f41",
+    "axiom0-casino/floor/kc-tour.js": "bcee58472b0d40fff5c75441b8e23fd9589ea5c7",
+    "axiom0-casino/floor/aerospace-rig.js": "fd14b4e1c22d7394d30062d8cb4f427ae7acc52e",
+    "axiom0-casino/floor/aerospace-starship.js": "6c21802aba62d19caee7000b4f677f2b42793f04",
+    "axiom0-casino/floor/aerospace-hud.js": "8975444baf2205ef3ea4a1c286c3f90dcb1a745a",
+    "deploy/build-casino.mjs": "1cecacb66fae9e8223c4212912c9341b5f33fc1e",
+    "node_modules/three/build/three.module.js": "6bc781491ae24ffd29ee22c8f019cdb67c2c61b7"
+  },
+  "previousCore": "b7e2c9ac51f5437626a435b85f4fc4518f0dbef3",
+  "candidateCore": "705a0a38cdd635634cdfce953c1d84111b387774",
+  "three": "Existing pinned MIT Three.js 0.170, exact main blob via read-only production GET. Local fixture only."
+}

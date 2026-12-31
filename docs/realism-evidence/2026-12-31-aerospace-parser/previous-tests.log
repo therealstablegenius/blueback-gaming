@@ -1,0 +1,24 @@
+✔ the 1976 standard atmosphere at sea level and 11 km (6.40514ms)
+✔ WGS-84: the origin maps to the origin, and a point east of it maps east (0.538201ms)
+✔ the same flight gives the same hash, every time (lockstep and replays) (58.614748ms)
+✖ the autopilot flies toward its waypoint and climbs; the ground stops a fall (15.587556ms)
+✔ subsystems: reaction wheels saturate, slosh settles, sensors repeat from the same seed (4.035332ms)
+✔ Blueback Estates flies on the kernel: every aircraft steps a HyperAerospaceCore, real air above the tropopause, transonic drag, autoland still lands, and the page still loads (7281.229673ms)
+✔ the floor ships the kernel, and nothing asks for headers that would break the site (8.233699ms)
+✔ Sky Run flies on the kernel: RK4 track, real air with altitude, GNC route autopilot, the HUD, and the page still loads (247.329007ms)
+✔ Kansas City in 3D flies on the kernel: the Apex 300 and the paraglider step a HyperAerospaceCore, real air with height, the HUD, and the page still loads (338.75219ms)
+✔ flight kernel exports its public API and resolves relative wind in body axes (3.405722ms)
+✖ manual control combines with external forces and honors a custom ground datum (35.682959ms)
+ℹ tests 11
+ℹ suites 0
+ℹ pass 9
+ℹ fail 2
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 8906.789984
+✖ failing tests:
+✖ the autopilot flies toward its waypoint and climbs; the ground stops a fall (15.587556ms)
+  AssertionError [ERR_ASSERTION]: closer: 1946.2
+✖ manual control combines with external forces and honors a custom ground datum (35.682959ms)
+  AssertionError [ERR_ASSERTION]: The expression evaluated to a falsy value:
