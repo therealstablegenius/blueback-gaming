@@ -24,6 +24,8 @@ export class DuctedCraft {
   get speed() { return Math.hypot(this.vx, this.vz); }
   withTrack(track) { Object.defineProperty(this, 'track', { value: track, enumerable: false, configurable: true }); track.place(this.x, this.y, this.z, this.vx, this.vy, this.vz, Math.PI - this.yaw); return this; }
   step(dt, { ahead = 0, side = 0, up = 0, turn = 0, jets = false } = {}, ground = () => 0, blocked = () => false) {
+    // No physics on an unusable clock sample: KernelTrack divides by dt.
+    if (!Number.isFinite(dt) || dt <= 0 || !Number.isFinite(1 / dt)) return;
     const n = Math.max(1, Math.ceil(dt * Math.max(60, this.speed / 2))); for (let i = 0; i < n; i++) this._sub(dt / n, ahead, side, up, turn, jets, ground, blocked); // never more than 2 m a step: no tunnelling
   }
   _sub(dt, ahead, side, up, turn, jets, ground, blocked) {

@@ -1,0 +1,60 @@
+[
+  {
+    "variant": "baseline",
+    "mode": "desktop",
+    "stats": {
+      "count": 1,
+      "loss": 0,
+      "restore": 0,
+      "match": null,
+      "triangles": 11492,
+      "tick": "1"
+    },
+    "errors": [
+      "The number NaN cannot be converted to a BigInt because it is not an integer"
+    ]
+  },
+  {
+    "variant": "baseline",
+    "mode": "mobile-emulated",
+    "stats": {
+      "count": 1,
+      "loss": 0,
+      "restore": 0,
+      "match": null,
+      "triangles": 11492,
+      "tick": "1"
+    },
+    "errors": [
+      "The number NaN cannot be converted to a BigInt because it is not an integer"
+    ]
+  },
+  {
+    "variant": "candidate",
+    "mode": "desktop",
+    "stats": {
+      "count": 6,
+      "loss": 1,
+      "restore": 1,
+      "match": true,
+      "triangles": 11492,
+      "tick": "8",
+      "postRestoreTriangles": 11492
+    },
+    "errors": []
+  },
+  {
+    "variant": "candidate",
+    "mode": "mobile-emulated",
+    "stats": {
+      "count": 6,
+      "loss": 1,
+      "restore": 1,
+      "match": true,
+      "triangles": 11492,
+      "tick": "8",
+      "postRestoreTriangles": 11492
+    },
+    "errors": []
+  }
+]

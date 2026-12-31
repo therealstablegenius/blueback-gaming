@@ -1,0 +1,24 @@
+<!doctype html><meta name="viewport" content="width=device-width,initial-scale=1"><style>body{margin:0;background:#172a39}canvas{display:block}</style>
+<script type="module">
+import * as THREE from './three.module.js';
+import { buildCraft, DuctedCraft } from './aero-vehicles.js';
+import { KernelTrack } from './kc-flight.js';
+let r=new THREE.WebGLRenderer({antialias:true});r.setSize(innerWidth,innerHeight);document.body.append(r.domElement);
+const scene = new THREE.Scene();scene.background=new THREE.Color(0x20384a);scene.add(new THREE.HemisphereLight(0xffffff,0x505968,2.4));const sun=new THREE.DirectionalLight(0xffffff,2.2);sun.position.set(4,10,7);scene.add(sun);
+const mesh=buildCraft();scene.add(mesh);const cam=new THREE.PerspectiveCamera(42,innerWidth/innerHeight,.1,100);cam.position.set(9,9,14);cam.lookAt(0,4,0);
+const c=new DuctedCraft(0,4,0,.12).withTrack(new KernelTrack({mass:1450}));
+const inp={ahead:.8,up:.6,side:.1,turn:.2,jets:true};let count=0,last=1000;
+const pose=()=>JSON.stringify({...c,tick:String(c.track.core.tickCount),time:c.track.core.simTime,hash:c.track.hash});
+window.stats={count:0,loss:0,restore:0,match:null};r.domElement.addEventListener('webglcontextlost',e=>{e.preventDefault();stats.loss++});r.domElement.addEventListener('webglcontextrestored',()=>stats.restore++);
+function frame(ts){
+  const now=count===1?last:last+1000/60;
+  const dt=Math.min(.05,(now-last)/1000);last=now;
+  const before=pose();c.step(dt,inp,()=>0,()=>false);
+  if(count===1)stats.match=before===pose();
+  mesh.position.set(c.x,c.y,c.z);mesh.rotation.set(-c.pitch,c.yaw,-c.roll);
+  r.render(scene,cam);stats.count=++count;stats.triangles=r.info.render.triangles;stats.tick=String(c.track.core.tickCount);
+  if(count<6)requestAnimationFrame(frame);
+}
+window.restoreTest=()=>{r.forceContextLoss();setTimeout(()=>{r.forceContextRestore();setTimeout(()=>{r.render(scene,cam);stats.postRestoreTriangles=r.info.render.triangles},300)},250)};
+requestAnimationFrame(frame);
+</script>
