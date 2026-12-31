@@ -146,3 +146,7 @@ Full current 59-door inventory, inherited non-door/casino coverage and current e
 ## 2026-12-29 — dedicated Don caption-only status
 
 [Current 60-door rotation](realism-evidence/2026-12-29-don-caption-status/coverage.md) carries independent Dungeon gait and other reserve work; [evidence](realism-evidence/2026-12-29-don-caption-status/README.md) records 201 false audio faults → 0, 132/132 native tests, 29/29 original waveform checks. Dedicated branch unchanged, stacked on #584; local browser unavailable, reserve browser CI requested. No map or release changes.
+
+## 2026-12-31 — Don wounded-player dialogue priority
+
+[Current rotating coverage](realism-evidence/2026-12-31-don-wounded-checkin/coverage.md) and [evidence](realism-evidence/2026-12-31-don-wounded-checkin/README.md) retain independent environment drafts including Dungeon #719 and build on original speech feedback #717. An injured player below the existing HP threshold can now receive the existing urgent fictional response after the normal conversation cooldown; healthy recorded turns remain protected. 157/157 scoped Node checks, 29/29 waveform checks, actual desktop and emulated touch 0/2 → 2/2 priority cases. No geographic, production or shared runtime changes. The 201 missing original recordings remain outstanding. Reserve only.

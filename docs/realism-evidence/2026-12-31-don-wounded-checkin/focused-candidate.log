@@ -1,0 +1,14 @@
+✔ both original recorded check-ins finish before another conversational request can replace them (9.257101ms)
+✔ the real objective interaction still wins even during a recorded conversational turn (2.689204ms)
+✔ text-only, muted, or stalled speech never locks the ordinary interaction (6.333265ms)
+✔ downed, wounded and out-of-range companions retain existing contextual interaction behavior (2.545366ms)
+✔ a wounded player gets the existing urgent fictional reply despite a recorded check-in (3.373574ms)
+✔ the health boundary and pre-existing cooldown still protect a healthy turn and prevent spam (1.561463ms)
+ℹ tests 6
+ℹ suites 0
+ℹ pass 6
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 372.946049

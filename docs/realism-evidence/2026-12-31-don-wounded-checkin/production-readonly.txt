@@ -1,0 +1,7 @@
+December 31, 2026, around 12:48 CST; GET only, followed redirects:
+200 https://bluebackgaming.com/health
+200 https://bluebackgaming.com/casino-floor/kc-3d.html
+200 https://bluebackgaming.com/casino-floor/truth-ave.html
+200 https://bluebackgaming.com/the-don/index.html
+HTTP availability is not a playable map boot, movement or WebGL recovery check.
+Main observed 175f3af813c5e4e5353dbe2b97421af8528f63b5; latest casino Worker deployment run 53004301306 failed; Azure 52998771851 failed; monitor run 53018401854 succeeded. Unrelated In the Margin run 53019562619 in progress when inspected; not touched. No production changes, release or rollback.
