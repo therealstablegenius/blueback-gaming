@@ -99,3 +99,53 @@ test('spatial audio always routes through the output the game supplies', () => {
   assert.deepEqual(wires.at(-1), ['level', 'muted-bus']); assert.ok(!wires.some((w) => w[1] === 'speakers')); assert.equal(h.panner.positionX.value, 4);
   h.remove(); assert.equal(a.sources.size, 0);
 });
+
+test('disposing a listed-cell streamer is terminal, including stale updates and zero handles', async () => {
+  let loads = 0;
+  const freed = [];
+  const s = new WorldStreamer({
+    cells: [{ id: 'one', x: 0, z: 0 }], radius: 10,
+    load: async () => { loads++; return 0; }, unload: (h) => freed.push(h),
+  });
+  s.update(0, 0); await tick();
+  assert.equal(s.counts().ready, 1);
+  s.dispose();
+  s.dispose();
+  // A queued render callback must not revive a disposed scene.
+  for (let i = 0; i < 30; i++) { s.update(0, 0); await tick(); }
+  assert.equal(loads, 1);
+  assert.deepEqual(freed, [0]);
+  assert.deepEqual(s.counts(), { idle: 1, loading: 0, ready: 0 });
+  assert.equal(s.settled(), false);
+});
+
+test('disposing while a listed cell loads releases its late zero handle once', async () => {
+  let resolve, loads = 0;
+  const freed = [];
+  const s = new WorldStreamer({
+    cells: [{ id: 'one', x: 0, z: 0 }, { id: 'two', x: 1, z: 0 }], radius: 10, concurrency: 1,
+    load: () => { loads++; return new Promise((r) => { resolve = r; }); }, unload: (h) => freed.push(h),
+  });
+  s.update(0, 0); s.dispose(); s.update(0, 0);
+  resolve(0); await tick(); await tick();
+  s.update(0, 0); await tick();
+  assert.equal(loads, 1);
+  assert.deepEqual(freed, [0]);
+  assert.deepEqual(s.counts(), { idle: 2, loading: 0, ready: 0 });
+  assert.equal(s.active, 0);
+});
+
+test('a stale frame after disposal cannot restart a successfully unloaded cell', async () => {
+  let loads = 0;
+  const freed = [];
+  const s = new WorldStreamer({
+    cells: [{ id: 'one', x: 0, z: 0 }], radius: 10,
+    load: async () => 'cell-' + ++loads, unload: (h) => freed.push(h),
+  });
+  s.update(0, 0); await tick();
+  s.dispose();
+  for (let i = 0; i < 30; i++) { s.update(0, 0); await tick(); }
+  assert.equal(loads, 1);
+  assert.deepEqual(freed, ['cell-1']);
+  assert.equal(s.counts().ready, 0);
+});

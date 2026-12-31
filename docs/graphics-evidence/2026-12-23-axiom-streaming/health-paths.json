@@ -1,0 +1,14 @@
+{
+  "/health": "200 application/json; charset=utf-8",
+  "/casino-floor/": "200 text/html; charset=utf-8",
+  "/room?game=solitaire": "200 text/html; charset=utf-8",
+  "/truth-ave": "200 text/html; charset=utf-8",
+  "/oracle-world": "404 ",
+  "/killa-city": "200 text/html; charset=utf-8",
+  "/i70": "200 text/html; charset=utf-8",
+  "/she-devil": "200 text/html; charset=utf-8",
+  "/kc-3d": "200 text/html; charset=utf-8",
+  "/slaughterhouse9": "200 text/html; charset=utf-8",
+  "/diesel": "200 text/html; charset=utf-8",
+  "/show-me-bullet": "200 text/html; charset=utf-8"
+}

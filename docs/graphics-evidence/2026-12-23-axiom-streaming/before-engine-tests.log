@@ -1,0 +1,81 @@
+✔ downloads stay at medium unless the player asked for high (1.573688ms)
+✔ grid streaming: nearest first, bounded concurrency, LOD swap, unload, abort (27.96387ms)
+✔ grid streaming: failures stop retrying (1.948124ms)
+✔ tier choice is conservative and an explicit setting always wins (1.435469ms)
+✔ governor holds steady on a device that hits its target (2.51486ms)
+✔ governor lowers resolution before tier, then recovers slowly (2.671587ms)
+✔ governor backs off when raising keeps failing, and ignores hidden-tab gaps (3.421389ms)
+✔ streaming loads nearest first, respects concurrency and does not thrash at a border (15.224107ms)
+✔ streaming aborts late cells without leaking them, and retries failures after a delay (11.349729ms)
+✔ two-bone IK reaches targets, bends forward, keeps limb length and survives extremes (6.373164ms)
+✔ foot planter puts both feet on a slope (1.543062ms)
+✔ repeating a frame does not stack foot corrections, and turning them off restores the animated pose (10.502448ms)
+✔ spatial audio always routes through the output the game supplies (0.764736ms)
+✖ disposing a listed-cell streamer is terminal, including stale updates and zero handles (2.232023ms)
+✖ disposing while a listed cell loads releases its late zero handle once (1.94577ms)
+✖ a stale frame after disposal cannot restart a successfully unloaded cell (1.200033ms)
+ℹ tests 16
+ℹ suites 0
+ℹ pass 13
+ℹ fail 3
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 392.528249
+
+✖ failing tests:
+
+test at engine/axiom/test/runtime.test.mjs:103:1
+✖ disposing a listed-cell streamer is terminal, including stale updates and zero handles (2.232023ms)
+  AssertionError [ERR_ASSERTION]: Expected values to be strictly deep-equal:
+  + actual - expected
+  
+  + []
+  - [
+  -   0
+  - ]
+  
+      at TestContext.<anonymous> (file://engine/axiom/test/runtime.test.mjs:117:10)
+      at async Test.run (node:internal/test_runner/test:1439:7)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:1004:7) {
+    generatedMessage: true,
+    code: 'ERR_ASSERTION',
+    actual: [],
+    expected: [ 0 ],
+    operator: 'deepStrictEqual',
+    diff: 'simple'
+  }
+
+test at engine/axiom/test/runtime.test.mjs:122:1
+✖ disposing while a listed cell loads releases its late zero handle once (1.94577ms)
+  AssertionError [ERR_ASSERTION]: Expected values to be strictly equal:
+  
+  2 !== 1
+  
+      at TestContext.<anonymous> (file://engine/axiom/test/runtime.test.mjs:132:10)
+      at async Test.run (node:internal/test_runner/test:1439:7)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:1004:7) {
+    generatedMessage: true,
+    code: 'ERR_ASSERTION',
+    actual: 2,
+    expected: 1,
+    operator: 'strictEqual',
+    diff: 'simple'
+  }
+
+test at engine/axiom/test/runtime.test.mjs:138:1
+✖ a stale frame after disposal cannot restart a successfully unloaded cell (1.200033ms)
+  AssertionError [ERR_ASSERTION]: Expected values to be strictly equal:
+  
+  2 !== 1
+  
+      at TestContext.<anonymous> (file://engine/axiom/test/runtime.test.mjs:148:10)
+      at async Test.run (node:internal/test_runner/test:1439:7)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:1004:7) {
+    generatedMessage: true,
+    code: 'ERR_ASSERTION',
+    actual: 2,
+    expected: 1,
+    operator: 'strictEqual',
+    diff: 'simple'
+  }
