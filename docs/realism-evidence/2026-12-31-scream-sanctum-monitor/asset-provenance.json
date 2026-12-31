@@ -1,0 +1,17 @@
+{
+  "assetId": "scream-sanctum-observation-stands",
+  "scope": "Fictional existing chapter 9 interior; no geography or real building representation",
+  "authorship": "Original procedural geometry authored for Blueback during this pass; no imported art or geometry",
+  "reference": {
+    "url": "https://www.somatechnology.com/pdffiles/axia-v1050t-roll-stand.pdf#page=1",
+    "purpose": "General floor-supported medical-equipment stand principle only: a vertical mount and supporting base. Not reused, redistributed, traced or represented as licensed; no product shape, branded content or manufacturer dimensions copied."
+  },
+  "units": "meters",
+  "parts": [{"name":"base","dimensions":[0.72,0.06,0.46]}, {"name":"post","dimensions":[0.14,1.255,0.14]}, {"name":"mount","dimensions":[0.48,0.06,0.30]}],
+  "floorToExistingHousingUnderside": 1.375,
+  "quantity": 6,
+  "geometry": "One cached unit-box geometry scaled per instance; one instanced mesh; 18 instances; 216 triangles per scene",
+  "materials": {"source":"existing title iron MeshStandardMaterial", "albedoHex":"30373a", "roughness":0.6, "metalness":0.55, "newTextureBytes":0},
+  "qualityTiers": {"low":216,"auto":216,"high":216,"cinematic":216,"note":"Original title has existing quality controls; no LOD or render-resolution changes to this tiny mesh."},
+  "collision": "Decorative only, original table collision/monitor placement and all nine obstacle arrays unchanged. Base/column/mount fit existing monitor x/z footprint. No claim of new physical collision or structural certification."
+}

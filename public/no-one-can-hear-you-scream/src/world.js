@@ -105,7 +105,26 @@ export function makeWorld(lvl,positions){
    for(const batch of [jars,lids]){batch.instanceMatrix.needsUpdate=true;batch.computeBoundingSphere();group.add(batch);}
   }
   if(theme==='boiler'||theme==='foundry'){for(const x of [-7.8,7.8])for(const z of [-13,-4,10]){C(1.35,3.7,x,1.85,z,m.iron);obstacles.push({x,z,w:2.7,d:2.7,h:3.7});const p=C(.56,1.2,x,4,z,m.brass);moving.push(p);C(.3,3,x+1.5,2,z,m.brass);}}
-  if(theme==='sanctum'){for(const x of [-7,7])for(const z of [-12,1,12]){B(2.1,.12,1,x,.85,z,m.iron,true);for(const ox of [-.8,.8])B(.13,.8,.13,x+ox,.4,z,m.iron);B(1,.65,.52,x,1.7,z+.8,m.dark);B(.85,.4,.05,x,1.7,z+1.08,glow);}sign('RESTRICTED / OBSERVATION',0,3.6,-19.7,'#89b9ce');}
+  if(theme==='sanctum'){
+   // Original fictional fixed equipment stands: contact the floor and existing
+   // observation-monitor underside without moving screens, tables or colliders.
+   // All 18 pieces share the cached unit box and existing iron PBR material.
+   const stands=new THREE.InstancedMesh(boxGeo(1,1,1),m.iron,18);
+   stands.name='sanctum-observation-stands';const standMatrix=new THREE.Matrix4();let standIndex=0;
+   const standPart=(w,h,d,x,y,z)=>{
+    standMatrix.makeScale(w,h,d).setPosition(x,y,z);
+    stands.setMatrixAt(standIndex++,standMatrix);
+   };
+   for(const x of [-7,7])for(const z of [-12,1,12]){
+    B(2.1,.12,1,x,.85,z,m.iron,true);for(const ox of [-.8,.8])B(.13,.8,.13,x+ox,.4,z,m.iron);
+    B(1,.65,.52,x,1.7,z+.8,m.dark);B(.85,.4,.05,x,1.7,z+1.08,glow);
+    standPart(.72,.06,.46,x,.03,z+.8);
+    standPart(.14,1.255,.14,x,.6875,z+.8);
+    standPart(.48,.06,.30,x,1.345,z+.8);
+   }
+   stands.instanceMatrix.needsUpdate=true;stands.computeBoundingBox();stands.computeBoundingSphere();group.add(stands);
+   sign('RESTRICTED / OBSERVATION',0,3.6,-19.7,'#89b9ce');
+  }
  }
  const markers=positions.map((p,i)=>{const g=new THREE.Group();g.position.set(p.x,0,p.z);group.add(g);const ring=new THREE.Mesh(new THREE.TorusGeometry(.7,.045,8,40),glowing(i===2?0x8edbb2:0xffb968));ring.rotation.x=Math.PI/2;ring.position.y=.09;g.add(ring);
   if(i<2){const item=new THREE.Mesh(boxGeo(.46,.22,.34),glowing(0xffa64d));item.position.y=.82;g.add(item);const pedestal=new THREE.Mesh(boxGeo(.65,.65,.65),m.dark);pedestal.position.y=.325;g.add(pedestal);}else{const frame=new THREE.Mesh(boxGeo(2.3,3.2,.20),m.dark);frame.position.set(0,1.6,-.8);g.add(frame);const panel=new THREE.Mesh(boxGeo(1.7,2.5,.25),m.iron);panel.position.set(0,1.25,-.63);g.add(panel);g.userData.panel=panel;}
