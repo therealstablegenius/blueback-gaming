@@ -1,0 +1,33 @@
+✖ failed shield input during an exact recorded line keeps its caption, owner, and media clock (6.989174ms)
+✔ normal failed input outside advancing recorded audio still shows the current text caption (3.78809ms)
+✔ valid shield activation still reaches the original core and clears obsolete side feedback (0.440924ms)
+✔ the separate feedback is an accessible status and is cleared on pause and scene changes (0.516098ms)
+ℹ tests 4
+ℹ suites 0
+ℹ pass 3
+ℹ fail 1
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 508.857235
+
+✖ failing tests:
+
+test at the-don-tests/shield-feedback.test.mjs:35:1
+✖ failed shield input during an exact recorded line keeps its caption, owner, and media clock (6.989174ms)
+  AssertionError [ERR_ASSERTION]: Expected values to be strictly equal:
+  
+  false !== true
+  
+      at TestContext.<anonymous> (file:///workspace/scratch/8f259ee6e164/candidate/the-don-tests/shield-feedback.test.mjs:38:70)
+      at Test.runInAsyncScope (node:internal/test_runner/test:882:14)
+      at Test.run (node:internal/test_runner/test:1432:25)
+      at Test.start (node:internal/test_runner/test:1292:17)
+      at startSubtestAfterBootstrap (node:internal/test_runner/harness:358:17) {
+    generatedMessage: true,
+    code: 'ERR_ASSERTION',
+    actual: false,
+    expected: true,
+    operator: 'strictEqual',
+    diff: 'simple'
+  }

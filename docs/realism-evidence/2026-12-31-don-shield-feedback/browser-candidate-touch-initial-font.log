@@ -1,0 +1,23 @@
+127.0.0.1 - - [31/Dec/2026 09:57:22] "GET /the-don/index.html HTTP/1.1" 200 -
+127.0.0.1 - - [31/Dec/2026 09:57:22] "GET /the-don/the-don.css HTTP/1.1" 200 -
+127.0.0.1 - - [31/Dec/2026 09:57:23] "GET /the-don/campaign.js HTTP/1.1" 200 -
+127.0.0.1 - - [31/Dec/2026 09:57:23] "GET /the-don/game-core.js HTTP/1.1" 200 -
+127.0.0.1 - - [31/Dec/2026 09:57:23] "GET /the-don/render.js HTTP/1.1" 200 -
+127.0.0.1 - - [31/Dec/2026 09:57:23] "GET /the-don/narration-player.js HTTP/1.1" 200 -
+127.0.0.1 - - [31/Dec/2026 09:57:23] "GET /the-don/atlas.js HTTP/1.1" 200 -
+127.0.0.1 - - [31/Dec/2026 09:57:23] "GET /the-don/caption-timeline.js HTTP/1.1" 200 -
+127.0.0.1 - - [31/Dec/2026 09:57:23] "GET /the-don/companion-presentation.js HTTP/1.1" 200 -
+127.0.0.1 - - [31/Dec/2026 09:57:23] "GET /the-don/character-runtime.js HTTP/1.1" 200 -
+127.0.0.1 - - [31/Dec/2026 09:57:23] "GET /casino-floor/three.module.js HTTP/1.1" 200 -
+127.0.0.1 - - [31/Dec/2026 09:57:23] "GET /the-don/character-rig.js HTTP/1.1" 200 -
+127.0.0.1 - - [31/Dec/2026 09:57:23] "GET /the-don/environment-palm.js HTTP/1.1" 200 -
+127.0.0.1 - - [31/Dec/2026 09:57:23] "GET /the-don/environment-crate.js HTTP/1.1" 200 -
+127.0.0.1 - - [31/Dec/2026 09:57:23] "GET /the-don/speech-envelope.js HTTP/1.1" 200 -
+127.0.0.1 - - [31/Dec/2026 09:57:23] "GET /the-don/character-humor.js HTTP/1.1" 200 -
+127.0.0.1 - - [31/Dec/2026 09:57:23] "GET /the-don/character-spirit.js HTTP/1.1" 200 -
+127.0.0.1 - - [31/Dec/2026 09:57:27] "GET /the-don/narration/manifest.json HTTP/1.1" 200 -
+127.0.0.1 - - [31/Dec/2026 09:57:27] "GET /casino-floor/game-input.js HTTP/1.1" 200 -
+127.0.0.1 - - [31/Dec/2026 09:57:34] "GET /the-don/narration/opening.mp3 HTTP/1.1" 200 -
+127.0.0.1 - - [31/Dec/2026 09:57:41] "GET /the-don/narration/line-0020.mp3 HTTP/1.1" 200 -
+{"profile": "touch", "expect": "finish", "before": {"game": {"energy": 1.5, "active": 0, "caption": "THE DON: I am listening. What matters now is getting everyone home. [fictional dialogue]", "context": "checkin", "feedback": "", "player": {"x": 0, "z": 31}, "camera": {"view": "close", "player": {"height": 147, "onScreen": true}, "ally": {"height": 168, "onScreen": true}}, "save": "{\"mode\":\"ally\",\"completed\":[],\"best\":{},\"narration\":true}"}, "media": {"file": "line-0020.mp3", "t": 0.672, "paused": false, "ended": false, "duration": 6.68, "peak": 0.24472099946211376, "blocks": 6, "events": [{"type": "playing", "t": 0}], "error": null}}, "after": {"game": {"energy": 2.6999999999999997, "active": 0, "caption": "THE DON: I am listening. What matters now is getting everyone home. [fictional dialogue]", "context": "checkin", "feedback": "Protective field is recharging.", "player": {"x": 0, "z": 31}, "camera": {"view": "close", "player": {"height": 147, "onScreen": true}, "ally": {"height": 172, "onScreen": true}}, "save": "{\"mode\":\"ally\",\"completed\":[],\"best\":{},\"narration\":true}"}, "media": {"file": "line-0020.mp3", "t": 4.73384, "paused": false, "ended": false, "duration": 6.68, "peak": 0.24702981790146494, "blocks": 36, "events": [{"type": "playing", "t": 0}], "error": null}, "layout": {"feedback": {"x": 275, "y": 180, "w": 99, "h": 23.375, "right": 374, "bottom": 203.375, "role": "status"}, "caption": {"x": 10, "y": 578.21875, "w": 274, "h": 68.78125, "right": 284, "bottom": 647, "role": "status"}, "shield": {"x": 322.46875, "y": 163.5, "w": 51.53125, "h": 8, "right": 374, "bottom": 171.5, "role": null}, "stage": {"x": 0, "y": 107, "w": 390, "h": 692, "right": 390, "bottom": 799, "role": null}, "touch": {"x": 318, "y": 734, "w": 60, "h": 48, "right": 378, "bottom": 782, "role": null}, "viewport": {"w": 390, "h": 844}}}}
+{"profile": "touch", "browser": "158.0.8127.0", "expect": "finish", "final": {"file": "line-0020.mp3", "t": 6.68, "paused": true, "ended": true, "duration": 6.68, "peak": 0.24702981790146494, "blocks": 66, "events": [{"type": "playing", "t": 0}, {"type": "pause", "t": 6.68}, {"type": "ended", "t": 6.68}], "error": null}, "saveUnchanged": true, "feedbackClear": true, "uiPause": true, "pageErrors": [], "failedRequests": []}

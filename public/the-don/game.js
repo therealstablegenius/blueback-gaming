@@ -31,13 +31,18 @@ async function loadNarration(){
  try{const r=await fetch(new URL('./narration/manifest.json',import.meta.url));if(r.ok){narration.install(await r.json());return}}catch{}
  narration.install(null);
 }
-function openPanel(id){stopAudio();captions.clear();paintCaption(null);closeInspection();$('inspect-character').hidden=true;$('pause').textContent='Pause';screen=id;for(const x of panels)$(x).hidden=x!==id;const play=id==='playing';hud.hidden=!play;touch.hidden=!play;$('pause').hidden=!play;$('gameplay-camera').hidden=!play;document.body.toggleAttribute('playing',play);keys.clear();input.fire=false}
+function openPanel(id){clearShieldFeedback();stopAudio();captions.clear();paintCaption(null);closeInspection();$('inspect-character').hidden=true;$('pause').textContent='Pause';screen=id;for(const x of panels)$(x).hidden=x!==id;const play=id==='playing';hud.hidden=!play;touch.hidden=!play;$('pause').hidden=!play;$('gameplay-camera').hidden=!play;document.body.toggleAttribute('playing',play);keys.clear();input.fire=false}
 function setMode(mode){save.mode=mode;putSave(localStorage,save);$('play-don').setAttribute('aria-pressed',String(mode==='don'));$('play-ally').setAttribute('aria-pressed',String(mode==='ally'));if(screen==='home'&&world){state=createRun(EPISODES[0],save.mode,difficulty);world.setup(EPISODES[0],state)}}
 function updateContinue(){$('continue').textContent=save.completed.length?'Continue campaign':'Start campaign';if(save.completed.length===9)$('continue').textContent='Replay campaign'}
 function showHome(){stopAudio();character=null;openPanel('home');updateContinue();setMode(save.mode)}
 function showBrief(i,includeOpening=false){character=null;current=i;const ep=EPISODES[i];$('episode-num').textContent='EPISODE '+ep.id+' / 9';$('ep-title').textContent=ep.name;$('region').textContent=ep.region;$('narrative').textContent=ep.narrative;$('objective').textContent=ep.brief;$('historical').textContent='Historical record: '+ep.history+' All gameplay and dialogue are fictional.';openPanel('briefing');if(world){state=createRun(ep,save.mode,difficulty);world.setup(ep,state)}narrate(ep.id,false,includeOpening)}
 function menu(){openPanel('catalog');$('episode-grid').replaceChildren();for(const [i,ep] of EPISODES.entries()){const b=document.createElement('button'),s=document.createElement('span'),n=document.createElement('b'),d=document.createElement('small');s.textContent='EPISODE '+ep.id+(save.completed.includes(ep.id)?' · COMPLETED':'');n.textContent=ep.name;d.textContent=ep.region;b.append(s,n,d);b.addEventListener('click',()=>showBrief(i));$('episode-grid').append(b)}}
 function paintCaption(active){$('caption').textContent=active?.text||'';world?.setDialogueContext(active?.context??null)}
+let shieldFeedbackTimer=0;
+function clearShieldFeedback(){
+ clearTimeout(shieldFeedbackTimer);shieldFeedbackTimer=0;
+ $('shield-feedback').textContent='';
+}
 function caption(msg,dur=4,context=null){
  // Keep a verified spoken caption visible for its measured recording length.
  // Mission/recovery events can still replace it immediately under the existing priority.
@@ -87,7 +92,7 @@ function toggleGameplayCamera(){if(!['playing','paused'].includes(screen)||inspe
  const view=world.gameplayView==='close'?'wide':'close';input.fire=false;input.aim=null;world.setGameplayView(view,state);
  const b=$('gameplay-camera');b.textContent=view==='close'?'Wide view':'Close view';b.setAttribute('aria-pressed',String(view==='wide'));
 }
-function togglePause(){if(screen==='playing'){playingBeforePause=true;captions.suspend(performance.now(),{keepActive:narration.holdsGameplayCaption(captions.active?.text)});screen='paused';narration.pause();keys.clear();input.fire=false;$('pause').textContent='Resume';$('inspect-character').hidden=false;caption('Paused. Select Resume to continue.',120)}else if(screen==='paused'){closeInspection();$('inspect-character').hidden=true;screen='playing';narration.resume();$('pause').textContent='Pause';last=performance.now();restorePlayingCaption()}}
+function togglePause(){if(screen==='playing'){clearShieldFeedback();playingBeforePause=true;captions.suspend(performance.now(),{keepActive:narration.holdsGameplayCaption(captions.active?.text)});screen='paused';narration.pause();keys.clear();input.fire=false;$('pause').textContent='Resume';$('inspect-character').hidden=false;caption('Paused. Select Resume to continue.',120)}else if(screen==='paused'){closeInspection();$('inspect-character').hidden=true;screen='playing';narration.resume();$('pause').textContent='Pause';last=performance.now();restorePlayingCaption()}}
 function doInteraction(){
  if(screen!=='playing'||interact(state))return;
  // An ordinary repeat check-in must not cut off the current recorded reply.
@@ -102,7 +107,20 @@ function doInteraction(){
  }else if(state.ally.hp<=0)caption(companionRecoveryPresentation(state).hint,3);
  else if(Math.hypot(state.player.x-state.ally.x,state.player.z-state.ally.z)>5)caption('Move near a gold objective or your companion.',2);
 }
-function doShield(){if(screen==='playing'&&!triggerShield(state))caption('Protective field is recharging.',2)}
+function doShield(){
+ if(screen!=='playing')return;
+ if(triggerShield(state)){clearShieldFeedback();return;}
+ // A rejected command is UI feedback, not a new spoken story event.
+ // Keep the exact advancing recording (or its bounded natural handoff).
+ if(narration.holdsGameplayCaption(captions.active?.text)){
+  const feedback=$('shield-feedback');
+  if(!feedback.textContent)feedback.textContent='Protective field is recharging.';
+  clearTimeout(shieldFeedbackTimer);
+  shieldFeedbackTimer=setTimeout(clearShieldFeedback,2500);
+ }else{
+  clearShieldFeedback();caption('Protective field is recharging.',2);
+ }
+}
 window.addEventListener('keydown',e=>{if(/INPUT|SELECT|TEXTAREA/.test(e.target?.tagName||'')&&e.code!=='Escape')return;if(['ArrowUp','ArrowDown','ArrowLeft','ArrowRight','Space'].includes(e.code)&&['playing','paused'].includes(screen))e.preventDefault();if(e.code==='Escape'&&!e.repeat&&['playing','paused'].includes(screen))togglePause();if(e.code==='KeyE'&&!e.repeat)doInteraction();if(e.code==='KeyQ'&&!e.repeat)doShield();keys.add(e.code)});
 window.addEventListener('keyup',e=>keys.delete(e.code));window.addEventListener('blur',()=>{keys.clear();input.fire=false;if(screen==='playing')togglePause()});document.addEventListener('visibilitychange',()=>{if(document.hidden&&screen==='playing')togglePause()});
 stage.addEventListener('pointerdown',e=>{if(screen!=='playing')return;e.preventDefault();input.aim=world.groundPoint(e.clientX,e.clientY);input.fire=true;stage.setPointerCapture?.(e.pointerId)});

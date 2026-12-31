@@ -1,0 +1,23 @@
+127.0.0.1 - - [31/Dec/2026 09:58:17] "GET /the-don/index.html HTTP/1.1" 200 -
+127.0.0.1 - - [31/Dec/2026 09:58:17] "GET /the-don/the-don.css HTTP/1.1" 200 -
+127.0.0.1 - - [31/Dec/2026 09:58:17] "GET /the-don/campaign.js HTTP/1.1" 200 -
+127.0.0.1 - - [31/Dec/2026 09:58:17] "GET /the-don/game-core.js HTTP/1.1" 200 -
+127.0.0.1 - - [31/Dec/2026 09:58:17] "GET /the-don/render.js HTTP/1.1" 200 -
+127.0.0.1 - - [31/Dec/2026 09:58:17] "GET /the-don/atlas.js HTTP/1.1" 200 -
+127.0.0.1 - - [31/Dec/2026 09:58:17] "GET /the-don/narration-player.js HTTP/1.1" 200 -
+127.0.0.1 - - [31/Dec/2026 09:58:17] "GET /the-don/caption-timeline.js HTTP/1.1" 200 -
+127.0.0.1 - - [31/Dec/2026 09:58:17] "GET /the-don/companion-presentation.js HTTP/1.1" 200 -
+127.0.0.1 - - [31/Dec/2026 09:58:17] "GET /the-don/character-runtime.js HTTP/1.1" 200 -
+127.0.0.1 - - [31/Dec/2026 09:58:18] "GET /casino-floor/three.module.js HTTP/1.1" 200 -
+127.0.0.1 - - [31/Dec/2026 09:58:18] "GET /the-don/character-rig.js HTTP/1.1" 200 -
+127.0.0.1 - - [31/Dec/2026 09:58:18] "GET /the-don/environment-palm.js HTTP/1.1" 200 -
+127.0.0.1 - - [31/Dec/2026 09:58:18] "GET /the-don/environment-crate.js HTTP/1.1" 200 -
+127.0.0.1 - - [31/Dec/2026 09:58:18] "GET /the-don/speech-envelope.js HTTP/1.1" 200 -
+127.0.0.1 - - [31/Dec/2026 09:58:18] "GET /the-don/character-humor.js HTTP/1.1" 200 -
+127.0.0.1 - - [31/Dec/2026 09:58:18] "GET /the-don/character-spirit.js HTTP/1.1" 200 -
+127.0.0.1 - - [31/Dec/2026 09:58:21] "GET /the-don/narration/manifest.json HTTP/1.1" 200 -
+127.0.0.1 - - [31/Dec/2026 09:58:21] "GET /casino-floor/game-input.js HTTP/1.1" 200 -
+127.0.0.1 - - [31/Dec/2026 09:58:36] "GET /the-don/narration/opening.mp3 HTTP/1.1" 200 -
+127.0.0.1 - - [31/Dec/2026 09:58:39] "GET /the-don/narration/line-0020.mp3 HTTP/1.1" 200 -
+{"profile": "desktop", "expect": "finish", "before": {"game": {"energy": 0.6830000000000109, "active": 0, "caption": "THE DON: I am listening. What matters now is getting everyone home. [fictional dialogue]", "context": "checkin", "feedback": "", "player": {"x": 0, "z": 31}, "camera": {"view": "close", "player": {"height": 158, "onScreen": true}, "ally": {"height": 187, "onScreen": true}}, "save": "{\"mode\":\"ally\",\"completed\":[],\"best\":{},\"narration\":true}"}, "media": {"file": "line-0020.mp3", "t": 0.652798, "paused": false, "ended": false, "duration": 6.68, "peak": 0.2477490145955554, "blocks": 6, "events": [{"type": "playing", "t": 0}], "error": null}}, "after": {"game": {"energy": 0.6830000000000109, "active": 0, "caption": "THE DON: I am listening. What matters now is getting everyone home. [fictional dialogue]", "context": "checkin", "feedback": "Protective field is recharging.", "player": {"x": 0, "z": 31}, "camera": {"view": "close", "player": {"height": 158, "onScreen": true}, "ally": {"height": 187, "onScreen": true}}, "save": "{\"mode\":\"ally\",\"completed\":[],\"best\":{},\"narration\":true}"}, "media": {"file": "line-0020.mp3", "t": 0.672, "paused": false, "ended": false, "duration": 6.68, "peak": 0.2477490145955554, "blocks": 6, "events": [{"type": "playing", "t": 0}], "error": null}, "layout": {"feedback": {"x": 905, "y": 156, "w": 167, "h": 14.03125, "right": 1072, "bottom": 170.03125, "role": "status"}, "caption": {"x": 220.1640625, "y": 570.5, "w": 659.671875, "h": 41.5, "right": 879.8359375, "bottom": 612, "role": "status"}, "shield": {"x": 960.34375, "y": 137.5, "w": 111.65625, "h": 10, "right": 1072, "bottom": 147.5, "role": null}, "stage": {"x": 0, "y": 65, "w": 1100, "h": 599, "right": 1100, "bottom": 664, "role": null}, "touch": {"x": 0, "y": 0, "w": 0, "h": 0, "right": 0, "bottom": 0, "role": null}, "viewport": {"w": 1100, "h": 700}}}}
+{"profile": "desktop", "browser": "158.0.8127.0", "expect": "finish", "final": {"file": "line-0020.mp3", "t": 6.68, "paused": true, "ended": true, "duration": 6.68, "peak": 0.2477490145955554, "blocks": 67, "events": [{"type": "playing", "t": 0}, {"type": "pause", "t": 6.68}, {"type": "ended", "t": 6.68}], "error": null}, "saveUnchanged": true, "feedbackClear": true, "uiPause": true, "pageErrors": [], "failedRequests": []}
