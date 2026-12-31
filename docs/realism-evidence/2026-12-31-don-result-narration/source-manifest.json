@@ -1,0 +1,382 @@
+{
+  "parent": "de0811dbd3920be853f28150ff406bff2d6896de",
+  "sourceInputs": [
+    {
+      "path": "docs/realism-evidence/2026-12-30-don-narration-toggle/coverage.md",
+      "sha": "bcd492bdc5a449b3e2b4c64ec38dbf23c061600d"
+    },
+    {
+      "path": "package.json",
+      "sha": "3cbcb2efc7017ee434f83566f75819ed14920cea"
+    },
+    {
+      "path": "public/casino-floor/three.module.js",
+      "sha": "6bc781491ae24ffd29ee22c8f019cdb67c2c61b7",
+      "source": "main 948b9e1b28f1c31087bb1c79e5e2cdd15d58c19d axiom0-casino/floor/three.module.js; local test path only"
+    },
+    {
+      "path": "public/the-don/atlas.js",
+      "sha": "2a0d7be37eee2e3943bc4da17b3d171e869a4965"
+    },
+    {
+      "path": "public/the-don/campaign.js",
+      "sha": "b1d38e5d38679508a349b490212c0e98b0d7f39b"
+    },
+    {
+      "path": "public/the-don/caption-timeline.js",
+      "sha": "3168437aba5b9c78944716c1844bb8237169309d"
+    },
+    {
+      "path": "public/the-don/character-humor.js",
+      "sha": "57dc9a357a76753670c5ffc6f346107bca75c81d"
+    },
+    {
+      "path": "public/the-don/character-rig.js",
+      "sha": "8dd8cf7b4bc48bfebecfd4bf5ec98b7654a79e4a"
+    },
+    {
+      "path": "public/the-don/character-runtime.js",
+      "sha": "addfe4b483ece2d21c430a91b57965b9e2b2104d"
+    },
+    {
+      "path": "public/the-don/character-spirit.js",
+      "sha": "2f77a3996400dadceacf1fb95b67688eb6ae8228"
+    },
+    {
+      "path": "public/the-don/companion-presentation.js",
+      "sha": "7b6c77f075af89e86ce11949cf77623aa47b9358"
+    },
+    {
+      "path": "public/the-don/environment-crate.js",
+      "sha": "d77e3f63c3f728cd25f85c32acbc67e7f05eb0bc"
+    },
+    {
+      "path": "public/the-don/environment-palm.js",
+      "sha": "50b7f0c8a39bfb1c369539c54973ec033e3807df"
+    },
+    {
+      "path": "public/the-don/game-core.js",
+      "sha": "73a6b7e9b2aad3d015aae6e2db53483ce4d4e336"
+    },
+    {
+      "path": "public/the-don/game.js",
+      "sha": "135209e08768892dc756582a1e259835b81c996e"
+    },
+    {
+      "path": "public/the-don/index.html",
+      "sha": "3c0ecd3a48fb6b397435c3c4ffbc56709e9da124"
+    },
+    {
+      "path": "public/the-don/narration-player.js",
+      "sha": "f8e7cbb0763efd7b4e26967315a473e96dce3c9b"
+    },
+    {
+      "path": "public/the-don/narration/cue-0214.mp3",
+      "sha": "9c54dde4445f7f3196dc64ceb4930b23772d797e"
+    },
+    {
+      "path": "public/the-don/narration/cue-0215.mp3",
+      "sha": "98916cc9bb9d248f155fad0e90571e6a04869956"
+    },
+    {
+      "path": "public/the-don/narration/cue-0216.mp3",
+      "sha": "d60822dc44cd58cb5df0ce46f35c5c3ac0c261e8"
+    },
+    {
+      "path": "public/the-don/narration/cue-0217.mp3",
+      "sha": "328d8290a893c52f7ee5768314809cffb3d5a0c3"
+    },
+    {
+      "path": "public/the-don/narration/cue-0219.mp3",
+      "sha": "244f2d2eca3230b35df339c27b39a517955e4485"
+    },
+    {
+      "path": "public/the-don/narration/cue-0220.mp3",
+      "sha": "ca3e454f351f04a398f92a7ec5093739df951b2f"
+    },
+    {
+      "path": "public/the-don/narration/cue-0221.mp3",
+      "sha": "13dc25bcc7431124990ce632a0b86d7fbacaaccc"
+    },
+    {
+      "path": "public/the-don/narration/ending-1.mp3",
+      "sha": "921c44f7cfc3dcedf10980374a7d4613f8e045cb"
+    },
+    {
+      "path": "public/the-don/narration/ending-2.mp3",
+      "sha": "dfbb0846d7e382448ea474668861cf6dc265c621"
+    },
+    {
+      "path": "public/the-don/narration/ending-3.mp3",
+      "sha": "5f3c8dda2145b51725d83eddc372face76f6f139"
+    },
+    {
+      "path": "public/the-don/narration/ending-4.mp3",
+      "sha": "50d0bab265f33e58feb39e016e3dad5a38a9fc08"
+    },
+    {
+      "path": "public/the-don/narration/ending-5.mp3",
+      "sha": "31fec62cc0b7a48d24c13654258920da1cf91519"
+    },
+    {
+      "path": "public/the-don/narration/ending-6.mp3",
+      "sha": "8072b9e7c8773a3c99aa1e3aa65fd4623825fab9"
+    },
+    {
+      "path": "public/the-don/narration/ending-7.mp3",
+      "sha": "4916b04a161464340e1d339560101ed3baecf5f8"
+    },
+    {
+      "path": "public/the-don/narration/ending-8.mp3",
+      "sha": "303ee0c69eb00c8332dcd9892209e9e7b6614cdf"
+    },
+    {
+      "path": "public/the-don/narration/ending-9.mp3",
+      "sha": "83ff3a97b7d791ab283e8635b2e82f65925dcd89"
+    },
+    {
+      "path": "public/the-don/narration/episode-1.mp3",
+      "sha": "d375e7a50700e1fa4bd23ea29575cb2a4f998a40"
+    },
+    {
+      "path": "public/the-don/narration/episode-2.mp3",
+      "sha": "f675f14c329cc28c2e76d2a707c6e6aa1e1eb07a"
+    },
+    {
+      "path": "public/the-don/narration/episode-3.mp3",
+      "sha": "ffb2cf6beab41bf05f97aaf125991bf3057d8b51"
+    },
+    {
+      "path": "public/the-don/narration/episode-4.mp3",
+      "sha": "2ea6b3716c43d415cb6e3384c9d939ec9d938f0f"
+    },
+    {
+      "path": "public/the-don/narration/episode-5.mp3",
+      "sha": "d6c4550b025755dfaf7ab8a1fbe99a1a27e91e74"
+    },
+    {
+      "path": "public/the-don/narration/episode-6.mp3",
+      "sha": "6f2b003246d3f6b849b0e3a28b2d82e00f0ebd34"
+    },
+    {
+      "path": "public/the-don/narration/episode-7.mp3",
+      "sha": "011c52e7a7069482df15383edae2f3c6dde0de4f"
+    },
+    {
+      "path": "public/the-don/narration/episode-8.mp3",
+      "sha": "edba9ecb41ddea62a75ab461e97a2700b9b09944"
+    },
+    {
+      "path": "public/the-don/narration/episode-9.mp3",
+      "sha": "a820ac5e8a5fcbcea13b1e83a77aeb8d424f7658"
+    },
+    {
+      "path": "public/the-don/narration/failure.mp3",
+      "sha": "1e4cced684c5a9fbf3b1e7fb70bb01863108d210"
+    },
+    {
+      "path": "public/the-don/narration/line-0020.mp3",
+      "sha": "715e318d016e80e03f7733fed2f8dae5cd672a16"
+    },
+    {
+      "path": "public/the-don/narration/line-0021.mp3",
+      "sha": "23721419b10bda9b8384439cae3beaa224fc15a1"
+    },
+    {
+      "path": "public/the-don/narration/manifest.json",
+      "sha": "90b62ac1013df62a9674c109f52196a71fb60f4e"
+    },
+    {
+      "path": "public/the-don/narration/opening.mp3",
+      "sha": "5d979a6c8dd68928c86f717e9e050ac22a2de214"
+    },
+    {
+      "path": "public/the-don/narration/reconciliation.json",
+      "sha": "780bb128170b8affee266a9dc4de7ebad206273b"
+    },
+    {
+      "path": "public/the-don/narration/scripts.json",
+      "sha": "8013d3b9588de0d5b95554e66589051949b5fa84"
+    },
+    {
+      "path": "public/the-don/regional-map.json",
+      "sha": "759b6498c445947d3ac0296768eb515e53b7e64c"
+    },
+    {
+      "path": "public/the-don/render.js",
+      "sha": "301610e73cee287e8cb0490b63341001f6f92fc5"
+    },
+    {
+      "path": "public/the-don/speech-envelope.js",
+      "sha": "9ebb9c417a412eb15e3138c2bc0d112e563dfc24"
+    },
+    {
+      "path": "public/the-don/the-don.css",
+      "sha": "5108259886a30f1e382393690b46dbbc2e1e0955"
+    },
+    {
+      "path": "the-don-tests/auricle.test.mjs",
+      "sha": "1e6fc00606d0d6b7c056823ecd20d23257348c2e"
+    },
+    {
+      "path": "the-don-tests/brow-surface.test.mjs",
+      "sha": "c7f30ca3fa55396a467422840446e11e8a8fe8aa"
+    },
+    {
+      "path": "the-don-tests/caption-handoff.test.mjs",
+      "sha": "4d12d290a85c026d827e83c9e904fdcf7c6f1cbe"
+    },
+    {
+      "path": "the-don-tests/caption-only-status.test.mjs",
+      "sha": "d0bfb190e7a249c32c3d7f3093d346102999b62d"
+    },
+    {
+      "path": "the-don-tests/caption-timeline.test.mjs",
+      "sha": "1e401b8bcc67bddac4ae6d454bcd167d117ffeef"
+    },
+    {
+      "path": "the-don-tests/character.test.mjs",
+      "sha": "8f3b29f51a0c7b5b13e020961e7961fc8013ed30"
+    },
+    {
+      "path": "the-don-tests/cheek-surface.test.mjs",
+      "sha": "10627ba8c2a588b58dacea8eddbffd9e146943a2"
+    },
+    {
+      "path": "the-don-tests/civilian-motion.test.mjs",
+      "sha": "fffff1caebfae181d7e7ad706a68a49f3adb608e"
+    },
+    {
+      "path": "the-don-tests/companion-follow.test.mjs",
+      "sha": "8f57d4dd2d925d8e28cf53716b96cd0ab931b584"
+    },
+    {
+      "path": "the-don-tests/continuity-gap.test.mjs",
+      "sha": "2392afb251b908b38027a55013946167097574b7"
+    },
+    {
+      "path": "the-don-tests/conversation-facing.test.mjs",
+      "sha": "2ae10a3757636a1387164531368905f9b7c50ce3"
+    },
+    {
+      "path": "the-don-tests/core.test.mjs",
+      "sha": "62b836bd38d438f0e028f10aeb761c8081ec99e1"
+    },
+    {
+      "path": "the-don-tests/crate-environment.test.mjs",
+      "sha": "6ca722961e1e7c4718c6310c3c89afff47cb4c91"
+    },
+    {
+      "path": "the-don-tests/dialogue-priority.test.mjs",
+      "sha": "a15c5278d2ca57af939f42ff612dfb0a612c3ebf"
+    },
+    {
+      "path": "the-don-tests/dress-shoe.test.mjs",
+      "sha": "933f946fb3ace5b7e62282e1013d2dfacef0ec66"
+    },
+    {
+      "path": "the-don-tests/eyelid.test.mjs",
+      "sha": "d52b376d7e6f9632c58265d47bc48d7bddccba86"
+    },
+    {
+      "path": "the-don-tests/gait-grounding.test.mjs",
+      "sha": "07e7468fc0227ead78fb0fdbecbf8140bb385546"
+    },
+    {
+      "path": "the-don-tests/gameplay-caption-audio.test.mjs",
+      "sha": "508b1f866558829546a875df3a6930058048b122"
+    },
+    {
+      "path": "the-don-tests/garment.test.mjs",
+      "sha": "07375d48eb9b0b4bf8bced2b4a15eb481a6d61e2"
+    },
+    {
+      "path": "the-don-tests/gaze.test.mjs",
+      "sha": "c40c0977f0758aed47bdb6d04c16847e347cfc44"
+    },
+    {
+      "path": "the-don-tests/hand.test.mjs",
+      "sha": "366113ff34104cf8cf01ef3435773a798e4fdefc"
+    },
+    {
+      "path": "the-don-tests/humor.test.mjs",
+      "sha": "c99b788b681e53b4c8b2af0e6a9f08f2b87172b4"
+    },
+    {
+      "path": "the-don-tests/iris-contact.test.mjs",
+      "sha": "aa37b6d7cb911a278ac84469fd03ea0d7603323d"
+    },
+    {
+      "path": "the-don-tests/media-readiness.test.mjs",
+      "sha": "4a024104e850e5adb32fd6226f30c9a68abc782e"
+    },
+    {
+      "path": "the-don-tests/mouth-surface.test.mjs",
+      "sha": "a972686c01413c092bff8157c56fbdd81f331b45"
+    },
+    {
+      "path": "the-don-tests/narration-toggle-visible.test.mjs",
+      "sha": "b1d98b164997e83f25af3f5f2240e754a3f867ce"
+    },
+    {
+      "path": "the-don-tests/narration.test.mjs",
+      "sha": "fc1f1e57ab0218ce7bd912ad4b79faf5a0378c10"
+    },
+    {
+      "path": "the-don-tests/nasal-sculpt.test.mjs",
+      "sha": "987c3c97133de0c84a319809a1cdb26b4e1f992f"
+    },
+    {
+      "path": "the-don-tests/neck-contact.test.mjs",
+      "sha": "dfcf552bd71bcd8eefdc7f973ba8f9f976e0ca7f"
+    },
+    {
+      "path": "the-don-tests/palm-environment.test.mjs",
+      "sha": "9f0720abd64b509923e0b0a15ea9d6053ecf1269"
+    },
+    {
+      "path": "the-don-tests/reconciled-narration.test.mjs",
+      "sha": "2c43d3859a0a74423f80ef167aa2905597570b97"
+    },
+    {
+      "path": "the-don-tests/recovery-presentation.test.mjs",
+      "sha": "0c1ff923f2f3e66ff85653b8f5a41eacf7d61655"
+    },
+    {
+      "path": "the-don-tests/recovery-rig.test.mjs",
+      "sha": "66df7b99ef1e50300442f5e00da7b1f9bb5a739c"
+    },
+    {
+      "path": "the-don-tests/recovery.test.mjs",
+      "sha": "7447d7fc6a44a9795c9704616d2f319191260ad0"
+    },
+    {
+      "path": "the-don-tests/rig.test.mjs",
+      "sha": "e56ee808acd80f6dde8a72626d381535bd2c0e09"
+    },
+    {
+      "path": "the-don-tests/shoulder-seam.test.mjs",
+      "sha": "d4831db762ce556b2b953c74a480b61c4337248a"
+    },
+    {
+      "path": "the-don-tests/skin-morph.test.mjs",
+      "sha": "2254fff05d61a5c5c4b78c796a1bb128dd63c080"
+    },
+    {
+      "path": "the-don-tests/spirit.test.mjs",
+      "sha": "11260f3b3890c550325bab0a4e7d59dbc33522c6"
+    },
+    {
+      "path": "the-don-tests/suit-front.test.mjs",
+      "sha": "094e7aacdcbd7944c1c0bd258bda01e438a0c183"
+    },
+    {
+      "path": "the-don-tests/swept-hair.test.mjs",
+      "sha": "e32802dfa153280e3df9c0c3f9bb37b62946c23e"
+    },
+    {
+      "path": "the-don-tests/verify_reconciled_audio.py",
+      "sha": "f92728fb7c21da8b1351501394ea28f5b2526095"
+    }
+  ]
+}

@@ -1,0 +1,8 @@
+Command: CHROMIUM_EXECUTABLE=/usr/bin/chromium python the-don-tests/result_narration_toggle_browser.py --root . --expect after --shots <local-dir>
+Browser exited before page/profile creation; paired desktop/touch cases not executed.
+playwright._impl._errors.TargetClosedError: BrowserType.launch: Target page, context or browser has been closed
+[pid=21][err] /usr/bin/chromium: 9: [: 5225701376: unexpected operator
+[pid=21][err] /usr/bin/chromium: 153: exec: /usr/lib/chromium/chromium: not found
+  - [pid=21][err] /usr/bin/chromium: 9: [: 5225701376: unexpected operator
+  - [pid=21][err] /usr/bin/chromium: 153: exec: /usr/lib/chromium/chromium: not found
+  - [pid=21] <process did exit: exitCode=127, signal=null>
