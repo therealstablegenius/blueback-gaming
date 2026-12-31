@@ -1611,3 +1611,17 @@ In a software renderer, phone frames took 1 to 2% longer at dusk and dawn, 6 to 
 Not tested: physical phones, real graphics cards, frame rate, Safari or Firefox.
 
 **Next target.** Measure She Devil on a real phone. Then building shadows by day, or headlights and shop windows in the wet road.
+
+## December 31, 2026 CST — She Devil: eases its resolution on slow devices; billboards never go black
+
+[Matched pictures, cost and limits](graphics-evidence/2026-12-25-she-devil-adaptive/README.md). When frames stay slower than about 28 a second, She Devil's drawing resolution steps down to 75% at the lowest and climbs back when there is room. Fast devices and anyone who chose high or ultra see the same picture as before. Video billboards in every game keep their still picture until a real frame of film is there, where they used to flash black. In 16 paired runs the game state, random draws, text and buttons match main exactly.
+
+In a software renderer the lowest step takes 32 to 39% less time per frame. About 9 KB more to download, before compression.
+
+**Scores M/G/L/A/C/I/UI/P/R (0–4/U):** 2/2/2/2/2/2/2/U/2 → 2/2/2/2/2/2/2/U/2. Performance stays U: nobody has timed the game on a real device. The others are carried over, not judged again.
+
+**What still looks fake.** Nothing on the previous She Devil list changed. At the lowest step, edges and far detail are softer.
+
+Not tested: physical phones, real graphics cards, frame rate, Safari or Firefox. The billboard films were tested as WebM copies, not the shipped MP4 files.
+
+**Next target.** Measure She Devil on a real slow phone and tune the 28-a-second line and the 75% floor.
