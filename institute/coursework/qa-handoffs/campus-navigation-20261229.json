@@ -1,0 +1,121 @@
+{
+  "id": "BBU-QA-CAMPUS-NAV-001",
+  "version": "0.1.0-reserve",
+  "asOfLocal": "2026-12-29 America/Chicago",
+  "lane": "independent academic QA",
+  "parentCommit": "2ff1ba5fa859b9835ebccd8499e5e4486c74de35",
+  "scope": "campus keyboard bypass, responsive navigation and same-route focus; original coursework, simulator rooms, maps and registration records unchanged",
+  "requirements": [
+    {
+      "criterion": "WCAG 2.1 SC 2.4.1 (A), G1 technique",
+      "reference": "https://www.w3.org/WAI/WCAG21/Techniques/general/G1",
+      "observed": "Skip to content activated #content rather than bypassing header; location hash was interpreted as a new route."
+    },
+    {
+      "criterion": "WCAG 2.1 SC 2.4.3 (A)",
+      "reference": "https://www.w3.org/WAI/WCAG21/Understanding/focus-order.html",
+      "observed": "Same-route local pass restoration replaced the form and left focus on BODY."
+    },
+    {
+      "criterion": "WCAG 2.1 SC 1.4.10 (AA)",
+      "reference": "https://www.w3.org/WAI/WCAG21/Understanding/reflow.html",
+      "observed": "At 320 and 390 CSS pixels only part of the navigation was visible; scrolling horizontally was required."
+    }
+  ],
+  "standardEdition": "W3C Recommendation WCAG 2.1, 2025-05-06, checked 2026-12-29: https://www.w3.org/TR/2025/REC-WCAG21-20250506/",
+  "baseline": {
+    "repoSourceBlobsVerified": 35,
+    "repro": "at #resources/CORE-140/spreadsheet, create copy, record prediction 44, enter working values, focus Skip to content and press Enter; baseline hash becomes #content, directory renders, working copy lost. Independent browser also reproduced loss of Q1 choice from #practice/CORE-140.",
+    "browserWidthsCssPx": [
+      320,
+      390,
+      1200
+    ],
+    "navClientWidthCssPx": [
+      301,
+      367
+    ],
+    "navScrollWidthCssPx": [
+      1128,
+      1128
+    ],
+    "sameRouteRestoreFocus": "BODY",
+    "newRegressionBaseline": "failed: skip must not replace current route (actual #content, expected #resources/CORE-140/spreadsheet)"
+  },
+  "changes": [
+    "Skip semantic anchor remains available without JavaScript; on enhanced campus activation, prevent fragment change, focus main and scroll to content without rerender.",
+    "Explicit same-route navigation requests focus after rendering; pass restore/clear continues using unchanged pass semantics.",
+    "At mobile widths campus nav wraps visible text and preserves visible focus without horizontal scrolling."
+  ],
+  "evidence": {
+    "testCommand": "CHROMIUM_PATH=/path/to/chromium node institute/coursework/test/campus-navigation-browser.mjs",
+    "nodeRegression": "38/38 passed",
+    "isolatedBrowserGroups": "12/12 passed (8 prior + 4 new)",
+    "newBrowserChecks": "1200 desktop, 320 and 390 touch-emulation: skip retains hash, copy, prediction, unsubmitted values, practice choice; main and next Tab; page/nav reflow. 390: exact source landing enrollment consent gate, anonymous private pass, study checkmark, 5/5 starter practice, same-route restored pass merges progress and focuses main.",
+    "privacy": "synthetic learner only; session-only pass with version, random UUID and course checkmarks; remember opt-in unchanged; zero API requests, storage entries only for explicit local self-study pass, no new data/PII or telemetry",
+    "sourceLandingMedia": "poster/video intentionally excluded from enrollment test (204 local stub); no media/caption verification claimed",
+    "independentReview": {
+      "status": "PASS: independent specialist reproduced baseline, reran exact revised files through a separate isolated Chromium harness",
+      "widthsCssPx": [
+        320,
+        390,
+        1200
+      ],
+      "navigationClientAndScrollWidths": [
+        [
+          301,
+          301
+        ],
+        [
+          367,
+          367
+        ],
+        [
+          1104,
+          1104
+        ]
+      ],
+      "checks": "Preserved exact pre-skip main text, prediction 44 and selected practice answer, focus MAIN#content then expected next Tab; restore focus MAIN#content then Download pass; course study step remains 1/9; no JS errors, missing input labels, API calls or persistent local storage in scoped test. All 12 navigation links fit.",
+      "candidateSha256": {
+        "campus.js": "4c78c42b366d15bed5857f9e3c9086a5224e7bb2930fd028cb3a37c780d64815",
+        "campus.css": "719354cb0d288e39e837b9fec99b53bef67ddcc94e3bfa7dc80de818fe37012c"
+      }
+    },
+    "limits": [
+      "physical mobile devices",
+      "screen reader and switch devices",
+      "complete WCAG 2.1 AA conformance/contrast/link audit",
+      "audible narration",
+      "authenticated registrar and actual production integration"
+    ]
+  },
+  "catalog": {
+    "planDerivedDirectoryCourses": 67,
+    "publicStarterPracticeItems": 335,
+    "careerLesson": "BBU-CAREER-CORE-140-001 is a tested reserve supplement, CORE-140 remains plan-only overall.",
+    "addedCompleteCourses": 0,
+    "addedSTEMGames": 0,
+    "addedDoctorParts": 0,
+    "studentActivityOrMastery": "unknown; synthetic tests only"
+  },
+  "release": {
+    "state": "hold; school-only nondeploying reserve branch",
+    "privateSite": "appgprj_6b2e0c32cf38819186ececd7fb128e30, version 14, active, custom access revision 1 unchanged; source TLS certificate chain error",
+    "main": "e2b1ba45c622f6fef03598554f8a8dddf795ab4d",
+    "mainCloudflareRun": "52682735990 success (existing main only)",
+    "mainAzureRun": "52682735998 checks passed; deploy skipped",
+    "monitorRun": "52682967903 browser boot smoke passed; full map gate not established",
+    "schoolWorkerCommit": "194eb8022aa24a0db9316f13481be3345e9e14d1; independent simulator assets only, no campus bundle",
+    "candidateParentVsMain": "40 ahead / 214 behind, 115 comparison paths include shared and simulator changes; do not merge",
+    "workflowAudit": "27 distinct workflow blobs compared. Unique reserve branch not a push trigger; no PR, no main or deployment.",
+    "mapPause": "no map changes; scheduled existing map-worker still active with suspension tracked in issue #615; no authorization to deploy/rollback"
+  },
+  "rosterCheckpoint": {
+    "entries": 27,
+    "public": 23,
+    "held": 4,
+    "matrixCommit": "c39568f244009555f4a2784e4cf5f5563b39d350",
+    "matrixBlob": "00b940d916106b38a4348a247487ed0844633a29",
+    "nextApplicable": "ATC; coordinate existing engineering work, no real feeds or map changes"
+  }
+}

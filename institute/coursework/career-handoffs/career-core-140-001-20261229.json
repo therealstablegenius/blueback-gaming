@@ -1,0 +1,77 @@
+{
+  "id": "BBU-CAREER-CORE-140-001",
+  "version": "0.1.0-reserve",
+  "asOfLocal": "2026-12-29 America/Chicago",
+  "lane": "career readiness (run started before 20:00 CST)",
+  "courseId": "CORE-140",
+  "courseTitle": "Digital Files and Spreadsheets",
+  "academicOwner": "career readiness",
+  "type": "optional applied lesson supplement, not a new course or simulator",
+  "catalogStatus": {
+    "course": "proposed / plan-only; full nine-week lesson sequence remains unverified",
+    "lesson": "fully written, source-checked and locally tested reserve candidate",
+    "directoryCourses": 67,
+    "newRegistrarCourseIds": 0,
+    "newCompletedCourses": 0,
+    "newSTEMGames": 0,
+    "newDoctorAcademyParts": 0,
+    "originalPublicPracticeBanks": "67 x 5 unchanged",
+    "evidenceOfRealLearnerActivity": "unknown; only synthetic test evidence"
+  },
+  "route": "/university-directory.html#resources/CORE-140/spreadsheet",
+  "parentCommit": "6f4ea74977e3f101225b7d507c60f7ae6acb2af0",
+  "catalogCrosswalkBlob": "81fa2dae61fb570d35e46f812d9e0eb192b5be6f",
+  "courseSourceBlob": "222db30e8bb6a8e1c19406453be268d2cb5a56b0",
+  "curriculum": {
+    "durationMinutes": "25–30",
+    "level": "introductory adult career readiness; suggested secondary 14+",
+    "prerequisites": "table reading, basic arithmetic, keyboard/touch",
+    "outcomes": 5,
+    "fullyWrittenNarrationSections": 4,
+    "workbench": "preserve original, copy, sort full rows, predict, apply source-supported B recount, re-sort, verify total and average, generate fixed fictional handoff",
+    "formative": "five original separate questions, >=4/5 and both critical checks, rationale + retry",
+    "capstone": "new fictional dataset, five criteria; >=8/10 and both critical criteria at 2; optional private self-evaluation",
+    "sourceStandard": "Northstar Digital Literacy Revised Complete Standards, Microsoft Excel skills 6/8/10/14/15; partial design benchmark only",
+    "sourceChecked": "2026-12-29 CST; curriculum and QA independently reviewed Northstar, LibreOffice 26.8 SUM/AVERAGE help, Microsoft Excel sorting help and O*NET 2026 clerical roles",
+    "limitations": "workbench is a simplified fixed-record exercise, not a general spreadsheet engine; browser speech only selects device-local English voices, full visible transcript fallback; not accredited, credentialing or employer endorsement"
+  },
+  "baseline": {
+    "exactFileBlobsCompared": 29,
+    "node": "31/31 pass",
+    "existingChromiumGroups": "4/4 pass"
+  },
+  "verification": {
+    "node": "38/38 tests pass (7 added)",
+    "formativeVectors": 1024,
+    "capstoneVectors": 243,
+    "actionChecks": "both sort directions, wrong sequence/row/count/total, missing/sparse/text/duplicate/tampered counts, unchanged source, incomplete/critical gates",
+    "browser": "4 new isolated Chromium groups plus 4 existing algebra groups; desktop, 390px touch-emulation, keyboard, course/center/starter navigation and reset",
+    "independentQA": "separate release/QA workstream independently checked all six sources, two sort sequences and malformed/invalid states, 1024 formative/243 rubric combinations, browser widths 320/390/1200 with local transcript fallback, focus, 0 API/network requests and no storage writes; no blocking defect",
+    "privacy": "fictional inputs only, memory-only state cleared on exit/re-entry, no new storage fields, no telemetry/registrar access; no new data or spend",
+    "unverified": ["actual audible local narration", "physical mobile device", "screen-reader/full WCAG 2.1 AA audit", "whole repo and real production integration", "assessment reliability with real learners"]
+  },
+  "release": {
+    "state": "hold; nondeploying school reserve only",
+    "privateSiteVersion": 14,
+    "privateSiteAccess": "custom revision 1, unchanged; source helper blocked by certificate chain error (no TLS bypass)",
+    "currentMain": "83e91f298e34b46bf66fc766ebf29ec47a37cd3d",
+    "mainCloudflareRun": "52648623081 failed build missing existing map imports",
+    "mainAzureRun": "52648623006 failed shared regression checks",
+    "separateAzureCheck": "52656353525 succeeded but deploy skipped; does not contain this candidate",
+    "schoolReleaseCommit": "194eb8022aa24a0db9316f13481be3345e9e14d1",
+    "schoolWorkerRun": "52068503539 succeeded; only specialist simulator assets, not campus bundle",
+    "schoolIntegrationRun": "52068503543 browser passed but shared test:azure failed",
+    "workflowAudit": "27 workflow blobs inspected; unique reserve branch does not match push triggers; no PR, main merge, deployment, rollback or map change",
+    "mapPause": "all live/offline acquisition and expansion paused; map-worker.yml remains active on schedule 41 4 * * *; release audit only, no write"
+  },
+  "engineeringRoster": {
+    "entries": 27,
+    "public": 23,
+    "held": 4,
+    "latestMatrixCommit": "b6045d5bdab6a1c803fc97ff31ec8358314e7280",
+    "latestMatrixBlob": "3d56ae353a4764ea8bf520f815f81196750b5aa5",
+    "latestDomain": "wind",
+    "nextEligibleEngineering": "blacksmith, subject to fresh coordination; separate engineering workstream"
+  },
+  "next": "Independently verify real school-only campus release, local speech/device and assistive technology; preserve all course statuses until complete course evidence; no map expansion."
+}

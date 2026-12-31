@@ -1,0 +1,555 @@
+{
+  "schemaVersion": 1,
+  "id": "BBU-CATALOG-20261229-01",
+  "version": "0.1.0-reserve",
+  "date": "2026-12-29",
+  "status": "held-integration-checkpoint",
+  "title": "Blueback University / Institute — curriculum handoff catalog and release evidence",
+  "scope": "One additive reserve checkpoint consolidating three previously authored artifacts without changing any lesson, answer key, simulator, registrar, price, published Site, or learner data. This is an evidence catalog, not an additional course or student-ready claim.",
+  "privateSite": {
+    "title": "Blueback University",
+    "version": 14,
+    "url": "https://blueback-university-stem.adventurousflour.chatgpt.site",
+    "hosting": "cloudflare",
+    "status": "active",
+    "role": "owner",
+    "mode": "custom",
+    "accessRevision": 1,
+    "allowedUsers": 1,
+    "allowedGroups": 0,
+    "externalVisitors": 0,
+    "observation": "Read-only Site metadata check on 2026-12-29. Private source checkout and execution unavailable; no current source diff, UI, progress, traffic, audio or accessibility measurements.",
+    "goals": {
+      "completeSTEMGames": 59,
+      "doctorAcademyParts": 50
+    },
+    "currentVerifiedComplete": {
+      "STEMGames": null,
+      "doctorAcademyParts": null
+    },
+    "lastReportedStarterInventory": "Prior version 14 reports 59 STEM catalog titles and 50 introductory Doctor Academy missions, not verified completed games or lessons; not freshly audited against private source in this run.",
+    "studentActivity": null,
+    "centralRecordsAuthorized": false
+  },
+  "manifest": [
+    {
+      "id": "BBU-ASMT-002",
+      "version": "0.1.0-reserve",
+      "path": "institute/coursework/assessment-handoffs/assessment-002-transfer-20261228.json",
+      "sourceCommit": "44730cb7fb3cd839cd5d79cf6d72d3679096c071",
+      "blob": "6089021d4445cf6c5808cd95771acad743eb7603",
+      "kind": "assessment-only",
+      "audience": "grade-banded STEM (4–5 coding; 6–8 optics)",
+      "parentId": null,
+      "parentVersion": null,
+      "parentCommit": null,
+      "published": false,
+      "studentReady": false,
+      "publishReady": false
+    },
+    {
+      "id": "BBU-CAREER-CDL-003",
+      "version": "0.1.0-reserve",
+      "path": "institute/coursework/career-handoffs/cdl-route-document-literacy-20261228.json",
+      "sourceCommit": "be078ec9971a669a7995f75ce09838fe0a413c0c",
+      "blob": "880e2622c305507dc9aa6e318e911a045749c20d",
+      "kind": "written-adult-module",
+      "audience": "adult-only; exclude from youth catalog",
+      "parentId": null,
+      "parentVersion": null,
+      "parentCommit": null,
+      "published": false,
+      "studentReady": false,
+      "publishReady": false
+    },
+    {
+      "id": "BBU-CAREER-CDL-003-R1",
+      "version": "0.1.0-reserve",
+      "path": "institute/coursework/career-handoffs/cdl-route-literacy-retry-20261228.json",
+      "sourceCommit": "bc0e594f9a996c934b3f8ab3254e1b499bc30df6",
+      "blob": "ffb30a5de8f01b66821ad1e7f316f6017debdc0a",
+      "kind": "dependent-adult-retry",
+      "audience": "adult-only; exclude from youth catalog",
+      "parentId": "BBU-CAREER-CDL-003",
+      "parentVersion": "0.1.0-reserve",
+      "parentCommit": "be078ec9971a669a7995f75ce09838fe0a413c0c",
+      "published": false,
+      "studentReady": false,
+      "publishReady": false
+    }
+  ],
+  "contentCrosswalk": [
+    {
+      "id": "BBU-ASMT-002",
+      "kind": "optional formative assessment",
+      "proposedTargets": [
+        {
+          "domain": "optics",
+          "courseId": "BBU-STEM-016",
+          "level": "Grades 6–8 suggested",
+          "prerequisites": "Introductory ray reflection, surface normals, complement angles, mirror rotations; virtual models only.",
+          "outcomes": [
+            "Convert angle references",
+            "Predict ideal planar reflected-direction change",
+            "Explain smooth and rough reflection in terms of local normals",
+            "Design a controlled evidence check"
+          ],
+          "mapping": "provisional; actual Site ID and domain split not verified"
+        },
+        {
+          "domain": "coding",
+          "courseId": "BBU-STEM-019",
+          "level": "Grades 4–5 suggested",
+          "prerequisites": "Grid coordinates, headings, stepping and turns, tracing simple commands.",
+          "outcomes": [
+            "Trace position and heading",
+            "Locate first fault and stopped state",
+            "Check fault-free final goal completion",
+            "Predict an isolated obstacle test"
+          ],
+          "mapping": "provisional; actual Site ID and domain split not verified"
+        }
+      ],
+      "forms": [
+        {
+          "name": "BBU-ASMT-002/A",
+          "items": 8
+        },
+        {
+          "name": "BBU-ASMT-002/B",
+          "items": 8
+        }
+      ],
+      "writtenLessons": 0,
+      "assessmentItems": 16,
+      "feedbackCount": 48,
+      "narration": "read-aloud instructions and questions planned; no audio or complete new lesson",
+      "mastery": "3/4 or more for a domain in one submitted form attempt. When both domains taken, cross-domain mastery only if both reach 3/4 on that same complete attempt; no combining across attempts. Domain practice may be administered separately. No unattempted section is a zero or a pass.",
+      "studentReady": false,
+      "release": "hold"
+    },
+    {
+      "id": "BBU-CAREER-CDL-003",
+      "kind": "fully written adult lesson candidate, not integrated",
+      "target": "adult Transportation Institute; actual school course link unverified",
+      "level": "Introductory adult occupational exploration; not official CDL training",
+      "prerequisites": [
+        "Read short tables",
+        "Multiply by 12 and subtract whole numbers",
+        "Basic Class A/B concepts; no permit or license assumed"
+      ],
+      "outcomes": [
+        {
+          "id": "O1",
+          "text": "Convert at least three feet-and-inch values into whole inches accurately."
+        },
+        {
+          "id": "O2",
+          "text": "Classify known conflicts, equal/inconclusive clearance, missing/stale evidence, wrong lane/direction and timed restrictions without allowing any unsafe state."
+        },
+        {
+          "id": "O3",
+          "text": "Complete source/date/jurisdiction/direction/lane/class/scope fields and explicitly label unknowns in an evidence register."
+        },
+        {
+          "id": "O4",
+          "text": "Deliver a clear handoff with specific next verification requests, no travel release or credential claim."
+        }
+      ],
+      "forms": [
+        {
+          "name": "BBU-CAREER-CDL-003/A (catalog designation only)",
+          "items": 6
+        }
+      ],
+      "writtenLessonSections": 7,
+      "assessmentItems": 6,
+      "feedbackCount": 18,
+      "activeLearningRows": 4,
+      "capstoneRows": 4,
+      "historicalEvidenceExamples": 2,
+      "narration": "seven authored scripts; no audio playback verified",
+      "mastery": "At least 5/6 and all five critical items correct in one complete attempt. No counting omitted or invalid attempts. This is the formative safety gate, not complete course mastery; the conversion outcome is checked separately with three correct worksheet conversions.",
+      "studentReady": false,
+      "release": "hold"
+    },
+    {
+      "id": "BBU-CAREER-CDL-003-R1",
+      "kind": "dependent alternate formative practice and review",
+      "target": "BBU-CAREER-CDL-003",
+      "parentVersion": "0.1.0-reserve",
+      "parentCommit": "be078ec9971a669a7995f75ce09838fe0a413c0c",
+      "level": "adult only",
+      "outcomes": [
+        {
+          "id": "O1",
+          "text": "Convert at least three feet-and-inch values into whole inches accurately."
+        },
+        {
+          "id": "O2",
+          "text": "Classify known conflicts, equal/inconclusive clearance, missing/stale evidence, wrong lane/direction and timed restrictions without allowing any unsafe state."
+        },
+        {
+          "id": "O3",
+          "text": "Complete source/date/jurisdiction/direction/lane/class/scope fields and explicitly label unknowns in an evidence register."
+        },
+        {
+          "id": "O4",
+          "text": "Deliver a clear handoff with specific next verification requests, no travel release or credential claim."
+        }
+      ],
+      "forms": [
+        {
+          "name": "BBU-CAREER-CDL-003-FORM-B",
+          "items": 6
+        }
+      ],
+      "writtenReviewScripts": 1,
+      "assessmentItems": 6,
+      "feedbackCount": 18,
+      "activeLearningRows": 4,
+      "worksheetConversions": 3,
+      "narration": "one authored review script; no audio playback verified",
+      "mastery": "5/6 or more plus all five critical items BQ2–BQ6 correct in one complete valid Form B attempt. No mixing Form A and Form B answers or partial attempts. No retry penalty. This is a formative module gate, not complete course mastery.",
+      "studentReady": false,
+      "release": "hold"
+    }
+  ],
+  "totals": {
+    "heldArtifacts": 3,
+    "assessmentOnlyArtifacts": 1,
+    "dependentRetryArtifacts": 1,
+    "formativeForms": 4,
+    "originalQuestions": 28,
+    "distinctQuestionPrompts": 28,
+    "individualChoiceFeedbackEntries": 84,
+    "distinctNormalizedFeedbackTexts": 84,
+    "formalWrittenLessonSections": 7,
+    "supplementalReviewScripts": 1,
+    "narrationReadyProseScripts": 8,
+    "producedNarratedMediaVerified": 0,
+    "fictionalCaseRows": 12,
+    "historicalNonoperationalEvidenceExamples": 2,
+    "operationalHazardsAdded": 0,
+    "verifiedRoutesAdded": 0,
+    "publishedCoursesAdded": 0,
+    "publishedAssessmentsAdded": 0,
+    "publishedSimulatorRoomsAdded": 0,
+    "verifiedStudentReadyArtifacts": 0,
+    "studentProgressObserved": null,
+    "standaloneAdultWrittenModuleCandidates": 1
+  },
+  "sourceLinkEvidence": {
+    "referenceRecords": 16,
+    "distinctCitedUrls": 13,
+    "directContentRetrieved": 9,
+    "indexedSourceTextCorroboratedDirectRetrievalUnavailable": 4,
+    "confirmedBrokenLinks": 0,
+    "status": "Independent recheck: OpenStax, K12CS, CSTA, MoDOT map help and traveler interface, FHWA MUTCD, KCTV, KSHB and W3C content retrievable. Four direct retrieval gaps (FMCSA applicability, MoDOT OSOW, March 2011 PDF and June 2026 MoDOT alert); indexed source excerpts corroborated prior source review, but robot/JS access limits do not establish broken links or current operational data.",
+    "unverifiedDirectUrls": [
+      "https://tpr.fmcsa.dot.gov/Drivers/Applicability",
+      "https://www.modot.org/OSOW",
+      "https://www.modot.org/sites/default/files/documents/multimodal/5kcterminal-independence.pdf#page=21",
+      "https://www.modot.org/node/90485"
+    ],
+    "currentOperationalDataVerified": false
+  },
+  "releaseReview": {
+    "requiredGateDefinitions": {
+      "sourceIntegrity": "Exact source artifact hashes and schema/identity verified.",
+      "exactSchoolOnlyDiff": "Exact actual deployable private-site or isolated school release diff contains no unrelated games.",
+      "siteSourceAndMappings": "Open authorized current Site source; verify deployed source and map every course/assessment ID and dependency.",
+      "audienceIsolationInApp": "Verify age-banded sections and adult career catalog/do not expose adult content to youth.",
+      "independentAcademicQA": "Independent written content and answer key/rationale QA recorded.",
+      "qualifiedReviewDisposition": "Qualified subject-matter/human review complete where needed; explicit documented nonapplicability only where genuinely appropriate. Unknown is not a pass.",
+      "applicationRuntimeTests": "Sequential actual build and regression, scoring/retries, simulator separation, navigation, mobile interaction and narration playback verified.",
+      "wcagAcceptanceTests": "Actual keyboard, screen reader, mobile reflow, status, captions/transcript, focus, contrast and error behavior checked; no conformance claim without full evidence.",
+      "privacyAndEnrollmentTests": "Synthetic enrollment pass and actual device-local privacy/access behavior checked; no unauthorized PII, telemetry, central student record or payment.",
+      "isolatedReleasePath": "Verify school-only publishing route and passing release gates; no unrelated changes.",
+      "explicitRelevantReleaseAuthority": "Standing authority applies only to tested school-only content with preserved access; no broad game authorization."
+    },
+    "blockerDefinitions": {
+      "executorUnavailable": "Actual private Sites checkout or required test executor unavailable.",
+      "unresolvedFailure": "A relevant release or QA failure remains unresolved.",
+      "unrelatedReleaseChanges": "Unrelated gaming content would be included in the proposed release.",
+      "unauthorizedDataOrSpend": "Proposed release contains unauthorized student data/centralized records/credentials or spending."
+    },
+    "currentRequirements": {
+      "sourceIntegrity": true,
+      "exactSchoolOnlyDiff": false,
+      "siteSourceAndMappings": false,
+      "audienceIsolationInApp": false,
+      "independentAcademicQA": true,
+      "qualifiedReviewDisposition": false,
+      "applicationRuntimeTests": false,
+      "wcagAcceptanceTests": false,
+      "privacyAndEnrollmentTests": false,
+      "isolatedReleasePath": false,
+      "explicitRelevantReleaseAuthority": true
+    },
+    "currentBlockers": {
+      "executorUnavailable": true,
+      "unresolvedFailure": true,
+      "unrelatedReleaseChanges": false,
+      "unauthorizedDataOrSpend": false
+    },
+    "decision": {
+      "eligibleForReleaseReview": false,
+      "status": "HOLD"
+    },
+    "notice": "Prototype is a fail-closed checklist for eligibility review, not a publishing operation, accreditation, or authorization to deploy. Facts not verified remain false/unknown. Never use Boolean defaults or treat a missing test as passed."
+  },
+  "accessibilityBasis": {
+    "standard": "WCAG 2.1 AA",
+    "officialRevision": "W3C Recommendation 2025-05-06",
+    "url": "https://www.w3.org/TR/WCAG21/",
+    "checked": "2026-12-29",
+    "plannedChecks": [
+      {
+        "criteria": [
+          "1.2.1",
+          "1.2.2",
+          "1.2.3"
+        ],
+        "acceptance": "Equivalent visible text for prerecorded audio-only; captions and audio description or media alternative for synchronized media as applicable."
+      },
+      {
+        "criteria": [
+          "1.4.1",
+          "1.4.3",
+          "1.4.10",
+          "1.4.11"
+        ],
+        "acceptance": "Text status labels, measured contrast, 320 CSS-pixel reflow, nontext control contrast; accessible alternative outside 3D canvas."
+      },
+      {
+        "criteria": [
+          "2.1.1",
+          "2.1.2",
+          "2.4.6",
+          "2.4.7"
+        ],
+        "acceptance": "Keyboard navigation and no trap, clear headings/labels, visible focus."
+      },
+      {
+        "criteria": [
+          "3.3.1",
+          "3.3.2",
+          "4.1.2",
+          "4.1.3"
+        ],
+        "acceptance": "Text errors and instructions, programmatic input names/roles/values, accessible non-disruptive status."
+      }
+    ],
+    "status": "Requirements and test plan only; no browser, device, screen-reader, caption/audio playback or conformance verified."
+  },
+  "tests": {
+    "runner": "Independent read-only connector plus pure V8 on exact JSON and reference fixtures; no Node/built app/browser/traffic or real student tests.",
+    "independentCurriculumAudit": {
+      "validResponseVectors": 14580,
+      "distinctForms": 4,
+      "normalizedUniquePrompts": 28,
+      "choiceFeedbackEntries": 84,
+      "totalOnlyFalsePassesPrevented": 116,
+      "malformedRejected": 36,
+      "crossFormObjectsRejected": 4,
+      "separateAttemptAssertions": 16,
+      "documentGateStates": 729,
+      "rubricStates": 162,
+      "sourceLinkAudit": "9 direct, 4 indexed corroborated, direct retrieval gap",
+      "status": "content/inventory conditional pass only; no release"
+    },
+    "independentReleaseQA": {
+      "binaryGateVectors": 32768,
+      "eligibleOnly": 1,
+      "held": 32767,
+      "invalidGateFixturesRejected": 141,
+      "corruptManifestFixturesRejected": 19,
+      "status": "conditional metadata/content pass; held"
+    },
+    "integration": {
+      "sourceFilesParsed": 3,
+      "uniqueIds": 28,
+      "uniquePrompts": 28,
+      "manifestCorruptRejected": 31,
+      "gateVectors": 32768,
+      "gateEligible": 1,
+      "gateHeld": 32767,
+      "invalidGateRejected": 126,
+      "actualSnapshotHeld": true,
+      "dependencyAndAudienceChecks": "passed",
+      "exactCopyBlobAndTextChecksPassed": 3
+    },
+    "referencePrototypes": {
+      "matchManifest": "(candidate,expected)=>{\n if(!Array.isArray(candidate)||candidate.length!==expected.length)return false;\n const keys=Object.keys(expected[0]);if(new Set(candidate.map(x=>x?.id)).size!==expected.length||new Set(candidate.map(x=>x?.path)).size!==expected.length)return false;\n return expected.every(e=>{const c=candidate.find(x=>x?.id===e.id);return c&&typeof c===\"object\"&&!Array.isArray(c)&&Object.keys(c).length===keys.length&&keys.every(k=>Object.hasOwn(c,k)&&c[k]===e[k])});\n}",
+      "releaseGate": "(requirements,blockers)=>{\n const req=[\"sourceIntegrity\",\"exactSchoolOnlyDiff\",\"siteSourceAndMappings\",\"audienceIsolationInApp\",\"independentAcademicQA\",\"qualifiedReviewDisposition\",\"applicationRuntimeTests\",\"wcagAcceptanceTests\",\"privacyAndEnrollmentTests\",\"isolatedReleasePath\",\"explicitRelevantReleaseAuthority\"];\n const block=[\"executorUnavailable\",\"unresolvedFailure\",\"unrelatedReleaseChanges\",\"unauthorizedDataOrSpend\"];\n const valid=(obj,keys)=>obj!==null&&typeof obj===\"object\"&&!Array.isArray(obj)&&Object.keys(obj).length===keys.length&&keys.every(k=>Object.hasOwn(obj,k)&&typeof obj[k]===\"boolean\");\n if(!valid(requirements,req)||!valid(blockers,block))return {eligibleForReleaseReview:false,status:\"HOLD_INVALID_OR_UNKNOWN\"};\n const all=req.every(k=>requirements[k]===true),clear=block.every(k=>blockers[k]===false);\n return {eligibleForReleaseReview:all&&clear,status:all&&clear?\"ELIGIBLE_FOR_RELEASE_REVIEW_ONLY\":\"HOLD\"};\n}"
+    },
+    "reproduction": "Parse the three pinned JSON files. Verify artifact IDs, paths/blobs, version and parent tuple exactly; compare all forms for unique item IDs/prompts, three distinct choices, nonempty feedback and valid key. Enumerate every 11-requirement/4-blocker binary mask; exactly 1 review-eligible fixture, 32,767 held. Reject wrong type, missing, extra, duplicated or corrupt manifest fields. The observed snapshot must remain HOLD. Recheck file bytes/hash after copying into the reserve branch.",
+    "independentRepoAudit": {
+      "status": "passed read-only provenance and trigger audit for reserve-only branch",
+      "workflowUniqueBlobs": 26,
+      "mainCount": 24,
+      "schoolCount": 25,
+      "consolidationParentCount": 25,
+      "pathsAbsentPriorToCreation": true
+    }
+  },
+  "privacy": {
+    "noStudentDataAdded": true,
+    "syntheticTestsOnly": true,
+    "noEnrollmentOrPaymentChange": true,
+    "noCentralizedRecords": true,
+    "learnerAggregateAvailable": false,
+    "note": "Static data constraints and metadata are not proof of actual app privacy/access enforcement."
+  },
+  "nextActions": [
+    "Reopen authorized private Site source using supported workflow; reconcile exact IDs and versioned manifest before editing.",
+    "Obtain qualified CDL instructor/dispatcher review and explicit nonapplicability disposition where appropriate.",
+    "Integrate STEM formative domains individually and adult course/retry outside simulator rooms; use stable form identifiers and device-local data only; keep training rooms action-based.",
+    "Run independent runtime/browser/mobile/keyboard/speech/accessibility/privacy/enrollment tests using synthetic learners, fix actual QA failures, verify school-only deployment and preserve existing access.",
+    "Update catalog only with observed student-ready and published content; no course-count promotion until all release gates pass."
+  ],
+  "authorizedSharedRepo": {
+    "repository": "therealstablegenius/blueback-gaming",
+    "observed": "2026-12-29",
+    "main": "2aa1d743569ecb0082b68a746a154d8cfb7dbff6",
+    "schoolRelease": "194eb8022aa24a0db9316f13481be3345e9e14d1",
+    "cdlReserve": "ed32a26704756eaf04a8c0181f5171a1bb3039cf",
+    "consolidationParent": "bc0e594f9a996c934b3f8ab3254e1b499bc30df6",
+    "targetBranch": "school/academic-handoff-catalog-20261229",
+    "workflowAudit": {
+      "uniqueDefinitionBlobsRead": 26,
+      "mainCount": 24,
+      "schoolCount": 25,
+      "consolidationParentCount": 25,
+      "schoolParentWorkflowsIdentical": true,
+      "scope": "Observed push triggers restricted to main, azure-**, the-don-release, voices or exact school release ref. New reserve branch does not match observed production triggers. No PR/dispatch."
+    },
+    "workflowStatus": {
+      "mainCloudflare": {
+        "run": 52455186370,
+        "result": "failure"
+      },
+      "mainAzure": {
+        "run": 52455186406,
+        "result": "failure"
+      },
+      "schoolHistoricalWorker": {
+        "run": 52068503539,
+        "result": "success"
+      },
+      "schoolQA": {
+        "run": 52068503543,
+        "result": "failure (Azure integration check)"
+      },
+      "note": "Historical isolated Worker success does not verify any new release; all new consolidation work remains reserve."
+    },
+    "openSchoolDraftPRs": [
+      455,
+      476,
+      446,
+      281
+    ],
+    "cdlReserveDraftPRs": [
+      461,
+      469
+    ]
+  },
+  "sharedInstitutionInventory": {
+    "provenance": "Read eight school coursework subject files at exact school ref and checked main/retry copies; catalog and legacy practice files inspected read-only on authorized shared source.",
+    "courseworkPlanIds": 67,
+    "assignmentRows": 603,
+    "planCasePracticeItems": 335,
+    "planAnswerRationaleRows": 335,
+    "separatePublicFormativeBank": {
+      "total": 335,
+      "courseSpecific": 134,
+      "generatedMetacognitive": 201
+    },
+    "operationalCatalogIds": 37,
+    "overlapPlanAndOperational": 35,
+    "operationalOnly": [
+      "MED-201",
+      "MED-210"
+    ],
+    "planOnly": 32,
+    "certificateProgramDefinitions": 12,
+    "legacyPracticeCalls": 154,
+    "meaning": "These are structural source inventories, not validated student-ready completed courses, accreditation, operational accessibility or student enrollment. Distinct question groups may overlap semantically; do not sum them as unique tested questions. Operational-only means absent from the observed plan artifact set, not proof no instruction exists.",
+    "correctiveQueue": [
+      {
+        "owner": "Doctor Academy academic lane",
+        "task": "Before proposing replacement IDs or new content, reconcile existing MED-201 and MED-210 operational entries against missing corresponding plan records, verify actual source and age/clinical scope; no duplication or unsafe clinical claims."
+      },
+      {
+        "owner": "Lead integration",
+        "task": "Map 32 plan-only IDs against actual school navigation and existing functionality, prioritize quality and safe release, do not auto-promote."
+      },
+      {
+        "owner": "STEM academic lane",
+        "task": "Map 59 title goals and actual complete vs starter lessons using authorized private source before assigning new course IDs; verify noncollision."
+      }
+    ]
+  },
+  "specialistCheckpoint": {
+    "rosterSource": {
+      "commit": "ed32a26704756eaf04a8c0181f5171a1bb3039cf",
+      "path": "institute/SIMKIT-WORKFORCE.json",
+      "blob": "6aeb80aff3bccb3024238a086678c96bbd93196f"
+    },
+    "simkitDoc": {
+      "path": "institute/SIMKIT.md",
+      "blob": "940121e9272d17abdc17a4c6c24ada35bf0aa098"
+    },
+    "latestMatrix": {
+      "draftPR": 486,
+      "commit": "64b0d66777acdf9becd9d6ad71e190670952cd6f",
+      "path": "docs/engineering/simulation-standards-coverage-20261228-2347.json",
+      "blob": "30289057633e3e418a08f596f8faab0507e4b6fe",
+      "entries": 27,
+      "recordedHistoricalReservePasses": 23,
+      "restrictedQueuedTracks": 4,
+      "nextEligiblePublic": "forklift",
+      "inventorySourceAliases": 135,
+      "meaning": "Reserve checkpoint and source/alias inventory, not live game counts, certified simulator fidelity or completed coursework. No simulator work promoted here."
+    }
+  },
+  "consolidationProof": {
+    "artifactCopyCommit": "1d46a0e543fd8c71c0198210ba5b7b482fba6f3b",
+    "relativeToReserveParent": "bc0e594f9a996c934b3f8ab3254e1b499bc30df6",
+    "diff": [
+      {
+        "filename": "institute/coursework/assessment-handoffs/assessment-002-transfer-20261228.json",
+        "status": "added",
+        "additions": 411,
+        "deletions": 0,
+        "changes": 411,
+        "previous_filename": null
+      }
+    ],
+    "exactArtifacts": [
+      {
+        "id": "BBU-ASMT-002",
+        "blob": "6089021d4445cf6c5808cd95771acad743eb7603",
+        "exactBytes": true,
+        "exactBlob": true,
+        "error": false
+      },
+      {
+        "id": "BBU-CAREER-CDL-003",
+        "blob": "880e2622c305507dc9aa6e318e911a045749c20d",
+        "exactBytes": true,
+        "exactBlob": true,
+        "error": false
+      },
+      {
+        "id": "BBU-CAREER-CDL-003-R1",
+        "blob": "ffb30a5de8f01b66821ad1e7f316f6017debdc0a",
+        "exactBytes": true,
+        "exactBlob": true,
+        "error": false
+      }
+    ],
+    "verification": "Fetched all three artifacts at the consolidation commit and compared full text bytes and blob hashes to pinned source reads. All equal. Catalog itself is added separately; this is not an actual deployment diff."
+  }
+}

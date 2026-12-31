@@ -1,0 +1,411 @@
+{
+  "schemaVersion": 1,
+  "id": "BBU-ASMT-002",
+  "version": "0.1.0-reserve",
+  "date": "2026-12-28",
+  "status": "held-unintegrated",
+  "title": "Optics & Code Cadet transfer practice",
+  "scope": "Original optional formative assessment outside the simulator rooms, no summative or credential credit; not live, not a new course. Provisional mapping to private-site lessons; integration, actual IDs and course coverage must be verified against authorized source.",
+  "sections": {
+    "optics": {
+      "proposedCourse": "BBU-STEM-016",
+      "level": "Grades 6–8 suggested",
+      "prerequisites": "Introductory ray reflection, surface normals, complement angles, mirror rotations; virtual models only.",
+      "outcomes": [
+        "Convert angle references",
+        "Predict ideal planar reflected-direction change",
+        "Explain smooth and rough reflection in terms of local normals",
+        "Design a controlled evidence check"
+      ],
+      "instructions": "Read or listen to each problem. Here a normal is a line perpendicular to the mirror at the ray's point of contact. Use the virtual two-dimensional planar model; real surfaces and measurements may differ."
+    },
+    "coding": {
+      "proposedCourse": "BBU-STEM-019",
+      "level": "Grades 4–5 suggested",
+      "prerequisites": "Grid coordinates, headings, stepping and turns, tracing simple commands.",
+      "outcomes": [
+        "Trace position and heading",
+        "Locate first fault and stopped state",
+        "Check fault-free final goal completion",
+        "Predict an isolated obstacle test"
+      ],
+      "instructions": "Use a five-by-five grid, with x and y from zero to four; east increases x and south increases y. F moves one cell forward; L and R turn left and right by 90 degrees without moving. A move into a blocked cell or outside the grid halts before displacement. Success requires completing every command without fault and finishing at the goal. Step numbers begin at one."
+    }
+  },
+  "forms": {
+    "A": [
+      {
+        "id": "O-A1",
+        "domain": "optics",
+        "objective": "angle-reference",
+        "prompt": "A virtual ray makes 36° with a flat mirror’s surface. What angle does the reflected ray make with the normal?",
+        "choices": [
+          "36°",
+          "54°",
+          "90°"
+        ],
+        "key": 1,
+        "feedback": [
+          "The surface and normal are perpendicular, so 36° is measured from the wrong reference.",
+          "90−36=54; reflection equals incidence when measured from the normal.",
+          "90° is the surface-normal separation, not this reflected ray’s angle."
+        ]
+      },
+      {
+        "id": "O-A2",
+        "domain": "optics",
+        "objective": "rotate-predict",
+        "prompt": "A fixed incoming beam keeps striking a virtual flat mirror as the mirror rotates 12° clockwise. All rays and the normal stay in one plane. How does the reflected direction change?",
+        "choices": [
+          "24° clockwise",
+          "12° clockwise",
+          "No change"
+        ],
+        "key": 0,
+        "feedback": [
+          "The normal rotates 12°, and reflection symmetry about the normal rotates the outgoing direction by twice that amount.",
+          "12° is the mirror’s rotation, not the outgoing ray’s turn.",
+          "The rotated normal changes reflection direction even with fixed incoming direction."
+        ]
+      },
+      {
+        "id": "O-A3",
+        "domain": "optics",
+        "objective": "local-normals",
+        "prompt": "Parallel light strikes a virtual polished tile and rough chalk. The tile produces one concentrated reflection direction; the chalk produces many. Why?",
+        "choices": [
+          "Chalk stops reflection",
+          "Chalk changes the incoming light source",
+          "Chalk has differing local surface normals"
+        ],
+        "key": 2,
+        "feedback": [
+          "Multiple detected directions show reflection exists.",
+          "The incoming direction was held fixed.",
+          "Each small surface obeys reflection but differently oriented patches send rays along different directions."
+        ]
+      },
+      {
+        "id": "O-A4",
+        "domain": "optics",
+        "objective": "evidence-evaluate",
+        "prompt": "Recorded incident/reflected angle pairs from the normal: 10°/10°, 25°/25°, 40°/35°. What is the best next action?",
+        "choices": [
+          "Erase the third reading",
+          "Recheck the third trial’s angle reference and repeat",
+          "Conclude reflection never follows a pattern"
+        ],
+        "key": 1,
+        "feedback": [
+          "Unexpected data is useful; retain and investigate.",
+          "The equal-angle prediction makes that discrepancy worth checking without hiding it.",
+          "The first two readings support the prediction; investigate the mismatch rather than jumping to a general conclusion."
+        ]
+      },
+      {
+        "id": "C-A1",
+        "domain": "coding",
+        "objective": "trace-state",
+        "prompt": "Start (1,2) north, no blocks; execute F R F L F. What is the final state?",
+        "choices": [
+          "(2,0), north",
+          "(2,1), north",
+          "(2,0), east"
+        ],
+        "key": 0,
+        "feedback": [
+          "Trace positions (1,1), (2,1), (2,0); turns change heading only.",
+          "The final F still moves north one cell.",
+          "L from east turns north."
+        ]
+      },
+      {
+        "id": "C-A2",
+        "domain": "coding",
+        "objective": "first-fault",
+        "prompt": "Start (1,2) east, block (3,2), program F F R F. Identify the first fault and stopped state.",
+        "choices": [
+          "Step 1 at (1,2), east",
+          "Step 3 at (3,2), south",
+          "Step 2 at (2,2), east"
+        ],
+        "key": 2,
+        "feedback": [
+          "The first target (2,2) is open.",
+          "Step 2 cannot enter the block; R never runs.",
+          "First F reaches (2,2); next F attempts a blocked cell and halts before movement."
+        ]
+      },
+      {
+        "id": "C-A3",
+        "domain": "coding",
+        "objective": "full-goal",
+        "prompt": "Start (0,0) east; goal (2,1), block (1,1). Which program succeeds?",
+        "choices": [
+          "F R F",
+          "F F R F",
+          "F F R F F"
+        ],
+        "key": 1,
+        "feedback": [
+          "The last F tries the blocked cell (1,1).",
+          "Move east twice, turn south, advance one cell to the goal and finish.",
+          "This passes the goal and ends at (2,2)."
+        ]
+      },
+      {
+        "id": "C-A4",
+        "domain": "coding",
+        "objective": "controlled-test",
+        "prompt": "A working route starts (0,0) east and reaches (2,1) with F F R F. Which extra test checks stopping at a new obstacle?",
+        "choices": [
+          "Same start and commands; add block (2,0), predict stop at (1,0) before step 2 moves.",
+          "Add block (4,4), expect halt.",
+          "Change route and obstacle at once; do not trace."
+        ],
+        "key": 0,
+        "feedback": [
+          "One controlled change makes a specific failure prediction testable.",
+          "That square is not on the route, so this program does not encounter it.",
+          "Changing both makes the cause of any difference harder to isolate."
+        ]
+      }
+    ],
+    "B": [
+      {
+        "id": "O-B1",
+        "domain": "optics",
+        "objective": "angle-reference",
+        "prompt": "A virtual flat mirror reflects a ray incident 62° from the normal. What angle does the reflected ray make with the mirror surface?",
+        "choices": [
+          "62°",
+          "28°",
+          "0°"
+        ],
+        "key": 1,
+        "feedback": [
+          "62° is measured from the normal, not the surface.",
+          "The reflected ray is 62° from the normal, and 90−62=28° from the surface.",
+          "The ray is not parallel to the surface."
+        ]
+      },
+      {
+        "id": "O-B2",
+        "domain": "optics",
+        "objective": "rotate-predict",
+        "prompt": "A virtual flat mirror must turn the reflected direction 34° counterclockwise, with a fixed incoming beam. The beam keeps meeting the mirror, and all rays and the normal stay in one plane. How should the mirror rotate?",
+        "choices": [
+          "34° counterclockwise",
+          "68° counterclockwise",
+          "17° counterclockwise"
+        ],
+        "key": 2,
+        "feedback": [
+          "This would turn the outgoing ray 68°.",
+          "This doubles instead of halves the desired outgoing turn.",
+          "Half the desired turn is 17°, since 17×2=34°."
+        ]
+      },
+      {
+        "id": "O-B3",
+        "domain": "optics",
+        "objective": "local-normals",
+        "prompt": "Compare only the reflected light from parallel virtual rays striking modeled smooth glass and rough paint. Which result supports the modeled difference in local surface normals?",
+        "choices": [
+          "Paint spreads reflected directions more widely than smooth glass.",
+          "Smooth glass scatters more because its normals vary more.",
+          "Both must give identical patterns because both reflect."
+        ],
+        "key": 0,
+        "feedback": [
+          "Varying patch normals send reflected rays along varied directions.",
+          "The smooth modeled surface has nearly parallel normals.",
+          "Each obeys reflection locally, but different normals change the overall pattern."
+        ]
+      },
+      {
+        "id": "O-B4",
+        "domain": "optics",
+        "objective": "evidence-evaluate",
+        "prompt": "Which investigation best tests whether incident and reflected angles stay equal as the input angle changes?",
+        "choices": [
+          "Change incoming angle, mirror texture and measuring tool each time.",
+          "Observe only one angle once.",
+          "Keep the same flat mirror, vary incident angle and measure both angles from the normal each trial."
+        ],
+        "key": 2,
+        "feedback": [
+          "Several changes obscure which caused a different result.",
+          "One trial cannot test consistency across input angles.",
+          "One input changes while the surface and measurement reference remain consistent."
+        ]
+      },
+      {
+        "id": "C-B1",
+        "domain": "coding",
+        "objective": "trace-state",
+        "prompt": "Start (3,1) south, no blocks; execute F R F L F. What is the final state?",
+        "choices": [
+          "(2,2), south",
+          "(2,3), south",
+          "(2,3), west"
+        ],
+        "key": 1,
+        "feedback": [
+          "Last F advances one more cell south.",
+          "Trace (3,2), (2,2), (2,3); right turns west, left turns south.",
+          "L from west turns south."
+        ]
+      },
+      {
+        "id": "C-B2",
+        "domain": "coding",
+        "objective": "first-fault",
+        "prompt": "Start (2,1) north, no blocks, program F F R F. Identify the first fault and stopped state.",
+        "choices": [
+          "Step 2 at (2,0), north",
+          "Step 1 at (2,1), north",
+          "Step 3 at (2,−1), east"
+        ],
+        "key": 0,
+        "feedback": [
+          "First F gets to row 0; next target (2,−1) is outside the grid, so halt before moving.",
+          "The first target (2,0) is inside.",
+          "Outside-grid displacement cannot happen; the turn never executes."
+        ]
+      },
+      {
+        "id": "C-B3",
+        "domain": "coding",
+        "objective": "full-goal",
+        "prompt": "Start (4,4) west; goal (2,3), block (3,3). Which program succeeds?",
+        "choices": [
+          "F F R F F",
+          "F R F",
+          "F F R F"
+        ],
+        "key": 2,
+        "feedback": [
+          "This ends (2,2), beyond the goal.",
+          "The last F attempts the blocked cell (3,3).",
+          "Move west twice, turn north, and arrive (2,3) on the final command."
+        ]
+      },
+      {
+        "id": "C-B4",
+        "domain": "coding",
+        "objective": "controlled-test",
+        "prompt": "The program F F R F succeeds starting (4,4) west, goal (2,3). Which extra test checks stopping at a newly blocked cell?",
+        "choices": [
+          "Block (0,0), expect halt.",
+          "Use the same start and commands; block (2,4), predict halt at (3,4) on step 2.",
+          "Run a different program and randomly change the start."
+        ],
+        "key": 1,
+        "feedback": [
+          "That cell is not traversed, so no obstacle is encountered.",
+          "Only the obstacle changes; tracing predicts halt before entering it.",
+          "This obscures the cause and does not isolate the new obstacle."
+        ]
+      }
+    ]
+  },
+  "scoring": {
+    "type": "formative",
+    "responseFormat": "Zero-based option indices keyed by stable item ID; explicit choice for every item in the selected domain(s) before scoring.",
+    "mastery": "3/4 or more for a domain in one submitted form attempt. When both domains taken, cross-domain mastery only if both reach 3/4 on that same complete attempt; no combining across attempts. Domain practice may be administered separately. No unattempted section is a zero or a pass.",
+    "retry": "Offer relevant original explanation after submission, invite re-study and use alternate form. No retry penalty. Do not call A/B psychometrically equivalent; their objectives are parallel but difficulty/equivalence unvalidated.",
+    "confidence": "Optional rating before feedback (1/3, 2/3, 0.9); skip allowed; not graded. Per first attempt only, optional Brier average of (p−y)^2; display numerator count/denominator, undefined if none, not a measure of ability. First complete attempt of the selected section(s); keep any optional first-attempt and latest-attempt summaries separate. Never infer ability from these small unvalidated samples.",
+    "privacy": "No names/email/analytics/central records. Store only optional bounded device-local attempt summaries if approved in actual source; no persistence required for this reserve data."
+  },
+  "remediation": {
+    "angle-reference": "Draw or describe a perpendicular line and find the complement of the given surface angle.",
+    "rotate-predict": "Use a fixed virtual incoming direction; compare reflected direction before and after turning the mirror 5 degrees, keeping the ray in the same plane and on the mirror.",
+    "local-normals": "Compare three parallel surface normals versus three differently angled normals. Predict the outgoing directions for parallel incoming rays.",
+    "evidence-evaluate": "Retain mismatched readings, check the reference and repeat while changing only one input.",
+    "trace-state": "Write position and heading after every command; a turn never changes position.",
+    "first-fault": "Mark each proposed next cell before moving; stop at the first blocked or out-of-bounds move.",
+    "full-goal": "Trace all commands; reaching a goal partway through is not final success.",
+    "controlled-test": "Keep start and commands unchanged, add exactly one obstacle, and predict the first stopped state."
+  },
+  "accessibility": "Native keyboard-accessible radios with unique groups, explicit labels, noncolor feedback and focus at results; read-aloud narration via opt-in controls plus identical visible text; expose the spoken grid rules before problems. No timer. Test mobile layout, screen reader, disabled audio and keyboard before release. Present a text trace table (command, position, heading, fault); define clockwise and counterclockwise in learner instructions and use spoken coordinate and angle notation. Do not require a visual grid to answer.",
+  "sources": [
+    {
+      "title": "OpenStax College Physics 2e, 25.2 The Law of Reflection",
+      "url": "https://openstax.org/books/college-physics-2e/pages/25-2-the-law-of-reflection",
+      "checked": "2026-12-28",
+      "scope": "Equal incidence/reflection angles relative to normal; smooth and rough surfaces. Rotation formula separately derived by planar reflection geometry."
+    },
+    {
+      "title": "K–12 Computer Science Framework, Framework Statements by Progression",
+      "url": "https://k12cs.org/framework-statements-by-progression/",
+      "checked": "2026-12-28",
+      "scope": "Algorithms, instruction sequences and program development."
+    },
+    {
+      "title": "CSTA 2026 PK–12 Standards, elementary program development",
+      "url": "https://csteachers.org/pk12standards/",
+      "checked": "2026-12-28",
+      "scope": "Conceptual benchmark for repeated debugging; no official endorsement or certified alignment."
+    }
+  ],
+  "releaseGate": {
+    "status": "hold",
+    "reason": "Private Site executor unavailable. Source ID mapping, native UI, narration, accessibility, privacy, current catalog and Sites release workflow not verified.",
+    "next": "Independent academic and application QA, exact site-source diff, browser/mobile and narration tests, then authorized school-only Sites release."
+  },
+  "evidence": {
+    "runner": "V8 JS in tool session; independent prototype scoring, not actual application integration",
+    "forms": 2,
+    "items": 16,
+    "vectors": 13122,
+    "invalidCasesRejected": 16,
+    "domainOnlyCases": 8,
+    "perForm": {
+      "A": {
+        "bothMastery": 81,
+        "opticsMasteryAmongFullVectors": 729,
+        "codingMasteryAmongFullVectors": 729,
+        "naiveTotalFalsePasses": 48
+      },
+      "B": {
+        "bothMastery": 81,
+        "opticsMasteryAmongFullVectors": 729,
+        "codingMasteryAmongFullVectors": 729,
+        "naiveTotalFalsePasses": 48
+      }
+    },
+    "independentQA": {
+      "status": "conditional-content-pass",
+      "checks": 19,
+      "checksPassed": 19,
+      "independentVectors": 13122,
+      "patchesApplied": [
+        "Use strikes for surface illumination",
+        "Explicitly compare reflected light from modeled smooth glass and rough paint",
+        "Accessible spoken notation, trace table and solitary domain attempts",
+        "Clarify confidence and separate first/latest"
+      ],
+      "pending": [
+        "Private site source alignment",
+        "Live browser/mobile/keyboard/screen reader/speech",
+        "Actual application storage/privacy",
+        "Psychometric reliability/form equating"
+      ]
+    },
+    "referenceScorerSource": "(form,answers,domains)=>{\n if(!Array.isArray(domains)||domains.length===0||new Set(domains).size!==domains.length||!domains.every(d=>[\"optics\",\"coding\"].includes(d))) throw Error(\"domain\");\n const selected=form.filter(i=>domains.includes(i.domain));\n if(!answers||typeof answers!==\"object\"||Array.isArray(answers)||Object.keys(answers).length!==selected.length)throw Error(\"incomplete\");\n for(const i of selected)if(!Object.hasOwn(answers,i.id)||!Number.isInteger(answers[i.id])||answers[i.id]<0||answers[i.id]>=i.choices.length)throw Error(\"invalid\");\n const scores=Object.fromEntries(domains.map(d=>[d,selected.filter(i=>i.domain===d&&answers[i.id]===i.key).length]));\n return {scores,domainPass:Object.fromEntries(domains.map(d=>[d,scores[d]>=3])),crossDomainMastery:domains.length===2?domains.every(d=>scores[d]>=3):null};\n}",
+    "reproduction": "Use the reference scorer strictly as an independent prototype, not as production code. For each form enumerate n=0 through 3^8−1; assign successive base-3 digits in item order to each stable ID; separately count correctly matched keys for items 1–4 and 5–8. Assert returned per-domain counts and both-domain mastery match ≥3 in each. Expect 6,561 vectors/form, 81 both-domain passes, 729 vectors passing each individual domain and 48 total-only ≥6/8 false passes. For each form and each single domain, check all 4 correct passes and two correct fails, crossDomainMastery=null. Reject missing, extra, noninteger, out-of-range, null, array or invalid response inputs. Independent content tests: reflection vector at normal and rotated normals, surface/normal complement, spread across local normals; trace grid positions and all candidate commands with first-fault halt and final-goal check."
+  },
+  "catalogCheckpoint": {
+    "siteLastReportedVersion": "v14 Code Cadet",
+    "siteVersionObserved": "2026-12-28; metadata only",
+    "assessmentCompletedItemDrafts": 16,
+    "newPublishedCourses": 0,
+    "newPublishedMissions": 0,
+    "newPublishedAssessments": 0,
+    "schoolBase": "194eb8022aa24a0db9316f13481be3345e9e14d1",
+    "mainObserved": "301d80310f99778351cba129055597d3e28aa1a4",
+    "scope": "A standalone reserve candidate only. No course/mission counter promoted; no live progress or attendance data.",
+    "nextOwner": "Academic QA / private Sites integration: verify mapping, application behavior and release gate"
+  }
+}
