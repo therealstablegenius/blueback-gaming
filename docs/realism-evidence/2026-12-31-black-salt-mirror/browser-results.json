@@ -1,0 +1,496 @@
+[
+  {
+    "tag": "baseline-part1-desktop",
+    "ok": true,
+    "st": {
+      "chapter": 2,
+      "cab": true,
+      "held": false,
+      "talk": false,
+      "veil": false,
+      "goal": "Listen",
+      "sound": "true",
+      "time": 2.8999999999999977
+    },
+    "frame": {
+      "mount": false,
+      "mirrorPixelDigest": "4d30e114aef1508377558e9c82e0174207cce1ef867db5c2045322a411e696ce",
+      "mirrorColors": 268,
+      "part": 1,
+      "chapter": 2,
+      "angle": 0,
+      "draws": 40,
+      "triangles": 62000,
+      "webgl2": true,
+      "contextLost": false,
+      "cam": [
+        -0.55,
+        2.02,
+        -2.3
+      ],
+      "lost": 0,
+      "cameraActive": false
+    },
+    "movement": null,
+    "errors": [],
+    "warnings": [
+      "[.WebGL-0xc3c003b6e00]GL Driver Message (OpenGL, Performance, GL_CLOSE_PATH_NV, High): GPU stall due to ReadPixels (this message will no longer repeat)"
+    ],
+    "requests": []
+  },
+  {
+    "tag": "candidate-part1-desktop",
+    "ok": true,
+    "st": {
+      "chapter": 2,
+      "cab": true,
+      "held": false,
+      "talk": false,
+      "veil": false,
+      "goal": "Listen",
+      "sound": "true",
+      "time": 2.8999999999999977
+    },
+    "frame": {
+      "mount": true,
+      "mirrorPixelDigest": "4d30e114aef1508377558e9c82e0174207cce1ef867db5c2045322a411e696ce",
+      "mirrorColors": 268,
+      "part": 1,
+      "chapter": 2,
+      "angle": 0,
+      "draws": 42,
+      "triangles": 62044,
+      "webgl2": true,
+      "contextLost": false,
+      "cam": [
+        -0.55,
+        2.02,
+        -2.3
+      ],
+      "lost": 0,
+      "cameraActive": false
+    },
+    "movement": null,
+    "errors": [],
+    "warnings": [],
+    "requests": []
+  },
+  {
+    "tag": "baseline-part1-touch",
+    "ok": true,
+    "st": {
+      "chapter": 2,
+      "cab": true,
+      "held": false,
+      "talk": false,
+      "veil": false,
+      "goal": "Listen",
+      "sound": "true",
+      "time": 2.8999999999999977
+    },
+    "frame": {
+      "mount": false,
+      "mirrorPixelDigest": "4d30e114aef1508377558e9c82e0174207cce1ef867db5c2045322a411e696ce",
+      "mirrorColors": 268,
+      "part": 1,
+      "chapter": 2,
+      "angle": 0,
+      "draws": 66,
+      "triangles": 27466,
+      "webgl2": true,
+      "contextLost": false,
+      "cam": [
+        -0.55,
+        2.02,
+        -2.3
+      ],
+      "lost": 0,
+      "cameraActive": false
+    },
+    "movement": null,
+    "errors": [],
+    "warnings": [],
+    "requests": []
+  },
+  {
+    "tag": "candidate-part1-touch",
+    "ok": true,
+    "st": {
+      "chapter": 2,
+      "cab": true,
+      "held": false,
+      "talk": false,
+      "veil": false,
+      "goal": "Listen",
+      "sound": "true",
+      "time": 2.8999999999999977
+    },
+    "frame": {
+      "mount": true,
+      "mirrorPixelDigest": "4d30e114aef1508377558e9c82e0174207cce1ef867db5c2045322a411e696ce",
+      "mirrorColors": 268,
+      "part": 1,
+      "chapter": 2,
+      "angle": 0,
+      "draws": 68,
+      "triangles": 27510,
+      "webgl2": true,
+      "contextLost": false,
+      "cam": [
+        -0.55,
+        2.02,
+        -2.3
+      ],
+      "lost": 0,
+      "cameraActive": false
+    },
+    "movement": null,
+    "errors": [],
+    "warnings": [],
+    "requests": []
+  },
+  {
+    "tag": "baseline-part2-desktop",
+    "ok": true,
+    "st": {
+      "chapter": 0,
+      "cab": true,
+      "held": true,
+      "talk": true,
+      "veil": false,
+      "goal": "The field",
+      "sound": "true",
+      "time": 0.2
+    },
+    "frame": {
+      "mount": false,
+      "mirrorPixelDigest": "e8ea94576e3b4da6cf071c8dd4820a9fe5e60d8ebbedfde9d0ce657986b7f0c0",
+      "mirrorColors": 709,
+      "part": 2,
+      "chapter": 0,
+      "angle": 0,
+      "draws": 87,
+      "triangles": 91888,
+      "webgl2": true,
+      "contextLost": false,
+      "cam": [
+        -0.55,
+        2.02,
+        -2.3
+      ],
+      "lost": 0,
+      "cameraActive": false
+    },
+    "movement": null,
+    "errors": [],
+    "warnings": [],
+    "requests": []
+  },
+  {
+    "tag": "candidate-part2-desktop",
+    "ok": true,
+    "st": {
+      "chapter": 0,
+      "cab": true,
+      "held": true,
+      "talk": true,
+      "veil": false,
+      "goal": "The field",
+      "sound": "true",
+      "time": 0.2
+    },
+    "frame": {
+      "mount": true,
+      "mirrorPixelDigest": "e8ea94576e3b4da6cf071c8dd4820a9fe5e60d8ebbedfde9d0ce657986b7f0c0",
+      "mirrorColors": 709,
+      "part": 2,
+      "chapter": 0,
+      "angle": 0,
+      "draws": 89,
+      "triangles": 91932,
+      "webgl2": true,
+      "contextLost": false,
+      "cam": [
+        -0.55,
+        2.02,
+        -2.3
+      ],
+      "lost": 0,
+      "cameraActive": false
+    },
+    "movement": null,
+    "errors": [],
+    "warnings": [],
+    "requests": []
+  },
+  {
+    "tag": "baseline-part2-touch",
+    "ok": true,
+    "st": {
+      "chapter": 0,
+      "cab": true,
+      "held": true,
+      "talk": true,
+      "veil": false,
+      "goal": "The field",
+      "sound": "true",
+      "time": 0.2
+    },
+    "frame": {
+      "mount": false,
+      "mirrorPixelDigest": "e8ea94576e3b4da6cf071c8dd4820a9fe5e60d8ebbedfde9d0ce657986b7f0c0",
+      "mirrorColors": 709,
+      "part": 2,
+      "chapter": 0,
+      "angle": 0,
+      "draws": 59,
+      "triangles": 35626,
+      "webgl2": true,
+      "contextLost": false,
+      "cam": [
+        -0.55,
+        2.02,
+        -2.3
+      ],
+      "lost": 0,
+      "cameraActive": false
+    },
+    "movement": null,
+    "errors": [],
+    "warnings": [],
+    "requests": []
+  },
+  {
+    "tag": "candidate-part2-touch",
+    "ok": true,
+    "st": {
+      "chapter": 0,
+      "cab": true,
+      "held": true,
+      "talk": true,
+      "veil": false,
+      "goal": "The field",
+      "sound": "true",
+      "time": 0.2
+    },
+    "frame": {
+      "mount": true,
+      "mirrorPixelDigest": "e8ea94576e3b4da6cf071c8dd4820a9fe5e60d8ebbedfde9d0ce657986b7f0c0",
+      "mirrorColors": 709,
+      "part": 2,
+      "chapter": 0,
+      "angle": 0,
+      "draws": 61,
+      "triangles": 35670,
+      "webgl2": true,
+      "contextLost": false,
+      "cam": [
+        -0.55,
+        2.02,
+        -2.3
+      ],
+      "lost": 0,
+      "cameraActive": false
+    },
+    "movement": null,
+    "errors": [],
+    "warnings": [],
+    "requests": []
+  },
+  {
+    "tag": "baseline-part3-desktop",
+    "ok": true,
+    "st": {
+      "chapter": 0,
+      "cab": true,
+      "held": true,
+      "talk": true,
+      "veil": false,
+      "goal": "47 mph",
+      "sound": "true",
+      "time": 0.9500000000000003
+    },
+    "frame": {
+      "mount": false,
+      "mirrorPixelDigest": "36eaa738802590f2dcef5844a6a62f5938f6b5b0e171bc40af0b89745cffd597",
+      "mirrorColors": 712,
+      "part": 3,
+      "chapter": 0,
+      "angle": 0.6778265535831451,
+      "draws": 66,
+      "triangles": 183780,
+      "webgl2": true,
+      "contextLost": false,
+      "cam": [
+        -1.1641022767081979,
+        2.02,
+        -32.08979958816686
+      ],
+      "lost": 0,
+      "cameraActive": false
+    },
+    "movement": {
+      "before": {
+        "z": -24.366982274584814,
+        "x": 1.6,
+        "angle": 0
+      },
+      "after": {
+        "z": -29.95620348735311,
+        "x": -0.14416714220583293,
+        "angle": 0.6778265535831451,
+        "key": false
+      }
+    },
+    "errors": [],
+    "warnings": [],
+    "requests": []
+  },
+  {
+    "tag": "candidate-part3-desktop",
+    "ok": true,
+    "st": {
+      "chapter": 0,
+      "cab": true,
+      "held": true,
+      "talk": true,
+      "veil": false,
+      "goal": "47 mph",
+      "sound": "true",
+      "time": 0.9500000000000003
+    },
+    "frame": {
+      "mount": true,
+      "mirrorPixelDigest": "36eaa738802590f2dcef5844a6a62f5938f6b5b0e171bc40af0b89745cffd597",
+      "mirrorColors": 712,
+      "part": 3,
+      "chapter": 0,
+      "angle": 0.6778265535831451,
+      "draws": 68,
+      "triangles": 183824,
+      "webgl2": true,
+      "contextLost": false,
+      "cam": [
+        -1.1641022767081979,
+        2.02,
+        -32.08979958816686
+      ],
+      "lost": 0,
+      "cameraActive": false
+    },
+    "movement": {
+      "before": {
+        "z": -24.366982274584814,
+        "x": 1.6,
+        "angle": 0
+      },
+      "after": {
+        "z": -29.95620348735311,
+        "x": -0.14416714220583293,
+        "angle": 0.6778265535831451,
+        "key": false
+      }
+    },
+    "errors": [],
+    "warnings": [],
+    "requests": []
+  },
+  {
+    "tag": "baseline-part3-touch",
+    "ok": true,
+    "st": {
+      "chapter": 0,
+      "cab": true,
+      "held": true,
+      "talk": true,
+      "veil": false,
+      "goal": "47 mph",
+      "sound": "true",
+      "time": 0.9500000000000003
+    },
+    "frame": {
+      "mount": false,
+      "mirrorPixelDigest": "ea77f70b64563bad548eb2b6787a553c032f3944e96710660544eb3601fce426",
+      "mirrorColors": 711,
+      "part": 3,
+      "chapter": 0,
+      "angle": 0.6778265535831451,
+      "draws": 63,
+      "triangles": 54324,
+      "webgl2": true,
+      "contextLost": false,
+      "cam": [
+        -1.1641022767081979,
+        2.02,
+        -32.08979958816686
+      ],
+      "lost": 0,
+      "cameraActive": false
+    },
+    "movement": {
+      "before": {
+        "z": -24.366982274584814,
+        "x": 1.6,
+        "angle": 0
+      },
+      "after": {
+        "z": -29.95620348735311,
+        "x": -0.14416714220583293,
+        "angle": 0.6778265535831451,
+        "key": false
+      }
+    },
+    "errors": [],
+    "warnings": [],
+    "requests": []
+  },
+  {
+    "tag": "candidate-part3-touch",
+    "ok": true,
+    "st": {
+      "chapter": 0,
+      "cab": true,
+      "held": true,
+      "talk": true,
+      "veil": false,
+      "goal": "47 mph",
+      "sound": "true",
+      "time": 0.9500000000000003
+    },
+    "frame": {
+      "mount": true,
+      "mirrorPixelDigest": "ea77f70b64563bad548eb2b6787a553c032f3944e96710660544eb3601fce426",
+      "mirrorColors": 711,
+      "part": 3,
+      "chapter": 0,
+      "angle": 0.6778265535831451,
+      "draws": 65,
+      "triangles": 54368,
+      "webgl2": true,
+      "contextLost": false,
+      "cam": [
+        -1.1641022767081979,
+        2.02,
+        -32.08979958816686
+      ],
+      "lost": 0,
+      "cameraActive": false
+    },
+    "movement": {
+      "before": {
+        "z": -24.366982274584814,
+        "x": 1.6,
+        "angle": 0
+      },
+      "after": {
+        "z": -29.95620348735311,
+        "x": -0.14416714220583293,
+        "angle": 0.6778265535831451,
+        "key": false
+      }
+    },
+    "errors": [],
+    "warnings": [],
+    "requests": []
+  }
+]

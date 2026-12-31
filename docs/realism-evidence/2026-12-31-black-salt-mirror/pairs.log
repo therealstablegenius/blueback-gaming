@@ -1,0 +1,6 @@
+PASS 1 desktop digest 4d30e114aef1508377558e9c82e0174207cce1ef867db5c2045322a411e696ce colors 268 draws 40 -> 42 triangles 62000 -> 62044
+PASS 1 touch digest 4d30e114aef1508377558e9c82e0174207cce1ef867db5c2045322a411e696ce colors 268 draws 66 -> 68 triangles 27466 -> 27510
+PASS 2 desktop digest e8ea94576e3b4da6cf071c8dd4820a9fe5e60d8ebbedfde9d0ce657986b7f0c0 colors 709 draws 87 -> 89 triangles 91888 -> 91932
+PASS 2 touch digest e8ea94576e3b4da6cf071c8dd4820a9fe5e60d8ebbedfde9d0ce657986b7f0c0 colors 709 draws 59 -> 61 triangles 35626 -> 35670
+PASS 3 desktop digest 36eaa738802590f2dcef5844a6a62f5938f6b5b0e171bc40af0b89745cffd597 colors 712 draws 66 -> 68 triangles 183780 -> 183824
+PASS 3 touch digest ea77f70b64563bad548eb2b6787a553c032f3944e96710660544eb3601fce426 colors 711 draws 63 -> 65 triangles 54324 -> 54368

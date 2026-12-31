@@ -62,6 +62,17 @@ function steerHands(u) {
     sleeve.quaternion.setFromUnitVectors(gripAxis, gripDirection);
   }
 }
+// This fictional cab's existing mirror should meet its headliner, not float in
+// the windshield. Keep the reflection camera, glass and backing untouched.
+function mountCabMirror(room) {
+  const { glass } = room.userData.mirror;
+  // The authored backing is 15 mm behind the glass; the roof underside is 2.95 m.
+  const x = glass.position.x, z = glass.position.z - 0.015;
+  const lower = glass.position.y + 0.073, upper = 2.942;
+  const stem = N.rod(room, [x, lower, z], [x, upper, z], 0.014, N.MATS.black);
+  const plate = N.put(room, N.box(0.09, 0.018, 0.075), N.MATS.black, x, 2.945, z);
+  stem.name = 'salt-mirror-stem'; plate.name = 'salt-mirror-roof-plate';
+}
 let gaze = null; const lookTo = (yaw, pitch) => { gaze = { yaw, pitch }; };
 /** Sit in it. seat: 'driver', 'passenger' or 'middle'. The mirror works, and it counts when you use it. */
 function sitIn(room, w, dt, { seat = 'driver', wide = 2.95 } = {}) {
@@ -70,7 +81,7 @@ function sitIn(room, w, dt, { seat = 'driver', wide = 2.95 } = {}) {
   const st = w.turn || 0; u.wheel.rotation.z = lerp(u.wheel.rotation.z, st * 0.7, Math.min(1, dt * 5)); steerHands(u); u.dials[0].n.rotation.z = 1.9 - w.v / 21.0 * 1.9; if (seat !== 'middle') { const inGlass = Math.abs(g.look + 0.44) < 0.24 && Math.abs(eye.pitch - 0.45) < 0.26, inSeat = g.look < -1.0 && g.look > -2.2; if (inGlass && !g.inGlass) { watch.glass(); g.sawGlass = true; } if (inSeat) g.sawSeat = true; g.inGlass = inGlass; } u.dome.intensity = (g.t % 17 < 0.5 && !STILL ? 1.5 : 2.2) - debt.baron * 0.8; u.reflect(W.renderer, scene); u.fog?.tick(dt);
   if (u.rider) { const r = u.rider.userData.rig; animateHuman(u.rider, dt, 0, debt.baron); N.poseSeat(u.rider); r.neck.rotation.y = sight.here ? -sight.x * 0.4 - 0.7 : u.rider.userData.stare ? -1.15 : 0.9; }
 }
-const cabin = (o) => { const r = N.cab(o); initSteeringGrips(r.userData); const l = new THREE.SpotLight(0xffe2b0, 260, 95, 0.56, 0.7, 1.3); l.position.set(0, 1.4, -4.4); l.target.position.set(0, -0.6, -30); r.add(l, l.target); r.userData.fog = breath(r); r.userData.lamp = l; g.fogged = null; return r; };
+const cabin = (o) => { const r = N.cab(o); initSteeringGrips(r.userData); mountCabMirror(r); const l = new THREE.SpotLight(0xffe2b0, 260, 95, 0.56, 0.7, 1.3); l.position.set(0, 1.4, -4.4); l.target.position.set(0, -0.6, -30); r.add(l, l.target); r.userData.fog = breath(r); r.userData.lamp = l; g.fogged = null; return r; };
 const SHOW = [{ label: 'Mirror', show: 'Q', key: 'KeyQ', go: () => lookTo(-0.44, 0.45) }, { label: 'The other seat', show: 'R', key: 'KeyR', go: () => lookTo(-1.55, -0.12) }, { label: 'The road', show: 'F', key: 'KeyF', go: () => lookTo(0, -0.02) }];
 const ride = (room, w, dt, { half = 5, speed = 21, pull = 0.7 } = {}) => { const d = W.held ? { steer: 0 } : drv(); w.v = lerp(w.v, W.held ? 0 : speed, Math.min(1, dt * (W.held ? 3 : 0.7))); w.turn = d.steer; w.yaw += d.steer * 0.42 * dt; w.yaw += (0 - w.yaw) * Math.min(1, dt * pull); const pz = w.z; w.x = Math.max(-half, Math.min(half, w.x - Math.sin(w.yaw) * w.v * dt * 2.4)); w.z -= Math.cos(w.yaw) * w.v * dt; snd.motor(36 + w.v * 0.9, 0.045, 0.02, 380); return pz; };
 const act = (i, sub) => { $('act').textContent = C.TITLES[PART][i]; goal(sub); }, near = (list) => { g.spots = list.map((s) => ({ ...s, act: () => { g.near = null; if (s.once !== false) g.spots = g.spots.filter((q) => q.label !== s.label); s.go(); } })); };
