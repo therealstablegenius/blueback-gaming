@@ -1,0 +1,56 @@
+name: Check offline Microsoft pilot
+on:
+  push:
+    branches: ['pilot/microsoft-*']
+    paths:
+      - 'pilots/microsoft/**'
+      - '.github/workflows/microsoft-pilot-check.yml'
+permissions:
+  contents: read
+jobs:
+  validate:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    defaults:
+      run:
+        working-directory: pilots/microsoft
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          sparse-checkout: pilots/microsoft
+          persist-credentials: false
+      - name: Run policy and cost tests with synthetic data
+        run: |
+          set -euo pipefail
+          (cd microsoft && python3 -B -m unittest -v test_preflight test_policy && python3 -B preflight.py | diff - sample-report.json)
+          (cd cost-review && python3 -B -m unittest -v test_review && python3 -B review.py --month 2026-02 synthetic-costs.csv --budget budget.json | diff - synthetic-review.json)
+      - name: Compile the two Bicep templates without Azure sign-in
+        env:
+          AZURE_CORE_COLLECT_TELEMETRY: '0'
+        run: |
+          set -euo pipefail
+          for template in storage blueprint; do
+            az bicep build --file "microsoft/$template.bicep" --stdout > "$RUNNER_TEMP/$template.json"
+          done
+      - name: Verify the compiled resource conditions and disabled switches
+        run: |
+          python3 - <<'PY'
+          import json, os
+          from pathlib import Path
+          for name in ('storage', 'blueprint'):
+              template = json.loads((Path(os.environ['RUNNER_TEMP']) / (name + '.json')).read_text())
+              params = template['parameters']
+              switches = {'enablePilot'} if name == 'storage' else {'enablePilot', 'enableReviewedStorage'}
+              assert set(params) == switches, (name, params)
+              assert all(v['type'] == 'bool' and v['defaultValue'] is False for v in params.values())
+              resources = template['resources']
+              if isinstance(resources, dict):
+                  resources = list(resources.values())
+              assert len(resources) == (4 if name == 'storage' else 2)
+              for resource in resources:
+                  condition = resource.get('condition', '')
+                  assert "parameters('enablePilot')" in condition, resource['type']
+                  if resource['type'].lower() == 'microsoft.resources/deployments':
+                      assert "parameters('enableReviewedStorage')" in condition
+              print(name, 'compiled and checked with all activation switches off')
+          PY
