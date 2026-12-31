@@ -56,12 +56,13 @@ function film() {
   clip = document.createElement('video'); clip.muted = true; clip.playsInline = true; clip.setAttribute('playsinline', ''); clip.preload = 'auto'; clip.src = mediaUrl(list[at]);
   // The board never goes black: the picture stays until a frame of film is really there, and a frame that was waiting to be
   // copied is dropped before the clip moves on, which leaves the last good one up. A clip's opening frame is skipped (one of ours is black).
-  const tex = clip.tex = new THREE.VideoTexture(clip), byFrame = 'requestVideoFrameCallback' in clip, OPENING = 0.02; let copied = 0; tex.colorSpace = THREE.SRGBColorSpace; tex.onUpdate = () => { copied = tex.version; };
+  const tex = clip.tex = new THREE.VideoTexture(clip), byFrame = 'requestVideoFrameCallback' in clip, OPENING = byFrame ? 0.02 : 0.25; let copied = 0; tex.colorSpace = THREE.SRGBColorSpace; tex.onUpdate = () => { copied = tex.version; };
   const wear = (map) => { if (screenMat.map !== map) { screenMat.map = map; screenMat.needsUpdate = true; } };
   const hold = () => { tex.version = copied; if (!copied) wear(still); };
   const frame = (t) => { if (t < OPENING) hold(); else wear(tex); };
   if (byFrame) { const each = (_, info) => { frame(info.mediaTime); clip.requestVideoFrameCallback(each); }; clip.requestVideoFrameCallback(each); } // asked after the texture's own callback, so it runs after it
-  else { tex.update = () => { if (clip.readyState >= 2 && clip.currentTime >= OPENING) tex.needsUpdate = true; }; clip.addEventListener('timeupdate', () => { if (clip.readyState >= 2) frame(clip.currentTime); }); }
+  else { // the clip's clock can run ahead of its picture here, hence the longer wait
+    tex.update = () => { if (clip.readyState >= 2 && clip.currentTime >= OPENING) tex.needsUpdate = true; }; clip.addEventListener('timeupdate', () => { if (clip.readyState >= 2) frame(clip.currentTime); }); }
   const next = () => { hold(); at = (at + 1) % list.length; clip.src = mediaUrl(list[at]); clip.play().catch(() => {}); }; clip.addEventListener('ended', next); let bad = 0; clip.addEventListener('error', () => { if (++bad < list.length) next(); else { hold(); wear(still); } });
 }
 function screenSkin() { if (!screenMat) { screenMat = new THREE.MeshBasicMaterial({ color: 0xd4d4d4, visible: false }); start(); loadPack().then(async (p) => { const t = p.on && p.signs.length && await picture(p.signs[0]); if (t) { still = t; if (!screenMat.map) screenMat.map = t; } screenMat.visible = p.on; screenMat.needsUpdate = true; }); } return screenMat; }

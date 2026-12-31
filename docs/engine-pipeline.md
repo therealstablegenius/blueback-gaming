@@ -1,8 +1,8 @@
 # AXIOM graphics pipeline status
 
 Shared foundation for [graphics-north-star.md](graphics-north-star.md) section 4. The package and its API
-are described in [engine/axiom/README.md](../engine/axiom/README.md). Everything is opt-in: no existing
-game imports it yet, so game visuals and behaviour are unchanged.
+are described in [engine/axiom/README.md](../engine/axiom/README.md). Everything is opt-in. She Devil
+uses the frame-time governor (`axiom-quality.js`, through `bb-pace.js`); no game on main uses the other modules.
 
 ## Milestones
 
@@ -25,6 +25,8 @@ no `engine/axiom/node_modules`.
 
 - `axiom.webgl.js`: the package API, sharing the games' `./three.module.js` (three pinned at 0.170.0).
 - `axiom.webgpu.js` + `three.webgpu.js`: the same API on three's WebGPU build.
+- `axiom-quality.js`: a plain copy of `src/quality.js`, 6 KB with no three import, for pages that need only the
+  governor. The full `axiom.webgl.js` is about 150 KB.
 - `axiom-ktx2-worker.js`, `basis_transcoder.js`, `basis_transcoder.wasm`, `BASIS-LICENSE.txt`.
 
 It does **not** ship compressed assets. `npm run build:assets` writes them to `engine/axiom/dist/assets`;
@@ -44,6 +46,12 @@ const library = await new AssetLibrary({ renderer, base: './assets/', tier: asse
 several times larger than the WebP sources (sizes are in the package README). `createAssetLoader` loads a
 single GLB without a manifest. Keep the game's current look as the low-tier fallback and add its page to
 the live gate first.
+
+Resolution only: `bb-pace.js` (in `axiom0-casino/floor/`) wraps the governor for a game that sets its own pixel ratio.
+See the top of `she-devil.js`: make it with `createPace({ QualityGovernor, full, apply })`, call `frame(ms, playing)`
+just before the draw, and skip it when `requestedTier()` is high or ultra. It acts below about 28 frames a second, never
+goes under 75% of the page's resolution, waits out menus and loading, and gives up if fewer pixels do not help. Check a
+new page with `deploy/test-she-devil-pace-visual.mjs` as the pattern.
 
 WebGPU: `if (webgpuRequested()) { const api = await import('./axiom.webgpu.js'); ... }`, then create every
 object from `api.THREE` and pass `onLost` to `api.createRenderer`. `ShaderMaterial`, `onBeforeCompile` and
@@ -79,7 +87,7 @@ The lab gate is described in the package README. Neither blocks
 
 ## Not done
 
-- No game uses the modules yet.
+- Only She Devil uses a module on main, and only the governor. Its limits have not been tuned on real devices.
 - WebGPU on real hardware; frame-time and memory measurements on real devices.
 - KTX2 under the WebGPU renderer.
 - Baked lighting, SSGI/SSR and other effects.

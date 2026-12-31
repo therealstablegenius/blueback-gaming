@@ -1,0 +1,604 @@
+[
+ {
+  "case": "desktop-slow-day",
+  "frames": 429,
+  "states": 86,
+  "hudBoxes": 14,
+  "changes": [
+   [
+    41,
+    0.88
+   ],
+   [
+    64,
+    0.7744
+   ],
+   [
+    93,
+    0.75
+   ]
+  ],
+  "full": 1,
+  "ratio": 0.75,
+  "stopped": null,
+  "paced": true,
+  "canvas": [
+   960,
+   540
+  ],
+  "shown": [
+   0,
+   0,
+   1280,
+   720
+  ],
+  "cost": {
+   "full": 872,
+   "low": 531.5
+  },
+  "card": true,
+  "errors": [],
+  "canvasBefore": [
+   1280,
+   720
+  ],
+  "bad": []
+ },
+ {
+  "case": "desktop-slow-night-rain",
+  "frames": 429,
+  "states": 86,
+  "hudBoxes": 14,
+  "changes": [
+   [
+    41,
+    0.88
+   ],
+   [
+    64,
+    0.7744
+   ],
+   [
+    93,
+    0.75
+   ]
+  ],
+  "full": 1,
+  "ratio": 0.75,
+  "stopped": null,
+  "paced": true,
+  "canvas": [
+   960,
+   540
+  ],
+  "shown": [
+   0,
+   0,
+   1280,
+   720
+  ],
+  "cost": {
+   "full": 529.5,
+   "low": 358
+  },
+  "card": true,
+  "errors": [],
+  "canvasBefore": [
+   1280,
+   720
+  ],
+  "bad": []
+ },
+ {
+  "case": "desktop-slow-night-snow",
+  "frames": 429,
+  "states": 86,
+  "hudBoxes": 14,
+  "changes": [
+   [
+    41,
+    0.88
+   ],
+   [
+    64,
+    0.7744
+   ],
+   [
+    93,
+    0.75
+   ]
+  ],
+  "full": 1,
+  "ratio": 0.75,
+  "stopped": null,
+  "paced": true,
+  "canvas": [
+   960,
+   540
+  ],
+  "shown": [
+   0,
+   0,
+   1280,
+   720
+  ],
+  "card": true,
+  "errors": [],
+  "canvasBefore": [
+   1280,
+   720
+  ],
+  "bad": []
+ },
+ {
+  "case": "desktop-slow-fight",
+  "frames": 396,
+  "states": 80,
+  "hudBoxes": 16,
+  "changes": [
+   [
+    41,
+    0.88
+   ],
+   [
+    64,
+    0.7744
+   ],
+   [
+    93,
+    0.75
+   ]
+  ],
+  "full": 1,
+  "ratio": 0.75,
+  "stopped": null,
+  "paced": true,
+  "canvas": [
+   960,
+   540
+  ],
+  "shown": [
+   0,
+   0,
+   1280,
+   720
+  ],
+  "card": true,
+  "errors": [],
+  "canvasBefore": [
+   1280,
+   720
+  ],
+  "bad": []
+ },
+ {
+  "case": "desktop-fast-day",
+  "frames": 429,
+  "states": 86,
+  "hudBoxes": 14,
+  "changes": [],
+  "full": 1,
+  "ratio": 1,
+  "stopped": null,
+  "paced": true,
+  "canvas": [
+   1280,
+   720
+  ],
+  "shown": [
+   0,
+   0,
+   1280,
+   720
+  ],
+  "card": true,
+  "errors": [],
+  "canvasBefore": [
+   1280,
+   720
+  ],
+  "bad": []
+ },
+ {
+  "case": "desktop-stuck-day",
+  "frames": 429,
+  "states": 86,
+  "hudBoxes": 14,
+  "changes": [
+   [
+    51,
+    0.88
+   ],
+   [
+    74,
+    0.7744
+   ],
+   [
+    97,
+    0.75
+   ],
+   [
+    178,
+    1
+   ]
+  ],
+  "full": 1,
+  "ratio": 1,
+  "stopped": "no gain",
+  "paced": true,
+  "canvas": [
+   1280,
+   720
+  ],
+  "shown": [
+   0,
+   0,
+   1280,
+   720
+  ],
+  "card": true,
+  "errors": [],
+  "canvasBefore": [
+   1280,
+   720
+  ],
+  "bad": []
+ },
+ {
+  "case": "desktop-slow-quality-high",
+  "frames": 209,
+  "states": 42,
+  "hudBoxes": 14,
+  "changes": [],
+  "full": 1,
+  "ratio": 1,
+  "stopped": null,
+  "paced": false,
+  "canvas": [
+   1280,
+   720
+  ],
+  "shown": [
+   0,
+   0,
+   1280,
+   720
+  ],
+  "card": true,
+  "errors": [],
+  "canvasBefore": [
+   1280,
+   720
+  ],
+  "bad": []
+ },
+ {
+  "case": "desktop-slow-stored-high",
+  "frames": 209,
+  "states": 42,
+  "hudBoxes": 14,
+  "changes": [],
+  "full": 1,
+  "ratio": 1,
+  "stopped": null,
+  "paced": false,
+  "canvas": [
+   1280,
+   720
+  ],
+  "shown": [
+   0,
+   0,
+   1280,
+   720
+  ],
+  "card": true,
+  "errors": [],
+  "canvasBefore": [
+   1280,
+   720
+  ],
+  "bad": []
+ },
+ {
+  "case": "phone-slow-day",
+  "frames": 429,
+  "states": 86,
+  "hudBoxes": 7,
+  "changes": [
+   [
+    41,
+    0.88
+   ],
+   [
+    64,
+    0.7744
+   ],
+   [
+    93,
+    0.75
+   ]
+  ],
+  "full": 1.5,
+  "ratio": 1.125,
+  "stopped": null,
+  "paced": true,
+  "canvas": [
+   438,
+   949
+  ],
+  "shown": [
+   0,
+   0,
+   390,
+   844
+  ],
+  "cost": {
+   "full": 305.5,
+   "low": 197.5
+  },
+  "card": true,
+  "errors": [],
+  "canvasBefore": [
+   585,
+   1266
+  ],
+  "bad": []
+ },
+ {
+  "case": "phone-slow-night-rain",
+  "frames": 429,
+  "states": 86,
+  "hudBoxes": 7,
+  "changes": [
+   [
+    41,
+    0.88
+   ],
+   [
+    64,
+    0.7744
+   ],
+   [
+    93,
+    0.75
+   ]
+  ],
+  "full": 1.5,
+  "ratio": 1.125,
+  "stopped": null,
+  "paced": true,
+  "canvas": [
+   438,
+   949
+  ],
+  "shown": [
+   0,
+   0,
+   390,
+   844
+  ],
+  "cost": {
+   "full": 302.5,
+   "low": 192
+  },
+  "card": true,
+  "errors": [],
+  "canvasBefore": [
+   585,
+   1266
+  ],
+  "bad": []
+ },
+ {
+  "case": "phone-slow-night-snow",
+  "frames": 429,
+  "states": 86,
+  "hudBoxes": 7,
+  "changes": [
+   [
+    41,
+    0.88
+   ],
+   [
+    64,
+    0.7744
+   ],
+   [
+    93,
+    0.75
+   ]
+  ],
+  "full": 1.5,
+  "ratio": 1.125,
+  "stopped": null,
+  "paced": true,
+  "canvas": [
+   438,
+   949
+  ],
+  "shown": [
+   0,
+   0,
+   390,
+   844
+  ],
+  "card": true,
+  "errors": [],
+  "canvasBefore": [
+   585,
+   1266
+  ],
+  "bad": []
+ },
+ {
+  "case": "phone-slow-fight",
+  "frames": 396,
+  "states": 80,
+  "hudBoxes": 11,
+  "changes": [
+   [
+    41,
+    0.88
+   ],
+   [
+    64,
+    0.7744
+   ],
+   [
+    93,
+    0.75
+   ]
+  ],
+  "full": 1.5,
+  "ratio": 1.125,
+  "stopped": null,
+  "paced": true,
+  "canvas": [
+   438,
+   949
+  ],
+  "shown": [
+   0,
+   0,
+   390,
+   844
+  ],
+  "card": true,
+  "errors": [],
+  "canvasBefore": [
+   585,
+   1266
+  ],
+  "bad": []
+ },
+ {
+  "case": "phone-fast-day",
+  "frames": 429,
+  "states": 86,
+  "hudBoxes": 7,
+  "changes": [],
+  "full": 1.5,
+  "ratio": 1.5,
+  "stopped": null,
+  "paced": true,
+  "canvas": [
+   585,
+   1266
+  ],
+  "shown": [
+   0,
+   0,
+   390,
+   844
+  ],
+  "card": true,
+  "errors": [],
+  "canvasBefore": [
+   585,
+   1266
+  ],
+  "bad": []
+ },
+ {
+  "case": "phone-stuck-day",
+  "frames": 429,
+  "states": 86,
+  "hudBoxes": 6,
+  "changes": [
+   [
+    51,
+    0.88
+   ],
+   [
+    74,
+    0.7744
+   ],
+   [
+    97,
+    0.75
+   ],
+   [
+    178,
+    1
+   ]
+  ],
+  "full": 1.5,
+  "ratio": 1.5,
+  "stopped": "no gain",
+  "paced": true,
+  "canvas": [
+   585,
+   1266
+  ],
+  "shown": [
+   0,
+   0,
+   390,
+   844
+  ],
+  "card": true,
+  "errors": [],
+  "canvasBefore": [
+   585,
+   1266
+  ],
+  "bad": []
+ },
+ {
+  "case": "phone-slow-quality-high",
+  "frames": 209,
+  "states": 42,
+  "hudBoxes": 7,
+  "changes": [],
+  "full": 1.5,
+  "ratio": 1.5,
+  "stopped": null,
+  "paced": false,
+  "canvas": [
+   585,
+   1266
+  ],
+  "shown": [
+   0,
+   0,
+   390,
+   844
+  ],
+  "card": true,
+  "errors": [],
+  "canvasBefore": [
+   585,
+   1266
+  ],
+  "bad": []
+ },
+ {
+  "case": "phone-slow-stored-high",
+  "frames": 209,
+  "states": 42,
+  "hudBoxes": 7,
+  "changes": [],
+  "full": 1.5,
+  "ratio": 1.5,
+  "stopped": null,
+  "paced": false,
+  "canvas": [
+   585,
+   1266
+  ],
+  "shown": [
+   0,
+   0,
+   390,
+   844
+  ],
+  "card": true,
+  "errors": [],
+  "canvasBefore": [
+   585,
+   1266
+  ],
+  "bad": []
+ }
+]

@@ -103,12 +103,12 @@ async function screen({ byFrame = true, posters = true } = {}) {
   return { v: clips[0], draw, tick: G.tick, camera, done: () => { for (const k in keep) if (keep[k]) Object.defineProperty(globalThis, k, keep[k]); else delete globalThis[k]; } };
 }
 for (const byFrame of [true, false]) test(`a video board keeps its picture until a real frame is there, and never goes black${byFrame ? '' : ' (browsers without frame callbacks)'}`, async () => {
-  const s = await screen({ byFrame }), first = pack.signs[0]; try {
+  const early = byFrame ? 0.033 : 0.3, s = await screen({ byFrame }), first = pack.signs[0]; try {
     assert.equal(s.draw(), first); s.v.fire('playing'); assert.equal(s.draw(), first, 'playing, but no frame yet'); s.v.fire('waiting'); s.v.fire('stalled'); assert.equal(s.draw(), first, 'stalled before it began');
-    s.v.show(0); assert.equal(s.draw(), first, 'the opening frame is skipped'); s.v.show(0.033); const a = s.v.file; assert.equal(s.draw(), a + '@0.033', 'then the film'); s.v.show(5); assert.equal(s.draw(), a + '@5');
+    s.v.show(0); assert.equal(s.draw(), first, 'the opening frame is skipped'); s.v.show(early); const a = s.v.file; assert.equal(s.draw(), a + '@' + early, 'then the film'); s.v.show(5); assert.equal(s.draw(), a + '@5');
     if (byFrame) s.v.show(5.03); // a frame arrives, the board is out of sight so it is never copied, and the clip ends
     s.v.fire('ended'); assert.notEqual(s.v.file, a); assert.equal(s.draw(), a + '@5', 'the last frame stays while the next clip loads'); s.v.fire('playing'); assert.equal(s.draw(), a + '@5');
-    if (byFrame) { s.v.show(0); assert.equal(s.draw(), a + '@5', 'the next clip opens on a black frame'); } s.v.show(0.04); assert.equal(s.draw(), s.v.file + '@0.04');
+    s.v.show(byFrame ? 0 : 0.1); assert.equal(s.draw(), a + '@5', 'the next clip opens on a black frame'); s.v.show(early); assert.equal(s.draw(), s.v.file + '@' + early);
     for (let i = 0; i < pack.videos.length; i++) { s.v.readyState = 0; s.v.fire('error'); assert.notEqual(s.draw(), 'BLACK', 'error ' + i); } assert.equal(s.draw(), first, 'nothing will play: the picture comes back');
   } finally { s.done(); }
 });

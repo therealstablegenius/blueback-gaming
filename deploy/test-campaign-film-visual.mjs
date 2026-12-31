@@ -24,7 +24,7 @@ const CASES = {
   normal: {}, slow: {delay: 2500}, 'opens-black': {only: 'howard-final-cut-01.mp4'}, 'all-fail': {fail: () => true}, 'some-fail': {fail: (n) => n % 2 === 0}, 'never-answers': {hang: true}, 'half-a-file': {cut: true}, 'looks-away': {away: true}, 'no-frame-callbacks': {plain: true},
 };
 const results = []; let failed = 0;
-for (const [name, c] of Object.entries(CASES)) for (const version of ['before', 'after']) {
+for (const [name, c] of Object.entries(CASES).filter(([k]) => !process.env.ONLY || process.env.ONLY.split(',').includes(k))) for (const version of ['before', 'after']) {
   const ctx = await browser.newContext({viewport: {width: 480, height: 360}, serviceWorkers: 'block'}), p = await ctx.newPage(), errors = []; p.on('pageerror', (e) => errors.push(e.message)); let n = 0;
   if (c.plain) await p.addInitScript(() => { delete HTMLVideoElement.prototype.requestVideoFrameCallback; });
   await p.route('**/*', async (r) => { const u = new URL(r.request().url()), f = u.pathname.split('/').pop(); if (u.origin !== origin && /^http/.test(u.protocol)) return r.abort();
