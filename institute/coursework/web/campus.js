@@ -216,9 +216,9 @@ function records(){
     '<h2>Accepted work</h2>'+me.projectsSubmitted.map(p=>'<details><summary>'+esc(p.course)+' · Step '+p.week+' · '+p.score+'%</summary><pre>'+esc(p.body)+'</pre></details>').join(''));
 }
 const labs=[
-  ['3D anatomy','/anatomy','MED-110','Rotate a model. Mark left and right before and after the camera moves, then explain which labels stayed fixed.'],
-  ['EKG & heart rhythms','/ekg','MED-140','Measure three simulated intervals. Report the mean, range and one source of error.'],
-  ['Operating Room','/operating-room','MED-220','Compare two virtual runs by path length and errors. Explain why the fastest run may rank second.'],
+  ['3D anatomy','/blueback-university/anatomy.html','MED-110','Rotate a model. Mark left and right before and after the camera moves, then explain which labels stayed fixed.'],
+  ['EKG & heart rhythms','/blueback-university/ekg.html#monitor','MED-140','Measure three simulated intervals. Report the mean, range and one source of error.'],
+  ['Operating Room','/blueback-university/operating-room.html','MED-220','Compare two virtual runs by path length and errors. Explain why the fastest run may rank second.'],
   ['Surgical skills lab','/osats','MED-220','Score a fictional session twice with the same rubric. Explain any disagreement.'],
   ['Kansas City in 3D','/kc-3d','BRK-410','Trace a trip to a learning site in the Third District. Compare two routes and identify one obstacle.'],
   ['Truck simulation','/diesel','CDL-310','Sketch two virtual trips. Compare distance, stops and the assumptions behind a route score.'],
@@ -670,7 +670,12 @@ const simulationRooms=[
 const roomLink=(r)=>'#labs/'+r.id;
 const restrictedSimKit=new Set(['bodywork','consent','range','vault']);
 const canLaunchSpecialist=x=>Boolean(x[3])&&!restrictedSimKit.has(x[4]);
-const roomTotals=(r)=>({live:r.open.length+(r.reserve||[]).filter(canLaunchSpecialist).length,planned:r.planned?.length||0,reserve:(r.reserve||[]).filter(x=>!canLaunchSpecialist(x)).length,newLabs:(r.reserve||[]).filter(canLaunchSpecialist).length});
+const medicalRooms={
+  anatomy:[['Cardiac monitor','ekg.html#monitor'],['Troponin cases','ekg.html#troponin'],['Heart electricity','ekg.html#electricity'],['12-lead placement','ekg.html#leads'],['Blood Tests','health.html#blood']],
+  surgery:[['Surgical Simulator','surgery.html'],['3D operating theatre','surgery-3d.html?procedure=cabg'],['Guided craniotomy','surgery-focus.html'],['Cranial simulator','cranial.html']],
+  emergency:[['EMT and Paramedic','health.html#ems'],['EKG monitor','ekg.html#monitor'],['Blood Tests','health.html#blood']]
+};
+const roomTotals=(r)=>({live:r.open.length+(medicalRooms[r.id]?.length||0)+(r.reserve||[]).filter(canLaunchSpecialist).length,planned:r.planned?.length||0,reserve:(r.reserve||[]).filter(x=>!canLaunchSpecialist(x)).length,newLabs:(r.reserve||[]).filter(canLaunchSpecialist).length});
 function simulationCard([name,path,id,challenge]){
   return '<article class="lab-station"><div class="lab-meta"><span class="lab-status live">Available</span><span class="eyebrow">'+esc(id)+' · '+esc(trackName(course(id)?.track))+'</span></div><h3>'+esc(name)+'</h3><p>'+esc(challenge)+'</p><div class="row"><a class="btn" href="'+esc(path)+'" target="_blank" rel="noopener">Launch simulator ↗</a><a href="#course/'+esc(id)+'">Assignment</a></div></article>';
 }
@@ -683,11 +688,13 @@ function pendingStation(entry,stage){
 function simulations(roomId){
   const room=simulationRooms.find(r=>r.id===roomId);
   const total=simulationRooms.reduce((a,r)=>{const v=roomTotals(r);return {live:a.live+v.live,planned:a.planned+v.planned,reserve:a.reserve+v.reserve}},{live:0,planned:0,reserve:0});
-  const intro='<section class="lab-hero"><div><p class="eyebrow">Blueback University · Virtual campus</p><h1>Blueback Simulation Laboratory</h1><p>One laboratory. Multiple training rooms. Learn by doing with virtual environments, guided exercises, and evidence-based coursework.</p><p><a class="btn" href="/simulation-lab/">Open hands-on simulator gallery</a> <a class="btn alt" href="/simulation-lab/doctor-academy.html">Doctor Academy · 50 missions</a></p></div><div class="lab-counts" aria-label="Laboratory inventory"><div><strong>'+total.live+'</strong><span>Available entrances</span></div><div><strong>'+simulationRooms.length+'</strong><span>Training rooms</span></div><div><strong>'+total.planned+'</strong><span>Planned modules</span></div><div><strong>27</strong><span>SimKit specialist tracks</span></div></div></section>';
+  const intro='<section class="lab-hero"><div><p class="eyebrow">Blueback University · Virtual campus</p><h1>Blueback Simulation Laboratory</h1><p>One laboratory. Multiple training rooms. Learn by doing with virtual environments, guided exercises, and evidence-based coursework.</p><p><a class="btn" href="/simulation-lab/">Open hands-on simulator gallery</a> <a class="btn" href="/blueback-university/">Medical Labs</a> <a class="btn alt" href="/simulation-lab/doctor-academy.html">Doctor Academy · 50 missions</a></p></div><div class="lab-counts" aria-label="Laboratory inventory"><div><strong>'+total.live+'</strong><span>Available entrances</span></div><div><strong>'+simulationRooms.length+'</strong><span>Training rooms</span></div><div><strong>'+total.planned+'</strong><span>Planned modules</span></div><div><strong>27</strong><span>SimKit specialist tracks</span></div></div></section>';
   if(room){
+    const medical=medicalRooms[room.id];
+    const suite=medical?'<section class="lab-note"><h2><a href="/blueback-university/">Medical Labs</a></h2><div class="row">'+medical.map(([title,path])=>'<a class="btn" href="/blueback-university/'+path+'">'+title+'</a>').join('')+'</div></section>':'';
     const counts=roomTotals(room);
     view('<div class="lab-shell"><a class="lab-back" href="#labs">← All training rooms</a><section class="lab-room-head tone-'+esc(room.tone)+'"><p class="eyebrow">Blueback Simulation Laboratory</p><h1>'+esc(room.name)+'</h1><p>'+esc(room.description)+'</p><div class="lab-pills"><span>'+counts.live+' available</span><span>'+counts.planned+' planned</span>'+(counts.reserve?'<span>'+counts.reserve+' restricted / pending</span>':'')+'</div></section>'+
-      (room.open.length?'<h2 class="lab-heading">Available simulators</h2><div class="lab-stations">'+room.open.map(i=>simulationCard(labs[i])).join('')+'</div>':'')+
+      suite+(room.open.length?'<h2 class="lab-heading">Available simulators</h2><div class="lab-stations">'+room.open.map(i=>simulationCard(labs[i])).join('')+'</div>':'')+
       (counts.newLabs?'<h2 class="lab-heading">Specialist practice labs</h2><div class="lab-stations">'+room.reserve.filter(canLaunchSpecialist).map(x=>pendingStation(x,'reserve')).join('')+'</div>':'')+
       (counts.reserve?'<h2 class="lab-heading">Restricted or awaiting integration</h2><div class="lab-stations">'+room.reserve.filter(x=>!canLaunchSpecialist(x)).map(x=>pendingStation(x,'reserve')).join('')+'</div>':'')+
       (counts.planned?'<h2 class="lab-heading">In development</h2><div class="lab-stations">'+room.planned.map(x=>pendingStation(x,'planned')).join('')+'</div>':'')+
