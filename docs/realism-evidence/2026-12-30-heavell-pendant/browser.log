@@ -1,0 +1,6 @@
+base desktop gap 0.36500000268220845 triangles 20 moved 0.5467611399209709 calls 35
+base touch gap 0.36500000268220845 triangles 20 moved 1.1189819744724716 calls 28
+candidate desktop gap 3.352753630281313e-10 triangles 800 moved 1.0786983279393723 calls 40
+candidate touch gap 3.352753630281313e-10 triangles 384 moved 0.8836222247837084 calls 33
+Chromium 158.0.8127.0
+PASS: all four actual local title cases; contact, input, story/light invariants and renderer checks.

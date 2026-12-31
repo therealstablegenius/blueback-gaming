@@ -1,0 +1,858 @@
+[
+  {
+    "variant": "base",
+    "device": "desktop",
+    "geometry": {
+      "boxes": {
+        "shade": {
+          "min": [
+            -0.2800000011920929,
+            2.380000002682209,
+            -0.8800000011920929
+          ],
+          "max": [
+            0.2800000011920929,
+            2.619999997317791,
+            -0.3199999988079071
+          ],
+          "triangles": 20,
+          "roughness": 0.7,
+          "metalness": 0,
+          "emissiveIntensity": 0.6
+        }
+      },
+      "ceilingY": 2.9849999999999994,
+      "ceilingGap": 0.36500000268220845,
+      "contacts": null,
+      "triangleCount": 20,
+      "meshCount": 1,
+      "light": {
+        "position": [
+          0,
+          2.35,
+          -0.6
+        ],
+        "color": 16761994,
+        "distance": 9,
+        "decay": 1.6
+      },
+      "low": false,
+      "three": "170",
+      "webgl2": true,
+      "stage": "home",
+      "story": {
+        "chapter": 1,
+        "goal": "Open the box",
+        "ledger": {
+          "lines": [],
+          "wish": null,
+          "edge": false
+        },
+        "solids": [
+          {
+            "x0": -4.5,
+            "x1": 4.5,
+            "y0": -1,
+            "y1": 0,
+            "z0": -4,
+            "z1": 4,
+            "look": "floor",
+            "sink": 0,
+            "was": 0
+          },
+          {
+            "x0": -5,
+            "x1": 5,
+            "y0": 0,
+            "y1": 3,
+            "z0": -4.800000000000001,
+            "z1": -4,
+            "look": "deco",
+            "slick": true,
+            "sink": 0,
+            "was": 0
+          },
+          {
+            "x0": -5,
+            "x1": 5,
+            "y0": 0,
+            "y1": 3,
+            "z0": 4,
+            "z1": 4.800000000000001,
+            "look": "deco",
+            "slick": true,
+            "sink": 0,
+            "was": 0
+          },
+          {
+            "x0": -5.300000000000001,
+            "x1": -4.5,
+            "y0": 0,
+            "y1": 3,
+            "z0": -4.8,
+            "z1": 4.8,
+            "look": "deco",
+            "slick": true,
+            "sink": 0,
+            "was": 0
+          },
+          {
+            "x0": 4.5,
+            "x1": 5.300000000000001,
+            "y0": 0,
+            "y1": 3,
+            "z0": -4.8,
+            "z1": 4.8,
+            "look": "deco",
+            "slick": true,
+            "sink": 0,
+            "was": 0
+          },
+          {
+            "x0": -5.3,
+            "x1": 5.3,
+            "y0": 3,
+            "y1": 3.3,
+            "z0": -4.8,
+            "z1": 4.8,
+            "look": "deco",
+            "slick": true,
+            "sink": 0,
+            "was": 0
+          },
+          {
+            "x0": -1,
+            "x1": 1,
+            "y0": 0,
+            "y1": 0.8,
+            "z0": -1.15,
+            "z1": -0.04999999999999993,
+            "look": "table",
+            "slick": true,
+            "sink": 0,
+            "was": 0
+          },
+          {
+            "x0": -4.45,
+            "x1": -3.3499999999999996,
+            "y0": 0,
+            "y1": 0.75,
+            "z0": 0.30000000000000004,
+            "z1": 2.9000000000000004,
+            "look": "bar",
+            "slick": true,
+            "sink": 0,
+            "was": 0
+          }
+        ]
+      }
+    },
+    "movementMetres": 0.5467611399209709,
+    "releaseSettled": true,
+    "pauseResume": true,
+    "detail": {
+      "camera": [
+        1.4,
+        1.94,
+        1.45
+      ],
+      "target": [
+        0,
+        2.66,
+        -0.6
+      ],
+      "calls": 35,
+      "triangles": 4316,
+      "shadow": true
+    },
+    "pageErrors": [],
+    "failedRequests": [],
+    "blockedRequests": [],
+    "warnings": []
+  },
+  {
+    "variant": "base",
+    "device": "touch",
+    "geometry": {
+      "boxes": {
+        "shade": {
+          "min": [
+            -0.2800000011920929,
+            2.380000002682209,
+            -0.8800000011920929
+          ],
+          "max": [
+            0.2800000011920929,
+            2.619999997317791,
+            -0.3199999988079071
+          ],
+          "triangles": 20,
+          "roughness": 0.7,
+          "metalness": 0,
+          "emissiveIntensity": 0.6
+        }
+      },
+      "ceilingY": 2.9849999999999994,
+      "ceilingGap": 0.36500000268220845,
+      "contacts": null,
+      "triangleCount": 20,
+      "meshCount": 1,
+      "light": {
+        "position": [
+          0,
+          2.35,
+          -0.6
+        ],
+        "color": 16761994,
+        "distance": 9,
+        "decay": 1.6
+      },
+      "low": true,
+      "three": "170",
+      "webgl2": true,
+      "stage": "home",
+      "story": {
+        "chapter": 1,
+        "goal": "Open the box",
+        "ledger": {
+          "lines": [],
+          "wish": null,
+          "edge": false
+        },
+        "solids": [
+          {
+            "x0": -4.5,
+            "x1": 4.5,
+            "y0": -1,
+            "y1": 0,
+            "z0": -4,
+            "z1": 4,
+            "look": "floor",
+            "sink": 0,
+            "was": 0
+          },
+          {
+            "x0": -5,
+            "x1": 5,
+            "y0": 0,
+            "y1": 3,
+            "z0": -4.800000000000001,
+            "z1": -4,
+            "look": "deco",
+            "slick": true,
+            "sink": 0,
+            "was": 0
+          },
+          {
+            "x0": -5,
+            "x1": 5,
+            "y0": 0,
+            "y1": 3,
+            "z0": 4,
+            "z1": 4.800000000000001,
+            "look": "deco",
+            "slick": true,
+            "sink": 0,
+            "was": 0
+          },
+          {
+            "x0": -5.300000000000001,
+            "x1": -4.5,
+            "y0": 0,
+            "y1": 3,
+            "z0": -4.8,
+            "z1": 4.8,
+            "look": "deco",
+            "slick": true,
+            "sink": 0,
+            "was": 0
+          },
+          {
+            "x0": 4.5,
+            "x1": 5.300000000000001,
+            "y0": 0,
+            "y1": 3,
+            "z0": -4.8,
+            "z1": 4.8,
+            "look": "deco",
+            "slick": true,
+            "sink": 0,
+            "was": 0
+          },
+          {
+            "x0": -5.3,
+            "x1": 5.3,
+            "y0": 3,
+            "y1": 3.3,
+            "z0": -4.8,
+            "z1": 4.8,
+            "look": "deco",
+            "slick": true,
+            "sink": 0,
+            "was": 0
+          },
+          {
+            "x0": -1,
+            "x1": 1,
+            "y0": 0,
+            "y1": 0.8,
+            "z0": -1.15,
+            "z1": -0.04999999999999993,
+            "look": "table",
+            "slick": true,
+            "sink": 0,
+            "was": 0
+          },
+          {
+            "x0": -4.45,
+            "x1": -3.3499999999999996,
+            "y0": 0,
+            "y1": 0.75,
+            "z0": 0.30000000000000004,
+            "z1": 2.9000000000000004,
+            "look": "bar",
+            "slick": true,
+            "sink": 0,
+            "was": 0
+          }
+        ]
+      }
+    },
+    "movementMetres": 1.1189819744724716,
+    "releaseSettled": true,
+    "pauseResume": true,
+    "detail": {
+      "camera": [
+        1.4,
+        1.94,
+        1.45
+      ],
+      "target": [
+        0,
+        2.66,
+        -0.6
+      ],
+      "calls": 28,
+      "triangles": 2642,
+      "shadow": false
+    },
+    "pageErrors": [],
+    "failedRequests": [],
+    "blockedRequests": [],
+    "warnings": []
+  },
+  {
+    "variant": "candidate",
+    "device": "desktop",
+    "geometry": {
+      "boxes": {
+        "rose": {
+          "min": [
+            -0.09000000357627869,
+            2.9550000003352763,
+            -0.6900000035762787
+          ],
+          "max": [
+            0.09000000357627869,
+            2.984999999664724,
+            -0.5099999964237213
+          ],
+          "triangles": 80,
+          "roughness": 0.52,
+          "metalness": 0.65,
+          "emissiveIntensity": 1
+        },
+        "stem": {
+          "min": [
+            -0.009999999776482582,
+            2.6499999964237215,
+            -0.6099999997764826
+          ],
+          "max": [
+            0.009999999776482582,
+            2.955000003576279,
+            -0.5900000002235174
+          ],
+          "triangles": 80,
+          "roughness": 0.85,
+          "metalness": 0.05,
+          "emissiveIntensity": 1
+        },
+        "collar": {
+          "min": [
+            -0.11599999666213989,
+            2.620000000335276,
+            -0.7159999966621399
+          ],
+          "max": [
+            0.11599999666213989,
+            2.6499999996647237,
+            -0.4840000033378601
+          ],
+          "triangles": 80,
+          "roughness": 0.52,
+          "metalness": 0.65,
+          "emissiveIntensity": 1
+        },
+        "shade": {
+          "min": [
+            -0.2800000011920929,
+            2.380000002682209,
+            -0.8800000011920929
+          ],
+          "max": [
+            0.2800000011920929,
+            2.619999997317791,
+            -0.3199999988079071
+          ],
+          "triangles": 40,
+          "roughness": 0.7,
+          "metalness": 0,
+          "emissiveIntensity": 0.6
+        },
+        "socket": {
+          "min": [
+            -0.03200000151991844,
+            2.490000002384186,
+            -0.6320000015199184
+          ],
+          "max": [
+            0.03200000151991844,
+            2.6199999976158144,
+            -0.5679999984800815
+          ],
+          "triangles": 80,
+          "roughness": 0.52,
+          "metalness": 0.65,
+          "emissiveIntensity": 1
+        },
+        "bulb": {
+          "min": [
+            -0.04500000178813934,
+            2.3499999997019767,
+            -0.6450000017881393
+          ],
+          "max": [
+            0.04500000178813934,
+            2.490000000298023,
+            -0.5549999982118606
+          ],
+          "triangles": 440,
+          "roughness": 0.3,
+          "metalness": 0,
+          "emissiveIntensity": 0.8
+        }
+      },
+      "ceilingY": 2.9849999999999994,
+      "ceilingGap": 3.352753630281313e-10,
+      "contacts": {
+        "bulbSocket": 2.086162798065061e-09,
+        "socketCollar": 2.719461544842261e-09,
+        "shadeCollar": 3.0174849285913297e-09,
+        "collarStem": -3.2410021333362238e-09,
+        "stemRose": -3.2410025774254336e-09
+      },
+      "triangleCount": 800,
+      "meshCount": 6,
+      "light": {
+        "position": [
+          0,
+          2.35,
+          -0.6
+        ],
+        "color": 16761994,
+        "distance": 9,
+        "decay": 1.6
+      },
+      "low": false,
+      "three": "170",
+      "webgl2": true,
+      "stage": "home",
+      "story": {
+        "chapter": 1,
+        "goal": "Open the box",
+        "ledger": {
+          "lines": [],
+          "wish": null,
+          "edge": false
+        },
+        "solids": [
+          {
+            "x0": -4.5,
+            "x1": 4.5,
+            "y0": -1,
+            "y1": 0,
+            "z0": -4,
+            "z1": 4,
+            "look": "floor",
+            "sink": 0,
+            "was": 0
+          },
+          {
+            "x0": -5,
+            "x1": 5,
+            "y0": 0,
+            "y1": 3,
+            "z0": -4.800000000000001,
+            "z1": -4,
+            "look": "deco",
+            "slick": true,
+            "sink": 0,
+            "was": 0
+          },
+          {
+            "x0": -5,
+            "x1": 5,
+            "y0": 0,
+            "y1": 3,
+            "z0": 4,
+            "z1": 4.800000000000001,
+            "look": "deco",
+            "slick": true,
+            "sink": 0,
+            "was": 0
+          },
+          {
+            "x0": -5.300000000000001,
+            "x1": -4.5,
+            "y0": 0,
+            "y1": 3,
+            "z0": -4.8,
+            "z1": 4.8,
+            "look": "deco",
+            "slick": true,
+            "sink": 0,
+            "was": 0
+          },
+          {
+            "x0": 4.5,
+            "x1": 5.300000000000001,
+            "y0": 0,
+            "y1": 3,
+            "z0": -4.8,
+            "z1": 4.8,
+            "look": "deco",
+            "slick": true,
+            "sink": 0,
+            "was": 0
+          },
+          {
+            "x0": -5.3,
+            "x1": 5.3,
+            "y0": 3,
+            "y1": 3.3,
+            "z0": -4.8,
+            "z1": 4.8,
+            "look": "deco",
+            "slick": true,
+            "sink": 0,
+            "was": 0
+          },
+          {
+            "x0": -1,
+            "x1": 1,
+            "y0": 0,
+            "y1": 0.8,
+            "z0": -1.15,
+            "z1": -0.04999999999999993,
+            "look": "table",
+            "slick": true,
+            "sink": 0,
+            "was": 0
+          },
+          {
+            "x0": -4.45,
+            "x1": -3.3499999999999996,
+            "y0": 0,
+            "y1": 0.75,
+            "z0": 0.30000000000000004,
+            "z1": 2.9000000000000004,
+            "look": "bar",
+            "slick": true,
+            "sink": 0,
+            "was": 0
+          }
+        ]
+      }
+    },
+    "movementMetres": 1.0786983279393723,
+    "releaseSettled": true,
+    "pauseResume": true,
+    "detail": {
+      "camera": [
+        1.4,
+        1.94,
+        1.45
+      ],
+      "target": [
+        0,
+        2.66,
+        -0.6
+      ],
+      "calls": 40,
+      "triangles": 5096,
+      "shadow": true
+    },
+    "pageErrors": [],
+    "failedRequests": [],
+    "blockedRequests": [],
+    "warnings": []
+  },
+  {
+    "variant": "candidate",
+    "device": "touch",
+    "geometry": {
+      "boxes": {
+        "rose": {
+          "min": [
+            -0.09000000357627869,
+            2.9550000003352763,
+            -0.6900000035762787
+          ],
+          "max": [
+            0.09000000357627869,
+            2.984999999664724,
+            -0.5099999964237213
+          ],
+          "triangles": 48,
+          "roughness": 0.52,
+          "metalness": 0.65,
+          "emissiveIntensity": 1
+        },
+        "stem": {
+          "min": [
+            -0.009999999776482582,
+            2.6499999964237215,
+            -0.6099999997764826
+          ],
+          "max": [
+            0.009999999776482582,
+            2.955000003576279,
+            -0.5900000002235174
+          ],
+          "triangles": 48,
+          "roughness": 0.85,
+          "metalness": 0.05,
+          "emissiveIntensity": 1
+        },
+        "collar": {
+          "min": [
+            -0.11599999666213989,
+            2.620000000335276,
+            -0.7159999966621399
+          ],
+          "max": [
+            0.11599999666213989,
+            2.6499999996647237,
+            -0.4840000033378601
+          ],
+          "triangles": 48,
+          "roughness": 0.52,
+          "metalness": 0.65,
+          "emissiveIntensity": 1
+        },
+        "shade": {
+          "min": [
+            -0.2800000011920929,
+            2.380000002682209,
+            -0.8800000011920929
+          ],
+          "max": [
+            0.2800000011920929,
+            2.619999997317791,
+            -0.3199999988079071
+          ],
+          "triangles": 24,
+          "roughness": 0.7,
+          "metalness": 0,
+          "emissiveIntensity": 0.6
+        },
+        "socket": {
+          "min": [
+            -0.03200000151991844,
+            2.490000002384186,
+            -0.6320000015199184
+          ],
+          "max": [
+            0.03200000151991844,
+            2.6199999976158144,
+            -0.5679999984800815
+          ],
+          "triangles": 48,
+          "roughness": 0.52,
+          "metalness": 0.65,
+          "emissiveIntensity": 1
+        },
+        "bulb": {
+          "min": [
+            -0.04500000178813934,
+            2.3499999997019767,
+            -0.6450000017881393
+          ],
+          "max": [
+            0.04500000178813934,
+            2.490000000298023,
+            -0.5549999982118606
+          ],
+          "triangles": 168,
+          "roughness": 0.3,
+          "metalness": 0,
+          "emissiveIntensity": 0.8
+        }
+      },
+      "ceilingY": 2.9849999999999994,
+      "ceilingGap": 3.352753630281313e-10,
+      "contacts": {
+        "bulbSocket": 2.086162798065061e-09,
+        "socketCollar": 2.719461544842261e-09,
+        "shadeCollar": 3.0174849285913297e-09,
+        "collarStem": -3.2410021333362238e-09,
+        "stemRose": -3.2410025774254336e-09
+      },
+      "triangleCount": 384,
+      "meshCount": 6,
+      "light": {
+        "position": [
+          0,
+          2.35,
+          -0.6
+        ],
+        "color": 16761994,
+        "distance": 9,
+        "decay": 1.6
+      },
+      "low": true,
+      "three": "170",
+      "webgl2": true,
+      "stage": "home",
+      "story": {
+        "chapter": 1,
+        "goal": "Open the box",
+        "ledger": {
+          "lines": [],
+          "wish": null,
+          "edge": false
+        },
+        "solids": [
+          {
+            "x0": -4.5,
+            "x1": 4.5,
+            "y0": -1,
+            "y1": 0,
+            "z0": -4,
+            "z1": 4,
+            "look": "floor",
+            "sink": 0,
+            "was": 0
+          },
+          {
+            "x0": -5,
+            "x1": 5,
+            "y0": 0,
+            "y1": 3,
+            "z0": -4.800000000000001,
+            "z1": -4,
+            "look": "deco",
+            "slick": true,
+            "sink": 0,
+            "was": 0
+          },
+          {
+            "x0": -5,
+            "x1": 5,
+            "y0": 0,
+            "y1": 3,
+            "z0": 4,
+            "z1": 4.800000000000001,
+            "look": "deco",
+            "slick": true,
+            "sink": 0,
+            "was": 0
+          },
+          {
+            "x0": -5.300000000000001,
+            "x1": -4.5,
+            "y0": 0,
+            "y1": 3,
+            "z0": -4.8,
+            "z1": 4.8,
+            "look": "deco",
+            "slick": true,
+            "sink": 0,
+            "was": 0
+          },
+          {
+            "x0": 4.5,
+            "x1": 5.300000000000001,
+            "y0": 0,
+            "y1": 3,
+            "z0": -4.8,
+            "z1": 4.8,
+            "look": "deco",
+            "slick": true,
+            "sink": 0,
+            "was": 0
+          },
+          {
+            "x0": -5.3,
+            "x1": 5.3,
+            "y0": 3,
+            "y1": 3.3,
+            "z0": -4.8,
+            "z1": 4.8,
+            "look": "deco",
+            "slick": true,
+            "sink": 0,
+            "was": 0
+          },
+          {
+            "x0": -1,
+            "x1": 1,
+            "y0": 0,
+            "y1": 0.8,
+            "z0": -1.15,
+            "z1": -0.04999999999999993,
+            "look": "table",
+            "slick": true,
+            "sink": 0,
+            "was": 0
+          },
+          {
+            "x0": -4.45,
+            "x1": -3.3499999999999996,
+            "y0": 0,
+            "y1": 0.75,
+            "z0": 0.30000000000000004,
+            "z1": 2.9000000000000004,
+            "look": "bar",
+            "slick": true,
+            "sink": 0,
+            "was": 0
+          }
+        ]
+      }
+    },
+    "movementMetres": 0.8836222247837084,
+    "releaseSettled": true,
+    "pauseResume": true,
+    "detail": {
+      "camera": [
+        1.4,
+        1.94,
+        1.45
+      ],
+      "target": [
+        0,
+        2.66,
+        -0.6
+      ],
+      "calls": 33,
+      "triangles": 3006,
+      "shadow": false
+    },
+    "pageErrors": [],
+    "failedRequests": [],
+    "blockedRequests": [],
+    "warnings": []
+  }
+]
