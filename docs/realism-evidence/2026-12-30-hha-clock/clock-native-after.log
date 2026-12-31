@@ -1,0 +1,12 @@
+✔ original analog dial contains 60 interval marks and three coaxial hands on same-sized canvas (6.346635ms)
+✔ hands follow physically proportional clockwise periods, including hour and 12-hour wrap (6.533476ms)
+✔ only one clock canvas; no repaint during same whole second, reduced motion freezes at midnight (5.568392ms)
+✔ unrelated static table sprite still uses its original single cache entry (1.404176ms)
+ℹ tests 4
+ℹ suites 0
+ℹ pass 4
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 218.388599

@@ -46,9 +46,24 @@ function hash(n){let x=Math.sin(n*127.1+311.7)*43758.5453123;return x-Math.floor
 const textures={};
 function texture(theme){if(textures[theme])return textures[theme];let t=T[theme],kind=t[5],c=document.createElement('canvas');c.width=c.height=128;let cx=c.getContext('2d'),im=cx.createImageData(128,128),base=rgba(t[2]);for(let y=0;y<128;y++)for(let x=0;x<128;x++){let q=(y*128+x)*4,n=(hash(x+y*128)-.5)*38+Math.sin(x*.11+y*.091)*8;let mortar=false;if(kind==='brick'){let row=Math.floor(y/16);mortar=y%16<2||((x+(row%2)*16)%32)<2;n+=mortar?-31:Math.sin(x*.5)*3;}else if(kind==='tile'){mortar=x%32<2||y%32<2;n+=mortar?-48:5;}else if(kind==='rock'){n+=Math.sin(x*.12+Math.sin(y*.08)*3)*14+Math.sin(y*.25+x*.08)*8;if(hash(Math.floor(x/9)+Math.floor(y/12)*17)>.94)n-=20;}else{n+=Math.sin(x*.36+Math.sin(y*.14)*3)*15;}for(let k=0;k<3;k++)im.data[q+k]=clamp(base[k]+n,0,255);im.data[q+3]=255}cx.putImageData(im,0,0);textures[theme]=c;return c}
 const sprites={};
-function sprite(type){if(sprites[type])return sprites[type];let c=document.createElement('canvas');c.width=c.height=144;let g=c.getContext('2d');const rect=(x,y,w,h,col)=>{g.fillStyle=col;g.fillRect(x,y,w,h)},line=(a,b,c,d,col,w=2)=>{g.strokeStyle=col;g.lineWidth=w;g.beginPath();g.moveTo(a,b);g.lineTo(c,d);g.stroke()},oval=(x,y,rx,ry,col)=>{g.fillStyle=col;g.beginPath();g.ellipse(x,y,rx,ry,0,0,TAU);g.fill()};
+let clockSpriteSecond=-1;
+function sprite(type){
+ // A fictional midnight-start clock follows active scene time, not wall time.
+ // Reuse the single 144px sprite; reduced motion freezes it at the opening pose.
+ const seconds=type==='clock'?(reduced?0:Math.floor(state?.time||0)%43200):-1;
+ if(sprites[type]&&(type!=='clock'||clockSpriteSecond===seconds))return sprites[type];
+ let c=sprites[type]||document.createElement('canvas');if(!sprites[type])c.width=c.height=144;
+ let g=c.getContext('2d');if(type==='clock'){g.clearRect(0,0,144,144);clockSpriteSecond=seconds;}const rect=(x,y,w,h,col)=>{g.fillStyle=col;g.fillRect(x,y,w,h)},line=(a,b,c,d,col,w=2)=>{g.strokeStyle=col;g.lineWidth=w;g.beginPath();g.moveTo(a,b);g.lineTo(c,d);g.stroke()},oval=(x,y,rx,ry,col)=>{g.fillStyle=col;g.beginPath();g.ellipse(x,y,rx,ry,0,0,TAU);g.fill()};
  if(type==='lamp'){line(72,20,72,137,'#434339',5);let grad=g.createRadialGradient(72,35,1,72,35,58);grad.addColorStop(0,'#ffe3a5a0');grad.addColorStop(1,'#edb15d00');g.fillStyle=grad;g.fillRect(0,0,144,110);oval(72,35,12,7,'#ffc978');rect(56,25,32,5,'#594c32');}
- else if(type==='clock'){rect(23,32,96,86,'#2d211b');oval(72,74,40,40,'#b5aa8f');oval(72,74,36,36,'#564f40');for(let i=0;i<12;i++){let a=i*TAU/12;line(72+Math.sin(a)*28,74+Math.cos(a)*28,72+Math.sin(a)*33,74+Math.cos(a)*33,'#dcc9a6',2)}line(72,74,72,48,'#e5d1ae',2);line(72,74,91,86,'#e5d1ae',3);}
+ else if(type==='clock'){
+  // Original muted timber case, inset brass bezel and aged dial: same silhouette.
+  rect(23,32,96,86,'#2d211b');rect(25,34,92,3,'#69513a');rect(25,115,92,2,'#181610');
+  oval(72,74,40,40,'#a99a79');oval(72,74,38,38,'#352e26');oval(72,74,36,36,'#6a614d');
+  for(let i=0;i<60;i++){const a=i*TAU/60,r=i%5===0?28:32;line(72+Math.sin(a)*r,74-Math.cos(a)*r,72+Math.sin(a)*34,74-Math.cos(a)*34,i%5===0?'#e7d3ad':'#b4a488',i%5===0?2:1);}
+  // One turn per 12 hours, hour, and minute respectively, with a common arbor.
+  const hand=(period,length,width,color)=>{const a=seconds*TAU/period;line(72,74,72+Math.sin(a)*length,74-Math.cos(a)*length,color,width)};
+  hand(43200,18,4,'#eee1c4');hand(3600,25,2.5,'#e5d1ae');hand(60,30,1.5,'#d98c56');oval(72,74,2.4,2.4,'#b29769');
+ }
  else if(type==='debris'){for(let i=0;i<12;i++){let x=10+hash(i*4)*124,y=94+hash(i*4+1)*40;line(x,y,x+8+hash(i+30)*17,y-6,i%2?'#a2a19a':'#614939',3)}}
  else if(type==='boxcar'){rect(4,25,136,87,'#6b4536');for(let i=7;i<137;i+=9)rect(i,27,2,80,'#49382f');rect(47,26,53,85,'#543c33');rect(0,109,144,9,'#252a26');oval(32,123,14,10,'#1b221f');oval(112,123,14,10,'#1b221f');}
  else if(type==='door'||type==='fence'){rect(19,10,106,128,'#503f2f');rect(25,16,94,119,'#252a24');for(let i=28;i<120;i+=8)line(i,18,i,135,'#737566',1);for(let i=22;i<135;i+=8)line(26,i,119,i,'#636b5e',1);line(22,12,22,139,'#a18e69',4);line(122,12,122,139,'#a18e69',4);oval(107,78,4,4,'#ce9a58');}
