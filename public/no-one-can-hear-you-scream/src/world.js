@@ -57,7 +57,19 @@ export function makeWorld(lvl,positions){
  }else{
   for(const z of [-16,-8,0,8,16]){B(24,.35,.5,0,5.1,z,m.iron);lamp(0,4.85,z);}
   if(theme==='basement'){for(let z=-15;z<18;z+=7){B(3,.85,1.4,-7,.42,z,m.wood,true);B(2,2.4,.45,10,1.2,z,m.wood,true);pipe(-10,z);}}
-  if(theme==='cistern'||theme==='church'){const w=mat(theme==='church'?0x211c38:0x193a30,.16,.45);for(const x of [-7,7]){B(4,.06,34,x,.035,0,w);for(let z=-15;z<17;z+=4)plank(x,z,3.8,1.6);}if(theme==='church'){for(let z=-12;z<15;z+=5)for(const x of [-4,4]){B(2,.45,.7,x,.47,z,m.wood,true);B(2,.85,.15,x,.8,z+.3,m.wood);}B(5,1.05,2,0,.53,-15,m.wall,true);}}
+  if(theme==='cistern'||theme==='church'){const w=mat(theme==='church'?0x211c38:0x193a30,.16,.45);for(const x of [-7,7]){B(4,.06,34,x,.035,0,w);for(let z=-15;z<17;z+=4)plank(x,z,3.8,1.6);}if(theme==='church'){
+   // Original fictional pews retain the exact seat, back and obstacle geometry.
+   // Generic timber end supports close the existing 245 mm gap to the floor.
+   // One instance batch and the existing cached box/material; no new texture.
+   const pewSupports=new THREE.InstancedMesh(boxGeo(.18,.245,.60),m.wood,24);
+   pewSupports.name='church-pew-end-supports';const placement=new THREE.Matrix4();let supportIndex=0;
+   for(let z=-12;z<15;z+=5)for(const x of [-4,4]){
+    B(2,.45,.7,x,.47,z,m.wood,true);B(2,.85,.15,x,.8,z+.3,m.wood);
+    for(const dx of [-.78,.78])pewSupports.setMatrixAt(supportIndex++,placement.makeTranslation(x+dx,.1225,z));
+   }
+   pewSupports.instanceMatrix.needsUpdate=true;pewSupports.computeBoundingBox();pewSupports.computeBoundingSphere();group.add(pewSupports);
+   B(5,1.05,2,0,.53,-15,m.wall,true);
+  }}
   if(theme==='tunnel'){for(const x of [-1.3,1.3])B(.15,.09,39,x,.06,0,m.iron);for(let z=-19;z<19;z+=1.7)B(3.4,.08,.35,0,.05,z,m.wood);for(const z of [-15,-4,8]){pipe(-8,z);pipe(8,z);}}
   if(theme==='gallery'){
    // Original open shelving, unchanged 2.8 × 2.6 × .7 m collision envelopes.

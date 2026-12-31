@@ -1,0 +1,105 @@
+✔ original nine locations and matching narrated chapters (2.208659ms)
+✔ every chapter enforces clue, puzzle, exit and ends correctly (0.621086ms)
+✔ objective coordinates are reachable and separated (0.517459ms)
+✔ wall bounds and ground-level barrier collisions (0.41771ms)
+✔ enemy pursues, searches and returns to patrol (0.361435ms)
+✔ crouch reduces exposure, sanctuary recovers, filters finite (1.070604ms)
+✔ fictional restraint challenge requires four spaced inputs and supports timeout (0.469798ms)
+✔ symbol locks accept only exact ordered sequences (1.745772ms)
+PEW_METRICS {"chapter":1,"obstacles":[{"x":-9.5,"z":-13,"w":1.1,"d":1.1,"h":4.6},{"x":-9.5,"z":-1,"w":1.1,"d":1.1,"h":4.6},{"x":-9.5,"z":11,"w":1.1,"d":1.1,"h":4.6},{"x":9.5,"z":-13,"w":1.1,"d":1.1,"h":4.6},{"x":9.5,"z":-1,"w":1.1,"d":1.1,"h":4.6},{"x":9.5,"z":11,"w":1.1,"d":1.1,"h":4.6},{"x":0,"z":-10,"w":2.3,"d":1.1,"h":0.65},{"x":0,"z":1,"w":2.3,"d":1.1,"h":0.65},{"x":0,"z":11,"w":2.3,"d":1.1,"h":0.65},{"x":-9.6,"z":-16,"w":3.7,"d":6,"h":5},{"x":-9.6,"z":-9,"w":3.7,"d":6,"h":5},{"x":-9.6,"z":-2,"w":3.7,"d":6,"h":5},{"x":-9.6,"z":5,"w":3.7,"d":6,"h":5},{"x":-9.6,"z":12,"w":3.7,"d":6,"h":5},{"x":9.6,"z":-16,"w":3.7,"d":6,"h":5},{"x":9.6,"z":-9,"w":3.7,"d":6,"h":5},{"x":9.6,"z":-2,"w":3.7,"d":6,"h":5},{"x":9.6,"z":5,"w":3.7,"d":6,"h":5},{"x":9.6,"z":12,"w":3.7,"d":6,"h":5},{"x":-3,"z":-3,"w":2,"d":4.2,"h":0.9750000000000001},{"x":4,"z":12,"w":2,"d":4.2,"h":0.9750000000000001}],"markers":[[-5,0,6],[5,0,-7],[0,0,-17]],"meshObjects":104,"triangles":3410}
+PEW_METRICS {"chapter":2,"obstacles":[{"x":-9.5,"z":-13,"w":1.1,"d":1.1,"h":4.6},{"x":-9.5,"z":-1,"w":1.1,"d":1.1,"h":4.6},{"x":-9.5,"z":11,"w":1.1,"d":1.1,"h":4.6},{"x":9.5,"z":-13,"w":1.1,"d":1.1,"h":4.6},{"x":9.5,"z":-1,"w":1.1,"d":1.1,"h":4.6},{"x":9.5,"z":11,"w":1.1,"d":1.1,"h":4.6},{"x":0,"z":-10,"w":2.3,"d":1.1,"h":0.65},{"x":0,"z":1,"w":2.3,"d":1.1,"h":0.65},{"x":0,"z":11,"w":2.3,"d":1.1,"h":0.65},{"x":-7,"z":-15,"w":3,"d":1.4,"h":0.845},{"x":10,"z":-15,"w":2,"d":0.45,"h":2.4},{"x":-7,"z":-8,"w":3,"d":1.4,"h":0.845},{"x":10,"z":-8,"w":2,"d":0.45,"h":2.4},{"x":-7,"z":-1,"w":3,"d":1.4,"h":0.845},{"x":10,"z":-1,"w":2,"d":0.45,"h":2.4},{"x":-7,"z":6,"w":3,"d":1.4,"h":0.845},{"x":10,"z":6,"w":2,"d":0.45,"h":2.4},{"x":-7,"z":13,"w":3,"d":1.4,"h":0.845},{"x":10,"z":13,"w":2,"d":0.45,"h":2.4}],"markers":[[5,0,6],[-5,0,-7],[0,0,-17]],"meshObjects":76,"triangles":3336}
+PEW_METRICS {"chapter":3,"obstacles":[{"x":-9.5,"z":-13,"w":1.1,"d":1.1,"h":4.6},{"x":-9.5,"z":-1,"w":1.1,"d":1.1,"h":4.6},{"x":-9.5,"z":11,"w":1.1,"d":1.1,"h":4.6},{"x":9.5,"z":-13,"w":1.1,"d":1.1,"h":4.6},{"x":9.5,"z":-1,"w":1.1,"d":1.1,"h":4.6},{"x":9.5,"z":11,"w":1.1,"d":1.1,"h":4.6},{"x":0,"z":-10,"w":2.3,"d":1.1,"h":0.65},{"x":0,"z":1,"w":2.3,"d":1.1,"h":0.65},{"x":0,"z":11,"w":2.3,"d":1.1,"h":0.65}],"markers":[[-5,0,6],[5,0,-7],[0,0,-17]],"meshObjects":57,"triangles":2568}
+PEW_METRICS {"chapter":4,"obstacles":[{"x":-9.5,"z":-13,"w":1.1,"d":1.1,"h":4.6},{"x":-9.5,"z":-1,"w":1.1,"d":1.1,"h":4.6},{"x":-9.5,"z":11,"w":1.1,"d":1.1,"h":4.6},{"x":9.5,"z":-13,"w":1.1,"d":1.1,"h":4.6},{"x":9.5,"z":-1,"w":1.1,"d":1.1,"h":4.6},{"x":9.5,"z":11,"w":1.1,"d":1.1,"h":4.6},{"x":0,"z":-10,"w":2.3,"d":1.1,"h":0.65},{"x":0,"z":1,"w":2.3,"d":1.1,"h":0.65},{"x":0,"z":11,"w":2.3,"d":1.1,"h":0.65}],"markers":[[5,0,6],[-5,0,-7],[0,0,-17]],"meshObjects":94,"triangles":3660}
+PEW_METRICS {"chapter":5,"obstacles":[{"x":-9.5,"z":-13,"w":1.1,"d":1.1,"h":4.6},{"x":-9.5,"z":-1,"w":1.1,"d":1.1,"h":4.6},{"x":-9.5,"z":11,"w":1.1,"d":1.1,"h":4.6},{"x":9.5,"z":-13,"w":1.1,"d":1.1,"h":4.6},{"x":9.5,"z":-1,"w":1.1,"d":1.1,"h":4.6},{"x":9.5,"z":11,"w":1.1,"d":1.1,"h":4.6},{"x":0,"z":-10,"w":2.3,"d":1.1,"h":0.65},{"x":0,"z":1,"w":2.3,"d":1.1,"h":0.65},{"x":0,"z":11,"w":2.3,"d":1.1,"h":0.65},{"x":-8.5,"z":-12,"w":2.8,"d":0.7,"h":2.6},{"x":-8.5,"z":-3,"w":2.8,"d":0.7,"h":2.6},{"x":-8.5,"z":8,"w":2.8,"d":0.7,"h":2.6},{"x":8.5,"z":-12,"w":2.8,"d":0.7,"h":2.6},{"x":8.5,"z":-3,"w":2.8,"d":0.7,"h":2.6},{"x":8.5,"z":8,"w":2.8,"d":0.7,"h":2.6}],"markers":[[-5,0,6],[5,0,-7],[0,0,-17]],"meshObjects":95,"triangles":23736}
+PEW_METRICS {"chapter":6,"obstacles":[{"x":-9.5,"z":-13,"w":1.1,"d":1.1,"h":4.6},{"x":-9.5,"z":-1,"w":1.1,"d":1.1,"h":4.6},{"x":-9.5,"z":11,"w":1.1,"d":1.1,"h":4.6},{"x":9.5,"z":-13,"w":1.1,"d":1.1,"h":4.6},{"x":9.5,"z":-1,"w":1.1,"d":1.1,"h":4.6},{"x":9.5,"z":11,"w":1.1,"d":1.1,"h":4.6},{"x":0,"z":-10,"w":2.3,"d":1.1,"h":0.65},{"x":0,"z":1,"w":2.3,"d":1.1,"h":0.65},{"x":0,"z":11,"w":2.3,"d":1.1,"h":0.65},{"x":-7.8,"z":-13,"w":2.7,"d":2.7,"h":3.7},{"x":-7.8,"z":-4,"w":2.7,"d":2.7,"h":3.7},{"x":-7.8,"z":10,"w":2.7,"d":2.7,"h":3.7},{"x":7.8,"z":-13,"w":2.7,"d":2.7,"h":3.7},{"x":7.8,"z":-4,"w":2.7,"d":2.7,"h":3.7},{"x":7.8,"z":10,"w":2.7,"d":2.7,"h":3.7}],"markers":[[5,0,6],[-5,0,-7],[0,0,-17]],"meshObjects":69,"triangles":3360}
+PEW_METRICS {"chapter":7,"obstacles":[{"x":-9.5,"z":-13,"w":1.1,"d":1.1,"h":4.6},{"x":-9.5,"z":-1,"w":1.1,"d":1.1,"h":4.6},{"x":-9.5,"z":11,"w":1.1,"d":1.1,"h":4.6},{"x":9.5,"z":-13,"w":1.1,"d":1.1,"h":4.6},{"x":9.5,"z":-1,"w":1.1,"d":1.1,"h":4.6},{"x":9.5,"z":11,"w":1.1,"d":1.1,"h":4.6},{"x":0,"z":-10,"w":2.3,"d":1.1,"h":0.65},{"x":0,"z":1,"w":2.3,"d":1.1,"h":0.65},{"x":0,"z":11,"w":2.3,"d":1.1,"h":0.65},{"x":-4,"z":-12,"w":2,"d":0.7,"h":0.695},{"x":4,"z":-12,"w":2,"d":0.7,"h":0.695},{"x":-4,"z":-7,"w":2,"d":0.7,"h":0.695},{"x":4,"z":-7,"w":2,"d":0.7,"h":0.695},{"x":-4,"z":-2,"w":2,"d":0.7,"h":0.695},{"x":4,"z":-2,"w":2,"d":0.7,"h":0.695},{"x":-4,"z":3,"w":2,"d":0.7,"h":0.695},{"x":4,"z":3,"w":2,"d":0.7,"h":0.695},{"x":-4,"z":8,"w":2,"d":0.7,"h":0.695},{"x":4,"z":8,"w":2,"d":0.7,"h":0.695},{"x":-4,"z":13,"w":2,"d":0.7,"h":0.695},{"x":4,"z":13,"w":2,"d":0.7,"h":0.695},{"x":0,"z":-15,"w":5,"d":2,"h":1.0550000000000002}],"markers":[[-5,0,6],[5,0,-7],[0,0,-17]],"meshObjects":82,"triangles":2868,"seats":12,"unsupported":12,"supports":0,"baselineGap":0.245}
+PEW_METRICS {"chapter":8,"obstacles":[{"x":-9.5,"z":-13,"w":1.1,"d":1.1,"h":4.6},{"x":-9.5,"z":-1,"w":1.1,"d":1.1,"h":4.6},{"x":-9.5,"z":11,"w":1.1,"d":1.1,"h":4.6},{"x":9.5,"z":-13,"w":1.1,"d":1.1,"h":4.6},{"x":9.5,"z":-1,"w":1.1,"d":1.1,"h":4.6},{"x":9.5,"z":11,"w":1.1,"d":1.1,"h":4.6},{"x":0,"z":-10,"w":2.3,"d":1.1,"h":0.65},{"x":0,"z":1,"w":2.3,"d":1.1,"h":0.65},{"x":0,"z":11,"w":2.3,"d":1.1,"h":0.65},{"x":-7.8,"z":-13,"w":2.7,"d":2.7,"h":3.7},{"x":-7.8,"z":-4,"w":2.7,"d":2.7,"h":3.7},{"x":-7.8,"z":10,"w":2.7,"d":2.7,"h":3.7},{"x":7.8,"z":-13,"w":2.7,"d":2.7,"h":3.7},{"x":7.8,"z":-4,"w":2.7,"d":2.7,"h":3.7},{"x":7.8,"z":10,"w":2.7,"d":2.7,"h":3.7}],"markers":[[5,0,6],[-5,0,-7],[0,0,-17]],"meshObjects":57,"triangles":3216}
+PEW_METRICS {"chapter":9,"obstacles":[{"x":-9.5,"z":-13,"w":1.1,"d":1.1,"h":4.6},{"x":-9.5,"z":-1,"w":1.1,"d":1.1,"h":4.6},{"x":-9.5,"z":11,"w":1.1,"d":1.1,"h":4.6},{"x":9.5,"z":-13,"w":1.1,"d":1.1,"h":4.6},{"x":9.5,"z":-1,"w":1.1,"d":1.1,"h":4.6},{"x":9.5,"z":11,"w":1.1,"d":1.1,"h":4.6},{"x":0,"z":-10,"w":2.3,"d":1.1,"h":0.65},{"x":0,"z":1,"w":2.3,"d":1.1,"h":0.65},{"x":0,"z":11,"w":2.3,"d":1.1,"h":0.65},{"x":-7,"z":-12,"w":2.1,"d":1,"h":0.9099999999999999},{"x":-7,"z":1,"w":2.1,"d":1,"h":0.9099999999999999},{"x":-7,"z":12,"w":2.1,"d":1,"h":0.9099999999999999},{"x":7,"z":-12,"w":2.1,"d":1,"h":0.9099999999999999},{"x":7,"z":1,"w":2.1,"d":1,"h":0.9099999999999999},{"x":7,"z":12,"w":2.1,"d":1,"h":0.9099999999999999}],"markers":[[-5,0,6],[5,0,-7],[0,0,-17]],"meshObjects":70,"triangles":2714}
+✔ original twelve pew positions, back geometry, collision envelopes and markers unchanged (142.524134ms)
+✖ two actual supports on the floor under each of twelve seats without footprint overhang (47.407286ms)
+✖ support instances use the original timber material, 288 triangles and release batch resources (75.593735ms)
+✔ all nine worlds retain obstacle/marker data; only the church has support instances (297.411445ms)
+✔ nine distinct open-world scenario entrances (6.929084ms)
+✔ collision prevents high speed tunneling (5.349653ms)
+✔ vehicle accelerates, turns and brakes (1.562215ms)
+WORLD_METRICS {"chapter":1,"obstacles":[{"x":-9.5,"z":-13,"w":1.1,"d":1.1,"h":4.6},{"x":-9.5,"z":-1,"w":1.1,"d":1.1,"h":4.6},{"x":-9.5,"z":11,"w":1.1,"d":1.1,"h":4.6},{"x":9.5,"z":-13,"w":1.1,"d":1.1,"h":4.6},{"x":9.5,"z":-1,"w":1.1,"d":1.1,"h":4.6},{"x":9.5,"z":11,"w":1.1,"d":1.1,"h":4.6},{"x":0,"z":-10,"w":2.3,"d":1.1,"h":0.65},{"x":0,"z":1,"w":2.3,"d":1.1,"h":0.65},{"x":0,"z":11,"w":2.3,"d":1.1,"h":0.65},{"x":-9.6,"z":-16,"w":3.7,"d":6,"h":5},{"x":-9.6,"z":-9,"w":3.7,"d":6,"h":5},{"x":-9.6,"z":-2,"w":3.7,"d":6,"h":5},{"x":-9.6,"z":5,"w":3.7,"d":6,"h":5},{"x":-9.6,"z":12,"w":3.7,"d":6,"h":5},{"x":9.6,"z":-16,"w":3.7,"d":6,"h":5},{"x":9.6,"z":-9,"w":3.7,"d":6,"h":5},{"x":9.6,"z":-2,"w":3.7,"d":6,"h":5},{"x":9.6,"z":5,"w":3.7,"d":6,"h":5},{"x":9.6,"z":12,"w":3.7,"d":6,"h":5},{"x":-3,"z":-3,"w":2,"d":4.2,"h":0.9750000000000001},{"x":4,"z":12,"w":2,"d":4.2,"h":0.9750000000000001}],"markers":[[-5,0,6],[5,0,-7],[0,0,-17]],"meshObjects":104,"triangles":3410}
+WORLD_METRICS {"chapter":2,"obstacles":[{"x":-9.5,"z":-13,"w":1.1,"d":1.1,"h":4.6},{"x":-9.5,"z":-1,"w":1.1,"d":1.1,"h":4.6},{"x":-9.5,"z":11,"w":1.1,"d":1.1,"h":4.6},{"x":9.5,"z":-13,"w":1.1,"d":1.1,"h":4.6},{"x":9.5,"z":-1,"w":1.1,"d":1.1,"h":4.6},{"x":9.5,"z":11,"w":1.1,"d":1.1,"h":4.6},{"x":0,"z":-10,"w":2.3,"d":1.1,"h":0.65},{"x":0,"z":1,"w":2.3,"d":1.1,"h":0.65},{"x":0,"z":11,"w":2.3,"d":1.1,"h":0.65},{"x":-7,"z":-15,"w":3,"d":1.4,"h":0.845},{"x":10,"z":-15,"w":2,"d":0.45,"h":2.4},{"x":-7,"z":-8,"w":3,"d":1.4,"h":0.845},{"x":10,"z":-8,"w":2,"d":0.45,"h":2.4},{"x":-7,"z":-1,"w":3,"d":1.4,"h":0.845},{"x":10,"z":-1,"w":2,"d":0.45,"h":2.4},{"x":-7,"z":6,"w":3,"d":1.4,"h":0.845},{"x":10,"z":6,"w":2,"d":0.45,"h":2.4},{"x":-7,"z":13,"w":3,"d":1.4,"h":0.845},{"x":10,"z":13,"w":2,"d":0.45,"h":2.4}],"markers":[[5,0,6],[-5,0,-7],[0,0,-17]],"meshObjects":76,"triangles":3336}
+WORLD_METRICS {"chapter":3,"obstacles":[{"x":-9.5,"z":-13,"w":1.1,"d":1.1,"h":4.6},{"x":-9.5,"z":-1,"w":1.1,"d":1.1,"h":4.6},{"x":-9.5,"z":11,"w":1.1,"d":1.1,"h":4.6},{"x":9.5,"z":-13,"w":1.1,"d":1.1,"h":4.6},{"x":9.5,"z":-1,"w":1.1,"d":1.1,"h":4.6},{"x":9.5,"z":11,"w":1.1,"d":1.1,"h":4.6},{"x":0,"z":-10,"w":2.3,"d":1.1,"h":0.65},{"x":0,"z":1,"w":2.3,"d":1.1,"h":0.65},{"x":0,"z":11,"w":2.3,"d":1.1,"h":0.65}],"markers":[[-5,0,6],[5,0,-7],[0,0,-17]],"meshObjects":57,"triangles":2568}
+WORLD_METRICS {"chapter":4,"obstacles":[{"x":-9.5,"z":-13,"w":1.1,"d":1.1,"h":4.6},{"x":-9.5,"z":-1,"w":1.1,"d":1.1,"h":4.6},{"x":-9.5,"z":11,"w":1.1,"d":1.1,"h":4.6},{"x":9.5,"z":-13,"w":1.1,"d":1.1,"h":4.6},{"x":9.5,"z":-1,"w":1.1,"d":1.1,"h":4.6},{"x":9.5,"z":11,"w":1.1,"d":1.1,"h":4.6},{"x":0,"z":-10,"w":2.3,"d":1.1,"h":0.65},{"x":0,"z":1,"w":2.3,"d":1.1,"h":0.65},{"x":0,"z":11,"w":2.3,"d":1.1,"h":0.65}],"markers":[[5,0,6],[-5,0,-7],[0,0,-17]],"meshObjects":94,"triangles":3660}
+WORLD_METRICS {"chapter":5,"obstacles":[{"x":-9.5,"z":-13,"w":1.1,"d":1.1,"h":4.6},{"x":-9.5,"z":-1,"w":1.1,"d":1.1,"h":4.6},{"x":-9.5,"z":11,"w":1.1,"d":1.1,"h":4.6},{"x":9.5,"z":-13,"w":1.1,"d":1.1,"h":4.6},{"x":9.5,"z":-1,"w":1.1,"d":1.1,"h":4.6},{"x":9.5,"z":11,"w":1.1,"d":1.1,"h":4.6},{"x":0,"z":-10,"w":2.3,"d":1.1,"h":0.65},{"x":0,"z":1,"w":2.3,"d":1.1,"h":0.65},{"x":0,"z":11,"w":2.3,"d":1.1,"h":0.65},{"x":-8.5,"z":-12,"w":2.8,"d":0.7,"h":2.6},{"x":-8.5,"z":-3,"w":2.8,"d":0.7,"h":2.6},{"x":-8.5,"z":8,"w":2.8,"d":0.7,"h":2.6},{"x":8.5,"z":-12,"w":2.8,"d":0.7,"h":2.6},{"x":8.5,"z":-3,"w":2.8,"d":0.7,"h":2.6},{"x":8.5,"z":8,"w":2.8,"d":0.7,"h":2.6}],"markers":[[-5,0,6],[5,0,-7],[0,0,-17]],"meshObjects":95,"triangles":23736}
+GALLERY_METRICS {"jars":96,"supports":24,"bodyTriangles":168,"lidTriangles":48,"batches":2}
+WORLD_METRICS {"chapter":6,"obstacles":[{"x":-9.5,"z":-13,"w":1.1,"d":1.1,"h":4.6},{"x":-9.5,"z":-1,"w":1.1,"d":1.1,"h":4.6},{"x":-9.5,"z":11,"w":1.1,"d":1.1,"h":4.6},{"x":9.5,"z":-13,"w":1.1,"d":1.1,"h":4.6},{"x":9.5,"z":-1,"w":1.1,"d":1.1,"h":4.6},{"x":9.5,"z":11,"w":1.1,"d":1.1,"h":4.6},{"x":0,"z":-10,"w":2.3,"d":1.1,"h":0.65},{"x":0,"z":1,"w":2.3,"d":1.1,"h":0.65},{"x":0,"z":11,"w":2.3,"d":1.1,"h":0.65},{"x":-7.8,"z":-13,"w":2.7,"d":2.7,"h":3.7},{"x":-7.8,"z":-4,"w":2.7,"d":2.7,"h":3.7},{"x":-7.8,"z":10,"w":2.7,"d":2.7,"h":3.7},{"x":7.8,"z":-13,"w":2.7,"d":2.7,"h":3.7},{"x":7.8,"z":-4,"w":2.7,"d":2.7,"h":3.7},{"x":7.8,"z":10,"w":2.7,"d":2.7,"h":3.7}],"markers":[[5,0,6],[-5,0,-7],[0,0,-17]],"meshObjects":69,"triangles":3360}
+WORLD_METRICS {"chapter":7,"obstacles":[{"x":-9.5,"z":-13,"w":1.1,"d":1.1,"h":4.6},{"x":-9.5,"z":-1,"w":1.1,"d":1.1,"h":4.6},{"x":-9.5,"z":11,"w":1.1,"d":1.1,"h":4.6},{"x":9.5,"z":-13,"w":1.1,"d":1.1,"h":4.6},{"x":9.5,"z":-1,"w":1.1,"d":1.1,"h":4.6},{"x":9.5,"z":11,"w":1.1,"d":1.1,"h":4.6},{"x":0,"z":-10,"w":2.3,"d":1.1,"h":0.65},{"x":0,"z":1,"w":2.3,"d":1.1,"h":0.65},{"x":0,"z":11,"w":2.3,"d":1.1,"h":0.65},{"x":-4,"z":-12,"w":2,"d":0.7,"h":0.695},{"x":4,"z":-12,"w":2,"d":0.7,"h":0.695},{"x":-4,"z":-7,"w":2,"d":0.7,"h":0.695},{"x":4,"z":-7,"w":2,"d":0.7,"h":0.695},{"x":-4,"z":-2,"w":2,"d":0.7,"h":0.695},{"x":4,"z":-2,"w":2,"d":0.7,"h":0.695},{"x":-4,"z":3,"w":2,"d":0.7,"h":0.695},{"x":4,"z":3,"w":2,"d":0.7,"h":0.695},{"x":-4,"z":8,"w":2,"d":0.7,"h":0.695},{"x":4,"z":8,"w":2,"d":0.7,"h":0.695},{"x":-4,"z":13,"w":2,"d":0.7,"h":0.695},{"x":4,"z":13,"w":2,"d":0.7,"h":0.695},{"x":0,"z":-15,"w":5,"d":2,"h":1.0550000000000002}],"markers":[[-5,0,6],[5,0,-7],[0,0,-17]],"meshObjects":82,"triangles":2868}
+WORLD_METRICS {"chapter":8,"obstacles":[{"x":-9.5,"z":-13,"w":1.1,"d":1.1,"h":4.6},{"x":-9.5,"z":-1,"w":1.1,"d":1.1,"h":4.6},{"x":-9.5,"z":11,"w":1.1,"d":1.1,"h":4.6},{"x":9.5,"z":-13,"w":1.1,"d":1.1,"h":4.6},{"x":9.5,"z":-1,"w":1.1,"d":1.1,"h":4.6},{"x":9.5,"z":11,"w":1.1,"d":1.1,"h":4.6},{"x":0,"z":-10,"w":2.3,"d":1.1,"h":0.65},{"x":0,"z":1,"w":2.3,"d":1.1,"h":0.65},{"x":0,"z":11,"w":2.3,"d":1.1,"h":0.65},{"x":-7.8,"z":-13,"w":2.7,"d":2.7,"h":3.7},{"x":-7.8,"z":-4,"w":2.7,"d":2.7,"h":3.7},{"x":-7.8,"z":10,"w":2.7,"d":2.7,"h":3.7},{"x":7.8,"z":-13,"w":2.7,"d":2.7,"h":3.7},{"x":7.8,"z":-4,"w":2.7,"d":2.7,"h":3.7},{"x":7.8,"z":10,"w":2.7,"d":2.7,"h":3.7}],"markers":[[5,0,6],[-5,0,-7],[0,0,-17]],"meshObjects":57,"triangles":3216}
+WORLD_METRICS {"chapter":9,"obstacles":[{"x":-9.5,"z":-13,"w":1.1,"d":1.1,"h":4.6},{"x":-9.5,"z":-1,"w":1.1,"d":1.1,"h":4.6},{"x":-9.5,"z":11,"w":1.1,"d":1.1,"h":4.6},{"x":9.5,"z":-13,"w":1.1,"d":1.1,"h":4.6},{"x":9.5,"z":-1,"w":1.1,"d":1.1,"h":4.6},{"x":9.5,"z":11,"w":1.1,"d":1.1,"h":4.6},{"x":0,"z":-10,"w":2.3,"d":1.1,"h":0.65},{"x":0,"z":1,"w":2.3,"d":1.1,"h":0.65},{"x":0,"z":11,"w":2.3,"d":1.1,"h":0.65},{"x":-7,"z":-12,"w":2.1,"d":1,"h":0.9099999999999999},{"x":-7,"z":1,"w":2.1,"d":1,"h":0.9099999999999999},{"x":-7,"z":12,"w":2.1,"d":1,"h":0.9099999999999999},{"x":7,"z":-12,"w":2.1,"d":1,"h":0.9099999999999999},{"x":7,"z":1,"w":2.1,"d":1,"h":0.9099999999999999},{"x":7,"z":12,"w":2.1,"d":1,"h":0.9099999999999999}],"markers":[[-5,0,6],[5,0,-7],[0,0,-17]],"meshObjects":70,"triangles":2714}
+✔ all nine original obstacle and marker layouts are retained; gallery has six exact solid envelopes (148.736376ms)
+✔ 96 body and lid instances rest on the actual 24 open shelf surfaces, with no overhang (163.859641ms)
+✔ open fronts/backs and side joints fit inside original footprint and batch resources are released (51.176383ms)
+✔ other eight existing worlds have no gallery assets; original render geometry budgets recorded (288.136139ms)
+✔ parent tracks child assets; deduplicated reverse-order release and mixer cleanup (15.323735ms)
+✔ cleanup attempts all remaining resources when one throws (5.892991ms)
+✔ cross-scope duplicate ownership is rejected before registration (0.546323ms)
+✔ nine unique scenarios (12.881183ms)
+✔ cistern water drains stamina but walkway does not (0.518101ms)
+✔ rail hazard telegraphs then activates and airborne player avoids damage (0.423508ms)
+✔ chapel darkness cycles (0.260112ms)
+✔ correct anatomy answers interrupt machine and release Tanya (2.335049ms)
+✔ three incorrect answers result in narrative failure (0.375807ms)
+✔ four correct and two wrong permit escape (0.454405ms)
+✔ time expires but freezes for review and pause (0.279562ms)
+✔ lab requires target and tool, then completes all four stations (1.490677ms)
+✔ lab bounds, paused controls, and mode isolation (1.756658ms)
+✔ anatomy questions have valid choices and explanations (0.334334ms)
+✔ three bones, normalized skin weights, two morph targets, helper and real mixer (118.940423ms)
+✔ prop factories register all owned resources and shader progress clamps (69.225029ms)
+✔ all nine scenes own separate scopes and every swap fully releases (257.130078ms)
+✔ external engine ownership remains untouched when bank disposes (8.117424ms)
+ℹ tests 37
+ℹ suites 0
+ℹ pass 35
+ℹ fail 2
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 1867.81843
+
+✖ failing tests:
+
+test at tests/church-pew-contact.test.js:38:1
+✖ two actual supports on the floor under each of twelve seats without footprint overhang (47.407286ms)
+  AssertionError [ERR_ASSERTION]: one actual instanced timber support batch required
+      at TestContext.<anonymous> (file:///workspace/scratch/7564c66573d2/work/baseline/public/no-one-can-hear-you-scream/tests/church-pew-contact.test.js:40:9)
+      at Test.runInAsyncScope (node:internal/test_runner/test:882:14)
+      at Test.run (node:internal/test_runner/test:1432:25)
+      at Test.processPendingSubtests (node:internal/test_runner/test:1004:18)
+      at Test.postRun (node:internal/test_runner/test:1572:19)
+      at Test.run (node:internal/test_runner/test:1497:12)
+      at async startSubtestAfterBootstrap (node:internal/test_runner/harness:358:3) {
+    generatedMessage: false,
+    code: 'ERR_ASSERTION',
+    actual: undefined,
+    expected: true,
+    operator: '==',
+    diff: 'simple'
+  }
+
+test at tests/church-pew-contact.test.js:58:1
+✖ support instances use the original timber material, 288 triangles and release batch resources (75.593735ms)
+  AssertionError [ERR_ASSERTION]: The expression evaluated to a falsy value:
+  
+    assert.ok(inst)
+  
+      at TestContext.<anonymous> (file:///workspace/scratch/7564c66573d2/work/baseline/public/no-one-can-hear-you-scream/tests/church-pew-contact.test.js:59:43)
+      at Test.runInAsyncScope (node:internal/test_runner/test:882:14)
+      at Test.run (node:internal/test_runner/test:1432:25)
+      at Test.processPendingSubtests (node:internal/test_runner/test:1004:18)
+      at Test.postRun (node:internal/test_runner/test:1572:19)
+      at Test.run (node:internal/test_runner/test:1497:12)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:1004:7) {
+    generatedMessage: true,
+    code: 'ERR_ASSERTION',
+    actual: undefined,
+    expected: true,
+    operator: '==',
+    diff: 'simple'
+  }
