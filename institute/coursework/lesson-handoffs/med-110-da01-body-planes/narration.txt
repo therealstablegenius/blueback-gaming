@@ -1,0 +1,25 @@
+Body Planes: Slice, Rotate, Describe — narration transcript
+
+[Boundary]
+This is educational anatomy only. It is not diagnosis, treatment, patient-specific imaging interpretation, or professional certification.
+
+[Reference frame]
+Begin in anatomical position: upright, feet forward, arms at the sides, palms facing forward. The model's left and right remain the model's left and right when the camera moves.
+
+[Sagittal]
+A sagittal plane divides right and left portions. At the midline it is midsagittal. Parallel but off-center is parasagittal.
+
+[Frontal]
+A frontal, or coronal, plane divides anterior or front from posterior or back.
+
+[Transverse]
+A transverse plane divides superior or upper from inferior or lower portions.
+
+[Layers]
+When a layer is hidden, it remains in the model. Restore the layer to test visibility. This is a model observation, not a clinical conclusion.
+
+[Lab]
+Run five trials: anatomical position, midsagittal, parasagittal, frontal, and transverse. Rotate the camera twice, toggle one layer, restore it, and record the plane, regions, evidence, and limitation. Use the text table if the canvas is unavailable.
+
+[Close]
+A reproducible description names the model frame, plane or view, observed structure, supporting action, and limitation.
