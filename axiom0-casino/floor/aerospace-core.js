@@ -1,6 +1,6 @@
 /**
  * ============================================================================
- * BLUEBACK GAMING — HYPER-AEROSPACE SIMULATION KERNEL (v6.15) · Howard Rice
+ * BLUEBACK GAMING — HYPER-AEROSPACE SIMULATION KERNEL (v6.16) · Howard Rice
  * ============================================================================
  * Architecture Standards:
  *  - NASA Power-of-Ten Flight Software Rules (zero dynamic allocation in step,
@@ -25,6 +25,9 @@
  *  - v6.15: Zero-GC deterministic induced drag (CDi = kInd * CL^2) + optional Prandtl-Glauert compressibility on CL (subsonic).
  *           Applied after base CL (incl. ground effect). Defaults (kInd=0, no compress) preserve exact prior lockstep/short-run.
  *           Advances highest-spec protocol (induced drag fidelity, compressibility, zero-GC, determinism, edge-case robustness).
+ *  - v6.16: Zero-GC deterministic lift force perpendicular to relative airspeed (Gram-Schmidt of world-up orthogonal to V_rel).
+ *           When CL/cla/cl0/groundEffect/kInd are zero, identical to prior. Improves non-level and high-alpha fidelity.
+ *           Defaults preserve exact prior short-run/lockstep numerical behavior.
  * ============================================================================
  */
 
@@ -312,7 +315,7 @@ export class HyperAerospaceCore {
       fx -= relVx * scale;
       fy -= relVy * scale;
       fz -= relVz * scale;
-      // Ground-effect lift + induced drag + optional compressibility (zero-GC, defaults off preserve prior lockstep)
+      // Ground-effect lift + induced drag + optional compressibility + perpendicular lift direction (zero-GC, defaults off preserve prior lockstep)
       if (this.cla !== 0.0 || this.cl0 !== 0.0 || this.groundEffect !== 0.0 || this.kInd !== 0.0) {
         const horiz = Math.hypot(relVx, relVz);
         const alpha = horiz > 0.1 ? Math.atan2(relVy, horiz) : 0.0;
@@ -326,7 +329,21 @@ export class HyperAerospaceCore {
           cl *= pg;
         }
         const lift = qBar * this.refArea * cl;
-        fy += lift;
+        // Proper lift direction: perpendicular to V_rel, biased toward world-up (Gram-Schmidt). Zero-GC.
+        const invRel = 1.0 / relSpeed;
+        const dotUp = relVy; // up = (0,1,0)
+        let liftDirX = - (dotUp * invRel) * (relVx * invRel);
+        let liftDirY = 1.0 - (dotUp * invRel) * (relVy * invRel);
+        let liftDirZ = - (dotUp * invRel) * (relVz * invRel);
+        const liftDirMag = Math.hypot(liftDirX, liftDirY, liftDirZ);
+        if (liftDirMag > 1e-6) {
+          const liftScale = lift / liftDirMag;
+          fx += liftDirX * liftScale;
+          fy += liftDirY * liftScale;
+          fz += liftDirZ * liftScale;
+        } else {
+          fy += lift; // degenerate fallback (pure vertical flight)
+        }
         // Induced drag from CL^2 (zero-GC)
         if (this.kInd !== 0.0) {
           const cdi = this.kInd * cl * cl;
