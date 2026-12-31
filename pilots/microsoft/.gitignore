@@ -8,6 +8,7 @@ blueback-signal-cohort*.csv
 cost-review/*.json
 !cost-review/budget.json
 !cost-review/synthetic-review.json
+!cost-review/azure-budget.json
 __pycache__/
 *.pyc
 .env

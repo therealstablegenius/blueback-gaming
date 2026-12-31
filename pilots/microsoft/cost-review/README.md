@@ -40,3 +40,29 @@ Use UTF-8 comma-separated files with a header row. Extra columns are ignored. He
 - A positive `change_usd` triggers `spend_increased` for any increase from the preceding calendar month. A nonpositive prior total makes `change_pct` unavailable. A value of 50.00 means a 50% increase.
 - No records for the target month stops the run. An absent prior month yields a warning and null comparisons. In an available month, a category with no matching records contributes zero. This assumes complete input.
 - Overlapping months across files are rejected to prevent double counting. The tool cannot detect incomplete exports, duplicate lines within one file, or changes in billing scope or accounting basis. It uses the supplied headers and tag convention. Tests used synthetic data only.
+
+## Addendum — 2026-12-31: the real Azure budget of record, and what stays synthetic
+
+[BUILD-COMPLETED 2026-12-31, under Howard's "Improve it prepare for migration" directive.]
+
+The subscription's actual figures, from the 2026-12-28 audit, are recorded in
+[`azure-budget.json`](azure-budget.json): the Azure Cost Management budget
+**Blueback-Gaming-Stage-1 allows $100 per month** at subscription level, and
+the **$200 credit expires 2027-01-21**, as does the paid Standard Support
+plan. Those are the real numbers the migration prepares against.
+
+`budget.json` in this folder is **not** that budget, and it deliberately
+stays at $0 for every row. It holds this tool's local per-row review limits
+for the pilot, and the pilot is unprovisioned under a $0 new-spending rule —
+any positive charge reviewed against it is flagged, which is the behavior
+the tests assert. The $100 subscription budget has no per-row split: no
+allocation of it across blueprint rows has been decided, and this folder
+does not invent one. When Howard allocates the $100 across rows, per-row
+limits for real exports are set at that time, in a private budget file kept
+out of the repository.
+
+`synthetic-costs.csv` and `synthetic-review.json` are **synthetic fixtures**
+— invented amounts that exist only to test `review.py`. No real Azure costs
+exist yet: nothing is deployed in Azure, so there are no real cost rows to
+review. The first real export, when the Part B sitting has landed and a
+billing cycle exists, is handled by the "Review a real month" steps above.
