@@ -1,0 +1,23 @@
+127.0.0.1 - - [31/Dec/2026 04:48:40] "GET /the-don/index.html HTTP/1.1" 200 -
+127.0.0.1 - - [31/Dec/2026 04:48:40] "GET /the-don/the-don.css HTTP/1.1" 200 -
+127.0.0.1 - - [31/Dec/2026 04:48:40] "GET /the-don/campaign.js HTTP/1.1" 200 -
+127.0.0.1 - - [31/Dec/2026 04:48:40] "GET /the-don/game-core.js HTTP/1.1" 200 -
+127.0.0.1 - - [31/Dec/2026 04:48:40] "GET /the-don/render.js HTTP/1.1" 200 -
+127.0.0.1 - - [31/Dec/2026 04:48:41] "GET /the-don/atlas.js HTTP/1.1" 200 -
+127.0.0.1 - - [31/Dec/2026 04:48:41] "GET /the-don/narration-player.js HTTP/1.1" 200 -
+127.0.0.1 - - [31/Dec/2026 04:48:41] "GET /the-don/caption-timeline.js HTTP/1.1" 200 -
+127.0.0.1 - - [31/Dec/2026 04:48:41] "GET /the-don/companion-presentation.js HTTP/1.1" 200 -
+127.0.0.1 - - [31/Dec/2026 04:48:41] "GET /the-don/character-runtime.js HTTP/1.1" 200 -
+127.0.0.1 - - [31/Dec/2026 04:48:41] "GET /casino-floor/three.module.js HTTP/1.1" 200 -
+127.0.0.1 - - [31/Dec/2026 04:48:41] "GET /the-don/environment-palm.js HTTP/1.1" 200 -
+127.0.0.1 - - [31/Dec/2026 04:48:41] "GET /the-don/character-rig.js HTTP/1.1" 200 -
+127.0.0.1 - - [31/Dec/2026 04:48:41] "GET /the-don/environment-crate.js HTTP/1.1" 200 -
+127.0.0.1 - - [31/Dec/2026 04:48:41] "GET /the-don/speech-envelope.js HTTP/1.1" 200 -
+127.0.0.1 - - [31/Dec/2026 04:48:41] "GET /the-don/character-spirit.js HTTP/1.1" 200 -
+127.0.0.1 - - [31/Dec/2026 04:48:41] "GET /the-don/character-humor.js HTTP/1.1" 200 -
+127.0.0.1 - - [31/Dec/2026 04:48:46] "GET /the-don/narration/manifest.json HTTP/1.1" 200 -
+127.0.0.1 - - [31/Dec/2026 04:48:46] "GET /casino-floor/game-input.js HTTP/1.1" 200 -
+127.0.0.1 - - [31/Dec/2026 04:48:50] "GET /the-don/narration/opening.mp3 HTTP/1.1" 200 -
+127.0.0.1 - - [31/Dec/2026 04:48:58] "GET /the-don/narration/cue-0217.mp3 HTTP/1.1" 200 -
+127.0.0.1 - - [31/Dec/2026 04:48:58] "GET /the-don/narration/ending-1.mp3 HTTP/1.1" 200 -
+{"profile": "touch", "outcome": "complete", "expect": "after", "mediaBefore": 1, "media": [{"file": "ending-1.mp3", "t": 0.451972, "paused": false, "ended": false, "peak": 0.23181298511828818, "blocks": 2, "events": [{"type": "playing", "t": 0}], "error": null, "count": 3}], "sequence": [{"file": "cue-0217.mp3", "events": [{"type": "pause", "t": 0}], "ended": false}, {"file": "ending-1.mp3", "events": [{"type": "playing", "t": 0}], "ended": false}], "movement": 1.8000000000000043, "pauseFrozen": true, "resultTextUnchanged": true, "saveUnchanged": true, "pageErrors": [], "failedRequests": []}
