@@ -2,6 +2,7 @@
 // /api/institute/* reach the registrar worker with "/api/institute" swapped
 // for "/api"; its records live in <dataDir>/institute.sqlite, separate from
 // the casino ledger, and are backed up with it (backup.mjs copies every .sqlite).
+import {studyExports} from './study-exports.mjs';
 import path from 'node:path';
 import {openCampus} from '../institute/coursework/campus.mjs';
 import registrar from '../institute/src/worker.mjs';
@@ -20,9 +21,11 @@ export function mountInstitute({ dataDir, env = process.env, origin }) {
     ASSETS: { fetch: async () => new Response('Not found', { status: 404 }) },
   };
 
+  const study = studyExports(env);
   let campus;
   async function handle(req, res) {
     try {
+      if (await study(req,res)) return;
       const chunks = [];
       let size = 0;
       for await (const c of req) {
