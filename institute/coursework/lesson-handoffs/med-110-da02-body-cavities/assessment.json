@@ -1,0 +1,59 @@
+{
+  "lessonId": "MED-110-DA02",
+  "assessmentType": "formative-practice",
+  "roomSeparation": "Assessment is outside the interactive simulator room.",
+  "mastery": {
+    "requiredCorrect": 5,
+    "itemCount": 6,
+    "criticalItems": [1, 4],
+    "retry": true,
+    "remediation": "Replay the parent/subdivision action path and the accessible table row tied to each missed item."
+  },
+  "privacy": "Use synthetic or device-local attempts only; do not collect names, contact information, or telemetry.",
+  "questions": [
+    {
+      "id": 1,
+      "prompt": "Which two subdivisions belong directly to the dorsal/posterior cavity in this lesson?",
+      "choices": ["Cranial and vertebral/spinal", "Thoracic and pelvic", "Abdominal and thoracic", "Pericardial and pleural"],
+      "answerIndex": 0,
+      "rationale": "The dorsal cavity is taught as cranial plus vertebral/spinal. The other choices mix ventral subdivisions or membranes/cavities at a different level.",
+      "critical": true
+    },
+    {
+      "id": 2,
+      "prompt": "A learner selects the ventral cavity and then the thoracic subdivision. Which representative layer should appear in the teaching model?",
+      "choices": ["Brain", "Lung placeholders", "Spinal cord", "Cranial bone only"],
+      "answerIndex": 1,
+      "rationale": "The thoracic subdivision is the chest compartment, so the model uses paired lung placeholders as representative contents."
+    },
+    {
+      "id": 3,
+      "prompt": "What is the safest interpretation of the phrase 'contains' in this lesson?",
+      "choices": ["It is a complete patient-specific diagnosis", "It names every structure in the region", "It identifies a representative teaching relationship", "It proves professional readiness"],
+      "answerIndex": 2,
+      "rationale": "The model is intentionally representative and educational; it does not claim an exhaustive clinical interpretation or credential."
+    },
+    {
+      "id": 4,
+      "prompt": "After hiding the brain layer, the cranial boundary remains and the layer returns when toggled on. What evidence does this support?",
+      "choices": ["The cavity was deleted", "The camera changed anatomy", "The representative layer was hidden and restored", "The model diagnosed a condition"],
+      "answerIndex": 2,
+      "rationale": "A reversible visibility change supports a layer-state explanation, not removal, diagnosis, or a change in anatomical frame.",
+      "critical": true
+    },
+    {
+      "id": 5,
+      "prompt": "Which description is most reproducible?",
+      "choices": ["It is over there.", "Dorsal cavity → cranial subdivision; posterior view; cavity and brain layers visible; representative only.", "The patient has a brain problem.", "Zoomed in."],
+      "answerIndex": 1,
+      "rationale": "The template records cavity, subdivision, view, visible layers, and a limitation without making a clinical claim."
+    },
+    {
+      "id": 6,
+      "prompt": "If WebGL is unavailable, what should the learner receive?",
+      "choices": ["No lesson at all", "A keyboard-navigable table with the same hierarchy and explicit limitations", "A simulated clinical result", "An automatically assigned readiness credential"],
+      "answerIndex": 1,
+      "rationale": "The fallback preserves the learning objective without inventing an observation or claiming a credential."
+    }
+  ]
+}
