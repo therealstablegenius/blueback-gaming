@@ -1,0 +1,1082 @@
+[
+  {
+    "variant": "baseline",
+    "mode": "desktop",
+    "start": {
+      "state": "play",
+      "lvlIdx": 0,
+      "P": {
+        "x": 60,
+        "y": 430,
+        "w": 22,
+        "h": 40,
+        "vx": 0,
+        "vy": 0,
+        "ground": true,
+        "face": 1,
+        "cool": 0
+      },
+      "guards": [
+        {
+          "x": 822.4000000000001,
+          "y": 430,
+          "w": 24,
+          "h": 40,
+          "min": 760,
+          "max": 960,
+          "dir": 1,
+          "speed": 1.2,
+          "alive": true,
+          "hp": 1,
+          "boss": false
+        }
+      ],
+      "camX": 0,
+      "tick": 2,
+      "held": {},
+      "touch": {},
+      "items": [],
+      "endText": ""
+    },
+    "walk": {
+      "state": "play",
+      "lvlIdx": 0,
+      "P": {
+        "x": 104.20000000000006,
+        "y": 430,
+        "w": 22,
+        "h": 40,
+        "vx": 3.4,
+        "vy": 0,
+        "ground": true,
+        "face": 1,
+        "cool": 0
+      },
+      "guards": [
+        {
+          "x": 838.0000000000007,
+          "y": 430,
+          "w": 24,
+          "h": 40,
+          "min": 760,
+          "max": 960,
+          "dir": 1,
+          "speed": 1.2,
+          "alive": true,
+          "hp": 1,
+          "boss": false
+        }
+      ],
+      "camX": 0,
+      "tick": 15,
+      "held": {
+        "right": true
+      },
+      "touch": {},
+      "items": [],
+      "endText": ""
+    },
+    "stop": {
+      "state": "play",
+      "lvlIdx": 0,
+      "P": {
+        "x": 104.20000000000006,
+        "y": 430,
+        "w": 22,
+        "h": 40,
+        "vx": 0,
+        "vy": 0,
+        "ground": true,
+        "face": 1,
+        "cool": 0
+      },
+      "guards": [
+        {
+          "x": 840.4000000000008,
+          "y": 430,
+          "w": 24,
+          "h": 40,
+          "min": 760,
+          "max": 960,
+          "dir": 1,
+          "speed": 1.2,
+          "alive": true,
+          "hp": 1,
+          "boss": false
+        }
+      ],
+      "camX": 0,
+      "tick": 17,
+      "held": {
+        "right": false
+      },
+      "touch": {},
+      "items": [],
+      "endText": ""
+    },
+    "jump": {
+      "state": "play",
+      "lvlIdx": 0,
+      "P": {
+        "x": 104.20000000000006,
+        "y": 345.4,
+        "w": 22,
+        "h": 40,
+        "vx": 0,
+        "vy": -6.920000000000005,
+        "ground": false,
+        "face": 1,
+        "cool": 0
+      },
+      "guards": [
+        {
+          "x": 851.2000000000012,
+          "y": 430,
+          "w": 24,
+          "h": 40,
+          "min": 760,
+          "max": 960,
+          "dir": 1,
+          "speed": 1.2,
+          "alive": true,
+          "hp": 1,
+          "boss": false
+        }
+      ],
+      "camX": 0,
+      "tick": 26,
+      "held": {
+        "right": false,
+        "jump": true
+      },
+      "touch": {},
+      "items": [],
+      "endText": ""
+    },
+    "land": {
+      "state": "play",
+      "lvlIdx": 0,
+      "P": {
+        "x": 104.20000000000006,
+        "y": 430,
+        "w": 22,
+        "h": 40,
+        "vx": 0,
+        "vy": 0,
+        "ground": true,
+        "face": 1,
+        "cool": 0
+      },
+      "guards": [
+        {
+          "x": 905.2000000000032,
+          "y": 430,
+          "w": 24,
+          "h": 40,
+          "min": 760,
+          "max": 960,
+          "dir": 1,
+          "speed": 1.2,
+          "alive": true,
+          "hp": 1,
+          "boss": false
+        }
+      ],
+      "camX": 0,
+      "tick": 71,
+      "held": {
+        "right": false,
+        "jump": false
+      },
+      "touch": {},
+      "items": [],
+      "endText": ""
+    },
+    "reverse": {
+      "state": "play",
+      "lvlIdx": 0,
+      "P": {
+        "x": 87.20000000000003,
+        "y": 430,
+        "w": 22,
+        "h": 40,
+        "vx": -3.4,
+        "vy": 0,
+        "ground": true,
+        "face": -1,
+        "cool": 0
+      },
+      "guards": [
+        {
+          "x": 911.2000000000035,
+          "y": 430,
+          "w": 24,
+          "h": 40,
+          "min": 760,
+          "max": 960,
+          "dir": 1,
+          "speed": 1.2,
+          "alive": true,
+          "hp": 1,
+          "boss": false
+        }
+      ],
+      "camX": 0,
+      "tick": 76,
+      "held": {
+        "right": false,
+        "jump": false,
+        "left": true
+      },
+      "touch": {},
+      "items": [],
+      "endText": ""
+    },
+    "end": {
+      "state": "end",
+      "lvlIdx": 8,
+      "P": {
+        "x": 650,
+        "y": 430,
+        "w": 22,
+        "h": 40,
+        "vx": 0,
+        "vy": 0,
+        "ground": false,
+        "face": 1,
+        "cool": 0
+      },
+      "guards": [],
+      "camX": 266,
+      "tick": 0,
+      "held": {
+        "right": false,
+        "jump": false,
+        "left": false
+      },
+      "touch": {},
+      "items": [],
+      "endText": "Rell tears the contract in half and drops it in the river. The ice breaks on the current. He walks up the bank toward the lights and does not look back."
+    },
+    "page_errors": [],
+    "http_errors": [],
+    "external_requests": [],
+    "captures": [
+      "idle",
+      "walk",
+      "jump",
+      "boss",
+      "dorsey"
+    ]
+  },
+  {
+    "variant": "candidate",
+    "mode": "desktop",
+    "start": {
+      "state": "play",
+      "lvlIdx": 0,
+      "P": {
+        "x": 60,
+        "y": 430,
+        "w": 22,
+        "h": 40,
+        "vx": 0,
+        "vy": 0,
+        "ground": true,
+        "face": 1,
+        "cool": 0
+      },
+      "guards": [
+        {
+          "x": 822.4000000000001,
+          "y": 430,
+          "w": 24,
+          "h": 40,
+          "min": 760,
+          "max": 960,
+          "dir": 1,
+          "speed": 1.2,
+          "alive": true,
+          "hp": 1,
+          "boss": false
+        }
+      ],
+      "camX": 0,
+      "tick": 2,
+      "held": {},
+      "touch": {},
+      "items": [],
+      "endText": ""
+    },
+    "walk": {
+      "state": "play",
+      "lvlIdx": 0,
+      "P": {
+        "x": 104.20000000000006,
+        "y": 430,
+        "w": 22,
+        "h": 40,
+        "vx": 3.4,
+        "vy": 0,
+        "ground": true,
+        "face": 1,
+        "cool": 0
+      },
+      "guards": [
+        {
+          "x": 838.0000000000007,
+          "y": 430,
+          "w": 24,
+          "h": 40,
+          "min": 760,
+          "max": 960,
+          "dir": 1,
+          "speed": 1.2,
+          "alive": true,
+          "hp": 1,
+          "boss": false
+        }
+      ],
+      "camX": 0,
+      "tick": 15,
+      "held": {
+        "right": true
+      },
+      "touch": {},
+      "items": [],
+      "endText": ""
+    },
+    "stop": {
+      "state": "play",
+      "lvlIdx": 0,
+      "P": {
+        "x": 104.20000000000006,
+        "y": 430,
+        "w": 22,
+        "h": 40,
+        "vx": 0,
+        "vy": 0,
+        "ground": true,
+        "face": 1,
+        "cool": 0
+      },
+      "guards": [
+        {
+          "x": 840.4000000000008,
+          "y": 430,
+          "w": 24,
+          "h": 40,
+          "min": 760,
+          "max": 960,
+          "dir": 1,
+          "speed": 1.2,
+          "alive": true,
+          "hp": 1,
+          "boss": false
+        }
+      ],
+      "camX": 0,
+      "tick": 17,
+      "held": {
+        "right": false
+      },
+      "touch": {},
+      "items": [],
+      "endText": ""
+    },
+    "jump": {
+      "state": "play",
+      "lvlIdx": 0,
+      "P": {
+        "x": 104.20000000000006,
+        "y": 345.4,
+        "w": 22,
+        "h": 40,
+        "vx": 0,
+        "vy": -6.920000000000005,
+        "ground": false,
+        "face": 1,
+        "cool": 0
+      },
+      "guards": [
+        {
+          "x": 851.2000000000012,
+          "y": 430,
+          "w": 24,
+          "h": 40,
+          "min": 760,
+          "max": 960,
+          "dir": 1,
+          "speed": 1.2,
+          "alive": true,
+          "hp": 1,
+          "boss": false
+        }
+      ],
+      "camX": 0,
+      "tick": 26,
+      "held": {
+        "right": false,
+        "jump": true
+      },
+      "touch": {},
+      "items": [],
+      "endText": ""
+    },
+    "land": {
+      "state": "play",
+      "lvlIdx": 0,
+      "P": {
+        "x": 104.20000000000006,
+        "y": 430,
+        "w": 22,
+        "h": 40,
+        "vx": 0,
+        "vy": 0,
+        "ground": true,
+        "face": 1,
+        "cool": 0
+      },
+      "guards": [
+        {
+          "x": 905.2000000000032,
+          "y": 430,
+          "w": 24,
+          "h": 40,
+          "min": 760,
+          "max": 960,
+          "dir": 1,
+          "speed": 1.2,
+          "alive": true,
+          "hp": 1,
+          "boss": false
+        }
+      ],
+      "camX": 0,
+      "tick": 71,
+      "held": {
+        "right": false,
+        "jump": false
+      },
+      "touch": {},
+      "items": [],
+      "endText": ""
+    },
+    "reverse": {
+      "state": "play",
+      "lvlIdx": 0,
+      "P": {
+        "x": 87.20000000000003,
+        "y": 430,
+        "w": 22,
+        "h": 40,
+        "vx": -3.4,
+        "vy": 0,
+        "ground": true,
+        "face": -1,
+        "cool": 0
+      },
+      "guards": [
+        {
+          "x": 911.2000000000035,
+          "y": 430,
+          "w": 24,
+          "h": 40,
+          "min": 760,
+          "max": 960,
+          "dir": 1,
+          "speed": 1.2,
+          "alive": true,
+          "hp": 1,
+          "boss": false
+        }
+      ],
+      "camX": 0,
+      "tick": 76,
+      "held": {
+        "right": false,
+        "jump": false,
+        "left": true
+      },
+      "touch": {},
+      "items": [],
+      "endText": ""
+    },
+    "end": {
+      "state": "end",
+      "lvlIdx": 8,
+      "P": {
+        "x": 650,
+        "y": 430,
+        "w": 22,
+        "h": 40,
+        "vx": 0,
+        "vy": 0,
+        "ground": false,
+        "face": 1,
+        "cool": 0
+      },
+      "guards": [],
+      "camX": 266,
+      "tick": 0,
+      "held": {
+        "right": false,
+        "jump": false,
+        "left": false
+      },
+      "touch": {},
+      "items": [],
+      "endText": "Rell tears the contract in half and drops it in the river. The ice breaks on the current. He walks up the bank toward the lights and does not look back."
+    },
+    "page_errors": [],
+    "http_errors": [],
+    "external_requests": [],
+    "captures": [
+      "idle",
+      "walk",
+      "jump",
+      "boss",
+      "dorsey"
+    ]
+  },
+  {
+    "variant": "baseline",
+    "mode": "touch",
+    "start": {
+      "state": "play",
+      "lvlIdx": 0,
+      "P": {
+        "x": 60,
+        "y": 430,
+        "w": 22,
+        "h": 40,
+        "vx": 0,
+        "vy": 0,
+        "ground": true,
+        "face": 1,
+        "cool": 0
+      },
+      "guards": [
+        {
+          "x": 822.4000000000001,
+          "y": 430,
+          "w": 24,
+          "h": 40,
+          "min": 760,
+          "max": 960,
+          "dir": 1,
+          "speed": 1.2,
+          "alive": true,
+          "hp": 1,
+          "boss": false
+        }
+      ],
+      "camX": 0,
+      "tick": 2,
+      "held": {},
+      "touch": {},
+      "items": [],
+      "endText": ""
+    },
+    "walk": {
+      "state": "play",
+      "lvlIdx": 0,
+      "P": {
+        "x": 104.20000000000006,
+        "y": 430,
+        "w": 22,
+        "h": 40,
+        "vx": 3.4,
+        "vy": 0,
+        "ground": true,
+        "face": 1,
+        "cool": 0
+      },
+      "guards": [
+        {
+          "x": 838.0000000000007,
+          "y": 430,
+          "w": 24,
+          "h": 40,
+          "min": 760,
+          "max": 960,
+          "dir": 1,
+          "speed": 1.2,
+          "alive": true,
+          "hp": 1,
+          "boss": false
+        }
+      ],
+      "camX": 0,
+      "tick": 15,
+      "held": {},
+      "touch": {
+        "right": true
+      },
+      "items": [],
+      "endText": ""
+    },
+    "stop": {
+      "state": "play",
+      "lvlIdx": 0,
+      "P": {
+        "x": 104.20000000000006,
+        "y": 430,
+        "w": 22,
+        "h": 40,
+        "vx": 0,
+        "vy": 0,
+        "ground": true,
+        "face": 1,
+        "cool": 0
+      },
+      "guards": [
+        {
+          "x": 840.4000000000008,
+          "y": 430,
+          "w": 24,
+          "h": 40,
+          "min": 760,
+          "max": 960,
+          "dir": 1,
+          "speed": 1.2,
+          "alive": true,
+          "hp": 1,
+          "boss": false
+        }
+      ],
+      "camX": 0,
+      "tick": 17,
+      "held": {},
+      "touch": {
+        "right": false
+      },
+      "items": [],
+      "endText": ""
+    },
+    "jump": {
+      "state": "play",
+      "lvlIdx": 0,
+      "P": {
+        "x": 104.20000000000006,
+        "y": 345.4,
+        "w": 22,
+        "h": 40,
+        "vx": 0,
+        "vy": -6.920000000000005,
+        "ground": false,
+        "face": 1,
+        "cool": 0
+      },
+      "guards": [
+        {
+          "x": 851.2000000000012,
+          "y": 430,
+          "w": 24,
+          "h": 40,
+          "min": 760,
+          "max": 960,
+          "dir": 1,
+          "speed": 1.2,
+          "alive": true,
+          "hp": 1,
+          "boss": false
+        }
+      ],
+      "camX": 0,
+      "tick": 26,
+      "held": {},
+      "touch": {
+        "right": false,
+        "jump": true
+      },
+      "items": [],
+      "endText": ""
+    },
+    "land": {
+      "state": "play",
+      "lvlIdx": 0,
+      "P": {
+        "x": 104.20000000000006,
+        "y": 430,
+        "w": 22,
+        "h": 40,
+        "vx": 0,
+        "vy": 0,
+        "ground": true,
+        "face": 1,
+        "cool": 0
+      },
+      "guards": [
+        {
+          "x": 905.2000000000032,
+          "y": 430,
+          "w": 24,
+          "h": 40,
+          "min": 760,
+          "max": 960,
+          "dir": 1,
+          "speed": 1.2,
+          "alive": true,
+          "hp": 1,
+          "boss": false
+        }
+      ],
+      "camX": 0,
+      "tick": 71,
+      "held": {},
+      "touch": {
+        "right": false,
+        "jump": false
+      },
+      "items": [],
+      "endText": ""
+    },
+    "reverse": {
+      "state": "play",
+      "lvlIdx": 0,
+      "P": {
+        "x": 87.20000000000003,
+        "y": 430,
+        "w": 22,
+        "h": 40,
+        "vx": -3.4,
+        "vy": 0,
+        "ground": true,
+        "face": -1,
+        "cool": 0
+      },
+      "guards": [
+        {
+          "x": 911.2000000000035,
+          "y": 430,
+          "w": 24,
+          "h": 40,
+          "min": 760,
+          "max": 960,
+          "dir": 1,
+          "speed": 1.2,
+          "alive": true,
+          "hp": 1,
+          "boss": false
+        }
+      ],
+      "camX": 0,
+      "tick": 76,
+      "held": {},
+      "touch": {
+        "right": false,
+        "jump": false,
+        "left": true
+      },
+      "items": [],
+      "endText": ""
+    },
+    "end": {
+      "state": "end",
+      "lvlIdx": 8,
+      "P": {
+        "x": 650,
+        "y": 430,
+        "w": 22,
+        "h": 40,
+        "vx": 0,
+        "vy": 0,
+        "ground": false,
+        "face": 1,
+        "cool": 0
+      },
+      "guards": [],
+      "camX": 266,
+      "tick": 0,
+      "held": {},
+      "touch": {
+        "right": false,
+        "jump": false,
+        "left": false
+      },
+      "items": [],
+      "endText": "Rell tears the contract in half and drops it in the river. The ice breaks on the current. He walks up the bank toward the lights and does not look back."
+    },
+    "page_errors": [],
+    "http_errors": [],
+    "external_requests": [],
+    "captures": [
+      "idle",
+      "walk",
+      "jump",
+      "boss",
+      "dorsey"
+    ]
+  },
+  {
+    "variant": "candidate",
+    "mode": "touch",
+    "start": {
+      "state": "play",
+      "lvlIdx": 0,
+      "P": {
+        "x": 60,
+        "y": 430,
+        "w": 22,
+        "h": 40,
+        "vx": 0,
+        "vy": 0,
+        "ground": true,
+        "face": 1,
+        "cool": 0
+      },
+      "guards": [
+        {
+          "x": 822.4000000000001,
+          "y": 430,
+          "w": 24,
+          "h": 40,
+          "min": 760,
+          "max": 960,
+          "dir": 1,
+          "speed": 1.2,
+          "alive": true,
+          "hp": 1,
+          "boss": false
+        }
+      ],
+      "camX": 0,
+      "tick": 2,
+      "held": {},
+      "touch": {},
+      "items": [],
+      "endText": ""
+    },
+    "walk": {
+      "state": "play",
+      "lvlIdx": 0,
+      "P": {
+        "x": 104.20000000000006,
+        "y": 430,
+        "w": 22,
+        "h": 40,
+        "vx": 3.4,
+        "vy": 0,
+        "ground": true,
+        "face": 1,
+        "cool": 0
+      },
+      "guards": [
+        {
+          "x": 838.0000000000007,
+          "y": 430,
+          "w": 24,
+          "h": 40,
+          "min": 760,
+          "max": 960,
+          "dir": 1,
+          "speed": 1.2,
+          "alive": true,
+          "hp": 1,
+          "boss": false
+        }
+      ],
+      "camX": 0,
+      "tick": 15,
+      "held": {},
+      "touch": {
+        "right": true
+      },
+      "items": [],
+      "endText": ""
+    },
+    "stop": {
+      "state": "play",
+      "lvlIdx": 0,
+      "P": {
+        "x": 104.20000000000006,
+        "y": 430,
+        "w": 22,
+        "h": 40,
+        "vx": 0,
+        "vy": 0,
+        "ground": true,
+        "face": 1,
+        "cool": 0
+      },
+      "guards": [
+        {
+          "x": 840.4000000000008,
+          "y": 430,
+          "w": 24,
+          "h": 40,
+          "min": 760,
+          "max": 960,
+          "dir": 1,
+          "speed": 1.2,
+          "alive": true,
+          "hp": 1,
+          "boss": false
+        }
+      ],
+      "camX": 0,
+      "tick": 17,
+      "held": {},
+      "touch": {
+        "right": false
+      },
+      "items": [],
+      "endText": ""
+    },
+    "jump": {
+      "state": "play",
+      "lvlIdx": 0,
+      "P": {
+        "x": 104.20000000000006,
+        "y": 345.4,
+        "w": 22,
+        "h": 40,
+        "vx": 0,
+        "vy": -6.920000000000005,
+        "ground": false,
+        "face": 1,
+        "cool": 0
+      },
+      "guards": [
+        {
+          "x": 851.2000000000012,
+          "y": 430,
+          "w": 24,
+          "h": 40,
+          "min": 760,
+          "max": 960,
+          "dir": 1,
+          "speed": 1.2,
+          "alive": true,
+          "hp": 1,
+          "boss": false
+        }
+      ],
+      "camX": 0,
+      "tick": 26,
+      "held": {},
+      "touch": {
+        "right": false,
+        "jump": true
+      },
+      "items": [],
+      "endText": ""
+    },
+    "land": {
+      "state": "play",
+      "lvlIdx": 0,
+      "P": {
+        "x": 104.20000000000006,
+        "y": 430,
+        "w": 22,
+        "h": 40,
+        "vx": 0,
+        "vy": 0,
+        "ground": true,
+        "face": 1,
+        "cool": 0
+      },
+      "guards": [
+        {
+          "x": 905.2000000000032,
+          "y": 430,
+          "w": 24,
+          "h": 40,
+          "min": 760,
+          "max": 960,
+          "dir": 1,
+          "speed": 1.2,
+          "alive": true,
+          "hp": 1,
+          "boss": false
+        }
+      ],
+      "camX": 0,
+      "tick": 71,
+      "held": {},
+      "touch": {
+        "right": false,
+        "jump": false
+      },
+      "items": [],
+      "endText": ""
+    },
+    "reverse": {
+      "state": "play",
+      "lvlIdx": 0,
+      "P": {
+        "x": 87.20000000000003,
+        "y": 430,
+        "w": 22,
+        "h": 40,
+        "vx": -3.4,
+        "vy": 0,
+        "ground": true,
+        "face": -1,
+        "cool": 0
+      },
+      "guards": [
+        {
+          "x": 911.2000000000035,
+          "y": 430,
+          "w": 24,
+          "h": 40,
+          "min": 760,
+          "max": 960,
+          "dir": 1,
+          "speed": 1.2,
+          "alive": true,
+          "hp": 1,
+          "boss": false
+        }
+      ],
+      "camX": 0,
+      "tick": 76,
+      "held": {},
+      "touch": {
+        "right": false,
+        "jump": false,
+        "left": true
+      },
+      "items": [],
+      "endText": ""
+    },
+    "end": {
+      "state": "end",
+      "lvlIdx": 8,
+      "P": {
+        "x": 650,
+        "y": 430,
+        "w": 22,
+        "h": 40,
+        "vx": 0,
+        "vy": 0,
+        "ground": false,
+        "face": 1,
+        "cool": 0
+      },
+      "guards": [],
+      "camX": 266,
+      "tick": 0,
+      "held": {},
+      "touch": {
+        "right": false,
+        "jump": false,
+        "left": false
+      },
+      "items": [],
+      "endText": "Rell tears the contract in half and drops it in the river. The ice breaks on the current. He walks up the bank toward the lights and does not look back."
+    },
+    "page_errors": [],
+    "http_errors": [],
+    "external_requests": [],
+    "captures": [
+      "idle",
+      "walk",
+      "jump",
+      "boss",
+      "dorsey"
+    ]
+  }
+]
