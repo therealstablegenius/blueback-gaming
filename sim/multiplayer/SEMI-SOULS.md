@@ -144,3 +144,78 @@ After approval/gates, compare synthetic review workflow task completion and acci
 Exact parent e57b9845: 48/48 focused baseline tests passed. Candidate, Node 24.24.0/Linux: `node --test --test-timeout=15000 sim/multiplayer/sandbox.test.mjs` passed 53/53, zero failures/skips, including strict bootstrap/in-memory-only credentials, expiry at the exact boundary, rotation/revocation/restart, observed backwards clock, isolated quotas and an admitted partial HTTP close deliberately rotated before its body completes. Existing 48 tests preserve prior semantics (review calls migrated to the new bearer). `node sim/multiplayer/demo.mjs` verified identical city snapshot and exact receipt after restart. No geographic data or map content acquired; no browser/live map playability, multi-node, actual staff identity, media transport, security review or full current-main graphics/build/audio/visual/integration gate is claimed. Single shared owner/clock/event-delivery contract remains pending with #229/#230/#234; practice completion is never payable. Current main 08e82d6c was inspected and both production deploys failed; #347 has contemporaneous conflicting observer availability and failed smokes, not a release authorization. Map worker disabled, monitor still restore-capable; no change made to either workflow. No dependencies or provider licensing obligations introduced; actual voice provider and data/media terms remain held.
 
 Six capabilities each have a limited tested development slice; zero production verified. Next: design a bounded audit-safe synthetic review outcome without retaining report text or granting sanctions; agree real moderation/privacy, shared authority and transport lifecycle before integration. Actual concurrent users, D7/D30, invite acceptance, creator retention, conversion, and revenue remain unknown. Illustrative later experiment only: for 100 consenting paired visitors, an assumed +3 pp conversion at assumed $15/member yields $45 incremental gross per month; assuming $30 marginal monthly hosting/moderation test cost leaves $15 before staff, fees, refunds and tax. No telemetry, actual spend, sales, pricing or payment activation.
+
+## Increment 7 — bounded synthetic reviewer-decision audit (Dec 31)
+
+**HOLD, reserve only.** The local fictional sandbox now uses checkpoint schema 6. No changes outside
+`sim/multiplayer/`, no production route or credentials, map runtime, geographic layer, asset,
+NPC, economy or other workstream change. The review action remains *close without sanction* and
+does not alter either visitor, any game permission, voice consent, shop, role, inventory, receipt
+or city revision. It is not a legal finding, real moderation decision, or professional authority.
+
+- An authorized independent reviewer lease can GET `/moderation/decisions`; the same native
+  loopback restrictions, default-off switch, five-minute rotating session, no-store response and
+  shared reviewer request quota apply. The private response is
+  `{fictional:true,decisions:[{id,closedAtMs,outcome:"closed-no-sanction"}]}`.
+  An opaque synthetic report ID is retained to correlate the closure, not a reporter or target ID.
+  No category, original report time, location, text, media, evidence, credentials, global city
+  revision or other player metadata is copied. The opaque ID is linkable by a reviewer who has
+  previously seen the pending report; this is data minimization, not anonymization.
+- The existing exact `POST /moderation/close` body and success shape are unchanged. For a present
+  unexpired report, removal and one decision append commit together in the same SQLite transaction.
+  The server records its own nonnegative clock time, refusing a clock earlier than report creation.
+  Concurrent retries, unknown IDs, previously closed IDs and expired reports cannot fabricate a
+  decision; success remains generic for those no-ops. No user-specified outcome or sanctions.
+  An expired report is not treated as reviewed. A previously admitted close revalidates the
+  original reviewer lease after body read, and rejected storage writes leave both queue and audit
+  unchanged. Original player receipt retries remain immutable and cannot recreate a closed report.
+- At most 64 unexpired decisions; once full, a new closure fails closed with 409
+  `review_decisions_full` rather than evicting an unexpired decision or discarding a report without
+  audit. No-op retries still succeed. The seven-day logical retention clock is independent for
+  pending reports (from creation) and decisions (from closure); they prune on start, review, close
+  and submission, even if reviewer access is disabled. A stopped/idle database does not actively
+  erase, and backward wall-clock movement can delay expiry. This cap and retention are synthetic
+  development choices, not a real privacy policy or production capacity recommendation. Production
+  requires operational safe-capacity handling, real access-control/appeal policy, secure audit
+  retention, clock review, durable authorization and threat modeling. The log is not tamper-proof.
+- Existing schema 5 retains original unexpired report IDs and timestamps; schema 1–4 retain
+  legacy migration semantics (timestamp from migration). All upgrade to an initially empty
+  decision list; past closures are unknowable, not invented. Restore validation rejects duplicate
+  decision IDs, mixed pending/closed IDs, malformed or foreign fields, non-fixed outcomes, and
+  invalid time/count. No existing actual save or asset is opened or modified.
+
+### Evidence and release hold
+
+Exact parent `7071e2187e86bd7792f27967fa69be28f5454f25`: 53/53 focused tests and the two-player
+restart/retry demo reproduced locally. Candidate: Node 24.24.0/Linux
+`node --test --test-timeout=15000 sim/multiplayer/sandbox.test.mjs` — 60/60, zero failures/skips;
+seven new cases for the private projection, idempotent concurrency/restart, independent expiry,
+cap/backpressure/expiry recovery, v5 migration, invalid checkpoint detection and trusted-clock
+rejection; existing rollback and stale-lease checks also assert no incorrect decision. The
+two-client recovery demo again returned identical snapshot and exact receipt after restart.
+Unchanged three selected map fixture tests from main `175f3af813c5e4e5353dbe2b97421af8528f63b5`
+passed (grid, existing address records, tile-edge clipping); five mirrored input blobs matched.
+No external data collection. Only existing fixture code was read. This does **not** prove live
+map boot or playability. Exact current main had failed Cloudflare and Azure workflows; 12:37 CST
+#347 monitor reported 22/34 checks and 0/5 browser smokes, while a separate observer reached
+selected public routes. Existing release/map owner retains diagnosis; no restore, rollback,
+map-expansion or deployment action here. The draft remains behind main. #225 historical failure
+is not a waiver; #227 is development-only. Full current-main build, graphics, audio, visual,
+desktop/mobile-emulated map boot, controls, navigation, assets/WebGL recovery, integration,
+privacy/security checks and explicit approval remain HOLD.
+
+Six limited tested development capabilities, zero production verified. Actual media and reviewer
+identity/staff workflow, shared canonical actor/clock/event delivery and economy remain held.
+#229/#230/#234 coordination: an opaque reviewer decision is internal synthetic moderation only,
+not a payable receipt, cross-device checkpoint, real incident or external event. No new sources,
+provider charges or licensing dependencies. Any voice transport requires separately approved
+provider/media terms and default-deny enforcement.
+
+Next experiment after gates: compare reviewer task success, duplicate closure, expiry and unintended
+data exposure for consenting synthetic tests, without using real reports. Then measure concurrent
+visitors, D7/D30 retention, invited friends, creator return and paid membership conversion using
+authorized aggregate sources only. Illustrative sensitivity, **not forecast or actual revenue**:
+1,000 eligible monthly paired visitors times an assumed one percentage-point incremental conversion
+times assumed $15 membership = $150 incremental gross/month; assumed $50 monthly marginal test
+operations leaves $100 before staff, fees, refunds and taxes. Actual volumes, adoption, operating
+cost and revenue unknown; no pricing, telemetry, purchases or payment activation authorized.

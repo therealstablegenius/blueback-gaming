@@ -18,6 +18,8 @@ const MAX_CELL = 7, MAX_RECEIPTS = 32, MAX_REPORTS_PER_SEAT = 8, MAX_BODY = 1024
 const SESSION_MS = 5 * 60_000;
 export const MODERATOR_SESSION_MS = 5 * 60_000;
 export const REPORT_RETENTION_MS = 7 * 24 * 60 * 60_000;
+export const MAX_REVIEW_DECISIONS = 64;
+const REVIEW_OUTCOME = 'closed-no-sanction';
 const reportId = () => randomBytes(16).toString('hex');
 const validReportId = id => typeof id==='string' && /^[a-f0-9]{32}$/.test(id);
 function reportTime(now) {
@@ -25,9 +27,11 @@ function reportTime(now) {
   if(!Number.isSafeInteger(time)||time<0) fail(503,'moderation_clock_unavailable');
   return time;
 }
-function pruneReports(state,time) {
-  const kept=state.reports.filter(r=>time-r.createdAtMs<REPORT_RETENTION_MS);
-  const changed=kept.length!==state.reports.length; state.reports=kept; return changed;
+function pruneModeration(state,time) {
+  const reports=state.reports.filter(r=>time-r.createdAtMs<REPORT_RETENTION_MS);
+  const decisions=state.reviewDecisions.filter(d=>time-d.closedAtMs<REPORT_RETENTION_MS);
+  const changed=reports.length!==state.reports.length||decisions.length!==state.reviewDecisions.length;
+  state.reports=reports;state.reviewDecisions=decisions;return changed;
 }
 const REASONS = ['harassment', 'unsafe-conduct', 'spam'];
 const DELTAS = { north: [0, -1], south: [0, 1], east: [1, 0], west: [-1, 0] };
@@ -40,13 +44,13 @@ function fault(status, code) { return Object.assign(new Error(code), {status, co
 function other(id) { return SEATS.find(seat => seat !== id); }
 function fail(status, code) { throw fault(status, code); }
 const mintState = () => ({
-  schema: 5, room: ROOM, revision: 0, shop: newShopState(),
+  schema: 6, room: ROOM, revision: 0, shop: newShopState(),
   roles: Object.fromEntries(SEATS.map(id=>[id,newRoleState()])),
   contacts: Object.fromEntries(SEATS.map(id=>[id,newContactState()])),
   players: Object.fromEntries(SEATS.map((id,i) => [id, {
     x: 1+i*4, z: 1, blocked: false, nextSeq: 1, receipts: []
   }])),
-  reports: []
+  reports: [], reviewDecisions: []
 });
 function canonical(body, actor) {
   if (!body || !Number.isSafeInteger(body.seq) || body.seq < 1 || body.seq >= Number.MAX_SAFE_INTEGER) fail(400, 'invalid_sequence');
@@ -66,8 +70,8 @@ function canonical(body, actor) {
 }
 function isCell(n) { return Number.isInteger(n) && n >= 0 && n <= MAX_CELL; }
 function validState(s) {
-  const v2=s?.schema===2,v3=s?.schema===3,v5=s?.schema===5,v4=s?.schema===4||v5;
-  const keys=['schema','room','revision','players','reports',...(v2||v3||v4?['contacts']:[]),...(v3||v4?['roles']:[]),...(v4?['shop']:[])];
+  const v2=s?.schema===2,v3=s?.schema===3,v6=s?.schema===6,v5=s?.schema===5||v6,v4=s?.schema===4||v5;
+  const keys=['schema','room','revision','players','reports',...(v2||v3||v4?['contacts']:[]),...(v3||v4?['roles']:[]),...(v4?['shop']:[]),...(v6?['reviewDecisions']:[])];
   return exact(s,keys) && (s.schema===1 || ((v2||v3||v4)&&exact(s.contacts,SEATS)&&SEATS.every(id=>validContactState(s.contacts[id]))))
     && (!(v3||v4)||(exact(s.roles,SEATS)&&SEATS.every(id=>validRoleState(s.roles[id])))) && (!v4||(validShopState(s.shop)&&!shiftsOverlap(s.shop.shift,s.roles[SHOP.worker].shift))) && s.room === ROOM
     && Number.isSafeInteger(s.revision) && s.revision >= 0 && exact(s.players,SEATS)
@@ -87,7 +91,13 @@ function validState(s) {
     && s.reports.every(r=>exact(r,['reporter','target','reason','revision',...(v5?['id','createdAtMs']:[])])
       && (!v5||(validReportId(r.id)&&Number.isSafeInteger(r.createdAtMs)&&r.createdAtMs>=0)) && SEATS.includes(r.reporter)
       && r.target===other(r.reporter) && REASONS.includes(r.reason)
-      && Number.isSafeInteger(r.revision) && r.revision>0 && r.revision<=s.revision);
+      && Number.isSafeInteger(r.revision) && r.revision>0 && r.revision<=s.revision)
+    && (!v6||(Array.isArray(s.reviewDecisions)&&s.reviewDecisions.length<=MAX_REVIEW_DECISIONS
+      && new Set(s.reviewDecisions.map(d=>d?.id)).size===s.reviewDecisions.length
+      && s.reviewDecisions.length+s.reports.length<=s.revision
+      && s.reviewDecisions.every(d=>exact(d,['id','closedAtMs','outcome'])&&validReportId(d.id)
+        && Number.isSafeInteger(d.closedAtMs)&&d.closedAtMs>=0&&d.outcome===REVIEW_OUTCOME
+        && !s.reports.some(r=>r.id===d.id))));
 }
 function openStore(directory, now) {
   // This store must be isolated and private. Do not point it at existing game saves.
@@ -130,7 +140,7 @@ function openStore(directory, now) {
     };
     const saved=read(); // fail closed, never reset malformed existing state
     const time=reportTime(now);
-    if(saved.schema<5){
+    if(saved.schema<6){
       db.exec('BEGIN IMMEDIATE');
       try {
         if(saved.schema===1)saved.contacts=Object.fromEntries(SEATS.map(id=>[id,newContactState()]));
@@ -138,11 +148,13 @@ function openStore(directory, now) {
         if(saved.schema<4)saved.shop=newShopState();
         // Legacy report timestamps were never collected. Start the retention
         // window at migration rather than silently deleting an unknown-age report.
-        saved.reports=saved.reports.map(r=>({...r,id:reportId(),createdAtMs:time}));
-        saved.schema=5;if(!validState(saved))throw Error('migration failed');
+        if(saved.schema<5)saved.reports=saved.reports.map(r=>({...r,id:reportId(),createdAtMs:time}));
+        // Prior schema had no decision log. Never fabricate closure history.
+        saved.reviewDecisions=[];saved.schema=6;pruneModeration(saved,time);
+        if(!validState(saved))throw Error('migration failed');
         update.run(JSON.stringify(saved));db.exec('COMMIT');
       } catch(e){db.exec('ROLLBACK');throw e;}
-    } else if(pruneReports(saved,time)) {
+    } else if(pruneModeration(saved,time)) {
       db.exec('BEGIN IMMEDIATE');
       try {update.run(JSON.stringify(saved));db.exec('COMMIT');}
       catch(e){db.exec('ROLLBACK');throw e;}
@@ -275,26 +287,36 @@ export async function startSandbox({directory,credentials,moderatorSecret,now=()
     moderatorSession={hash:hash(token),expires,lastSeen:time};
     return {token,expires};
   }
-  function purgeExpiredReports() {
+  function purgeExpiredModeration() {
     const time=reportTime(now);
-    return store.change(s=>({changed:pruneReports(s,time),value:undefined}));
+    return store.change(s=>({changed:pruneModeration(s,time),value:undefined}));
   }
   function reviewReports() {
-    purgeExpiredReports();
+    purgeExpiredModeration();
     // Opaque report IDs and fixed-category synthetic actors only. Do not
     // reveal global city revisions, positions, contacts, credentials or receipts.
     return {fictional:true,reports:store.read().reports.map(({id,reporter,target,reason,createdAtMs})=>({id,reporter,target,reason,createdAtMs}))};
+  }
+  function reviewDecisions() {
+    purgeExpiredModeration();
+    // Only an opaque synthetic report ID, fixed outcome and closure time.
+    // Do not carry reporter, target, category, evidence or any credential forward.
+    return {fictional:true,decisions:store.read().reviewDecisions.map(({id,closedAtMs,outcome})=>({id,closedAtMs,outcome}))};
   }
   function closeReport(body) {
     if(!exact(body,['id'])||!validReportId(body.id))fail(400,'invalid_report_id');
     const time=reportTime(now);
     return store.change(s=>{
-      const expired=pruneReports(s,time);
-      const length=s.reports.length;
-      s.reports=s.reports.filter(r=>r.id!==body.id);
-      // Identical response for closed, expired or unknown IDs: no existence
-      // oracle and retries cannot recreate a report or change city state.
-      return {changed:expired||length!==s.reports.length,value:{accepted:true}};
+      const expired=pruneModeration(s,time), index=s.reports.findIndex(r=>r.id===body.id);
+      // No-op for closed, expired and unknown IDs; no new decision on retry.
+      if(index===-1)return {changed:expired,value:{accepted:true}};
+      if(time<s.reports[index].createdAtMs)fail(503,'moderation_clock_unavailable');
+      // Fail closed instead of silently evicting unexpired audit decisions.
+      // Report removal and the decision must commit in one storage transaction.
+      if(s.reviewDecisions.length>=MAX_REVIEW_DECISIONS)fail(409,'review_decisions_full');
+      s.reports.splice(index,1);
+      s.reviewDecisions.push({id:body.id,closedAtMs:time,outcome:REVIEW_OUTCOME});
+      return {changed:true,value:{accepted:true}};
     });
   }
   function currentVoiceView(actor) {
@@ -333,7 +355,7 @@ export async function startSandbox({directory,credentials,moderatorSecret,now=()
       }
       // Independent native loopback reviewer: the configured capability is
       // only a bootstrap secret, never a bearer token for review/closure.
-      if(['/moderation/session','/moderation/reports','/moderation/close','/moderation/disconnect'].includes(req.url)) {
+      if(['/moderation/session','/moderation/reports','/moderation/decisions','/moderation/close','/moderation/disconnect'].includes(req.url)) {
         if(!moderatorHash)fail(404,'not_found');
         if(req.method==='POST'&&req.url==='/moderation/session'){
           charge('moderator-login');
@@ -348,6 +370,7 @@ export async function startSandbox({directory,credentials,moderatorSecret,now=()
         }
         charge('moderator');
         if(req.method==='GET'&&req.url==='/moderation/reports')return send(res,200,reviewReports());
+        if(req.method==='GET'&&req.url==='/moderation/decisions')return send(res,200,reviewDecisions());
         if(req.method==='POST'&&req.url==='/moderation/close'){
           const b=await jsonBody(req);
           // Recheck the very same session after asynchronous request-body read.
@@ -380,7 +403,7 @@ export async function startSandbox({directory,credentials,moderatorSecret,now=()
         // Session could have been rotated while body was arriving.
         if(authentic(req)!==actor) fail(401,'unauthorized');
         const cmd=canonical(body,actor);
-        if(cmd.type==='report')purgeExpiredReports();
+        if(cmd.type==='report')purgeExpiredModeration();
         return send(res,200,apply(store,actor,cmd,tick,now));
       }
       if(req.method==='POST'&&req.url==='/disconnect') {

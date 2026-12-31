@@ -60,3 +60,14 @@ Schema 5 adds opaque report IDs and a seven-day **synthetic** logical retention 
 ## Dec 30 reserve increment — ephemeral fictional reviewer session
 
 The independent optional synthetic reviewer bootstrap capability is no longer accepted as a review bearer. Native loopback `POST /moderation/session` with exactly `{"secret":"<synthetic bootstrap secret>"}` issues a fresh five-minute bearer for private list and close; subsequent successful login rotates the single lease, `POST /moderation/disconnect` revokes it, and restart, expiry or observed clock rollback invalidate it. Disconnect is allowed even with the normal review quota exhausted. Review credentials are not stored; no new schema, real identity, moderator staff role, sanctions, or media. The close path rechecks the same lease after reading its body, so an admitted delayed close cannot commit after rotation. Existing report retention and durable player receipts are unchanged. 53/53 focused local tests and two-client recovery demo passed. [Detailed contract](SEMI-SOULS.md#increment-6--ephemeral-reviewer-session-dec-30). **HOLD / reserve only** under the December 29 map-expansion pause/stability stop and December 26 release freeze.
+
+## Dec 31 reserve increment — private decision audit
+
+Schema 6 adds an independent reviewer-only, bounded closure audit: opaque report ID, server closure
+time and fixed `closed-no-sanction` outcome only. Atomic closure/retry/recovery, separate seven-day
+logical retention, 64-record fail-closed cap and lossless schema 5 migration preserve existing player
+state. No real reports, sanctions, actual staff role, new credentials, media, outside source or
+payments. Local exact-parent 53/53; candidate 60/60 focused tests and two-player recovery demo passed;
+three selected unchanged pinned-main KC fixture checks passed separately. No full or live map/browser
+gate claimed. [Contract and limits](SEMI-SOULS.md#increment-7--bounded-synthetic-reviewer-decision-audit-dec-31).
+**HOLD / reserve only** under the December 29 map-expansion pause/stability stop and release freeze.
