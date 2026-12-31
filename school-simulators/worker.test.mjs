@@ -33,8 +33,8 @@ test('public campus assets come only from isolated static bundle; shared pages a
  const unknown=await handle(request('/bu-campus.js-extra'),env,upstream);assert.equal(await unknown.text(),'existing game');
 });
 test('school landing gains a simulator entry without replacing existing content',async()=>{
- const html='<nav><a href="/university-directory.html#study" class="my-courses">My Courses</a></nav><a href="/blueback-university/health.html#blood">Blood Tests</a>';
- const patched=patchSchoolLanding(html);assert.match(patched,/bu-simulator-gallery/);assert.match(patched,/Blood Tests/);assert.equal(patchSchoolLanding(patched),patched);
+ const html='<nav><a href="/university-directory.html#study" class="my-courses">My Courses</a><a href="/university-directory.html#practice">Practice all 67 courses</a></nav><a href="/blueback-university/health.html#blood">Blood Tests</a><a href="/practice">Original Institute practice tests</a>';
+ const patched=patchSchoolLanding(html);assert.match(patched,/bu-simulator-gallery/);assert.match(patched,/Blood Tests/);assert.match(patched,/Original Institute practice tests/);assert.equal((patched.match(/href="\/university-directory.html#labs"/g)||[]).length,3);assert.equal(patchSchoolLanding(patched),patched);
  const r=await handle(request('/university'),env,async()=>new Response(html,{headers:{'content-type':'text/html'}}));assert.equal(await r.text(),patched);
  const different=await handle(request('/university-news'),env,async()=>new Response('untouched'));assert.equal(await different.text(),'untouched');
 });
