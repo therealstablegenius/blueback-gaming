@@ -1,0 +1,23 @@
+/* The school header has a full row on phones. No controls float over links. */
+.school .mast { padding-inline: clamp(16px,4vw,40px); }
+.school .mast nav[aria-label="Student links"] a {
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
+}
+.school #bu-simulator-gallery { color: var(--gold,#f6c76b); font-weight: 700; }
+.school #bu-practice-links { display:flex; gap:0 18px; margin: 0 0 12px; flex-wrap:wrap; }
+.school #bu-practice-links a {
+  display:inline-flex; align-items:center; min-height:44px;
+  color: var(--blue,#8dcaff); font-weight:650;
+  text-decoration:underline; text-underline-offset:4px;
+}
+.school #bu-practice-links a:focus-visible,
+.school .mast nav a:focus-visible { outline: 3px solid var(--gold,#f6c76b); outline-offset: 2px; }
+@media (max-width: 660px) {
+  .school .mast nav[aria-label="Student links"] { width:100%; justify-content:space-between; gap:2px 6px; }
+  .school .mast nav[aria-label="Student links"] a { font-size:14px; }
+  .school .mast .my-courses { padding-inline:6px; }
+  .school #bu-practice-links { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:0 8px; }
+}
+@media (max-height: 500px) { .school .top { position:static; } }

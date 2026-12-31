@@ -150,6 +150,10 @@
     {
       "pattern": "bluebackgaming.com/operating-room*",
       "zone_name": "bluebackgaming.com"
+    },
+    {
+      "pattern": "bluebackgaming.com/",
+      "zone_name": "bluebackgaming.com"
     }
   ]
 }
