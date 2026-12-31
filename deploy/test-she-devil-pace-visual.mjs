@@ -21,7 +21,7 @@ function clock() {
 const VIEW = {desktop: {viewport: {width: 1280, height: 720}, deviceScaleFactor: 1}, phone: {viewport: {width: 390, height: 844}, deviceScaleFactor: 2, isMobile: true, hasTouch: true}};
 /** device: ms for a frame given the share of full resolution, or the list of frame times another run used. */
 async function play(version, view, query, device, {steps = 420, stored = null, fight = false, name = '', time = false} = {}) {
-  const ctx = await browser.newContext({...VIEW[view], serviceWorkers: 'block', bypassCSP: true}), p = await ctx.newPage(), errors = []; p.on('pageerror', (e) => errors.push(e.message)); p.on('console', (m) => { if (/WebGLProgram|shader error|resolution stays/i.test(m.text())) errors.push(m.text().slice(0, 300)); });
+  const ctx = await browser.newContext({...VIEW[view], serviceWorkers: 'block', bypassCSP: true}), p = await ctx.newPage(), errors = []; p.on('pageerror', (e) => errors.push(e.message)); p.on('console', (m) => { if (/WebGLProgram|shader error|bb-pace/i.test(m.text())) errors.push(m.text().slice(0, 300)); });
   await p.addInitScript(clock); if (stored) await p.addInitScript((v) => { try { localStorage.setItem('bb-quality', v); } catch { /* the blank page before ours */ } }, stored);
   await p.route('**/*', (r) => { const u = new URL(r.request().url()); if ((u.origin !== origin && /^http/.test(u.protocol)) || u.pathname.startsWith('/api/')) return r.abort();
     if (u.pathname.endsWith('/she-devil.js')) { const s = js[version].replace('window.SheDevil = {', 'window.SheDevil = { renderer, scene, camera, '); assert.notEqual(s, js[version]); return r.fulfill({contentType: 'text/javascript', body: s}); } return r.continue(); });

@@ -46,7 +46,7 @@ let pace = null; // resolution eases down on a slow device (bb-pace.js). Looks o
 Promise.all([import('./axiom-quality.js'), import('./bb-pace.js')]).then(([{ QualityGovernor, requestedTier }, { createPace }]) => {
   if (['high', 'ultra'].includes(requestedTier())) return; // ?quality= or the stored choice asked for the full picture
   pace = createPace({ QualityGovernor, full: renderer.getPixelRatio(), apply: (r) => renderer.setPixelRatio(r) });
-}).catch((e) => console.warn('She Devil: resolution stays fixed.', e.message));
+}).catch((e) => console.warn('bb-pace', e.message));
 const scene = new THREE.Scene(); scene.background = new THREE.Color(0x0a0716); scene.fog = new THREE.Fog(0x0a0716, 40, 800);
 const camera = new THREE.PerspectiveCamera(62, innerWidth / innerHeight, 0.1, 4000);
 addEventListener('resize', () => { renderer.setSize(innerWidth, innerHeight); camera.aspect = innerWidth / innerHeight; camera.updateProjectionMatrix(); });

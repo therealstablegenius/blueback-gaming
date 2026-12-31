@@ -45,6 +45,7 @@ Download: 9 KB more before compression. No pictures or models.
 - `test-character-motion.mjs`: made-up devices from 30 to 120 frames a second, hitches, tab switches, slow mission starts, and 18 slow devices played for 30 minutes each. None pumps up and down.
 - `deploy/test-campaign-film-visual.mjs`: a real board with normal, slow, black-opening, failing, unanswered, cut-short and out-of-sight clips, and a browser without per-frame video callbacks. The old board drew 1 to 5 black frames in six of the first eight cases. The new one drew none. Without per-frame callbacks the first version still drew two, so that path now waits a quarter of a second into each clip; four runs since then drew none. Raw results: [billboard-results.json](billboard-results.json).
 - `test-campaign.mjs`: the same faults with a made-up clip. These tests fail on the old code.
+- Live picture gate: 0.000% different for all ten pictures (I-70, Killa City, Ozark Deep, She Devil and the engine scene, desktop and phone).
 
 ## Limits
 
@@ -53,6 +54,6 @@ Download: 9 KB more before compression. No pictures or models.
 - Frames longer than half a second are ignored, so a device that slow is never eased.
 - It cannot help when the processor is the slow part.
 - The billboard clips were tested as WebM copies, because the test browser cannot play H.264. The shipped MP4 files were not played.
-- The billboard check used one board on its own page. The games share that file and were not each opened with a playing film.
+- The black-frame check used one board on its own page. The games share that file; 21 game pages were opened and all their boards showed (`deploy/test-campaign-visual.mjs`), but without a playable film. Kansas City 3D itself was not opened.
 
 Not tested: physical phones, real graphics cards, frame rate, Safari or Firefox.
