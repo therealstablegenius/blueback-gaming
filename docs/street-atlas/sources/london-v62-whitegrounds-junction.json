@@ -1,0 +1,119 @@
+{
+  "source_sha256": "e9750eb6b42d05d3e6ebd79e572cbf4813fede1adf73f12a57694b309f11c289",
+  "source_date": "2026-12-24",
+  "source": "https://download.geofabrik.de/europe/united-kingdom/england/greater-london/greater-london-261224.osm.pbf",
+  "nodes": {
+    "106290413": [
+      -0.0796689,
+      51.5020734
+    ],
+    "1534825158": [
+      -0.0797007,
+      51.5020512
+    ],
+    "10024718602": [
+      -0.080205,
+      51.5017907
+    ]
+  },
+  "ways": [
+    {
+      "source_id": 11523986,
+      "source_url": "https://www.openstreetmap.org/way/11523986",
+      "timestamp": "2024-01-20 09:24:53+00:00",
+      "version": 12,
+      "tags": {
+        "highway": "unclassified",
+        "lanes": "2",
+        "name": "Whites Grounds"
+      },
+      "nodes": [
+        1534825158,
+        106290413
+      ]
+    },
+    {
+      "source_id": 140081171,
+      "source_url": "https://www.openstreetmap.org/way/140081171",
+      "timestamp": "2025-04-21 14:21:19+00:00",
+      "version": 14,
+      "tags": {
+        "highway": "residential",
+        "name": "Whites Grounds"
+      },
+      "nodes": [
+        102706830,
+        9855995982,
+        368369192,
+        10278927307,
+        12346578581,
+        102706829,
+        12346578579,
+        12346578580,
+        102706827,
+        8023584164,
+        368369191,
+        102706825,
+        3027185737,
+        10024718602
+      ]
+    },
+    {
+      "source_id": 797871217,
+      "source_url": "https://www.openstreetmap.org/way/797871217",
+      "timestamp": "2026-10-08 10:53:35+00:00",
+      "version": 9,
+      "tags": {
+        "highway": "primary",
+        "name": "Druid Street",
+        "oneway": "yes"
+      },
+      "nodes": [
+        451698279,
+        7236168182,
+        869984180,
+        4087644124,
+        869984207,
+        283068686,
+        13726939468,
+        106290413
+      ]
+    },
+    {
+      "source_id": 907574198,
+      "source_url": "https://www.openstreetmap.org/way/907574198",
+      "timestamp": "2026-10-08 10:53:35+00:00",
+      "version": 6,
+      "tags": {
+        "highway": "primary",
+        "name": "Druid Street",
+        "oneway": "yes"
+      },
+      "nodes": [
+        106290413,
+        1048497342
+      ]
+    },
+    {
+      "source_id": 1379326093,
+      "source_url": "https://www.openstreetmap.org/way/1379326093",
+      "timestamp": "2026-10-06 19:04:04+00:00",
+      "version": 5,
+      "tags": {
+        "covered": "yes",
+        "highway": "residential",
+        "name": "Whites Grounds"
+      },
+      "nodes": [
+        10024718602,
+        1534825172,
+        1534825147,
+        1534825182,
+        8154501996,
+        13726939472,
+        1534825158
+      ]
+    }
+  ],
+  "limitations": "Exact public OSM node membership; no grade, routing or access claim."
+}

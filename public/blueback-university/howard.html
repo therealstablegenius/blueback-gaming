@@ -1,0 +1,40 @@
+<!doctype html>
+<html lang="en" data-suite><head>
+<link rel="stylesheet" href="./axiom0-io.css">
+<script src="./axiom0-io.js"></script><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Howard · Oracle of Instruction | Blueback University</title>
+<link rel="stylesheet" href="./howard.css">
+<script type="module" src="./howard-desk.js"></script></head>
+<body><header><div class="wrap bar"><a class="brand" href="https://bluebackgaming.com/institute"><span class="logo">B</span>Blueback University</a>
+<div class="tools"><button id="aloud" aria-pressed="false">Narrator off</button><button id="repeat">Replay</button><button id="stop">Stop</button></div></div></header>
+<main class="wrap"><div class="hello"><svg width="92" height="92" viewBox="0 0 98 98" aria-hidden="true">
+<g fill="none" stroke="currentColor"><circle cx="49" cy="49" r="46"/><circle cx="49" cy="49" r="41" stroke-dasharray="1.2 4.17" stroke-width="3"/>
+<path d="M20 32L49 18L78 32M19 66Q35 61 49 72Q63 61 79 66M49 19V10M49 88V77" stroke-width="2"/></g>
+<path fill="currentColor" d="M29 30H44V33H40V44H58V33H54V30H69V33H65V60H69V63H54V60H58V48H40V60H44V63H29V60H33V33H29Z"/></svg>
+<div><div class="tag">Oracle of Instruction</div><h1>Howard</h1><div id="intro">Your practice instructor</div></div></div>
+<div class="layout"><div>
+<section id="home"><h2>Choose a practice test</h2>
+<div class="filters"><label>Track<select id="track"></select></label><label>Course<select id="course"></select></label></div>
+<label>Test form<select id="form"></select></label><div class="course"><div id="code" class="tag"></div><h3 id="title"></h3><p id="description"></p><p id="prior"></p></div>
+<div class="row"><button class="primary" id="start">Start test →</button><button id="target" hidden>Review missed items</button></div>
+<nav id="labs" hidden aria-label="Simulation labs"></nav>
+</section>
+<section hidden id="exam"><div class="between"><span id="progress" class="tag"></span><button id="leave">End attempt</button></div>
+<progress max="1" value="0" aria-label="Test progress"></progress>
+<h2 tabindex="-1" id="question"></h2><div id="options" role="group" aria-label="Answer choices"></div>
+<div id="commit"><p id="pick">Choose one answer, then tell me how confident you are.</p>
+<div class="row"><button id="sure" class="primary" disabled>I'm sure</button><button id="unsure" disabled>I'm unsure</button><button id="answer">Show answer</button></div></div>
+<div id="after" hidden><h3 id="verdict" tabindex="-1"></h3><p id="why"></p><small id="source"></small>
+<label id="causeBox">What led to the miss?<select id="cause"><option value="">Choose if useful</option><option value="unsure">Didn't know it</option><option value="misread">Misread it</option><option value="rushed">Rushed</option><option value="changed">Changed my answer</option></select></label>
+<div class="row"><button id="next" class="primary">Continue →</button><button id="flag">Flag for review</button></div></div>
+</section>
+<section id="done" hidden><div class="tag" id="label"></div><h2 id="result" tabindex="-1"></h2><p id="coaching"></p><div id="corrections"></div>
+<div class="row"><button id="again" class="primary">Return to courses</button><button id="redo">Targeted practice</button></div></section>
+<section class="compact"><details><summary>Question bank audit</summary><p id="audit"></p><div id="checks"></div></details></section>
+</div><aside>
+<section class="instructor"><div class="tag">Howard's guidance</div><p id="voice" aria-live="polite"></p><small id="voiceStatus"></small><form id="ask"><label>Ask Howard<input id="request" maxlength="150" autocomplete="off" placeholder="What is a PR interval?" required></label><button>Explain</button> <button type="button" id="plan">Study plan</button><p><small>Uses course cards and your practice history. Keep personal details out.</small></p></form></section>
+<section><div class="tag">Your record</div><div class="stats"><div><b id="independent">0</b>Independent tests</div><div><b id="passed">0</b>Forms passed</div><div><b id="assisted">0</b>Guided runs</div><div><b id="flagged">0</b>For review</div></div>
+<div id="history"></div><button id="download">Save review report ↓</button><p id="saved"></p></section>
+</aside></div>
+<footer>Practice only · 80% on a full, independent test · Scores stay in this browser. A qualified instructor reviews disputed work and decides official credit. No report is sent automatically.</footer></main>
+</body></html>

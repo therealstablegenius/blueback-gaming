@@ -2,6 +2,7 @@ import type {Store} from './machine.ts';
 import {GAMES,newGame,action,playerView,RuleError,rule,CRAPS_BETS,housePlay} from './table-games.ts';
 import type {Game} from './table-games.ts';
 import {freshSeed,sha256,hex,fromHex} from './slot-engine.ts';
+import {PremiumProgram,handlePremiumRoute} from './premium.ts';
 const NOW=()=>Math.floor(Date.now()/1000);
 const USER=/^[a-z][a-z0-9_.-]{2,23}$/;
 const ID=/^[0-9a-f-]{36}$/;
@@ -19,8 +20,8 @@ function equal(a:string,b:string){let mismatch=a.length^b.length;for(let i=0;i<M
 export class Casino{
  welcome?:(game:string)=>Promise<number>;
  opening?:(count:number,mood:string)=>Promise<number>;
- db:Store; limit:(bucket:string,max:number)=>void;
- constructor(db:Store,limit:(bucket:string,max:number)=>void){this.db=db;this.limit=limit;for(const q of [
+ db:Store; limit:(bucket:string,max:number)=>void; premium:PremiumProgram;
+ constructor(db:Store,limit:(bucket:string,max:number)=>void,media?:any){this.db=db;this.limit=limit;this.premium=new PremiumProgram(db,media);for(const q of [
  'CREATE TABLE IF NOT EXISTS arcade_users(id TEXT PRIMARY KEY,username TEXT NOT NULL UNIQUE,salt TEXT NOT NULL,password_hash TEXT NOT NULL,created INTEGER NOT NULL)',
  'CREATE TABLE IF NOT EXISTS arcade_sessions(hash TEXT PRIMARY KEY,user_id TEXT NOT NULL REFERENCES arcade_users(id),expires INTEGER NOT NULL)',
  'CREATE TABLE IF NOT EXISTS arcade_rooms(id TEXT PRIMARY KEY,game TEXT NOT NULL,host TEXT NOT NULL REFERENCES arcade_users(id),guest TEXT REFERENCES arcade_users(id),status TEXT NOT NULL,state TEXT,version INTEGER NOT NULL DEFAULT 1,created INTEGER NOT NULL,updated INTEGER NOT NULL)',
@@ -83,6 +84,7 @@ export class Casino{
    return json({source:pick===-1?'local':'ollama',friendly:pick===1});
   }
   if(path==='/casino/me'&&method==='GET')return json({user:{...u,guest:String(u.username).startsWith('guest-')},mode:'DEMO_ONLY'});
+  const premiumResponse=await handlePremiumRoute(this.premium,u,req);if(premiumResponse)return premiumResponse;
   if(path==='/casino/rooms'&&method==='GET')return json({rooms:this.list(u.id),games:GAMES});
   if(path==='/casino/craps-rules'&&method==='GET')return json({bets:CRAPS_BETS,practice:true});
   if(path==='/casino/rooms'&&method==='POST'){const d=await body(req);assert(GAMES.includes(d.game)&&typeof d.key==='string'&&KEY.test(d.key),'Invalid game or request key');return json(this.db.tx(()=>{const old=this.one('SELECT * FROM arcade_creates WHERE user_id=? AND key=?',u.id,d.key);if(old){assert(old.game===d.game,'Request key reused');return this.view(this.room(old.room),u.id)}let count=this.one("SELECT COUNT(*) AS n FROM arcade_rooms WHERE (host=? OR guest=?) AND status IN ('waiting','active')",u.id,u.id).n;

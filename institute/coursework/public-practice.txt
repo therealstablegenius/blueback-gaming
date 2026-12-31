@@ -1,0 +1,134 @@
+DISC-100|A visitor enjoys matching delivery dates with available companies. Which career desk matches that interest?|Freight broker|Medicine|Air mapping|River tours|Broker work matches loads and carriers.
+DISC-100|Two people prefer different desks after trying their tasks. What should a fair guide recommend?|Compare additional tasks before choosing|Assign both to the same desk|Choose by the sign color|Promise both a job|Evidence from another task helps each person choose.
+CORE-100|A learner remembers Thursday's task but forgets Friday's. Which study drill isolates that weakness?|Recall the actions for each day without looking|Copy the memo five times|Only study Thursday|Read the title aloud|Retrieval tests whether the details are remembered.
+CORE-100|If the memo said three labeled maps, what must the learner change?|The quantity in the Thursday checklist|The day of the Friday task|The meaning of revised|The audience|A quantity change affects the corresponding task.
+CORE-110|A worker has an intact tablet on May 9 at 11 a.m. What is the prudent reading of the notice?|Return it to Desk B before noon|Use the old drop box|Take it to Repair|Wait until noon|The current rule applies to intact tablets.
+CORE-110|Which extra information would help someone returning a broken tablet?|Repair desk operating hours|The color of Desk B|The worker's birthday|The number of announcements|The exception says where, not when.
+CORE-120|If each of 18 learners needs one extra notebook, how many notebooks are needed?|54|36|24|72|18 learners times three notebooks gives 54.
+CORE-120|If packs cost $12 each and the fund rises to $72, how many whole packs can be bought?|6|5|8|12|72 divided by 12 equals six.
+CORE-130|Which detail remains unchanged in the club announcement?|Tuesday at 3 p.m.|Room 6|Monday at 5 p.m. as class time|The room assignment|The class time stays while the room changes.
+CORE-130|A member replies Tuesday morning. Which deadline did they miss?|Monday at 5 p.m.|Tuesday at 3 p.m.|A deadline on Wednesday|No deadline|Confirmation is due the day before class.
+CORE-140|A new count of 5 is added on Thursday. What total would the four days have?|23|18|20|29|6 + 9 + 3 + 5 = 23.
+CORE-140|Why keep a version number in a filename?|To identify the newest revision|To hide changes|To replace the data|To calculate a total|Clear versions distinguish revisions.
+CORE-150|What fraction of the 40 respondents did not choose evening?|12/40|28/40|8/40|4/28|Eight chose morning and four were undecided.
+CORE-150|Which survey change best tests whether time of recruitment affects responses?|Recruit at morning and evening events|Remove all morning replies|Repeat at only the same event|Increase the font size|Sampling at different times checks recruitment bias.
+CORE-160|If printing is delayed by one day, when can the exhibit finish at earliest?|Day 6|Day 4|Day 5|Day 8|Draft, review and printing take five days plus one delay.
+CORE-160|What could another team member do while drafting begins?|Create the independent sign|Print the unreviewed draft|Finish review first|Wait for every task|Independent work can run in parallel.
+CORE-170|What share of the checked labels had a mismatch?|10%|3%|30%|90%|Three divided by thirty equals one tenth.
+CORE-170|Which additional work sample would strengthen the applicant's claim?|A redacted correction checklist with before/after counts|A promise to be perfect|A coworker's private records|An unrelated photograph|A relevant artifact makes the evidence checkable.
+CDL-101|How many practice answers were correct across all three rounds?|20|15|30|22|8 + 5 + 7 = 20.
+CDL-101|Which improvement plan is most defensible after a missed inspection question?|Review the source and record why the answer was missed|Repeat only the signs questions|Memorize the answer letter alone|Skip the weakest topic|An error log identifies the repair needed.
+CDL-201|If Park received all eight planned cartons, what total do the recorded deliveries show?|23|24|22|25|9 + 6 + 8 = 23.
+CDL-201|What should the learner reconcile before closing the paper exercise?|The one-carton Hill discrepancy|The route name only|The planned total without receipts|The driver's favorite stop|Compare the planned and signed counts.
+CDL-301|Which element differs between the plan and scan?|Trailer identifier|Tractor identifier|Trip number|Total pallet count|R8 and R6 are different trailers.
+CDL-301|What would a count-only audit fail to detect?|A wrong trailer despite matching quantity|The total of 18|The trip number matching|The number of pallets|Identity and count are separate checks.
+CDL-401|What proportion of the model tank's 300 blocks is filled?|70%|60%|80%|90%|210 divided by 300 is 0.7.
+CDL-401|If ten filled blocks move from space 2 to space 1, what changes?|Distribution, not total|Total increases|Total falls|The tank gains a space|Moving blocks conserves the number filled.
+CDL-402|How many trailer positions are listed across sets D and E?|5|2|3|6|Two plus three equals five.
+CDL-402|What comparison catches a swapped trailer sequence?|Compare identifiers position by position|Compare only the number of trailers|Compare the date only|Count the slash characters|Position order matters.
+CDL-403|If 12 of 60 fictional rows lack a class entry, what fraction is incomplete?|One fifth|One half|One tenth|Three fifths|12 divided by 60 equals 0.2.
+CDL-403|Which classroom field should an audit flag when C is absent?|Hazard class|Packing group|Proper shipping name|Identification number|The supplied legend identifies field C.
+CDL-404|How many riders are aboard immediately after Vine?|19|16|21|11|16 − 5 + 8 = 19.
+CDL-404|Why should the observer report be checked against the calculated total?|The counts differ by one rider|They prove the vehicle is full|They contain names|They are identical|The calculated final total is 12 while the report says 13.
+CDL-210|How many productive truck-hours does Fleet A record?|136|160|24|114|Four times 40 minus 24 equals 136.
+CDL-210|What is Fleet B's productive fraction?|80%|20%|90%|72%|72 productive hours divided by 90 scheduled hours is 80%.
+CDL-310|How many miles is Depot–B–A–C?|20|21|23|24|8 + 3 + 9 = 20.
+CDL-310|Why might a shorter-mile path cost more points?|Additional intermediate stops add cost|Miles cost nothing|All paths have equal cost|Direction is ignored|The cost rule includes miles and stops.
+CAP-001|How many crates are explicitly listed on the two sides?|7|4|3|8|Four port plus three starboard equals seven.
+CAP-001|Which end is the stern in the supplied convention?|The rear|The front|The left side|The right side|The bow is the front; the stern is aft.
+CAP-101|Can groups of four and three share one modeled departure?|No, their total is seven|Yes, their total is six|Yes, because both are groups|No, because groups cannot travel|Seven exceeds the six-seat exercise limit.
+CAP-101|If the group of three is moved to afternoon, how many seats can the other two groups use in morning?|6|4|5|9|Four plus two fills the six-seat departure.
+CAP-201|How many completed West cycles fit in 180 minutes?|4|3|5|6|180 divided by 45 equals four.
+CAP-201|If East loses one cycle, how many model seats remain in its 180-minute total?|90|108|72|96|Five cycles times 18 seats equals 90.
+CAP-301|On a 1:80,000 chart, what real distance does one centimeter represent?|800 meters|80 meters|8 kilometers|20 meters|80,000 centimeters equals 800 meters.
+CAP-301|How would the same real feature appear on the second chart compared with the first?|One-quarter as long|Four times as long|The same length|Twice as long|The scale denominator is four times larger.
+CAP-401|Which desk has the larger maximum fictional completion time?|Desk A|Desk B|They tie|Cannot tell|A's maximum is 63, compared with B's 26.
+CAP-401|Why compare median and maximum rather than only one number?|A late case may be hidden by a typical value|The maximum is always the median|Both values are identical|A median requires names|Different summaries highlight different aspects.
+CAP-110|What is the range of the reported water levels?|3 meters|2 meters|5 meters|7 meters|Maximum 5 minus minimum 2 equals 3.
+CAP-110|Can water-level readings alone establish the direction of current?|No, movement needs separate evidence|Yes, high water always flows north|Yes, the maximum identifies direction|Yes, equal levels prove no motion|Water height and water movement are distinct quantities.
+CAP-210|When does the first modeled barge finish?|Minute 20|Minute 10|Minute 30|Minute 45|It starts at zero and service lasts 20 minutes.
+CAP-210|How long does the second barge wait before service begins?|10 minutes|0 minutes|20 minutes|30 minutes|It arrives at 10 and starts when the first finishes at 20.
+CAP-220|How far apart are the two recorded departure times?|5 minutes|50 minutes|10 minutes|55 minutes|09:17 is five minutes after 09:12.
+CAP-220|What additional evidence would help distinguish clock bias from different events?|A documented time reference or synchronized log|The color of the log paper|Another copy of A only|The longer title|An independent reference can test the clock-offset explanation.
+CAP-410|How many visitors chose a specific time rather than either?|48|60|30|18|30 plus 18 equals 48.
+CAP-410|If one 15-person session is canceled, what is the remaining modeled capacity?|45|60|50|30|Three sessions times 15 equals 45.
+PIL-101|How many tiles does a 4 by 6 map require?|24|10|25|28|Four multiplied by six equals 24.
+PIL-101|How many unique files remain after removing three extra copies?|22|25|28|24|25 minus three is 22 unique tiles.
+PIL-201|What is the vertical net force in the abstract diagram?|0 units|900 units upward|30 units forward|1800 units|The equal vertical forces cancel.
+PIL-201|If rearward drag increases by 30 units, what is the horizontal net force?|0 units|30 units forward|60 units forward|150 units backward|Thrust and updated drag are both 150.
+PIL-301|What does a consistently positive residual indicate in this model?|Readings exceed the reference|Readings equal the reference|Readings always fall below it|The reference is zero|The sign indicates reading minus reference.
+PIL-301|If a uniform 20-foot correction is subtracted from the readings, what happens in this example?|All three match their references|All remain 20 feet high|All become 20 feet high|Only the middle matches|Each original difference is +20 feet.
+PIL-401|What is the total scheduled machine time across the two machines?|12 machine-hours|6 machine-hours|45 machine-hours|2 machine-hours|Two machines times six hours each.
+PIL-401|If one machine loses one complete hour, how many one-hour cycles can the two deliver?|11|12|9|6|Total machine time falls to eleven hours.
+PIL-501|How many packages are expected in each equal batch?|8|5|7|40|40 divided by five equals eight.
+PIL-501|What is a useful next check even if the scan total is 40?|Compare unique identifiers with the manifest|Discard labels|Count only the largest batch|Ignore the seven-entry batch|A repeated identifier may hide a missing package.
+PIL-110|Which matched forecast value exactly equals the observation?|The second|The first|The third|All three|Both second values are five.
+PIL-110|What is the absolute difference for the third matched pair?|2 units|0 units|1 unit|8 units|The forecast is 3 and observation is 5.
+PIL-210|At input level 3, what does the simple prediction give?|6 mm|7 mm|9 mm|3 mm|Two millimeters per level times three.
+PIL-210|Which input level deviates from the prediction?|Level 3|Level 1|Level 2|All levels|Only the measured 7 differs from the predicted 6.
+PIL-320|What total arrival count is modeled in two hours?|240|120|210|70|120 per hour times two.
+PIL-320|If a fourth identical counter opens, how does hourly capacity compare to arrival demand?|140 versus 120|120 versus 140|105 versus 120|35 versus 120|Four counters at 35 each provide capacity of 140.
+PIL-410|How many points does Group B gain?|12|18|24|6|84 minus 72 equals 12.
+PIL-410|What would strengthen a causal claim about training?|Random assignment and a comparable assessment|Reporting only the higher final score|Removing the initial scores|Using different scoring scales|A controlled comparison reduces selection bias.
+BRK-101|What is the separate desk cost plus carrier quote?|1530 dollars|1440 dollars|1800 dollars|1350 dollars|1440 + 90 = 1530.
+BRK-101|If revenue stays 1800 and the carrier quote rises by 100, what happens to gross margin?|It falls by 100|It increases by 100|It stays unchanged|It doubles|Gross margin is revenue minus carrier cost here.
+BRK-201|How many files lack only the signature?|3|5|2|7|Five missing signatures include two also missing quotes.
+BRK-201|What evidence should be collected for a file with a missing quote?|A dated quote matching the party|A different company's quote|A photo of the folder|An undated price guess|The classroom policy requires a dated quote.
+BRK-301|How many hours does the rail leg plus the terminal wait take?|11|8|3|14|Eight plus three equals eleven.
+BRK-301|If terminal wait falls by two hours, how long does the intermodal option take?|12 hours|14 hours|10 hours|16 hours|Original duration 14 minus two equals 12.
+BRK-401|After the effective date, what is needed to classify a coated-paper case?|Use the updated fictional index|Choose by price|Always use A|Ignore the update|The applicable revision changes the category.
+BRK-401|Which evidence makes the revision traceable?|Record the signed update and effective date|Write only the category letter|Delete the old index|Use a random table|Reference version and date support the classification.
+BRK-110|How wide is the original feasible price interval?|80 points|50 points|110 points|870 points|950 minus 870 equals 80.
+BRK-110|After adding tracking, what is the seller's new minimum?|900 points|870 points|920 points|970 points|870 plus 30 equals 900.
+BRK-210|Which observations belong in the latest three-week window?|100, 120, 110|80, 100, 120|80, 120, 110|110 only|The earliest 80 is outside the current window.
+BRK-210|What could be used to test forecasting quality?|Compare predictions with later observed loads|Choose the largest prediction|Remove every low observation|Assume a perfect forecast|Out-of-sample observations measure prediction error.
+BRK-220|How many cases are missing between pickup and receipt?|3|5|2|7|118 minus 115 equals three.
+BRK-220|How many received cases are not recorded as damaged?|113|115|118|110|115 received minus two damaged equals 113.
+BRK-310|What is the correct total value of the two original O1 lines?|100 points|300 points|120 points|60 points|40 plus 60 equals 100.
+BRK-310|What approach avoids inflating totals when joining tracking events?|Aggregate the lines once per order before combining summaries|Multiply every line by event count|Drop all O1 records|Add event count to value|The line value and event relationships have different granularities.
+BRK-410|What fraction of the total request can the available kits satisfy?|80%|50%|100%|20%|Supply is 80 of 100 requested.
+BRK-410|After a minimum allocation of 20 to each site, how many kits remain?|20|60|40|0|80 minus three times 20 leaves 20.
+MED-101|Which supplied word part refers to the stomach?|gastr|cardi|dermat|itis|In the vocabulary exercise, gastr means stomach.
+MED-101|Why should a learner not infer a clinical diagnosis from word parts alone?|They are vocabulary clues, not patient evidence|Every word proves a diagnosis|Suffixes replace examinations|A label determines treatment|Terminology alone cannot establish a clinical finding.
+MED-110|Which model plane divides front from back?|Frontal|Sagittal|Transverse|None|Frontal planes separate anterior and posterior portions.
+MED-110|Which plane divides upper from lower sections in the model?|Transverse|Frontal|Sagittal|Diagonal only|A transverse plane separates upper and lower portions.
+MED-120|Which chamber receives blood returning from the lungs in this model?|Left atrium|Right ventricle|Right atrium|Left ventricle|The pulmonary return leads to the left atrium.
+MED-120|Which chamber supplies the body in the described topology?|Left ventricle|Right ventricle|Right atrium|Left atrium|The left ventricle pumps into systemic circulation.
+MED-130|How many registrants did not finish the theory stage?|4|8|16|20|24 minus 20 equals four.
+MED-130|Which claim can the classroom record alone support?|16 finished the documented supervised check|All 24 hold a clinical credential|All 20 performed the skill|The simulation certifies clinical practice|The record supports only its documented learning stages.
+MED-140|What is the peak-to-peak interval between 1.0 and 1.8 seconds?|0.8 seconds|1.0 seconds|1.8 seconds|0.2 seconds|1.8 minus 1.0 equals 0.8.
+MED-140|What should the student report about results from this fictional signal?|The modeled interval and method, without clinical interpretation|A patient's diagnosis|A treatment recommendation|A medical clearance|The exercise is a nonclinical measurement model.
+MED-220|How much extra distance beyond the target did Trial B travel?|15 mm|75 mm|30 mm|9 mm|75 minus 60 equals 15.
+MED-220|Which comparison preserves the trade-off between the trials?|Record time, distance and boundary errors|Compare time only and ignore errors|Compare speed as proof of clinical skill|Remove the less favorable metric|Multiple measures capture different aspects of performance.
+MED-230|Which modality in the exhibit uses sound waves?|Ultrasound|MRI|Radiography|All three|Ultrasound uses sound waves to create representations.
+MED-230|If the 400-pixel image is shown at twice its screen width, does its underlying 200-mm field change?|No, display size is not physical field size|Yes, the field becomes 400 mm|Yes, the field becomes 100 mm|The units become seconds|Resizing the display does not change original coverage.
+MED-301|What information best fits the class dashboard purpose?|Aggregate score distribution|Full names and photos|Individual birthdates|Detailed personal records|The minimum-data policy uses only what is needed.
+MED-301|What should a student do with a real patient's identifying record in coursework?|Never submit it; use fictional or authorized anonymized examples|Paste it into class discussion|Share the entire record privately with peers|Use it to improve the graphics|Privacy requires excluding identifying patient records.
+MED-401|How many flashcard users did not pass?|10|30|40|18|40 minus 30 equals ten.
+MED-401|What is one important limitation of the comparison?|Participants chose their methods|Every participant used flashcards|Both groups have identical sizes|No outcomes were recorded|Self-selection can produce differences unrelated to the method.
+YTH-101|If Jo gets one more card, what is the new difference?|2|3|4|8|Seven minus five equals two.
+YTH-101|Which object lesson illustrates a difference?|Pair one card from each pile and count leftovers|Combine both piles and count everything|Count only Jo's pile|Hide both piles|Unpaired cards show how many more.
+YTH-201|On the third quiz, did the learner's prediction match?|Yes, both were 7|No, it was one too high|No, it was two too low|Cannot tell|Prediction and actual score are equal.
+YTH-201|On which listed quiz did the learner underestimate performance?|Fourth|First|Second|Third|The fourth prediction is 8 and actual score 9.
+YTH-301|What happens to a project's score when one design hour is added?|It increases by two|It increases by one|It decreases by two|It stays fixed|The stated formula weights design hours twice.
+YTH-301|What is a fair way to evaluate a new project?|Apply the same published formula|Change weights after seeing the result|Ignore design hours|Choose the longest description|Consistent scoring allows comparison.
+YTH-310|How many counters did the strongest flat design support?|6|5|4|11|The maximum flat value is six.
+YTH-310|Which folded design value occurs twice?|8|11|6|4|The folded observations are 8, 8, 11.
+YTH-320|How many more visitors attended the later fair?|30|60|90|150|90 minus 60 equals thirty.
+YTH-320|What changed besides attendance?|Venue capacity|The number of years|The attendance unit|Nothing|Capacity grew from 80 to 150.
+YTH-330|How many tasks lack an audio equivalent?|3|5|2|4|Eight minus five equals three.
+YTH-330|Why test the keyboard and audio alternatives with learners?|To verify equivalent access to the same learning target|To assign different grades by device|To eliminate all written content|To guarantee every learner prefers audio|An alternative must enable the intended outcome.
+YTH-340|How many more transfer questions does the redesign request?|1|2|3|4|The target increases from one to two.
+YTH-340|Which prompt asks for transfer?|Use the rule in a different example|Repeat the rule word for word|Name the textbook|Recall the lesson title|Transfer applies understanding to a new situation.
+YTH-350|How many initial attendees did not return?|8|10|16|18|40 minus 32 equals eight.
+YTH-350|How many registrants did not reach project completion?|26|24|8|10|50 minus 24 equals 26.
+YTH-410|How many minutes remain after the two fixed breaks?|60|72|66|48|72 minus 12 equals 60.
+YTH-410|If each of six teams receives equal total time, how much does each get after breaks?|10 minutes|12 minutes|6 minutes|8 minutes|60 divided by six is ten.
+XCR-101|What is the total charge for four booklets?|24 dollars|12 dollars|16 dollars|27 dollars|12 + 3 times four = 24.
+XCR-101|What is the cost increment for another booklet?|3 dollars|12 dollars|15 dollars|57 dollars|The variable cost is three dollars per booklet.
+XCR-201|What does 3(x − 2) expand to?|3x − 6|3x − 2|x − 6|3x + 6|Distribute three to both terms.
+XCR-201|Which method checks a proposed solution without repeating the same algebra?|Substitute it into the original equation|Check the handwriting|Use only the incorrectly expanded equation|Increase confidence|Substitution tests whether the original statement holds.
+XCR-301|A fictional record has orientation completed and a seat open, but records conflict. What rule applies first?|Send it for review under C|Ignore the conflict|Approve automatically|Reject without review|Rule C requires review before a decision.
+XCR-301|What must a decision model log to be auditable?|Inputs, applicable rules and the outcome|Only the outcome|A random explanation|Only the rule letters|Traceability makes the decision reproducible.
+XCR-401|What is the squared error for 90% confidence on a correct task?|0.01|0.1|0.81|0.9|The difference from 1 is −0.1; squared gives 0.01.
+XCR-401|What is the squared error for 40% confidence on an incorrect task?|0.16|0.36|0.4|0.6|The outcome is 0; 0.4 squared is 0.16.

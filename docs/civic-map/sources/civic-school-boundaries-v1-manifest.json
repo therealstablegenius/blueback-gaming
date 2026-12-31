@@ -1,0 +1,1167 @@
+{
+  "version": 1,
+  "source_vintage": "2025",
+  "retrieved": "2026-12-26",
+  "publisher": "https://www.census.gov/geographies/mapping-files/2025/geo/carto-boundary-file.html",
+  "terms": "https://www.census.gov/topics/research/research-transparency-public-access/open-data.html",
+  "citation": "https://www.census.gov/about/policies/citation.html",
+  "publisher_sha256": "8bbf08b38f248fffc8b0c744021e73f30a47cde534c3514ac993d6b04e90e17f",
+  "terms_sha256": "b685a3216f894865404eb65587641315a572b9ca5ee52d0ef6b459b5ddda6ea7",
+  "source_crs": "EPSG:4269",
+  "output_crs": "EPSG:4326 longitude/latitude",
+  "scale": "1:500,000 thematic generalization; not legal boundaries, parcel, enrollment or navigation geometry",
+  "datasets": [
+    {
+      "id": "cb_2025_us_elsd_500k",
+      "url": "https://www2.census.gov/geo/tiger/GENZ2025/shp/cb_2025_us_elsd_500k.zip",
+      "source_sha256": "f8ae2b4f238f4444b0a9df72d96558acc236b1c394caebce1a01327dd1cd5e3f",
+      "source_bytes": 2116364,
+      "source_members": {
+        "cb_2025_us_elsd_500k.shp.ea.iso.xml": {
+          "size": 29309,
+          "crc32": "a20333f5",
+          "archiveTimestamp": "(2026, 4, 10, 17, 47, 8)"
+        },
+        "cb_2025_us_elsd_500k.shp.iso.xml": {
+          "size": 46198,
+          "crc32": "1fe24b54",
+          "archiveTimestamp": "(2026, 4, 10, 17, 47, 8)"
+        },
+        "cb_2025_us_elsd_500k.shp": {
+          "size": 3076560,
+          "crc32": "9ebff4c7",
+          "archiveTimestamp": "(2026, 4, 10, 15, 30, 20)"
+        },
+        "cb_2025_us_elsd_500k.shx": {
+          "size": 15868,
+          "crc32": "234a801b",
+          "archiveTimestamp": "(2026, 4, 10, 15, 30, 20)"
+        },
+        "cb_2025_us_elsd_500k.dbf": {
+          "size": 526675,
+          "crc32": "48c6635f",
+          "archiveTimestamp": "(2026, 4, 10, 15, 30, 20)"
+        },
+        "cb_2025_us_elsd_500k.prj": {
+          "size": 165,
+          "crc32": "aa147e60",
+          "archiveTimestamp": "(2026, 4, 10, 15, 30, 20)"
+        },
+        "cb_2025_us_elsd_500k.cpg": {
+          "size": 5,
+          "crc32": "0e813c50",
+          "archiveTimestamp": "(2026, 4, 10, 15, 30, 18)"
+        }
+      },
+      "observed": 1971,
+      "geometry_ready": 1971
+    },
+    {
+      "id": "cb_2025_us_scsd_500k",
+      "url": "https://www2.census.gov/geo/tiger/GENZ2025/shp/cb_2025_us_scsd_500k.zip",
+      "source_sha256": "ba676eb93f9560d7cfd97cf373d8ad0ad3e7f7a40ae5e5331b52b998664d2fd8",
+      "source_bytes": 1019950,
+      "source_members": {
+        "cb_2025_us_scsd_500k.shp.ea.iso.xml": {
+          "size": 29299,
+          "crc32": "c612f6ed",
+          "archiveTimestamp": "(2026, 4, 10, 17, 4, 10)"
+        },
+        "cb_2025_us_scsd_500k.shp.iso.xml": {
+          "size": 46192,
+          "crc32": "c34c8abd",
+          "archiveTimestamp": "(2026, 4, 10, 17, 4, 8)"
+        },
+        "cb_2025_us_scsd_500k.shp": {
+          "size": 1468340,
+          "crc32": "e1ac9680",
+          "archiveTimestamp": "(2026, 4, 10, 15, 50, 42)"
+        },
+        "cb_2025_us_scsd_500k.shx": {
+          "size": 3924,
+          "crc32": "3bede9f6",
+          "archiveTimestamp": "(2026, 4, 10, 15, 50, 42)"
+        },
+        "cb_2025_us_scsd_500k.dbf": {
+          "size": 128044,
+          "crc32": "6d20f5c7",
+          "archiveTimestamp": "(2026, 4, 10, 15, 50, 42)"
+        },
+        "cb_2025_us_scsd_500k.prj": {
+          "size": 165,
+          "crc32": "aa147e60",
+          "archiveTimestamp": "(2026, 4, 10, 15, 50, 42)"
+        },
+        "cb_2025_us_scsd_500k.cpg": {
+          "size": 5,
+          "crc32": "0e813c50",
+          "archiveTimestamp": "(2026, 4, 10, 15, 50, 42)"
+        }
+      },
+      "observed": 478,
+      "geometry_ready": 478
+    },
+    {
+      "id": "cb_2025_us_unsd_500k",
+      "url": "https://www2.census.gov/geo/tiger/GENZ2025/shp/cb_2025_us_unsd_500k.zip",
+      "source_sha256": "1135410b56c4be988315b6532599036bbeec5ec6f0ecfc145eb57f4249c03af1",
+      "source_bytes": 24388133,
+      "source_members": {
+        "cb_2025_us_unsd_500k.shp.ea.iso.xml": {
+          "size": 29351,
+          "crc32": "32b4a46c",
+          "archiveTimestamp": "(2026, 4, 10, 17, 14, 56)"
+        },
+        "cb_2025_us_unsd_500k.shp.iso.xml": {
+          "size": 46185,
+          "crc32": "2bcab297",
+          "archiveTimestamp": "(2026, 4, 10, 17, 14, 54)"
+        },
+        "cb_2025_us_unsd_500k.shp": {
+          "size": 35785704,
+          "crc32": "6d5f790b",
+          "archiveTimestamp": "(2026, 4, 10, 16, 42, 56)"
+        },
+        "cb_2025_us_unsd_500k.shx": {
+          "size": 86988,
+          "crc32": "bdf9b807",
+          "archiveTimestamp": "(2026, 4, 10, 16, 42, 56)"
+        },
+        "cb_2025_us_unsd_500k.dbf": {
+          "size": 2900305,
+          "crc32": "53fc3f74",
+          "archiveTimestamp": "(2026, 4, 10, 16, 42, 56)"
+        },
+        "cb_2025_us_unsd_500k.prj": {
+          "size": 165,
+          "crc32": "aa147e60",
+          "archiveTimestamp": "(2026, 4, 10, 16, 42, 56)"
+        },
+        "cb_2025_us_unsd_500k.cpg": {
+          "size": 5,
+          "crc32": "0e813c50",
+          "archiveTimestamp": "(2026, 4, 10, 16, 42, 40)"
+        }
+      },
+      "observed": 10861,
+      "geometry_ready": 10861
+    }
+  ],
+  "regions": [
+    {
+      "state": "AK",
+      "file": "AK.geojson.gz",
+      "sha256": "09b4710037d5c148bb56e248eb1b9da4e3c2c2f7885cf8c642258fc736818bf7",
+      "bytes": 981041,
+      "observed_by_type": {
+        "elementary": 0,
+        "secondary": 0,
+        "unified": 52
+      },
+      "geometry_ready_by_type": {
+        "unified": 52
+      },
+      "geometry_ready": 52,
+      "runtime_mapped": 0,
+      "gameplay_verified": 0
+    },
+    {
+      "state": "AL",
+      "file": "AL.geojson.gz",
+      "sha256": "d428c4677aca4c2c977ea900f1590ef6f89cea7c60171433be9504c002a667ba",
+      "bytes": 599390,
+      "observed_by_type": {
+        "elementary": 0,
+        "secondary": 0,
+        "unified": 141
+      },
+      "geometry_ready_by_type": {
+        "unified": 141
+      },
+      "geometry_ready": 141,
+      "runtime_mapped": 0,
+      "gameplay_verified": 0
+    },
+    {
+      "state": "AR",
+      "file": "AR.geojson.gz",
+      "sha256": "91a9c1ed7ce3128a07d0f69ae2d029bf7135641ac8172f7a82fe9b359fe7b152",
+      "bytes": 368559,
+      "observed_by_type": {
+        "elementary": 0,
+        "secondary": 0,
+        "unified": 234
+      },
+      "geometry_ready_by_type": {
+        "unified": 234
+      },
+      "geometry_ready": 234,
+      "runtime_mapped": 0,
+      "gameplay_verified": 0
+    },
+    {
+      "state": "AS",
+      "file": "AS.geojson.gz",
+      "sha256": "5df3a9b8d8e1959aa1d97883eda99d7f17e97a9e2819167c9bdf39239e8cb820",
+      "bytes": 8313,
+      "observed_by_type": {
+        "elementary": 0,
+        "secondary": 0,
+        "unified": 1
+      },
+      "geometry_ready_by_type": {
+        "unified": 1
+      },
+      "geometry_ready": 1,
+      "runtime_mapped": 0,
+      "gameplay_verified": 0
+    },
+    {
+      "state": "AZ",
+      "file": "AZ.geojson.gz",
+      "sha256": "04ec4348d65a0e0700b2e78c73a85c9d3081f226faa2669d5ba0f62992d14232",
+      "bytes": 231218,
+      "observed_by_type": {
+        "elementary": 103,
+        "secondary": 15,
+        "unified": 98
+      },
+      "geometry_ready_by_type": {
+        "elementary": 103,
+        "secondary": 15,
+        "unified": 98
+      },
+      "geometry_ready": 216,
+      "runtime_mapped": 0,
+      "gameplay_verified": 0
+    },
+    {
+      "state": "CA",
+      "file": "CA.geojson.gz",
+      "sha256": "be6f110a834c30a9da17859a652cff203104be7b0d21f91df1429dc7f11e272a",
+      "bytes": 1171480,
+      "observed_by_type": {
+        "elementary": 517,
+        "secondary": 112,
+        "unified": 346
+      },
+      "geometry_ready_by_type": {
+        "elementary": 517,
+        "secondary": 112,
+        "unified": 346
+      },
+      "geometry_ready": 975,
+      "runtime_mapped": 0,
+      "gameplay_verified": 0
+    },
+    {
+      "state": "CO",
+      "file": "CO.geojson.gz",
+      "sha256": "e3fc1852c3112cf5ddf995d2d50faa1a2b7e828caeddc91b57064fad60a5c97b",
+      "bytes": 236742,
+      "observed_by_type": {
+        "elementary": 0,
+        "secondary": 0,
+        "unified": 178
+      },
+      "geometry_ready_by_type": {
+        "unified": 178
+      },
+      "geometry_ready": 178,
+      "runtime_mapped": 0,
+      "gameplay_verified": 0
+    },
+    {
+      "state": "CT",
+      "file": "CT.geojson.gz",
+      "sha256": "5687fc658720a5ee1c2a35ae88566cfaf11f09c33999269f203c627e814d6a60",
+      "bytes": 88669,
+      "observed_by_type": {
+        "elementary": 44,
+        "secondary": 8,
+        "unified": 113
+      },
+      "geometry_ready_by_type": {
+        "elementary": 44,
+        "secondary": 8,
+        "unified": 113
+      },
+      "geometry_ready": 165,
+      "runtime_mapped": 0,
+      "gameplay_verified": 0
+    },
+    {
+      "state": "DC",
+      "file": "DC.geojson.gz",
+      "sha256": "d070d8ef763f594d7f66a8cd769dc023857be0500c79164a3275207756f15867",
+      "bytes": 3232,
+      "observed_by_type": {
+        "elementary": 0,
+        "secondary": 0,
+        "unified": 1
+      },
+      "geometry_ready_by_type": {
+        "unified": 1
+      },
+      "geometry_ready": 1,
+      "runtime_mapped": 0,
+      "gameplay_verified": 0
+    },
+    {
+      "state": "DE",
+      "file": "DE.geojson.gz",
+      "sha256": "2db23c8245f02e4ade5ed80d7c65336166143c96289c0ce3ed910e77accb5d2a",
+      "bytes": 27545,
+      "observed_by_type": {
+        "elementary": 0,
+        "secondary": 0,
+        "unified": 16
+      },
+      "geometry_ready_by_type": {
+        "unified": 16
+      },
+      "geometry_ready": 16,
+      "runtime_mapped": 0,
+      "gameplay_verified": 0
+    },
+    {
+      "state": "FL",
+      "file": "FL.geojson.gz",
+      "sha256": "10ee2134f766bf2e60ca4e35e0e52b6f9d0c4717a64f451c4a5248edfef18a48",
+      "bytes": 222820,
+      "observed_by_type": {
+        "elementary": 0,
+        "secondary": 0,
+        "unified": 67
+      },
+      "geometry_ready_by_type": {
+        "unified": 67
+      },
+      "geometry_ready": 67,
+      "runtime_mapped": 0,
+      "gameplay_verified": 0
+    },
+    {
+      "state": "GA",
+      "file": "GA.geojson.gz",
+      "sha256": "5bd2fc5ee932ab83a096b77b0b50d757c8ac32181962d4bcbe73579a708a6181",
+      "bytes": 477565,
+      "observed_by_type": {
+        "elementary": 1,
+        "secondary": 2,
+        "unified": 181
+      },
+      "geometry_ready_by_type": {
+        "elementary": 1,
+        "secondary": 2,
+        "unified": 181
+      },
+      "geometry_ready": 184,
+      "runtime_mapped": 0,
+      "gameplay_verified": 0
+    },
+    {
+      "state": "GU",
+      "file": "GU.geojson.gz",
+      "sha256": "a6ebb44a28a685d681fb508d61e91a257100d32ac13cc3adb8c969c73dbc3daa",
+      "bytes": 5210,
+      "observed_by_type": {
+        "elementary": 0,
+        "secondary": 0,
+        "unified": 1
+      },
+      "geometry_ready_by_type": {
+        "unified": 1
+      },
+      "geometry_ready": 1,
+      "runtime_mapped": 0,
+      "gameplay_verified": 0
+    },
+    {
+      "state": "HI",
+      "file": "HI.geojson.gz",
+      "sha256": "d008c4a5e0b5f5514ea69e3247be48c53a164c3f9caf4c3b9d9ce7d8a0bb99c7",
+      "bytes": 45067,
+      "observed_by_type": {
+        "elementary": 0,
+        "secondary": 0,
+        "unified": 1
+      },
+      "geometry_ready_by_type": {
+        "unified": 1
+      },
+      "geometry_ready": 1,
+      "runtime_mapped": 0,
+      "gameplay_verified": 0
+    },
+    {
+      "state": "IA",
+      "file": "IA.geojson.gz",
+      "sha256": "932964af0ff4e2d61b8716618cb2ae1bd73356d3a42e924bb1076eb3df996b70",
+      "bytes": 410394,
+      "observed_by_type": {
+        "elementary": 0,
+        "secondary": 0,
+        "unified": 325
+      },
+      "geometry_ready_by_type": {
+        "unified": 325
+      },
+      "geometry_ready": 325,
+      "runtime_mapped": 0,
+      "gameplay_verified": 0
+    },
+    {
+      "state": "ID",
+      "file": "ID.geojson.gz",
+      "sha256": "d5bc6b634dba044102a8ca48a6cb000ae010ff0198c5d94d445cb1179da1a4be",
+      "bytes": 234528,
+      "observed_by_type": {
+        "elementary": 0,
+        "secondary": 0,
+        "unified": 115
+      },
+      "geometry_ready_by_type": {
+        "unified": 115
+      },
+      "geometry_ready": 115,
+      "runtime_mapped": 0,
+      "gameplay_verified": 0
+    },
+    {
+      "state": "IL",
+      "file": "IL.geojson.gz",
+      "sha256": "981c8b5c820f6ac9b10f420fe0f1ff98f855a891fc2978fafac2d32c553641b3",
+      "bytes": 813946,
+      "observed_by_type": {
+        "elementary": 371,
+        "secondary": 105,
+        "unified": 386
+      },
+      "geometry_ready_by_type": {
+        "elementary": 371,
+        "secondary": 105,
+        "unified": 386
+      },
+      "geometry_ready": 862,
+      "runtime_mapped": 0,
+      "gameplay_verified": 0
+    },
+    {
+      "state": "IN",
+      "file": "IN.geojson.gz",
+      "sha256": "0f576632c6388266fbd9573aeb4ee93132da2327104cd29626f8a1639b325f16",
+      "bytes": 208583,
+      "observed_by_type": {
+        "elementary": 0,
+        "secondary": 0,
+        "unified": 291
+      },
+      "geometry_ready_by_type": {
+        "unified": 291
+      },
+      "geometry_ready": 291,
+      "runtime_mapped": 0,
+      "gameplay_verified": 0
+    },
+    {
+      "state": "KS",
+      "file": "KS.geojson.gz",
+      "sha256": "dd9860ff79f13790f5d57617c19926890a5e7713f93521ddccc417f4376daa40",
+      "bytes": 267325,
+      "observed_by_type": {
+        "elementary": 0,
+        "secondary": 0,
+        "unified": 286
+      },
+      "geometry_ready_by_type": {
+        "unified": 286
+      },
+      "geometry_ready": 286,
+      "runtime_mapped": 0,
+      "gameplay_verified": 0
+    },
+    {
+      "state": "KY",
+      "file": "KY.geojson.gz",
+      "sha256": "f3b04a7f10d83685b10441536bd92bf4057de530b0c1dcb5df794674d42cf2c5",
+      "bytes": 391592,
+      "observed_by_type": {
+        "elementary": 4,
+        "secondary": 4,
+        "unified": 170
+      },
+      "geometry_ready_by_type": {
+        "elementary": 4,
+        "secondary": 4,
+        "unified": 170
+      },
+      "geometry_ready": 178,
+      "runtime_mapped": 0,
+      "gameplay_verified": 0
+    },
+    {
+      "state": "LA",
+      "file": "LA.geojson.gz",
+      "sha256": "6c6b17e5311fb436a5eb3a608a4e904022c93f790c908a5a39db2a0af3cc2065",
+      "bytes": 243606,
+      "observed_by_type": {
+        "elementary": 0,
+        "secondary": 0,
+        "unified": 69
+      },
+      "geometry_ready_by_type": {
+        "unified": 69
+      },
+      "geometry_ready": 69,
+      "runtime_mapped": 0,
+      "gameplay_verified": 0
+    },
+    {
+      "state": "MA",
+      "file": "MA.geojson.gz",
+      "sha256": "8499719715b4826fc6804fa1367149b06a6200744061b746b0f5323f36e15c88",
+      "bytes": 171623,
+      "observed_by_type": {
+        "elementary": 64,
+        "secondary": 30,
+        "unified": 211
+      },
+      "geometry_ready_by_type": {
+        "elementary": 64,
+        "secondary": 30,
+        "unified": 211
+      },
+      "geometry_ready": 305,
+      "runtime_mapped": 0,
+      "gameplay_verified": 0
+    },
+    {
+      "state": "MD",
+      "file": "MD.geojson.gz",
+      "sha256": "65c9891ea71865bc4d4ab547018026ab99a9e22baf6935f91ad9d9c0313547a1",
+      "bytes": 105419,
+      "observed_by_type": {
+        "elementary": 0,
+        "secondary": 0,
+        "unified": 24
+      },
+      "geometry_ready_by_type": {
+        "unified": 24
+      },
+      "geometry_ready": 24,
+      "runtime_mapped": 0,
+      "gameplay_verified": 0
+    },
+    {
+      "state": "ME",
+      "file": "ME.geojson.gz",
+      "sha256": "5f0eef5c4c5cdeee635ceba8acec5ed38788d04175de94544b414edffa20e45c",
+      "bytes": 194528,
+      "observed_by_type": {
+        "elementary": 13,
+        "secondary": 6,
+        "unified": 248
+      },
+      "geometry_ready_by_type": {
+        "elementary": 13,
+        "secondary": 6,
+        "unified": 248
+      },
+      "geometry_ready": 267,
+      "runtime_mapped": 0,
+      "gameplay_verified": 0
+    },
+    {
+      "state": "MI",
+      "file": "MI.geojson.gz",
+      "sha256": "05c568a6e446b5f0d556d2a3a703d021faa764c0ced6b76a8a44734ba9b8e4fa",
+      "bytes": 685932,
+      "observed_by_type": {
+        "elementary": 27,
+        "secondary": 0,
+        "unified": 513
+      },
+      "geometry_ready_by_type": {
+        "elementary": 27,
+        "unified": 513
+      },
+      "geometry_ready": 540,
+      "runtime_mapped": 0,
+      "gameplay_verified": 0
+    },
+    {
+      "state": "MN",
+      "file": "MN.geojson.gz",
+      "sha256": "70824ecb64fcaa9284e41198d3cdf3a75728b4cafcf1532e768c06d0b9a18e10",
+      "bytes": 565470,
+      "observed_by_type": {
+        "elementary": 7,
+        "secondary": 1,
+        "unified": 323
+      },
+      "geometry_ready_by_type": {
+        "elementary": 7,
+        "secondary": 1,
+        "unified": 323
+      },
+      "geometry_ready": 331,
+      "runtime_mapped": 0,
+      "gameplay_verified": 0
+    },
+    {
+      "state": "MO",
+      "file": "MO.geojson.gz",
+      "sha256": "17b1e237b8c57f7675cd7fdf667373c46c41a50122daa334c54fbf059635cbbb",
+      "bytes": 640911,
+      "observed_by_type": {
+        "elementary": 71,
+        "secondary": 0,
+        "unified": 445
+      },
+      "geometry_ready_by_type": {
+        "elementary": 71,
+        "unified": 445
+      },
+      "geometry_ready": 516,
+      "runtime_mapped": 0,
+      "gameplay_verified": 0
+    },
+    {
+      "state": "MP",
+      "file": "MP.geojson.gz",
+      "sha256": "0b87c77bf1273edf19c3718a057a2137d83457cdf50263c0be2657648d42cbbc",
+      "bytes": 11285,
+      "observed_by_type": {
+        "elementary": 0,
+        "secondary": 0,
+        "unified": 1
+      },
+      "geometry_ready_by_type": {
+        "unified": 1
+      },
+      "geometry_ready": 1,
+      "runtime_mapped": 0,
+      "gameplay_verified": 0
+    },
+    {
+      "state": "MS",
+      "file": "MS.geojson.gz",
+      "sha256": "a47de60006da86c2a74b5f569b6569d8e7ff9b0428e2191703da456c48780ecf",
+      "bytes": 205043,
+      "observed_by_type": {
+        "elementary": 0,
+        "secondary": 0,
+        "unified": 137
+      },
+      "geometry_ready_by_type": {
+        "unified": 137
+      },
+      "geometry_ready": 137,
+      "runtime_mapped": 0,
+      "gameplay_verified": 0
+    },
+    {
+      "state": "MT",
+      "file": "MT.geojson.gz",
+      "sha256": "12f5180321cb7cc9f457d7488835e67810d59d12a3acc7d34c5a10181e9824df",
+      "bytes": 634251,
+      "observed_by_type": {
+        "elementary": 235,
+        "secondary": 98,
+        "unified": 64
+      },
+      "geometry_ready_by_type": {
+        "elementary": 235,
+        "secondary": 98,
+        "unified": 64
+      },
+      "geometry_ready": 397,
+      "runtime_mapped": 0,
+      "gameplay_verified": 0
+    },
+    {
+      "state": "NC",
+      "file": "NC.geojson.gz",
+      "sha256": "2a18d74601baf2bf871e4578ed84317a8b1667f9483ba67921fa10a3581c4332",
+      "bytes": 331261,
+      "observed_by_type": {
+        "elementary": 0,
+        "secondary": 0,
+        "unified": 118
+      },
+      "geometry_ready_by_type": {
+        "unified": 118
+      },
+      "geometry_ready": 118,
+      "runtime_mapped": 0,
+      "gameplay_verified": 0
+    },
+    {
+      "state": "ND",
+      "file": "ND.geojson.gz",
+      "sha256": "6e08e8384295a4f4e4e9a00f1c060727334555bedf1b6f5280bab27a16e46db3",
+      "bytes": 266842,
+      "observed_by_type": {
+        "elementary": 20,
+        "secondary": 0,
+        "unified": 148
+      },
+      "geometry_ready_by_type": {
+        "elementary": 20,
+        "unified": 148
+      },
+      "geometry_ready": 168,
+      "runtime_mapped": 0,
+      "gameplay_verified": 0
+    },
+    {
+      "state": "NE",
+      "file": "NE.geojson.gz",
+      "sha256": "8b0abea1d72a0611025dc370339171e1c0464d8e2879c5a66f501cbe66a1f237",
+      "bytes": 720534,
+      "observed_by_type": {
+        "elementary": 0,
+        "secondary": 0,
+        "unified": 245
+      },
+      "geometry_ready_by_type": {
+        "unified": 245
+      },
+      "geometry_ready": 245,
+      "runtime_mapped": 0,
+      "gameplay_verified": 0
+    },
+    {
+      "state": "NH",
+      "file": "NH.geojson.gz",
+      "sha256": "2e4eb23f464984cab3918bd1560a449cc2b6f02f27e876ad6275b9cec3a23a42",
+      "bytes": 76422,
+      "observed_by_type": {
+        "elementary": 88,
+        "secondary": 9,
+        "unified": 83
+      },
+      "geometry_ready_by_type": {
+        "elementary": 88,
+        "secondary": 9,
+        "unified": 83
+      },
+      "geometry_ready": 180,
+      "runtime_mapped": 0,
+      "gameplay_verified": 0
+    },
+    {
+      "state": "NJ",
+      "file": "NJ.geojson.gz",
+      "sha256": "48edaa4d4ea0268d5c0083f5102113055936a98ae8712e7eb4a663340fb85aa9",
+      "bytes": 316311,
+      "observed_by_type": {
+        "elementary": 169,
+        "secondary": 45,
+        "unified": 341
+      },
+      "geometry_ready_by_type": {
+        "elementary": 169,
+        "secondary": 45,
+        "unified": 341
+      },
+      "geometry_ready": 555,
+      "runtime_mapped": 0,
+      "gameplay_verified": 0
+    },
+    {
+      "state": "NM",
+      "file": "NM.geojson.gz",
+      "sha256": "d1381a0ed5a0fcd880355c238499389d9270d96c880e7c9e34d4973677985a32",
+      "bytes": 90844,
+      "observed_by_type": {
+        "elementary": 0,
+        "secondary": 0,
+        "unified": 89
+      },
+      "geometry_ready_by_type": {
+        "unified": 89
+      },
+      "geometry_ready": 89,
+      "runtime_mapped": 0,
+      "gameplay_verified": 0
+    },
+    {
+      "state": "NV",
+      "file": "NV.geojson.gz",
+      "sha256": "01f1c6bf6bcbc6f0dcdd36775b3e054a039c1514ccdb118b5f508d2dead7eec6",
+      "bytes": 30307,
+      "observed_by_type": {
+        "elementary": 0,
+        "secondary": 0,
+        "unified": 17
+      },
+      "geometry_ready_by_type": {
+        "unified": 17
+      },
+      "geometry_ready": 17,
+      "runtime_mapped": 0,
+      "gameplay_verified": 0
+    },
+    {
+      "state": "NY",
+      "file": "NY.geojson.gz",
+      "sha256": "3e2f75213abe969ba7e26feaa61d377c46fe45a95ecd19d28d20de4cc46699c1",
+      "bytes": 896000,
+      "observed_by_type": {
+        "elementary": 13,
+        "secondary": 3,
+        "unified": 665
+      },
+      "geometry_ready_by_type": {
+        "elementary": 13,
+        "secondary": 3,
+        "unified": 665
+      },
+      "geometry_ready": 681,
+      "runtime_mapped": 0,
+      "gameplay_verified": 0
+    },
+    {
+      "state": "OH",
+      "file": "OH.geojson.gz",
+      "sha256": "f38897494ef0bf8baed11f1e57895a52a0006bab9e2c00ea3fa47c3738726127",
+      "bytes": 527563,
+      "observed_by_type": {
+        "elementary": 0,
+        "secondary": 0,
+        "unified": 612
+      },
+      "geometry_ready_by_type": {
+        "unified": 612
+      },
+      "geometry_ready": 612,
+      "runtime_mapped": 0,
+      "gameplay_verified": 0
+    },
+    {
+      "state": "OK",
+      "file": "OK.geojson.gz",
+      "sha256": "c2b3f43d7a973195bd5f1dfe436c618c1b907ea65852203c684afa0e05e83042",
+      "bytes": 547224,
+      "observed_by_type": {
+        "elementary": 92,
+        "secondary": 0,
+        "unified": 415
+      },
+      "geometry_ready_by_type": {
+        "elementary": 92,
+        "unified": 415
+      },
+      "geometry_ready": 507,
+      "runtime_mapped": 0,
+      "gameplay_verified": 0
+    },
+    {
+      "state": "OR",
+      "file": "OR.geojson.gz",
+      "sha256": "4510461ec3832333907108ede507bec47ed6be83264415277e23a30957c9e25d",
+      "bytes": 278966,
+      "observed_by_type": {
+        "elementary": 9,
+        "secondary": 1,
+        "unified": 188
+      },
+      "geometry_ready_by_type": {
+        "elementary": 9,
+        "secondary": 1,
+        "unified": 188
+      },
+      "geometry_ready": 198,
+      "runtime_mapped": 0,
+      "gameplay_verified": 0
+    },
+    {
+      "state": "PA",
+      "file": "PA.geojson.gz",
+      "sha256": "2db91f1cbc3a53e44469ce4d40e637414dd48dc36e5d76cd2b51021b19602057",
+      "bytes": 470406,
+      "observed_by_type": {
+        "elementary": 0,
+        "secondary": 0,
+        "unified": 501
+      },
+      "geometry_ready_by_type": {
+        "unified": 501
+      },
+      "geometry_ready": 501,
+      "runtime_mapped": 0,
+      "gameplay_verified": 0
+    },
+    {
+      "state": "PR",
+      "file": "PR.geojson.gz",
+      "sha256": "781f14bc0d1bcb0415fb938e7d11f1feef31c5c0ea13d9e5ec32fd8347c56e5d",
+      "bytes": 23424,
+      "observed_by_type": {
+        "elementary": 0,
+        "secondary": 0,
+        "unified": 1
+      },
+      "geometry_ready_by_type": {
+        "unified": 1
+      },
+      "geometry_ready": 1,
+      "runtime_mapped": 0,
+      "gameplay_verified": 0
+    },
+    {
+      "state": "RI",
+      "file": "RI.geojson.gz",
+      "sha256": "0bf31d7e3c1bc8447ad41cbeb11c935e3ee7003cea8132b445c8af387c513c92",
+      "bytes": 24016,
+      "observed_by_type": {
+        "elementary": 5,
+        "secondary": 1,
+        "unified": 30
+      },
+      "geometry_ready_by_type": {
+        "elementary": 5,
+        "secondary": 1,
+        "unified": 30
+      },
+      "geometry_ready": 36,
+      "runtime_mapped": 0,
+      "gameplay_verified": 0
+    },
+    {
+      "state": "SC",
+      "file": "SC.geojson.gz",
+      "sha256": "dc399642a3d0c2f4f1b2e40957c9faca485a9e64a7c74c7584c09806feaaace5",
+      "bytes": 220739,
+      "observed_by_type": {
+        "elementary": 0,
+        "secondary": 0,
+        "unified": 72
+      },
+      "geometry_ready_by_type": {
+        "unified": 72
+      },
+      "geometry_ready": 72,
+      "runtime_mapped": 0,
+      "gameplay_verified": 0
+    },
+    {
+      "state": "SD",
+      "file": "SD.geojson.gz",
+      "sha256": "2436f172ebb944e6e5f01f054781662a9167cdd1b074212deed9e27cbb52a0c5",
+      "bytes": 315867,
+      "observed_by_type": {
+        "elementary": 0,
+        "secondary": 0,
+        "unified": 148
+      },
+      "geometry_ready_by_type": {
+        "unified": 148
+      },
+      "geometry_ready": 148,
+      "runtime_mapped": 0,
+      "gameplay_verified": 0
+    },
+    {
+      "state": "TN",
+      "file": "TN.geojson.gz",
+      "sha256": "6d270e3ebd5a7bbb0fd443421390173c0a57718f40215727c4b867b2e95231ce",
+      "bytes": 425836,
+      "observed_by_type": {
+        "elementary": 16,
+        "secondary": 16,
+        "unified": 126
+      },
+      "geometry_ready_by_type": {
+        "elementary": 16,
+        "secondary": 16,
+        "unified": 126
+      },
+      "geometry_ready": 158,
+      "runtime_mapped": 0,
+      "gameplay_verified": 0
+    },
+    {
+      "state": "TX",
+      "file": "TX.geojson.gz",
+      "sha256": "e18d2f54ed29efec14fc46bb92c5e9f7dde2c8ae2cb145c47e66c7e8a3f02f49",
+      "bytes": 1644107,
+      "observed_by_type": {
+        "elementary": 1,
+        "secondary": 1,
+        "unified": 1016
+      },
+      "geometry_ready_by_type": {
+        "elementary": 1,
+        "secondary": 1,
+        "unified": 1016
+      },
+      "geometry_ready": 1018,
+      "runtime_mapped": 0,
+      "gameplay_verified": 0
+    },
+    {
+      "state": "UT",
+      "file": "UT.geojson.gz",
+      "sha256": "012ab1cf2405d64a8ea3c96619689a6f34ca537d3e0b6cc139d1dcca59baa9fa",
+      "bytes": 135574,
+      "observed_by_type": {
+        "elementary": 0,
+        "secondary": 0,
+        "unified": 41
+      },
+      "geometry_ready_by_type": {
+        "unified": 41
+      },
+      "geometry_ready": 41,
+      "runtime_mapped": 0,
+      "gameplay_verified": 0
+    },
+    {
+      "state": "VA",
+      "file": "VA.geojson.gz",
+      "sha256": "1d02fdc8e137c3cd8c34149f71532c990c190804561ad352fe65a3c637061eb6",
+      "bytes": 340673,
+      "observed_by_type": {
+        "elementary": 1,
+        "secondary": 0,
+        "unified": 135
+      },
+      "geometry_ready_by_type": {
+        "elementary": 1,
+        "unified": 135
+      },
+      "geometry_ready": 136,
+      "runtime_mapped": 0,
+      "gameplay_verified": 0
+    },
+    {
+      "state": "VI",
+      "file": "VI.geojson.gz",
+      "sha256": "fd5b4ed446b316f4cfd00995ffc5b4df9400e1ed90aa781f097296ce29d75d51",
+      "bytes": 19147,
+      "observed_by_type": {
+        "elementary": 0,
+        "secondary": 0,
+        "unified": 1
+      },
+      "geometry_ready_by_type": {
+        "unified": 1
+      },
+      "geometry_ready": 1,
+      "runtime_mapped": 0,
+      "gameplay_verified": 0
+    },
+    {
+      "state": "VT",
+      "file": "VT.geojson.gz",
+      "sha256": "29474c45297f999ed44d777cdf53c7b7d9b531a9e2e0e1736a6547038ea90b1f",
+      "bytes": 56022,
+      "observed_by_type": {
+        "elementary": 56,
+        "secondary": 11,
+        "unified": 64
+      },
+      "geometry_ready_by_type": {
+        "elementary": 56,
+        "secondary": 11,
+        "unified": 64
+      },
+      "geometry_ready": 131,
+      "runtime_mapped": 0,
+      "gameplay_verified": 0
+    },
+    {
+      "state": "WA",
+      "file": "WA.geojson.gz",
+      "sha256": "997a870aa162acd3f09b0dc98c92e16d998215a43ddfe679c17884de35f50171",
+      "bytes": 362100,
+      "observed_by_type": {
+        "elementary": 0,
+        "secondary": 0,
+        "unified": 295
+      },
+      "geometry_ready_by_type": {
+        "unified": 295
+      },
+      "geometry_ready": 295,
+      "runtime_mapped": 0,
+      "gameplay_verified": 0
+    },
+    {
+      "state": "WI",
+      "file": "WI.geojson.gz",
+      "sha256": "597aede043073e2287d87db7631a925f4f39a39a72e5503e7e84c49d2af80a2a",
+      "bytes": 577499,
+      "observed_by_type": {
+        "elementary": 43,
+        "secondary": 10,
+        "unified": 369
+      },
+      "geometry_ready_by_type": {
+        "elementary": 43,
+        "secondary": 10,
+        "unified": 369
+      },
+      "geometry_ready": 422,
+      "runtime_mapped": 0,
+      "gameplay_verified": 0
+    },
+    {
+      "state": "WV",
+      "file": "WV.geojson.gz",
+      "sha256": "d5292262949e819ba0024d82bdaed643f08c297122ee45b1f25bc70e73d57701",
+      "bytes": 157198,
+      "observed_by_type": {
+        "elementary": 0,
+        "secondary": 0,
+        "unified": 55
+      },
+      "geometry_ready_by_type": {
+        "unified": 55
+      },
+      "geometry_ready": 55,
+      "runtime_mapped": 0,
+      "gameplay_verified": 0
+    },
+    {
+      "state": "WY",
+      "file": "WY.geojson.gz",
+      "sha256": "2575bdb0581534d71e9a59d72f12b88326874b6338a71fbd4248d3338ff8caea",
+      "bytes": 80399,
+      "observed_by_type": {
+        "elementary": 1,
+        "secondary": 0,
+        "unified": 48
+      },
+      "geometry_ready_by_type": {
+        "elementary": 1,
+        "unified": 48
+      },
+      "geometry_ready": 49,
+      "runtime_mapped": 0,
+      "gameplay_verified": 0
+    }
+  ],
+  "observed": 13310,
+  "geometry_ready": 13310,
+  "quarantine": [],
+  "kansas_city_named_missouri_district_records": [
+    {
+      "GEOIDFQ": "9700000US2916400",
+      "NAME": "Kansas City 33 School District",
+      "schoolDistrictType": "unified"
+    },
+    {
+      "GEOIDFQ": "9700000US2922800",
+      "NAME": "North Kansas City 74 School District",
+      "schoolDistrictType": "unified"
+    }
+  ],
+  "new_civic_resources": 0,
+  "new_playable_streets": 0,
+  "runtime_mapped": 0,
+  "gameplay_verified": 0
+}

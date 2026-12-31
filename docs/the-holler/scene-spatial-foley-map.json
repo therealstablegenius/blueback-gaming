@@ -1,0 +1,1784 @@
+[
+  {
+    "id": 1,
+    "chapter": "I. DEAD END",
+    "title": "Westport After Midnight",
+    "world": "street",
+    "mode": "drive",
+    "emitters": [
+      {
+        "kind": "rain",
+        "label": "rain striking pavement",
+        "x": 8,
+        "y": 4,
+        "z": -4,
+        "cadence": 4.4
+      },
+      {
+        "kind": "transformer",
+        "label": "a faulty streetlamp",
+        "x": -7,
+        "y": 5,
+        "z": -12,
+        "cadence": 7.3
+      },
+      {
+        "kind": "water",
+        "label": "Tire spray moving across Westport",
+        "x": 2,
+        "y": 1.3,
+        "z": -16.3,
+        "cadence": 8.6
+      }
+    ]
+  },
+  {
+    "id": 2,
+    "chapter": "I. DEAD END",
+    "title": "The Last Ride",
+    "world": "sedan",
+    "mode": "inspect",
+    "emitters": [
+      {
+        "kind": "rain",
+        "label": "drizzle on metal roof",
+        "x": 0,
+        "y": 2,
+        "z": -10,
+        "cadence": 3.3
+      },
+      {
+        "kind": "creak",
+        "label": "old car settling",
+        "x": -3,
+        "y": 1,
+        "z": -5,
+        "cadence": 8
+      },
+      {
+        "kind": "creak",
+        "label": "Glovebox latch and vinyl seat",
+        "x": -2,
+        "y": 1.3,
+        "z": -16.3,
+        "cadence": 9.4
+      }
+    ]
+  },
+  {
+    "id": 3,
+    "chapter": "I. DEAD END",
+    "title": "Hell's Half Acre",
+    "world": "bluff",
+    "mode": "inspect",
+    "emitters": [
+      {
+        "kind": "rain",
+        "label": "freezing drizzle",
+        "x": -6,
+        "y": 4,
+        "z": -7,
+        "cadence": 3.1
+      },
+      {
+        "kind": "wind",
+        "label": "air from cave mouth",
+        "x": 0,
+        "y": 2,
+        "z": -25,
+        "cadence": 7.4
+      },
+      {
+        "kind": "wind",
+        "label": "A gust from the Holler entrance",
+        "x": 2,
+        "y": 1.3,
+        "z": -16.3,
+        "cadence": 10.2
+      }
+    ]
+  },
+  {
+    "id": 4,
+    "chapter": "I. DEAD END",
+    "title": "The Shack",
+    "world": "shack",
+    "mode": "mercy",
+    "emitters": [
+      {
+        "kind": "rain",
+        "label": "tin roof rainfall",
+        "x": -7,
+        "y": 3,
+        "z": -8,
+        "cadence": 3
+      },
+      {
+        "kind": "creak",
+        "label": "corrugated iron flexing",
+        "x": 7,
+        "y": 1,
+        "z": -14,
+        "cadence": 6.3
+      },
+      {
+        "kind": "scrape",
+        "label": "The stray shifts near the damp mattresses",
+        "x": -2,
+        "y": 1.3,
+        "z": -16.3,
+        "cadence": 7.8
+      }
+    ]
+  },
+  {
+    "id": 5,
+    "chapter": "I. DEAD END",
+    "title": "MINE. MINE. MINE.",
+    "world": "tunnel",
+    "mode": "collect",
+    "emitters": [
+      {
+        "kind": "drip",
+        "label": "limestone drip",
+        "x": -5,
+        "y": 3,
+        "z": -8,
+        "cadence": 4.5
+      },
+      {
+        "kind": "stone",
+        "label": "small stone dislodged",
+        "x": 5,
+        "y": 4,
+        "z": -19,
+        "cadence": 7.3
+      },
+      {
+        "kind": "drip",
+        "label": "Dark drops beside the torn sneaker",
+        "x": 2,
+        "y": 1.3,
+        "z": -16.3,
+        "cadence": 8.6
+      }
+    ]
+  },
+  {
+    "id": 6,
+    "chapter": "I. DEAD END",
+    "title": "Chamber of Sins",
+    "world": "throne",
+    "mode": "fight",
+    "emitters": [
+      {
+        "kind": "fire",
+        "label": "burning oil drums",
+        "x": -5,
+        "y": 2,
+        "z": -12,
+        "cadence": 3.2
+      },
+      {
+        "kind": "chain",
+        "label": "chains at the throne",
+        "x": 5,
+        "y": 1,
+        "z": -17,
+        "cadence": 6.5
+      },
+      {
+        "kind": "chain",
+        "label": "Satan rises, heavy iron swings",
+        "x": -2,
+        "y": 1.3,
+        "z": -16.3,
+        "cadence": 9.4
+      }
+    ]
+  },
+  {
+    "id": 7,
+    "chapter": "II. THE DEBT",
+    "title": "The Tarnished Cup",
+    "world": "altar",
+    "mode": "inspect",
+    "emitters": [
+      {
+        "kind": "drip",
+        "label": "tar droplets off altar",
+        "x": 2,
+        "y": 2,
+        "z": -15,
+        "cadence": 5.1
+      },
+      {
+        "kind": "chain",
+        "label": "loose chain near altar",
+        "x": -5,
+        "y": 2,
+        "z": -18,
+        "cadence": 8.3
+      },
+      {
+        "kind": "drip",
+        "label": "A drop of black liquid into the cup",
+        "x": 2,
+        "y": 1.3,
+        "z": -16.3,
+        "cadence": 10.2
+      }
+    ]
+  },
+  {
+    "id": 8,
+    "chapter": "II. THE DEBT",
+    "title": "The First Toll",
+    "world": "gate",
+    "mode": "runes",
+    "emitters": [
+      {
+        "kind": "chain",
+        "label": "gate chain links",
+        "x": -2,
+        "y": 3,
+        "z": -18,
+        "cadence": 5
+      },
+      {
+        "kind": "stone",
+        "label": "limestone moving",
+        "x": 5,
+        "y": 2,
+        "z": -17,
+        "cadence": 9
+      },
+      {
+        "kind": "coin",
+        "label": "One iron lock responds",
+        "x": -2,
+        "y": 1.3,
+        "z": -16.3,
+        "cadence": 7.8
+      }
+    ]
+  },
+  {
+    "id": 9,
+    "chapter": "II. THE DEBT",
+    "title": "A Room Without Doors",
+    "world": "cell",
+    "mode": "survive",
+    "emitters": [
+      {
+        "kind": "chain",
+        "label": "a chain beyond the bars",
+        "x": 5,
+        "y": 1,
+        "z": -12,
+        "cadence": 6
+      },
+      {
+        "kind": "drip",
+        "label": "water behind the cell",
+        "x": -6,
+        "y": 3,
+        "z": -19,
+        "cadence": 4.6
+      },
+      {
+        "kind": "scrape",
+        "label": "Watcher circles behind the wall",
+        "x": 2,
+        "y": 1.3,
+        "z": -16.3,
+        "cadence": 8.6
+      }
+    ]
+  },
+  {
+    "id": 10,
+    "chapter": "II. THE DEBT",
+    "title": "The Pawnshop",
+    "world": "market",
+    "mode": "mercy",
+    "emitters": [
+      {
+        "kind": "creak",
+        "label": "counter boards",
+        "x": -6,
+        "y": 2,
+        "z": -11,
+        "cadence": 5.4
+      },
+      {
+        "kind": "coin",
+        "label": "coins moving in darkness",
+        "x": 4,
+        "y": 1,
+        "z": -15,
+        "cadence": 6.6
+      },
+      {
+        "kind": "coin",
+        "label": "Wallet and loose change",
+        "x": -2,
+        "y": 1.3,
+        "z": -16.3,
+        "cadence": 9.4
+      }
+    ]
+  },
+  {
+    "id": 11,
+    "chapter": "II. THE DEBT",
+    "title": "Rust Choir",
+    "world": "rail",
+    "mode": "collect",
+    "emitters": [
+      {
+        "kind": "chain",
+        "label": "metal on rusty rail",
+        "x": -3,
+        "y": 1,
+        "z": -17,
+        "cadence": 5.7
+      },
+      {
+        "kind": "stone",
+        "label": "grit on rail sleepers",
+        "x": 5,
+        "y": 1,
+        "z": -10,
+        "cadence": 6.9
+      },
+      {
+        "kind": "chain",
+        "label": "Broken key scrapes along the rail",
+        "x": 2,
+        "y": 1.3,
+        "z": -16.3,
+        "cadence": 10.2
+      }
+    ]
+  },
+  {
+    "id": 12,
+    "chapter": "II. THE DEBT",
+    "title": "The Coin Collector",
+    "world": "vault",
+    "mode": "fight",
+    "emitters": [
+      {
+        "kind": "coin",
+        "label": "a coin rolling",
+        "x": 2,
+        "y": 1,
+        "z": -15,
+        "cadence": 4.1
+      },
+      {
+        "kind": "chain",
+        "label": "vault lock moving",
+        "x": -5,
+        "y": 2,
+        "z": -20,
+        "cadence": 7.4
+      },
+      {
+        "kind": "coin",
+        "label": "A vault full of rattling offerings",
+        "x": -2,
+        "y": 1.3,
+        "z": -16.3,
+        "cadence": 7.8
+      }
+    ]
+  },
+  {
+    "id": 13,
+    "chapter": "III. HUNGER",
+    "title": "The Long Table",
+    "world": "banquet",
+    "mode": "inspect",
+    "emitters": [
+      {
+        "kind": "creak",
+        "label": "table legs flexing",
+        "x": -4,
+        "y": 1,
+        "z": -13,
+        "cadence": 6.5
+      },
+      {
+        "kind": "drip",
+        "label": "liquid at an empty setting",
+        "x": 3,
+        "y": 1,
+        "z": -19,
+        "cadence": 5.1
+      },
+      {
+        "kind": "creak",
+        "label": "The empty chair moves",
+        "x": 2,
+        "y": 1.3,
+        "z": -16.3,
+        "cadence": 8.6
+      }
+    ]
+  },
+  {
+    "id": 14,
+    "chapter": "III. HUNGER",
+    "title": "The Grease Flood",
+    "world": "flood",
+    "mode": "survive",
+    "emitters": [
+      {
+        "kind": "water",
+        "label": "flow against metal",
+        "x": -6,
+        "y": 0,
+        "z": -8,
+        "cadence": 3.2
+      },
+      {
+        "kind": "fire",
+        "label": "oil drum hiss",
+        "x": 5,
+        "y": 2,
+        "z": -17,
+        "cadence": 6
+      },
+      {
+        "kind": "water",
+        "label": "Greasy sluice pushes open",
+        "x": -2,
+        "y": 1.3,
+        "z": -16.3,
+        "cadence": 9.4
+      }
+    ]
+  },
+  {
+    "id": 15,
+    "chapter": "III. HUNGER",
+    "title": "The Cold Pantry",
+    "world": "freezer",
+    "mode": "collect",
+    "emitters": [
+      {
+        "kind": "transformer",
+        "label": "failing cold-room motor",
+        "x": -6,
+        "y": 3,
+        "z": -15,
+        "cadence": 4.8
+      },
+      {
+        "kind": "stone",
+        "label": "ice cracking",
+        "x": 5,
+        "y": 1,
+        "z": -10,
+        "cadence": 6.1
+      },
+      {
+        "kind": "stone",
+        "label": "Frost cracks across the pantry",
+        "x": 2,
+        "y": 1.3,
+        "z": -16.3,
+        "cadence": 10.2
+      }
+    ]
+  },
+  {
+    "id": 16,
+    "chapter": "III. HUNGER",
+    "title": "The Feast of Rats",
+    "world": "sewer",
+    "mode": "mercy",
+    "emitters": [
+      {
+        "kind": "water",
+        "label": "water below grate",
+        "x": -6,
+        "y": 0.4,
+        "z": -12,
+        "cadence": 3.3
+      },
+      {
+        "kind": "scrape",
+        "label": "something behind the wall",
+        "x": 6,
+        "y": 1,
+        "z": -20,
+        "cadence": 6.7
+      },
+      {
+        "kind": "scrape",
+        "label": "Rats retreat behind the grate",
+        "x": -2,
+        "y": 1.3,
+        "z": -16.3,
+        "cadence": 7.8
+      }
+    ]
+  },
+  {
+    "id": 17,
+    "chapter": "III. HUNGER",
+    "title": "The Black Reservoir",
+    "world": "lake",
+    "mode": "runes",
+    "emitters": [
+      {
+        "kind": "water",
+        "label": "black water lapping",
+        "x": -6,
+        "y": 0.3,
+        "z": -9,
+        "cadence": 3.6
+      },
+      {
+        "kind": "drip",
+        "label": "droplet from high rock",
+        "x": 4,
+        "y": 4,
+        "z": -19,
+        "cadence": 5.5
+      },
+      {
+        "kind": "water",
+        "label": "Drowned lantern breaks the surface",
+        "x": 2,
+        "y": 1.3,
+        "z": -16.3,
+        "cadence": 8.6
+      }
+    ]
+  },
+  {
+    "id": 18,
+    "chapter": "III. HUNGER",
+    "title": "The Hollow Host",
+    "world": "banquet",
+    "mode": "fight",
+    "emitters": [
+      {
+        "kind": "creak",
+        "label": "table legs flexing",
+        "x": -4,
+        "y": 1,
+        "z": -13,
+        "cadence": 6.5
+      },
+      {
+        "kind": "drip",
+        "label": "liquid at an empty setting",
+        "x": 3,
+        "y": 1,
+        "z": -19,
+        "cadence": 5.1
+      },
+      {
+        "kind": "creak",
+        "label": "The table moves without hands",
+        "x": -2,
+        "y": 1.3,
+        "z": -16.3,
+        "cadence": 9.4
+      }
+    ]
+  },
+  {
+    "id": 19,
+    "chapter": "IV. THE LIE",
+    "title": "A Mirror of Westport",
+    "world": "street",
+    "mode": "inspect",
+    "emitters": [
+      {
+        "kind": "rain",
+        "label": "rain striking pavement",
+        "x": 8,
+        "y": 4,
+        "z": -4,
+        "cadence": 4.4
+      },
+      {
+        "kind": "transformer",
+        "label": "a faulty streetlamp",
+        "x": -7,
+        "y": 5,
+        "z": -12,
+        "cadence": 7.3
+      },
+      {
+        "kind": "transformer",
+        "label": "A phone rings as electricity falters",
+        "x": 2,
+        "y": 1.3,
+        "z": -16.3,
+        "cadence": 10.2
+      }
+    ]
+  },
+  {
+    "id": 20,
+    "chapter": "IV. THE LIE",
+    "title": "The Motel Room",
+    "world": "motel",
+    "mode": "collect",
+    "emitters": [
+      {
+        "kind": "transformer",
+        "label": "fluorescent fixture",
+        "x": -6,
+        "y": 2,
+        "z": -7,
+        "cadence": 4.5
+      },
+      {
+        "kind": "creak",
+        "label": "door on its hinge",
+        "x": 6,
+        "y": 1,
+        "z": -13,
+        "cadence": 6.9
+      },
+      {
+        "kind": "scrape",
+        "label": "Mirror flexes in the motel",
+        "x": -2,
+        "y": 1.3,
+        "z": -16.3,
+        "cadence": 7.8
+      }
+    ]
+  },
+  {
+    "id": 21,
+    "chapter": "IV. THE LIE",
+    "title": "The False Dawn",
+    "world": "road",
+    "mode": "drive",
+    "emitters": [
+      {
+        "kind": "rain",
+        "label": "rain across the road",
+        "x": -6,
+        "y": 3,
+        "z": -4,
+        "cadence": 3.5
+      },
+      {
+        "kind": "wind",
+        "label": "wind across the dead street",
+        "x": 7,
+        "y": 3,
+        "z": -18,
+        "cadence": 6.2
+      },
+      {
+        "kind": "wind",
+        "label": "Engine air in the impossible street",
+        "x": 2,
+        "y": 1.3,
+        "z": -16.3,
+        "cadence": 8.6
+      }
+    ]
+  },
+  {
+    "id": 22,
+    "chapter": "IV. THE LIE",
+    "title": "The Hall of Names",
+    "world": "cathedral",
+    "mode": "runes",
+    "emitters": [
+      {
+        "kind": "fire",
+        "label": "hanging lantern flame",
+        "x": -6,
+        "y": 4,
+        "z": -17,
+        "cadence": 3.6
+      },
+      {
+        "kind": "chain",
+        "label": "echoing chains overhead",
+        "x": 5,
+        "y": 5,
+        "z": -12,
+        "cadence": 6.9
+      },
+      {
+        "kind": "chain",
+        "label": "Names echo against the iron",
+        "x": -2,
+        "y": 1.3,
+        "z": -16.3,
+        "cadence": 9.4
+      }
+    ]
+  },
+  {
+    "id": 23,
+    "chapter": "IV. THE LIE",
+    "title": "The Sister's Bargain",
+    "world": "altar",
+    "mode": "mercy",
+    "emitters": [
+      {
+        "kind": "drip",
+        "label": "tar droplets off altar",
+        "x": 2,
+        "y": 2,
+        "z": -15,
+        "cadence": 5.1
+      },
+      {
+        "kind": "chain",
+        "label": "loose chain near altar",
+        "x": -5,
+        "y": 2,
+        "z": -18,
+        "cadence": 8.3
+      },
+      {
+        "kind": "drip",
+        "label": "The cup is offered again",
+        "x": 2,
+        "y": 1.3,
+        "z": -16.3,
+        "cadence": 10.2
+      }
+    ]
+  },
+  {
+    "id": 24,
+    "chapter": "IV. THE LIE",
+    "title": "The Double",
+    "world": "mirror",
+    "mode": "fight",
+    "emitters": [
+      {
+        "kind": "scrape",
+        "label": "glass under pressure",
+        "x": -6,
+        "y": 2,
+        "z": -14,
+        "cadence": 4.8
+      },
+      {
+        "kind": "creak",
+        "label": "reflection moving out of time",
+        "x": 5,
+        "y": 2,
+        "z": -21,
+        "cadence": 7.1
+      },
+      {
+        "kind": "scrape",
+        "label": "A double matches your footsteps",
+        "x": -2,
+        "y": 1.3,
+        "z": -16.3,
+        "cadence": 7.8
+      }
+    ]
+  },
+  {
+    "id": 25,
+    "chapter": "V. CHAINS",
+    "title": "The Iron Archive",
+    "world": "cell",
+    "mode": "collect",
+    "emitters": [
+      {
+        "kind": "chain",
+        "label": "a chain beyond the bars",
+        "x": 5,
+        "y": 1,
+        "z": -12,
+        "cadence": 6
+      },
+      {
+        "kind": "drip",
+        "label": "water behind the cell",
+        "x": -6,
+        "y": 3,
+        "z": -19,
+        "cadence": 4.6
+      },
+      {
+        "kind": "chain",
+        "label": "Three locks rattle",
+        "x": 2,
+        "y": 1.3,
+        "z": -16.3,
+        "cadence": 8.6
+      }
+    ]
+  },
+  {
+    "id": 26,
+    "chapter": "V. CHAINS",
+    "title": "The Door of Bone",
+    "world": "gate",
+    "mode": "runes",
+    "emitters": [
+      {
+        "kind": "chain",
+        "label": "gate chain links",
+        "x": -2,
+        "y": 3,
+        "z": -18,
+        "cadence": 5
+      },
+      {
+        "kind": "stone",
+        "label": "limestone moving",
+        "x": 5,
+        "y": 2,
+        "z": -17,
+        "cadence": 9
+      },
+      {
+        "kind": "stone",
+        "label": "Bone gate opens",
+        "x": -2,
+        "y": 1.3,
+        "z": -16.3,
+        "cadence": 9.4
+      }
+    ]
+  },
+  {
+    "id": 27,
+    "chapter": "V. CHAINS",
+    "title": "The Hanging Gallery",
+    "world": "cathedral",
+    "mode": "survive",
+    "emitters": [
+      {
+        "kind": "fire",
+        "label": "hanging lantern flame",
+        "x": -6,
+        "y": 4,
+        "z": -17,
+        "cadence": 3.6
+      },
+      {
+        "kind": "chain",
+        "label": "echoing chains overhead",
+        "x": 5,
+        "y": 5,
+        "z": -12,
+        "cadence": 6.9
+      },
+      {
+        "kind": "chain",
+        "label": "Chains shift above your head",
+        "x": 2,
+        "y": 1.3,
+        "z": -16.3,
+        "cadence": 10.2
+      }
+    ]
+  },
+  {
+    "id": 28,
+    "chapter": "V. CHAINS",
+    "title": "The Unheard",
+    "world": "dungeon",
+    "mode": "mercy",
+    "emitters": [
+      {
+        "kind": "chain",
+        "label": "hanging iron",
+        "x": -4,
+        "y": 4,
+        "z": -9,
+        "cadence": 4.6
+      },
+      {
+        "kind": "creak",
+        "label": "a cage turning",
+        "x": 5,
+        "y": 3,
+        "z": -16,
+        "cadence": 6.9
+      },
+      {
+        "kind": "creak",
+        "label": "The prison door moves",
+        "x": -2,
+        "y": 1.3,
+        "z": -16.3,
+        "cadence": 7.8
+      }
+    ]
+  },
+  {
+    "id": 29,
+    "chapter": "V. CHAINS",
+    "title": "The Winding Descent",
+    "world": "caveasset",
+    "mode": "collect",
+    "emitters": [
+      {
+        "kind": "drip",
+        "label": "distant cavern droplets",
+        "x": -5,
+        "y": 5,
+        "z": -10,
+        "cadence": 5.3
+      },
+      {
+        "kind": "wind",
+        "label": "deep-cave air pressure",
+        "x": 5,
+        "y": 3,
+        "z": -22,
+        "cadence": 7.7
+      },
+      {
+        "kind": "drip",
+        "label": "A lamp reveals a cave pool",
+        "x": 2,
+        "y": 1.3,
+        "z": -16.3,
+        "cadence": 8.6
+      }
+    ]
+  },
+  {
+    "id": 30,
+    "chapter": "V. CHAINS",
+    "title": "The Keeper",
+    "world": "dungeon",
+    "mode": "fight",
+    "emitters": [
+      {
+        "kind": "chain",
+        "label": "hanging iron",
+        "x": -4,
+        "y": 4,
+        "z": -9,
+        "cadence": 4.6
+      },
+      {
+        "kind": "creak",
+        "label": "a cage turning",
+        "x": 5,
+        "y": 3,
+        "z": -16,
+        "cadence": 6.9
+      },
+      {
+        "kind": "chain",
+        "label": "The keeper drags a chain",
+        "x": -2,
+        "y": 1.3,
+        "z": -16.3,
+        "cadence": 9.4
+      }
+    ]
+  },
+  {
+    "id": 31,
+    "chapter": "VI. THE FIRE BELOW",
+    "title": "The Furnace Mouth",
+    "world": "forge",
+    "mode": "inspect",
+    "emitters": [
+      {
+        "kind": "fire",
+        "label": "furnace embers",
+        "x": -5,
+        "y": 2,
+        "z": -12,
+        "cadence": 3.4
+      },
+      {
+        "kind": "chain",
+        "label": "metal cooling",
+        "x": 5,
+        "y": 3,
+        "z": -21,
+        "cadence": 6
+      },
+      {
+        "kind": "fire",
+        "label": "Air pulls into the furnace",
+        "x": 2,
+        "y": 1.3,
+        "z": -16.3,
+        "cadence": 10.2
+      }
+    ]
+  },
+  {
+    "id": 32,
+    "chapter": "VI. THE FIRE BELOW",
+    "title": "The Ember Walk",
+    "world": "bridge",
+    "mode": "survive",
+    "emitters": [
+      {
+        "kind": "fire",
+        "label": "heat from below bridge",
+        "x": -6,
+        "y": 1,
+        "z": -13,
+        "cadence": 4
+      },
+      {
+        "kind": "creak",
+        "label": "plank bend",
+        "x": 5,
+        "y": 1,
+        "z": -16,
+        "cadence": 6
+      },
+      {
+        "kind": "creak",
+        "label": "A plank creaks over the heat",
+        "x": -2,
+        "y": 1.3,
+        "z": -16.3,
+        "cadence": 7.8
+      }
+    ]
+  },
+  {
+    "id": 33,
+    "chapter": "VI. THE FIRE BELOW",
+    "title": "Ashes in the Chalice",
+    "world": "altar",
+    "mode": "collect",
+    "emitters": [
+      {
+        "kind": "drip",
+        "label": "tar droplets off altar",
+        "x": 2,
+        "y": 2,
+        "z": -15,
+        "cadence": 5.1
+      },
+      {
+        "kind": "chain",
+        "label": "loose chain near altar",
+        "x": -5,
+        "y": 2,
+        "z": -18,
+        "cadence": 8.3
+      },
+      {
+        "kind": "stone",
+        "label": "Cracked ceramic fragment",
+        "x": 2,
+        "y": 1.3,
+        "z": -16.3,
+        "cadence": 8.6
+      }
+    ]
+  },
+  {
+    "id": 34,
+    "chapter": "VI. THE FIRE BELOW",
+    "title": "The Cathedral of Smoke",
+    "world": "cathedral",
+    "mode": "runes",
+    "emitters": [
+      {
+        "kind": "fire",
+        "label": "hanging lantern flame",
+        "x": -6,
+        "y": 4,
+        "z": -17,
+        "cadence": 3.6
+      },
+      {
+        "kind": "chain",
+        "label": "echoing chains overhead",
+        "x": 5,
+        "y": 5,
+        "z": -12,
+        "cadence": 6.9
+      },
+      {
+        "kind": "fire",
+        "label": "Six flames wake in sequence",
+        "x": -2,
+        "y": 1.3,
+        "z": -16.3,
+        "cadence": 9.4
+      }
+    ]
+  },
+  {
+    "id": 35,
+    "chapter": "VI. THE FIRE BELOW",
+    "title": "Something Still Breathing",
+    "world": "forge",
+    "mode": "mercy",
+    "emitters": [
+      {
+        "kind": "fire",
+        "label": "furnace embers",
+        "x": -5,
+        "y": 2,
+        "z": -12,
+        "cadence": 3.4
+      },
+      {
+        "kind": "chain",
+        "label": "metal cooling",
+        "x": 5,
+        "y": 3,
+        "z": -21,
+        "cadence": 6
+      },
+      {
+        "kind": "scrape",
+        "label": "A captive moves against the wall",
+        "x": 2,
+        "y": 1.3,
+        "z": -16.3,
+        "cadence": 10.2
+      }
+    ]
+  },
+  {
+    "id": 36,
+    "chapter": "VI. THE FIRE BELOW",
+    "title": "The Furnace Warden",
+    "world": "forge",
+    "mode": "fight",
+    "emitters": [
+      {
+        "kind": "fire",
+        "label": "furnace embers",
+        "x": -5,
+        "y": 2,
+        "z": -12,
+        "cadence": 3.4
+      },
+      {
+        "kind": "chain",
+        "label": "metal cooling",
+        "x": 5,
+        "y": 3,
+        "z": -21,
+        "cadence": 6
+      },
+      {
+        "kind": "chain",
+        "label": "Warden approaches through sparks",
+        "x": -2,
+        "y": 1.3,
+        "z": -16.3,
+        "cadence": 7.8
+      }
+    ]
+  },
+  {
+    "id": 37,
+    "chapter": "VII. THE VERY LAST STREET",
+    "title": "The Rain Returns",
+    "world": "road",
+    "mode": "drive",
+    "emitters": [
+      {
+        "kind": "rain",
+        "label": "rain across the road",
+        "x": -6,
+        "y": 3,
+        "z": -4,
+        "cadence": 3.5
+      },
+      {
+        "kind": "wind",
+        "label": "wind across the dead street",
+        "x": 7,
+        "y": 3,
+        "z": -18,
+        "cadence": 6.2
+      },
+      {
+        "kind": "water",
+        "label": "Wheel spray returns",
+        "x": 2,
+        "y": 1.3,
+        "z": -16.3,
+        "cadence": 8.6
+      }
+    ]
+  },
+  {
+    "id": 38,
+    "chapter": "VII. THE VERY LAST STREET",
+    "title": "Westport With No People",
+    "world": "street",
+    "mode": "collect",
+    "emitters": [
+      {
+        "kind": "rain",
+        "label": "rain striking pavement",
+        "x": 8,
+        "y": 4,
+        "z": -4,
+        "cadence": 4.4
+      },
+      {
+        "kind": "transformer",
+        "label": "a faulty streetlamp",
+        "x": -7,
+        "y": 5,
+        "z": -12,
+        "cadence": 7.3
+      },
+      {
+        "kind": "transformer",
+        "label": "Streetlights hum into emptiness",
+        "x": -2,
+        "y": 1.3,
+        "z": -16.3,
+        "cadence": 9.4
+      }
+    ]
+  },
+  {
+    "id": 39,
+    "chapter": "VII. THE VERY LAST STREET",
+    "title": "The House That Knows",
+    "world": "house",
+    "mode": "inspect",
+    "emitters": [
+      {
+        "kind": "creak",
+        "label": "unseen wooden floor",
+        "x": -5,
+        "y": 1,
+        "z": -13,
+        "cadence": 4.9
+      },
+      {
+        "kind": "transformer",
+        "label": "old wiring",
+        "x": 4,
+        "y": 3,
+        "z": -19,
+        "cadence": 6.7
+      },
+      {
+        "kind": "creak",
+        "label": "The house door slowly opens",
+        "x": 2,
+        "y": 1.3,
+        "z": -16.3,
+        "cadence": 10.2
+      }
+    ]
+  },
+  {
+    "id": 40,
+    "chapter": "VII. THE VERY LAST STREET",
+    "title": "Every Window Watches",
+    "world": "motel",
+    "mode": "survive",
+    "emitters": [
+      {
+        "kind": "transformer",
+        "label": "fluorescent fixture",
+        "x": -6,
+        "y": 2,
+        "z": -7,
+        "cadence": 4.5
+      },
+      {
+        "kind": "creak",
+        "label": "door on its hinge",
+        "x": 6,
+        "y": 1,
+        "z": -13,
+        "cadence": 6.9
+      },
+      {
+        "kind": "scrape",
+        "label": "Movement at a motel window",
+        "x": -2,
+        "y": 1.3,
+        "z": -16.3,
+        "cadence": 7.8
+      }
+    ]
+  },
+  {
+    "id": 41,
+    "chapter": "VII. THE VERY LAST STREET",
+    "title": "The Dog at the Crossing",
+    "world": "road",
+    "mode": "mercy",
+    "emitters": [
+      {
+        "kind": "rain",
+        "label": "rain across the road",
+        "x": -6,
+        "y": 3,
+        "z": -4,
+        "cadence": 3.5
+      },
+      {
+        "kind": "wind",
+        "label": "wind across the dead street",
+        "x": 7,
+        "y": 3,
+        "z": -18,
+        "cadence": 6.2
+      },
+      {
+        "kind": "scrape",
+        "label": "The stray crosses wet gravel",
+        "x": 2,
+        "y": 1.3,
+        "z": -16.3,
+        "cadence": 8.6
+      }
+    ]
+  },
+  {
+    "id": 42,
+    "chapter": "VII. THE VERY LAST STREET",
+    "title": "The Man in the Sedan",
+    "world": "bluff",
+    "mode": "fight",
+    "emitters": [
+      {
+        "kind": "rain",
+        "label": "freezing drizzle",
+        "x": -6,
+        "y": 4,
+        "z": -7,
+        "cadence": 3.1
+      },
+      {
+        "kind": "wind",
+        "label": "air from cave mouth",
+        "x": 0,
+        "y": 2,
+        "z": -25,
+        "cadence": 7.4
+      },
+      {
+        "kind": "creak",
+        "label": "Sedan door opens on its own",
+        "x": -2,
+        "y": 1.3,
+        "z": -16.3,
+        "cadence": 9.4
+      }
+    ]
+  },
+  {
+    "id": 43,
+    "chapter": "VIII. THE THREE SEALS",
+    "title": "Threshold of the First Six",
+    "world": "gate",
+    "mode": "runes",
+    "emitters": [
+      {
+        "kind": "chain",
+        "label": "gate chain links",
+        "x": -2,
+        "y": 3,
+        "z": -18,
+        "cadence": 5
+      },
+      {
+        "kind": "stone",
+        "label": "limestone moving",
+        "x": 5,
+        "y": 2,
+        "z": -17,
+        "cadence": 9
+      },
+      {
+        "kind": "coin",
+        "label": "The first seal answers",
+        "x": 2,
+        "y": 1.3,
+        "z": -16.3,
+        "cadence": 10.2
+      }
+    ]
+  },
+  {
+    "id": 44,
+    "chapter": "VIII. THE THREE SEALS",
+    "title": "The Pool of Remorse",
+    "world": "lake",
+    "mode": "mercy",
+    "emitters": [
+      {
+        "kind": "water",
+        "label": "black water lapping",
+        "x": -6,
+        "y": 0.3,
+        "z": -9,
+        "cadence": 3.6
+      },
+      {
+        "kind": "drip",
+        "label": "droplet from high rock",
+        "x": 4,
+        "y": 4,
+        "z": -19,
+        "cadence": 5.5
+      },
+      {
+        "kind": "water",
+        "label": "Something moves beneath the pool",
+        "x": -2,
+        "y": 1.3,
+        "z": -16.3,
+        "cadence": 7.8
+      }
+    ]
+  },
+  {
+    "id": 45,
+    "chapter": "VIII. THE THREE SEALS",
+    "title": "Threshold of the Second Six",
+    "world": "cathedral",
+    "mode": "runes",
+    "emitters": [
+      {
+        "kind": "fire",
+        "label": "hanging lantern flame",
+        "x": -6,
+        "y": 4,
+        "z": -17,
+        "cadence": 3.6
+      },
+      {
+        "kind": "chain",
+        "label": "echoing chains overhead",
+        "x": 5,
+        "y": 5,
+        "z": -12,
+        "cadence": 6.9
+      },
+      {
+        "kind": "fire",
+        "label": "The second seal begins to burn",
+        "x": 2,
+        "y": 1.3,
+        "z": -16.3,
+        "cadence": 8.6
+      }
+    ]
+  },
+  {
+    "id": 46,
+    "chapter": "VIII. THE THREE SEALS",
+    "title": "The Walk Between",
+    "world": "caveasset",
+    "mode": "survive",
+    "emitters": [
+      {
+        "kind": "drip",
+        "label": "distant cavern droplets",
+        "x": -5,
+        "y": 5,
+        "z": -10,
+        "cadence": 5.3
+      },
+      {
+        "kind": "wind",
+        "label": "deep-cave air pressure",
+        "x": 5,
+        "y": 3,
+        "z": -22,
+        "cadence": 7.7
+      },
+      {
+        "kind": "wind",
+        "label": "The deep cave closes around you",
+        "x": -2,
+        "y": 1.3,
+        "z": -16.3,
+        "cadence": 9.4
+      }
+    ]
+  },
+  {
+    "id": 47,
+    "chapter": "VIII. THE THREE SEALS",
+    "title": "Threshold of the Third Six",
+    "world": "vault",
+    "mode": "runes",
+    "emitters": [
+      {
+        "kind": "coin",
+        "label": "a coin rolling",
+        "x": 2,
+        "y": 1,
+        "z": -15,
+        "cadence": 4.1
+      },
+      {
+        "kind": "chain",
+        "label": "vault lock moving",
+        "x": -5,
+        "y": 2,
+        "z": -20,
+        "cadence": 7.4
+      },
+      {
+        "kind": "stone",
+        "label": "The third seal grinds into place",
+        "x": 2,
+        "y": 1.3,
+        "z": -16.3,
+        "cadence": 10.2
+      }
+    ]
+  },
+  {
+    "id": 48,
+    "chapter": "VIII. THE THREE SEALS",
+    "title": "The Last Chain",
+    "world": "dungeon",
+    "mode": "fight",
+    "emitters": [
+      {
+        "kind": "chain",
+        "label": "hanging iron",
+        "x": -4,
+        "y": 4,
+        "z": -9,
+        "cadence": 4.6
+      },
+      {
+        "kind": "creak",
+        "label": "a cage turning",
+        "x": 5,
+        "y": 3,
+        "z": -16,
+        "cadence": 6.9
+      },
+      {
+        "kind": "chain",
+        "label": "The last chain grows taut",
+        "x": -2,
+        "y": 1.3,
+        "z": -16.3,
+        "cadence": 7.8
+      }
+    ]
+  },
+  {
+    "id": 49,
+    "chapter": "IX. THE FIGHT FOR YOUR SOUL",
+    "title": "The Throne of Tar",
+    "world": "throne",
+    "mode": "inspect",
+    "emitters": [
+      {
+        "kind": "fire",
+        "label": "burning oil drums",
+        "x": -5,
+        "y": 2,
+        "z": -12,
+        "cadence": 3.2
+      },
+      {
+        "kind": "chain",
+        "label": "chains at the throne",
+        "x": 5,
+        "y": 1,
+        "z": -17,
+        "cadence": 6.5
+      },
+      {
+        "kind": "drip",
+        "label": "Tar falls from the throne",
+        "x": 2,
+        "y": 1.3,
+        "z": -16.3,
+        "cadence": 8.6
+      }
+    ]
+  },
+  {
+    "id": 50,
+    "chapter": "IX. THE FIGHT FOR YOUR SOUL",
+    "title": "The Collapse",
+    "world": "tunnel",
+    "mode": "survive",
+    "emitters": [
+      {
+        "kind": "drip",
+        "label": "limestone drip",
+        "x": -5,
+        "y": 3,
+        "z": -8,
+        "cadence": 4.5
+      },
+      {
+        "kind": "stone",
+        "label": "small stone dislodged",
+        "x": 5,
+        "y": 4,
+        "z": -19,
+        "cadence": 7.3
+      },
+      {
+        "kind": "stone",
+        "label": "Cave ceiling sheds rubble",
+        "x": -2,
+        "y": 1.3,
+        "z": -16.3,
+        "cadence": 9.4
+      }
+    ]
+  },
+  {
+    "id": 51,
+    "chapter": "IX. THE FIGHT FOR YOUR SOUL",
+    "title": "Sarah's Choice",
+    "world": "cell",
+    "mode": "mercy",
+    "emitters": [
+      {
+        "kind": "chain",
+        "label": "a chain beyond the bars",
+        "x": 5,
+        "y": 1,
+        "z": -12,
+        "cadence": 6
+      },
+      {
+        "kind": "drip",
+        "label": "water behind the cell",
+        "x": -6,
+        "y": 3,
+        "z": -19,
+        "cadence": 4.6
+      },
+      {
+        "kind": "chain",
+        "label": "Sarah shifts against the cell wall",
+        "x": 2,
+        "y": 1.3,
+        "z": -16.3,
+        "cadence": 10.2
+      }
+    ]
+  },
+  {
+    "id": 52,
+    "chapter": "IX. THE FIGHT FOR YOUR SOUL",
+    "title": "The Heart of the Holler",
+    "world": "cathedral",
+    "mode": "collect",
+    "emitters": [
+      {
+        "kind": "fire",
+        "label": "hanging lantern flame",
+        "x": -6,
+        "y": 4,
+        "z": -17,
+        "cadence": 3.6
+      },
+      {
+        "kind": "chain",
+        "label": "echoing chains overhead",
+        "x": 5,
+        "y": 5,
+        "z": -12,
+        "cadence": 6.9
+      },
+      {
+        "kind": "drip",
+        "label": "Three fragments answer softly",
+        "x": -2,
+        "y": 1.3,
+        "z": -16.3,
+        "cadence": 7.8
+      }
+    ]
+  },
+  {
+    "id": 53,
+    "chapter": "IX. THE FIGHT FOR YOUR SOUL",
+    "title": "No More Deals",
+    "world": "altar",
+    "mode": "runes",
+    "emitters": [
+      {
+        "kind": "drip",
+        "label": "tar droplets off altar",
+        "x": 2,
+        "y": 2,
+        "z": -15,
+        "cadence": 5.1
+      },
+      {
+        "kind": "chain",
+        "label": "loose chain near altar",
+        "x": -5,
+        "y": 2,
+        "z": -18,
+        "cadence": 8.3
+      },
+      {
+        "kind": "coin",
+        "label": "The last marks speak through metal",
+        "x": 2,
+        "y": 1.3,
+        "z": -16.3,
+        "cadence": 8.6
+      }
+    ]
+  },
+  {
+    "id": 54,
+    "chapter": "IX. THE FIGHT FOR YOUR SOUL",
+    "title": "The Fight for Your Soul",
+    "world": "throne",
+    "mode": "boss",
+    "emitters": [
+      {
+        "kind": "fire",
+        "label": "burning oil drums",
+        "x": -5,
+        "y": 2,
+        "z": -12,
+        "cadence": 3.2
+      },
+      {
+        "kind": "chain",
+        "label": "chains at the throne",
+        "x": 5,
+        "y": 1,
+        "z": -17,
+        "cadence": 6.5
+      },
+      {
+        "kind": "chain",
+        "label": "The final chain crashes to stone",
+        "x": -2,
+        "y": 1.3,
+        "z": -16.3,
+        "cadence": 9.4
+      }
+    ]
+  }
+]

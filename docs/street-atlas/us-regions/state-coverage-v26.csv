@@ -1,0 +1,52 @@
+state,name,expected_county_archives,acquired_unique_county_archives,missing_county_archives,county_reference_status,distinct_state_eligible_LINEARIDs,reference_packs,live_atlas_regions,new_runtime_mapped,new_gameplay_verified,new_playable_identities
+AK,Alaska,30,30,0,archive-complete reference,40355,ak-hi-wy-county-roads-v1,Kansas City Werewolf in Anchorage,0,0,0
+AL,Alabama,67,67,0,archive-complete reference,312384,al-ms-county-roads-v1,,0,0,0
+AR,Arkansas,75,75,0,archive-complete reference,256192,ar-ok-county-roads-v1,,0,0,0
+AZ,Arizona,15,15,0,archive-complete reference,388920,az-nv-nm-sd-county-roads-v1,,0,0,0
+CA,California,58,0,58,county source not acquired,0,,,0,0,0
+CO,Colorado,64,64,0,archive-complete reference,271672,i70-other-states-county-roads-v1,,0,0,0
+CT,Connecticut,9,9,0,archive-complete reference,89769,northeast-six-state-roads-v1,,0,0,0
+DC,District of Columbia,1,1,0,archive-complete reference,4318,atlantic-five-jurisdiction-roads-v1,,0,0,0
+DE,Delaware,3,3,0,archive-complete reference,32653,atlantic-five-jurisdiction-roads-v1,,0,0,0
+FL,Florida,67,67,0,archive-complete reference,656724,fl-sc-county-roads-v1,,0,0,0
+GA,Georgia,159,158,1,partial reference,412443,ga-county-roads-v1 | ga-county-roads-v2,,0,0,0
+HI,Hawaii,5,5,0,archive-complete reference,34022,ak-hi-wy-county-roads-v1,,0,0,0
+IA,Iowa,99,99,0,archive-complete reference,168795,ia-ne-county-roads-v1,,0,0,0
+ID,Idaho,44,44,0,archive-complete reference,217282,id-mt-county-roads-v1,,0,0,0
+IL,Illinois,102,102,0,archive-complete reference,424631,ks-il-county-roads-v1,,0,0,0
+IN,Indiana,92,92,0,archive-complete reference,300769,in-oh-county-roads-v1,,0,0,0
+KS,Kansas,105,105,0,archive-complete reference,224650,ks-il-county-roads-v1,KC metro (shared with MO),0,0,0
+KY,Kentucky,120,120,0,archive-complete reference,235565,ky-tn-county-roads-v1,,0,0,0
+LA,Louisiana,64,64,0,archive-complete reference,244038,la-wa-county-roads-v1,,0,0,0
+MA,Massachusetts,14,14,0,archive-complete reference,211369,northeast-six-state-roads-v1,,0,0,0
+MD,Maryland,24,24,0,archive-complete reference,213549,atlantic-five-jurisdiction-roads-v1 | i70-other-states-county-roads-v1,,0,0,0
+ME,Maine,16,16,0,archive-complete reference,121990,atlantic-five-jurisdiction-roads-v1,,0,0,0
+MI,Michigan,83,83,0,archive-complete reference,347989,mi-nd-county-roads-v1,,0,0,0
+MN,Minnesota,87,87,0,archive-complete reference,293450,wi-mn-county-roads-v1,,0,0,0
+MO,Missouri,115,115,0,archive-complete reference,432499,mo-county-roads-v1,KC metro (shared with KS) | St. Louis | Columbia | Jefferson City | I-70 Across Missouri,0,0,0
+MS,Mississippi,82,82,0,archive-complete reference,241425,al-ms-county-roads-v1,,0,0,0
+MT,Montana,56,56,0,archive-complete reference,195186,id-mt-county-roads-v1,,0,0,0
+NC,North Carolina,100,0,100,county source not acquired,0,,,0,0,0
+ND,North Dakota,53,53,0,archive-complete reference,157303,mi-nd-county-roads-v1,,0,0,0
+NE,Nebraska,93,93,0,archive-complete reference,162247,ia-ne-county-roads-v1,,0,0,0
+NH,New Hampshire,10,10,0,archive-complete reference,70231,atlantic-five-jurisdiction-roads-v1,,0,0,0
+NJ,New Jersey,21,21,0,archive-complete reference,178500,northeast-six-state-roads-v1,,0,0,0
+NM,New Mexico,33,33,0,archive-complete reference,304828,az-nv-nm-sd-county-roads-v1,,0,0,0
+NV,Nevada,17,16,1,partial reference,195926,az-nv-nm-sd-county-roads-v1,,0,0,0
+NY,New York,62,62,0,archive-complete reference,345215,northeast-six-state-roads-v1,,0,0,0
+OH,Ohio,88,88,0,archive-complete reference,418019,in-oh-county-roads-v1,,0,0,0
+OK,Oklahoma,77,76,1,partial reference,368409,ar-ok-county-roads-v1,,0,0,0
+OR,Oregon,36,36,0,archive-complete reference,391678,or-county-roads-v1,,0,0,0
+PA,Pennsylvania,67,67,0,archive-complete reference,501189,i70-other-states-county-roads-v1,,0,0,0
+RI,Rhode Island,5,5,0,archive-complete reference,30087,northeast-six-state-roads-v1,,0,0,0
+SC,South Carolina,46,46,0,archive-complete reference,266686,fl-sc-county-roads-v1,,0,0,0
+SD,South Dakota,66,66,0,archive-complete reference,85296,az-nv-nm-sd-county-roads-v1,,0,0,0
+TN,Tennessee,95,95,0,archive-complete reference,309999,ky-tn-county-roads-v1,,0,0,0
+TX,Texas,254,0,254,county source not acquired,0,,,0,0,0
+UT,Utah,29,29,0,archive-complete reference,265938,i70-other-states-county-roads-v1,,0,0,0
+VA,Virginia,133,0,133,county source not acquired,0,,,0,0,0
+VT,Vermont,14,14,0,archive-complete reference,44456,northeast-six-state-roads-v1,,0,0,0
+WA,Washington,39,39,0,archive-complete reference,342341,la-wa-county-roads-v1,,0,0,0
+WI,Wisconsin,72,72,0,archive-complete reference,248888,wi-mn-county-roads-v1,,0,0,0
+WV,West Virginia,55,55,0,archive-complete reference,231652,i70-other-states-county-roads-v1,,0,0,0
+WY,Wyoming,23,23,0,archive-complete reference,173811,ak-hi-wy-county-roads-v1,,0,0,0

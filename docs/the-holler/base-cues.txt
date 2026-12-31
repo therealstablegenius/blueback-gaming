@@ -1,0 +1,100 @@
+THRESHOLD_ENTRY|The dead end never asked you to turn around.
+THRESHOLD_ENTRY|Kansas City ends where the limestone starts breathing.
+THRESHOLD_ENTRY|Your headlights are just feeding the dark.
+THRESHOLD_ENTRY|Step off the asphalt and the map forgets your name.
+THRESHOLD_ENTRY|Even the dispatchers hang up when the Holler rings.
+THRESHOLD_ENTRY|Cold rain washes the guilt off, not the debt.
+THRESHOLD_ENTRY|A rusted sign is a polite way to say run.
+THRESHOLD_ENTRY|You brought a flashlight to a bargaining table.
+THRESHOLD_ENTRY|The shacks aren't empty; they're holding their breath.
+THRESHOLD_ENTRY|Every road in Hell's Half Acre leads back to this mouth.
+SIBLING_HOOK|He sent a dog in boots to fetch his sister's trouble.
+SIBLING_HOOK|You despise her for needing you, and need her for hating yourself.
+SIBLING_HOOK|He stayed in the warm cab while you bled in the muck.
+SIBLING_HOOK|She never looks back—not even when you're the rope.
+SIBLING_HOOK|Charity tastes like copper when it's soaked in resentment.
+SIBLING_HOOK|She traded your name for ten minutes of warmth.
+SIBLING_HOOK|He's too heavy for the mud and too light for loyalty.
+SIBLING_HOOK|You call it rescue; the cave calls it delivery.
+SIBLING_HOOK|Every time she falls, you volunteer to be the floor.
+SIBLING_HOOK|Pride kept her walking; your crush kept you crawling.
+SIN_SLOTH|Lie down. The iron is already warm.
+SIN_SLOTH|Why lift the hammer when the rot can finish?
+SIN_SLOTH|Sleep is cheaper than survival.
+SIN_SLOTH|Let the water take your weight.
+SIN_SLOTH|Nobody is coming past the last streetlamp.
+SIN_SLOTH|Just close your eyes and let the chains do the pacing.
+SIN_SLOTH|Effort is an insult to the Holler.
+SIN_SLOTH|Stay still and the dark won't notice your pulse.
+SIN_SLOTH|Tomorrow belongs to the tires burning below.
+SIN_SLOTH|A quiet lung saves a lot of air.
+SIN_GREED|Reach for the wallet while the ink is still wet.
+SIN_GREED|Everything down here has a price tag—including your knuckles.
+SIN_GREED|She'll pocket your change before your ribs stop clicking.
+SIN_GREED|More, always more, until the cavity is full.
+SIN_GREED|Count the bills in the dark; see if they stay paper.
+SIN_GREED|A bargain in the cave always collects interest.
+SIN_GREED|You came for her; you stayed for the payout.
+SIN_GREED|Rust is just gold that gave up.
+SIN_GREED|Trade your marrow for a brighter bulb.
+SIN_GREED|The ledger balances in black oil.
+SIN_WRATH|Swing harder—the stone loves the noise.
+SIN_WRATH|Anger makes your grip tighter and your aim worse.
+SIN_WRATH|Hit it again; maybe the echo will apologize.
+SIN_WRATH|Your teeth are grinding down to nubs.
+SIN_WRATH|Fury is just fear wearing a jacket.
+SIN_WRATH|Break the metal and you only sharpen the edges.
+SIN_WRATH|He wants a monster to blame for his own hands.
+SIN_WRATH|Let the blood warm the handle.
+SIN_WRATH|Every strike rings the dinner bell.
+SIN_WRATH|You can't beat the room into mercy.
+SIN_PRIDE|Kneel like you still own the crown.
+SIN_PRIDE|Look at her—still acting like the center of the ruin.
+SIN_PRIDE|You thought you were the exception.
+SIN_PRIDE|Even in the mud, she insists on being first.
+SIN_PRIDE|Name your title; the cavern will laugh.
+SIN_PRIDE|A bruised ego bleeds longer than a cut throat.
+SIN_PRIDE|You came to save her; you came to prove you could.
+SIN_PRIDE|Vanity is the prettiest collar in the pit.
+SIN_PRIDE|Tell the dark how clever you are.
+SIN_PRIDE|The throne doesn't care who built it.
+SIN_ENVY|Look at the ones who stopped trying.
+SIN_ENVY|You hate that she gets to be rescued.
+SIN_ENVY|Whose shadow is longer in this lantern light?
+SIN_ENVY|Jealousy turns the throat to ash.
+SIN_ENVY|He wants the brother's excuses without the brother's bed.
+SIN_ENVY|Every blessing here is stolen from the next link.
+SIN_ENVY|Compare your scars; none of them win.
+SIN_ENVY|Wanting what's his is how you took his place.
+SIN_ENVY|The dark doesn't share; it hoards.
+SIN_ENVY|Coveting the exit only locks it tighter.
+SIN_GLUTTONY|Swallow the fog; there's plenty left.
+SIN_GLUTTONY|Grease on the chin, rot in the chest.
+SIN_GLUTTONY|Never full, never satisfied, always chewing.
+SIN_GLUTTONY|The cave eats whole trucks for breakfast.
+SIN_GLUTTONY|Feed the drum until the sparks choke.
+SIN_GLUTTONY|One more bite before the lock clicks.
+SIN_GLUTTONY|Appetite is a leash with teeth.
+SIN_GLUTTONY|Choke on the second helping.
+SIN_GLUTTONY|A bloated conscience floats poorly.
+SIN_GLUTTONY|Consume until you are the wreckage.
+SIN_LUST_OBS|Obsession isn't love; it's a drafty door.
+SIN_LUST_OBS|You followed a ghost in wet denim.
+SIN_LUST_OBS|Hunger wears whatever face you can't stop staring at.
+SIN_LUST_OBS|Desire brought you to the grate.
+SIN_LUST_OBS|Touch the satin and feel the static bite.
+SIN_LUST_OBS|Even devotion turns foul in standing water.
+SIN_LUST_OBS|You'd burn the street just to keep her in view.
+SIN_LUST_OBS| craving is a compass pointing down.
+SIN_LUST_OBS|A fixation is just a polite haunting.
+SIN_LUST_OBS|Don't mistake a hook for a hand.
+THRONE_SATIN|Black satin remembers every stain.
+THRONE_SATIN|Six hundred and sixty-six echoes in the drip.
+THRONE_SATIN|I don't bleed red; I leak the bottom of the well.
+THRONE_SATIN|The crown is rusted rebar and old teeth.
+THRONE_SATIN|Your soul is loud—let's tune it down.
+THRONE_SATIN|No choir here, just scrap and wet stone.
+THRONE_SATIN|Sign nothing; the mud already has your print.
+THRONE_SATIN|Welcome to the last lease in the Holler.
+THRONE_SATIN|The hammer rang; now the debt is due.
+THRONE_SATIN|Dawn is just another color of gray.

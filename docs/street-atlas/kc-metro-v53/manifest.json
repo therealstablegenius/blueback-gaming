@@ -1,0 +1,30 @@
+{
+  "version": 53,
+  "review_date": "2026-12-25",
+  "source_main": "9db73a90b5b6e8528f8622e287eca1a628c54604",
+  "identity_total": 9581,
+  "new_identities": 0,
+  "target": 10000,
+  "remaining": 419,
+  "major_target": 20000,
+  "major_remaining": 10419,
+  "kc_source_geometry_evidenced": 5556,
+  "tile_samples_passed": 55,
+  "tile_samples_attempted": 56,
+  "tile_count": 26,
+  "new_tile_count": 24,
+  "cached_tile_count": 2,
+  "tile_sample_sha256": "7adab26329416eec6fa9392fe80ce7572b5dd949dda4a847be27d4064c70bdd9",
+  "mapping_updates_sha256": "e900b37adbc50ad324b680e99081b35fabc7010b64ccfc1e8348af2dbf12f059",
+  "local_gameplay_evidence_sha256": "83983f99bde4a2a596ddd130e834719f8d2caf7a490495739f22cb32046fb42b",
+  "max_game_decoder_offset_m": 0.03570402621449471,
+  "new_local_gameplay_samples": 2,
+  "gameplay_sample_keys": [
+    "metro-2953102-e_25_ave",
+    "metro-2956288-nw_dorsey_dr"
+  ],
+  "source_terms_url": "https://www.census.gov/topics/research/research-transparency-public-access/open-data.html",
+  "source_license": "US Census Bureau TIGER/Line public-domain government data; live game tile is a sampled reference.",
+  "limitations": "Source checkpoint and local tile decoder/mesh comparison; only two movement fixtures, no full-street legal routing, width, grade or live full gameplay.",
+  "citation_policy_url": "https://www.census.gov/about/policies/citation.html"
+}

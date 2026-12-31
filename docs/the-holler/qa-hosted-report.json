@@ -1,0 +1,1070 @@
+{
+  "scene_results": [
+    {
+      "id": 1,
+      "title": "Westport After Midnight",
+      "world": "street",
+      "mode": "drive",
+      "complete": true,
+      "progress": 4,
+      "enemy": null,
+      "route": {
+        "distance": 291.0600000000002,
+        "length": 296.47330394054114
+      },
+      "bridge": 2
+    },
+    {
+      "id": 2,
+      "title": "The Last Ride",
+      "world": "sedan",
+      "mode": "inspect",
+      "complete": true,
+      "progress": 1,
+      "enemy": null,
+      "route": null,
+      "bridge": 3
+    },
+    {
+      "id": 3,
+      "title": "Hell's Half Acre",
+      "world": "bluff",
+      "mode": "inspect",
+      "complete": true,
+      "progress": 1,
+      "enemy": null,
+      "route": null,
+      "bridge": 4
+    },
+    {
+      "id": 4,
+      "title": "The Shack",
+      "world": "shack",
+      "mode": "mercy",
+      "complete": true,
+      "progress": 1,
+      "enemy": null,
+      "route": null,
+      "bridge": 5
+    },
+    {
+      "id": 5,
+      "title": "MINE. MINE. MINE.",
+      "world": "tunnel",
+      "mode": "collect",
+      "complete": true,
+      "progress": 2,
+      "enemy": null,
+      "route": null,
+      "bridge": 6
+    },
+    {
+      "id": 6,
+      "title": "Chamber of Sins",
+      "world": "throne",
+      "mode": "fight",
+      "complete": true,
+      "progress": 0,
+      "enemy": -10,
+      "route": null,
+      "bridge": 7
+    },
+    {
+      "id": 7,
+      "title": "The Tarnished Cup",
+      "world": "altar",
+      "mode": "inspect",
+      "complete": true,
+      "progress": 1,
+      "enemy": null,
+      "route": null,
+      "bridge": 8
+    },
+    {
+      "id": 8,
+      "title": "The First Toll",
+      "world": "gate",
+      "mode": "runes",
+      "complete": true,
+      "progress": 6,
+      "enemy": null,
+      "route": null,
+      "bridge": 9
+    },
+    {
+      "id": 9,
+      "title": "A Room Without Doors",
+      "world": "cell",
+      "mode": "survive",
+      "complete": true,
+      "progress": 0,
+      "enemy": 999,
+      "route": null,
+      "bridge": 10
+    },
+    {
+      "id": 10,
+      "title": "The Pawnshop",
+      "world": "market",
+      "mode": "mercy",
+      "complete": true,
+      "progress": 1,
+      "enemy": null,
+      "route": null,
+      "bridge": 11
+    },
+    {
+      "id": 11,
+      "title": "Rust Choir",
+      "world": "rail",
+      "mode": "collect",
+      "complete": true,
+      "progress": 3,
+      "enemy": null,
+      "route": null,
+      "bridge": 12
+    },
+    {
+      "id": 12,
+      "title": "The Coin Collector",
+      "world": "vault",
+      "mode": "fight",
+      "complete": true,
+      "progress": 0,
+      "enemy": -5,
+      "route": null,
+      "bridge": 13
+    },
+    {
+      "id": 13,
+      "title": "The Long Table",
+      "world": "banquet",
+      "mode": "inspect",
+      "complete": true,
+      "progress": 1,
+      "enemy": null,
+      "route": null,
+      "bridge": 14
+    },
+    {
+      "id": 14,
+      "title": "The Grease Flood",
+      "world": "flood",
+      "mode": "survive",
+      "complete": true,
+      "progress": 0,
+      "enemy": 999,
+      "route": null,
+      "bridge": 15
+    },
+    {
+      "id": 15,
+      "title": "The Cold Pantry",
+      "world": "freezer",
+      "mode": "collect",
+      "complete": true,
+      "progress": 3,
+      "enemy": null,
+      "route": null,
+      "bridge": 16
+    },
+    {
+      "id": 16,
+      "title": "The Feast of Rats",
+      "world": "sewer",
+      "mode": "mercy",
+      "complete": true,
+      "progress": 1,
+      "enemy": null,
+      "route": null,
+      "bridge": 17
+    },
+    {
+      "id": 17,
+      "title": "The Black Reservoir",
+      "world": "lake",
+      "mode": "runes",
+      "complete": true,
+      "progress": 6,
+      "enemy": null,
+      "route": null,
+      "bridge": 18
+    },
+    {
+      "id": 18,
+      "title": "The Hollow Host",
+      "world": "banquet",
+      "mode": "fight",
+      "complete": true,
+      "progress": 0,
+      "enemy": 0,
+      "route": null,
+      "bridge": 19
+    },
+    {
+      "id": 19,
+      "title": "A Mirror of Westport",
+      "world": "street",
+      "mode": "inspect",
+      "complete": true,
+      "progress": 1,
+      "enemy": null,
+      "route": null,
+      "bridge": 20
+    },
+    {
+      "id": 20,
+      "title": "The Motel Room",
+      "world": "motel",
+      "mode": "collect",
+      "complete": true,
+      "progress": 3,
+      "enemy": null,
+      "route": null,
+      "bridge": 21
+    },
+    {
+      "id": 21,
+      "title": "The False Dawn",
+      "world": "road",
+      "mode": "drive",
+      "complete": true,
+      "progress": 3,
+      "enemy": null,
+      "route": null,
+      "bridge": 22
+    },
+    {
+      "id": 22,
+      "title": "The Hall of Names",
+      "world": "cathedral",
+      "mode": "runes",
+      "complete": true,
+      "progress": 6,
+      "enemy": null,
+      "route": null,
+      "bridge": 23
+    },
+    {
+      "id": 23,
+      "title": "The Sister's Bargain",
+      "world": "altar",
+      "mode": "mercy",
+      "complete": true,
+      "progress": 1,
+      "enemy": null,
+      "route": null,
+      "bridge": 24
+    },
+    {
+      "id": 24,
+      "title": "The Double",
+      "world": "mirror",
+      "mode": "fight",
+      "complete": true,
+      "progress": 0,
+      "enemy": -26,
+      "route": null,
+      "bridge": 25
+    },
+    {
+      "id": 25,
+      "title": "The Iron Archive",
+      "world": "cell",
+      "mode": "collect",
+      "complete": true,
+      "progress": 3,
+      "enemy": null,
+      "route": null,
+      "bridge": 26
+    },
+    {
+      "id": 26,
+      "title": "The Door of Bone",
+      "world": "gate",
+      "mode": "runes",
+      "complete": true,
+      "progress": 6,
+      "enemy": null,
+      "route": null,
+      "bridge": 27
+    },
+    {
+      "id": 27,
+      "title": "The Hanging Gallery",
+      "world": "cathedral",
+      "mode": "survive",
+      "complete": true,
+      "progress": 0,
+      "enemy": 999,
+      "route": null,
+      "bridge": 28
+    },
+    {
+      "id": 28,
+      "title": "The Unheard",
+      "world": "dungeon",
+      "mode": "mercy",
+      "complete": true,
+      "progress": 1,
+      "enemy": null,
+      "route": null,
+      "bridge": 29
+    },
+    {
+      "id": 29,
+      "title": "The Winding Descent",
+      "world": "caveasset",
+      "mode": "collect",
+      "complete": true,
+      "progress": 3,
+      "enemy": null,
+      "route": null,
+      "bridge": 30
+    },
+    {
+      "id": 30,
+      "title": "The Keeper",
+      "world": "dungeon",
+      "mode": "fight",
+      "complete": true,
+      "progress": 0,
+      "enemy": -21,
+      "route": null,
+      "bridge": 31
+    },
+    {
+      "id": 31,
+      "title": "The Furnace Mouth",
+      "world": "forge",
+      "mode": "inspect",
+      "complete": true,
+      "progress": 1,
+      "enemy": null,
+      "route": null,
+      "bridge": 32
+    },
+    {
+      "id": 32,
+      "title": "The Ember Walk",
+      "world": "bridge",
+      "mode": "survive",
+      "complete": true,
+      "progress": 0,
+      "enemy": 999,
+      "route": null,
+      "bridge": 33
+    },
+    {
+      "id": 33,
+      "title": "Ashes in the Chalice",
+      "world": "altar",
+      "mode": "collect",
+      "complete": true,
+      "progress": 3,
+      "enemy": null,
+      "route": null,
+      "bridge": 34
+    },
+    {
+      "id": 34,
+      "title": "The Cathedral of Smoke",
+      "world": "cathedral",
+      "mode": "runes",
+      "complete": true,
+      "progress": 6,
+      "enemy": null,
+      "route": null,
+      "bridge": 35
+    },
+    {
+      "id": 35,
+      "title": "Something Still Breathing",
+      "world": "forge",
+      "mode": "mercy",
+      "complete": true,
+      "progress": 1,
+      "enemy": null,
+      "route": null,
+      "bridge": 36
+    },
+    {
+      "id": 36,
+      "title": "The Furnace Warden",
+      "world": "forge",
+      "mode": "fight",
+      "complete": true,
+      "progress": 0,
+      "enemy": -16,
+      "route": null,
+      "bridge": 37
+    },
+    {
+      "id": 37,
+      "title": "The Rain Returns",
+      "world": "road",
+      "mode": "drive",
+      "complete": true,
+      "progress": 3,
+      "enemy": null,
+      "route": null,
+      "bridge": 38
+    },
+    {
+      "id": 38,
+      "title": "Westport With No People",
+      "world": "street",
+      "mode": "collect",
+      "complete": true,
+      "progress": 3,
+      "enemy": null,
+      "route": null,
+      "bridge": 39
+    },
+    {
+      "id": 39,
+      "title": "The House That Knows",
+      "world": "house",
+      "mode": "inspect",
+      "complete": true,
+      "progress": 1,
+      "enemy": null,
+      "route": null,
+      "bridge": 40
+    },
+    {
+      "id": 40,
+      "title": "Every Window Watches",
+      "world": "motel",
+      "mode": "survive",
+      "complete": true,
+      "progress": 0,
+      "enemy": 999,
+      "route": null,
+      "bridge": 41
+    },
+    {
+      "id": 41,
+      "title": "The Dog at the Crossing",
+      "world": "road",
+      "mode": "mercy",
+      "complete": true,
+      "progress": 1,
+      "enemy": null,
+      "route": null,
+      "bridge": 42
+    },
+    {
+      "id": 42,
+      "title": "The Man in the Sedan",
+      "world": "bluff",
+      "mode": "fight",
+      "complete": true,
+      "progress": 0,
+      "enemy": -11,
+      "route": null,
+      "bridge": 43
+    },
+    {
+      "id": 43,
+      "title": "Threshold of the First Six",
+      "world": "gate",
+      "mode": "runes",
+      "complete": true,
+      "progress": 6,
+      "enemy": null,
+      "route": null,
+      "bridge": 44
+    },
+    {
+      "id": 44,
+      "title": "The Pool of Remorse",
+      "world": "lake",
+      "mode": "mercy",
+      "complete": true,
+      "progress": 1,
+      "enemy": null,
+      "route": null,
+      "bridge": 45
+    },
+    {
+      "id": 45,
+      "title": "Threshold of the Second Six",
+      "world": "cathedral",
+      "mode": "runes",
+      "complete": true,
+      "progress": 6,
+      "enemy": null,
+      "route": null,
+      "bridge": 46
+    },
+    {
+      "id": 46,
+      "title": "The Walk Between",
+      "world": "caveasset",
+      "mode": "survive",
+      "complete": true,
+      "progress": 0,
+      "enemy": 999,
+      "route": null,
+      "bridge": 47
+    },
+    {
+      "id": 47,
+      "title": "Threshold of the Third Six",
+      "world": "vault",
+      "mode": "runes",
+      "complete": true,
+      "progress": 6,
+      "enemy": null,
+      "route": null,
+      "bridge": 48
+    },
+    {
+      "id": 48,
+      "title": "The Last Chain",
+      "world": "dungeon",
+      "mode": "fight",
+      "complete": true,
+      "progress": 0,
+      "enemy": -6,
+      "route": null,
+      "bridge": 49
+    },
+    {
+      "id": 49,
+      "title": "The Throne of Tar",
+      "world": "throne",
+      "mode": "inspect",
+      "complete": true,
+      "progress": 1,
+      "enemy": null,
+      "route": null,
+      "bridge": 50
+    },
+    {
+      "id": 50,
+      "title": "The Collapse",
+      "world": "tunnel",
+      "mode": "survive",
+      "complete": true,
+      "progress": 0,
+      "enemy": 999,
+      "route": null,
+      "bridge": 51
+    },
+    {
+      "id": 51,
+      "title": "Sarah's Choice",
+      "world": "cell",
+      "mode": "mercy",
+      "complete": true,
+      "progress": 1,
+      "enemy": null,
+      "route": null,
+      "bridge": 52
+    },
+    {
+      "id": 52,
+      "title": "The Heart of the Holler",
+      "world": "cathedral",
+      "mode": "collect",
+      "complete": true,
+      "progress": 3,
+      "enemy": null,
+      "route": null,
+      "bridge": 53
+    },
+    {
+      "id": 53,
+      "title": "No More Deals",
+      "world": "altar",
+      "mode": "runes",
+      "complete": true,
+      "progress": 6,
+      "enemy": null,
+      "route": null,
+      "bridge": 54
+    },
+    {
+      "id": 54,
+      "title": "The Fight for Your Soul",
+      "world": "throne",
+      "mode": "boss",
+      "complete": true,
+      "progress": 0,
+      "enemy": -2,
+      "route": null,
+      "bridge": null
+    }
+  ],
+  "sampled_renders": [
+    {
+      "id": 1,
+      "world": "street",
+      "mode": "drive",
+      "title": "Westport After Midnight",
+      "phase": "play",
+      "cues": {
+        "total": 1000,
+        "base": 100,
+        "tags": 10,
+        "last": null
+      },
+      "bridge": null,
+      "targets": [
+        {
+          "x": 14.851360290994378,
+          "z": -44.82309747011675,
+          "done": false,
+          "i": 0
+        },
+        {
+          "x": 56.893778610548644,
+          "z": -13.728012940446733,
+          "done": false,
+          "i": 1
+        },
+        {
+          "x": 78.75198830497374,
+          "z": 48.106969088235964,
+          "done": false,
+          "i": 2
+        },
+        {
+          "x": 15.464371696653801,
+          "z": 86.68329634695579,
+          "done": false,
+          "i": 3
+        }
+      ],
+      "enemy": null,
+      "objects": 13,
+      "player": [
+        -48.49670906515133,
+        0,
+        -6.345210930590306
+      ],
+      "hp": 100,
+      "soul": 100,
+      "progress": 0,
+      "completed": false,
+      "mercyCount": 9,
+      "seals": 3,
+      "runeOrder": [],
+      "route": {
+        "distance": 0,
+        "length": 296.47330394054114
+      },
+      "foley": {
+        "cues": [
+          "rain striking pavement",
+          "a faulty streetlamp",
+          "Tire spray moving across Westport"
+        ],
+        "emitted": 201,
+        "dread": 0.009237402145499991
+      },
+      "triangles": 10632,
+      "draws": 438,
+      "audio": {
+        "ready": true,
+        "region": 0,
+        "duration": 89.99997732426304
+      }
+    },
+    {
+      "id": 3,
+      "world": "bluff",
+      "mode": "inspect",
+      "title": "Hell's Half Acre",
+      "phase": "play",
+      "cues": {
+        "total": 1000,
+        "base": 100,
+        "tags": 10,
+        "last": null
+      },
+      "bridge": null,
+      "targets": [
+        {
+          "x": 0,
+          "z": -18.1,
+          "done": false,
+          "i": 0
+        }
+      ],
+      "enemy": null,
+      "objects": 12,
+      "player": [
+        0,
+        0,
+        8
+      ],
+      "hp": 100,
+      "soul": 100,
+      "progress": 0,
+      "completed": false,
+      "mercyCount": 9,
+      "seals": 3,
+      "runeOrder": [],
+      "route": null,
+      "foley": {
+        "cues": [
+          "freezing drizzle",
+          "air from cave mouth",
+          "A gust from the Holler entrance"
+        ],
+        "emitted": 203,
+        "dread": 0.012158563066638263
+      },
+      "triangles": 27047,
+      "draws": 365,
+      "audio": {
+        "ready": true,
+        "region": 0,
+        "duration": 89.99997732426304
+      }
+    },
+    {
+      "id": 6,
+      "world": "throne",
+      "mode": "fight",
+      "title": "Chamber of Sins",
+      "phase": "play",
+      "cues": {
+        "total": 1000,
+        "base": 100,
+        "tags": 10,
+        "last": null
+      },
+      "bridge": null,
+      "targets": [],
+      "enemy": {
+        "hp": 83,
+        "x": 0,
+        "z": -15
+      },
+      "objects": 12,
+      "player": [
+        0,
+        0,
+        8
+      ],
+      "hp": 100,
+      "soul": 100,
+      "progress": 0,
+      "completed": false,
+      "mercyCount": 9,
+      "seals": 3,
+      "runeOrder": [],
+      "route": null,
+      "foley": {
+        "cues": [
+          "burning oil drums",
+          "chains at the throne",
+          "Satan rises, heavy iron swings"
+        ],
+        "emitted": 208,
+        "dread": 0.011834074005765092
+      },
+      "triangles": 89941,
+      "draws": 776,
+      "audio": {
+        "ready": true,
+        "region": 4,
+        "duration": 89.99997732426304
+      }
+    },
+    {
+      "id": 7,
+      "world": "altar",
+      "mode": "inspect",
+      "title": "The Tarnished Cup",
+      "phase": "play",
+      "cues": {
+        "total": 1000,
+        "base": 100,
+        "tags": 10,
+        "last": null
+      },
+      "bridge": null,
+      "targets": [
+        {
+          "x": 0,
+          "z": -14.1,
+          "done": false,
+          "i": 0
+        }
+      ],
+      "enemy": null,
+      "objects": 12,
+      "player": [
+        0,
+        0,
+        8
+      ],
+      "hp": 100,
+      "soul": 100,
+      "progress": 0,
+      "completed": false,
+      "mercyCount": 9,
+      "seals": 3,
+      "runeOrder": [],
+      "route": null,
+      "foley": {
+        "cues": [
+          "tar droplets off altar",
+          "loose chain near altar",
+          "A drop of black liquid into the cup"
+        ],
+        "emitted": 215,
+        "dread": 0.020054216596021038
+      },
+      "triangles": 57819,
+      "draws": 523,
+      "audio": {
+        "ready": true,
+        "region": 3,
+        "duration": 89.99997732426304
+      }
+    },
+    {
+      "id": 18,
+      "world": "banquet",
+      "mode": "fight",
+      "title": "The Hollow Host",
+      "phase": "play",
+      "cues": {
+        "total": 1000,
+        "base": 100,
+        "tags": 10,
+        "last": null
+      },
+      "bridge": null,
+      "targets": [],
+      "enemy": {
+        "hp": 93,
+        "x": 0,
+        "z": -15
+      },
+      "objects": 9,
+      "player": [
+        0,
+        0,
+        8
+      ],
+      "hp": 100,
+      "soul": 100,
+      "progress": 0,
+      "completed": false,
+      "mercyCount": 9,
+      "seals": 3,
+      "runeOrder": [],
+      "route": null,
+      "foley": {
+        "cues": [
+          "table legs flexing",
+          "liquid at an empty setting",
+          "The table moves without hands"
+        ],
+        "emitted": 222,
+        "dread": 0.02769727187700087
+      },
+      "triangles": 52543,
+      "draws": 378,
+      "audio": {
+        "ready": true,
+        "region": 4,
+        "duration": 89.99997732426304
+      }
+    },
+    {
+      "id": 29,
+      "world": "caveasset",
+      "mode": "collect",
+      "title": "The Winding Descent",
+      "phase": "play",
+      "cues": {
+        "total": 1000,
+        "base": 100,
+        "tags": 10,
+        "last": null
+      },
+      "bridge": null,
+      "targets": [
+        {
+          "x": -4.5,
+          "z": 1,
+          "done": false,
+          "i": 0
+        },
+        {
+          "x": 4.6,
+          "z": -8,
+          "done": false,
+          "i": 1
+        },
+        {
+          "x": -2.6,
+          "z": -21,
+          "done": false,
+          "i": 2
+        }
+      ],
+      "enemy": null,
+      "objects": 10,
+      "player": [
+        0,
+        0,
+        8
+      ],
+      "hp": 100,
+      "soul": 100,
+      "progress": 0,
+      "completed": false,
+      "mercyCount": 9,
+      "seals": 3,
+      "runeOrder": [],
+      "route": null,
+      "foley": {
+        "cues": [
+          "distant cavern droplets",
+          "deep-cave air pressure",
+          "A lamp reveals a cave pool"
+        ],
+        "emitted": 223,
+        "dread": 0.0575932190237025
+      },
+      "triangles": 36899,
+      "draws": 115,
+      "audio": {
+        "ready": true,
+        "region": 1,
+        "duration": 89.99997732426304
+      }
+    },
+    {
+      "id": 46,
+      "world": "caveasset",
+      "mode": "survive",
+      "title": "The Walk Between",
+      "phase": "play",
+      "cues": {
+        "total": 1000,
+        "base": 100,
+        "tags": 10,
+        "last": null
+      },
+      "bridge": null,
+      "targets": [],
+      "enemy": {
+        "hp": 999,
+        "x": 0,
+        "z": -15
+      },
+      "objects": 10,
+      "player": [
+        0,
+        0,
+        8
+      ],
+      "hp": 100,
+      "soul": 100,
+      "progress": 0,
+      "completed": false,
+      "mercyCount": 9,
+      "seals": 3,
+      "runeOrder": [],
+      "route": null,
+      "foley": {
+        "cues": [
+          "distant cavern droplets",
+          "deep-cave air pressure",
+          "The deep cave closes around you"
+        ],
+        "emitted": 224,
+        "dread": 0.08614612014900155
+      },
+      "triangles": 46795,
+      "draws": 171,
+      "audio": {
+        "ready": true,
+        "region": 4,
+        "duration": 89.99997732426304
+      }
+    },
+    {
+      "id": 54,
+      "world": "throne",
+      "mode": "boss",
+      "title": "The Fight for Your Soul",
+      "phase": "play",
+      "cues": {
+        "total": 1000,
+        "base": 100,
+        "tags": 10,
+        "last": null
+      },
+      "bridge": null,
+      "targets": [],
+      "enemy": {
+        "hp": 240,
+        "x": 0,
+        "z": -15
+      },
+      "objects": 12,
+      "player": [
+        0,
+        0,
+        8
+      ],
+      "hp": 100,
+      "soul": 100,
+      "progress": 0,
+      "completed": false,
+      "mercyCount": 9,
+      "seals": 3,
+      "runeOrder": [],
+      "route": null,
+      "foley": {
+        "cues": [
+          "burning oil drums",
+          "chains at the throne",
+          "The final chain crashes to stone"
+        ],
+        "emitted": 226,
+        "dread": 0.08313661930950196
+      },
+      "triangles": 91903,
+      "draws": 804,
+      "audio": {
+        "ready": true,
+        "region": 4,
+        "duration": 89.99997732426304
+      }
+    }
+  ],
+  "errors": [],
+  "audio_decode_checked": true,
+  "cue_and_rune_checks": {
+    "wrongRunePenalty": true,
+    "deliveryStats": {
+      "total": 1000,
+      "base": 100,
+      "tags": 10,
+      "last": null
+    },
+    "lowDreadGate": true,
+    "reproducible": true,
+    "highDreadAvailable": true
+  },
+  "bridge": {
+    "from": 2,
+    "bridge": "bridge",
+    "to": 3,
+    "nextPhase": "cinema",
+    "pass": true
+  },
+  "environment": "Headless Chromium with SwiftShader; test paths via QA hooks, not full manual physical-device play"
+}

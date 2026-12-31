@@ -1,0 +1,186 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Ezmerelda Vox — with Ziggy alongside · Blueback Game House</title>
+<!--
+  The pair's own room. This page lives under /casino-floor/speech/ so the
+  serving layer's scoped cross-origin isolation (COOP/COEP on the speech
+  prefix only) can wake the Vox Populi engine here without touching the
+  rest of the site. It loads ONLY same-origin modules by construction,
+  and it intentionally carries no CSP policy line: the floor policy's
+  connect-src would block the local Ollama bridge (localhost), which is
+  the whole point of her mind living on the machine she lives in.
+  Where isolation or Ollama is absent, she and Ziggy still speak —
+  scripted, in text, in order. Fail closed, never silent.
+-->
+<style>
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  body { background: #0b0f14; color: #e8e3d5; font-family: Georgia, 'Times New Roman', serif; min-height: 100vh; }
+  .wrap { max-width: 720px; margin: 0 auto; padding: 28px 18px 48px; }
+  h1 { color: #d4af37; font-size: 30px; letter-spacing: .04em; text-align: center; }
+  .sub { text-align: center; color: #9a917e; font-style: italic; margin: 6px 0 22px; font-size: 15px; }
+  .panel { background: #11161d; border: 1px solid #2a2f38; border-radius: 10px; padding: 16px; margin-bottom: 16px; }
+  .status { display: grid; grid-template-columns: 1fr 1fr; gap: 8px 16px; font-size: 14px; }
+  .status b { color: #d4af37; font-weight: normal; }
+  .status span { color: #c9c2ae; }
+  label { display: block; font-size: 13px; color: #9a917e; margin: 10px 0 4px; }
+  input[type="text"] { width: 100%; background: #0b0f14; border: 1px solid #2a2f38; border-radius: 6px; color: #e8e3d5; padding: 10px; font-size: 16px; font-family: inherit; }
+  .row { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 14px; }
+  button { background: #1a212b; color: #d4af37; border: 1px solid #d4af37; border-radius: 8px; padding: 11px 16px; font-size: 15px; font-family: inherit; cursor: pointer; min-height: 48px; }
+  button:active { background: #d4af37; color: #0b0f14; }
+  #log { min-height: 180px; }
+  .line { margin: 10px 0; line-height: 1.45; font-size: 16px; }
+  .who { color: #d4af37; font-size: 12px; letter-spacing: .12em; display: block; margin-bottom: 2px; }
+  .ziggy .who { color: #8fb8dd; }
+  .note { font-size: 13px; color: #9a917e; line-height: 1.5; }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <h1>EZMERELDA VOX</h1>
+  <p class="sub">The host of the game house — with Ziggy alongside, narrating. She runs the room; he tells its story.</p>
+
+  <div class="panel status">
+    <div><b>Isolation</b><br><span id="st-iso">checking…</span></div>
+    <div><b>Engine (Vox Populi)</b><br><span id="st-engine">not started — tap a button</span></div>
+    <div><b>Her mind (Ollama, local)</b><br><span id="st-ollama">unchecked</span></div>
+    <div><b>Mode</b><br><span id="st-mode">scripted</span></div>
+  </div>
+
+  <div class="panel">
+    <label for="name">Your name, if you're a member — she remembers members</label>
+    <input type="text" id="name" autocomplete="name" placeholder="e.g. Howard">
+    <div class="row">
+      <button id="btn-greet">Ezmerelda, greet me</button>
+      <button id="btn-pair">Hear the pair</button>
+      <button id="btn-duty">House rules</button>
+    </div>
+    <label for="ask">Ask Ezmerelda</label>
+    <input type="text" id="ask" placeholder="What games are on the floor?">
+    <div class="row">
+      <button id="btn-ask">Ask her</button>
+      <button id="btn-ollama">Check her mind (Ollama)</button>
+    </div>
+  </div>
+
+  <div class="panel" id="log" aria-live="polite"></div>
+
+  <p class="note">Play credits only — the games are the point. Ezmerelda's mind runs on a local
+  Ollama where one lives (this house's machines); everywhere else she works from her scripted
+  card, and says so. Ziggy's recorded narration stays primary across the house's games —
+  this room is where the pair speaks live, one voice at a time.</p>
+</div>
+
+<script type="module">
+  import { createCasinoFloorEzmerelda } from './ezmerelda/casino-floor.js';
+  import { AerospaceSpeechSuite } from './engine/src/index.js';
+  import { ZIGGY_OPENERS, makeRotation } from './ezmerelda/fallback-lines.js';
+
+  const logEl = document.getElementById('log');
+  const iso = typeof SharedArrayBuffer === 'function' && window.crossOriginIsolated === true;
+  document.getElementById('st-iso').textContent = iso
+    ? 'cross-origin isolated — the engine may wake here'
+    : 'not isolated on this page — scripted tier carries the pair';
+
+  function show(who, text, tier) {
+    const div = document.createElement('div');
+    div.className = 'line ' + (who === 'ZIGGY' ? 'ziggy' : '');
+    const w = document.createElement('span');
+    w.className = 'who';
+    w.textContent = who + (tier ? ' · ' + tier : '');
+    div.appendChild(w);
+    div.appendChild(document.createTextNode(text));
+    logEl.appendChild(div);
+    div.scrollIntoView({ block: 'nearest' });
+  }
+
+  // The page is the surface; its fallback voice path is the transcript
+  // itself — her scripted lines, in her words, in order with his.
+  const spoken = [];
+  const ez = createCasinoFloorEzmerelda({
+    env: window,
+    ollamaUrl: 'http://localhost:11434',
+    createSuite: () => new AerospaceSpeechSuite(null),
+    fallbackSpeak: (text, meta) => {
+      spoken.push({ who: meta && meta.voice === 'ziggy' ? 'ZIGGY' : 'EZMERELDA', text });
+      show(meta && meta.voice === 'ziggy' ? 'ZIGGY' : 'EZMERELDA', text, 'scripted');
+    }
+  });
+
+  let engineTried = false;
+  async function wakeEngine() {
+    if (engineTried) return;
+    engineTried = true;
+    if (!iso) { document.getElementById('st-engine').textContent = 'dark here (no isolation) — scripted tier'; return; }
+    const ok = await ez.host.init();
+    document.getElementById('st-engine').textContent = ok
+      ? 'live — deterministic engine, her DNA on ch 3, his on ch 4'
+      : 'refused to start — scripted tier carries the pair';
+    document.getElementById('st-mode').textContent = ok ? 'engine' : 'scripted';
+  }
+
+  const nameEl = document.getElementById('name');
+  try { nameEl.value = localStorage.getItem('ezmerelda-member-name') || ''; } catch {}
+  nameEl.addEventListener('change', () => { try { localStorage.setItem('ezmerelda-member-name', nameEl.value.trim()); } catch {} });
+
+  const nextOpener = makeRotation(ZIGGY_OPENERS);
+
+  document.getElementById('btn-greet').addEventListener('click', async () => {
+    await wakeEngine();
+    const name = nameEl.value.trim() || null;
+    const before = spoken.length;
+    const via = ez.greetMember(name);
+    // Scripted tier renders itself through the fallback path; the
+    // engine tier speaks aloud — note it in the transcript instead.
+    if (via === 'engine' && spoken.length === before) {
+      show('EZMERELDA', name
+        ? `${name}. Well, look who's home. Ezmerelda, at your service — your seat's right where you left it.`
+        : '(her greeting, spoken by the engine)', 'engine');
+    }
+  });
+
+  document.getElementById('btn-pair').addEventListener('click', async () => {
+    await wakeEngine();
+    // Her greeting, then his opener — the Stage (or the fallback
+    // sequencer) keeps them one voice at a time, in that order.
+    const before = spoken.length;
+    ez.greetGuest();
+    if (ez.host.available && spoken.length === before) show('EZMERELDA', '(her greeting, spoken by the engine)', 'engine');
+    const opener = nextOpener();
+    const via = ez.host.ziggy.narrate(opener, {});
+    if (via === 'engine') show('ZIGGY', opener, 'engine');
+  });
+
+  document.getElementById('btn-duty').addEventListener('click', async () => {
+    await wakeEngine();
+    const via = ez.duty();
+    show('EZMERELDA', '(a house duty line)', via);
+  });
+
+  document.getElementById('btn-ask').addEventListener('click', async () => {
+    await wakeEngine();
+    const q = document.getElementById('ask').value.trim();
+    if (!q) return;
+    const res = await ez.ask(q);
+    document.getElementById('st-mode').textContent = res.mode === 'live' ? 'live (Ollama)' : 'scripted (fallback)';
+    show('EZMERELDA', res.mode === 'live' ? (res.text || '(spoken)') : '(scripted answer — her bridge and duty lines, spoken in order)', res.mode);
+  });
+
+  document.getElementById('btn-ollama').addEventListener('click', async () => {
+    const el = document.getElementById('st-ollama');
+    el.textContent = 'checking this machine…';
+    try {
+      const { OllamaBridge } = await import('./ezmerelda/ollama-bridge.js');
+      const b = new OllamaBridge({});
+      el.textContent = (await b.health())
+        ? 'answering on this machine — her mind is home'
+        : 'not answering here — she works scripted on this device';
+    } catch {
+      el.textContent = 'not answering here — she works scripted on this device';
+    }
+  });
+</script>
+</body>
+</html>

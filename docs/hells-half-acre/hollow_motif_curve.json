@@ -1,0 +1,17 @@
+{
+  "name": "hollow_heartbeat_110hz_fade",
+  "points": [
+    {
+      "seq": 19,
+      "db": -28
+    },
+    {
+      "seq": 22,
+      "db": -22
+    },
+    {
+      "seq": 23,
+      "db": -39
+    }
+  ]
+}

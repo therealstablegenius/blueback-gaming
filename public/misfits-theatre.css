@@ -1,0 +1,20 @@
+.club-nav{height:auto;min-height:82px;padding-block:12px}
+.club-nav nav{align-items:center}
+.club-nav nav .mt-tab,.featured-series .mt-tab,.world-card.mt-tab{color:#fff;background:linear-gradient(120deg,#980e25,#4b0916);border:1px solid #ff5167;box-shadow:0 0 18px #ff163946,inset 0 0 12px #ff244535}
+.club-nav nav .mt-tab{display:inline-flex;align-items:center;gap:8px;padding:6px 12px;border-radius:6px;font-weight:800}
+.mt-tab:before,#misfits-theatre header small:before{content:"";display:inline-block;width:8px;height:8px;border-radius:50%;background:#ff6473;box-shadow:0 0 10px 3px #ff193d}
+.featured-series .mt-tab:before,.world-card.mt-tab:before{display:none}
+.featured-series .mt-tab strong,.featured-series .mt-tab span,.world-card.mt-tab strong{color:#fff}
+#misfits-theatre{background:radial-gradient(ellipse at 10% 0,#4b0f1c,transparent 50%),#100c13;color:#fff7ec;padding:clamp(28px,5vw,74px) 5%;border-block:1px solid #a22639;scroll-margin-top:12px}
+#misfits-theatre header small{letter-spacing:.18em;font:700 11px system-ui;color:#ffacaf}
+#misfits-theatre header small:before{margin-right:12px}
+#misfits-theatre h2{font:700 clamp(36px,6vw,82px)/1 Georgia,serif;letter-spacing:-.045em;margin:12px 0}
+#misfits-theatre h3{font:800 13px system-ui;text-transform:uppercase;letter-spacing:.16em;margin:32px 0 14px;color:#ff9ca6}
+.mt-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(235px,100%),1fr));gap:12px}
+.mt-grid a{display:block;border-radius:10px;background:#201921;border:1px solid #4f3742;padding:18px;text-decoration:none;color:#fff}
+.mt-grid a.mt-new{background:linear-gradient(135deg,#48101b,#210d17);border-color:#d23d52;box-shadow:0 0 14px #ff16391f,inset 3px 0 #ff4358}
+.mt-grid a strong,.mt-grid a span{display:block}
+.mt-grid a strong{font:800 20px/1.15 system-ui}
+.mt-grid a span{margin-top:7px;color:#e6cbcf;font:14px/1.35 system-ui}
+.mt-grid a b{display:inline-block;color:white;background:#b5122d;border:1px solid #ff5668;box-shadow:0 0 12px #ff143b77;font:800 10px system-ui;letter-spacing:.14em;padding:3px 7px;border-radius:4px;margin-bottom:13px}
+.mt-grid a:is(:focus-visible,:hover),.mt-tab:is(:focus-visible,:hover){outline:2px solid #fff;outline-offset:3px;box-shadow:0 0 20px #ff224f88}

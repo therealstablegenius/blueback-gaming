@@ -1,0 +1,37 @@
+[
+  {
+    "url": "https://data.kcmo.org/terms",
+    "statusAndEffectiveURL": "200 https://data.kcmo.org/terms",
+    "returncode": 0,
+    "sha256": "e903b735567c2f6f51b354533138cfde3f54004550a3b66800e692f65c567df9",
+    "title": "Terms of Use | KCMO | Open Data KC | data.kcmo.org"
+  },
+  {
+    "url": "https://kcparks.org/places/corrington-park/",
+    "statusAndEffectiveURL": "200 https://kcparks.org/places/corrington-park/",
+    "returncode": 0,
+    "sha256": "bb7e54919fe5153cc53a5c492ad7c697335286526685e823dc5a166c2ba00fb9",
+    "title": "Corrington Park - Kansas City Parks &amp; Recreation"
+  },
+  {
+    "url": "https://kcparks.org/places/oak-park/",
+    "statusAndEffectiveURL": "200 https://kcparks.org/places/oak-park/",
+    "returncode": 0,
+    "sha256": "039b6c65e3fc0bf54f03dfe626ce49ea590f1fbc098cfa688cb6fe82080582d8",
+    "title": "Oak Park - Kansas City Parks &amp; Recreation"
+  },
+  {
+    "url": "https://kcparks.org/places/goin-to-kansas-city-plaza-at-twelfth-street-and-vine/",
+    "statusAndEffectiveURL": "200 https://kcparks.org/places/goin-to-kansas-city-plaza-at-twelfth-street-and-vine/",
+    "returncode": 0,
+    "sha256": "d6004d8e85ea12830500fab16e2ff67c8ad780333fec4805ee26f1c6f0fc3742",
+    "title": "Goin&#039; To Kansas City Plaza At Twelfth Street And Vine - Kansas City Parks &amp; Recreation"
+  },
+  {
+    "url": "https://data.kcmo.org/resource/5qar-bf4m.json?$where=dist_id%3D%273%27&$select=dist_id,the_geom&$limit=1",
+    "statusAndEffectiveURL": "200 https://data.kcmo.org/resource/5qar-bf4m.json?$where=dist_id%3D%273%27&$select=dist_id,the_geom&$limit=1",
+    "returncode": 0,
+    "sha256": "da27ad6888ba5caba70e13912a78164b662de92104aca13b428989cbae335e3f",
+    "title": null
+  }
+]

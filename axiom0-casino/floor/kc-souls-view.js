@@ -50,7 +50,7 @@ export class SoulsView {
     if (!me) return; this.me = me; this.t += dt; this.world.advance(dt); this.hour = this.world.hour; this.day = this.world.day; this.age += dt; if (this.t - this.saved > 15) { this.saved = this.t; this.world.save(); }
     if (this.age > 1.2) {
       this.age = 0; const list = [];
-      for (const p of this.people(me.x, me.z, 180)) { const s = soul(p.id), now = whereNow(s, this.hour); if (now !== 'home' && now !== 'out on the block') continue; const q = this.spot(p, s, now), d = Math.hypot(q.x - me.x, q.z - me.z); if (d < 170) list.push({ p, s, now, d }); }
+      for (const p of this.people(me.x, me.z, 180)) { const s = soul(p.id), now = whereNow(s, this.hour, this.day); if (now !== 'home' && now !== 'out on the block') continue; const q = this.spot(p, s, now), d = Math.hypot(q.x - me.x, q.z - me.z); if (d < 170) list.push({ p, s, now, d }); }
       list.sort((a, b) => a.d - b.d); this.near = list.slice(0, this.max); this.placed = this.countPlaced();
       if (this.seek !== null) { const f = this.people(me.x, me.z, 600).find((q) => q.id === this.seek); if (f) { this.say(`${soul(f.id).name} lives on the ${f.home.block}. Look for the gold halo.`); this.sel = f.id; this.focus = f; this.seek = null; this.render(); } }
     }
@@ -144,7 +144,7 @@ export class SoulsView {
         <h3>Who moved lately</h3><ul>${this.world.log.slice(-6).reverse().map((m) => `<li><button data-do="who:${m.id}">${esc(m.name)}</button> <small>day ${m.day} · ${m.bought ? 'bought' : 'rents'}${m.people > 1 ? ' · household of ' + m.people : ''} · ${Math.round(km(m.from, m.to) * 10) / 10} km</small></li>`).join('') || '<li>No one yet.</li>'}</ul>
         <p class="note">Each soul feels its own way about you: devoted, grateful, curious, skeptical, or too busy to say.</p>`;
     } else if (s) {
-      const now = whereNow(s, this.hour), tie = ties(s.id, h?.house || []), mem = this.book.of(s.id);
+      const now = whereNow(s, this.hour, this.day), tie = ties(s.id, h?.house || []), mem = this.book.of(s.id);
       body = `<div class="who"><b>${esc(s.name)}</b> <small>#${s.id} · ${s.age} · ${esc(describe(s))}</small><br><small>${esc(now)}${h ? ' · ' + esc(h.home.block) : ''}</small>
         <p>${esc(story(s, h?.home))}</p>
         <div class="chat">${this.chat.slice(-4).map((m) => `<p class="${m.from}">${esc(m.text)}${m.scripted ? ' <small>(scripted)</small>' : ''}</p>`).join('')}</div>

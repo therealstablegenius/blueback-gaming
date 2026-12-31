@@ -82,10 +82,14 @@ export class Traffic {
     if (opts.length) { const o = opts[Math.floor(Math.random() * opts.length)]; c.pts = o.pts; c.street = o.street; } else c.pts = [...c.pts].reverse();
     c.i = 0; c.t = 0; return true;
   }
+  setSafetyAssignments(assignments) { this.safetyAssignments=assignments.slice(0,this.max<=16?3:8); }
   /** me: { x, z, low } — where you are. */
   update(dt, me) {
     if (!me) return; this.age += dt; if (this.age > 2 || !this.streets.length) { this.age = 0; this.gather(); }
     const want = Math.min(this.max, Math.floor((this.len || 0) / 45)); // about one car per 45 m of street
+    const assigned=this.safetyAssignments||[], ids=new Set(assigned.map(a=>a.id));
+    this.cars=this.cars.filter(c=>!c.safetyCallId||ids.has(c.safetyCallId));
+    for(const a of assigned){if(this.cars.some(c=>c.safetyCallId===a.id))continue;const c=this.spawn(me.x,me.z,false);if(!c)continue;if(this.cars.length>=this.max){const i=this.cars.findIndex(c=>!c.safetyCallId&&!c.bus);if(i<0)continue;this.cars.splice(i,1);}Object.assign(c,{safetyCallId:a.id,kind:'safety',look:a.asset,paint:{police:0x0d0f14,ambulance:0xf4f4f2,fire:0xa8141a}[a.asset],half:sizeOf(a.asset).L/2});this.cars.push(c);}
     while (this.cars.length < want) { const nb = this.cars.filter((c) => c.bus).length, c = this.spawn(me.x, me.z, this.cars.length > 4, nb < this.buses) || this.spawn(me.x, me.z, this.cars.length > 4); if (!c) break; this.cars.push(c); }
     this.time += dt;
     this.cars = this.cars.filter((c) => Math.hypot(c.x - me.x, c.z - me.z) < this.reach * 1.35 && this.streets.includes(c.street));

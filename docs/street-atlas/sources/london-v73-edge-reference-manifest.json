@@ -1,0 +1,76 @@
+{
+  "all_relation_way_members_in_reference": 219,
+  "all_relation_way_members_query_segments": 217,
+  "boundary_held": {
+    "offline_crossing_held": 203,
+    "query_crossing_held": 246
+  },
+  "direction_evidence": {
+    "explicit-bidirectional": 673,
+    "explicit-forward": 5061,
+    "explicit-reverse": 5,
+    "untagged-held": 11037
+  },
+  "edges": {
+    "offline": 15148,
+    "query": 16776
+  },
+  "file_sha256": {
+    "edges.jsonl": "c66a16e3db5996865250b2ce9a7d79a0ddcd676f7e41a341f7e623070575e05e",
+    "nodes.jsonl": "fd9f9842dbc6b93215b0e482c1570c49db98917eed94e99610d62d310ca2e2ad",
+    "restrictions.jsonl": "32b6cc6268fc5418593c82511f611be43f12a5447ca87ddfac8cebe2fb51e5dc",
+    "ways.jsonl": "6484e999fac54bab8481b37bd2b10902138c9f5a56270a566029156d47d0bcfb"
+  },
+  "gameplay_verified": 0,
+  "junction_sha256": "4c471563760c7e16b98316016369abb7fc3a06b0eded821202b0deb20b02bfb0",
+  "license": "ODbL 1.0; \u00a9 OpenStreetMap contributors",
+  "limitations": "Only consecutive exact source-node pairs wholly inside box; crossing edges held, no artificial node or snap. Structural tags not proven grade or elevation. Relations may refer to ways outside graph; no turn enforcement, access, direction inference, navigation or safe spawn. Components are undirected source adjacency, not routing connectivity; shared nodes can have mixed tagged grades. Outer London candidates retain zero playable credit.",
+  "new_playable_identities": 0,
+  "nodes": 16481,
+  "offline_box": [
+    -0.1295,
+    51.499,
+    -0.073,
+    51.514
+  ],
+  "offline_components": {
+    "components": 383,
+    "largest_node_count": 11842,
+    "nodes": 14865
+  },
+  "offline_edge_ways": 4771,
+  "query_box": [
+    -0.13,
+    51.4985,
+    -0.0725,
+    51.5145
+  ],
+  "query_components": {
+    "components": 432,
+    "largest_node_count": 13077,
+    "nodes": 16481
+  },
+  "query_edge_ways": 5375,
+  "reference_sha256": "2654b67d3fa3fee9ed045b2fb039a4359c586facdba77f3c106acb38985cf515",
+  "reference_ways": 5448,
+  "runtime_mapped": 0,
+  "source": "https://download.geofabrik.de/europe/united-kingdom/england/greater-london/greater-london-261224.osm.pbf",
+  "source_date": "2026-12-24",
+  "source_length_km": {
+    "offline": 198.125914,
+    "query": 217.175461
+  },
+  "source_restriction_relations": 258,
+  "source_sha256": "e9750eb6b42d05d3e6ebd79e572cbf4813fede1adf73f12a57694b309f11c289",
+  "source_tagged_structure_edges": {
+    "offline": 930,
+    "query": 970
+  },
+  "status": "source topology reference only",
+  "terms": "https://www.openstreetmap.org/copyright",
+  "v72_mixed_tagged_grade_nodes": 560,
+  "v72_name_change_nodes": 1934,
+  "v72_source_junction_nodes": 4514,
+  "v72_structure_name_changes": 89,
+  "via_nodes_in_query_graph": 255
+}

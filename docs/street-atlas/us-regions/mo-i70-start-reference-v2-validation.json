@@ -1,0 +1,11 @@
+{
+  "passed": true,
+  "source_checkpoint_count": 1002,
+  "independent_layer_nearest_checks": 4008,
+  "reference_candidate_count": 505,
+  "ten_mile_bins": 24,
+  "held_checkpoint_count": 497,
+  "runtime_mapped": 0,
+  "gameplay_verified": 0,
+  "new_playable_identities": 0
+}

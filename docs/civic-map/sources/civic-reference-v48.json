@@ -1,0 +1,147 @@
+{
+  "version": 48,
+  "reviewed": "2026-12-26",
+  "currentMain": "1475fec7472d9ad9baeee193481aece97b59f9d5",
+  "basePublic": "a670350a39965828598a2e30b091ca696b5a460e",
+  "baselineTotals": {
+    "staticLinks": 247,
+    "tourStops": 55
+  },
+  "candidateTotals": {
+    "staticLinks": 254,
+    "tourStops": 58
+  },
+  "integratedAdditions": 0,
+  "gameplayVerifiedAdditions": 0,
+  "terms": {
+    "url": "https://data.kcmo.org/terms",
+    "response": "200\thttps://data.kcmo.org/terms\ttext/html; charset=utf-8",
+    "sha256": "6ec7bbee3d090f3aa0e5f27b8e2d140c582859bea40de4d287a011a0ea569ae1",
+    "verified": true,
+    "scope": "Open Data KC terms, public government geometry; KC Parks pages are outbound links only"
+  },
+  "references": [
+    {
+      "name": "Linwood Green Park",
+      "description": "Official District 3 park information; check access and current conditions with KC Parks",
+      "url": "https://kcparks.org/places/linwood-green/",
+      "title": "Linwood Green Park - Kansas City Parks &amp; Recreation",
+      "response": "200\thttps://kcparks.org/places/linwood-green/\ttext/html; charset=UTF-8",
+      "page_sha256": "475952ccea952f6706680d7566e5e9e731e01bd52a2bd1d2c9793c70faffa1cc",
+      "publisher": "Kansas City Parks & Recreation",
+      "reviewed": "2026-12-26",
+      "coverage": "Kansas City Missouri Council District 3",
+      "terms": "https://data.kcmo.org/terms",
+      "datasetID": null,
+      "CRS": null,
+      "kind": "outbound public publisher link only; no page reproduction or access guarantee",
+      "verified": true,
+      "publisherCouncilDistrict": 3,
+      "closure_notice": false
+    },
+    {
+      "name": "Belvidere Park closure notice",
+      "description": "KC Parks reports the park closed and no trespassing as checked December 26, 2026; consult the official notice for current status",
+      "url": "https://kcparks.org/places/belvidere-park/",
+      "title": "Belvidere Park: CLOSED - Kansas City Parks &amp; Recreation",
+      "response": "200\thttps://kcparks.org/places/belvidere-park/\ttext/html; charset=UTF-8",
+      "page_sha256": "24cf35317377f708b4b10ac97dd96abc08d837e25a62649961dfc0c3f92568a7",
+      "publisher": "Kansas City Parks & Recreation",
+      "reviewed": "2026-12-26",
+      "coverage": "Kansas City Missouri Council District 3",
+      "terms": "https://data.kcmo.org/terms",
+      "datasetID": null,
+      "CRS": null,
+      "kind": "outbound public publisher link only; no page reproduction or access guarantee",
+      "verified": true,
+      "publisherCouncilDistrict": 3,
+      "closure_notice": true
+    }
+  ],
+  "newStops": [
+    {
+      "key": "linwood-green",
+      "id": "linwood-green-park-reference",
+      "name": "Linwood Green Park \u00b7 approximate park map stop",
+      "lat": 39.0663233104354,
+      "lon": -94.52789372786717,
+      "source": "https://kcparks.org/places/linwood-green/",
+      "boundarySource": "https://data.kcmo.org/d/6mtg-8522",
+      "boundaryObjectId": "434",
+      "tileURL": "https://bluebackgaming.com/api/kc/tile/51/61",
+      "parkGeometry": {
+        "type": "MultiPolygon",
+        "coordinates": [
+          [
+            [
+              [
+                -94.52694355029966,
+                39.06708960372118
+              ],
+              [
+                -94.52698457953174,
+                39.065508511113826
+              ],
+              [
+                -94.52886303429217,
+                39.06555701714962
+              ],
+              [
+                -94.52878270371902,
+                39.06713482526802
+              ],
+              [
+                -94.52694355029966,
+                39.06708960372118
+              ]
+            ]
+          ]
+        ]
+      },
+      "districtAreaOverlapFraction": 0.9999999999945398,
+      "pointInsideFullDistrict": true,
+      "pointWithinHistoricalPark": true,
+      "pointDerivedBy": "OGR PointOnSurface; not a surveyed entrance or road route",
+      "tileSHA256": "a64d1046eba7dbe8207f18f77803a0f92772a213b134a0ae2899df85cdbd6714",
+      "tileRoadFeatures": 15,
+      "tileBuildingFeatures": 43,
+      "pointIntersectedMappedBuildingCount": 0,
+      "tileMissing": [],
+      "publisherHTTP": 200,
+      "publisherCouncilDistrict": 3,
+      "proposed": true,
+      "localTileDecoderReference": {
+        "nearestMapStreet": "Service road",
+        "centerlineDistanceM": 17.841434234754164,
+        "roundtripLat": 39.0663233104354,
+        "roundtripLon": -94.52789372786717,
+        "limitations": "Nearest game tile line only; no road/path access, safe entrance or route claim."
+      }
+    }
+  ],
+  "held": [
+    {
+      "name": "Belvidere Park",
+      "reason": "publisher explicitly reports CLOSED; no trespassing; no map stop",
+      "source": "https://kcparks.org/places/belvidere-park/",
+      "geometryObjectId": "409"
+    }
+  ],
+  "sourceGeometry": {
+    "district": {
+      "dataset": "5qar-bf4m",
+      "CRS": "EPSG:4326",
+      "extent": "KCMO council district 3",
+      "query": "https://data.kcmo.org/resource/5qar-bf4m.json?$where=dist_id%3D%273%27&$select=dist_id,the_geom&$limit=1",
+      "sha256": "da27ad6888ba5caba70e13912a78164b662de92104aca13b428989cbae335e3f"
+    },
+    "parks": {
+      "dataset": "6mtg-8522",
+      "CRS": "EPSG:4326",
+      "extent": "Two public park polygons",
+      "query": "https://data.kcmo.org/resource/6mtg-8522.json?$where=objectid%20in%20%28434%2C409%29&$select=objectid,parkname,the_geom&$limit=2",
+      "sha256": "6be079b8ae6c0415ee9e433d9e883ca5f54d7effe1f8f5ee4d307eda835010a8"
+    }
+  },
+  "limitations": "Approximate polygon interior map stop; not a surveyed entrance or safe road route. Closure link only, no closure waypoint. No availability guarantee, physical GPS or runtime geometry change."
+}

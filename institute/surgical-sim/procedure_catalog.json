@@ -1,0 +1,71 @@
+{
+  "catalog_version": "2.0.0",
+  "modules": [
+    {
+      "id": "GEN-01",
+      "specialty": "General Surgery",
+      "procedure": "Open Interrupted & Continuous Suturing",
+      "gate": "2_idempotent_step_ledger"
+    },
+    {
+      "id": "LAP-01",
+      "specialty": "Laparoscopic",
+      "procedure": "FLS Peg Transfer & Precision Cutting",
+      "gate": "3_hardened_frame_parser"
+    },
+    {
+      "id": "LAP-02",
+      "specialty": "Laparoscopic",
+      "procedure": "Intracorporeal & Extracorporeal Knot Tying",
+      "gate": "4_watchdog_bounded_failover"
+    },
+    {
+      "id": "LAP-03",
+      "specialty": "Laparoscopic",
+      "procedure": "Dissection Between Planes & Organ Mobilization",
+      "gate": "5_graceful_load_shedder"
+    },
+    {
+      "id": "ROB-01",
+      "specialty": "Robotic Surgery",
+      "procedure": "EndoWrist, Camera/Clutching, 4th Arm & Energy",
+      "gate": "5_graceful_load_shedder"
+    },
+    {
+      "id": "END-01",
+      "specialty": "GI Endoscopy",
+      "procedure": "Upper/Lower Endoscopy, ERCP & EUS Navigation",
+      "gate": "4_watchdog_bounded_failover"
+    },
+    {
+      "id": "VAS-01",
+      "specialty": "Endovascular / IR",
+      "procedure": "Catheter Navigation, Aneurysm & AVM Flow Model",
+      "gate": "3_hardened_frame_parser"
+    },
+    {
+      "id": "MIC-01",
+      "specialty": "Microsurgery (Neuro/ENT/Plastic)",
+      "procedure": "Microvascular Anastomosis Under Magnification",
+      "gate": "2_idempotent_step_ledger"
+    },
+    {
+      "id": "ORT-01",
+      "specialty": "Orthopedics",
+      "procedure": "Arthroscopy & Joint Navigation",
+      "gate": "4_watchdog_bounded_failover"
+    },
+    {
+      "id": "OBU-01",
+      "specialty": "OB/GYN & Urology",
+      "procedure": "Pelvic/Obstetric & Endoscopic Urology Drills",
+      "gate": "5_graceful_load_shedder"
+    },
+    {
+      "id": "AIR-01",
+      "specialty": "Airway & Trauma",
+      "procedure": "Airway Intubation & Pressurized Hemorrhage Control",
+      "gate": "1_power_of_10_preop_gate"
+    }
+  ]
+}

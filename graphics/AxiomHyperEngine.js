@@ -1,5 +1,6 @@
 import * as THREE from 'three';
 import { OrbitControls } from 'three/addons/controls/OrbitControls.js';
+import { AxiomResourceTracker } from './AxiomResourceTracker.js';
 
 /**
  * AXIOM0 // HYPER-ENGINE v2.8 (Aerospace-Grade Deterministic SDF & Telemetry Core)
@@ -17,6 +18,7 @@ import { OrbitControls } from 'three/addons/controls/OrbitControls.js';
 export class AxiomHyperEngine {
   constructor(container, shared = null) {
     this.container = container;
+    this._resourceTracker = new AxiomResourceTracker();
 
     // 1. PRE-ALLOCATED ZERO-GC TELEMETRY RING BUFFER (1024 frames of deterministic state)
     // Layout per slot (9 x Float64): [tick, posX, posY, posZ, rotY, coreTempKelvin, energyFlux, frameDeltaMs, energyAcc]
@@ -623,10 +625,21 @@ export class AxiomHyperEngine {
     window.addEventListener('resize', this._onResize);
   }
 
+  /** Scene-scoped assets may use the existing renderer without transferring renderer ownership. */
+  trackResource(resource, release) { return this._resourceTracker.trackResource(resource, release); }
+  releaseResource(resource) { return this._resourceTracker.releaseResource(resource); }
+  hasResource(resource) { return this._resourceTracker.hasResource(resource); }
+  get trackedResourceCount() { return this._resourceTracker.trackedResourceCount; }
+
   dispose() {
-    if (this._shared) return;
-    cancelAnimationFrame(this._rafId);
-    window.removeEventListener('resize', this._onResize);
-    this.renderer.dispose();
+    try { this._resourceTracker.disposeTrackedResources(); }
+    finally {
+      if (!this._shared) {
+        cancelAnimationFrame(this._rafId);
+        window.removeEventListener('resize', this._onResize);
+        this.renderer.dispose();
+      }
+    }
   }
 }
+

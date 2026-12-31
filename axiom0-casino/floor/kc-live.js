@@ -55,6 +55,11 @@ export class LiveCity {
     this.live = new Map(); this.want = new Map(); this.ready = []; this.at = null; this.count = { buildings: 0, addresses: 0, streets: 0 };
   }
   tileOf(x, z) { const g = this.geo.toLatLon(x, z); return tileAt(g.lat, g.lon); }
+  /** Change the streaming radius live (Perf pass, 2026-12-28: Fly carries a wider
+   *  window than the ground modes, so its speed-scaled look-ahead fits inside it).
+   *  Raises the tile cache alongside so the bigger window cannot thrash it, and
+   *  forces the next update() to re-plan the window around the player. */
+  setRing(n) { if (n === this.ring) return; this.ring = n; const keep = (2 * n + 1) ** 2 * 3; if (this.store.keep < keep) this.store.keep = keep; this.recheck = 0; }
   /** Call every frame. Builds at most one square a frame, so driving stays smooth. */
   update(x, z) {
     const t = this.tileOf(x, z), k = t.c + ',' + t.r, now = performance.now();
@@ -72,8 +77,9 @@ export class LiveCity {
       const built = buildGeometry(tile, { height: tile.height, triangulate, detail: this.detail, step: this.step, lift: this.lift, omit: this.omit, mapFoliage: this.mapFoliage, ...this.options(tile) });
       tile.colliders = built.colliders; tile.corners = streetCorners(tile.streets);
       e.group = new THREE.Group(); e.group.position.set(tile.origin.x, 0, tile.origin.z);
-      for (const [k, l] of Object.entries(built.layers)) { const m = mesh(l, this.materials[k], this.surfaceUV?.(l, k, tile.origin)); const flat = k === 'road' || k === 'walk' || k === 'line' || k === 'white'; m.receiveShadow = this.shadows; m.castShadow = this.shadows && !flat; if (tile.height && flat) m.renderOrder = 1; e.group.add(m); }
+      for (const [k, l] of Object.entries(built.layers)) { const m = mesh(l, this.materials[k], this.surfaceUV?.(l, k, tile.origin)); const flat = k === 'road' || k === 'walk' || k === 'line' || k === 'white'; m.receiveShadow = this.shadows; m.castShadow = this.shadows && !flat; if (tile.height && flat) m.renderOrder = 1; m.userData.layer = k; e.group.add(m); }
       if (tile.ground) e.group.add(tile.ground);
+      if (tile.waterMesh) e.group.add(tile.waterMesh);
       this.group.add(e.group); this.onTile?.(tile);
     }
     this.live.set(key, e); this.tally();

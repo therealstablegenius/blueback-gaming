@@ -1,0 +1,104 @@
+{
+  "version": 61,
+  "sourceReviewSha256": "4dc9cf2729fc0cc59586d28ad71d3e37ddfd983657ff0e0fa6c340d027009c9b",
+  "centerlinePackSha256": "a23d25aded518bf228bb0d244cdd34ded041791326e8663fb1d1aab11b81c2cb",
+  "independentComparisonSha256": "2c51e1d8b791f705b048bb6134acc6224f9daea7f53d2a25050f1ae02b50ce14",
+  "reviewedWays": 309,
+  "eligibleWays": 53,
+  "eligibleExistingIdentities": 48,
+  "heldWays": 256,
+  "newIdentities": 0,
+  "newlyMappedStreetKeys": [
+    "ldn-alie_st",
+    "ldn-chancery_ln",
+    "ldn-ironmonger_ln",
+    "ldn-kemble_st",
+    "ldn-milcote_st",
+    "ldn-newington_causeway",
+    "ldn-newington_ct",
+    "ldn-princes_st",
+    "ldn-stacey_st",
+    "ldn-storeys_gate",
+    "ldn-threadneedle_st"
+  ],
+  "candidateNotLive": true,
+  "layouts": {
+    "desktop": {
+      "total": 740,
+      "exact": 740,
+      "blocked": 0,
+      "roundtripFailures": 0
+    },
+    "touch": {
+      "total": 740,
+      "exact": 740,
+      "blocked": 0,
+      "roundtripFailures": 0
+    }
+  },
+  "junctionMovementOnlineFilterPassed": {
+    "desktop": true,
+    "touch": true
+  },
+  "v60ControlLayouts": {
+    "desktop": {
+      "total": 575,
+      "exact": 575,
+      "blocked": 0,
+      "roundtripFailures": 0
+    },
+    "touch": {
+      "total": 575,
+      "exact": 575,
+      "blocked": 0,
+      "roundtripFailures": 0
+    }
+  },
+  "v58SourceSampleControl": {
+    "desktop": {
+      "total": 6210,
+      "exact": 6210,
+      "blocked": 0,
+      "roundtripFailures": 0
+    },
+    "touch": {
+      "total": 6210,
+      "exact": 6210,
+      "blocked": 0,
+      "roundtripFailures": 0
+    }
+  },
+  "v58ControlLimitation": "Initial desktop source checks matched before Chromium target crash. Clean sequential post-build retry passed both complete controls with junction/movement/continuation checks.",
+  "reconciledBase": "15f4a1db354ef1f3e0d8b72a050a83d11589ef47",
+  "reconciledLayouts": {
+    "desktop": {
+      "total": 740,
+      "exact": 740,
+      "blocked": 0,
+      "roundtripFailures": 0
+    },
+    "touch": {
+      "total": 740,
+      "exact": 740,
+      "blocked": 0,
+      "roundtripFailures": 0
+    }
+  },
+  "latestTestedBase": "8627654b2210f5323399d3616c0b9763f94c8a0f",
+  "latestTestedLayouts": {
+    "desktop": {
+      "total": 740,
+      "exact": 740,
+      "blocked": 0,
+      "roundtripFailures": 0
+    },
+    "touch": {
+      "total": 740,
+      "exact": 740,
+      "blocked": 0,
+      "roundtripFailures": 0
+    }
+  },
+  "latestObservedMain": "c1bdf4d7326f404109bbac7c988d2b9ca3b8c56f",
+  "releaseHeld": "New main advanced during gate; exact-current-base tests not complete."
+}

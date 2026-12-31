@@ -1,0 +1,14 @@
+{
+  "title": "THE HOLLER: The Fight for Your Soul",
+  "duration_seconds": 90,
+  "source": "Original generated environmental sound design",
+  "regions": [
+    {"index":0,"start":0,"end":15,"name":"Westport — Winter Drizzle","target_worlds":["street","road","sedan","bluff","shack"]},
+    {"index":1,"start":15,"end":30,"name":"The Cave Mouth","target_worlds":["caveasset","tunnel","lake","sewer","flood"]},
+    {"index":2,"start":30,"end":45,"name":"Chamber of Sins","target_worlds":["cell","dungeon","throne","forge"]},
+    {"index":3,"start":45,"end":60,"name":"The Three Seals","target_worlds":["gate","cathedral","vault","altar","mirror"]},
+    {"index":4,"start":60,"end":75,"name":"Fight for Your Soul","target_modes":["fight","boss","survive"]},
+    {"index":5,"start":75,"end":90,"name":"Dawn","target_state":"ending"}
+  ],
+  "mix": {"dialogue":"independent","environmental_track":"adaptive stereo crossfade","action_foley":"separate low-level effects","camera_cues":"silent cuts, never spoken","seam_crossfade_seconds":1.25}
+}

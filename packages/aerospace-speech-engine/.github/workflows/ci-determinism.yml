@@ -1,0 +1,28 @@
+name: CI — Determinism & Package Checks
+
+# Runs on every push: parse-checks every source file, runs the exact
+# node:test determinism battery, and runs the harness smoke gate
+# (percentile WCET + bounded heap band — see FIXLOG FE-10; the gate is
+# statistical by design so a loaded runner does not flake it red).
+
+on:
+  push:
+  pull_request:
+
+jobs:
+  determinism:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '20'
+      - name: Parse check (all sources)
+        run: |
+          for f in $(find src server scripts tests public -name '*.js' -o -name '*.mjs'); do
+            node --check "$f"
+          done
+      - name: Determinism battery (exact gates)
+        run: node --test tests/test-determinism.mjs
+      - name: Harness smoke gate (p99.9 WCET + heap band)
+        run: node --expose-gc tests/determinism-harness.js

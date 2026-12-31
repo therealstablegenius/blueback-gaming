@@ -1,0 +1,58 @@
+/* BB PRESENTED BY — the Grand Lobby sponsor slot.
+   One in-flow section in the lobby's own gold-on-navy idiom.
+   Daily-3 protection: no position tricks, no overlay, no z-index —
+   this section can never cover or delay a game door. */
+.pb {
+  max-width: 1120px;
+  margin: 0 auto;
+  padding: 10px 20px 26px;
+  box-sizing: border-box;
+}
+.pb-card {
+  background: #111c29;
+  border: 1px solid #ffffff22;
+  border-radius: 18px;
+  padding: 26px 28px;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: 8px 22px;
+}
+.pb-eyebrow {
+  flex: 0 0 100%;
+  color: #ecc37b;
+  font-size: 12px;
+  font-weight: 700;
+  letter-spacing: 0.22em;
+}
+.pb-name {
+  margin: 0;
+  color: #f6f1e8;
+  font-size: 30px;
+  line-height: 1.15;
+}
+.pb-line {
+  margin: 0;
+  color: #b0bdcc;
+  font-size: 16px;
+  line-height: 1.5;
+  flex: 1 1 320px;
+}
+.pb-link {
+  color: #ecc37b;
+  font-weight: 700;
+  text-decoration: none;
+  border: 1px solid #ecc37b88;
+  border-radius: 999px;
+  padding: 10px 18px;
+  white-space: nowrap;
+}
+.pb-link:hover,
+.pb-link:focus-visible {
+  background: #ecc37b;
+  color: #09121e;
+}
+@media (max-width: 560px) {
+  .pb-card { padding: 20px; }
+  .pb-name { font-size: 24px; }
+}

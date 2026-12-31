@@ -1,0 +1,12 @@
+{
+  "passed": true,
+  "exact_source_ways": 124714,
+  "unique_source_nodes": 641327,
+  "name_groups": 34047,
+  "borough_associated_groups": 46847,
+  "held_boundary_ways": 1889,
+  "held_boundary_associations": 3543,
+  "new_playable_identities": 0,
+  "runtime_mapped": 0,
+  "gameplay_verified": 0
+}

@@ -1,0 +1,119 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Blueback Institute of Multimodal Transportation</title>
+<meta name="description" content="Free CDL permit prep and step-by-step training for truck, boat, drone, airplane and freight broker careers, built for people who struggle with reading and tests. Kansas City, Missouri.">
+<link rel="stylesheet" href="/style.css">
+<script src="/app.js" defer></script>
+</head>
+<body>
+<header class="top">
+  <a class="brand" href="#home"><span class="mark">B</span> Blueback Institute</a>
+  <nav>
+    <a href="#programs">Programs</a>
+    <a href="#how">How we teach</a>
+    <a href="#tuition">Tuition</a>
+    <a href="#apply" class="cta">Apply</a>
+    <a href="#portal">Student sign-in</a>
+  </nav>
+</header>
+
+<main>
+<section id="home" class="hero">
+  <p class="eyebrow">Kansas City, Missouri &middot; Online</p>
+  <h1>Learn how to learn. Then earn a living wage moving America.</h1>
+  <p class="lead">Blueback Institute of Multimodal Transportation teaches people who struggle with reading and tests how to study and how to pass, then trains them for jobs driving trucks, running boats, flying drones and planes, and brokering freight.</p>
+  <p class="actions"><a class="button" href="#apply">Start free CDL permit prep</a> <a class="button ghost" href="#programs">See every program</a></p>
+  <ul class="facts">
+    <li><strong>Free</strong> CDL permit prep and youth courses</li>
+    <li><strong>Audio</strong> on every lesson and practice test</li>
+    <li><strong>0%</strong> interest payment plans, no fees</li>
+  </ul>
+</section>
+
+<section id="programs">
+  <h2>Programs</h2>
+  <p>Every student starts with the free Learning Core. Each license and broker level after that is its own course with its own certificate.</p>
+  <div id="tracks" class="tracks"><p class="muted">Loading the catalog&hellip;</p></div>
+</section>
+
+<section id="how">
+  <h2>How we teach</h2>
+  <p>Our method is metacognition: students learn to watch their own thinking. Plan before a task, check yourself during it, review after.</p>
+  <ol class="steps">
+    <li><strong>Preview</strong> the goal of the unit.</li>
+    <li><strong>Learn</strong> in short pieces, with audio for every passage.</li>
+    <li><strong>Recall</strong> without notes, then rate how sure you are.</li>
+    <li><strong>Practice test</strong> and log why each miss happened.</li>
+    <li><strong>Mastery check</strong> at 80% before moving on. Miss twice and a coach steps in.</li>
+  </ol>
+</section>
+
+<section id="tuition">
+  <h2>Tuition and financing</h2>
+  <div class="cards">
+    <article><h3>Free courses</h3><p>Learning Core, CDL Permit Prep and every Youth course cost nothing, ever.</p></article>
+    <article><h3>Payment plans</h3><p>Split tuition into up to 4 payments, 30 days apart. No interest, no fees.</p></article>
+    <article><h3>Grants and sponsors</h3><p>Job-training grants and employer sponsors can pay all or part of your tuition. Check the box on your application and we&rsquo;ll help you apply.</p></article>
+    <article><h3>AfroKoin scholarships</h3><p>Scholarships funded through AfroLedger, credited to your tuition in dollars.</p></article>
+    <article><h3>Student loans</h3><p>We don&rsquo;t offer loans yet. <a href="#loans">Join the interest list</a> and we&rsquo;ll email you if that changes.</p></article>
+  </div>
+  <form id="loans" class="inline">
+    <input name="email" type="email" placeholder="Email" required aria-label="Email">
+    <select name="courseId" aria-label="Course" class="course-select"></select>
+    <button>Join the loan interest list</button>
+    <p class="result" role="status"></p>
+  </form>
+</section>
+
+<section id="apply">
+  <h2>Apply</h2>
+  <form id="apply-form" class="form">
+    <label>Full name <input name="name" required maxlength="100"></label>
+    <label>Email <input name="email" type="email" required></label>
+    <label>Phone (optional) <input name="phone" maxlength="30"></label>
+    <label>Age group
+      <select name="ageBand" required>
+        <option value="18+">18 or older</option>
+        <option value="13-17">13 to 17</option>
+        <option value="7-12">7 to 12</option>
+      </select>
+    </label>
+    <fieldset class="guardian" hidden>
+      <legend>Parent or guardian</legend>
+      <label>Name <input name="guardianName" maxlength="100"></label>
+      <label>Email <input name="guardianEmail" type="email"></label>
+      <label class="check"><input name="guardianConsent" type="checkbox"> I am this student&rsquo;s parent or guardian and I consent to their enrollment.</label>
+    </fieldset>
+    <label>First course <select name="courseId" class="course-select" required></select></label>
+    <label>What job are you working toward? (optional) <textarea name="goal" maxlength="500" rows="3"></textarea></label>
+    <label class="check"><input name="wantsSupport" type="checkbox"> Help me find grants or an employer sponsor.</label>
+    <button class="button">Send application</button>
+    <p class="result" role="status"></p>
+  </form>
+</section>
+
+<section id="portal">
+  <h2>Student sign-in</h2>
+  <form id="login-form" class="form narrow">
+    <label>Email <input name="email" type="email" required></label>
+    <label>Access code <input name="code" required autocomplete="off"></label>
+    <button class="button">Sign in</button>
+    <p class="result" role="status"></p>
+  </form>
+  <div id="record" hidden></div>
+</section>
+
+<section id="disclosures" class="fine">
+  <h2>Disclosures</h2>
+  <p>Blueback Institute certificates show completion of our courses. They are not government licenses. CDL, Coast Guard, FAA and customs broker licenses are issued only by those agencies after their own tests; behind-the-wheel, sea time and flight hours come from partner schools and employers. Our simulators are practice and never count as logged training time.</p>
+  <p>Paid courses open after Blueback Institute receives its certificate of approval from the Missouri Department of Higher Education and Workforce Development. Free courses are open now. We make no student loans. Payment plans carry no interest and no fees.</p>
+  <p>We collect only what we need to enroll and teach you. For students under 13 we collect nothing online without a parent or guardian&rsquo;s consent.</p>
+</section>
+</main>
+
+<footer>Blueback Institute of Multimodal Transportation &middot; A Blueback company &middot; Kansas City, Missouri &middot; <a href="/verify/">Verify a certificate</a></footer>
+</body>
+</html>

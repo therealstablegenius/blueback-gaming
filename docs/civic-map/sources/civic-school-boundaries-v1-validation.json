@@ -1,0 +1,12 @@
+{
+  "passed": true,
+  "unique_geometry_ids": 13310,
+  "regions": 56,
+  "by_type": {
+    "unified": 10861,
+    "elementary": 1971,
+    "secondary": 478
+  },
+  "runtime_mapped": 0,
+  "gameplay_verified": 0
+}

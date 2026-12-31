@@ -1,0 +1,3 @@
+import test from 'node:test';import assert from 'node:assert/strict';
+import {validateCourtAction,validateCaseUpdate} from './court_ws_bridge.mjs';
+test('court frames require valid case ID, action, grounds, and envelope',()=>{const msg={type:'court_action',caseId:'CASE_12',action:'appeal',grounds:'NEW_EVIDENCE'};assert.deepEqual(validateCourtAction(msg),{ok:true});for(const bad of [null,[],{...msg,caseId:'BAD-ID'},{...msg,action:'execute_now'},{...msg,grounds:'BRIBE'}])assert.equal(validateCourtAction(bad).ok,false);assert.equal(validateCaseUpdate({type:'case_update',caseFile:{caseId:'CASE_1',defendant:'Marcus',offense:'THEFT',transcript:[{role:'PROSECUTOR',text:'Evidence logged.'}]}}),true);assert.equal(validateCaseUpdate({type:'case_update',caseFile:{}}),false);});

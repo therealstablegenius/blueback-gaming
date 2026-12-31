@@ -8,6 +8,9 @@
 import { campaign, sign as campaignSign } from './bb-campaign.js';
 import * as THREE from './three.module.js';
 import { ROUTE, Table, Truck, RIG, brokerLine, START_CASH, WIN_CASH, JAIL } from './diesel-core.js';
+import { yardStart, yardStep } from './simkit-dynamics.js'; // SimKit yard drill rides along on the dock stage (classroom articulation model)
+import { RIG_REGISTRY } from './simkit-rig.js'; // the dock stage's rig is the shared registry's 'single' manifest
+const YARD_RIG = RIG_REGISTRY.get('single');
 import { pbr } from './kc-kit.js';
 import { createKCSky } from './kc-sky.js';
 import { createRecord } from './run-record.js';
@@ -479,6 +482,9 @@ function driveFrame(dt) {
     t.step(dt, inp);
   }
   poseRig(rigs[D.k], t);
+  // SimKit yard drill: mirror the driver's own inputs into the classroom
+  // articulation model while backing to the door; its verdict rides endDrive.
+  if (D.stage === 'dock') { D.yard ??= yardStart(YARD_RIG.kind); yardStep(D.yard, { throttle: inp.reverse ? -inp.throttle : inp.throttle, brake: inp.brake > 0.05, steer: inp.steer }, dt); }
   if (t.jackknifed) { D.jackT += dt; if (D.jackT > 2) { toast('Jackknifed! The wrecker straightened you out. Easy on the brakes in the turns.', 4000); t.jackknifed = false; t.trailerHdg = t.hdg; t.v = 0; D.jackT = 0; } }
   const pr = project(t.x, t.z); D.prog = (pr.s - D.startS + LOOP) % LOOP; if (D.prog > LOOP - 200) D.prog = 0;
   const dep = depots[D.target], toLot = Math.hypot(dep.lotC.x - t.x, dep.lotC.z - t.z);
@@ -498,6 +504,7 @@ function yardDog() { const D = st.drive; if (!D || D.stage !== 'dock') return; c
 function endDrive(clean) {
   const D = st.drive; st.drive = null; doorMarker.visible = false; $('sd-drivehud').hidden = true; trucks[D.k].v = 0;
   if (clean) patchSave((sv) => { sv.afk = (sv.afk ?? 250) + 3; });
+  if (clean && D.yard) toast(`SimKit yard drill: peak trailer articulation ${D.yard.maxArt.toFixed(0)}° — ${D.yard.maxArt < 25 ? 'smooth hands.' : D.yard.maxArt < 45 ? 'workable. Watch the swing earlier.' : 'rough. The trailer was chasing you.'}`, 4000);
   finishMove(D.k, D.steps, D.s);
 }
 const doorMarker = new THREE.Group(); { const m = new THREE.Mesh(new THREE.PlaneGeometry(3.6, 18), new THREE.MeshBasicMaterial({ color: 0x22c55e, transparent: true, opacity: 0.35, depthWrite: false })); m.rotation.x = -Math.PI / 2; m.position.z = 9; doorMarker.add(m); doorMarker.visible = false; scene.add(doorMarker); }

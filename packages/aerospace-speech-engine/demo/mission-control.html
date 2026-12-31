@@ -1,0 +1,247 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <title>AerospaceSpeechSuite v4.0 — 3D Mission Control Spatial Audio & Voice Clone Demo</title>
+  <style>
+    * { box-sizing: border-box; margin: 0; padding: 0; font-family: 'JetBrains Mono', monospace; }
+    body { background: #070b12; color: #d8e6ff; overflow: hidden; }
+    #hud {
+      position: fixed; top: 16px; left: 16px; width: 390px; z-index: 10;
+      background: rgba(10, 17, 28, 0.88); border: 1px solid #26426b;
+      border-radius: 8px; padding: 16px; backdrop-filter: blur(8px);
+    }
+    h1 { font-size: 14px; letter-spacing: 1px; color: #58b4ff; margin-bottom: 6px; }
+    p.sub { font-size: 11px; color: #849ec2; margin-bottom: 14px; line-height: 1.4; }
+    .btn-row { display: flex; gap: 8px; margin-bottom: 10px; flex-wrap: wrap; }
+    button {
+      background: #132640; color: #e2eeff; border: 1px solid #355e96;
+      padding: 8px 10px; border-radius: 4px; font-size: 11px; cursor: pointer;
+      transition: background 0.15s;
+    }
+    button:hover { background: #1e3d66; }
+    button.primary { background: #0d5c9e; border-color: #3da5ff; font-weight: bold; }
+    button.record { background: #5c1624; border-color: #ff4d6d; }
+    input[type="text"] {
+      width: 100%; background: #08101c; border: 1px solid #28456e; color: #fff;
+      padding: 8px; border-radius: 4px; font-size: 12px; margin-bottom: 8px;
+    }
+    .telemetry {
+      margin-top: 12px; padding-top: 10px; border-top: 1px solid #1d3252;
+      font-size: 11px; color: #7ce38b; line-height: 1.6;
+    }
+    #crosshair {
+      position: fixed; bottom: 16px; left: 16px; font-size: 11px; color: #6e88ad;
+    }
+  </style>
+  <!-- FIXED EDITION (FE-07): importmap pinned to verified three@0.170.0
+       module paths on jsDelivr (build/three.module.js returned HTTP 200
+       from jsDelivr on 2026-12-27; the addons path is the same package's
+       examples/jsm tree). -->
+  <script type="importmap">
+    {
+      "imports": {
+        "three": "https://cdn.jsdelivr.net/npm/three@0.170.0/build/three.module.js",
+        "three/addons/": "https://cdn.jsdelivr.net/npm/three@0.170.0/examples/jsm/"
+      }
+    }
+  </script>
+</head>
+<body>
+  <div id="hud">
+    <h1>AEROSPACE SPEECH SUITE v4.0</h1>
+    <p class="sub">JPL Power-of-Ten Deterministic 3D Spatial Audio, CapCom UHF Radio DSP &amp; Voice Cloning</p>
+
+    <div class="btn-row">
+      <button id="btnBoot" class="primary">1. BOOT AUDIO ENGINE</button>
+      <button id="btnClone" class="record">2. CLONE MIC (3s)</button>
+    </div>
+
+    <input id="txtCallout" type="text" value="Wheeler Ground, guidance is go, telemetry nominal." />
+
+    <div class="btn-row">
+      <button id="btnSpeakCapcom">CH 0: CAPCOM (UHF)</button>
+      <button id="btnSpeakCmdr">CH 1: COMMANDER</button>
+      <button id="btnSpeakClone">CH 2: CLONED VOICE</button>
+      <button id="btnCrowdToggle">CH 4-7: CROWD OFF</button>
+    </div>
+
+    <div class="telemetry" id="telemOut">
+      STATUS: STANDBY (Click Boot Audio Engine)<br/>
+      SAB ISOLATION: <span id="sabStatus">CHECKING...</span>
+    </div>
+  </div>
+
+  <div id="crosshair">DRAG TO ORBIT CAMERA (6-DOF HRTF LISTENER ORIENTATION TRACKS VIEW)</div>
+
+  <script type="module">
+    import * as THREE from 'three';
+    import { OrbitControls } from 'three/addons/controls/OrbitControls.js';
+    import {
+      AerospaceSpeechSuite,
+      VOICE_PRESETS,
+      VoiceCloneCalibrator,
+      TelemetryGestureBridge,
+      SpatialCrowdChatterDirector
+    } from '../src/index.js';
+
+    document.getElementById('sabStatus').textContent =
+      typeof SharedArrayBuffer !== 'undefined' ? 'VERIFIED (CROSS-ORIGIN ISOLATED)' : 'MISSING COOP/COEP HEADERS';
+
+    // --- 1. Three.js Mission Control Scene ---
+    const scene = new THREE.Scene();
+    scene.background = new THREE.Color(0x070b12);
+    scene.fog = new THREE.FogExp2(0x070b12, 0.035);
+
+    const camera = new THREE.PerspectiveCamera(60, window.innerWidth / window.innerHeight, 0.1, 100);
+    camera.position.set(0, 2.2, 6.5);
+
+    const renderer = new THREE.WebGLRenderer({ antialias: true });
+    renderer.setSize(window.innerWidth, window.innerHeight);
+    document.body.appendChild(renderer.domElement);
+
+    const controls = new OrbitControls(camera, renderer.domElement);
+    controls.target.set(0, 1.4, -1.5);
+    controls.update();
+
+    scene.add(new THREE.GridHelper(24, 24, 0x1d3b66, 0x0f1e36));
+    const dirLight = new THREE.DirectionalLight(0x88c0ff, 2.2);
+    dirLight.position.set(4, 8, 6);
+    scene.add(dirLight, new THREE.AmbientLight(0x283c5c, 1.2));
+
+    // Create 3D Crew Consoles & Articulated Jaw/Head Speaker Avatars
+    function createCrewAvatar(x, y, z, colorHex, label) {
+      const group = new THREE.Group();
+      group.position.set(x, y, z);
+
+      // Console desk
+      const desk = new THREE.Mesh(
+        new THREE.BoxGeometry(1.4, 0.9, 0.7),
+        new THREE.MeshStandardMaterial({ color: 0x111d30, roughness: 0.4 })
+      );
+      desk.position.y = 0.45;
+      group.add(desk);
+
+      // Upper cranium
+      const head = new THREE.Mesh(
+        new THREE.BoxGeometry(0.36, 0.28, 0.36),
+        new THREE.MeshStandardMaterial({ color: colorHex, roughness: 0.3 })
+      );
+      head.position.y = 1.45;
+      group.add(head);
+
+      // Articulated jaw (driven by sample-accurate viseme + RMS jawOpen)
+      const jaw = new THREE.Mesh(
+        new THREE.BoxGeometry(0.28, 0.10, 0.30),
+        new THREE.MeshStandardMaterial({ color: 0xffffff, emissive: colorHex, emissiveIntensity: 0.35 })
+      );
+      jaw.position.set(0, 1.25, 0.02);
+      group.add(jaw);
+
+      scene.add(group);
+      return { group, head, jaw, baseHeadY: 1.45, baseJawY: 1.25 };
+    }
+
+    const avatars = [
+      createCrewAvatar(-2.6, 0, -2.0, 0x3da5ff, 'CAPCOM'),
+      createCrewAvatar( 0.0, 0, -2.5, 0x52e396, 'COMMANDER'),
+      createCrewAvatar( 2.6, 0, -2.0, 0xff6b8b, 'CLONED_CREW')
+    ];
+
+    // --- 2. Initialize AerospaceSpeechSuite ---
+    const suite = new AerospaceSpeechSuite(camera);
+    const calibrator = new VoiceCloneCalibrator(suite, 3.0);
+    const gestureBridge = new TelemetryGestureBridge(suite);
+    const crowdDirector = new SpatialCrowdChatterDirector(suite, camera, { maxAudibleDist: 22.0 });
+
+    // Register 4 background crew stations across channels 4..7
+    crowdDirector.registerNPC(-5.5, 1.4, -5.0, 0, true);
+    crowdDirector.registerNPC( 5.5, 1.4, -5.0, 1, false);
+    crowdDirector.registerNPC(-4.0, 1.4, -8.5, 2, true);
+    crowdDirector.registerNPC( 4.0, 1.4, -8.5, 3, false);
+
+    let crowdEnabled = false;
+    const telemOut = document.getElementById('telemOut');
+
+    document.getElementById('btnBoot').onclick = async () => {
+      await suite.init();
+      suite.setVoiceDNA(0, VOICE_PRESETS.CAPCOM_MALE);
+      suite.setRadioMode(0, true);  // CapCom UHF bandpass + Quindar enabled
+      suite.setVoiceDNA(1, VOICE_PRESETS.COMMANDER_FEM);
+      suite.setRadioMode(1, false); // Direct cockpit intercom
+      suite.setVoiceDNA(2, VOICE_PRESETS.FLIGHT_DIR);
+      suite.setRadioMode(2, false);
+
+      telemOut.innerHTML = 'STATUS: FLIGHT-QUALIFIED 48kHz AUDIO ACTIVE';
+      suite.speak(0, 'Wheeler Ground, audio telemetry online.', { quindar: true });
+    };
+
+    document.getElementById('btnClone').onclick = async () => {
+      const btn = document.getElementById('btnClone');
+      const dna = await calibrator.captureAndClone({
+        targetVoiceId: 2,
+        profileId: 'player_clone_1',
+        onProgress: ({ progress, inputLevel }) => {
+          btn.textContent = `RECORDING ${(progress * 100) | 0}% (LVL ${inputLevel.toFixed(2)})`;
+        }
+      });
+      btn.textContent = '2. CLONE MIC (3s)';
+      if (dna) {
+        telemOut.innerHTML = `CLONED F0: ${dna[0].toFixed(1)} Hz | TRACT SCALE: ${dna[1].toFixed(3)}`;
+        suite.speak(2, 'Voice clone calibration complete, ready for flight.');
+      }
+    };
+
+    document.getElementById('btnSpeakCapcom').onclick = () => {
+      suite.speak(0, document.getElementById('txtCallout').value, { quindar: true });
+    };
+    document.getElementById('btnSpeakCmdr').onclick = () => {
+      suite.speak(1, document.getElementById('txtCallout').value, { quindar: false });
+    };
+    document.getElementById('btnSpeakClone').onclick = () => {
+      suite.speak(2, document.getElementById('txtCallout').value, { quindar: false });
+    };
+    document.getElementById('btnCrowdToggle').onclick = (e) => {
+      crowdEnabled = !crowdEnabled;
+      e.target.textContent = crowdEnabled ? 'CH 4-7: CROWD ON' : 'CH 4-7: CROWD OFF';
+    };
+
+    // --- 3. Deterministic 60-240Hz Render & Spatial Sync Loop ---
+    const clock = new THREE.Clock();
+    const tmpEmitterPos = new THREE.Vector3();
+
+    function animate() {
+      requestAnimationFrame(animate);
+      const dt = clock.getDelta();
+      controls.update();
+
+      suite.syncListener();
+
+      for (let i = 0; i < 3; i++) {
+        const av = avatars[i];
+        tmpEmitterPos.set(av.group.position.x, av.baseHeadY, av.group.position.z);
+        const telem = suite.syncSpeaker(i, tmpEmitterPos);
+        const gesture = gestureBridge.computeVocalGesture(i, telem, dt);
+
+        // Animate jaw opening & vocal stress head nod
+        av.jaw.position.y = av.baseJawY - telem.jawOpen * 0.08;
+        av.head.rotation.x = gesture.headPitchRad;
+        av.head.position.y = av.baseHeadY + gesture.handOffsetY * 0.25;
+      }
+
+      if (crowdEnabled) {
+        crowdDirector.update(dt);
+      }
+
+      renderer.render(scene, camera);
+    }
+    animate();
+
+    window.addEventListener('resize', () => {
+      camera.aspect = window.innerWidth / window.innerHeight;
+      camera.updateProjectionMatrix();
+      renderer.setSize(window.innerWidth, window.innerHeight);
+    });
+  </script>
+</body>
+</html>

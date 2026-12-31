@@ -1,0 +1,18 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#111310">
+<title>THE HOLLER — Blueback Misfits Theatre</title>
+<link rel="stylesheet" href="style.css"></head><body>
+<div id="grain"></div><div id="vignette"></div><div id="shade"></div><div id="hurt"></div>
+<div id="menu"><div class="menu-panel"><a class="lobby-link" href="/#misfits-theatre">← Misfits Theatre</a> <a class="lobby-link" href="/privacy/the-holler">Privacy</a><div class="brand">BLUEBACK GAMING &nbsp; / &nbsp; MISFITS THEATRE</div><h1>THE<br>HOLLER</h1><div class="tag">The fight for your soul</div><p>Westport, Kansas City. December. One last ride turns into a descent beneath the city. Nine chapters. Six scenes each. Three seals. Drive mapped Westport streets. Fight for your soul.</p><div class="menu-buttons"><button id="start" class="primary">Enter the Holler</button><button id="continue" disabled>Continue</button><button id="chapterSelect">Scene index</button></div><label class="setting"><input type="checkbox" id="voices" checked> Spoken character dialogue</label><label class="setting"><input type="checkbox" id="sound" checked> Environmental sound</label><p class="small-note">Mature psychological horror, disturbing imagery, supernatural violence. Original playable 3D film-game.</p></div></div>
+<div id="hud"><div id="stats"><div class="barlabel">BODY <span id="hpN">100</span></div><div class="bar"><div id="hp" class="fill"></div></div><div class="barlabel">SOUL <span id="soulN">100</span></div><div class="bar"><div id="soul" class="fill soul"></div></div><div class="barlabel">LIGHT <span id="lightN">100</span></div><div class="bar"><div id="light" class="fill light"></div></div><div class="barlabel">STAMINA</div><div class="bar"><div id="stam" class="fill stam"></div></div><div class="barlabel">DREAD <span id="dreadN">0%</span></div><div class="barlabel">SEALS <span id="sealsN">0/3</span></div></div><div id="compass"></div><div id="mission"><div id="chapter"></div><div id="sname"></div><div id="objective"></div><div id="counter"></div><div id="rune-clue"></div><div id="map-credit"></div></div><div id="reticle"></div><div id="threat-alert"></div><div id="prompt"></div><div class="controls-hint">WASD MOVE · MOUSE LOOK · E INTERACT · F LIGHT · SHIFT SPRINT · C CROUCH · SPACE DODGE · CLICK ATTACK · V CAMERA · ESC PAUSE</div></div>
+<button id="menuToggle">Ⅱ</button>
+<div id="cinema"><div id="cut-title"><small id="cut-chapter"></small><strong id="cut-name"></strong></div><button id="skip">Skip scene intro</button></div><div id="subtitle"></div>
+<div id="touch"><div class="dpad"><button data-hold="w">▲</button><button data-hold="a">◀</button><button data-hold="s">▼</button><button data-hold="d">▶</button></div><div class="actions"><button data-act="interact">Use</button><button data-act="attack">Strike</button><button data-act="flash">Light</button><button data-act="dodge">Dodge</button><button data-hold="c">Crouch</button></div></div>
+<div id="choice"><div class="dialog"><h2>What will you do?</h2><p id="choice-text"></p><button id="mercy">Choose mercy</button><button id="selfish">Save yourself</button></div></div>
+<div id="end"><div class="dialog"><h2 id="end-title"></h2><p id="end-text"></p><button id="retry">Retry scene</button><button id="end-menu">Title screen</button></div></div>
+<div id="pause"><div class="dialog"><h2 id="pause-title">Paused</h2><div id="pause-content"></div><button id="resume">Resume</button><button id="restart">Restart scene</button><button id="returnMenu">Title screen</button></div></div>
+<script type="module" src="game.js"></script>
+</body></html>

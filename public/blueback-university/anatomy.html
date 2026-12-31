@@ -1,0 +1,53 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<link rel="stylesheet" href="./axiom0-io.css">
+<script src="./axiom0-io.js"></script>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>The Human Body in 3D | Blueback University</title>
+<meta name="description" content="Explore the human body in 3D: skeleton, muscles, arteries, veins, nerves and organs, layer by layer. Search any structure, or fly the bloodstream. A Blueback University learning world.">
+<meta name="theme-color" content="#04070f">
+<link rel="stylesheet" href="./anatomy.css">
+<script type="module" src="./anatomy.js"></script>
+<link rel="stylesheet" href="./lab-voice.css">
+</head>
+<body>
+<canvas id="view" tabindex="0" aria-label="3D human body"></canvas>
+<header class="bar">
+  <a class="brand" href="https://bluebackgaming.com/institute"><span class="mark">B</span> Blueback University</a>
+  <h1>The Human Body</h1>
+  <a class="b" href="https://bluebackgaming.com/causeway">Causeway</a>
+</header>
+
+<aside id="panel" class="panel" data-noread>
+  <div class="line"><span id="loaded">0 of 8</span><button id="speak" class="voice-button" aria-pressed="false">Narrator off</button></div>
+  <div id="info" class="info">Select or search for a structure to begin.</div>
+  <p id="landmark" class="muted" hidden></p>
+  <div class="links"><a id="monitor-link" href="./ekg.html#monitor">EKG monitor</a> · <a id="leads-link" href="./ekg.html#leads">12-lead</a> · <a id="or-link" href="./operating-room.html">Operating room</a></div>
+  <div id="transcript"></div><div class="sr-only" role="status" aria-live="polite" id="announce"></div>
+  <fieldset id="interactive" disabled>
+  <details id="practice"><summary>Blind dissection</summary>
+    <select id="drill" aria-label="Choose a drill"></select>
+    <p id="task"></p><div class="row"><button id="begin" class="b">Start drill</button><button id="hint" disabled class="b">Hint</button><button id="answer" disabled class="b">Show answer</button></div>
+    <p id="report"></p><p id="landmark-note" class="muted"></p><p id="mastered"></p>
+  </details>
+  <div class="search"><input id="q" type="search" placeholder="Find a structure: aorta, femur, liver&hellip;" aria-label="Find a structure" list="names"><datalist id="names"></datalist></div>
+  <div class="row"><button id="xray" class="b" aria-pressed="false">X-ray</button><button id="dim" class="b" aria-pressed="false">Dim others</button><button id="reset" class="b">Reset view</button></div>
+  <label class="line">Isolate <select id="isolate"><option value="">All active layers</option></select></label>
+  <label class="line">Layer peel <input id="peel" type="range" min="0" max="1" step=".01" value="0"><output id="percent">0%</output></label>
+  <label class="line">Slice <select id="axis"><option value="none">Off</option><option value="y">Axial</option><option value="x">Sagittal</option><option value="z">Coronal</option></select></label>
+  <label id="slide" class="line" hidden>Plane <input id="constant" type="range" step=".0005"><output id="level"></output></label>
+  <details open><summary>Body systems</summary><ul id="systems"></ul></details>
+  <h2>Bloodstream tours</h2><select id="route" aria-label="Bloodstream route"></select>
+  <div class="row"><button id="fly" class="b">Fly the bloodstream</button><button class="b" id="leg">Original leg tour</button></div>
+  <p class="muted">These guided views follow simplified paths between model landmarks.</p>
+  </fieldset>
+  <p class="links"><a href="./howard.html?course=MED-110">Howard · Practice tests</a> · <a href="https://bluebackgaming.com/osats">Skills scoring</a></p>
+  <p class="credit" id="credit">Models: BodyParts3D, &copy; The Database Center for Life Science, licensed under <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a>; simplified for the web.</p>
+</aside>
+<button id="toggle" class="b toggle" aria-controls="panel" aria-expanded="true">Panel</button>
+<div id="pin" hidden aria-hidden="true">+</div><div id="loading" class="loading">Loading the body&hellip;</div>
+<p class="fine">For learning only. Not for diagnosis or treatment.</p>
+</body>
+</html>

@@ -1,0 +1,188 @@
+{
+  "reviewDate": "2026-12-25 CST",
+  "baseCommit": "01d60d576fe50aa67b3551fb7f67b0fa6efa7884",
+  "candidateTotals": {
+    "staticLinks": 202,
+    "tourStops": 44,
+    "newLinks": 4,
+    "newTourStops": 0
+  },
+  "references": [
+    {
+      "group": "City / regional",
+      "name": "KCATA historical bus stop map",
+      "description": "Public November 2024 stop inventory; not live routes, accessibility or service status",
+      "url": "https://data.kcmo.org/d/ydqf-pvmx",
+      "finalURL": "https://data.kcmo.org/Transportation/KCATA-Bus-Stops/ydqf-pvmx",
+      "publisher": "KCMO Open Data / KCATA",
+      "coverage": "Kansas City Area Transportation Authority service area",
+      "response": 200,
+      "sha256AtReview": "b3ffbdc19b9a6a8defd6fe150a62917503850e78e84dd3d4895e44209b86c068",
+      "termsURL": "https://data.kcmo.org/terms",
+      "termsResponse": 200,
+      "termsSHA256": "90e0d00768eb59df9a00a6e8dcd65a28acb380c42f72ef5f4afd583233dab1ed",
+      "termsScope": "Static public destination link only. Publisher-specific terms apply before importing data; no copied site content, availability promise, location submission or official endorsement.",
+      "datasetId": "ydqf-pvmx",
+      "sourceDate": "November 2024 observation; published 2026-02-18",
+      "crs": "EPSG:4326 public stop locations; not imported into gameplay",
+      "reviewDate": "2026-12-25",
+      "integration": "static-link",
+      "importedRecords": 0
+    },
+    {
+      "group": "Federal",
+      "name": "USDA Food Access Research Atlas",
+      "description": "Census-tract food-access indicators; historical estimates, not directions or current retailer availability",
+      "url": "https://www.ers.usda.gov/data-products/food-access-research-atlas",
+      "finalURL": "https://www.ers.usda.gov/data-products/food-access-research-atlas",
+      "publisher": "USDA Economic Research Service",
+      "coverage": "United States census tracts",
+      "response": 200,
+      "sha256AtReview": "eb9e02eb7ce8ed0232334dad9fa2af2df5d2900cdefa6c38f71bddaf93c5a881",
+      "termsURL": "https://www.ers.usda.gov/about-ers/policies-and-standards/website",
+      "termsResponse": 200,
+      "termsSHA256": "cb29a34164e141df487fb1e3a3c64a71dd8ddef2e1c523243842d60856e28bd3",
+      "termsScope": "Static public destination link only. Publisher-specific terms apply before importing data; no copied site content, availability promise, location submission or official endorsement.",
+      "datasetId": "FARA: 2025 SRAM and 2019 LRAM",
+      "sourceDate": "2026-07-27 (SRAM release); 2021-04-27 (LRAM update); site 2026-10-15",
+      "crs": "2020 / 2010 census tract geography; no geometry imported",
+      "reviewDate": "2026-12-25",
+      "integration": "static-link",
+      "importedRecords": 0
+    },
+    {
+      "group": "Federal",
+      "name": "USDA Food Environment Atlas",
+      "description": "County-level aggregate food access and nutrition program indicators; consult individual source years",
+      "url": "https://www.ers.usda.gov/data-products/food-environment-atlas",
+      "finalURL": "https://www.ers.usda.gov/data-products/food-environment-atlas",
+      "publisher": "USDA Economic Research Service",
+      "coverage": "United States counties and county equivalents",
+      "response": 200,
+      "sha256AtReview": "fdb20c1ba9eebfc22b98138cf805d01ba9d9a87073611bd28fd87f69b8667a9d",
+      "termsURL": "https://www.ers.usda.gov/about-ers/policies-and-standards/website",
+      "termsResponse": 200,
+      "termsSHA256": "cb29a34164e141df487fb1e3a3c64a71dd8ddef2e1c523243842d60856e28bd3",
+      "termsScope": "Static public destination link only. Publisher-specific terms apply before importing data; no copied site content, availability promise, location submission or official endorsement.",
+      "datasetId": "Food Environment Atlas 2025 data release",
+      "sourceDate": "2025-07-30 dataset; landing page 2026-08-12",
+      "crs": "County FIPS / GEOIDs; no geometry imported",
+      "reviewDate": "2026-12-25",
+      "integration": "static-link",
+      "importedRecords": 0
+    },
+    {
+      "group": "Federal",
+      "name": "USDA ERS geospatial resources",
+      "description": "Official geospatial discovery for food access and rural communities; dataset-specific terms apply",
+      "url": "https://www.ers.usda.gov/geospatial-resources",
+      "finalURL": "https://www.ers.usda.gov/geospatial-resources",
+      "publisher": "USDA Economic Research Service",
+      "coverage": "United States",
+      "response": 200,
+      "sha256AtReview": "4f6a2da2204a779d15be2430589ba1ff7c1920c5382d808631c8686156b5aa9d",
+      "termsURL": "https://www.ers.usda.gov/about-ers/policies-and-standards/website",
+      "termsResponse": 200,
+      "termsSHA256": "cb29a34164e141df487fb1e3a3c64a71dd8ddef2e1c523243842d60856e28bd3",
+      "termsScope": "Static public destination link only. Publisher-specific terms apply before importing data; no copied site content, availability promise, location submission or official endorsement.",
+      "datasetId": null,
+      "sourceDate": null,
+      "crs": null,
+      "reviewDate": "2026-12-25",
+      "integration": "static-link",
+      "importedRecords": 0
+    }
+  ],
+  "heldLinks": [
+    {
+      "url": "https://www.kcmo.gov/talk-to-us/legal-notice",
+      "finalURL": "https://www.kcmo.gov/talk-to-us/legal-notice",
+      "status": 403,
+      "sha256": "624d631d3603d40f521d4c5882f27e73281383a471386ef98e3c4bdb1d45c526",
+      "title": "Access Denied"
+    },
+    {
+      "url": "https://www.kcmo.gov/city-hall/departments/neighborhoods-housing-services/neighborhood-preservation",
+      "finalURL": "https://www.kcmo.gov/city-hall/departments/neighborhoods-housing-services/neighborhood-preservation",
+      "status": 403,
+      "sha256": "5c61c2e1a45131629994052270ecdbcf68c2e6957003e02993313af9fdb69c10",
+      "title": "Access Denied"
+    },
+    {
+      "url": "https://www.kcmo.gov/city-hall/departments/neighborhoods-housing-services/neighborhood-preservation/common-code-violations",
+      "finalURL": "https://www.kcmo.gov/city-hall/departments/neighborhoods-housing-services/neighborhood-preservation/common-code-violations",
+      "status": 403,
+      "sha256": "25b614bd3d6591237548976bbd5ff8f305581a15005f3697fad387b694273dcf",
+      "title": "Access Denied"
+    },
+    {
+      "url": "https://www.kcmo.gov/city-hall/departments/neighborhoods-housing-services/neighborhood-support-services",
+      "finalURL": "https://www.kcmo.gov/city-hall/departments/neighborhoods-housing-services/neighborhood-support-services",
+      "status": 403,
+      "sha256": "14c6b6fc4275e342f17d5f031bbe6e64359c3fe5731c1cadc97b2a05503073d0",
+      "title": "Access Denied"
+    },
+    {
+      "url": "https://www.kcmo.gov/city-hall/departments/public-works/vision-zero/",
+      "finalURL": "https://www.kcmo.gov/city-hall/departments/public-works/vision-zero/",
+      "status": 403,
+      "sha256": "f8f2750eb6cda6a36e99b064e399f65a46ae8ce8035c13c2f412cfee898510e7",
+      "title": "Access Denied"
+    },
+    {
+      "url": "https://acl.gov/about-acl/website-policies",
+      "finalURL": "https://acl.gov/about-acl/website-policies",
+      "status": 404,
+      "sha256": "b8664c8f0be9238067e152817e7a0d3ddfae0737475238547f59b21eb145b902",
+      "title": "Page Not Found | ACL Administration for Community Living"
+    },
+    {
+      "url": "https://eldercare.acl.gov/privacy-policy",
+      "finalURL": "https://eldercare.acl.gov/privacy-policy",
+      "status": 404,
+      "title": null,
+      "sha256": "dfcc14ca598976385d018750ab3b7f84257e41405e03f5d1ed8463764bd23c48"
+    },
+    {
+      "url": "https://acl.gov/web-policies",
+      "finalURL": "https://acl.gov/web-policies",
+      "status": 403,
+      "title": "403 Forbidden",
+      "sha256": "1f2e1251b1d5fab2f47bbfe3e09b149064e61571f98a5e02c6ace5f86bacb1d5"
+    }
+  ],
+  "heldNotes": "Draft KCMO departmental links returned HTTP 403 including the City legal notice; held rather than scraping or claiming live access. Eldercare policy not directly verified. GISMo portal has no explicit portal-wide data terms; hold until an individual dataset license is verified.",
+  "scope": "Four actual menu links, no external record import or waypoint changes.",
+  "historicalBusStopReference": {
+    "version": 1,
+    "sourceId": "ydqf-pvmx",
+    "sourceURL": "https://data.kcmo.org/d/ydqf-pvmx",
+    "sourceObservation": "November 2024",
+    "publisherRelease": "2026-02-18",
+    "reviewDate": "2026-12-25",
+    "termsURL": "https://data.kcmo.org/terms",
+    "sourceLicense": "Public Domain per metadata, city derivative notice applies",
+    "crs": "EPSG:4326",
+    "sourceSHA256": "7258eac4f981f5d20eb973c35f382f8d2fc9e9099e8741fe61866d222408a665",
+    "districtSourceId": "5qar-bf4m",
+    "districtSHA256": "d2153dd9a75283cfba3b624c276becbef5cafab8a7dee92c36e41ef0e1677514",
+    "gameDistrictSHA256": "668d1488081cb24f829d49799c981b35ba465b7e413e09e0fc7672586bb35117",
+    "gridSHA256": "a640d0d66fa41b5d19a572c7a8f3095384cd42d9dc2e362ffe4f14053b26c945",
+    "stats": {
+      "sourceRows": 2467,
+      "uniqueScreened": 2467,
+      "held": 0,
+      "inKC3DGrid": 2453,
+      "inOfficialDistrict3": 681,
+      "inBothDistrictsAndGrid": 679,
+      "districtPredicateDisagreement": 5,
+      "runtimeMapped": 0,
+      "gameplayVerified": 0,
+      "newCivicTourStops": 0,
+      "newPlayableStreets": 0
+    },
+    "scope": "Only public stop IDs, labels and coordinates. No riders, counts, addresses of persons, live service, route, accessibility or stop activity data. Geographic overlap not a validated gameplay stop or actual route.",
+    "libraryFileId": "libfile_fde3_f-ef8a5683416c81918fd5d7206c2d1383_5b02d22908b48191bfdd13f99fffdb44",
+    "integration": "catalog-only reference, not included in menu totals"
+  }
+}

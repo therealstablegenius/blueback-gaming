@@ -1,0 +1,2572 @@
+{
+  "schemaVersion": 1,
+  "id": "BBU-CATALOG-20261229-02",
+  "version": "0.1.0-reserve",
+  "date": "2026-12-29",
+  "lane": "lead integration and catalog (run started 03:55 CST)",
+  "status": "held-source-structural-reconciliation",
+  "scope": "Read-only, source-pinned reconciliation of proposed nine-week plans, registrar course IDs, generated self-study catalog, legacy practice banks, and certificate program references. No application/runtime/learner data, instructional or enrollment edits. No promotion, pricing or changed access. Not evidence of student-ready coursework.",
+  "parentHandoff": {
+    "path": "institute/coursework/academic-handoff-catalog-20261229.json",
+    "commit": "f3c116d7e3c3c8b59e2045d492415be176b6e496",
+    "blob": "b76f53b3ff3677d0fd7fae5d5b29ae01d3be440e",
+    "existingArtifactIds": [
+      "BBU-ASMT-002",
+      "BBU-CAREER-CDL-003",
+      "BBU-CAREER-CDL-003-R1"
+    ],
+    "note": "Three earlier handoffs preserved exactly. No new course IDs allocated; this ID is an audit checkpoint, not a course."
+  },
+  "source": {
+    "repo": "therealstablegenius/blueback-gaming",
+    "schoolCommit": "194eb8022aa24a0db9316f13481be3345e9e14d1",
+    "reserveParent": "f3c116d7e3c3c8b59e2045d492415be176b6e496",
+    "mainObserved": "0de1b22e08a82f660b7c8807d7bea73c56a80009",
+    "files": [
+      {
+        "path": "axiom0-casino/floor/institute-catalog.js",
+        "blob": "bf8d262b67f23a4770bc7196c7614814292e0123",
+        "parentMatch": true
+      },
+      {
+        "path": "axiom0-casino/floor/institute-tests.js",
+        "blob": "44381476cc90c08d65ddf1e3bbe95d70c7ea0f79",
+        "parentMatch": true
+      },
+      {
+        "path": "axiom0-casino/floor/institute.js",
+        "blob": "e067c66f28120226163c6ec5e70b7a0856d76ec8",
+        "parentMatch": true
+      },
+      {
+        "path": "axiom0-casino/floor/practice.js",
+        "blob": "7ca561ff4d8b40ad30b2d2d07fd964ce68999a2c",
+        "parentMatch": true
+      },
+      {
+        "path": "institute/coursework/build.mjs",
+        "blob": "3f8a989244f0cd9b0479ee14882b4ffbc28336c0",
+        "parentMatch": true
+      },
+      {
+        "path": "institute/coursework/catalog.mjs",
+        "blob": "b53f10dc821a583160007cc5389f1c8182448dda",
+        "parentMatch": true
+      },
+      {
+        "path": "institute/coursework/public-practice.mjs",
+        "blob": "6dc7d2b92cdcb26e520494612178719edba7ea7f",
+        "parentMatch": true
+      },
+      {
+        "path": "institute/coursework/public-practice.txt",
+        "blob": "d02632e5b96cd5e6bb283f05962d1c038a86fcb8",
+        "parentMatch": true
+      },
+      {
+        "path": "institute/coursework/README.md",
+        "blob": "b4796c40f9e34cf1cd36aa7f616539bbbdb9cf2c",
+        "parentMatch": true
+      },
+      {
+        "path": "institute/coursework/subjects/broker.md",
+        "blob": "bf871fd44c9bde714901048010bef5c52c8141a0",
+        "parentMatch": true
+      },
+      {
+        "path": "institute/coursework/subjects/captain.md",
+        "blob": "277e7b78a981896fda97ba0ef36d207f2d85fd59",
+        "parentMatch": true
+      },
+      {
+        "path": "institute/coursework/subjects/cdl.md",
+        "blob": "5fdaa940171630d968ee28038c87ad304a13a666",
+        "parentMatch": true
+      },
+      {
+        "path": "institute/coursework/subjects/core.md",
+        "blob": "222db30e8bb6a8e1c19406453be268d2cb5a56b0",
+        "parentMatch": true
+      },
+      {
+        "path": "institute/coursework/subjects/extra.md",
+        "blob": "f6a31243da5421d30ae8eac9d9336636b2391377",
+        "parentMatch": true
+      },
+      {
+        "path": "institute/coursework/subjects/medicine.md",
+        "blob": "3def447a0975f44ab620f35f918d3a88194e2d23",
+        "parentMatch": true
+      },
+      {
+        "path": "institute/coursework/subjects/pilot.md",
+        "blob": "d04aa75c983cfdd00ad7714d319199437f0a514e",
+        "parentMatch": true
+      },
+      {
+        "path": "institute/coursework/subjects/youth.md",
+        "blob": "3ce51f22b3956d28a018e803472f26446ceb0ae1",
+        "parentMatch": true
+      },
+      {
+        "path": "institute/coursework/web/campus.js",
+        "blob": "b5711ed35c0f2f364971a986cfafe733628c6b43",
+        "parentMatch": true
+      },
+      {
+        "path": "institute/coursework/web/study-pass.mjs",
+        "blob": "3a78dd07830b99e6726a14565490e0e5b683796f",
+        "parentMatch": true
+      },
+      {
+        "path": "institute/src/catalog.mjs",
+        "blob": "bf8d262b67f23a4770bc7196c7614814292e0123",
+        "parentMatch": true
+      }
+    ],
+    "format": "Exact source blob pins independently fetched on school release and reserve parent; line positions are 1-based in source. Parser does not execute repository modules."
+  },
+  "privateSite": {
+    "version": 14,
+    "status": "active",
+    "url": "https://blueback-university-stem.adventurousflour.chatgpt.site",
+    "accessMode": "custom",
+    "accessRevision": 1,
+    "allowedUsers": 1,
+    "groups": 0,
+    "externalVisitors": 0,
+    "sourceCheckout": "blocked: environment service unavailable; not re-audited live UI",
+    "verifiedCompleteSTEMGames": null,
+    "targetSTEMGames": 59,
+    "verifiedCompleteDoctorAcademyParts": null,
+    "targetDoctorAcademyParts": 50,
+    "learnerActivity": null,
+    "aggregateMastery": null
+  },
+  "interpretation": {
+    "plan": "A nine-week proposed case/assignment plan with five keyed case items; existing-course labels still say proposed semester. Does not prove full instruction, narration, assessment validity, completed course, or enrollment.",
+    "registrar": "Existing course definition in source. Legacy free flag is historical metadata only, not a current enrollment charge. Do not enable payment, enrollment changes or credential claims. Actual registrar stays Azure-only.",
+    "planOnly": "Appears in the generated shared free self-study directory source; no corresponding registrar definition. It is NOT missing from the source navigation. Preserve these IDs and free self-study, do not automatically move into registrar or children’s catalog.",
+    "registrarOnly": "Existing registrar/legacy practice ID but absent from nine-week plan-derived directory and generated public formative bank. Not evidence of absent instruction; explicit gaps for plan development and qualified review.",
+    "matched": "Exact ID, title and track consistent, not academic quality certification.",
+    "program": "Existing completion-certificate definition only; no external credential, medical or licensing status confirmed. No actual issuance or learner progress observed.",
+    "readiness": "All 69 union rows unverified. Counts are structural inventory and source presence, not course approval, student activity, or new learning content. Academic completion count remains unknown. Public formative and case/legacy questions are separate banks; do not sum them as unique validated questions."
+  },
+  "inventory": {
+    "summary": {
+      "uniqueIds": 69,
+      "plans": 67,
+      "registrar": 37,
+      "matched": 35,
+      "planOnly": 32,
+      "registrarOnly": 2,
+      "assignments": 603,
+      "casePractice": 335,
+      "rationales": 335,
+      "authoredPublicPractice": 134,
+      "generatedPublicPractice": 201,
+      "legacyPractice": 154,
+      "programs": 12,
+      "programCourseReferences": 40
+    },
+    "trackCounts": [
+      {
+        "track": "broker",
+        "plans": 9,
+        "registrar": 4,
+        "matched": 4,
+        "planOnly": 5,
+        "registrarOnly": 0
+      },
+      {
+        "track": "captain",
+        "plans": 9,
+        "registrar": 5,
+        "matched": 5,
+        "planOnly": 4,
+        "registrarOnly": 0
+      },
+      {
+        "track": "cdl",
+        "plans": 9,
+        "registrar": 7,
+        "matched": 7,
+        "planOnly": 2,
+        "registrarOnly": 0
+      },
+      {
+        "track": "core",
+        "plans": 9,
+        "registrar": 2,
+        "matched": 2,
+        "planOnly": 7,
+        "registrarOnly": 0
+      },
+      {
+        "track": "extra",
+        "plans": 4,
+        "registrar": 0,
+        "matched": 0,
+        "planOnly": 4,
+        "registrarOnly": 0
+      },
+      {
+        "track": "medicine",
+        "plans": 9,
+        "registrar": 11,
+        "matched": 9,
+        "planOnly": 0,
+        "registrarOnly": 2
+      },
+      {
+        "track": "pilot",
+        "plans": 9,
+        "registrar": 5,
+        "matched": 5,
+        "planOnly": 4,
+        "registrarOnly": 0
+      },
+      {
+        "track": "youth",
+        "plans": 9,
+        "registrar": 3,
+        "matched": 3,
+        "planOnly": 6,
+        "registrarOnly": 0
+      }
+    ],
+    "rows": [
+      {
+        "id": "BRK-101",
+        "title": "Freight Agent and Dispatcher",
+        "track": "broker",
+        "relationship": "plan-and-registrar",
+        "plan": {
+          "track": "broker",
+          "title": "Freight Agent and Dispatcher",
+          "path": "institute/coursework/subjects/broker.md",
+          "headingLine": 7,
+          "declaredStatus": "existing-proposed-semester",
+          "assignments": 9,
+          "casePracticeItems": 5,
+          "rationaleRows": 5,
+          "sequence": 1
+        },
+        "registrar": {
+          "title": "Freight Agent and Dispatcher",
+          "track": "broker",
+          "line": 48,
+          "units": 6,
+          "level": 1,
+          "legacyFreeFlag": false
+        },
+        "legacyPractice": {
+          "line": 148,
+          "items": 5
+        },
+        "publicPracticeAuthored": 2,
+        "publicPracticeGenerated": 3,
+        "generatedSelfStudyDirectory": true,
+        "academicReadiness": "unverified",
+        "action": "review full instruction, outcomes, media, assessment and QA before readiness claim"
+      },
+      {
+        "id": "BRK-110",
+        "title": "Negotiation and Service Design",
+        "track": "broker",
+        "relationship": "plan-only",
+        "plan": {
+          "track": "broker",
+          "title": "Negotiation and Service Design",
+          "path": "institute/coursework/subjects/broker.md",
+          "headingLine": 163,
+          "declaredStatus": "proposed-course",
+          "assignments": 9,
+          "casePracticeItems": 5,
+          "rationaleRows": 5,
+          "sequence": 5
+        },
+        "registrar": null,
+        "legacyPractice": null,
+        "publicPracticeAuthored": 2,
+        "publicPracticeGenerated": 3,
+        "generatedSelfStudyDirectory": true,
+        "academicReadiness": "unverified",
+        "action": "keep existing plan-derived free self-study; no registrar promotion"
+      },
+      {
+        "id": "BRK-201",
+        "title": "Licensed Property Broker",
+        "track": "broker",
+        "relationship": "plan-and-registrar",
+        "plan": {
+          "track": "broker",
+          "title": "Licensed Property Broker",
+          "path": "institute/coursework/subjects/broker.md",
+          "headingLine": 46,
+          "declaredStatus": "existing-proposed-semester",
+          "assignments": 9,
+          "casePracticeItems": 5,
+          "rationaleRows": 5,
+          "sequence": 2
+        },
+        "registrar": {
+          "title": "Licensed Property Broker",
+          "track": "broker",
+          "line": 49,
+          "units": 8,
+          "level": 2,
+          "legacyFreeFlag": false
+        },
+        "legacyPractice": {
+          "line": 156,
+          "items": 5
+        },
+        "publicPracticeAuthored": 2,
+        "publicPracticeGenerated": 3,
+        "generatedSelfStudyDirectory": true,
+        "academicReadiness": "unverified",
+        "action": "review full instruction, outcomes, media, assessment and QA before readiness claim"
+      },
+      {
+        "id": "BRK-210",
+        "title": "Demand Forecasting",
+        "track": "broker",
+        "relationship": "plan-only",
+        "plan": {
+          "track": "broker",
+          "title": "Demand Forecasting",
+          "path": "institute/coursework/subjects/broker.md",
+          "headingLine": 202,
+          "declaredStatus": "proposed-course",
+          "assignments": 9,
+          "casePracticeItems": 5,
+          "rationaleRows": 5,
+          "sequence": 6
+        },
+        "registrar": null,
+        "legacyPractice": null,
+        "publicPracticeAuthored": 2,
+        "publicPracticeGenerated": 3,
+        "generatedSelfStudyDirectory": true,
+        "academicReadiness": "unverified",
+        "action": "keep existing plan-derived free self-study; no registrar promotion"
+      },
+      {
+        "id": "BRK-220",
+        "title": "Freight Claims and Evidence",
+        "track": "broker",
+        "relationship": "plan-only",
+        "plan": {
+          "track": "broker",
+          "title": "Freight Claims and Evidence",
+          "path": "institute/coursework/subjects/broker.md",
+          "headingLine": 241,
+          "declaredStatus": "proposed-course",
+          "assignments": 9,
+          "casePracticeItems": 5,
+          "rationaleRows": 5,
+          "sequence": 7
+        },
+        "registrar": null,
+        "legacyPractice": null,
+        "publicPracticeAuthored": 2,
+        "publicPracticeGenerated": 3,
+        "generatedSelfStudyDirectory": true,
+        "academicReadiness": "unverified",
+        "action": "keep existing plan-derived free self-study; no registrar promotion"
+      },
+      {
+        "id": "BRK-301",
+        "title": "Freight Forwarder and Intermodal",
+        "track": "broker",
+        "relationship": "plan-and-registrar",
+        "plan": {
+          "track": "broker",
+          "title": "Freight Forwarder and Intermodal",
+          "path": "institute/coursework/subjects/broker.md",
+          "headingLine": 85,
+          "declaredStatus": "existing-proposed-semester",
+          "assignments": 9,
+          "casePracticeItems": 5,
+          "rationaleRows": 5,
+          "sequence": 3
+        },
+        "registrar": {
+          "title": "Freight Forwarder and Intermodal",
+          "track": "broker",
+          "line": 50,
+          "units": 8,
+          "level": 3,
+          "legacyFreeFlag": false
+        },
+        "legacyPractice": {
+          "line": 164,
+          "items": 3
+        },
+        "publicPracticeAuthored": 2,
+        "publicPracticeGenerated": 3,
+        "generatedSelfStudyDirectory": true,
+        "academicReadiness": "unverified",
+        "action": "review full instruction, outcomes, media, assessment and QA before readiness claim"
+      },
+      {
+        "id": "BRK-310",
+        "title": "Logistics Data Systems",
+        "track": "broker",
+        "relationship": "plan-only",
+        "plan": {
+          "track": "broker",
+          "title": "Logistics Data Systems",
+          "path": "institute/coursework/subjects/broker.md",
+          "headingLine": 280,
+          "declaredStatus": "proposed-course",
+          "assignments": 9,
+          "casePracticeItems": 5,
+          "rationaleRows": 5,
+          "sequence": 8
+        },
+        "registrar": null,
+        "legacyPractice": null,
+        "publicPracticeAuthored": 2,
+        "publicPracticeGenerated": 3,
+        "generatedSelfStudyDirectory": true,
+        "academicReadiness": "unverified",
+        "action": "keep existing plan-derived free self-study; no registrar promotion"
+      },
+      {
+        "id": "BRK-401",
+        "title": "Customs Broker Exam Prep",
+        "track": "broker",
+        "relationship": "plan-and-registrar",
+        "plan": {
+          "track": "broker",
+          "title": "Customs Broker Exam Prep",
+          "path": "institute/coursework/subjects/broker.md",
+          "headingLine": 124,
+          "declaredStatus": "existing-proposed-semester",
+          "assignments": 9,
+          "casePracticeItems": 5,
+          "rationaleRows": 5,
+          "sequence": 4
+        },
+        "registrar": {
+          "title": "Customs Broker Exam Prep",
+          "track": "broker",
+          "line": 51,
+          "units": 10,
+          "level": 4,
+          "legacyFreeFlag": false
+        },
+        "legacyPractice": {
+          "line": 170,
+          "items": 5
+        },
+        "publicPracticeAuthored": 2,
+        "publicPracticeGenerated": 3,
+        "generatedSelfStudyDirectory": true,
+        "academicReadiness": "unverified",
+        "action": "review full instruction, outcomes, media, assessment and QA before readiness claim"
+      },
+      {
+        "id": "BRK-410",
+        "title": "Community Supply Chain Studio",
+        "track": "broker",
+        "relationship": "plan-only",
+        "plan": {
+          "track": "broker",
+          "title": "Community Supply Chain Studio",
+          "path": "institute/coursework/subjects/broker.md",
+          "headingLine": 319,
+          "declaredStatus": "proposed-course",
+          "assignments": 9,
+          "casePracticeItems": 5,
+          "rationaleRows": 5,
+          "sequence": 9
+        },
+        "registrar": null,
+        "legacyPractice": null,
+        "publicPracticeAuthored": 2,
+        "publicPracticeGenerated": 3,
+        "generatedSelfStudyDirectory": true,
+        "academicReadiness": "unverified",
+        "action": "keep existing plan-derived free self-study; no registrar promotion"
+      },
+      {
+        "id": "CAP-001",
+        "title": "Deckhand Starter",
+        "track": "captain",
+        "relationship": "plan-and-registrar",
+        "plan": {
+          "track": "captain",
+          "title": "Deckhand Starter",
+          "path": "institute/coursework/subjects/captain.md",
+          "headingLine": 7,
+          "declaredStatus": "existing-proposed-semester",
+          "assignments": 9,
+          "casePracticeItems": 5,
+          "rationaleRows": 5,
+          "sequence": 1
+        },
+        "registrar": {
+          "title": "Deckhand Starter",
+          "track": "captain",
+          "line": 36,
+          "units": 4,
+          "level": 0,
+          "legacyFreeFlag": false
+        },
+        "legacyPractice": {
+          "line": 80,
+          "items": 4
+        },
+        "publicPracticeAuthored": 2,
+        "publicPracticeGenerated": 3,
+        "generatedSelfStudyDirectory": true,
+        "academicReadiness": "unverified",
+        "action": "review full instruction, outcomes, media, assessment and QA before readiness claim"
+      },
+      {
+        "id": "CAP-101",
+        "title": "OUPV (Six-Pack) Inland",
+        "track": "captain",
+        "relationship": "plan-and-registrar",
+        "plan": {
+          "track": "captain",
+          "title": "OUPV (Six-Pack) Inland",
+          "path": "institute/coursework/subjects/captain.md",
+          "headingLine": 46,
+          "declaredStatus": "existing-proposed-semester",
+          "assignments": 9,
+          "casePracticeItems": 5,
+          "rationaleRows": 5,
+          "sequence": 2
+        },
+        "registrar": {
+          "title": "OUPV (Six-Pack) Inland",
+          "track": "captain",
+          "line": 37,
+          "units": 8,
+          "level": 1,
+          "legacyFreeFlag": false
+        },
+        "legacyPractice": {
+          "line": 87,
+          "items": 4
+        },
+        "publicPracticeAuthored": 2,
+        "publicPracticeGenerated": 3,
+        "generatedSelfStudyDirectory": true,
+        "academicReadiness": "unverified",
+        "action": "review full instruction, outcomes, media, assessment and QA before readiness claim"
+      },
+      {
+        "id": "CAP-110",
+        "title": "River Science and Tidal Data",
+        "track": "captain",
+        "relationship": "plan-only",
+        "plan": {
+          "track": "captain",
+          "title": "River Science and Tidal Data",
+          "path": "institute/coursework/subjects/captain.md",
+          "headingLine": 202,
+          "declaredStatus": "proposed-course",
+          "assignments": 9,
+          "casePracticeItems": 5,
+          "rationaleRows": 5,
+          "sequence": 6
+        },
+        "registrar": null,
+        "legacyPractice": null,
+        "publicPracticeAuthored": 2,
+        "publicPracticeGenerated": 3,
+        "generatedSelfStudyDirectory": true,
+        "academicReadiness": "unverified",
+        "action": "keep existing plan-derived free self-study; no registrar promotion"
+      },
+      {
+        "id": "CAP-201",
+        "title": "Master 25/50/100 Ton Inland",
+        "track": "captain",
+        "relationship": "plan-and-registrar",
+        "plan": {
+          "track": "captain",
+          "title": "Master 25/50/100 Ton Inland",
+          "path": "institute/coursework/subjects/captain.md",
+          "headingLine": 85,
+          "declaredStatus": "existing-proposed-semester",
+          "assignments": 9,
+          "casePracticeItems": 5,
+          "rationaleRows": 5,
+          "sequence": 3
+        },
+        "registrar": {
+          "title": "Master 25/50/100 Ton Inland",
+          "track": "captain",
+          "line": 38,
+          "units": 8,
+          "level": 2,
+          "legacyFreeFlag": false
+        },
+        "legacyPractice": {
+          "line": 94,
+          "items": 4
+        },
+        "publicPracticeAuthored": 2,
+        "publicPracticeGenerated": 3,
+        "generatedSelfStudyDirectory": true,
+        "academicReadiness": "unverified",
+        "action": "review full instruction, outcomes, media, assessment and QA before readiness claim"
+      },
+      {
+        "id": "CAP-210",
+        "title": "Port Logistics and Queues",
+        "track": "captain",
+        "relationship": "plan-only",
+        "plan": {
+          "track": "captain",
+          "title": "Port Logistics and Queues",
+          "path": "institute/coursework/subjects/captain.md",
+          "headingLine": 241,
+          "declaredStatus": "proposed-course",
+          "assignments": 9,
+          "casePracticeItems": 5,
+          "rationaleRows": 5,
+          "sequence": 7
+        },
+        "registrar": null,
+        "legacyPractice": null,
+        "publicPracticeAuthored": 2,
+        "publicPracticeGenerated": 3,
+        "generatedSelfStudyDirectory": true,
+        "academicReadiness": "unverified",
+        "action": "keep existing plan-derived free self-study; no registrar promotion"
+      },
+      {
+        "id": "CAP-220",
+        "title": "Maritime Records and Research",
+        "track": "captain",
+        "relationship": "plan-only",
+        "plan": {
+          "track": "captain",
+          "title": "Maritime Records and Research",
+          "path": "institute/coursework/subjects/captain.md",
+          "headingLine": 280,
+          "declaredStatus": "proposed-course",
+          "assignments": 9,
+          "casePracticeItems": 5,
+          "rationaleRows": 5,
+          "sequence": 8
+        },
+        "registrar": null,
+        "legacyPractice": null,
+        "publicPracticeAuthored": 2,
+        "publicPracticeGenerated": 3,
+        "generatedSelfStudyDirectory": true,
+        "academicReadiness": "unverified",
+        "action": "keep existing plan-derived free self-study; no registrar promotion"
+      },
+      {
+        "id": "CAP-301",
+        "title": "Near Coastal Upgrade",
+        "track": "captain",
+        "relationship": "plan-and-registrar",
+        "plan": {
+          "track": "captain",
+          "title": "Near Coastal Upgrade",
+          "path": "institute/coursework/subjects/captain.md",
+          "headingLine": 124,
+          "declaredStatus": "existing-proposed-semester",
+          "assignments": 9,
+          "casePracticeItems": 5,
+          "rationaleRows": 5,
+          "sequence": 4
+        },
+        "registrar": {
+          "title": "Near Coastal Upgrade",
+          "track": "captain",
+          "line": 39,
+          "units": 5,
+          "level": 3,
+          "legacyFreeFlag": false
+        },
+        "legacyPractice": {
+          "line": 101,
+          "items": 4
+        },
+        "publicPracticeAuthored": 2,
+        "publicPracticeGenerated": 3,
+        "generatedSelfStudyDirectory": true,
+        "academicReadiness": "unverified",
+        "action": "review full instruction, outcomes, media, assessment and QA before readiness claim"
+      },
+      {
+        "id": "CAP-401",
+        "title": "Assistance Towing",
+        "track": "captain",
+        "relationship": "plan-and-registrar",
+        "plan": {
+          "track": "captain",
+          "title": "Assistance Towing",
+          "path": "institute/coursework/subjects/captain.md",
+          "headingLine": 163,
+          "declaredStatus": "existing-proposed-semester",
+          "assignments": 9,
+          "casePracticeItems": 5,
+          "rationaleRows": 5,
+          "sequence": 5
+        },
+        "registrar": {
+          "title": "Assistance Towing",
+          "track": "captain",
+          "line": 40,
+          "units": 3,
+          "level": 4,
+          "legacyFreeFlag": false
+        },
+        "legacyPractice": {
+          "line": 108,
+          "items": 3
+        },
+        "publicPracticeAuthored": 2,
+        "publicPracticeGenerated": 3,
+        "generatedSelfStudyDirectory": true,
+        "academicReadiness": "unverified",
+        "action": "review full instruction, outcomes, media, assessment and QA before readiness claim"
+      },
+      {
+        "id": "CAP-410",
+        "title": "Waterfront Access Studio",
+        "track": "captain",
+        "relationship": "plan-only",
+        "plan": {
+          "track": "captain",
+          "title": "Waterfront Access Studio",
+          "path": "institute/coursework/subjects/captain.md",
+          "headingLine": 319,
+          "declaredStatus": "proposed-course",
+          "assignments": 9,
+          "casePracticeItems": 5,
+          "rationaleRows": 5,
+          "sequence": 9
+        },
+        "registrar": null,
+        "legacyPractice": null,
+        "publicPracticeAuthored": 2,
+        "publicPracticeGenerated": 3,
+        "generatedSelfStudyDirectory": true,
+        "academicReadiness": "unverified",
+        "action": "keep existing plan-derived free self-study; no registrar promotion"
+      },
+      {
+        "id": "CDL-101",
+        "title": "CDL Permit Prep",
+        "track": "cdl",
+        "relationship": "plan-and-registrar",
+        "plan": {
+          "track": "cdl",
+          "title": "CDL Permit Prep",
+          "path": "institute/coursework/subjects/cdl.md",
+          "headingLine": 7,
+          "declaredStatus": "existing-proposed-semester",
+          "assignments": 9,
+          "casePracticeItems": 5,
+          "rationaleRows": 5,
+          "sequence": 1
+        },
+        "registrar": {
+          "title": "CDL Permit Prep",
+          "track": "cdl",
+          "line": 28,
+          "units": 6,
+          "level": 1,
+          "legacyFreeFlag": true
+        },
+        "legacyPractice": {
+          "line": 26,
+          "items": 7
+        },
+        "publicPracticeAuthored": 2,
+        "publicPracticeGenerated": 3,
+        "generatedSelfStudyDirectory": true,
+        "academicReadiness": "unverified",
+        "action": "review full instruction, outcomes, media, assessment and QA before readiness claim"
+      },
+      {
+        "id": "CDL-201",
+        "title": "Class B Theory",
+        "track": "cdl",
+        "relationship": "plan-and-registrar",
+        "plan": {
+          "track": "cdl",
+          "title": "Class B Theory",
+          "path": "institute/coursework/subjects/cdl.md",
+          "headingLine": 46,
+          "declaredStatus": "existing-proposed-semester",
+          "assignments": 9,
+          "casePracticeItems": 5,
+          "rationaleRows": 5,
+          "sequence": 2
+        },
+        "registrar": {
+          "title": "Class B Theory",
+          "track": "cdl",
+          "line": 29,
+          "units": 8,
+          "level": 2,
+          "legacyFreeFlag": false
+        },
+        "legacyPractice": {
+          "line": 36,
+          "items": 5
+        },
+        "publicPracticeAuthored": 2,
+        "publicPracticeGenerated": 3,
+        "generatedSelfStudyDirectory": true,
+        "academicReadiness": "unverified",
+        "action": "review full instruction, outcomes, media, assessment and QA before readiness claim"
+      },
+      {
+        "id": "CDL-210",
+        "title": "Fleet Data and Maintenance Planning",
+        "track": "cdl",
+        "relationship": "plan-only",
+        "plan": {
+          "track": "cdl",
+          "title": "Fleet Data and Maintenance Planning",
+          "path": "institute/coursework/subjects/cdl.md",
+          "headingLine": 280,
+          "declaredStatus": "proposed-course",
+          "assignments": 9,
+          "casePracticeItems": 5,
+          "rationaleRows": 5,
+          "sequence": 8
+        },
+        "registrar": null,
+        "legacyPractice": null,
+        "publicPracticeAuthored": 2,
+        "publicPracticeGenerated": 3,
+        "generatedSelfStudyDirectory": true,
+        "academicReadiness": "unverified",
+        "action": "keep existing plan-derived free self-study; no registrar promotion"
+      },
+      {
+        "id": "CDL-301",
+        "title": "Class A Theory",
+        "track": "cdl",
+        "relationship": "plan-and-registrar",
+        "plan": {
+          "track": "cdl",
+          "title": "Class A Theory",
+          "path": "institute/coursework/subjects/cdl.md",
+          "headingLine": 85,
+          "declaredStatus": "existing-proposed-semester",
+          "assignments": 9,
+          "casePracticeItems": 5,
+          "rationaleRows": 5,
+          "sequence": 3
+        },
+        "registrar": {
+          "title": "Class A Theory",
+          "track": "cdl",
+          "line": 30,
+          "units": 10,
+          "level": 3,
+          "legacyFreeFlag": false
+        },
+        "legacyPractice": {
+          "line": 44,
+          "items": 5
+        },
+        "publicPracticeAuthored": 2,
+        "publicPracticeGenerated": 3,
+        "generatedSelfStudyDirectory": true,
+        "academicReadiness": "unverified",
+        "action": "review full instruction, outcomes, media, assessment and QA before readiness claim"
+      },
+      {
+        "id": "CDL-310",
+        "title": "Freight Network Optimization",
+        "track": "cdl",
+        "relationship": "plan-only",
+        "plan": {
+          "track": "cdl",
+          "title": "Freight Network Optimization",
+          "path": "institute/coursework/subjects/cdl.md",
+          "headingLine": 319,
+          "declaredStatus": "proposed-course",
+          "assignments": 9,
+          "casePracticeItems": 5,
+          "rationaleRows": 5,
+          "sequence": 9
+        },
+        "registrar": null,
+        "legacyPractice": null,
+        "publicPracticeAuthored": 2,
+        "publicPracticeGenerated": 3,
+        "generatedSelfStudyDirectory": true,
+        "academicReadiness": "unverified",
+        "action": "keep existing plan-derived free self-study; no registrar promotion"
+      },
+      {
+        "id": "CDL-401",
+        "title": "Tanker Endorsement (N)",
+        "track": "cdl",
+        "relationship": "plan-and-registrar",
+        "plan": {
+          "track": "cdl",
+          "title": "Tanker Endorsement (N)",
+          "path": "institute/coursework/subjects/cdl.md",
+          "headingLine": 124,
+          "declaredStatus": "existing-proposed-semester",
+          "assignments": 9,
+          "casePracticeItems": 5,
+          "rationaleRows": 5,
+          "sequence": 4
+        },
+        "registrar": {
+          "title": "Tanker Endorsement (N)",
+          "track": "cdl",
+          "line": 31,
+          "units": 3,
+          "level": 4,
+          "legacyFreeFlag": false
+        },
+        "legacyPractice": {
+          "line": 52,
+          "items": 4
+        },
+        "publicPracticeAuthored": 2,
+        "publicPracticeGenerated": 3,
+        "generatedSelfStudyDirectory": true,
+        "academicReadiness": "unverified",
+        "action": "review full instruction, outcomes, media, assessment and QA before readiness claim"
+      },
+      {
+        "id": "CDL-402",
+        "title": "Doubles/Triples Endorsement (T)",
+        "track": "cdl",
+        "relationship": "plan-and-registrar",
+        "plan": {
+          "track": "cdl",
+          "title": "Doubles/Triples Endorsement (T)",
+          "path": "institute/coursework/subjects/cdl.md",
+          "headingLine": 163,
+          "declaredStatus": "existing-proposed-semester",
+          "assignments": 9,
+          "casePracticeItems": 5,
+          "rationaleRows": 5,
+          "sequence": 5
+        },
+        "registrar": {
+          "title": "Doubles/Triples Endorsement (T)",
+          "track": "cdl",
+          "line": 32,
+          "units": 3,
+          "level": 4,
+          "legacyFreeFlag": false
+        },
+        "legacyPractice": {
+          "line": 59,
+          "items": 4
+        },
+        "publicPracticeAuthored": 2,
+        "publicPracticeGenerated": 3,
+        "generatedSelfStudyDirectory": true,
+        "academicReadiness": "unverified",
+        "action": "review full instruction, outcomes, media, assessment and QA before readiness claim"
+      },
+      {
+        "id": "CDL-403",
+        "title": "Hazmat (H) and Tank-Hazmat (X)",
+        "track": "cdl",
+        "relationship": "plan-and-registrar",
+        "plan": {
+          "track": "cdl",
+          "title": "Hazmat (H) and Tank-Hazmat (X)",
+          "path": "institute/coursework/subjects/cdl.md",
+          "headingLine": 202,
+          "declaredStatus": "existing-proposed-semester",
+          "assignments": 9,
+          "casePracticeItems": 5,
+          "rationaleRows": 5,
+          "sequence": 6
+        },
+        "registrar": {
+          "title": "Hazmat (H) and Tank-Hazmat (X)",
+          "track": "cdl",
+          "line": 33,
+          "units": 5,
+          "level": 4,
+          "legacyFreeFlag": false
+        },
+        "legacyPractice": {
+          "line": 66,
+          "items": 4
+        },
+        "publicPracticeAuthored": 2,
+        "publicPracticeGenerated": 3,
+        "generatedSelfStudyDirectory": true,
+        "academicReadiness": "unverified",
+        "action": "review full instruction, outcomes, media, assessment and QA before readiness claim"
+      },
+      {
+        "id": "CDL-404",
+        "title": "Passenger (P) and School Bus (S)",
+        "track": "cdl",
+        "relationship": "plan-and-registrar",
+        "plan": {
+          "track": "cdl",
+          "title": "Passenger (P) and School Bus (S)",
+          "path": "institute/coursework/subjects/cdl.md",
+          "headingLine": 241,
+          "declaredStatus": "existing-proposed-semester",
+          "assignments": 9,
+          "casePracticeItems": 5,
+          "rationaleRows": 5,
+          "sequence": 7
+        },
+        "registrar": {
+          "title": "Passenger (P) and School Bus (S)",
+          "track": "cdl",
+          "line": 34,
+          "units": 5,
+          "level": 4,
+          "legacyFreeFlag": false
+        },
+        "legacyPractice": {
+          "line": 73,
+          "items": 4
+        },
+        "publicPracticeAuthored": 2,
+        "publicPracticeGenerated": 3,
+        "generatedSelfStudyDirectory": true,
+        "academicReadiness": "unverified",
+        "action": "review full instruction, outcomes, media, assessment and QA before readiness claim"
+      },
+      {
+        "id": "CORE-100",
+        "title": "Learning Core",
+        "track": "core",
+        "relationship": "plan-and-registrar",
+        "plan": {
+          "track": "core",
+          "title": "Learning Core",
+          "path": "institute/coursework/subjects/core.md",
+          "headingLine": 46,
+          "declaredStatus": "existing-proposed-semester",
+          "assignments": 9,
+          "casePracticeItems": 5,
+          "rationaleRows": 5,
+          "sequence": 2
+        },
+        "registrar": {
+          "title": "Learning Core",
+          "track": "core",
+          "line": 26,
+          "units": 5,
+          "level": 0,
+          "legacyFreeFlag": true
+        },
+        "legacyPractice": {
+          "line": 17,
+          "items": 6
+        },
+        "publicPracticeAuthored": 2,
+        "publicPracticeGenerated": 3,
+        "generatedSelfStudyDirectory": true,
+        "academicReadiness": "unverified",
+        "action": "review full instruction, outcomes, media, assessment and QA before readiness claim"
+      },
+      {
+        "id": "CORE-110",
+        "title": "Reading at Work",
+        "track": "core",
+        "relationship": "plan-only",
+        "plan": {
+          "track": "core",
+          "title": "Reading at Work",
+          "path": "institute/coursework/subjects/core.md",
+          "headingLine": 85,
+          "declaredStatus": "proposed-course",
+          "assignments": 9,
+          "casePracticeItems": 5,
+          "rationaleRows": 5,
+          "sequence": 3
+        },
+        "registrar": null,
+        "legacyPractice": null,
+        "publicPracticeAuthored": 2,
+        "publicPracticeGenerated": 3,
+        "generatedSelfStudyDirectory": true,
+        "academicReadiness": "unverified",
+        "action": "keep existing plan-derived free self-study; no registrar promotion"
+      },
+      {
+        "id": "CORE-120",
+        "title": "Everyday Quantitative Reasoning",
+        "track": "core",
+        "relationship": "plan-only",
+        "plan": {
+          "track": "core",
+          "title": "Everyday Quantitative Reasoning",
+          "path": "institute/coursework/subjects/core.md",
+          "headingLine": 124,
+          "declaredStatus": "proposed-course",
+          "assignments": 9,
+          "casePracticeItems": 5,
+          "rationaleRows": 5,
+          "sequence": 4
+        },
+        "registrar": null,
+        "legacyPractice": null,
+        "publicPracticeAuthored": 2,
+        "publicPracticeGenerated": 3,
+        "generatedSelfStudyDirectory": true,
+        "academicReadiness": "unverified",
+        "action": "keep existing plan-derived free self-study; no registrar promotion"
+      },
+      {
+        "id": "CORE-130",
+        "title": "Writing Clear Messages",
+        "track": "core",
+        "relationship": "plan-only",
+        "plan": {
+          "track": "core",
+          "title": "Writing Clear Messages",
+          "path": "institute/coursework/subjects/core.md",
+          "headingLine": 163,
+          "declaredStatus": "proposed-course",
+          "assignments": 9,
+          "casePracticeItems": 5,
+          "rationaleRows": 5,
+          "sequence": 5
+        },
+        "registrar": null,
+        "legacyPractice": null,
+        "publicPracticeAuthored": 2,
+        "publicPracticeGenerated": 3,
+        "generatedSelfStudyDirectory": true,
+        "academicReadiness": "unverified",
+        "action": "keep existing plan-derived free self-study; no registrar promotion"
+      },
+      {
+        "id": "CORE-140",
+        "title": "Digital Files and Spreadsheets",
+        "track": "core",
+        "relationship": "plan-only",
+        "plan": {
+          "track": "core",
+          "title": "Digital Files and Spreadsheets",
+          "path": "institute/coursework/subjects/core.md",
+          "headingLine": 202,
+          "declaredStatus": "proposed-course",
+          "assignments": 9,
+          "casePracticeItems": 5,
+          "rationaleRows": 5,
+          "sequence": 6
+        },
+        "registrar": null,
+        "legacyPractice": null,
+        "publicPracticeAuthored": 2,
+        "publicPracticeGenerated": 3,
+        "generatedSelfStudyDirectory": true,
+        "academicReadiness": "unverified",
+        "action": "keep existing plan-derived free self-study; no registrar promotion"
+      },
+      {
+        "id": "CORE-150",
+        "title": "Evidence and Research",
+        "track": "core",
+        "relationship": "plan-only",
+        "plan": {
+          "track": "core",
+          "title": "Evidence and Research",
+          "path": "institute/coursework/subjects/core.md",
+          "headingLine": 241,
+          "declaredStatus": "proposed-course",
+          "assignments": 9,
+          "casePracticeItems": 5,
+          "rationaleRows": 5,
+          "sequence": 7
+        },
+        "registrar": null,
+        "legacyPractice": null,
+        "publicPracticeAuthored": 2,
+        "publicPracticeGenerated": 3,
+        "generatedSelfStudyDirectory": true,
+        "academicReadiness": "unverified",
+        "action": "keep existing plan-derived free self-study; no registrar promotion"
+      },
+      {
+        "id": "CORE-160",
+        "title": "Teamwork and Project Planning",
+        "track": "core",
+        "relationship": "plan-only",
+        "plan": {
+          "track": "core",
+          "title": "Teamwork and Project Planning",
+          "path": "institute/coursework/subjects/core.md",
+          "headingLine": 280,
+          "declaredStatus": "proposed-course",
+          "assignments": 9,
+          "casePracticeItems": 5,
+          "rationaleRows": 5,
+          "sequence": 8
+        },
+        "registrar": null,
+        "legacyPractice": null,
+        "publicPracticeAuthored": 2,
+        "publicPracticeGenerated": 3,
+        "generatedSelfStudyDirectory": true,
+        "academicReadiness": "unverified",
+        "action": "keep existing plan-derived free self-study; no registrar promotion"
+      },
+      {
+        "id": "CORE-170",
+        "title": "Career Portfolio and Interview",
+        "track": "core",
+        "relationship": "plan-only",
+        "plan": {
+          "track": "core",
+          "title": "Career Portfolio and Interview",
+          "path": "institute/coursework/subjects/core.md",
+          "headingLine": 319,
+          "declaredStatus": "proposed-course",
+          "assignments": 9,
+          "casePracticeItems": 5,
+          "rationaleRows": 5,
+          "sequence": 9
+        },
+        "registrar": null,
+        "legacyPractice": null,
+        "publicPracticeAuthored": 2,
+        "publicPracticeGenerated": 3,
+        "generatedSelfStudyDirectory": true,
+        "academicReadiness": "unverified",
+        "action": "keep existing plan-derived free self-study; no registrar promotion"
+      },
+      {
+        "id": "DISC-100",
+        "title": "Discovery",
+        "track": "core",
+        "relationship": "plan-and-registrar",
+        "plan": {
+          "track": "core",
+          "title": "Discovery",
+          "path": "institute/coursework/subjects/core.md",
+          "headingLine": 7,
+          "declaredStatus": "existing-proposed-semester",
+          "assignments": 9,
+          "casePracticeItems": 5,
+          "rationaleRows": 5,
+          "sequence": 1
+        },
+        "registrar": {
+          "title": "Discovery",
+          "track": "core",
+          "line": 25,
+          "units": 6,
+          "level": 0,
+          "legacyFreeFlag": true
+        },
+        "legacyPractice": {
+          "line": 9,
+          "items": 6
+        },
+        "publicPracticeAuthored": 2,
+        "publicPracticeGenerated": 3,
+        "generatedSelfStudyDirectory": true,
+        "academicReadiness": "unverified",
+        "action": "review full instruction, outcomes, media, assessment and QA before readiness claim"
+      },
+      {
+        "id": "MED-101",
+        "title": "Medical Language",
+        "track": "medicine",
+        "relationship": "plan-and-registrar",
+        "plan": {
+          "track": "medicine",
+          "title": "Medical Language",
+          "path": "institute/coursework/subjects/medicine.md",
+          "headingLine": 7,
+          "declaredStatus": "existing-proposed-semester",
+          "assignments": 9,
+          "casePracticeItems": 5,
+          "rationaleRows": 5,
+          "sequence": 1
+        },
+        "registrar": {
+          "title": "Medical Language",
+          "track": "medicine",
+          "line": 55,
+          "units": 5,
+          "level": 1,
+          "legacyFreeFlag": true
+        },
+        "legacyPractice": {
+          "line": 190,
+          "items": 4
+        },
+        "publicPracticeAuthored": 2,
+        "publicPracticeGenerated": 3,
+        "generatedSelfStudyDirectory": true,
+        "academicReadiness": "unverified",
+        "action": "review full instruction, outcomes, media, assessment and QA before readiness claim"
+      },
+      {
+        "id": "MED-110",
+        "title": "The Human Body: Anatomy in 3D",
+        "track": "medicine",
+        "relationship": "plan-and-registrar",
+        "plan": {
+          "track": "medicine",
+          "title": "The Human Body: Anatomy in 3D",
+          "path": "institute/coursework/subjects/medicine.md",
+          "headingLine": 46,
+          "declaredStatus": "existing-proposed-semester",
+          "assignments": 9,
+          "casePracticeItems": 5,
+          "rationaleRows": 5,
+          "sequence": 2
+        },
+        "registrar": {
+          "title": "The Human Body: Anatomy in 3D",
+          "track": "medicine",
+          "line": 56,
+          "units": 8,
+          "level": 1,
+          "legacyFreeFlag": true
+        },
+        "legacyPractice": {
+          "line": 196,
+          "items": 4
+        },
+        "publicPracticeAuthored": 2,
+        "publicPracticeGenerated": 3,
+        "generatedSelfStudyDirectory": true,
+        "academicReadiness": "unverified",
+        "action": "review full instruction, outcomes, media, assessment and QA before readiness claim"
+      },
+      {
+        "id": "MED-120",
+        "title": "How the Body Works: Physiology",
+        "track": "medicine",
+        "relationship": "plan-and-registrar",
+        "plan": {
+          "track": "medicine",
+          "title": "How the Body Works: Physiology",
+          "path": "institute/coursework/subjects/medicine.md",
+          "headingLine": 85,
+          "declaredStatus": "existing-proposed-semester",
+          "assignments": 9,
+          "casePracticeItems": 5,
+          "rationaleRows": 5,
+          "sequence": 3
+        },
+        "registrar": {
+          "title": "How the Body Works: Physiology",
+          "track": "medicine",
+          "line": 59,
+          "units": 8,
+          "level": 2,
+          "legacyFreeFlag": false
+        },
+        "legacyPractice": {
+          "line": 218,
+          "items": 4
+        },
+        "publicPracticeAuthored": 2,
+        "publicPracticeGenerated": 3,
+        "generatedSelfStudyDirectory": true,
+        "academicReadiness": "unverified",
+        "action": "review full instruction, outcomes, media, assessment and QA before readiness claim"
+      },
+      {
+        "id": "MED-130",
+        "title": "First Aid, CPR and BLS Theory",
+        "track": "medicine",
+        "relationship": "plan-and-registrar",
+        "plan": {
+          "track": "medicine",
+          "title": "First Aid, CPR and BLS Theory",
+          "path": "institute/coursework/subjects/medicine.md",
+          "headingLine": 124,
+          "declaredStatus": "existing-proposed-semester",
+          "assignments": 9,
+          "casePracticeItems": 5,
+          "rationaleRows": 5,
+          "sequence": 4
+        },
+        "registrar": {
+          "title": "First Aid, CPR and BLS Theory",
+          "track": "medicine",
+          "line": 57,
+          "units": 3,
+          "level": 1,
+          "legacyFreeFlag": true
+        },
+        "legacyPractice": {
+          "line": 202,
+          "items": 4
+        },
+        "publicPracticeAuthored": 2,
+        "publicPracticeGenerated": 3,
+        "generatedSelfStudyDirectory": true,
+        "academicReadiness": "unverified",
+        "action": "review full instruction, outcomes, media, assessment and QA before readiness claim"
+      },
+      {
+        "id": "MED-140",
+        "title": "EKG Technician Theory",
+        "track": "medicine",
+        "relationship": "plan-and-registrar",
+        "plan": {
+          "track": "medicine",
+          "title": "EKG Technician Theory",
+          "path": "institute/coursework/subjects/medicine.md",
+          "headingLine": 163,
+          "declaredStatus": "existing-proposed-semester",
+          "assignments": 9,
+          "casePracticeItems": 5,
+          "rationaleRows": 5,
+          "sequence": 5
+        },
+        "registrar": {
+          "title": "EKG Technician Theory",
+          "track": "medicine",
+          "line": 58,
+          "units": 6,
+          "level": 2,
+          "legacyFreeFlag": false
+        },
+        "legacyPractice": {
+          "line": 208,
+          "items": 8
+        },
+        "publicPracticeAuthored": 2,
+        "publicPracticeGenerated": 3,
+        "generatedSelfStudyDirectory": true,
+        "academicReadiness": "unverified",
+        "action": "review full instruction, outcomes, media, assessment and QA before readiness claim"
+      },
+      {
+        "id": "MED-201",
+        "title": "Nurse Aide (CNA) Theory",
+        "track": "medicine",
+        "relationship": "registrar-only",
+        "plan": null,
+        "registrar": {
+          "title": "Nurse Aide (CNA) Theory",
+          "track": "medicine",
+          "line": 60,
+          "units": 6,
+          "level": 2,
+          "legacyFreeFlag": false
+        },
+        "legacyPractice": {
+          "line": 224,
+          "items": 3
+        },
+        "publicPracticeAuthored": 0,
+        "publicPracticeGenerated": 0,
+        "generatedSelfStudyDirectory": false,
+        "academicReadiness": "unverified",
+        "action": "reconcile legacy formative material with a clinical-expert-reviewed adult plan; no automatic credential/child-catalog promotion"
+      },
+      {
+        "id": "MED-210",
+        "title": "EMT Theory",
+        "track": "medicine",
+        "relationship": "registrar-only",
+        "plan": null,
+        "registrar": {
+          "title": "EMT Theory",
+          "track": "medicine",
+          "line": 61,
+          "units": 10,
+          "level": 3,
+          "legacyFreeFlag": false
+        },
+        "legacyPractice": {
+          "line": 229,
+          "items": 4
+        },
+        "publicPracticeAuthored": 0,
+        "publicPracticeGenerated": 0,
+        "generatedSelfStudyDirectory": false,
+        "academicReadiness": "unverified",
+        "action": "reconcile legacy formative material with a clinical-expert-reviewed adult plan; no automatic credential/child-catalog promotion"
+      },
+      {
+        "id": "MED-220",
+        "title": "Surgical Skills Foundations",
+        "track": "medicine",
+        "relationship": "plan-and-registrar",
+        "plan": {
+          "track": "medicine",
+          "title": "Surgical Skills Foundations",
+          "path": "institute/coursework/subjects/medicine.md",
+          "headingLine": 202,
+          "declaredStatus": "existing-proposed-semester",
+          "assignments": 9,
+          "casePracticeItems": 5,
+          "rationaleRows": 5,
+          "sequence": 6
+        },
+        "registrar": {
+          "title": "Surgical Skills Foundations",
+          "track": "medicine",
+          "line": 62,
+          "units": 6,
+          "level": 3,
+          "legacyFreeFlag": false
+        },
+        "legacyPractice": {
+          "line": 235,
+          "items": 4
+        },
+        "publicPracticeAuthored": 2,
+        "publicPracticeGenerated": 3,
+        "generatedSelfStudyDirectory": true,
+        "academicReadiness": "unverified",
+        "action": "review full instruction, outcomes, media, assessment and QA before readiness claim"
+      },
+      {
+        "id": "MED-230",
+        "title": "Medical Imaging Basics",
+        "track": "medicine",
+        "relationship": "plan-and-registrar",
+        "plan": {
+          "track": "medicine",
+          "title": "Medical Imaging Basics",
+          "path": "institute/coursework/subjects/medicine.md",
+          "headingLine": 241,
+          "declaredStatus": "existing-proposed-semester",
+          "assignments": 9,
+          "casePracticeItems": 5,
+          "rationaleRows": 5,
+          "sequence": 7
+        },
+        "registrar": {
+          "title": "Medical Imaging Basics",
+          "track": "medicine",
+          "line": 63,
+          "units": 4,
+          "level": 3,
+          "legacyFreeFlag": false
+        },
+        "legacyPractice": {
+          "line": 241,
+          "items": 3
+        },
+        "publicPracticeAuthored": 2,
+        "publicPracticeGenerated": 3,
+        "generatedSelfStudyDirectory": true,
+        "academicReadiness": "unverified",
+        "action": "review full instruction, outcomes, media, assessment and QA before readiness claim"
+      },
+      {
+        "id": "MED-301",
+        "title": "Patient Safety, Ethics and Privacy",
+        "track": "medicine",
+        "relationship": "plan-and-registrar",
+        "plan": {
+          "track": "medicine",
+          "title": "Patient Safety, Ethics and Privacy",
+          "path": "institute/coursework/subjects/medicine.md",
+          "headingLine": 280,
+          "declaredStatus": "existing-proposed-semester",
+          "assignments": 9,
+          "casePracticeItems": 5,
+          "rationaleRows": 5,
+          "sequence": 8
+        },
+        "registrar": {
+          "title": "Patient Safety, Ethics and Privacy",
+          "track": "medicine",
+          "line": 64,
+          "units": 4,
+          "level": 3,
+          "legacyFreeFlag": false
+        },
+        "legacyPractice": {
+          "line": 246,
+          "items": 3
+        },
+        "publicPracticeAuthored": 2,
+        "publicPracticeGenerated": 3,
+        "generatedSelfStudyDirectory": true,
+        "academicReadiness": "unverified",
+        "action": "review full instruction, outcomes, media, assessment and QA before readiness claim"
+      },
+      {
+        "id": "MED-401",
+        "title": "Pre-Med Pathway and MCAT Strategy",
+        "track": "medicine",
+        "relationship": "plan-and-registrar",
+        "plan": {
+          "track": "medicine",
+          "title": "Pre-Med Pathway and MCAT Strategy",
+          "path": "institute/coursework/subjects/medicine.md",
+          "headingLine": 319,
+          "declaredStatus": "existing-proposed-semester",
+          "assignments": 9,
+          "casePracticeItems": 5,
+          "rationaleRows": 5,
+          "sequence": 9
+        },
+        "registrar": {
+          "title": "Pre-Med Pathway and MCAT Strategy",
+          "track": "medicine",
+          "line": 65,
+          "units": 6,
+          "level": 4,
+          "legacyFreeFlag": false
+        },
+        "legacyPractice": {
+          "line": 251,
+          "items": 3
+        },
+        "publicPracticeAuthored": 2,
+        "publicPracticeGenerated": 3,
+        "generatedSelfStudyDirectory": true,
+        "academicReadiness": "unverified",
+        "action": "review full instruction, outcomes, media, assessment and QA before readiness claim"
+      },
+      {
+        "id": "PIL-101",
+        "title": "Remote Pilot (Part 107 Drone)",
+        "track": "pilot",
+        "relationship": "plan-and-registrar",
+        "plan": {
+          "track": "pilot",
+          "title": "Remote Pilot (Part 107 Drone)",
+          "path": "institute/coursework/subjects/pilot.md",
+          "headingLine": 7,
+          "declaredStatus": "existing-proposed-semester",
+          "assignments": 9,
+          "casePracticeItems": 5,
+          "rationaleRows": 5,
+          "sequence": 1
+        },
+        "registrar": {
+          "title": "Remote Pilot (Part 107 Drone)",
+          "track": "pilot",
+          "line": 42,
+          "units": 6,
+          "level": 1,
+          "legacyFreeFlag": false
+        },
+        "legacyPractice": {
+          "line": 114,
+          "items": 6
+        },
+        "publicPracticeAuthored": 2,
+        "publicPracticeGenerated": 3,
+        "generatedSelfStudyDirectory": true,
+        "academicReadiness": "unverified",
+        "action": "review full instruction, outcomes, media, assessment and QA before readiness claim"
+      },
+      {
+        "id": "PIL-110",
+        "title": "Aviation Weather Literacy",
+        "track": "pilot",
+        "relationship": "plan-only",
+        "plan": {
+          "track": "pilot",
+          "title": "Aviation Weather Literacy",
+          "path": "institute/coursework/subjects/pilot.md",
+          "headingLine": 202,
+          "declaredStatus": "proposed-course",
+          "assignments": 9,
+          "casePracticeItems": 5,
+          "rationaleRows": 5,
+          "sequence": 6
+        },
+        "registrar": null,
+        "legacyPractice": null,
+        "publicPracticeAuthored": 2,
+        "publicPracticeGenerated": 3,
+        "generatedSelfStudyDirectory": true,
+        "academicReadiness": "unverified",
+        "action": "keep existing plan-derived free self-study; no registrar promotion"
+      },
+      {
+        "id": "PIL-201",
+        "title": "Private Pilot Ground School",
+        "track": "pilot",
+        "relationship": "plan-and-registrar",
+        "plan": {
+          "track": "pilot",
+          "title": "Private Pilot Ground School",
+          "path": "institute/coursework/subjects/pilot.md",
+          "headingLine": 46,
+          "declaredStatus": "existing-proposed-semester",
+          "assignments": 9,
+          "casePracticeItems": 5,
+          "rationaleRows": 5,
+          "sequence": 2
+        },
+        "registrar": {
+          "title": "Private Pilot Ground School",
+          "track": "pilot",
+          "line": 43,
+          "units": 10,
+          "level": 2,
+          "legacyFreeFlag": false
+        },
+        "legacyPractice": {
+          "line": 123,
+          "items": 4
+        },
+        "publicPracticeAuthored": 2,
+        "publicPracticeGenerated": 3,
+        "generatedSelfStudyDirectory": true,
+        "academicReadiness": "unverified",
+        "action": "review full instruction, outcomes, media, assessment and QA before readiness claim"
+      },
+      {
+        "id": "PIL-210",
+        "title": "Aerospace Structures Lab",
+        "track": "pilot",
+        "relationship": "plan-only",
+        "plan": {
+          "track": "pilot",
+          "title": "Aerospace Structures Lab",
+          "path": "institute/coursework/subjects/pilot.md",
+          "headingLine": 241,
+          "declaredStatus": "proposed-course",
+          "assignments": 9,
+          "casePracticeItems": 5,
+          "rationaleRows": 5,
+          "sequence": 7
+        },
+        "registrar": null,
+        "legacyPractice": null,
+        "publicPracticeAuthored": 2,
+        "publicPracticeGenerated": 3,
+        "generatedSelfStudyDirectory": true,
+        "academicReadiness": "unverified",
+        "action": "keep existing plan-derived free self-study; no registrar promotion"
+      },
+      {
+        "id": "PIL-301",
+        "title": "Instrument Rating Ground School",
+        "track": "pilot",
+        "relationship": "plan-and-registrar",
+        "plan": {
+          "track": "pilot",
+          "title": "Instrument Rating Ground School",
+          "path": "institute/coursework/subjects/pilot.md",
+          "headingLine": 85,
+          "declaredStatus": "existing-proposed-semester",
+          "assignments": 9,
+          "casePracticeItems": 5,
+          "rationaleRows": 5,
+          "sequence": 3
+        },
+        "registrar": {
+          "title": "Instrument Rating Ground School",
+          "track": "pilot",
+          "line": 44,
+          "units": 8,
+          "level": 3,
+          "legacyFreeFlag": false
+        },
+        "legacyPractice": {
+          "line": 130,
+          "items": 3
+        },
+        "publicPracticeAuthored": 2,
+        "publicPracticeGenerated": 3,
+        "generatedSelfStudyDirectory": true,
+        "academicReadiness": "unverified",
+        "action": "review full instruction, outcomes, media, assessment and QA before readiness claim"
+      },
+      {
+        "id": "PIL-320",
+        "title": "Airport Systems Analytics",
+        "track": "pilot",
+        "relationship": "plan-only",
+        "plan": {
+          "track": "pilot",
+          "title": "Airport Systems Analytics",
+          "path": "institute/coursework/subjects/pilot.md",
+          "headingLine": 280,
+          "declaredStatus": "proposed-course",
+          "assignments": 9,
+          "casePracticeItems": 5,
+          "rationaleRows": 5,
+          "sequence": 8
+        },
+        "registrar": null,
+        "legacyPractice": null,
+        "publicPracticeAuthored": 2,
+        "publicPracticeGenerated": 3,
+        "generatedSelfStudyDirectory": true,
+        "academicReadiness": "unverified",
+        "action": "keep existing plan-derived free self-study; no registrar promotion"
+      },
+      {
+        "id": "PIL-401",
+        "title": "Commercial Pilot Ground School",
+        "track": "pilot",
+        "relationship": "plan-and-registrar",
+        "plan": {
+          "track": "pilot",
+          "title": "Commercial Pilot Ground School",
+          "path": "institute/coursework/subjects/pilot.md",
+          "headingLine": 124,
+          "declaredStatus": "existing-proposed-semester",
+          "assignments": 9,
+          "casePracticeItems": 5,
+          "rationaleRows": 5,
+          "sequence": 4
+        },
+        "registrar": {
+          "title": "Commercial Pilot Ground School",
+          "track": "pilot",
+          "line": 45,
+          "units": 8,
+          "level": 4,
+          "legacyFreeFlag": false
+        },
+        "legacyPractice": {
+          "line": 136,
+          "items": 3
+        },
+        "publicPracticeAuthored": 2,
+        "publicPracticeGenerated": 3,
+        "generatedSelfStudyDirectory": true,
+        "academicReadiness": "unverified",
+        "action": "review full instruction, outcomes, media, assessment and QA before readiness claim"
+      },
+      {
+        "id": "PIL-410",
+        "title": "Flight Simulation Research",
+        "track": "pilot",
+        "relationship": "plan-only",
+        "plan": {
+          "track": "pilot",
+          "title": "Flight Simulation Research",
+          "path": "institute/coursework/subjects/pilot.md",
+          "headingLine": 319,
+          "declaredStatus": "proposed-course",
+          "assignments": 9,
+          "casePracticeItems": 5,
+          "rationaleRows": 5,
+          "sequence": 9
+        },
+        "registrar": null,
+        "legacyPractice": null,
+        "publicPracticeAuthored": 2,
+        "publicPracticeGenerated": 3,
+        "generatedSelfStudyDirectory": true,
+        "academicReadiness": "unverified",
+        "action": "keep existing plan-derived free self-study; no registrar promotion"
+      },
+      {
+        "id": "PIL-501",
+        "title": "Air Cargo Operations",
+        "track": "pilot",
+        "relationship": "plan-and-registrar",
+        "plan": {
+          "track": "pilot",
+          "title": "Air Cargo Operations",
+          "path": "institute/coursework/subjects/pilot.md",
+          "headingLine": 163,
+          "declaredStatus": "existing-proposed-semester",
+          "assignments": 9,
+          "casePracticeItems": 5,
+          "rationaleRows": 5,
+          "sequence": 5
+        },
+        "registrar": {
+          "title": "Air Cargo Operations",
+          "track": "pilot",
+          "line": 46,
+          "units": 4,
+          "level": 5,
+          "legacyFreeFlag": false
+        },
+        "legacyPractice": {
+          "line": 142,
+          "items": 3
+        },
+        "publicPracticeAuthored": 2,
+        "publicPracticeGenerated": 3,
+        "generatedSelfStudyDirectory": true,
+        "academicReadiness": "unverified",
+        "action": "review full instruction, outcomes, media, assessment and QA before readiness claim"
+      },
+      {
+        "id": "XCR-101",
+        "title": "Basic Algebra",
+        "track": "extra",
+        "relationship": "plan-only",
+        "plan": {
+          "track": "extra",
+          "title": "Basic Algebra",
+          "path": "institute/coursework/subjects/extra.md",
+          "headingLine": 7,
+          "declaredStatus": "proposed-course",
+          "assignments": 9,
+          "casePracticeItems": 5,
+          "rationaleRows": 5,
+          "sequence": 1
+        },
+        "registrar": null,
+        "legacyPractice": null,
+        "publicPracticeAuthored": 2,
+        "publicPracticeGenerated": 3,
+        "generatedSelfStudyDirectory": true,
+        "academicReadiness": "unverified",
+        "action": "keep existing plan-derived free self-study; no registrar promotion"
+      },
+      {
+        "id": "XCR-201",
+        "title": "Howard Rice’s Metacognitive Algebra",
+        "track": "extra",
+        "relationship": "plan-only",
+        "plan": {
+          "track": "extra",
+          "title": "Howard Rice’s Metacognitive Algebra",
+          "path": "institute/coursework/subjects/extra.md",
+          "headingLine": 46,
+          "declaredStatus": "proposed-course",
+          "assignments": 9,
+          "casePracticeItems": 5,
+          "rationaleRows": 5,
+          "sequence": 2
+        },
+        "registrar": null,
+        "legacyPractice": null,
+        "publicPracticeAuthored": 2,
+        "publicPracticeGenerated": 3,
+        "generatedSelfStudyDirectory": true,
+        "academicReadiness": "unverified",
+        "action": "keep existing plan-derived free self-study; no registrar promotion"
+      },
+      {
+        "id": "XCR-301",
+        "title": "Axiom0",
+        "track": "extra",
+        "relationship": "plan-only",
+        "plan": {
+          "track": "extra",
+          "title": "Axiom0",
+          "path": "institute/coursework/subjects/extra.md",
+          "headingLine": 85,
+          "declaredStatus": "proposed-course",
+          "assignments": 9,
+          "casePracticeItems": 5,
+          "rationaleRows": 5,
+          "sequence": 3
+        },
+        "registrar": null,
+        "legacyPractice": null,
+        "publicPracticeAuthored": 2,
+        "publicPracticeGenerated": 3,
+        "generatedSelfStudyDirectory": true,
+        "academicReadiness": "unverified",
+        "action": "keep existing plan-derived free self-study; no registrar promotion"
+      },
+      {
+        "id": "XCR-401",
+        "title": "Extended Metacognitive Thinking",
+        "track": "extra",
+        "relationship": "plan-only",
+        "plan": {
+          "track": "extra",
+          "title": "Extended Metacognitive Thinking",
+          "path": "institute/coursework/subjects/extra.md",
+          "headingLine": 124,
+          "declaredStatus": "proposed-course",
+          "assignments": 9,
+          "casePracticeItems": 5,
+          "rationaleRows": 5,
+          "sequence": 4
+        },
+        "registrar": null,
+        "legacyPractice": null,
+        "publicPracticeAuthored": 2,
+        "publicPracticeGenerated": 3,
+        "generatedSelfStudyDirectory": true,
+        "academicReadiness": "unverified",
+        "action": "keep existing plan-derived free self-study; no registrar promotion"
+      },
+      {
+        "id": "YTH-101",
+        "title": "Learn to Learn (ages 7–10)",
+        "track": "youth",
+        "relationship": "plan-and-registrar",
+        "plan": {
+          "track": "youth",
+          "title": "Learn to Learn (ages 7–10)",
+          "path": "institute/coursework/subjects/youth.md",
+          "headingLine": 7,
+          "declaredStatus": "existing-proposed-semester",
+          "assignments": 9,
+          "casePracticeItems": 5,
+          "rationaleRows": 5,
+          "sequence": 1
+        },
+        "registrar": {
+          "title": "Learn to Learn (ages 7–10)",
+          "track": "youth",
+          "line": 53,
+          "units": 5,
+          "level": 1,
+          "legacyFreeFlag": true
+        },
+        "legacyPractice": {
+          "line": 178,
+          "items": 3
+        },
+        "publicPracticeAuthored": 2,
+        "publicPracticeGenerated": 3,
+        "generatedSelfStudyDirectory": true,
+        "academicReadiness": "unverified",
+        "action": "review full instruction, outcomes, media, assessment and QA before readiness claim"
+      },
+      {
+        "id": "YTH-201",
+        "title": "Study Smart (ages 11–13)",
+        "track": "youth",
+        "relationship": "plan-and-registrar",
+        "plan": {
+          "track": "youth",
+          "title": "Study Smart (ages 11–13)",
+          "path": "institute/coursework/subjects/youth.md",
+          "headingLine": 46,
+          "declaredStatus": "existing-proposed-semester",
+          "assignments": 9,
+          "casePracticeItems": 5,
+          "rationaleRows": 5,
+          "sequence": 2
+        },
+        "registrar": {
+          "title": "Study Smart (ages 11–13)",
+          "track": "youth",
+          "line": 54,
+          "units": 5,
+          "level": 2,
+          "legacyFreeFlag": true
+        },
+        "legacyPractice": {
+          "line": 184,
+          "items": 3
+        },
+        "publicPracticeAuthored": 2,
+        "publicPracticeGenerated": 3,
+        "generatedSelfStudyDirectory": true,
+        "academicReadiness": "unverified",
+        "action": "review full instruction, outcomes, media, assessment and QA before readiness claim"
+      },
+      {
+        "id": "YTH-301",
+        "title": "Career Explorer (ages 14–17)",
+        "track": "youth",
+        "relationship": "plan-and-registrar",
+        "plan": {
+          "track": "youth",
+          "title": "Career Explorer (ages 14–17)",
+          "path": "institute/coursework/subjects/youth.md",
+          "headingLine": 85,
+          "declaredStatus": "existing-proposed-semester",
+          "assignments": 9,
+          "casePracticeItems": 5,
+          "rationaleRows": 5,
+          "sequence": 3
+        },
+        "registrar": {
+          "title": "Career Explorer (ages 14–17)",
+          "track": "youth",
+          "line": 66,
+          "units": 5,
+          "level": 3,
+          "legacyFreeFlag": true
+        },
+        "legacyPractice": {
+          "line": 256,
+          "items": 3
+        },
+        "publicPracticeAuthored": 2,
+        "publicPracticeGenerated": 3,
+        "generatedSelfStudyDirectory": true,
+        "academicReadiness": "unverified",
+        "action": "review full instruction, outcomes, media, assessment and QA before readiness claim"
+      },
+      {
+        "id": "YTH-310",
+        "title": "Youth STEM Studio Design",
+        "track": "youth",
+        "relationship": "plan-only",
+        "plan": {
+          "track": "youth",
+          "title": "Youth STEM Studio Design",
+          "path": "institute/coursework/subjects/youth.md",
+          "headingLine": 124,
+          "declaredStatus": "proposed-course",
+          "assignments": 9,
+          "casePracticeItems": 5,
+          "rationaleRows": 5,
+          "sequence": 4
+        },
+        "registrar": null,
+        "legacyPractice": null,
+        "publicPracticeAuthored": 2,
+        "publicPracticeGenerated": 3,
+        "generatedSelfStudyDirectory": true,
+        "academicReadiness": "unverified",
+        "action": "keep existing plan-derived free self-study; no registrar promotion"
+      },
+      {
+        "id": "YTH-320",
+        "title": "Media Literacy and Civic Storytelling",
+        "track": "youth",
+        "relationship": "plan-only",
+        "plan": {
+          "track": "youth",
+          "title": "Media Literacy and Civic Storytelling",
+          "path": "institute/coursework/subjects/youth.md",
+          "headingLine": 163,
+          "declaredStatus": "proposed-course",
+          "assignments": 9,
+          "casePracticeItems": 5,
+          "rationaleRows": 5,
+          "sequence": 5
+        },
+        "registrar": null,
+        "legacyPractice": null,
+        "publicPracticeAuthored": 2,
+        "publicPracticeGenerated": 3,
+        "generatedSelfStudyDirectory": true,
+        "academicReadiness": "unverified",
+        "action": "keep existing plan-derived free self-study; no registrar promotion"
+      },
+      {
+        "id": "YTH-330",
+        "title": "Inclusive Learning Design",
+        "track": "youth",
+        "relationship": "plan-only",
+        "plan": {
+          "track": "youth",
+          "title": "Inclusive Learning Design",
+          "path": "institute/coursework/subjects/youth.md",
+          "headingLine": 202,
+          "declaredStatus": "proposed-course",
+          "assignments": 9,
+          "casePracticeItems": 5,
+          "rationaleRows": 5,
+          "sequence": 6
+        },
+        "registrar": null,
+        "legacyPractice": null,
+        "publicPracticeAuthored": 2,
+        "publicPracticeGenerated": 3,
+        "generatedSelfStudyDirectory": true,
+        "academicReadiness": "unverified",
+        "action": "keep existing plan-derived free self-study; no registrar promotion"
+      },
+      {
+        "id": "YTH-340",
+        "title": "Peer Tutoring Methods",
+        "track": "youth",
+        "relationship": "plan-only",
+        "plan": {
+          "track": "youth",
+          "title": "Peer Tutoring Methods",
+          "path": "institute/coursework/subjects/youth.md",
+          "headingLine": 241,
+          "declaredStatus": "proposed-course",
+          "assignments": 9,
+          "casePracticeItems": 5,
+          "rationaleRows": 5,
+          "sequence": 7
+        },
+        "registrar": null,
+        "legacyPractice": null,
+        "publicPracticeAuthored": 2,
+        "publicPracticeGenerated": 3,
+        "generatedSelfStudyDirectory": true,
+        "academicReadiness": "unverified",
+        "action": "keep existing plan-derived free self-study; no registrar promotion"
+      },
+      {
+        "id": "YTH-350",
+        "title": "Community Program Evaluation",
+        "track": "youth",
+        "relationship": "plan-only",
+        "plan": {
+          "track": "youth",
+          "title": "Community Program Evaluation",
+          "path": "institute/coursework/subjects/youth.md",
+          "headingLine": 280,
+          "declaredStatus": "proposed-course",
+          "assignments": 9,
+          "casePracticeItems": 5,
+          "rationaleRows": 5,
+          "sequence": 8
+        },
+        "registrar": null,
+        "legacyPractice": null,
+        "publicPracticeAuthored": 2,
+        "publicPracticeGenerated": 3,
+        "generatedSelfStudyDirectory": true,
+        "academicReadiness": "unverified",
+        "action": "keep existing plan-derived free self-study; no registrar promotion"
+      },
+      {
+        "id": "YTH-410",
+        "title": "Youth Innovation Capstone",
+        "track": "youth",
+        "relationship": "plan-only",
+        "plan": {
+          "track": "youth",
+          "title": "Youth Innovation Capstone",
+          "path": "institute/coursework/subjects/youth.md",
+          "headingLine": 319,
+          "declaredStatus": "proposed-course",
+          "assignments": 9,
+          "casePracticeItems": 5,
+          "rationaleRows": 5,
+          "sequence": 9
+        },
+        "registrar": null,
+        "legacyPractice": null,
+        "publicPracticeAuthored": 2,
+        "publicPracticeGenerated": 3,
+        "generatedSelfStudyDirectory": true,
+        "academicReadiness": "unverified",
+        "action": "keep existing plan-derived free self-study; no registrar promotion"
+      }
+    ],
+    "programs": [
+      {
+        "id": "DISCOVERY",
+        "title": "Certificate of Discovery",
+        "line": 77,
+        "courseIds": [
+          "DISC-100"
+        ],
+        "withoutNineWeekPlan": []
+      },
+      {
+        "id": "LEARN",
+        "title": "Learning Core Certificate",
+        "line": 78,
+        "courseIds": [
+          "CORE-100"
+        ],
+        "withoutNineWeekPlan": []
+      },
+      {
+        "id": "CDL-PATH",
+        "title": "Commercial Driver Pathway Certificate",
+        "line": 79,
+        "courseIds": [
+          "CORE-100",
+          "CDL-101",
+          "CDL-301"
+        ],
+        "withoutNineWeekPlan": []
+      },
+      {
+        "id": "CAPTAIN-PATH",
+        "title": "Captain Pathway Certificate",
+        "line": 80,
+        "courseIds": [
+          "CORE-100",
+          "CAP-001",
+          "CAP-101"
+        ],
+        "withoutNineWeekPlan": []
+      },
+      {
+        "id": "PILOT-PATH",
+        "title": "Pilot Pathway Certificate",
+        "line": 81,
+        "courseIds": [
+          "CORE-100",
+          "PIL-101",
+          "PIL-201"
+        ],
+        "withoutNineWeekPlan": []
+      },
+      {
+        "id": "BROKER-PATH",
+        "title": "Freight Broker Certificate",
+        "line": 82,
+        "courseIds": [
+          "CORE-100",
+          "BRK-101",
+          "BRK-201"
+        ],
+        "withoutNineWeekPlan": []
+      },
+      {
+        "id": "MULTIMODAL",
+        "title": "Multimodal Logistics Certificate",
+        "line": 83,
+        "courseIds": [
+          "CORE-100",
+          "BRK-101",
+          "BRK-301",
+          "PIL-501"
+        ],
+        "withoutNineWeekPlan": []
+      },
+      {
+        "id": "HEALTH-PATH",
+        "title": "Health Careers Pathway Certificate",
+        "line": 84,
+        "courseIds": [
+          "CORE-100",
+          "MED-101",
+          "MED-110",
+          "MED-130"
+        ],
+        "withoutNineWeekPlan": []
+      },
+      {
+        "id": "EKG-PATH",
+        "title": "EKG Technician Pathway Certificate",
+        "line": 85,
+        "courseIds": [
+          "MED-101",
+          "MED-110",
+          "MED-140"
+        ],
+        "withoutNineWeekPlan": []
+      },
+      {
+        "id": "EMT-PATH",
+        "title": "Emergency Medical Pathway Certificate",
+        "line": 86,
+        "courseIds": [
+          "MED-101",
+          "MED-130",
+          "MED-120",
+          "MED-210"
+        ],
+        "withoutNineWeekPlan": [
+          "MED-210"
+        ]
+      },
+      {
+        "id": "PREMED",
+        "title": "Pre-Medical Foundations Certificate",
+        "line": 87,
+        "courseIds": [
+          "MED-101",
+          "MED-110",
+          "MED-120",
+          "MED-140",
+          "MED-220",
+          "MED-230",
+          "MED-301",
+          "MED-401"
+        ],
+        "withoutNineWeekPlan": []
+      },
+      {
+        "id": "YOUTH",
+        "title": "Learn to Learn Certificate",
+        "line": 88,
+        "courseIds": [
+          "YTH-101",
+          "YTH-201",
+          "YTH-301"
+        ],
+        "withoutNineWeekPlan": []
+      }
+    ]
+  },
+  "navigationTrace": [
+    {
+      "path": "institute/coursework/catalog.mjs",
+      "evidence": "readTrack and courses/directory derive from all subject headings; existing registrar identifiers checked for matching title/track."
+    },
+    {
+      "path": "institute/coursework/build.mjs",
+      "evidence": "buildCampus writes bu-course-list.js from directory and generates campus script; publicPractice provided independently of graded keys."
+    },
+    {
+      "path": "axiom0-casino/floor/institute.js",
+      "evidence": "lines 43–61 render generated classes; lines 72–81 generated study selector; lines 195–198 separate official registrar selector; line 214 selects generated campus destination or legacy practice fallback."
+    },
+    {
+      "path": "institute/coursework/web/study-pass.mjs",
+      "evidence": "local session/device study-pass implementation consumes generated directory; source only, privacy/runtime not validated this run."
+    },
+    {
+      "path": "axiom0-casino/floor/practice.js",
+      "evidence": "legacy selector recognizes operational IDs linked to TESTS; legacy fallback source exists for MED-201/210."
+    },
+    {
+      "path": "institute/coursework/README.md",
+      "evidence": "documents 67 public IDs, free self-study, separate Azure registrar and extra CNA/EMT legacy practice. Documentation is not live proof."
+    },
+    {
+      "path": "institute/coursework/public-practice.mjs",
+      "evidence": "directory-keyed bank, two explicit rows plus three generated metacognitive items per plan; no MED-201/210 generated bank."
+    }
+  ],
+  "prioritizedRemediation": [
+    {
+      "owner": "Doctor Academy faculty",
+      "id": "MED-210",
+      "reason": "EMT-PATH includes this ID, no proposed plan, four existing legacy questions; prioritize adult-only clinical expert review, outcomes/prerequisites, full instruction, accessible narration, practice/rationales, remediation and applied educational case. Do not teach operational clinical protocols to youth or count credential credit.",
+      "status": "queued-not-delivered"
+    },
+    {
+      "owner": "Doctor Academy faculty",
+      "id": "MED-201",
+      "reason": "No proposed plan, three existing legacy questions, not referenced by a current certificate program. Preserve existing route; reconcile and develop adult-safe expert-reviewed content before promotion.",
+      "status": "queued-not-delivered"
+    },
+    {
+      "owner": "STEM curriculum faculty",
+      "id": null,
+      "reason": "Private Site actual course IDs and 59-game lesson completeness remain unverified. Next STEM change must confirm relevant actual ID or use a non-colliding provisional handoff identifier; focus fully developed action-based lesson.",
+      "status": "queued-not-delivered"
+    },
+    {
+      "owner": "Assessment faculty",
+      "id": null,
+      "reason": "Review separate formative/graded keys against outcomes and authentic case objectives; no test questions in simulator rooms, validate existing item accuracy with expert review as appropriate.",
+      "status": "queued-not-delivered"
+    },
+    {
+      "owner": "Career readiness faculty",
+      "id": "BBU-CAREER-CDL-003",
+      "reason": "Keep two existing adult handoffs separate from public youth catalog, source freshness and instructor/dispatch review, no real navigation or licensure claims.",
+      "status": "held-existing-handoff"
+    },
+    {
+      "owner": "Academic QA",
+      "id": null,
+      "reason": "Independent browser/mobile/keyboard/captions/reflow, link and synthetic enrollment/local pass tests; verify age separation and actual content before school-only publication. Never use real learner data.",
+      "status": "blocked-execution"
+    }
+  ],
+  "readinessGate": {
+    "required": [
+      "Measurable outcomes and appropriate level/prerequisites",
+      "Fully written source-cited instruction and worked examples",
+      "Action-based accessible practice, narrated media/transcript and alternate mode",
+      "Original aligned formative and summative assessment, rationales, mastery criteria and remediation",
+      "Authentic capstone where applicable",
+      "Age segregation; qualified human review for clinical, safety or credential stakes",
+      "Independent browser/mobile/keyboard/captions/link QA; privacy/access and school-only release isolation"
+    ],
+    "allCurrentRows": "unverified",
+    "noAutoPromotion": true,
+    "accessibilityReference": {
+      "authority": "W3C",
+      "document": "Web Content Accessibility Guidelines (WCAG) 2.1",
+      "url": "https://www.w3.org/TR/WCAG21/",
+      "reviewed": "2026-12-29",
+      "applicableChecks": [
+        "2.1.1 Keyboard",
+        "2.1.2 No Keyboard Trap",
+        "1.2.2 Captions (Prerecorded), when applicable",
+        "1.4.10 Reflow, when applicable"
+      ],
+      "status": "reference only; no conformance assessment"
+    }
+  },
+  "tests": {
+    "runner": "institute/coursework/academic-audit/verify-catalog-crosswalk-20261229.mjs",
+    "reproduce": "node institute/coursework/academic-audit/verify-catalog-crosswalk-20261229.mjs (from exact reserve checkout)",
+    "executed": "Pure JS derive and fixtures executed in V8 connector tool; source pins fetched/matched at both school and reserve parent; independent specialist performed separately written structural audit. Node wrapper included for reproduction, not executed (executor unavailable). No browser or live tests.",
+    "positive": [
+      "69 unique union IDs",
+      "67 plan directory IDs",
+      "37 registrar IDs",
+      "35 exact matches",
+      "32 free self-study plan-only",
+      "2 registrar-only, specific IDs",
+      "CNA 3 existing legacy items",
+      "EMT 4 existing legacy items",
+      "all plans have 9 assignments, 5 case items, 5 keys",
+      "all plan public banks 2+3, no registrar-only public banks",
+      "12 programs, 40 references",
+      "only EMT-PATH contains missing plan",
+      "no ready course inferred",
+      "deterministic rerun"
+    ],
+    "negativeRejected": [
+      "duplicate plan ID",
+      "lowercase plan ID",
+      "malformed plan heading",
+      "matched title drift",
+      "missing plan source",
+      "bad assignment number",
+      "unrecognized completion label",
+      "registrar/floor disagreement",
+      "duplicate registrar ID",
+      "unknown registrar track",
+      "dangling certificate reference",
+      "duplicate certificate reference",
+      "duplicate certificate",
+      "missing legacy bank",
+      "unknown legacy course",
+      "duplicate legacy bank",
+      "unknown public practice course",
+      "missing public practice row",
+      "malformed public practice row",
+      "public practice mapping drift",
+      "generated practice count drift"
+    ],
+    "scope": "Parser/structure only. No answer correctness, pedagogical effectiveness, accessibility, security, runtime or validation of physical fidelity."
+  },
+  "release": {
+    "state": "held",
+    "reserveTarget": "school/academic-catalog-crosswalk-20261229",
+    "main": {
+      "sha": "0de1b22e08a82f660b7c8807d7bea73c56a80009",
+      "cloudflareRun": 52480661873,
+      "cloudflareResult": "success",
+      "azureRun": 52480661885,
+      "azureResult": "failure"
+    },
+    "school": {
+      "sha": "194eb8022aa24a0db9316f13481be3345e9e14d1",
+      "historicalWorkerRun": 52068503539,
+      "workerResult": "success",
+      "qaRun": 52068503543,
+      "qaResult": "failure: Azure integration; historical isolated browser passed"
+    },
+    "cdlReserve": "ed32a26704756eaf04a8c0181f5171a1bb3039cf",
+    "workflowAudit": "27 unique current workflow definitions fetched, 25 school and parent identical, 25 main; new reserve branch does not match observed push triggers. No PR, dispatch, main or release push. Prior successes do not validate this crosswalk.",
+    "openPRs": "35 draft PRs target exact school release; one draft #461 targets CDL; searches for academic/Doctor Academy open PRs returned zero. No concurrent course edit performed.",
+    "reason": "Private Sites source checkout and execution unavailable; no tested publishable course changes. No deploy, learner data, payment or shared game changes."
+  },
+  "specialistCheckpoint": {
+    "rosterCommit": "ed32a26704756eaf04a8c0181f5171a1bb3039cf",
+    "rosterPath": "institute/SIMKIT-WORKFORCE.json",
+    "rosterBlob": "6aeb80aff3bccb3024238a086678c96bbd93196f",
+    "simkitDocBlob": "940121e9272d17abdc17a4c6c24ada35bf0aa098",
+    "latestDraftPR": 515,
+    "matrixCommit": "7d068f80c8fc8793398107d1809fbe2feb1a0903",
+    "matrixPath": "docs/engineering/simulation-standards-coverage-20261229-0248-metalwork.json",
+    "matrixBlob": "ab5f406280cf6d968ea91c9c17f7fca11afab394",
+    "entries": 27,
+    "datedPasses": 23,
+    "restricted": 4,
+    "nextEligible": "construction",
+    "lastPassReported": "2026-12-28T06:54:00-06:00",
+    "status": "read-only handoff; no simulator physics or action-room change. Keep separate formal assessments, require measured simulation evidence and release gate."
+  },
+  "privacy": {
+    "sourceOnly": true,
+    "piiCollected": false,
+    "recordsChanged": false,
+    "newSpend": false,
+    "actualStudentProgress": null,
+    "centralizedRecordsAuthorized": false
+  }
+}

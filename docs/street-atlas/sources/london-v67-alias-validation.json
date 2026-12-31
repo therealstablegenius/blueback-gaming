@@ -1,0 +1,19 @@
+{
+  "alias_observations": 2447,
+  "alias_ways": 2431,
+  "gameplay_verified": 0,
+  "identity_merges": 0,
+  "new_playable_identities": 0,
+  "passed": true,
+  "runtime_mapped": 0,
+  "shared_node_review_pairs": 52,
+  "source_ways": 124714,
+  "status_counts": {
+    "explicit_alias_no_screened_primary_target": 751,
+    "explicit_alias_target_shared_source_node_review": 84,
+    "historical_alias_hold": 484,
+    "normalized_variant_same_group": 816,
+    "primary_name_in_other_borough_hold": 105,
+    "same_borough_primary_name_no_shared_node_hold": 207
+  }
+}

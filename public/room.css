@@ -168,3 +168,15 @@ body.room-page.focused[data-game="dominoes"] #game-controls button {min-height:4
 .room-page.solitaire-choice #room-setup .section-intro :is(a,button){min-height:44px;display:grid;place-items:center;text-align:center}
 .room-page.solitaire-choice #room-setup .section-intro [hidden]{display:none!important}
 @media(max-width:640px){.room-page.solitaire-choice #room-setup .section-intro{grid-template-columns:1fr}}
+
+/* Read-only public chain inspection. Existing turn and hand controls are unchanged. */
+.room-page[data-game="dominoes"] .domino-inspector{display:grid;gap:6px;margin:8px 0;min-width:0}
+.room-page[data-game="dominoes"] .domino-inspector-summary{margin:0;color:#fff3d8;font-weight:750;text-align:center;font-variant-numeric:tabular-nums}
+.room-page[data-game="dominoes"] .domino-view-controls{display:flex;flex-wrap:wrap;gap:6px;justify-content:center}
+.room-page[data-game="dominoes"] .domino-view-controls button{min-height:44px;padding:7px 12px;flex:0 1 auto}
+.room-page[data-game="dominoes"] .domino-view-controls button[hidden]{display:none}
+.room-page[data-game="dominoes"] .domino-view-controls button[aria-pressed="true"]{border-color:#ffc878;color:#fff3d8;background:#4c361e}
+.room-page[data-game="dominoes"] .domino-chain.domino-inspect{box-sizing:border-box;max-width:100%;justify-content:flex-start;flex-wrap:nowrap;overflow-x:auto;overscroll-behavior-x:contain;scroll-behavior:auto;scrollbar-color:#c49963 #24221f;padding:12px 8px 14px;gap:7px;min-height:86px}
+.room-page[data-game="dominoes"] .domino-chain.domino-inspect .domino{width:108px;height:54px;min-height:54px}
+.room-page[data-game="dominoes"] .domino-chain.domino-inspect .domino-pip{width:9px;height:9px}
+.room-page[data-game="dominoes"] :is(.domino-chain,.domino-view-controls button):focus-visible{outline:2px solid #fff;outline-offset:2px}

@@ -1,0 +1,24 @@
+sequence,act,title,original_chapter,style,audio_guide,filter_hz,stereo_pan,hush_seconds
+1,1,The Still House,1,Symmetric tracking,ACT1_fridge_60hz_hum.wav,3600,0,0.0
+2,1,The Discovery,1,Silence and sharp focus,ACT1_sub_pulse_40hz.wav,2200,0,1.05
+3,1,The Breach,2,Fragmented cuts,ACT1_table_breach_LR.wav,4200,0.6,0.42
+4,1,Porch to Alley,2,Expressionist oblique shadows,runtime procedural ambience only,3000,-0.25,0.15
+5,1,Freight Line,2,Cold industrial corridor,runtime procedural ambience only,1700,-0.65,0.1
+6,1,Leaving Concrete,2,Receding ambience,runtime procedural ambience only,1500,-0.3,0.15
+7,2,Drainage Creek,3,Low gliding waterline,ACT2_creek_slapback_bed.wav,1900,0,0.0
+8,2,In the Brush,3,Still oblique framing,ACT2_brush_snuffle_R.wav,2500,0.8,0.95
+9,2,Mouth of the Cave,4,Expressionist limestone,runtime procedural ambience only,1100,0,0.15
+10,2,The Squeeze,4,Compressed claustrophobic framing,ACT2_cave_stone_scrape_binaural.wav,900,-0.1,0.2
+11,2,The Swarm,4,"Moving pools of light, no strobe",ACT2_swarm_chitin_4_9khz.wav,4400,0.25,0.1
+12,2,Underground Drop,5,Silhouette and distant depth,ACT2_pebble_drop_3s_tail.wav,1200,0,3.0
+13,2,The Cliff Edge,6,Forced-perspective ledge,runtime procedural ambience only,1700,-0.2,0.35
+14,3,The Blind Jump,7,Dark cut into water,ACT3_jump_lpf300_thump.wav,300,0,0.25
+15,3,Under the Current,8,Submerged camera and muffled sound,runtime procedural ambience only,300,0,0.0
+16,3,River Gauntlet,9,Restrained creature silhouettes,runtime procedural ambience only,1050,-0.15,0.12
+17,3,Washing Ashore,10,Ground-level revelation,ACT3_latch_click_dry.wav,2800,0.25,0.8
+18,3,Capture & Execution,11,Hard cut to black,ACT3_tinnitus_8khz_decay6s.wav,900,0,0.5
+19,4,Waking Below Ground,12,Cold sterile corridor,ACT4_ballast_120hz_buzz.wav,1700,0,0.2
+20,4,Subterranean Doctor,12,Cold symmetry,runtime procedural ambience only,2100,0,0.1
+21,4,The Trade,12,Mechanical clinical stillness,ACT4_suction_pump_1hz.wav,1300,0,0.6
+22,4,Stitched & Hollow,12,"Slow widening, cold light",ACT4_hollow_heartbeat_110hz.wav,400,0,0.2
+23,4,Dawn / West Bottoms,13,Long expressive dawn frame,runtime procedural ambience only,1700,0,0.0

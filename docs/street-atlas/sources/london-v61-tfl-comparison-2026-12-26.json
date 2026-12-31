@@ -1,0 +1,4174 @@
+{
+  "source": "https://gis-tfl.opendata.arcgis.com/datasets/TfL::transport-for-london-road-network-tlrn-1/explore",
+  "layer": "https://services1.arcgis.com/YswvgzOodUvqkoCN/arcgis/rest/services/Transport_for_London_Road_Network__TLRN_/FeatureServer/19",
+  "datasetId": "6a758705f48c4b6c95af28c5a828109e",
+  "license": "https://www.nationalarchives.gov.uk/doc/open-government-licence/version/3/",
+  "terms": "https://tfl.gov.uk/corporate/terms-and-conditions/transport-data-service",
+  "attribution": "Transport for London",
+  "layerLastEdit": "2026-12-23T17:11:17.667000+00:00",
+  "retrieved": "2026-12-26 CST",
+  "boundsWgs84": [
+    -0.1295,
+    51.499,
+    -0.073,
+    51.514
+  ],
+  "sourceCRS": "EPSG:27700; returned EPSG:4326",
+  "featuresRetrieved": 845,
+  "layerSHA256": "a7fc78354d30b3af6614ceb4649fa0ef908cc27a2684fe8b1d5ae988b38c7de8",
+  "featuresSHA256": "8882f21c72e992fd8d066948323566aa8d9eaf55355ede323c99b63c8e4815c5",
+  "method": "For each 25%, 50%, 75% point on qualifying OSM source legs, local metric point-to-segment distance to nearest exact case-normalized same-name TfL TLRN centerline. 12m comparison threshold, not survey or lane/grade accuracy. TLRN omits non-red-route roads; unmatched checkpoints are not failures.",
+  "ways": [
+    {
+      "street": "Bread Street",
+      "sourceOsmWayId": 3709268,
+      "sourceOsmUrl": "https://www.openstreetmap.org/way/3709268",
+      "samples": 9,
+      "sameNameSamples": 0,
+      "within12M": 0,
+      "medianM": null,
+      "maxM": null,
+      "checkpoints": [
+        {
+          "coordinates": [
+            -0.09454821161882496,
+            51.513966025
+          ],
+          "status": "no same-name TLRN reference"
+        },
+        {
+          "coordinates": [
+            -0.0945619077458833,
+            51.51393205
+          ],
+          "status": "no same-name TLRN reference"
+        },
+        {
+          "coordinates": [
+            -0.09457560387294164,
+            51.513898075
+          ],
+          "status": "no same-name TLRN reference"
+        },
+        {
+          "coordinates": [
+            -0.0946551,
+            51.51371025
+          ],
+          "status": "no same-name TLRN reference"
+        },
+        {
+          "coordinates": [
+            -0.0947209,
+            51.5135564
+          ],
+          "status": "no same-name TLRN reference"
+        },
+        {
+          "coordinates": [
+            -0.0947867,
+            51.513402549999995
+          ],
+          "status": "no same-name TLRN reference"
+        },
+        {
+          "coordinates": [
+            -0.09485642500000001,
+            51.5132401
+          ],
+          "status": "no same-name TLRN reference"
+        },
+        {
+          "coordinates": [
+            -0.09486035000000001,
+            51.5132315
+          ],
+          "status": "no same-name TLRN reference"
+        },
+        {
+          "coordinates": [
+            -0.094864275,
+            51.5132229
+          ],
+          "status": "no same-name TLRN reference"
+        }
+      ]
+    },
+    {
+      "street": "Princes Street",
+      "sourceOsmWayId": 3712716,
+      "sourceOsmUrl": "https://www.openstreetmap.org/way/3712716",
+      "samples": 6,
+      "sameNameSamples": 0,
+      "within12M": 0,
+      "medianM": null,
+      "maxM": null,
+      "checkpoints": [
+        {
+          "coordinates": [
+            -0.08934738907500242,
+            51.513995175000005
+          ],
+          "status": "no same-name TLRN reference"
+        },
+        {
+          "coordinates": [
+            -0.08934402605000161,
+            51.51399035
+          ],
+          "status": "no same-name TLRN reference"
+        },
+        {
+          "coordinates": [
+            -0.0893406630250008,
+            51.513985524999995
+          ],
+          "status": "no same-name TLRN reference"
+        },
+        {
+          "coordinates": [
+            -0.089330675,
+            51.5139712
+          ],
+          "status": "no same-name TLRN reference"
+        },
+        {
+          "coordinates": [
+            -0.08932404999999999,
+            51.513961699999996
+          ],
+          "status": "no same-name TLRN reference"
+        },
+        {
+          "coordinates": [
+            -0.08931742499999999,
+            51.5139522
+          ],
+          "status": "no same-name TLRN reference"
+        }
+      ]
+    },
+    {
+      "street": "Cheapside",
+      "sourceOsmWayId": 3998353,
+      "sourceOsmUrl": "https://www.openstreetmap.org/way/3998353",
+      "samples": 9,
+      "sameNameSamples": 0,
+      "within12M": 0,
+      "medianM": null,
+      "maxM": null,
+      "checkpoints": [
+        {
+          "coordinates": [
+            -0.093099075,
+            51.513948575
+          ],
+          "status": "no same-name TLRN reference"
+        },
+        {
+          "coordinates": [
+            -0.09313294999999999,
+            51.51395415
+          ],
+          "status": "no same-name TLRN reference"
+        },
+        {
+          "coordinates": [
+            -0.093166825,
+            51.513959725
+          ],
+          "status": "no same-name TLRN reference"
+        },
+        {
+          "coordinates": [
+            -0.093241325,
+            51.513972425000006
+          ],
+          "status": "no same-name TLRN reference"
+        },
+        {
+          "coordinates": [
+            -0.09328195,
+            51.51397955
+          ],
+          "status": "no same-name TLRN reference"
+        },
+        {
+          "coordinates": [
+            -0.09332257499999999,
+            51.513986675
+          ],
+          "status": "no same-name TLRN reference"
+        },
+        {
+          "coordinates": [
+            -0.09337267444649643,
+            51.51399535
+          ],
+          "status": "no same-name TLRN reference"
+        },
+        {
+          "coordinates": [
+            -0.09338214889299284,
+            51.5139969
+          ],
+          "status": "no same-name TLRN reference"
+        },
+        {
+          "coordinates": [
+            -0.09339162333948928,
+            51.51399845
+          ],
+          "status": "no same-name TLRN reference"
+        }
+      ]
+    },
+    {
+      "street": "Upper Marsh",
+      "sourceOsmWayId": 4253901,
+      "sourceOsmUrl": "https://www.openstreetmap.org/way/4253901",
+      "samples": 3,
+      "sameNameSamples": 0,
+      "within12M": 0,
+      "medianM": null,
+      "maxM": null,
+      "checkpoints": [
+        {
+          "coordinates": [
+            -0.11636202293947065,
+            51.499035375000005
+          ],
+          "status": "no same-name TLRN reference"
+        },
+        {
+          "coordinates": [
+            -0.11634851529298043,
+            51.49907075
+          ],
+          "status": "no same-name TLRN reference"
+        },
+        {
+          "coordinates": [
+            -0.11633500764649021,
+            51.499106125
+          ],
+          "status": "no same-name TLRN reference"
+        }
+      ]
+    },
+    {
+      "street": "Chancery Lane",
+      "sourceOsmWayId": 4255356,
+      "sourceOsmUrl": "https://www.openstreetmap.org/way/4255356",
+      "samples": 6,
+      "sameNameSamples": 0,
+      "within12M": 0,
+      "medianM": null,
+      "maxM": null,
+      "checkpoints": [
+        {
+          "coordinates": [
+            -0.11106075,
+            51.513846175
+          ],
+          "status": "no same-name TLRN reference"
+        },
+        {
+          "coordinates": [
+            -0.1110678,
+            51.513867250000004
+          ],
+          "status": "no same-name TLRN reference"
+        },
+        {
+          "coordinates": [
+            -0.11107485,
+            51.513888325
+          ],
+          "status": "no same-name TLRN reference"
+        },
+        {
+          "coordinates": [
+            -0.11109011242071908,
+            51.51393205
+          ],
+          "status": "no same-name TLRN reference"
+        },
+        {
+          "coordinates": [
+            -0.11109832484143814,
+            51.5139547
+          ],
+          "status": "no same-name TLRN reference"
+        },
+        {
+          "coordinates": [
+            -0.11110653726215722,
+            51.513977350000005
+          ],
+          "status": "no same-name TLRN reference"
+        }
+      ]
+    },
+    {
+      "street": "Milcote Street",
+      "sourceOsmWayId": 4255743,
+      "sourceOsmUrl": "https://www.openstreetmap.org/way/4255743",
+      "samples": 12,
+      "sameNameSamples": 0,
+      "within12M": 0,
+      "medianM": null,
+      "maxM": null,
+      "checkpoints": [
+        {
+          "coordinates": [
+            -0.1029585718138279,
+            51.499049075
+          ],
+          "status": "no same-name TLRN reference"
+        },
+        {
+          "coordinates": [
+            -0.10301234787588527,
+            51.49909815
+          ],
+          "status": "no same-name TLRN reference"
+        },
+        {
+          "coordinates": [
+            -0.10306612393794264,
+            51.499147225
+          ],
+          "status": "no same-name TLRN reference"
+        },
+        {
+          "coordinates": [
+            -0.10315225,
+            51.499224475
+          ],
+          "status": "no same-name TLRN reference"
+        },
+        {
+          "coordinates": [
+            -0.10317609999999999,
+            51.499246150000005
+          ],
+          "status": "no same-name TLRN reference"
+        },
+        {
+          "coordinates": [
+            -0.10319995,
+            51.499267825000004
+          ],
+          "status": "no same-name TLRN reference"
+        },
+        {
+          "coordinates": [
+            -0.10323452500000001,
+            51.499299825
+          ],
+          "status": "no same-name TLRN reference"
+        },
+        {
+          "coordinates": [
+            -0.10324525000000001,
+            51.49931015
+          ],
+          "status": "no same-name TLRN reference"
+        },
+        {
+          "coordinates": [
+            -0.103255975,
+            51.499320475000005
+          ],
+          "status": "no same-name TLRN reference"
+        },
+        {
+          "coordinates": [
+            -0.103310075,
+            51.4993725
+          ],
+          "status": "no same-name TLRN reference"
+        },
+        {
+          "coordinates": [
+            -0.10335345,
+            51.499414200000004
+          ],
+          "status": "no same-name TLRN reference"
+        },
+        {
+          "coordinates": [
+            -0.103396825,
+            51.4994559
+          ],
+          "status": "no same-name TLRN reference"
+        }
+      ]
+    },
+    {
+      "street": "Gerridge Street",
+      "sourceOsmWayId": 4255746,
+      "sourceOsmUrl": "https://www.openstreetmap.org/way/4255746",
+      "samples": 3,
+      "sameNameSamples": 0,
+      "within12M": 0,
+      "medianM": null,
+      "maxM": null,
+      "checkpoints": [
+        {
+          "coordinates": [
+            -0.10832955081149133,
+            51.499014200000005
+          ],
+          "status": "no same-name TLRN reference"
+        },
+        {
+          "coordinates": [
+            -0.10835896720766089,
+            51.4990284
+          ],
+          "status": "no same-name TLRN reference"
+        },
+        {
+          "coordinates": [
+            -0.10838838360383043,
+            51.499042599999996
+          ],
+          "status": "no same-name TLRN reference"
+        }
+      ]
+    },
+    {
+      "street": "Creechurch Lane",
+      "sourceOsmWayId": 4551647,
+      "sourceOsmUrl": "https://www.openstreetmap.org/way/4551647",
+      "samples": 3,
+      "sameNameSamples": 0,
+      "within12M": 0,
+      "medianM": null,
+      "maxM": null,
+      "checkpoints": [
+        {
+          "coordinates": [
+            -0.0790453239653499,
+            51.51395635
+          ],
+          "status": "no same-name TLRN reference"
+        },
+        {
+          "coordinates": [
+            -0.07903064793069978,
+            51.513970900000004
+          ],
+          "status": "no same-name TLRN reference"
+        },
+        {
+          "coordinates": [
+            -0.07901597189604967,
+            51.51398545
+          ],
+          "status": "no same-name TLRN reference"
+        }
+      ]
+    },
+    {
+      "street": "Kemble Street",
+      "sourceOsmWayId": 4615506,
+      "sourceOsmUrl": "https://www.openstreetmap.org/way/4615506",
+      "samples": 9,
+      "sameNameSamples": 0,
+      "within12M": 0,
+      "medianM": null,
+      "maxM": null,
+      "checkpoints": [
+        {
+          "coordinates": [
+            -0.120072975,
+            51.513722650000005
+          ],
+          "status": "no same-name TLRN reference"
+        },
+        {
+          "coordinates": [
+            -0.12007065,
+            51.5137329
+          ],
+          "status": "no same-name TLRN reference"
+        },
+        {
+          "coordinates": [
+            -0.120068325,
+            51.513743149999996
+          ],
+          "status": "no same-name TLRN reference"
+        },
+        {
+          "coordinates": [
+            -0.12006275000000001,
+            51.513756425
+          ],
+          "status": "no same-name TLRN reference"
+        },
+        {
+          "coordinates": [
+            -0.12005950000000001,
+            51.513759449999995
+          ],
+          "status": "no same-name TLRN reference"
+        },
+        {
+          "coordinates": [
+            -0.12005625,
+            51.513762475
+          ],
+          "status": "no same-name TLRN reference"
+        },
+        {
+          "coordinates": [
+            -0.11999014365183167,
+            51.513824125
+          ],
+          "status": "no same-name TLRN reference"
+        },
+        {
+          "coordinates": [
+            -0.11992728730366331,
+            51.51388275
+          ],
+          "status": "no same-name TLRN reference"
+        },
+        {
+          "coordinates": [
+            -0.11986443095549495,
+            51.513941375
+          ],
+          "status": "no same-name TLRN reference"
+        }
+      ]
+    },
+    {
+      "street": "Pearman Street",
+      "sourceOsmWayId": 23485871,
+      "sourceOsmUrl": "https://www.openstreetmap.org/way/23485871",
+      "samples": 9,
+      "sameNameSamples": 0,
+      "within12M": 0,
+      "medianM": null,
+      "maxM": null,
+      "checkpoints": [
+        {
+          "coordinates": [
+            -0.1094053,
+            51.499810000000004
+          ],
+          "status": "no same-name TLRN reference"
+        },
+        {
+          "coordinates": [
+            -0.10941329999999999,
+            51.4997968
+          ],
+          "status": "no same-name TLRN reference"
+        },
+        {
+          "coordinates": [
+            -0.1094213,
+            51.4997836
+          ],
+          "status": "no same-name TLRN reference"
+        },
+        {
+          "coordinates": [
+            -0.1095389,
+            51.499591200000005
+          ],
+          "status": "no same-name TLRN reference"
+        },
+        {
+          "coordinates": [
+            -0.1096485,
+            51.49941200000001
+          ],
+          "status": "no same-name TLRN reference"
+        },
+        {
+          "coordinates": [
+            -0.1097581,
+            51.4992328
+          ],
+          "status": "no same-name TLRN reference"
+        },
+        {
+          "coordinates": [
+            -0.10987579238683123,
+            51.4990402
+          ],
+          "status": "no same-name TLRN reference"
+        },
+        {
+          "coordinates": [
+            -0.10988388477366245,
+            51.4990268
+          ],
+          "status": "no same-name TLRN reference"
+        },
+        {
+          "coordinates": [
+            -0.10989197716049368,
+            51.4990134
+          ],
+          "status": "no same-name TLRN reference"
+        }
+      ]
+    },
+    {
+      "street": "Morley Street",
+      "sourceOsmWayId": 23486242,
+      "sourceOsmUrl": "https://www.openstreetmap.org/way/23486242",
+      "samples": 3,
+      "sameNameSamples": 0,
+      "within12M": 0,
+      "medianM": null,
+      "maxM": null,
+      "checkpoints": [
+        {
+          "coordinates": [
+            -0.10911573463709615,
+            51.499077775
+          ],
+          "status": "no same-name TLRN reference"
+        },
+        {
+          "coordinates": [
+            -0.1090676897580641,
+            51.49915555
+          ],
+          "status": "no same-name TLRN reference"
+        },
+        {
+          "coordinates": [
+            -0.10901964487903205,
+            51.499233325
+          ],
+          "status": "no same-name TLRN reference"
+        }
+      ]
+    },
+    {
+      "street": "Trinity Street",
+      "sourceOsmWayId": 24396782,
+      "sourceOsmUrl": "https://www.openstreetmap.org/way/24396782",
+      "samples": 21,
+      "sameNameSamples": 0,
+      "within12M": 0,
+      "medianM": null,
+      "maxM": null,
+      "checkpoints": [
+        {
+          "coordinates": [
+            -0.09497435,
+            51.499588375
+          ],
+          "status": "no same-name TLRN reference"
+        },
+        {
+          "coordinates": [
+            -0.0949285,
+            51.49956535
+          ],
+          "status": "no same-name TLRN reference"
+        },
+        {
+          "coordinates": [
+            -0.09488265,
+            51.499542325
+          ],
+          "status": "no same-name TLRN reference"
+        },
+        {
+          "coordinates": [
+            -0.09479335,
+            51.499506675000006
+          ],
+          "status": "no same-name TLRN reference"
+        },
+        {
+          "coordinates": [
+            -0.0947499,
+            51.49949405
+          ],
+          "status": "no same-name TLRN reference"
+        },
+        {
+          "coordinates": [
+            -0.09470645,
+            51.499481425
+          ],
+          "status": "no same-name TLRN reference"
+        },
+        {
+          "coordinates": [
+            -0.094629375,
+            51.499458425
+          ],
+          "status": "no same-name TLRN reference"
+        },
+        {
+          "coordinates": [
+            -0.09459575,
+            51.49944805
+          ],
+          "status": "no same-name TLRN reference"
+        },
+        {
+          "coordinates": [
+            -0.094562125,
+            51.499437675
+          ],
+          "status": "no same-name TLRN reference"
+        },
+        {
+          "coordinates": [
+            -0.0944908,
+            51.499415025000005
+          ],
+          "status": "no same-name TLRN reference"
+        },
+        {
+          "coordinates": [
+            -0.0944531,
+            51.49940275
+          ],
+          "status": "no same-name TLRN reference"
+        },
+        {
+          "coordinates": [
+            -0.0944154,
+            51.499390475
+          ],
+          "status": "no same-name TLRN reference"
+        },
+        {
+          "coordinates": [
+            -0.09432019999999999,
+            51.499357025
+          ],
+          "status": "no same-name TLRN reference"
+        },
+        {
+          "coordinates": [
+            -0.0942627,
+            51.49933585
+          ],
+          "status": "no same-name TLRN reference"
+        },
+        {
+          "coordinates": [
+            -0.0942052,
+            51.499314675
+          ],
+          "status": "no same-name TLRN reference"
+        },
+        {
+          "coordinates": [
+            -0.094071725,
+            51.49926595
+          ],
+          "status": "no same-name TLRN reference"
+        },
+        {
+          "coordinates": [
+            -0.09399575,
+            51.499238399999996
+          ],
+          "status": "no same-name TLRN reference"
+        },
+        {
+          "coordinates": [
+            -0.09391977500000001,
+            51.49921085
+          ],
+          "status": "no same-name TLRN reference"
+        },
+        {
+          "coordinates": [
+            -0.09372748691683669,
+            51.499137475
+          ],
+          "status": "no same-name TLRN reference"
+        },
+        {
+          "coordinates": [
+            -0.09361117383367337,
+            51.49909165
+          ],
+          "status": "no same-name TLRN reference"
+        },
+        {
+          "coordinates": [
+            -0.09349486075051004,
+            51.499045825
+          ],
+          "status": "no same-name TLRN reference"
+        }
+      ]
+    },
+    {
+      "street": "Shad Thames",
+      "sourceOsmWayId": 24841799,
+      "sourceOsmUrl": "https://www.openstreetmap.org/way/24841799",
+      "samples": 6,
+      "sameNameSamples": 0,
+      "within12M": 0,
+      "medianM": null,
+      "maxM": null,
+      "checkpoints": [
+        {
+          "coordinates": [
+            -0.0732528,
+            51.501104174999995
+          ],
+          "status": "no same-name TLRN reference"
+        },
+        {
+          "coordinates": [
+            -0.0732174,
+            51.50111845
+          ],
+          "status": "no same-name TLRN reference"
+        },
+        {
+          "coordinates": [
+            -0.073182,
+            51.501132725000005
+          ],
+          "status": "no same-name TLRN reference"
+        },
+        {
+          "coordinates": [
+            -0.07310995,
+            51.50116712555468
+          ],
+          "status": "no same-name TLRN reference"
+        },
+        {
+          "coordinates": [
+            -0.07307330000000001,
+            51.50118725110936
+          ],
+          "status": "no same-name TLRN reference"
+        },
+        {
+          "coordinates": [
+            -0.07303665,
+            51.50120737666403
+          ],
+          "status": "no same-name TLRN reference"
+        }
+      ]
+    },
+    {
+      "street": "Kingsway",
+      "sourceOsmWayId": 25803163,
+      "sourceOsmUrl": "https://www.openstreetmap.org/way/25803163",
+      "samples": 6,
+      "sameNameSamples": 0,
+      "within12M": 0,
+      "medianM": null,
+      "maxM": null,
+      "checkpoints": [
+        {
+          "coordinates": [
+            -0.1177247,
+            51.513462499999996
+          ],
+          "status": "no same-name TLRN reference"
+        },
+        {
+          "coordinates": [
+            -0.11776819999999999,
+            51.513520099999994
+          ],
+          "status": "no same-name TLRN reference"
+        },
+        {
+          "coordinates": [
+            -0.11781169999999999,
+            51.5135777
+          ],
+          "status": "no same-name TLRN reference"
+        },
+        {
+          "coordinates": [
+            -0.11791812524349965,
+            51.513726475
+          ],
+          "status": "no same-name TLRN reference"
+        },
+        {
+          "coordinates": [
+            -0.11798105048699932,
+            51.51381765
+          ],
+          "status": "no same-name TLRN reference"
+        },
+        {
+          "coordinates": [
+            -0.11804397573049899,
+            51.513908825
+          ],
+          "status": "no same-name TLRN reference"
+        }
+      ]
+    },
+    {
+      "street": "Druid Street",
+      "sourceOsmWayId": 26163261,
+      "sourceOsmUrl": "https://www.openstreetmap.org/way/26163261",
+      "samples": 6,
+      "sameNameSamples": 6,
+      "within12M": 0,
+      "medianM": 193.1945,
+      "maxM": 198.5577,
+      "checkpoints": [
+        {
+          "coordinates": [
+            -0.07388902218649758,
+            51.499004
+          ],
+          "offsetM": 198.5577,
+          "tflObjectId": 3260361,
+          "tflTOID": "5000005309363717",
+          "within12M": false,
+          "comparisonStatus": "same name only on remote TLRN section; local coverage unconfirmed"
+        },
+        {
+          "coordinates": [
+            -0.0738963147909984,
+            51.499008
+          ],
+          "offsetM": 197.8852,
+          "tflObjectId": 3260361,
+          "tflTOID": "5000005309363717",
+          "within12M": false,
+          "comparisonStatus": "same name only on remote TLRN section; local coverage unconfirmed"
+        },
+        {
+          "coordinates": [
+            -0.0739036073954992,
+            51.499012
+          ],
+          "offsetM": 197.2127,
+          "tflObjectId": 3260361,
+          "tflTOID": "5000005309363717",
+          "within12M": false,
+          "comparisonStatus": "same name only on remote TLRN section; local coverage unconfirmed"
+        },
+        {
+          "coordinates": [
+            -0.073990825,
+            51.49905975
+          ],
+          "offsetM": 189.1762,
+          "tflObjectId": 3260361,
+          "tflTOID": "5000005309363717",
+          "within12M": false,
+          "comparisonStatus": "same name only on remote TLRN section; local coverage unconfirmed"
+        },
+        {
+          "coordinates": [
+            -0.07407074999999999,
+            51.499103500000004
+          ],
+          "offsetM": 181.8121,
+          "tflObjectId": 3260361,
+          "tflTOID": "5000005309363717",
+          "within12M": false,
+          "comparisonStatus": "same name only on remote TLRN section; local coverage unconfirmed"
+        },
+        {
+          "coordinates": [
+            -0.074150675,
+            51.49914725
+          ],
+          "offsetM": 174.4481,
+          "tflObjectId": 3260361,
+          "tflTOID": "5000005309363717",
+          "within12M": false,
+          "comparisonStatus": "same name only on remote TLRN section; local coverage unconfirmed"
+        }
+      ]
+    },
+    {
+      "street": "Long Acre",
+      "sourceOsmWayId": 31476941,
+      "sourceOsmUrl": "https://www.openstreetmap.org/way/31476941",
+      "samples": 12,
+      "sameNameSamples": 0,
+      "within12M": 0,
+      "medianM": null,
+      "maxM": null,
+      "checkpoints": [
+        {
+          "coordinates": [
+            -0.12295669732502909,
+            51.513974950000005
+          ],
+          "status": "no same-name TLRN reference"
+        },
+        {
+          "coordinates": [
+            -0.12299729821668606,
+            51.5139499
+          ],
+          "status": "no same-name TLRN reference"
+        },
+        {
+          "coordinates": [
+            -0.12303789910834302,
+            51.513924849999995
+          ],
+          "status": "no same-name TLRN reference"
+        },
+        {
+          "coordinates": [
+            -0.1230824,
+            51.5138955
+          ],
+          "status": "no same-name TLRN reference"
+        },
+        {
+          "coordinates": [
+            -0.1230863,
+            51.5138912
+          ],
+          "status": "no same-name TLRN reference"
+        },
+        {
+          "coordinates": [
+            -0.1230902,
+            51.5138869
+          ],
+          "status": "no same-name TLRN reference"
+        },
+        {
+          "coordinates": [
+            -0.1230965,
+            51.5138772
+          ],
+          "status": "no same-name TLRN reference"
+        },
+        {
+          "coordinates": [
+            -0.1230989,
+            51.513871800000004
+          ],
+          "status": "no same-name TLRN reference"
+        },
+        {
+          "coordinates": [
+            -0.1231013,
+            51.5138664
+          ],
+          "status": "no same-name TLRN reference"
+        },
+        {
+          "coordinates": [
+            -0.12310594999999999,
+            51.5138554
+          ],
+          "status": "no same-name TLRN reference"
+        },
+        {
+          "coordinates": [
+            -0.1231082,
+            51.5138498
+          ],
+          "status": "no same-name TLRN reference"
+        },
+        {
+          "coordinates": [
+            -0.12311045000000001,
+            51.5138442
+          ],
+          "status": "no same-name TLRN reference"
+        }
+      ]
+    },
+    {
+      "street": "Weston Street",
+      "sourceOsmWayId": 75650480,
+      "sourceOsmUrl": "https://www.openstreetmap.org/way/75650480",
+      "samples": 18,
+      "sameNameSamples": 0,
+      "within12M": 0,
+      "medianM": null,
+      "maxM": null,
+      "checkpoints": [
+        {
+          "coordinates": [
+            -0.085941675,
+            51.499010625
+          ],
+          "status": "no same-name TLRN reference"
+        },
+        {
+          "coordinates": [
+            -0.08594075,
+            51.499014349999996
+          ],
+          "status": "no same-name TLRN reference"
+        },
+        {
+          "coordinates": [
+            -0.085939825,
+            51.499018075
+          ],
+          "status": "no same-name TLRN reference"
+        },
+        {
+          "coordinates": [
+            -0.08593719999999999,
+            51.4990246
+          ],
+          "status": "no same-name TLRN reference"
+        },
+        {
+          "coordinates": [
+            -0.0859355,
+            51.4990274
+          ],
+          "status": "no same-name TLRN reference"
+        },
+        {
+          "coordinates": [
+            -0.0859338,
+            51.4990302
+          ],
+          "status": "no same-name TLRN reference"
+        },
+        {
+          "coordinates": [
+            -0.085916325,
+            51.499058899999994
+          ],
+          "status": "no same-name TLRN reference"
+        },
+        {
+          "coordinates": [
+            -0.08590054999999999,
+            51.4990848
+          ],
+          "status": "no same-name TLRN reference"
+        },
+        {
+          "coordinates": [
+            -0.085884775,
+            51.4991107
+          ],
+          "status": "no same-name TLRN reference"
+        },
+        {
+          "coordinates": [
+            -0.08586484999999999,
+            51.4991426
+          ],
+          "status": "no same-name TLRN reference"
+        },
+        {
+          "coordinates": [
+            -0.0858607,
+            51.4991486
+          ],
+          "status": "no same-name TLRN reference"
+        },
+        {
+          "coordinates": [
+            -0.08585655,
+            51.499154600000004
+          ],
+          "status": "no same-name TLRN reference"
+        },
+        {
+          "coordinates": [
+            -0.085849475,
+            51.49916485
+          ],
+          "status": "no same-name TLRN reference"
+        },
+        {
+          "coordinates": [
+            -0.08584655,
+            51.4991691
+          ],
+          "status": "no same-name TLRN reference"
+        },
+        {
+          "coordinates": [
+            -0.085843625,
+            51.49917335000001
+          ],
+          "status": "no same-name TLRN reference"
+        },
+        {
+          "coordinates": [
+            -0.08582555,
+            51.4991845
+          ],
+          "status": "no same-name TLRN reference"
+        },
+        {
+          "coordinates": [
+            -0.08581040000000001,
+            51.4991914
+          ],
+          "status": "no same-name TLRN reference"
+        },
+        {
+          "coordinates": [
+            -0.08579525,
+            51.4991983
+          ],
+          "status": "no same-name TLRN reference"
+        }
+      ]
+    },
+    {
+      "street": "Shaftesbury Avenue",
+      "sourceOsmWayId": 95100742,
+      "sourceOsmUrl": "https://www.openstreetmap.org/way/95100742",
+      "samples": 9,
+      "sameNameSamples": 0,
+      "within12M": 0,
+      "medianM": null,
+      "maxM": null,
+      "checkpoints": [
+        {
+          "coordinates": [
+            -0.129472375,
+            51.513008857936505
+          ],
+          "status": "no same-name TLRN reference"
+        },
+        {
+          "coordinates": [
+            -0.12944475,
+            51.513026105291004
+          ],
+          "status": "no same-name TLRN reference"
+        },
+        {
+          "coordinates": [
+            -0.129417125,
+            51.513043352645504
+          ],
+          "status": "no same-name TLRN reference"
+        },
+        {
+          "coordinates": [
+            -0.12937854999999998,
+            51.513068325000006
+          ],
+          "status": "no same-name TLRN reference"
+        },
+        {
+          "coordinates": [
+            -0.1293676,
+            51.51307605
+          ],
+          "status": "no same-name TLRN reference"
+        },
+        {
+          "coordinates": [
+            -0.12935665000000002,
+            51.513083775
+          ],
+          "status": "no same-name TLRN reference"
+        },
+        {
+          "coordinates": [
+            -0.129332075,
+            51.51310075
+          ],
+          "status": "no same-name TLRN reference"
+        },
+        {
+          "coordinates": [
+            -0.12931845,
+            51.51311
+          ],
+          "status": "no same-name TLRN reference"
+        },
+        {
+          "coordinates": [
+            -0.129304825,
+            51.51311925
+          ],
+          "status": "no same-name TLRN reference"
+        }
+      ]
+    },
+    {
+      "street": "New Change",
+      "sourceOsmWayId": 122768812,
+      "sourceOsmUrl": "https://www.openstreetmap.org/way/122768812",
+      "samples": 27,
+      "sameNameSamples": 0,
+      "within12M": 0,
+      "medianM": null,
+      "maxM": null,
+      "checkpoints": [
+        {
+          "coordinates": [
+            -0.09656590621323834,
+            51.513993175
+          ],
+          "status": "no same-name TLRN reference"
+        },
+        {
+          "coordinates": [
+            -0.09655897080882556,
+            51.513986349999996
+          ],
+          "status": "no same-name TLRN reference"
+        },
+        {
+          "coordinates": [
+            -0.09655203540441278,
+            51.513979524999996
+          ],
+          "status": "no same-name TLRN reference"
+        },
+        {
+          "coordinates": [
+            -0.096539425,
+            51.51396535
+          ],
+          "status": "no same-name TLRN reference"
+        },
+        {
+          "coordinates": [
+            -0.09653375,
+            51.513958
+          ],
+          "status": "no same-name TLRN reference"
+        },
+        {
+          "coordinates": [
+            -0.09652807499999999,
+            51.51395065
+          ],
+          "status": "no same-name TLRN reference"
+        },
+        {
+          "coordinates": [
+            -0.09651362499999999,
+            51.513932025
+          ],
+          "status": "no same-name TLRN reference"
+        },
+        {
+          "coordinates": [
+            -0.09650485,
+            51.51392075
+          ],
+          "status": "no same-name TLRN reference"
+        },
+        {
+          "coordinates": [
+            -0.096496075,
+            51.513909475
+          ],
+          "status": "no same-name TLRN reference"
+        },
+        {
+          "coordinates": [
+            -0.09648029999999999,
+            51.513889774999996
+          ],
+          "status": "no same-name TLRN reference"
+        },
+        {
+          "coordinates": [
+            -0.0964733,
+            51.51388135
+          ],
+          "status": "no same-name TLRN reference"
+        },
+        {
+          "coordinates": [
+            -0.0964663,
+            51.513872925
+          ],
+          "status": "no same-name TLRN reference"
+        },
+        {
+          "coordinates": [
+            -0.096452975,
+            51.5138537
+          ],
+          "status": "no same-name TLRN reference"
+        },
+        {
+          "coordinates": [
+            -0.09644665,
+            51.5138429
+          ],
+          "status": "no same-name TLRN reference"
+        },
+        {
+          "coordinates": [
+            -0.09644032500000001,
+            51.513832099999995
+          ],
+          "status": "no same-name TLRN reference"
+        },
+        {
+          "coordinates": [
+            -0.096418425,
+            51.513786225
+          ],
+          "status": "no same-name TLRN reference"
+        },
+        {
+          "coordinates": [
+            -0.09640285000000001,
+            51.51375115
+          ],
+          "status": "no same-name TLRN reference"
+        },
+        {
+          "coordinates": [
+            -0.09638727500000001,
+            51.513716075
+          ],
+          "status": "no same-name TLRN reference"
+        },
+        {
+          "coordinates": [
+            -0.0963639,
+            51.513653225
+          ],
+          "status": "no same-name TLRN reference"
+        },
+        {
+          "coordinates": [
+            -0.0963561,
+            51.51362545
+          ],
+          "status": "no same-name TLRN reference"
+        },
+        {
+          "coordinates": [
+            -0.0963483,
+            51.513597675
+          ],
+          "status": "no same-name TLRN reference"
+        },
+        {
+          "coordinates": [
+            -0.09633905,
+            51.513553825
+          ],
+          "status": "no same-name TLRN reference"
+        },
+        {
+          "coordinates": [
+            -0.0963376,
+            51.51353775
+          ],
+          "status": "no same-name TLRN reference"
+        },
+        {
+          "coordinates": [
+            -0.09633615,
+            51.513521675
+          ],
+          "status": "no same-name TLRN reference"
+        },
+        {
+          "coordinates": [
+            -0.09633504999999999,
+            51.513489475
+          ],
+          "status": "no same-name TLRN reference"
+        },
+        {
+          "coordinates": [
+            -0.09633539999999999,
+            51.51347335
+          ],
+          "status": "no same-name TLRN reference"
+        },
+        {
+          "coordinates": [
+            -0.09633575,
+            51.513457225
+          ],
+          "status": "no same-name TLRN reference"
+        }
+      ]
+    },
+    {
+      "street": "Old Palace Yard",
+      "sourceOsmWayId": 139732196,
+      "sourceOsmUrl": "https://www.openstreetmap.org/way/139732196",
+      "samples": 3,
+      "sameNameSamples": 0,
+      "within12M": 0,
+      "medianM": null,
+      "maxM": null,
+      "checkpoints": [
+        {
+          "coordinates": [
+            -0.1259995193469387,
+            51.4990657
+          ],
+          "status": "no same-name TLRN reference"
+        },
+        {
+          "coordinates": [
+            -0.1259914386938774,
+            51.4990438
+          ],
+          "status": "no same-name TLRN reference"
+        },
+        {
+          "coordinates": [
+            -0.12598335804081615,
+            51.4990219
+          ],
+          "status": "no same-name TLRN reference"
+        }
+      ]
+    },
+    {
+      "street": "Kingsway",
+      "sourceOsmWayId": 236140104,
+      "sourceOsmUrl": "https://www.openstreetmap.org/way/236140104",
+      "samples": 6,
+      "sameNameSamples": 0,
+      "within12M": 0,
+      "medianM": null,
+      "maxM": null,
+      "checkpoints": [
+        {
+          "coordinates": [
+            -0.11781965413981296,
+            51.51390335
+          ],
+          "status": "no same-name TLRN reference"
+        },
+        {
+          "coordinates": [
+            -0.11775563609320865,
+            51.5138067
+          ],
+          "status": "no same-name TLRN reference"
+        },
+        {
+          "coordinates": [
+            -0.11769161804660433,
+            51.51371005
+          ],
+          "status": "no same-name TLRN reference"
+        },
+        {
+          "coordinates": [
+            -0.117601125,
+            51.513568549999995
+          ],
+          "status": "no same-name TLRN reference"
+        },
+        {
+          "coordinates": [
+            -0.11757465,
+            51.51352369999999
+          ],
+          "status": "no same-name TLRN reference"
+        },
+        {
+          "coordinates": [
+            -0.117548175,
+            51.51347885
+          ],
+          "status": "no same-name TLRN reference"
+        }
+      ]
+    },
+    {
+      "street": "Waterloo Road",
+      "sourceOsmWayId": 245866921,
+      "sourceOsmUrl": "https://www.openstreetmap.org/way/245866921",
+      "samples": 21,
+      "sameNameSamples": 21,
+      "within12M": 0,
+      "medianM": 583.7292,
+      "maxM": 705.5169,
+      "checkpoints": [
+        {
+          "coordinates": [
+            -0.10767052499999999,
+            51.5002882
+          ],
+          "offsetM": 535.2873,
+          "tflObjectId": 3256132,
+          "tflTOID": "5000005308746406",
+          "within12M": false,
+          "comparisonStatus": "same name only on remote TLRN section; local coverage unconfirmed"
+        },
+        {
+          "coordinates": [
+            -0.10756805,
+            51.500204100000005
+          ],
+          "offsetM": 547.0186,
+          "tflObjectId": 3256132,
+          "tflTOID": "5000005308746406",
+          "within12M": false,
+          "comparisonStatus": "same name only on remote TLRN section; local coverage unconfirmed"
+        },
+        {
+          "coordinates": [
+            -0.10746557500000001,
+            51.50012
+          ],
+          "offsetM": 558.7499,
+          "tflObjectId": 3256132,
+          "tflTOID": "5000005308746406",
+          "within12M": false,
+          "comparisonStatus": "same name only on remote TLRN section; local coverage unconfirmed"
+        },
+        {
+          "coordinates": [
+            -0.10734665,
+            51.500021775
+          ],
+          "offsetM": 572.4201,
+          "tflObjectId": 3256132,
+          "tflTOID": "5000005308746406",
+          "within12M": false,
+          "comparisonStatus": "same name only on remote TLRN section; local coverage unconfirmed"
+        },
+        {
+          "coordinates": [
+            -0.1073302,
+            51.50000765
+          ],
+          "offsetM": 574.359,
+          "tflObjectId": 3256132,
+          "tflTOID": "5000005308746406",
+          "within12M": false,
+          "comparisonStatus": "same name only on remote TLRN section; local coverage unconfirmed"
+        },
+        {
+          "coordinates": [
+            -0.10731375,
+            51.499993525
+          ],
+          "offsetM": 576.2979,
+          "tflObjectId": 3256132,
+          "tflTOID": "5000005308746406",
+          "within12M": false,
+          "comparisonStatus": "same name only on remote TLRN section; local coverage unconfirmed"
+        },
+        {
+          "coordinates": [
+            -0.10729015,
+            51.4999731
+          ],
+          "offsetM": 579.0939,
+          "tflObjectId": 3256132,
+          "tflTOID": "5000005308746406",
+          "within12M": false,
+          "comparisonStatus": "same name only on remote TLRN section; local coverage unconfirmed"
+        },
+        {
+          "coordinates": [
+            -0.10728299999999999,
+            51.499966799999996
+          ],
+          "offsetM": 579.951,
+          "tflObjectId": 3256132,
+          "tflTOID": "5000005308746406",
+          "within12M": false,
+          "comparisonStatus": "same name only on remote TLRN section; local coverage unconfirmed"
+        },
+        {
+          "coordinates": [
+            -0.10727584999999999,
+            51.4999605
+          ],
+          "offsetM": 580.8081,
+          "tflObjectId": 3256132,
+          "tflTOID": "5000005308746406",
+          "within12M": false,
+          "comparisonStatus": "same name only on remote TLRN section; local coverage unconfirmed"
+        },
+        {
+          "coordinates": [
+            -0.10725984999999999,
+            51.499946725
+          ],
+          "offsetM": 582.6972,
+          "tflObjectId": 3256132,
+          "tflTOID": "5000005308746406",
+          "within12M": false,
+          "comparisonStatus": "same name only on remote TLRN section; local coverage unconfirmed"
+        },
+        {
+          "coordinates": [
+            -0.107251,
+            51.49993925
+          ],
+          "offsetM": 583.7292,
+          "tflObjectId": 3256132,
+          "tflTOID": "5000005308746406",
+          "within12M": false,
+          "comparisonStatus": "same name only on remote TLRN section; local coverage unconfirmed"
+        },
+        {
+          "coordinates": [
+            -0.10724215000000001,
+            51.499931775
+          ],
+          "offsetM": 584.7613,
+          "tflObjectId": 3256132,
+          "tflTOID": "5000005308746406",
+          "within12M": false,
+          "comparisonStatus": "same name only on remote TLRN section; local coverage unconfirmed"
+        },
+        {
+          "coordinates": [
+            -0.10719645,
+            51.499893475
+          ],
+          "offsetM": 590.0639,
+          "tflObjectId": 3256132,
+          "tflTOID": "5000005308746406",
+          "within12M": false,
+          "comparisonStatus": "same name only on remote TLRN section; local coverage unconfirmed"
+        },
+        {
+          "coordinates": [
+            -0.1071596,
+            51.49986265
+          ],
+          "offsetM": 594.3344,
+          "tflObjectId": 3256132,
+          "tflTOID": "5000005308746406",
+          "within12M": false,
+          "comparisonStatus": "same name only on remote TLRN section; local coverage unconfirmed"
+        },
+        {
+          "coordinates": [
+            -0.10712275,
+            51.499831825
+          ],
+          "offsetM": 598.605,
+          "tflObjectId": 3256132,
+          "tflTOID": "5000005308746406",
+          "within12M": false,
+          "comparisonStatus": "same name only on remote TLRN section; local coverage unconfirmed"
+        },
+        {
+          "coordinates": [
+            -0.106920925,
+            51.4996653
+          ],
+          "offsetM": 621.7892,
+          "tflObjectId": 3256132,
+          "tflTOID": "5000005308746406",
+          "within12M": false,
+          "comparisonStatus": "same name only on remote TLRN section; local coverage unconfirmed"
+        },
+        {
+          "coordinates": [
+            -0.10675595,
+            51.4995296
+          ],
+          "offsetM": 640.7029,
+          "tflObjectId": 3256132,
+          "tflTOID": "5000005308746406",
+          "within12M": false,
+          "comparisonStatus": "same name only on remote TLRN section; local coverage unconfirmed"
+        },
+        {
+          "coordinates": [
+            -0.106590975,
+            51.4993939
+          ],
+          "offsetM": 659.6167,
+          "tflObjectId": 3256132,
+          "tflTOID": "5000005308746406",
+          "within12M": false,
+          "comparisonStatus": "same name only on remote TLRN section; local coverage unconfirmed"
+        },
+        {
+          "coordinates": [
+            -0.10634756073325047,
+            51.49919365
+          ],
+          "offsetM": 687.526,
+          "tflObjectId": 3256132,
+          "tflTOID": "5000005308746406",
+          "within12M": false,
+          "comparisonStatus": "same name only on remote TLRN section; local coverage unconfirmed"
+        },
+        {
+          "coordinates": [
+            -0.10626912146650092,
+            51.499129100000005
+          ],
+          "offsetM": 696.5215,
+          "tflObjectId": 3256132,
+          "tflTOID": "5000005308746406",
+          "within12M": false,
+          "comparisonStatus": "same name only on remote TLRN section; local coverage unconfirmed"
+        },
+        {
+          "coordinates": [
+            -0.10619068219975136,
+            51.49906455
+          ],
+          "offsetM": 705.5169,
+          "tflObjectId": 3256132,
+          "tflTOID": "5000005308746406",
+          "within12M": false,
+          "comparisonStatus": "same name only on remote TLRN section; local coverage unconfirmed"
+        }
+      ]
+    },
+    {
+      "street": "Charing Cross Road",
+      "sourceOsmWayId": 264966078,
+      "sourceOsmUrl": "https://www.openstreetmap.org/way/264966078",
+      "samples": 9,
+      "sameNameSamples": 0,
+      "within12M": 0,
+      "medianM": null,
+      "maxM": null,
+      "checkpoints": [
+        {
+          "coordinates": [
+            -0.129409025,
+            51.513725225
+          ],
+          "status": "no same-name TLRN reference"
+        },
+        {
+          "coordinates": [
+            -0.12942425000000002,
+            51.51373485
+          ],
+          "status": "no same-name TLRN reference"
+        },
+        {
+          "coordinates": [
+            -0.129439475,
+            51.513744474999996
+          ],
+          "status": "no same-name TLRN reference"
+        },
+        {
+          "coordinates": [
+            -0.129459075,
+            51.513761975
+          ],
+          "status": "no same-name TLRN reference"
+        },
+        {
+          "coordinates": [
+            -0.12946345,
+            51.51376985
+          ],
+          "status": "no same-name TLRN reference"
+        },
+        {
+          "coordinates": [
+            -0.129467825,
+            51.513777725
+          ],
+          "status": "no same-name TLRN reference"
+        },
+        {
+          "coordinates": [
+            -0.12947915000000002,
+            51.51379894918415
+          ],
+          "status": "no same-name TLRN reference"
+        },
+        {
+          "coordinates": [
+            -0.1294861,
+            51.51381229836829
+          ],
+          "status": "no same-name TLRN reference"
+        },
+        {
+          "coordinates": [
+            -0.12949305,
+            51.513825647552444
+          ],
+          "status": "no same-name TLRN reference"
+        }
+      ]
+    },
+    {
+      "street": "Mansell Street",
+      "sourceOsmWayId": 409903515,
+      "sourceOsmUrl": "https://www.openstreetmap.org/way/409903515",
+      "samples": 18,
+      "sameNameSamples": 18,
+      "within12M": 18,
+      "medianM": 1.2833,
+      "maxM": 1.657,
+      "checkpoints": [
+        {
+          "coordinates": [
+            -0.07326045,
+            51.509954
+          ],
+          "offsetM": 1.4059,
+          "tflObjectId": 3257914,
+          "tflTOID": "4000000030240520",
+          "within12M": true,
+          "comparisonStatus": "corroborated"
+        },
+        {
+          "coordinates": [
+            -0.0732522,
+            51.5099576
+          ],
+          "offsetM": 1.5094,
+          "tflObjectId": 3257914,
+          "tflTOID": "4000000030240520",
+          "within12M": true,
+          "comparisonStatus": "corroborated"
+        },
+        {
+          "coordinates": [
+            -0.07324395,
+            51.5099612
+          ],
+          "offsetM": 1.6129,
+          "tflObjectId": 3257914,
+          "tflTOID": "4000000030240520",
+          "within12M": true,
+          "comparisonStatus": "corroborated"
+        },
+        {
+          "coordinates": [
+            -0.0732215,
+            51.509973875
+          ],
+          "offsetM": 1.657,
+          "tflObjectId": 3257914,
+          "tflTOID": "4000000030240520",
+          "within12M": true,
+          "comparisonStatus": "corroborated"
+        },
+        {
+          "coordinates": [
+            -0.0732073,
+            51.509982949999994
+          ],
+          "offsetM": 1.5427,
+          "tflObjectId": 3257914,
+          "tflTOID": "4000000030240520",
+          "within12M": true,
+          "comparisonStatus": "corroborated"
+        },
+        {
+          "coordinates": [
+            -0.07319310000000001,
+            51.509992024999995
+          ],
+          "offsetM": 1.4284,
+          "tflObjectId": 3257914,
+          "tflTOID": "4000000030240520",
+          "within12M": true,
+          "comparisonStatus": "corroborated"
+        },
+        {
+          "coordinates": [
+            -0.073168625,
+            51.510006374999996
+          ],
+          "offsetM": 1.3395,
+          "tflObjectId": 3257914,
+          "tflTOID": "4000000030240520",
+          "within12M": true,
+          "comparisonStatus": "corroborated"
+        },
+        {
+          "coordinates": [
+            -0.07315835000000001,
+            51.510011649999996
+          ],
+          "offsetM": 1.3649,
+          "tflObjectId": 3257914,
+          "tflTOID": "4000000030240520",
+          "within12M": true,
+          "comparisonStatus": "corroborated"
+        },
+        {
+          "coordinates": [
+            -0.073148075,
+            51.510016925
+          ],
+          "offsetM": 1.3904,
+          "tflObjectId": 3257914,
+          "tflTOID": "4000000030240520",
+          "within12M": true,
+          "comparisonStatus": "corroborated"
+        },
+        {
+          "coordinates": [
+            -0.07312592500000001,
+            51.5100271
+          ],
+          "offsetM": 1.227,
+          "tflObjectId": 3257914,
+          "tflTOID": "4000000030240520",
+          "within12M": true,
+          "comparisonStatus": "corroborated"
+        },
+        {
+          "coordinates": [
+            -0.07311405,
+            51.510032
+          ],
+          "offsetM": 1.1435,
+          "tflObjectId": 3257914,
+          "tflTOID": "4000000030240520",
+          "within12M": true,
+          "comparisonStatus": "corroborated"
+        },
+        {
+          "coordinates": [
+            -0.07310217499999999,
+            51.5100369
+          ],
+          "offsetM": 1.0599,
+          "tflObjectId": 3257914,
+          "tflTOID": "4000000030240520",
+          "within12M": true,
+          "comparisonStatus": "corroborated"
+        },
+        {
+          "coordinates": [
+            -0.073073075,
+            51.510047525000004
+          ],
+          "offsetM": 0.99,
+          "tflObjectId": 3257914,
+          "tflTOID": "4000000030240520",
+          "within12M": true,
+          "comparisonStatus": "corroborated"
+        },
+        {
+          "coordinates": [
+            -0.07305585,
+            51.51005325
+          ],
+          "offsetM": 1.0036,
+          "tflObjectId": 3257914,
+          "tflTOID": "4000000030240520",
+          "within12M": true,
+          "comparisonStatus": "corroborated"
+        },
+        {
+          "coordinates": [
+            -0.073038625,
+            51.510058975
+          ],
+          "offsetM": 1.0172,
+          "tflObjectId": 3257914,
+          "tflTOID": "4000000030240520",
+          "within12M": true,
+          "comparisonStatus": "corroborated"
+        },
+        {
+          "coordinates": [
+            -0.07301605,
+            51.51006639012776
+          ],
+          "offsetM": 1.0437,
+          "tflObjectId": 3257914,
+          "tflTOID": "4000000030240520",
+          "within12M": true,
+          "comparisonStatus": "corroborated"
+        },
+        {
+          "coordinates": [
+            -0.0730107,
+            51.51006808025552
+          ],
+          "offsetM": 1.0565,
+          "tflObjectId": 3257914,
+          "tflTOID": "4000000030240520",
+          "within12M": true,
+          "comparisonStatus": "corroborated"
+        },
+        {
+          "coordinates": [
+            -0.07300535,
+            51.510069770383275
+          ],
+          "offsetM": 1.0693,
+          "tflObjectId": 3257914,
+          "tflTOID": "4000000030240520",
+          "within12M": true,
+          "comparisonStatus": "corroborated"
+        }
+      ]
+    },
+    {
+      "street": "Aldgate High Street",
+      "sourceOsmWayId": 415825301,
+      "sourceOsmUrl": "https://www.openstreetmap.org/way/415825301",
+      "samples": 3,
+      "sameNameSamples": 0,
+      "within12M": 0,
+      "medianM": null,
+      "maxM": null,
+      "checkpoints": [
+        {
+          "coordinates": [
+            -0.07539249009008576,
+            51.5139986
+          ],
+          "status": "no same-name TLRN reference"
+        },
+        {
+          "coordinates": [
+            -0.07539706006005717,
+            51.513997200000006
+          ],
+          "status": "no same-name TLRN reference"
+        },
+        {
+          "coordinates": [
+            -0.07540163003002859,
+            51.513995800000004
+          ],
+          "status": "no same-name TLRN reference"
+        }
+      ]
+    },
+    {
+      "street": "Ludgate Hill",
+      "sourceOsmWayId": 479911431,
+      "sourceOsmUrl": "https://www.openstreetmap.org/way/479911431",
+      "samples": 3,
+      "sameNameSamples": 0,
+      "within12M": 0,
+      "medianM": null,
+      "maxM": null,
+      "checkpoints": [
+        {
+          "coordinates": [
+            -0.10255740852272846,
+            51.513997675
+          ],
+          "status": "no same-name TLRN reference"
+        },
+        {
+          "coordinates": [
+            -0.10256221704545693,
+            51.51399845
+          ],
+          "status": "no same-name TLRN reference"
+        },
+        {
+          "coordinates": [
+            -0.10256702556818538,
+            51.513999225000006
+          ],
+          "status": "no same-name TLRN reference"
+        }
+      ]
+    },
+    {
+      "street": "Bermondsey Street",
+      "sourceOsmWayId": 492882685,
+      "sourceOsmUrl": "https://www.openstreetmap.org/way/492882685",
+      "samples": 33,
+      "sameNameSamples": 33,
+      "within12M": 0,
+      "medianM": 323.2955,
+      "maxM": 395.9953,
+      "checkpoints": [
+        {
+          "coordinates": [
+            -0.08113143856907945,
+            51.499016375000004
+          ],
+          "offsetM": 395.9953,
+          "tflObjectId": 3243679,
+          "tflTOID": "4000000030147199",
+          "within12M": false,
+          "comparisonStatus": "same name only on remote TLRN section; local coverage unconfirmed"
+        },
+        {
+          "coordinates": [
+            -0.08113715904605297,
+            51.49903275
+          ],
+          "offsetM": 394.1341,
+          "tflObjectId": 3243679,
+          "tflTOID": "4000000030147199",
+          "within12M": false,
+          "comparisonStatus": "same name only on remote TLRN section; local coverage unconfirmed"
+        },
+        {
+          "coordinates": [
+            -0.08114287952302648,
+            51.499049125
+          ],
+          "offsetM": 392.273,
+          "tflObjectId": 3243679,
+          "tflTOID": "4000000030147199",
+          "within12M": false,
+          "comparisonStatus": "same name only on remote TLRN section; local coverage unconfirmed"
+        },
+        {
+          "coordinates": [
+            -0.0811668,
+            51.499104475
+          ],
+          "offsetM": 385.9035,
+          "tflObjectId": 3243679,
+          "tflTOID": "4000000030147199",
+          "within12M": false,
+          "comparisonStatus": "same name only on remote TLRN section; local coverage unconfirmed"
+        },
+        {
+          "coordinates": [
+            -0.08118500000000001,
+            51.499143450000005
+          ],
+          "offsetM": 381.3953,
+          "tflObjectId": 3243679,
+          "tflTOID": "4000000030147199",
+          "within12M": false,
+          "comparisonStatus": "same name only on remote TLRN section; local coverage unconfirmed"
+        },
+        {
+          "coordinates": [
+            -0.0812032,
+            51.499182425
+          ],
+          "offsetM": 376.8872,
+          "tflObjectId": 3243679,
+          "tflTOID": "4000000030147199",
+          "within12M": false,
+          "comparisonStatus": "same name only on remote TLRN section; local coverage unconfirmed"
+        },
+        {
+          "coordinates": [
+            -0.0812457,
+            51.499275575
+          ],
+          "offsetM": 366.13,
+          "tflObjectId": 3243679,
+          "tflTOID": "4000000030147199",
+          "within12M": false,
+          "comparisonStatus": "same name only on remote TLRN section; local coverage unconfirmed"
+        },
+        {
+          "coordinates": [
+            -0.08127000000000001,
+            51.49932975
+          ],
+          "offsetM": 359.8809,
+          "tflObjectId": 3243679,
+          "tflTOID": "4000000030147199",
+          "within12M": false,
+          "comparisonStatus": "same name only on remote TLRN section; local coverage unconfirmed"
+        },
+        {
+          "coordinates": [
+            -0.0812943,
+            51.499383925000004
+          ],
+          "offsetM": 353.6318,
+          "tflObjectId": 3243679,
+          "tflTOID": "4000000030147199",
+          "within12M": false,
+          "comparisonStatus": "same name only on remote TLRN section; local coverage unconfirmed"
+        },
+        {
+          "coordinates": [
+            -0.08132865,
+            51.49946135
+          ],
+          "offsetM": 344.7075,
+          "tflObjectId": 3243679,
+          "tflTOID": "4000000030147199",
+          "within12M": false,
+          "comparisonStatus": "same name only on remote TLRN section; local coverage unconfirmed"
+        },
+        {
+          "coordinates": [
+            -0.0813387,
+            51.4994846
+          ],
+          "offsetM": 342.0321,
+          "tflObjectId": 3243679,
+          "tflTOID": "4000000030147199",
+          "within12M": false,
+          "comparisonStatus": "same name only on remote TLRN section; local coverage unconfirmed"
+        },
+        {
+          "coordinates": [
+            -0.08134875,
+            51.49950785
+          ],
+          "offsetM": 339.3567,
+          "tflObjectId": 3243679,
+          "tflTOID": "4000000030147199",
+          "within12M": false,
+          "comparisonStatus": "same name only on remote TLRN section; local coverage unconfirmed"
+        },
+        {
+          "coordinates": [
+            -0.0813602,
+            51.4995347
+          ],
+          "offsetM": 336.2696,
+          "tflObjectId": 3243679,
+          "tflTOID": "4000000030147199",
+          "within12M": false,
+          "comparisonStatus": "same name only on remote TLRN section; local coverage unconfirmed"
+        },
+        {
+          "coordinates": [
+            -0.0813616,
+            51.4995383
+          ],
+          "offsetM": 335.858,
+          "tflObjectId": 3243679,
+          "tflTOID": "4000000030147199",
+          "within12M": false,
+          "comparisonStatus": "same name only on remote TLRN section; local coverage unconfirmed"
+        },
+        {
+          "coordinates": [
+            -0.081363,
+            51.499541900000004
+          ],
+          "offsetM": 335.4464,
+          "tflObjectId": 3243679,
+          "tflTOID": "4000000030147199",
+          "within12M": false,
+          "comparisonStatus": "same name only on remote TLRN section; local coverage unconfirmed"
+        },
+        {
+          "coordinates": [
+            -0.081382675,
+            51.4995971
+          ],
+          "offsetM": 329.1651,
+          "tflObjectId": 3243679,
+          "tflTOID": "4000000030147199",
+          "within12M": false,
+          "comparisonStatus": "same name only on remote TLRN section; local coverage unconfirmed"
+        },
+        {
+          "coordinates": [
+            -0.08140095,
+            51.4996487
+          ],
+          "offsetM": 323.2955,
+          "tflObjectId": 3243679,
+          "tflTOID": "4000000030147199",
+          "within12M": false,
+          "comparisonStatus": "same name only on remote TLRN section; local coverage unconfirmed"
+        },
+        {
+          "coordinates": [
+            -0.081419225,
+            51.4997003
+          ],
+          "offsetM": 317.426,
+          "tflObjectId": 3243679,
+          "tflTOID": "4000000030147199",
+          "within12M": false,
+          "comparisonStatus": "same name only on remote TLRN section; local coverage unconfirmed"
+        },
+        {
+          "coordinates": [
+            -0.081443125,
+            51.49976825
+          ],
+          "offsetM": 309.6996,
+          "tflObjectId": 3243679,
+          "tflTOID": "4000000030147199",
+          "within12M": false,
+          "comparisonStatus": "same name only on remote TLRN section; local coverage unconfirmed"
+        },
+        {
+          "coordinates": [
+            -0.08144875,
+            51.4997846
+          ],
+          "offsetM": 307.8427,
+          "tflObjectId": 3243679,
+          "tflTOID": "4000000030147199",
+          "within12M": false,
+          "comparisonStatus": "same name only on remote TLRN section; local coverage unconfirmed"
+        },
+        {
+          "coordinates": [
+            -0.081454375,
+            51.499800949999994
+          ],
+          "offsetM": 305.9858,
+          "tflObjectId": 3243679,
+          "tflTOID": "4000000030147199",
+          "within12M": false,
+          "comparisonStatus": "same name only on remote TLRN section; local coverage unconfirmed"
+        },
+        {
+          "coordinates": [
+            -0.081474975,
+            51.499855024999995
+          ],
+          "offsetM": 299.8104,
+          "tflObjectId": 3243679,
+          "tflTOID": "4000000030147199",
+          "within12M": false,
+          "comparisonStatus": "same name only on remote TLRN section; local coverage unconfirmed"
+        },
+        {
+          "coordinates": [
+            -0.08148995,
+            51.49989275
+          ],
+          "offsetM": 295.4919,
+          "tflObjectId": 3243679,
+          "tflTOID": "4000000030147199",
+          "within12M": false,
+          "comparisonStatus": "same name only on remote TLRN section; local coverage unconfirmed"
+        },
+        {
+          "coordinates": [
+            -0.081504925,
+            51.499930475
+          ],
+          "offsetM": 291.1734,
+          "tflObjectId": 3243679,
+          "tflTOID": "4000000030147199",
+          "within12M": false,
+          "comparisonStatus": "same name only on remote TLRN section; local coverage unconfirmed"
+        },
+        {
+          "coordinates": [
+            -0.081524875,
+            51.499980725
+          ],
+          "offsetM": 285.421,
+          "tflObjectId": 3243679,
+          "tflTOID": "4000000030147199",
+          "within12M": false,
+          "comparisonStatus": "same name only on remote TLRN section; local coverage unconfirmed"
+        },
+        {
+          "coordinates": [
+            -0.08152985,
+            51.49999325
+          ],
+          "offsetM": 283.9872,
+          "tflObjectId": 3243679,
+          "tflTOID": "4000000030147199",
+          "within12M": false,
+          "comparisonStatus": "same name only on remote TLRN section; local coverage unconfirmed"
+        },
+        {
+          "coordinates": [
+            -0.081534825,
+            51.500005775
+          ],
+          "offsetM": 282.5533,
+          "tflObjectId": 3243679,
+          "tflTOID": "4000000030147199",
+          "within12M": false,
+          "comparisonStatus": "same name only on remote TLRN section; local coverage unconfirmed"
+        },
+        {
+          "coordinates": [
+            -0.08155495,
+            51.5000565
+          ],
+          "offsetM": 276.7469,
+          "tflObjectId": 3243679,
+          "tflTOID": "4000000030147199",
+          "within12M": false,
+          "comparisonStatus": "same name only on remote TLRN section; local coverage unconfirmed"
+        },
+        {
+          "coordinates": [
+            -0.0815701,
+            51.500094700000005
+          ],
+          "offsetM": 272.3742,
+          "tflObjectId": 3243679,
+          "tflTOID": "4000000030147199",
+          "within12M": false,
+          "comparisonStatus": "same name only on remote TLRN section; local coverage unconfirmed"
+        },
+        {
+          "coordinates": [
+            -0.08158525,
+            51.500132900000004
+          ],
+          "offsetM": 268.0016,
+          "tflObjectId": 3243679,
+          "tflTOID": "4000000030147199",
+          "within12M": false,
+          "comparisonStatus": "same name only on remote TLRN section; local coverage unconfirmed"
+        },
+        {
+          "coordinates": [
+            -0.081619,
+            51.50021795
+          ],
+          "offsetM": 258.2658,
+          "tflObjectId": 3243679,
+          "tflTOID": "4000000030147199",
+          "within12M": false,
+          "comparisonStatus": "same name only on remote TLRN section; local coverage unconfirmed"
+        },
+        {
+          "coordinates": [
+            -0.0816376,
+            51.5002648
+          ],
+          "offsetM": 252.9027,
+          "tflObjectId": 3243679,
+          "tflTOID": "4000000030147199",
+          "within12M": false,
+          "comparisonStatus": "same name only on remote TLRN section; local coverage unconfirmed"
+        },
+        {
+          "coordinates": [
+            -0.08165620000000001,
+            51.50031165
+          ],
+          "offsetM": 247.5397,
+          "tflObjectId": 3243679,
+          "tflTOID": "4000000030147199",
+          "within12M": false,
+          "comparisonStatus": "same name only on remote TLRN section; local coverage unconfirmed"
+        }
+      ]
+    },
+    {
+      "street": "Fleet Street",
+      "sourceOsmWayId": 511856173,
+      "sourceOsmUrl": "https://www.openstreetmap.org/way/511856173",
+      "samples": 9,
+      "sameNameSamples": 0,
+      "within12M": 0,
+      "medianM": null,
+      "maxM": null,
+      "checkpoints": [
+        {
+          "coordinates": [
+            -0.11002132723880115,
+            51.513995375
+          ],
+          "status": "no same-name TLRN reference"
+        },
+        {
+          "coordinates": [
+            -0.1100325514925341,
+            51.513990750000005
+          ],
+          "status": "no same-name TLRN reference"
+        },
+        {
+          "coordinates": [
+            -0.11004377574626704,
+            51.513986125
+          ],
+          "status": "no same-name TLRN reference"
+        },
+        {
+          "coordinates": [
+            -0.1100657,
+            51.51397885
+          ],
+          "status": "no same-name TLRN reference"
+        },
+        {
+          "coordinates": [
+            -0.11007639999999999,
+            51.5139762
+          ],
+          "status": "no same-name TLRN reference"
+        },
+        {
+          "coordinates": [
+            -0.1100871,
+            51.513973549999996
+          ],
+          "status": "no same-name TLRN reference"
+        },
+        {
+          "coordinates": [
+            -0.110104175,
+            51.513969625
+          ],
+          "status": "no same-name TLRN reference"
+        },
+        {
+          "coordinates": [
+            -0.11011055,
+            51.51396835
+          ],
+          "status": "no same-name TLRN reference"
+        },
+        {
+          "coordinates": [
+            -0.11011692499999999,
+            51.513967075
+          ],
+          "status": "no same-name TLRN reference"
+        }
+      ]
+    },
+    {
+      "street": "Fleet Street",
+      "sourceOsmWayId": 511856174,
+      "sourceOsmUrl": "https://www.openstreetmap.org/way/511856174",
+      "samples": 9,
+      "sameNameSamples": 0,
+      "within12M": 0,
+      "medianM": null,
+      "maxM": null,
+      "checkpoints": [
+        {
+          "coordinates": [
+            -0.11095047499999999,
+            51.513850475
+          ],
+          "status": "no same-name TLRN reference"
+        },
+        {
+          "coordinates": [
+            -0.11094404999999999,
+            51.51385965
+          ],
+          "status": "no same-name TLRN reference"
+        },
+        {
+          "coordinates": [
+            -0.110937625,
+            51.513868825
+          ],
+          "status": "no same-name TLRN reference"
+        },
+        {
+          "coordinates": [
+            -0.1107966,
+            51.513899875
+          ],
+          "status": "no same-name TLRN reference"
+        },
+        {
+          "coordinates": [
+            -0.110662,
+            51.513921749999994
+          ],
+          "status": "no same-name TLRN reference"
+        },
+        {
+          "coordinates": [
+            -0.1105274,
+            51.513943624999996
+          ],
+          "status": "no same-name TLRN reference"
+        },
+        {
+          "coordinates": [
+            -0.11034677643442095,
+            51.513974125
+          ],
+          "status": "no same-name TLRN reference"
+        },
+        {
+          "coordinates": [
+            -0.11030075286884189,
+            51.51398275
+          ],
+          "status": "no same-name TLRN reference"
+        },
+        {
+          "coordinates": [
+            -0.11025472930326284,
+            51.513991375
+          ],
+          "status": "no same-name TLRN reference"
+        }
+      ]
+    },
+    {
+      "street": "Swan Street",
+      "sourceOsmWayId": 544668959,
+      "sourceOsmUrl": "https://www.openstreetmap.org/way/544668959",
+      "samples": 3,
+      "sameNameSamples": 0,
+      "within12M": 0,
+      "medianM": null,
+      "maxM": null,
+      "checkpoints": [
+        {
+          "coordinates": [
+            -0.09462355492227843,
+            51.4992115
+          ],
+          "status": "no same-name TLRN reference"
+        },
+        {
+          "coordinates": [
+            -0.09473240984455687,
+            51.499141
+          ],
+          "status": "no same-name TLRN reference"
+        },
+        {
+          "coordinates": [
+            -0.09484126476683531,
+            51.4990705
+          ],
+          "status": "no same-name TLRN reference"
+        }
+      ]
+    },
+    {
+      "street": "Storey's Gate",
+      "sourceOsmWayId": 616199342,
+      "sourceOsmUrl": "https://www.openstreetmap.org/way/616199342",
+      "samples": 9,
+      "sameNameSamples": 0,
+      "within12M": 0,
+      "medianM": null,
+      "maxM": null,
+      "checkpoints": [
+        {
+          "coordinates": [
+            -0.129490475,
+            51.49963696104437
+          ],
+          "status": "no same-name TLRN reference"
+        },
+        {
+          "coordinates": [
+            -0.12948094999999998,
+            51.49962627402958
+          ],
+          "status": "no same-name TLRN reference"
+        },
+        {
+          "coordinates": [
+            -0.129471425,
+            51.49961558701479
+          ],
+          "status": "no same-name TLRN reference"
+        },
+        {
+          "coordinates": [
+            -0.129459625,
+            51.4996025
+          ],
+          "status": "no same-name TLRN reference"
+        },
+        {
+          "coordinates": [
+            -0.12945735,
+            51.4996001
+          ],
+          "status": "no same-name TLRN reference"
+        },
+        {
+          "coordinates": [
+            -0.129455075,
+            51.4995977
+          ],
+          "status": "no same-name TLRN reference"
+        },
+        {
+          "coordinates": [
+            -0.129445475,
+            51.499587625000004
+          ],
+          "status": "no same-name TLRN reference"
+        },
+        {
+          "coordinates": [
+            -0.12943815,
+            51.49957995
+          ],
+          "status": "no same-name TLRN reference"
+        },
+        {
+          "coordinates": [
+            -0.129430825,
+            51.499572275
+          ],
+          "status": "no same-name TLRN reference"
+        }
+      ]
+    },
+    {
+      "street": "Long Lane",
+      "sourceOsmWayId": 627823015,
+      "sourceOsmUrl": "https://www.openstreetmap.org/way/627823015",
+      "samples": 30,
+      "sameNameSamples": 0,
+      "within12M": 0,
+      "medianM": null,
+      "maxM": null,
+      "checkpoints": [
+        {
+          "coordinates": [
+            -0.0875861,
+            51.500030575
+          ],
+          "status": "no same-name TLRN reference"
+        },
+        {
+          "coordinates": [
+            -0.0875705,
+            51.50002345
+          ],
+          "status": "no same-name TLRN reference"
+        },
+        {
+          "coordinates": [
+            -0.0875549,
+            51.500016325000004
+          ],
+          "status": "no same-name TLRN reference"
+        },
+        {
+          "coordinates": [
+            -0.087496975,
+            51.499990625
+          ],
+          "status": "no same-name TLRN reference"
+        },
+        {
+          "coordinates": [
+            -0.08745465,
+            51.49997205
+          ],
+          "status": "no same-name TLRN reference"
+        },
+        {
+          "coordinates": [
+            -0.087412325,
+            51.499953475
+          ],
+          "status": "no same-name TLRN reference"
+        },
+        {
+          "coordinates": [
+            -0.087316375,
+            51.4999114
+          ],
+          "status": "no same-name TLRN reference"
+        },
+        {
+          "coordinates": [
+            -0.08726275,
+            51.499887900000004
+          ],
+          "status": "no same-name TLRN reference"
+        },
+        {
+          "coordinates": [
+            -0.087209125,
+            51.4998644
+          ],
+          "status": "no same-name TLRN reference"
+        },
+        {
+          "coordinates": [
+            -0.0871048,
+            51.499817475
+          ],
+          "status": "no same-name TLRN reference"
+        },
+        {
+          "coordinates": [
+            -0.0870541,
+            51.499794050000006
+          ],
+          "status": "no same-name TLRN reference"
+        },
+        {
+          "coordinates": [
+            -0.0870034,
+            51.499770625000004
+          ],
+          "status": "no same-name TLRN reference"
+        },
+        {
+          "coordinates": [
+            -0.086928725,
+            51.499736125
+          ],
+          "status": "no same-name TLRN reference"
+        },
+        {
+          "coordinates": [
+            -0.08690475,
+            51.49972505
+          ],
+          "status": "no same-name TLRN reference"
+        },
+        {
+          "coordinates": [
+            -0.086880775,
+            51.499713975000006
+          ],
+          "status": "no same-name TLRN reference"
+        },
+        {
+          "coordinates": [
+            -0.08677345,
+            51.499666250000004
+          ],
+          "status": "no same-name TLRN reference"
+        },
+        {
+          "coordinates": [
+            -0.08669009999999999,
+            51.499629600000006
+          ],
+          "status": "no same-name TLRN reference"
+        },
+        {
+          "coordinates": [
+            -0.08660675,
+            51.49959295
+          ],
+          "status": "no same-name TLRN reference"
+        },
+        {
+          "coordinates": [
+            -0.0864635,
+            51.4995268
+          ],
+          "status": "no same-name TLRN reference"
+        },
+        {
+          "coordinates": [
+            -0.0864036,
+            51.4994973
+          ],
+          "status": "no same-name TLRN reference"
+        },
+        {
+          "coordinates": [
+            -0.0863437,
+            51.499467800000005
+          ],
+          "status": "no same-name TLRN reference"
+        },
+        {
+          "coordinates": [
+            -0.086189225,
+            51.499393775
+          ],
+          "status": "no same-name TLRN reference"
+        },
+        {
+          "coordinates": [
+            -0.08609465,
+            51.49934925
+          ],
+          "status": "no same-name TLRN reference"
+        },
+        {
+          "coordinates": [
+            -0.086000075,
+            51.499304725
+          ],
+          "status": "no same-name TLRN reference"
+        },
+        {
+          "coordinates": [
+            -0.08587415,
+            51.49924645
+          ],
+          "status": "no same-name TLRN reference"
+        },
+        {
+          "coordinates": [
+            -0.0858428,
+            51.4992327
+          ],
+          "status": "no same-name TLRN reference"
+        },
+        {
+          "coordinates": [
+            -0.08581145,
+            51.49921895
+          ],
+          "status": "no same-name TLRN reference"
+        },
+        {
+          "coordinates": [
+            -0.08566377558441647,
+            51.499153899999996
+          ],
+          "status": "no same-name TLRN reference"
+        },
+        {
+          "coordinates": [
+            -0.08554745116883294,
+            51.4991026
+          ],
+          "status": "no same-name TLRN reference"
+        },
+        {
+          "coordinates": [
+            -0.0854311267532494,
+            51.499051300000005
+          ],
+          "status": "no same-name TLRN reference"
+        }
+      ]
+    },
+    {
+      "street": "Baylis Road",
+      "sourceOsmWayId": 705296134,
+      "sourceOsmUrl": "https://www.openstreetmap.org/way/705296134",
+      "samples": 6,
+      "sameNameSamples": 0,
+      "within12M": 0,
+      "medianM": null,
+      "maxM": null,
+      "checkpoints": [
+        {
+          "coordinates": [
+            -0.11234723514492674,
+            51.499007025
+          ],
+          "status": "no same-name TLRN reference"
+        },
+        {
+          "coordinates": [
+            -0.11234095676328448,
+            51.49901405
+          ],
+          "status": "no same-name TLRN reference"
+        },
+        {
+          "coordinates": [
+            -0.11233467838164224,
+            51.499021075
+          ],
+          "status": "no same-name TLRN reference"
+        },
+        {
+          "coordinates": [
+            -0.11232139999999999,
+            51.499034675
+          ],
+          "status": "no same-name TLRN reference"
+        },
+        {
+          "coordinates": [
+            -0.1123144,
+            51.49904125
+          ],
+          "status": "no same-name TLRN reference"
+        },
+        {
+          "coordinates": [
+            -0.1123074,
+            51.499047825
+          ],
+          "status": "no same-name TLRN reference"
+        }
+      ]
+    },
+    {
+      "street": "Borough Road",
+      "sourceOsmWayId": 734642866,
+      "sourceOsmUrl": "https://www.openstreetmap.org/way/734642866",
+      "samples": 6,
+      "sameNameSamples": 0,
+      "within12M": 0,
+      "medianM": null,
+      "maxM": null,
+      "checkpoints": [
+        {
+          "coordinates": [
+            -0.100437725,
+            51.49901395
+          ],
+          "status": "no same-name TLRN reference"
+        },
+        {
+          "coordinates": [
+            -0.10048745,
+            51.49901
+          ],
+          "status": "no same-name TLRN reference"
+        },
+        {
+          "coordinates": [
+            -0.100537175,
+            51.49900605
+          ],
+          "status": "no same-name TLRN reference"
+        },
+        {
+          "coordinates": [
+            -0.10059389435482421,
+            51.499001575
+          ],
+          "status": "no same-name TLRN reference"
+        },
+        {
+          "coordinates": [
+            -0.10060088870964842,
+            51.499001050000004
+          ],
+          "status": "no same-name TLRN reference"
+        },
+        {
+          "coordinates": [
+            -0.10060788306447262,
+            51.499000525
+          ],
+          "status": "no same-name TLRN reference"
+        }
+      ]
+    },
+    {
+      "street": "Harper Road",
+      "sourceOsmWayId": 734646009,
+      "sourceOsmUrl": "https://www.openstreetmap.org/way/734646009",
+      "samples": 3,
+      "sameNameSamples": 0,
+      "within12M": 0,
+      "medianM": null,
+      "maxM": null,
+      "checkpoints": [
+        {
+          "coordinates": [
+            -0.09679635,
+            51.499025025
+          ],
+          "status": "no same-name TLRN reference"
+        },
+        {
+          "coordinates": [
+            -0.0967808,
+            51.499016749999996
+          ],
+          "status": "no same-name TLRN reference"
+        },
+        {
+          "coordinates": [
+            -0.09676525,
+            51.499008475
+          ],
+          "status": "no same-name TLRN reference"
+        }
+      ]
+    },
+    {
+      "street": "King Street",
+      "sourceOsmWayId": 839767667,
+      "sourceOsmUrl": "https://www.openstreetmap.org/way/839767667",
+      "samples": 3,
+      "sameNameSamples": 0,
+      "within12M": 0,
+      "medianM": null,
+      "maxM": null,
+      "checkpoints": [
+        {
+          "coordinates": [
+            -0.0923303110534123,
+            51.513954625
+          ],
+          "status": "no same-name TLRN reference"
+        },
+        {
+          "coordinates": [
+            -0.09232802210682459,
+            51.51396975
+          ],
+          "status": "no same-name TLRN reference"
+        },
+        {
+          "coordinates": [
+            -0.09232573316023687,
+            51.513984875000006
+          ],
+          "status": "no same-name TLRN reference"
+        }
+      ]
+    },
+    {
+      "street": "Jamaica Road",
+      "sourceOsmWayId": 839773466,
+      "sourceOsmUrl": "https://www.openstreetmap.org/way/839773466",
+      "samples": 6,
+      "sameNameSamples": 6,
+      "within12M": 6,
+      "medianM": 0.9282,
+      "maxM": 1.1425,
+      "checkpoints": [
+        {
+          "coordinates": [
+            -0.073325425,
+            51.50028005
+          ],
+          "offsetM": 0.9252,
+          "tflObjectId": 3259652,
+          "tflTOID": "5000005273649046",
+          "within12M": true,
+          "comparisonStatus": "corroborated"
+        },
+        {
+          "coordinates": [
+            -0.07325165,
+            51.5002612
+          ],
+          "offsetM": 0.8979,
+          "tflObjectId": 3259652,
+          "tflTOID": "5000005273649046",
+          "within12M": true,
+          "comparisonStatus": "corroborated"
+        },
+        {
+          "coordinates": [
+            -0.073177875,
+            51.50024234999999
+          ],
+          "offsetM": 0.8707,
+          "tflObjectId": 3259652,
+          "tflTOID": "5000005273649046",
+          "within12M": true,
+          "comparisonStatus": "corroborated"
+        },
+        {
+          "coordinates": [
+            -0.073078075,
+            51.500216198021576
+          ],
+          "offsetM": 0.9312,
+          "tflObjectId": 3259652,
+          "tflTOID": "5000005273649046",
+          "within12M": true,
+          "comparisonStatus": "corroborated"
+        },
+        {
+          "coordinates": [
+            -0.07305205000000001,
+            51.50020889604316
+          ],
+          "offsetM": 1.0369,
+          "tflObjectId": 3259652,
+          "tflTOID": "5000005273649046",
+          "within12M": true,
+          "comparisonStatus": "corroborated"
+        },
+        {
+          "coordinates": [
+            -0.073026025,
+            51.50020159406475
+          ],
+          "offsetM": 1.1425,
+          "tflObjectId": 3259652,
+          "tflTOID": "5000005273649046",
+          "within12M": true,
+          "comparisonStatus": "corroborated"
+        }
+      ]
+    },
+    {
+      "street": "Southwark Bridge Road",
+      "sourceOsmWayId": 853090100,
+      "sourceOsmUrl": "https://www.openstreetmap.org/way/853090100",
+      "samples": 3,
+      "sameNameSamples": 3,
+      "within12M": 0,
+      "medianM": 719.3962,
+      "maxM": 720.7815,
+      "checkpoints": [
+        {
+          "coordinates": [
+            -0.09986904788732323,
+            51.4990125
+          ],
+          "offsetM": 720.7815,
+          "tflObjectId": 3261057,
+          "tflTOID": "5000005153426731",
+          "within12M": false,
+          "comparisonStatus": "same name only on remote TLRN section; local coverage unconfirmed"
+        },
+        {
+          "coordinates": [
+            -0.09986499859154882,
+            51.499025
+          ],
+          "offsetM": 719.3962,
+          "tflObjectId": 3261057,
+          "tflTOID": "5000005153426731",
+          "within12M": false,
+          "comparisonStatus": "same name only on remote TLRN section; local coverage unconfirmed"
+        },
+        {
+          "coordinates": [
+            -0.09986094929577441,
+            51.4990375
+          ],
+          "offsetM": 718.0111,
+          "tflObjectId": 3261057,
+          "tflTOID": "5000005153426731",
+          "within12M": false,
+          "comparisonStatus": "same name only on remote TLRN section; local coverage unconfirmed"
+        }
+      ]
+    },
+    {
+      "street": "Shaftesbury Avenue",
+      "sourceOsmWayId": 1033559490,
+      "sourceOsmUrl": "https://www.openstreetmap.org/way/1033559490",
+      "samples": 6,
+      "sameNameSamples": 0,
+      "within12M": 0,
+      "medianM": null,
+      "maxM": null,
+      "checkpoints": [
+        {
+          "coordinates": [
+            -0.12831979999999998,
+            51.513867149999996
+          ],
+          "status": "no same-name TLRN reference"
+        },
+        {
+          "coordinates": [
+            -0.1282798,
+            51.513897799999995
+          ],
+          "status": "no same-name TLRN reference"
+        },
+        {
+          "coordinates": [
+            -0.12823980000000001,
+            51.51392845
+          ],
+          "status": "no same-name TLRN reference"
+        },
+        {
+          "coordinates": [
+            -0.12818780923694706,
+            51.513969325000005
+          ],
+          "status": "no same-name TLRN reference"
+        },
+        {
+          "coordinates": [
+            -0.12817581847389414,
+            51.51397955
+          ],
+          "status": "no same-name TLRN reference"
+        },
+        {
+          "coordinates": [
+            -0.12816382771084123,
+            51.513989775
+          ],
+          "status": "no same-name TLRN reference"
+        }
+      ]
+    },
+    {
+      "street": "Earlham Street",
+      "sourceOsmWayId": 1033679089,
+      "sourceOsmUrl": "https://www.openstreetmap.org/way/1033679089",
+      "samples": 3,
+      "sameNameSamples": 0,
+      "within12M": 0,
+      "medianM": null,
+      "maxM": null,
+      "checkpoints": [
+        {
+          "coordinates": [
+            -0.12519907940340871,
+            51.513988525
+          ],
+          "status": "no same-name TLRN reference"
+        },
+        {
+          "coordinates": [
+            -0.12519505880681742,
+            51.51399235
+          ],
+          "status": "no same-name TLRN reference"
+        },
+        {
+          "coordinates": [
+            -0.1251910382102261,
+            51.513996175
+          ],
+          "status": "no same-name TLRN reference"
+        }
+      ]
+    },
+    {
+      "street": "Lambeth Palace Road",
+      "sourceOsmWayId": 1050122789,
+      "sourceOsmUrl": "https://www.openstreetmap.org/way/1050122789",
+      "samples": 3,
+      "sameNameSamples": 3,
+      "within12M": 3,
+      "medianM": 1.6326,
+      "maxM": 1.6826,
+      "checkpoints": [
+        {
+          "coordinates": [
+            -0.11700517358374504,
+            51.499009674999996
+          ],
+          "offsetM": 1.4882,
+          "tflObjectId": 3253474,
+          "tflTOID": "5000005240446995",
+          "within12M": true,
+          "comparisonStatus": "corroborated"
+        },
+        {
+          "coordinates": [
+            -0.11700214716749006,
+            51.499006449999996
+          ],
+          "offsetM": 1.6826,
+          "tflObjectId": 3243596,
+          "tflTOID": "5000005240446993",
+          "within12M": true,
+          "comparisonStatus": "corroborated"
+        },
+        {
+          "coordinates": [
+            -0.11699912075123509,
+            51.499003225
+          ],
+          "offsetM": 1.6326,
+          "tflObjectId": 3243596,
+          "tflTOID": "5000005240446993",
+          "within12M": true,
+          "comparisonStatus": "corroborated"
+        }
+      ]
+    },
+    {
+      "street": "Lambeth Palace Road",
+      "sourceOsmWayId": 1050122793,
+      "sourceOsmUrl": "https://www.openstreetmap.org/way/1050122793",
+      "samples": 3,
+      "sameNameSamples": 3,
+      "within12M": 3,
+      "medianM": 1.2261,
+      "maxM": 1.3027,
+      "checkpoints": [
+        {
+          "coordinates": [
+            -0.11702733568037162,
+            51.499003225
+          ],
+          "offsetM": 1.3027,
+          "tflObjectId": 3253474,
+          "tflTOID": "5000005240446995",
+          "within12M": true,
+          "comparisonStatus": "corroborated"
+        },
+        {
+          "coordinates": [
+            -0.11702095712024774,
+            51.499006449999996
+          ],
+          "offsetM": 1.2261,
+          "tflObjectId": 3253474,
+          "tflTOID": "5000005240446995",
+          "within12M": true,
+          "comparisonStatus": "corroborated"
+        },
+        {
+          "coordinates": [
+            -0.11701457856012387,
+            51.499009674999996
+          ],
+          "offsetM": 1.1495,
+          "tflObjectId": 3253474,
+          "tflTOID": "5000005240446995",
+          "within12M": true,
+          "comparisonStatus": "corroborated"
+        }
+      ]
+    },
+    {
+      "street": "Great Dover Street",
+      "sourceOsmWayId": 1067864781,
+      "sourceOsmUrl": "https://www.openstreetmap.org/way/1067864781",
+      "samples": 3,
+      "sameNameSamples": 3,
+      "within12M": 3,
+      "medianM": 0.3513,
+      "maxM": 0.3762,
+      "checkpoints": [
+        {
+          "coordinates": [
+            -0.09141202377142996,
+            51.4990102
+          ],
+          "offsetM": 0.3265,
+          "tflObjectId": 3252304,
+          "tflTOID": "4000000030238424",
+          "within12M": true,
+          "comparisonStatus": "corroborated"
+        },
+        {
+          "coordinates": [
+            -0.09140774754285991,
+            51.499006800000004
+          ],
+          "offsetM": 0.3513,
+          "tflObjectId": 3252304,
+          "tflTOID": "4000000030238424",
+          "within12M": true,
+          "comparisonStatus": "corroborated"
+        },
+        {
+          "coordinates": [
+            -0.09140347131428987,
+            51.4990034
+          ],
+          "offsetM": 0.3762,
+          "tflObjectId": 3252304,
+          "tflTOID": "4000000030238424",
+          "within12M": true,
+          "comparisonStatus": "corroborated"
+        }
+      ]
+    },
+    {
+      "street": "Globe Street",
+      "sourceOsmWayId": 1094378642,
+      "sourceOsmUrl": "https://www.openstreetmap.org/way/1094378642",
+      "samples": 3,
+      "sameNameSamples": 0,
+      "within12M": 0,
+      "medianM": null,
+      "maxM": null,
+      "checkpoints": [
+        {
+          "coordinates": [
+            -0.0921167331805346,
+            51.499010725
+          ],
+          "status": "no same-name TLRN reference"
+        },
+        {
+          "coordinates": [
+            -0.09212366636106917,
+            51.49900715
+          ],
+          "status": "no same-name TLRN reference"
+        },
+        {
+          "coordinates": [
+            -0.09213059954160374,
+            51.499003575
+          ],
+          "status": "no same-name TLRN reference"
+        }
+      ]
+    },
+    {
+      "street": "Newington Causeway",
+      "sourceOsmWayId": 1163050945,
+      "sourceOsmUrl": "https://www.openstreetmap.org/way/1163050945",
+      "samples": 6,
+      "sameNameSamples": 0,
+      "within12M": 0,
+      "medianM": null,
+      "maxM": null,
+      "checkpoints": [
+        {
+          "coordinates": [
+            -0.09711649215686091,
+            51.49900685
+          ],
+          "status": "no same-name TLRN reference"
+        },
+        {
+          "coordinates": [
+            -0.0971061947712406,
+            51.499013700000006
+          ],
+          "status": "no same-name TLRN reference"
+        },
+        {
+          "coordinates": [
+            -0.0970958973856203,
+            51.499020550000004
+          ],
+          "status": "no same-name TLRN reference"
+        },
+        {
+          "coordinates": [
+            -0.097051325,
+            51.4990483
+          ],
+          "status": "no same-name TLRN reference"
+        },
+        {
+          "coordinates": [
+            -0.09701705,
+            51.4990692
+          ],
+          "status": "no same-name TLRN reference"
+        },
+        {
+          "coordinates": [
+            -0.09698277500000001,
+            51.499090100000004
+          ],
+          "status": "no same-name TLRN reference"
+        }
+      ]
+    },
+    {
+      "street": "Broad Sanctuary",
+      "sourceOsmWayId": 1258910354,
+      "sourceOsmUrl": "https://www.openstreetmap.org/way/1258910354",
+      "samples": 3,
+      "sameNameSamples": 0,
+      "within12M": 0,
+      "medianM": null,
+      "maxM": null,
+      "checkpoints": [
+        {
+          "coordinates": [
+            -0.129480875,
+            51.499540577700245
+          ],
+          "status": "no same-name TLRN reference"
+        },
+        {
+          "coordinates": [
+            -0.12946175,
+            51.499548585133496
+          ],
+          "status": "no same-name TLRN reference"
+        },
+        {
+          "coordinates": [
+            -0.129442625,
+            51.49955659256675
+          ],
+          "status": "no same-name TLRN reference"
+        }
+      ]
+    },
+    {
+      "street": "Threadneedle Street",
+      "sourceOsmWayId": 1278889013,
+      "sourceOsmUrl": "https://www.openstreetmap.org/way/1278889013",
+      "samples": 18,
+      "sameNameSamples": 0,
+      "within12M": 0,
+      "medianM": null,
+      "maxM": null,
+      "checkpoints": [
+        {
+          "coordinates": [
+            -0.08678995749999842,
+            51.513995275
+          ],
+          "status": "no same-name TLRN reference"
+        },
+        {
+          "coordinates": [
+            -0.08681810499999895,
+            51.51399055
+          ],
+          "status": "no same-name TLRN reference"
+        },
+        {
+          "coordinates": [
+            -0.08684625249999947,
+            51.513985825000006
+          ],
+          "status": "no same-name TLRN reference"
+        },
+        {
+          "coordinates": [
+            -0.08693355,
+            51.513971175
+          ],
+          "status": "no same-name TLRN reference"
+        },
+        {
+          "coordinates": [
+            -0.0869927,
+            51.51396125
+          ],
+          "status": "no same-name TLRN reference"
+        },
+        {
+          "coordinates": [
+            -0.08705185,
+            51.513951325
+          ],
+          "status": "no same-name TLRN reference"
+        },
+        {
+          "coordinates": [
+            -0.0871462,
+            51.513937125
+          ],
+          "status": "no same-name TLRN reference"
+        },
+        {
+          "coordinates": [
+            -0.08718139999999999,
+            51.51393285
+          ],
+          "status": "no same-name TLRN reference"
+        },
+        {
+          "coordinates": [
+            -0.0872166,
+            51.513928575
+          ],
+          "status": "no same-name TLRN reference"
+        },
+        {
+          "coordinates": [
+            -0.08725627500000001,
+            51.513924975
+          ],
+          "status": "no same-name TLRN reference"
+        },
+        {
+          "coordinates": [
+            -0.08726075,
+            51.513925650000004
+          ],
+          "status": "no same-name TLRN reference"
+        },
+        {
+          "coordinates": [
+            -0.087265225,
+            51.513926325
+          ],
+          "status": "no same-name TLRN reference"
+        },
+        {
+          "coordinates": [
+            -0.087275675,
+            51.5139279
+          ],
+          "status": "no same-name TLRN reference"
+        },
+        {
+          "coordinates": [
+            -0.08728165,
+            51.5139288
+          ],
+          "status": "no same-name TLRN reference"
+        },
+        {
+          "coordinates": [
+            -0.08728762500000001,
+            51.513929700000006
+          ],
+          "status": "no same-name TLRN reference"
+        },
+        {
+          "coordinates": [
+            -0.0872969,
+            51.513933225
+          ],
+          "status": "no same-name TLRN reference"
+        },
+        {
+          "coordinates": [
+            -0.0873002,
+            51.513935849999996
+          ],
+          "status": "no same-name TLRN reference"
+        },
+        {
+          "coordinates": [
+            -0.0873035,
+            51.513938474999996
+          ],
+          "status": "no same-name TLRN reference"
+        }
+      ]
+    },
+    {
+      "street": "Stacey Street",
+      "sourceOsmWayId": 1323879686,
+      "sourceOsmUrl": "https://www.openstreetmap.org/way/1323879686",
+      "samples": 6,
+      "sameNameSamples": 0,
+      "within12M": 0,
+      "medianM": null,
+      "maxM": null,
+      "checkpoints": [
+        {
+          "coordinates": [
+            -0.12827227500000504,
+            51.51399765
+          ],
+          "status": "no same-name TLRN reference"
+        },
+        {
+          "coordinates": [
+            -0.12826785000000335,
+            51.513995300000005
+          ],
+          "status": "no same-name TLRN reference"
+        },
+        {
+          "coordinates": [
+            -0.12826342500000168,
+            51.51399295
+          ],
+          "status": "no same-name TLRN reference"
+        },
+        {
+          "coordinates": [
+            -0.1282442,
+            51.513982725
+          ],
+          "status": "no same-name TLRN reference"
+        },
+        {
+          "coordinates": [
+            -0.1282294,
+            51.51397485
+          ],
+          "status": "no same-name TLRN reference"
+        },
+        {
+          "coordinates": [
+            -0.1282146,
+            51.513966975
+          ],
+          "status": "no same-name TLRN reference"
+        }
+      ]
+    },
+    {
+      "street": "Alie Street",
+      "sourceOsmWayId": 1353722380,
+      "sourceOsmUrl": "https://www.openstreetmap.org/way/1353722380",
+      "samples": 6,
+      "sameNameSamples": 0,
+      "within12M": 0,
+      "medianM": null,
+      "maxM": null,
+      "checkpoints": [
+        {
+          "coordinates": [
+            -0.07323635,
+            51.51319805
+          ],
+          "status": "no same-name TLRN reference"
+        },
+        {
+          "coordinates": [
+            -0.0732061,
+            51.5132027
+          ],
+          "status": "no same-name TLRN reference"
+        },
+        {
+          "coordinates": [
+            -0.07317585,
+            51.51320735
+          ],
+          "status": "no same-name TLRN reference"
+        },
+        {
+          "coordinates": [
+            -0.0731092,
+            51.51321889578574
+          ],
+          "status": "no same-name TLRN reference"
+        },
+        {
+          "coordinates": [
+            -0.0730728,
+            51.513225791571486
+          ],
+          "status": "no same-name TLRN reference"
+        },
+        {
+          "coordinates": [
+            -0.0730364,
+            51.51323268735723
+          ],
+          "status": "no same-name TLRN reference"
+        }
+      ]
+    },
+    {
+      "street": "Ironmonger Lane",
+      "sourceOsmWayId": 1445283567,
+      "sourceOsmUrl": "https://www.openstreetmap.org/way/1445283567",
+      "samples": 12,
+      "sameNameSamples": 0,
+      "within12M": 0,
+      "medianM": null,
+      "maxM": null,
+      "checkpoints": [
+        {
+          "coordinates": [
+            -0.09201579999999893,
+            51.5139926
+          ],
+          "status": "no same-name TLRN reference"
+        },
+        {
+          "coordinates": [
+            -0.09201949999999928,
+            51.5139852
+          ],
+          "status": "no same-name TLRN reference"
+        },
+        {
+          "coordinates": [
+            -0.09202319999999964,
+            51.5139778
+          ],
+          "status": "no same-name TLRN reference"
+        },
+        {
+          "coordinates": [
+            -0.09203444999999999,
+            51.513950275
+          ],
+          "status": "no same-name TLRN reference"
+        },
+        {
+          "coordinates": [
+            -0.092042,
+            51.51393015
+          ],
+          "status": "no same-name TLRN reference"
+        },
+        {
+          "coordinates": [
+            -0.09204955000000001,
+            51.513910025
+          ],
+          "status": "no same-name TLRN reference"
+        },
+        {
+          "coordinates": [
+            -0.092060575,
+            51.51387605
+          ],
+          "status": "no same-name TLRN reference"
+        },
+        {
+          "coordinates": [
+            -0.09206405000000001,
+            51.513862200000005
+          ],
+          "status": "no same-name TLRN reference"
+        },
+        {
+          "coordinates": [
+            -0.092067525,
+            51.51384835
+          ],
+          "status": "no same-name TLRN reference"
+        },
+        {
+          "coordinates": [
+            -0.09207712500000001,
+            51.513819049999995
+          ],
+          "status": "no same-name TLRN reference"
+        },
+        {
+          "coordinates": [
+            -0.09208075,
+            51.5138101
+          ],
+          "status": "no same-name TLRN reference"
+        },
+        {
+          "coordinates": [
+            -0.092084375,
+            51.51380115
+          ],
+          "status": "no same-name TLRN reference"
+        }
+      ]
+    },
+    {
+      "street": "Newington Court",
+      "sourceOsmWayId": 1566748656,
+      "sourceOsmUrl": "https://www.openstreetmap.org/way/1566748656",
+      "samples": 3,
+      "sameNameSamples": 0,
+      "within12M": 0,
+      "medianM": null,
+      "maxM": null,
+      "checkpoints": [
+        {
+          "coordinates": [
+            -0.09961460411522709,
+            51.4990157
+          ],
+          "status": "no same-name TLRN reference"
+        },
+        {
+          "coordinates": [
+            -0.09961813607681805,
+            51.4990314
+          ],
+          "status": "no same-name TLRN reference"
+        },
+        {
+          "coordinates": [
+            -0.09962166803840902,
+            51.4990471
+          ],
+          "status": "no same-name TLRN reference"
+        }
+      ]
+    },
+    {
+      "street": "Drury Lane",
+      "sourceOsmWayId": 1575746153,
+      "sourceOsmUrl": "https://www.openstreetmap.org/way/1575746153",
+      "samples": 6,
+      "sameNameSamples": 0,
+      "within12M": 0,
+      "medianM": null,
+      "maxM": null,
+      "checkpoints": [
+        {
+          "coordinates": [
+            -0.12033775,
+            51.5138375
+          ],
+          "status": "no same-name TLRN reference"
+        },
+        {
+          "coordinates": [
+            -0.1203969,
+            51.5138617
+          ],
+          "status": "no same-name TLRN reference"
+        },
+        {
+          "coordinates": [
+            -0.12045605000000001,
+            51.5138859
+          ],
+          "status": "no same-name TLRN reference"
+        },
+        {
+          "coordinates": [
+            -0.1205730097734493,
+            51.513932575
+          ],
+          "status": "no same-name TLRN reference"
+        },
+        {
+          "coordinates": [
+            -0.12063081954689861,
+            51.51395505
+          ],
+          "status": "no same-name TLRN reference"
+        },
+        {
+          "coordinates": [
+            -0.1206886293203479,
+            51.513977525
+          ],
+          "status": "no same-name TLRN reference"
+        }
+      ]
+    },
+    {
+      "street": "Jamaica Road",
+      "sourceOsmWayId": 1594809826,
+      "sourceOsmUrl": "https://www.openstreetmap.org/way/1594809826",
+      "samples": 3,
+      "sameNameSamples": 3,
+      "within12M": 3,
+      "medianM": 0.6192,
+      "maxM": 0.6196,
+      "checkpoints": [
+        {
+          "coordinates": [
+            -0.073008375,
+            51.500131361840815
+          ],
+          "offsetM": 0.6189,
+          "tflObjectId": 3261634,
+          "tflTOID": "5000005309344926",
+          "within12M": true,
+          "comparisonStatus": "corroborated"
+        },
+        {
+          "coordinates": [
+            -0.07301674999999999,
+            51.500133774560545
+          ],
+          "offsetM": 0.6192,
+          "tflObjectId": 3261634,
+          "tflTOID": "5000005309344926",
+          "within12M": true,
+          "comparisonStatus": "corroborated"
+        },
+        {
+          "coordinates": [
+            -0.073025125,
+            51.500136187280276
+          ],
+          "offsetM": 0.6196,
+          "tflObjectId": 3261634,
+          "tflTOID": "5000005309344926",
+          "within12M": true,
+          "comparisonStatus": "corroborated"
+        }
+      ]
+    }
+  ],
+  "summary": {
+    "ways": 53,
+    "sampleCount": 444,
+    "sameNameSampleCount": 99,
+    "within12M": 36,
+    "sameNameRemoteBeyond50M": 63,
+    "potentialLocalDiscrepancy12To50M": 0,
+    "noSameNameSampleCount": 345,
+    "corroboratedMedianM": 1.1059,
+    "corroboratedMaxM": 1.6826
+  }
+}

@@ -1,0 +1,44 @@
+name: Floor domino face and navigation
+on:
+  pull_request:
+    paths:
+      - 'axiom0-casino/floor/dominoes.js'
+      - 'axiom0-casino/floor/floor.css'
+      - 'deploy/check-floor-domino-*.mjs'
+      - '.github/workflows/graphics-floor-domino.yml'
+permissions:
+  contents: read
+concurrency:
+  group: floor-domino-${{ github.ref }}
+  cancel-in-progress: true
+jobs:
+  pair:
+    if: github.head_ref == 'graphics/floor-domino-current-20261225'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 25
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 24
+      - run: npm install --no-audit --no-fund
+      - run: npm ci && npx playwright install --with-deps chromium
+        working-directory: engine/axiom
+      - name: Pin baseline
+        run: |
+          git fetch --no-tags --depth=1 origin fc8e930f971946ff7636726b38dc45cb397a12be
+          mkdir -p /tmp/domino-before
+          git show fc8e930f971946ff7636726b38dc45cb397a12be:axiom0-casino/floor/dominoes.js > /tmp/domino-before/dominoes.js
+          git show fc8e930f971946ff7636726b38dc45cb397a12be:axiom0-casino/floor/floor.css > /tmp/domino-before/floor.css
+          echo "BASELINE_ASSET_DIR=/tmp/domino-before" >> "$GITHUB_ENV"
+          echo "EVIDENCE_DIR=$GITHUB_WORKSPACE/engine/axiom/visual-output/floor-domino-current" >> "$GITHUB_ENV"
+          lscpu
+      - run: npm run build:casino && npm run test:release && npm run test:saas
+      - run: node deploy/check-floor-domino-faces.mjs
+      - run: node deploy/check-floor-domino-app.mjs
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: floor-domino-current
+          path: engine/axiom/visual-output/floor-domino-current
+          if-no-files-found: ignore

@@ -1,0 +1,47 @@
+[
+  {
+    "name": "KC Vision Zero and Mobility",
+    "url": "https://www.kcmo.gov/city-hall/departments/public-works/vision-zero/",
+    "result": "403 https://www.kcmo.gov/city-hall/departments/public-works/vision-zero/",
+    "returncode": 0,
+    "check_date": "2026-12-26",
+    "status": "held; direct current access not verified",
+    "prior_search_available": true
+  },
+  {
+    "name": "KC sidewalks",
+    "url": "https://www.kcmo.gov/city-hall/departments/public-works/sidewalks",
+    "result": "403 https://www.kcmo.gov/city-hall/departments/public-works/sidewalks",
+    "returncode": 0,
+    "check_date": "2026-12-26",
+    "status": "held; direct current access not verified",
+    "prior_search_available": true
+  },
+  {
+    "name": "Office of Language Access",
+    "url": "https://www.kcmo.gov/programs-initiatives/language",
+    "result": "403 https://www.kcmo.gov/programs-initiatives/language",
+    "returncode": 0,
+    "check_date": "2026-12-26",
+    "status": "held; direct current access not verified",
+    "prior_search_available": true
+  },
+  {
+    "name": "Civil Rights and Equal Opportunity",
+    "url": "https://www.kcmo.gov/city-hall/departments/human-relations",
+    "result": "403 https://www.kcmo.gov/city-hall/departments/human-relations",
+    "returncode": 0,
+    "check_date": "2026-12-26",
+    "status": "held; direct current access not verified",
+    "prior_search_available": true
+  },
+  {
+    "name": "Publisher legal notice",
+    "url": "https://www.kcmo.gov/talk-to-us/legal-notice",
+    "result": "403 https://www.kcmo.gov/talk-to-us/legal-notice",
+    "returncode": 0,
+    "check_date": "2026-12-26",
+    "status": "held; direct current access not verified",
+    "prior_search_available": true
+  }
+]

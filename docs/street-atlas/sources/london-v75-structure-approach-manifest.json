@@ -1,0 +1,48 @@
+{
+  "archiveFilename": "Blueback-London-Structure-Approach-Reference-v75.zip",
+  "archiveSHA256": "db130b84fe84c9479aef2767218e50e722190faf091bfbc15674d55598b0dcaa",
+  "contributesToPlayableInventory": false,
+  "counts": {
+    "bridge_pairs": 46,
+    "distinct_bridge_source_names": 15,
+    "exact_nodes": 352,
+    "existing_identity_associations": 145,
+    "held": 341,
+    "name_change_pairs": 34,
+    "offline_name_change_pairs": 32,
+    "offline_pairs": 321,
+    "pairs": 364,
+    "reference_eligible": 23,
+    "review_eligible_identity_associations": 10,
+    "source_ways": 570,
+    "tunnel_pairs": 318
+  },
+  "gameplay_verified": 0,
+  "holds": {
+    "deflection-over-30-degrees-held": 29,
+    "direction-unknown-or-conflicting-held": 311,
+    "no-existing-inventory-association-held": 81,
+    "non-motor-road-class-held": 261,
+    "offline-boundary-held": 43,
+    "source-access-policy-held": 25,
+    "source-node-policy-held": 16
+  },
+  "input_gate_sha256": "2b88c3592ebbcf5bfbe8d6ad2fb08de0c3588a285c0445cc3d04bbef0f4f66f6",
+  "input_sha256": {
+    "edges.jsonl": "c66a16e3db5996865250b2ce9a7d79a0ddcd676f7e41a341f7e623070575e05e",
+    "nodes.jsonl": "fd9f9842dbc6b93215b0e482c1570c49db98917eed94e99610d62d310ca2e2ad",
+    "restrictions.jsonl": "32b6cc6268fc5418593c82511f611be43f12a5447ca87ddfac8cebe2fb51e5dc",
+    "ways.jsonl": "6484e999fac54bab8481b37bd2b10902138c9f5a56270a566029156d47d0bcfb"
+  },
+  "libraryFileId": "libfile_fde3_f-f138868f83608191a400f613bcaa8649_5b02d22908b48191bfdd13f99fffdb44",
+  "libraryFileVersion": 0,
+  "license": "ODbL 1.0; \u00a9 OpenStreetMap contributors",
+  "limitations": "Source-exact adjacent centerline legs, review-only. The 30-degree gate is a conservative geometry screening choice, not a road rule or lane tolerance. No verified grade, safe spawn, legal access, turn permission, collision or routing; a bridge tag ending at a shared node does not establish navigability. Name changes are observations, not aliases or merges.",
+  "new_playable_identities": 0,
+  "reference_sha256": "5286dbfbc69aa64cc1cafa88e4041e6697e0ac47f8144107343a6673d08d7c3f",
+  "runtime_mapped": 0,
+  "source": "https://download.geofabrik.de/europe/united-kingdom/england/greater-london/greater-london-261224.osm.pbf",
+  "source_date": "2026-12-24",
+  "source_sha256": "e9750eb6b42d05d3e6ebd79e572cbf4813fede1adf73f12a57694b309f11c289",
+  "terms": "https://www.openstreetmap.org/copyright"
+}

@@ -1,0 +1,20 @@
+{
+  "passed": true,
+  "counts": {
+    "cbsa": 935,
+    "csa": 184,
+    "metdiv": 37
+  },
+  "unique_layer_feature_ids": 1156,
+  "state_overlap_codes": 52,
+  "states_50_and_dc": true,
+  "puerto_rico": true,
+  "missouri": {
+    "cbsa": 26,
+    "csa": 6
+  },
+  "runtime_integrated": 0,
+  "gameplay_verified": 0,
+  "held": 0,
+  "quality_flags": 0
+}

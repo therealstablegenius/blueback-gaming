@@ -1,0 +1,662 @@
+{
+  "citation": "https://www.census.gov/about/policies/citation.html",
+  "district3_overlap": [
+    {
+      "approx_fraction_of_district": 1.0,
+      "approx_overlap_m2": 80385778.18,
+      "id": "county:29095",
+      "name": "Jackson"
+    },
+    {
+      "approx_fraction_of_district": 1.0,
+      "approx_overlap_m2": 80385778.18,
+      "id": "state:29",
+      "name": "Missouri"
+    }
+  ],
+  "district3_overlap_sha256": "e14780731406c00e682aed3870591f847ae527d6509d2f22d238cad891a6ec21",
+  "district_analysis_crs": "EPSG:26915",
+  "district_source": {
+    "crs": "EPSG:4326",
+    "date": "effective 2023; revised 2025-04-03",
+    "id": "5qar-bf4m",
+    "metadataSHA256": "61c439a3ebc205a9b7ec74043fffa0e94289c74261a7fd7b110756b6ed5e73a5",
+    "metadataURL": "https://data.kcmo.org/api/views/5qar-bf4m",
+    "sha256": "cc1141c36c25d6025badb3636418ba5e406e3dcf45fdb8eaa65d83a98ae99a5b",
+    "url": "https://data.kcmo.org/resource/5qar-bf4m.json?$limit=6"
+  },
+  "gameplay_verified": 0,
+  "inventory_sha256": "f3a1995feae1175788d314eddebfb2c134d377a669846fe50c38c5a59d802505",
+  "layers": {
+    "county": {
+      "chunks": {
+        "county-AK.geojsonl.gz": {
+          "bytes": 937656,
+          "features": 30,
+          "sha256": "df2962ea6903b1e5823579573431c1910f5c20669ce1cbd3314ae2f7b667ce8b"
+        },
+        "county-AL.geojsonl.gz": {
+          "bytes": 162181,
+          "features": 67,
+          "sha256": "110530b751ab8c877fc93951c43299f9b307803997260394c23c5631ac233a03"
+        },
+        "county-AR.geojsonl.gz": {
+          "bytes": 180440,
+          "features": 75,
+          "sha256": "e7318c3a35ec6f871d2b090cf2d822135af563fc4407f486c928de43e65b3a54"
+        },
+        "county-AS.geojsonl.gz": {
+          "bytes": 8040,
+          "features": 5,
+          "sha256": "354328a42199fef0be49288ff5fecfcced82f7e82ba3d211330d64d39db3c273"
+        },
+        "county-AZ.geojsonl.gz": {
+          "bytes": 78102,
+          "features": 15,
+          "sha256": "f0342f657570436ceb9dcec547632ce506dcd5e8dfff2595b6dda838f300a106"
+        },
+        "county-CA.geojsonl.gz": {
+          "bytes": 307524,
+          "features": 58,
+          "sha256": "893de82e085935decd5bf316213c252ee39f8621d6f814d5f34986a1a7291a5e"
+        },
+        "county-CO.geojsonl.gz": {
+          "bytes": 144577,
+          "features": 64,
+          "sha256": "4add331c992e57f0efee36d7911131f19b8cc58ff176c4eaf187c26b09d60b96"
+        },
+        "county-CT.geojsonl.gz": {
+          "bytes": 21580,
+          "features": 9,
+          "sha256": "313211a5f6c488e407295f6745be775999d02f0ffb7f359824b356254248ba16"
+        },
+        "county-DC.geojsonl.gz": {
+          "bytes": 2030,
+          "features": 1,
+          "sha256": "7fca246f522e0a0a6dee6292e1d52b861117cddd1157a552b74bd975699293a6"
+        },
+        "county-DE.geojsonl.gz": {
+          "bytes": 7177,
+          "features": 3,
+          "sha256": "31a3d9cb6010ab2ecf27490680e0b27d7967341b60b0c12bb1fedbb1e5fc063f"
+        },
+        "county-FL.geojsonl.gz": {
+          "bytes": 210752,
+          "features": 67,
+          "sha256": "4f1d1a991903a167460bf6ef07f10d121be4a0ac5ab3cef75fc6128df3c88203"
+        },
+        "county-GA.geojsonl.gz": {
+          "bytes": 344364,
+          "features": 159,
+          "sha256": "db0d0f636b3cd0ad66905343a3db8df8e808c5b73f4d46c0874ea46085fb8ffd"
+        },
+        "county-GU.geojsonl.gz": {
+          "bytes": 4613,
+          "features": 1,
+          "sha256": "09e654de53004617c2bdc479838171eed3b1ff2955c42f68f992f9c44c9e4415"
+        },
+        "county-HI.geojsonl.gz": {
+          "bytes": 24943,
+          "features": 5,
+          "sha256": "14fd8e6333b1aae8821d423bfe2b764c9cdc4c17029e193213857b0545dde06e"
+        },
+        "county-IA.geojsonl.gz": {
+          "bytes": 75581,
+          "features": 99,
+          "sha256": "f2e6161dc35b4fc2fee3c6e24bab7eeb754d4c41099cd28882d925923a352f4f"
+        },
+        "county-ID.geojsonl.gz": {
+          "bytes": 163972,
+          "features": 44,
+          "sha256": "2c476a659a66c013808df2b86eb7908fc82c325e4905ba4de512fd4f13564b94"
+        },
+        "county-IL.geojsonl.gz": {
+          "bytes": 137659,
+          "features": 102,
+          "sha256": "90275cdf09ca5704d780421278e5a3c15a79ec35d5a4808d75618e5f56ea54e6"
+        },
+        "county-IN.geojsonl.gz": {
+          "bytes": 97841,
+          "features": 92,
+          "sha256": "d7bbd04bac30836f45935652e70a14c24f9226e9e3cc4561263a601a0d92d8f5"
+        },
+        "county-KS.geojsonl.gz": {
+          "bytes": 74991,
+          "features": 105,
+          "sha256": "3f4aa73af5fac8ec1616ce94da43b9a3c8ca2c8b97812b0eb0e34d02c8ba95ed"
+        },
+        "county-KY.geojsonl.gz": {
+          "bytes": 321437,
+          "features": 120,
+          "sha256": "2e69d0b4b07d655da19ff12d58c3b8929b3820b4b7df6c17347c2150822748b0"
+        },
+        "county-LA.geojsonl.gz": {
+          "bytes": 230110,
+          "features": 64,
+          "sha256": "d703b5ee0a2a5b29c8029cf8087e5b053b416c3259bf39e5017ef889b61a17c0"
+        },
+        "county-MA.geojsonl.gz": {
+          "bytes": 41996,
+          "features": 14,
+          "sha256": "49502908446318ec61094f5ce8f53578806d024cd556945eef94617511e2df99"
+        },
+        "county-MD.geojsonl.gz": {
+          "bytes": 99299,
+          "features": 24,
+          "sha256": "8665df4756fbb4dd7228d462e709a87c71e5db8f288ec0c2531285f6a1199fb7"
+        },
+        "county-ME.geojsonl.gz": {
+          "bytes": 87089,
+          "features": 16,
+          "sha256": "f0c7419abeb7d7df48e77e88dfad44561c8719f4d70cb1998f46598aa4c2c44f"
+        },
+        "county-MI.geojsonl.gz": {
+          "bytes": 153218,
+          "features": 83,
+          "sha256": "d89e584b065ffae094c4d38665ddb3e39e88b71bd3700242432a6a3153820383"
+        },
+        "county-MN.geojsonl.gz": {
+          "bytes": 147899,
+          "features": 87,
+          "sha256": "f156c2978bf82bd35689b5baa965738fcc590d3c824c689dadb97e7937f6dd42"
+        },
+        "county-MO.geojsonl.gz": {
+          "bytes": 157249,
+          "features": 115,
+          "sha256": "a7abb9e422071d0b611406413285864cc6a8cd5f28a3653b39f74b026157e718"
+        },
+        "county-MP.geojsonl.gz": {
+          "bytes": 10525,
+          "features": 4,
+          "sha256": "24e9c81c1b922d7c4e91af8cc2974c57c129d31688fa2c2d04ba45127a2657bf"
+        },
+        "county-MS.geojsonl.gz": {
+          "bytes": 124011,
+          "features": 82,
+          "sha256": "965d2960263013062f2b7844bd8dd8d0c3eb35104a2554c38db52c159b00e747"
+        },
+        "county-MT.geojsonl.gz": {
+          "bytes": 207665,
+          "features": 56,
+          "sha256": "93ffdb4115910af62cebc2fce03409e2a45a81de2d11b48901bf5639e36d5020"
+        },
+        "county-NC.geojsonl.gz": {
+          "bytes": 280898,
+          "features": 100,
+          "sha256": "a0fa015b082b62ad7e8fbdc1d6a8f2ba0dae35e6e55b474f1b37036d0e0620ae"
+        },
+        "county-ND.geojsonl.gz": {
+          "bytes": 87253,
+          "features": 53,
+          "sha256": "d0aef4a1b58ebc70146d3bf07e12da9bba75baf552f43c6f395f156831dc38c8"
+        },
+        "county-NE.geojsonl.gz": {
+          "bytes": 82255,
+          "features": 93,
+          "sha256": "eb0917fc7731b8971a98dee3d3d66604cf4dc45d851913bb85e725556bcdee21"
+        },
+        "county-NH.geojsonl.gz": {
+          "bytes": 21973,
+          "features": 10,
+          "sha256": "1b0b4d7185f1ca35b2a4f4a4ec7c6141a7cbdc820594369aecadd5d56e30cf03"
+        },
+        "county-NJ.geojsonl.gz": {
+          "bytes": 58808,
+          "features": 21,
+          "sha256": "d80302ef9e9cb0a9e50093cef0e4646d9445897ffc7b520e999aca5e3808c66b"
+        },
+        "county-NM.geojsonl.gz": {
+          "bytes": 45180,
+          "features": 33,
+          "sha256": "0a63afd9aa0c0609e272d96cf0304431cf980e13d123bbff5054a8af809ba7e3"
+        },
+        "county-NV.geojsonl.gz": {
+          "bytes": 27342,
+          "features": 17,
+          "sha256": "9ba98f7d69c9baa4d69ebfea040c659f06f57abc4259ce12180c0afe2e843b11"
+        },
+        "county-NY.geojsonl.gz": {
+          "bytes": 139915,
+          "features": 62,
+          "sha256": "571b9fa12ac1fb56baaecf318e79d5faadb563681b2b975c077c6f9404346178"
+        },
+        "county-OH.geojsonl.gz": {
+          "bytes": 94462,
+          "features": 88,
+          "sha256": "90e8f85936706a8688993259c674a207dbe0cba2823db1bc8176dbcad28a5a34"
+        },
+        "county-OK.geojsonl.gz": {
+          "bytes": 122609,
+          "features": 77,
+          "sha256": "4fab561e44d53bd43bc260f410b77cde083c3f0c088cab8e7570b917c35f21a5"
+        },
+        "county-OR.geojsonl.gz": {
+          "bytes": 116790,
+          "features": 36,
+          "sha256": "e4bd9cda3c71d87371376298bf568a0b2827ed548d3d3173409d9d12443d27dc"
+        },
+        "county-PA.geojsonl.gz": {
+          "bytes": 139005,
+          "features": 67,
+          "sha256": "5aa6450a98fc5c74755b11b3a9bca9ec54058f95791c6ba24790603c3e82e01b"
+        },
+        "county-PR.geojsonl.gz": {
+          "bytes": 112607,
+          "features": 78,
+          "sha256": "60c4e8efb5eb80c7e0319ba6a8d7b38fc7010bd2f4f268fda676056d620190d4"
+        },
+        "county-RI.geojsonl.gz": {
+          "bytes": 11799,
+          "features": 5,
+          "sha256": "d3f1e90f7f9b9c4ecf15afc6ae00dc2199b4ac7e5f4e54f0b86be3cf5ed42344"
+        },
+        "county-SC.geojsonl.gz": {
+          "bytes": 180819,
+          "features": 46,
+          "sha256": "adfde1a00c97ee9650efcab0fef7a435596a7944ffecb8287f2c8e1ceaee1e03"
+        },
+        "county-SD.geojsonl.gz": {
+          "bytes": 92218,
+          "features": 66,
+          "sha256": "539d50f67b1bbd0932c9b0002ceb25646351a925e1ad46d63040657fc19776d9"
+        },
+        "county-TN.geojsonl.gz": {
+          "bytes": 232047,
+          "features": 95,
+          "sha256": "4551d19f24c4497d6319083a9499982b37bb26792e7dc3915f09f8af02d8e623"
+        },
+        "county-TX.geojsonl.gz": {
+          "bytes": 546201,
+          "features": 254,
+          "sha256": "a42377961f297254e7e58a879226d90c4d19171fca26855a562308ac2b0da513"
+        },
+        "county-UT.geojsonl.gz": {
+          "bytes": 109843,
+          "features": 29,
+          "sha256": "d192f88c0022f355e34df6730873a8f942e6e6337385db39c344265b7816b5c7"
+        },
+        "county-VA.geojsonl.gz": {
+          "bytes": 331316,
+          "features": 133,
+          "sha256": "e9a77661dd20fd6f333593cbe1a169011df4c3e98fcaaaeb603493124e9de8f2"
+        },
+        "county-VI.geojsonl.gz": {
+          "bytes": 16542,
+          "features": 3,
+          "sha256": "4afe0cf5ee328db7d15c671825ad0880eb726076718adb8e06b6b29878b137ce"
+        },
+        "county-VT.geojsonl.gz": {
+          "bytes": 20437,
+          "features": 14,
+          "sha256": "ed1dc30c28f7f17b0459a5d442386407f98139332dc34e2dc142c14d0eb55006"
+        },
+        "county-WA.geojsonl.gz": {
+          "bytes": 160226,
+          "features": 39,
+          "sha256": "1631646f04e8f29b5c44ad595ae45b7c64e29d59864d88b4a9e3b19eb847a5ca"
+        },
+        "county-WI.geojsonl.gz": {
+          "bytes": 108202,
+          "features": 72,
+          "sha256": "bca2a4e8b141c67631618edb25627b71f20c4d11bcceb26261e543976949edf0"
+        },
+        "county-WV.geojsonl.gz": {
+          "bytes": 151121,
+          "features": 55,
+          "sha256": "b74ce2342056cec4c600e2527b34cce54a6336da5781f30a0129ed9b52b03683"
+        },
+        "county-WY.geojsonl.gz": {
+          "bytes": 34645,
+          "features": 23,
+          "sha256": "8a84b487dd61180563de94bb4ba02a08a689ce3e2a194246bd12007da3d79ab4"
+        }
+      },
+      "dataset_id": "cb_2025_us_county_500k",
+      "geometry_ready": 3235,
+      "held": [],
+      "source_features": 3235,
+      "source_sha256": "aa976c00b181939755d0da757f4c7c2dc0103c3b3b4530fb2a91c2bb62fc777c",
+      "source_url": "https://www2.census.gov/geo/tiger/GENZ2025/shp/cb_2025_us_county_500k.zip"
+    },
+    "division": {
+      "chunks": {
+        "division-US.geojsonl.gz": {
+          "bytes": 1722130,
+          "features": 9,
+          "sha256": "512f27553aaae87d685cfa012ac286c5b65110b9afd21cbfcb3ef9af7c02ae87"
+        }
+      },
+      "dataset_id": "cb_2025_us_division_500k",
+      "geometry_ready": 9,
+      "held": [],
+      "source_features": 9,
+      "source_sha256": "c5641704f7cf9768b62795b97a97b38bbd1836a627ce73a3e18a5c4922844f5a",
+      "source_url": "https://www2.census.gov/geo/tiger/GENZ2025/shp/cb_2025_us_division_500k.zip"
+    },
+    "region": {
+      "chunks": {
+        "region-US.geojsonl.gz": {
+          "bytes": 1552075,
+          "features": 4,
+          "sha256": "181ae1805bf14773cb643a0030686d26f4265f47bd752c7d60d5448537a69012"
+        }
+      },
+      "dataset_id": "cb_2025_us_region_500k",
+      "geometry_ready": 4,
+      "held": [],
+      "source_features": 4,
+      "source_sha256": "deb364dd4e903d111d09414a6763828bb9b8ff77f5a5635dba6625465d0beb44",
+      "source_url": "https://www2.census.gov/geo/tiger/GENZ2025/shp/cb_2025_us_region_500k.zip"
+    },
+    "state": {
+      "chunks": {
+        "state-AK.geojsonl.gz": {
+          "bytes": 835040,
+          "features": 1,
+          "sha256": "e517480a65871628eadab9ba5a9adf753e235f7d5ba97c5295591d86e6c9c260"
+        },
+        "state-AL.geojsonl.gz": {
+          "bytes": 14813,
+          "features": 1,
+          "sha256": "953713f36c4d125f0425777c3cdd7138a0956e6cd3f662cafafbd5dc049826f0"
+        },
+        "state-AR.geojsonl.gz": {
+          "bytes": 19193,
+          "features": 1,
+          "sha256": "7c8ba3ed03598d79f3c84e41177ee997e6c96f5f92e0fc9df0c667f3c8622f9a"
+        },
+        "state-AS.geojsonl.gz": {
+          "bytes": 7677,
+          "features": 1,
+          "sha256": "b5cd038c6e7e58ac0aaacbc83e30be643d8ff27fe81be1c0a83c5e593741cca8"
+        },
+        "state-AZ.geojsonl.gz": {
+          "bytes": 11859,
+          "features": 1,
+          "sha256": "c166a5f3acd3170c6569064b17effcf3fcc7ccee79067bbc4e08a0eed1ccba4f"
+        },
+        "state-CA.geojsonl.gz": {
+          "bytes": 42541,
+          "features": 1,
+          "sha256": "6218a52f9fa5f07c46b89a403385e049077084b6109343ea50327cbe508a8ebe"
+        },
+        "state-CO.geojsonl.gz": {
+          "bytes": 4242,
+          "features": 1,
+          "sha256": "9a5356efd99f92f8cb28ad50d5da6b3f87bd99670f0743dedea034d9f610258c"
+        },
+        "state-CT.geojsonl.gz": {
+          "bytes": 9338,
+          "features": 1,
+          "sha256": "04611caf5418e51bdd43f868be9d9eca97abc97d7497ae534a6b2952c8bc3c11"
+        },
+        "state-DC.geojsonl.gz": {
+          "bytes": 2004,
+          "features": 1,
+          "sha256": "9ab5fe2bce848f8f90fb7aebf1536d28c73350c92531a38b0832ef44c1034e81"
+        },
+        "state-DE.geojsonl.gz": {
+          "bytes": 4488,
+          "features": 1,
+          "sha256": "0ee26336b5cd2d375826c600486f65babf70ef72590fce6a087b91d9c0f9e10f"
+        },
+        "state-FL.geojsonl.gz": {
+          "bytes": 63620,
+          "features": 1,
+          "sha256": "d2b239dc0dee4ec1a9cc1dca04009c004d8977ed3adf8c7d311365923e3b90a4"
+        },
+        "state-GA.geojsonl.gz": {
+          "bytes": 24649,
+          "features": 1,
+          "sha256": "933f2ee5a7fabdc2fee0558ef551263da899b1f09210afff33155db9252b266b"
+        },
+        "state-GU.geojsonl.gz": {
+          "bytes": 4588,
+          "features": 1,
+          "sha256": "4e70aee9d29ec1925731c1cbcdf7dce09c960d64acb032b5caccb24a98c3e41c"
+        },
+        "state-HI.geojsonl.gz": {
+          "bytes": 23139,
+          "features": 1,
+          "sha256": "d5bcbbf1e14b058d2d9460384bfec204c5159de5b733a2925017d0b54c0c5b26"
+        },
+        "state-IA.geojsonl.gz": {
+          "bytes": 21083,
+          "features": 1,
+          "sha256": "eddbbe44c60b0ad5618d0687137ac36fbdf1289849fbeca1ceae4075f443fd7d"
+        },
+        "state-ID.geojsonl.gz": {
+          "bytes": 26345,
+          "features": 1,
+          "sha256": "a8662ee239c87581d611a8e2a16c424935b72f5a6c1e93b575ae53a3fd01fe7a"
+        },
+        "state-IL.geojsonl.gz": {
+          "bytes": 25393,
+          "features": 1,
+          "sha256": "0f8fe70ab2f16b9761c4ec86e5bf34364387f6e2390e71b507b596af9348ae1d"
+        },
+        "state-IN.geojsonl.gz": {
+          "bytes": 17801,
+          "features": 1,
+          "sha256": "12a4e0edfc6f5cb504646ce914da5d0459772fe827732a4c861c0f5ead25f387"
+        },
+        "state-KS.geojsonl.gz": {
+          "bytes": 11547,
+          "features": 1,
+          "sha256": "e518baeada8975651190c031497618de8acb60e9aa47ead22d474cb6d85b9c6a"
+        },
+        "state-KY.geojsonl.gz": {
+          "bytes": 25563,
+          "features": 1,
+          "sha256": "b013c7639c06e7d1014f2b0208b510b2db9f90ed4611af2c75b931cb9e53e410"
+        },
+        "state-LA.geojsonl.gz": {
+          "bytes": 42499,
+          "features": 1,
+          "sha256": "6a4b517232ea51896060aec3c39bba31e7af293f4ed6fc778736750697e42082"
+        },
+        "state-MA.geojsonl.gz": {
+          "bytes": 21879,
+          "features": 1,
+          "sha256": "7c99bcaf062689d73901afdfb6674fc88b1a202a3d1ed482c0110df60c95acd3"
+        },
+        "state-MD.geojsonl.gz": {
+          "bytes": 48511,
+          "features": 1,
+          "sha256": "155f4aab5bbcc86ffadf868a5911de16e14af06965d5ffc6290d11c99c012a76"
+        },
+        "state-ME.geojsonl.gz": {
+          "bytes": 55999,
+          "features": 1,
+          "sha256": "30016a233d365b4750b9be48d832e41c8fe1845f21b7e5f9b658282d27c07e53"
+        },
+        "state-MI.geojsonl.gz": {
+          "bytes": 103607,
+          "features": 1,
+          "sha256": "5706f1b2e1b4be7cccc263039cc5ac075788176556fb437cfd469006ed4d96ea"
+        },
+        "state-MN.geojsonl.gz": {
+          "bytes": 45463,
+          "features": 1,
+          "sha256": "08d033107af27e687823fa0f2a8771b2b57463e63a3d8ffbc5069f26543d63b4"
+        },
+        "state-MO.geojsonl.gz": {
+          "bytes": 24245,
+          "features": 1,
+          "sha256": "272895c796a7272195334b08f2c6654b5ce74e821799d55ea45d29d0d19fd6bd"
+        },
+        "state-MP.geojsonl.gz": {
+          "bytes": 10342,
+          "features": 1,
+          "sha256": "5904e4fa40b056d522ddf2a103d37d65ba0b5f44f96511d1796d4128d78dc5c0"
+        },
+        "state-MS.geojsonl.gz": {
+          "bytes": 22175,
+          "features": 1,
+          "sha256": "ffdefe0876eecebd0c20b2815c5412aa31a8029ea09e4502ab36ee3b620e2cf0"
+        },
+        "state-MT.geojsonl.gz": {
+          "bytes": 21307,
+          "features": 1,
+          "sha256": "402d69aacb568ef976194de336374d9aa4d77821fe460beabadeeeed99868d95"
+        },
+        "state-NC.geojsonl.gz": {
+          "bytes": 44474,
+          "features": 1,
+          "sha256": "45640182b2683cf283b4724e4c32ed96c722d702469a6a69f2df3cf53e46cc4b"
+        },
+        "state-ND.geojsonl.gz": {
+          "bytes": 24330,
+          "features": 1,
+          "sha256": "966160ae083307fcf04b77224674a1fee13216b94dd26f79e5d0f28270f4ca14"
+        },
+        "state-NE.geojsonl.gz": {
+          "bytes": 15699,
+          "features": 1,
+          "sha256": "52cd90c27d442745245e00fd1d9ac0f919e81d994126f4b57682485dec485e5b"
+        },
+        "state-NH.geojsonl.gz": {
+          "bytes": 14648,
+          "features": 1,
+          "sha256": "066101b0dfc9614b833d792113d6d7f68dc4292815c2e7daed3dc30147c3e8eb"
+        },
+        "state-NJ.geojsonl.gz": {
+          "bytes": 13413,
+          "features": 1,
+          "sha256": "884ce077e2ccb39401c4079dcb97f57826fd3bce3aa33c64efbc8304fcf79253"
+        },
+        "state-NM.geojsonl.gz": {
+          "bytes": 5780,
+          "features": 1,
+          "sha256": "c66e28c00792a695f20dd9696db60bd9994a991deffd1756f3186dfad1460a3a"
+        },
+        "state-NV.geojsonl.gz": {
+          "bytes": 6479,
+          "features": 1,
+          "sha256": "fc110b70930b3f9dd2aa538ff16bf4b61fcdd05b55d086fef5afe0eb1c8c670e"
+        },
+        "state-NY.geojsonl.gz": {
+          "bytes": 35476,
+          "features": 1,
+          "sha256": "40f9d38c8986cb8867dc51134e2a2195f486653c145e786d95c416c9e9613c02"
+        },
+        "state-OH.geojsonl.gz": {
+          "bytes": 25832,
+          "features": 1,
+          "sha256": "a7ec369792ac528f282a1097a5aa8e0612e7d24c3702f5a694988d9d910c41e6"
+        },
+        "state-OK.geojsonl.gz": {
+          "bytes": 20633,
+          "features": 1,
+          "sha256": "9332efc7a42661f273be7ade4dccd426ce110f951c46fc55bdcc2161efd2c21a"
+        },
+        "state-OR.geojsonl.gz": {
+          "bytes": 16817,
+          "features": 1,
+          "sha256": "2b5a7cd99195b94d1b6a65d8770367d6a5460a3475c4cbaf0b9a1d134ea76fba"
+        },
+        "state-PA.geojsonl.gz": {
+          "bytes": 14842,
+          "features": 1,
+          "sha256": "251106d644f8a97bb9b5c5e6e9c9f08a0639d73d023c32fb38ca86771ce4ee71"
+        },
+        "state-PR.geojsonl.gz": {
+          "bytes": 18506,
+          "features": 1,
+          "sha256": "d1267655bdc1445396a0a37b6a0d43a32a93a7aab15fd99f70088a21623593fb"
+        },
+        "state-RI.geojsonl.gz": {
+          "bytes": 10116,
+          "features": 1,
+          "sha256": "7cff5ee6785bd840b28b00e9d35b60e1b1769c0a2326f835da6c4d74c09de98a"
+        },
+        "state-SC.geojsonl.gz": {
+          "bytes": 22112,
+          "features": 1,
+          "sha256": "793bc4a39876f9faf23497e4022275ba6657eb9091557af05f8d58acc433e254"
+        },
+        "state-SD.geojsonl.gz": {
+          "bytes": 14092,
+          "features": 1,
+          "sha256": "a6e8c29dffa9dcced9941ac958d94c440464a456534949ee0b0cbe20d14f47b1"
+        },
+        "state-TN.geojsonl.gz": {
+          "bytes": 18052,
+          "features": 1,
+          "sha256": "f8463695700d444479ce03d4319a56cbf637e4ae949e828033c49e38505b7325"
+        },
+        "state-TX.geojsonl.gz": {
+          "bytes": 100489,
+          "features": 1,
+          "sha256": "5075a1ca0e5c1c55c07d3fb79d98b29587ce755855d54192f2b16372f24d83c8"
+        },
+        "state-UT.geojsonl.gz": {
+          "bytes": 3639,
+          "features": 1,
+          "sha256": "96bfeed6f3062d648564b869fd60eb7c6aefb93f974bfdc707278a3f6330a47f"
+        },
+        "state-VA.geojsonl.gz": {
+          "bytes": 46067,
+          "features": 1,
+          "sha256": "8fc365df32269ef074cecaecd66b62bbc3d773a66aa53720a7db7cf7dc1877d9"
+        },
+        "state-VI.geojsonl.gz": {
+          "bytes": 16382,
+          "features": 1,
+          "sha256": "db727f82ebd3df5faba18323ae68cc5acad20fed05a00e1f9f819faa9b64fe28"
+        },
+        "state-VT.geojsonl.gz": {
+          "bytes": 13167,
+          "features": 1,
+          "sha256": "9030470039b5425cbc26abfa7df794bd86199cecacca3610550cd89a636c8a95"
+        },
+        "state-WA.geojsonl.gz": {
+          "bytes": 54994,
+          "features": 1,
+          "sha256": "494710abe3b50454a7cc4b8e9450f1b202a54604aa3740773e9f70c010e1d36f"
+        },
+        "state-WI.geojsonl.gz": {
+          "bytes": 44274,
+          "features": 1,
+          "sha256": "791965c658cc0b8ee651c8bc87c47c4846d20d65ad8b8d8fe31140f36447a703"
+        },
+        "state-WV.geojsonl.gz": {
+          "bytes": 30592,
+          "features": 1,
+          "sha256": "59542065af5360d748e95037f84a08222a1eb5de7b26c9c9fdc66de18f64bf57"
+        },
+        "state-WY.geojsonl.gz": {
+          "bytes": 3748,
+          "features": 1,
+          "sha256": "37912eaccb2a862de8bedeac48810f33d4cfc2681b652b7a7c74034344ec1a4a"
+        }
+      },
+      "dataset_id": "cb_2025_us_state_500k",
+      "geometry_ready": 56,
+      "held": [],
+      "source_features": 56,
+      "source_sha256": "9cbfe171dad1555e11770c981d8f4db9e687a65c86f5bdae684eeb487e2e9b80",
+      "source_url": "https://www2.census.gov/geo/tiger/GENZ2025/shp/cb_2025_us_state_500k.zip"
+    }
+  },
+  "limitations": "Generalized thematic boundaries, not precise legal or service jurisdictions, survey, navigation, individual records, or game geometry. Layer counts are feature counts, not distinct civic resources or playable areas.",
+  "metadata": "https://www.census.gov/geographies/mapping-files/2025/geo/carto-boundary-file.html",
+  "outputCRS": "EPSG:4326 longitude,latitude",
+  "retrieved": "2026-12-26",
+  "runtime_integrated": 0,
+  "scale": "1:500,000",
+  "source": "US Census Bureau 2025 cartographic boundaries",
+  "sourceCRS": "EPSG:4269",
+  "source_date": "2025 vintage; archive index 2026-04-23",
+  "source_evidence_sha256": {
+    "citation.html": "360c55bbbfe71d5322af4c9d662c75b7da485896b27e0a8ac21d6b1a95a94d1a",
+    "district-evidence.json": "95b309d5993f7c1be2a15494137cac2859e7e2212215797586546e559b0d8160",
+    "index.html": "05f866a30a112d1ce9285845dd07b609eb12bf451ff290f5c1131ffc232d666b",
+    "metadata.html": "8bbf08b38f248fffc8b0c744021e73f30a47cde534c3514ac993d6b04e90e17f",
+    "terms.html": "630045db42cb37e3595ae22f0240cf56b0825bd21597c2cd81ab1e0e9185509f"
+  },
+  "terms": "https://www.census.gov/topics/research/research-transparency-public-access/open-data.html",
+  "total_geometry_ready": 3304,
+  "total_source_features": 3304,
+  "version": 1
+}

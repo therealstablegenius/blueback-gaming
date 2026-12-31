@@ -8,8 +8,8 @@ import { pathToFileURL } from 'node:url';
 const BASE = process.env.MONITOR_BASE || 'https://bluebackgaming.com', ROOT = 'axiom0-casino/floor/';
 const REPO = process.env.REPO || 'therealstablegenius/blueback-gaming', FLOW = 'deploy-casino.yml';
 export const SAMPLE = 200, RESTORE_AT = 5, MAX_RESTORES = 2, WINDOW_H = 3;
-// In the repo but never published: build sources, unused plates, retired pages.
-export const UNPUBLISHED = /(-src\.js|\.d\.ts|\.task|river-plate-(barge|bow|helm|marina|party|patrol|peace)\.js|river-run\.(js|css|html))$/;
+// In the repo but never published: build sources, unused plates, retired pages, and documentation.
+export const UNPUBLISHED = /(-src\.js|\.d\.ts|\.task|\.md$|river-plate-(barge|bow|helm|marina|party|patrol|peace)\.js|river-run\.(js|css|html))$/;
 
 export function pick(files, n = SAMPLE, offset = Math.random()) {
   const list = files.filter((f) => !UNPUBLISHED.test(f)), step = Math.max(1, list.length / n), out = [];

@@ -1,0 +1,41 @@
+{
+  "ldn": {
+    "coordinateSamples": 976,
+    "maxRoundtripDegrees": 1.3877787807814457e-17
+  },
+  "kc": {
+    "coordinateSamples": 7672,
+    "maxRoundtripDegrees": 0
+  },
+  "stl": {
+    "coordinateSamples": 168,
+    "maxRoundtripDegrees": 0
+  },
+  "como": {
+    "coordinateSamples": 149,
+    "maxRoundtripDegrees": 0
+  },
+  "jc": {
+    "coordinateSamples": 115,
+    "maxRoundtripDegrees": 0
+  },
+  "anc": {
+    "coordinateSamples": 61,
+    "maxRoundtripDegrees": 0
+  },
+  "cpt": {
+    "coordinateSamples": 224,
+    "maxRoundtripDegrees": 0
+  },
+  "dxb": {
+    "coordinateSamples": 132,
+    "maxRoundtripDegrees": 0
+  },
+  "tyo": {
+    "coordinateSamples": 83,
+    "maxRoundtripDegrees": 0
+  },
+  "i70": {
+    "routeCheckpoints": 1002
+  }
+}

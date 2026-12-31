@@ -1,0 +1,42 @@
+{
+  "result": {
+    "input": {
+      "address": {
+        "address": "4700 Colorado Ave, Kansas City, MO 64130"
+      },
+      "benchmark": {
+        "isDefault": true,
+        "benchmarkDescription": "Public Address Ranges - Current Benchmark",
+        "id": "4",
+        "benchmarkName": "Public_AR_Current"
+      }
+    },
+    "addressMatches": [
+      {
+        "tigerLine": {
+          "side": "R",
+          "tigerLineId": "91453436"
+        },
+        "coordinates": {
+          "x": -94.523342024471,
+          "y": 39.038099749278
+        },
+        "addressComponents": {
+          "zip": "64130",
+          "streetName": "COLORADO",
+          "preType": "",
+          "city": "KANSAS CITY",
+          "preDirection": "",
+          "suffixDirection": "",
+          "fromAddress": "4700",
+          "state": "MO",
+          "suffixType": "AVE",
+          "toAddress": "4898",
+          "suffixQualifier": "",
+          "preQualifier": ""
+        },
+        "matchedAddress": "4700 COLORADO AVE, KANSAS CITY, MO, 64130"
+      }
+    ]
+  }
+}

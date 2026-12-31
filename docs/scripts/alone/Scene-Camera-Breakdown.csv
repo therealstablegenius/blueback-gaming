@@ -1,0 +1,10 @@
+Act,Level,Title,Map anchor,Playable character,Camera,Gameplay,Story outcome
+I,1,The Brother Everybody Knows,Kansas City fictional garage and public street tiles,Marcus,"Motorcycle follow; skyline reveal; dolly","Ride; diagnose; meet the family",Establish Marcus and Daniel
+I,2,One Tap for Yes,Fictional family home,Marcus,"Hand close-up; family two-shot","Memories; dialogue; communication tutorial",Tap code established
+I,3,The Basement,Fictional home and medical room,Marcus,"Shoulder descent; fade; bedside view","Accessible one-finger interaction",Injury and caregiver transition
+II,4,The Room That Isn't Yours,Fictional bedroom,Marcus,"Fixed chair-level perspective","Communicate; observe; journal",Agency and testimony journal
+II,5,One Finger,Fictional family home,Lena and Marcus,"Finger macro; wide three-shot","Independent communication; gather clues",Investigation unlocked
+II,6,The Restored Frame,Fictional workshop and Aunt's home,Lena,"Monitor OTS; evidence close-up","Restore video; compare evidence; drive",Betrayal revealed and Aunt dies
+III,7,The Funeral,Fictional cemetery,Marcus,"Rain wide; reduced-flash effect","Dreamlike transition; assist mourners",Supernatural reversal
+III,8,The House Remembers,Fictional family home,Marcus,"Reversed chair perspective; memory overlay","Reassemble events; select responses",Final confrontation
+III,9,Alone,Fictional basement,Marcus and Daniel,"Fixed push; macro finger","Listen; signal; contextual interaction",Original ambiguous ending

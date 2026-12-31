@@ -1,0 +1,90 @@
+{
+  "id": "BBU-LESSON-YTH-310-W3-W6-01",
+  "version": "0.2.0-reserve",
+  "asOfLocal": "2026-12-30 America/Chicago",
+  "lane": "STEM curriculum integration",
+  "parentCommit": "36fe37d9d411f87cd04c3c4800fe24afa1a99b62",
+  "scope": "Integrate the existing authored lesson, exact engine, original CSS 3D paper model and seven-item assessment into the existing public self-study campus bundle. No duplicate lesson/course ID or new 3D physics claim.",
+  "priorState": "Written complete supplement and independently source-tested standalone prototype, but not connected to campus. Node and browser execution were unverified in prior handoff.",
+  "preservedSource": {
+    "lesson.json": "8380b49b824dbc815baef345f83e6d7010d98125",
+    "lab.html": "8228b063726c292473d2bc2a99df10af6922e9f1",
+    "bridge-replay.mjs": "3b5c1ba2de8ff6dbd242c0249304eb84db267dda",
+    "assessment.mjs": "0c57c9043fc987ecb1d0c782e62d553b88734fb3",
+    "verify.mjs": "5898e62314275a10bc776acca66d7988ac066322",
+    "qa-evidence.json": "1bf92030741e8ba27d2f20f9fc72f069fce28e91"
+  },
+  "change": [
+    "Build-time adapter scopes original CSS/model in Shadow DOM and connects the unchanged deterministic replay engine, preserving standalone files and exact prior records.",
+    "YTH-310 course and private self-study views link to the developed 30-minute lesson. Existing public starter practice links to a separate seven-item transfer assessment and five-dimension capstone self-check.",
+    "Matched nominal controls, one-counter actions, six uniquely recorded trials, unknown-state rejection, tab/focus transitions, arithmetic reference and equivalent text table. No new questions inside the action workspace.",
+    "Original source-cited objectives, instruction and device-local voice transcript retained. Route disposal removes voiceschanged listener and stops narration. No remote voice selected; no autoplay.",
+    "Clarifies nominal same-sheet control versus fresh matched material/specimens for hypothetical follow-up; no real bridge tests or physical predictions."
+  ],
+  "academicEvidence": {
+    "verifiedSource": "NGSS 3-5-ETS1-3 and MS-ETS1-3 official pages, MS evidence statement June 2016; CCSS grades 6 SP and Missouri DESE grade 6 statistics; current links reviewed 2026-12-30.",
+    "partial": "Fair-test and data interpretation practice only. Two supplied designs and three-design transfer, optional MAD; no complete standard or actual test/failure observation, no physics solver or safety validation.",
+    "expectedResults": "Flat 4,5,6 mean 5 range 2 MAD 2/3; folded 8,8,11 mean 9 range 3 MAD 4/3; difference 4 counters.",
+    "formativeMastery": "6/7 and both critical items in one complete valid attempt; capstone self-check 8/10 with critical rubric R4=2; no actual student data or grade.",
+    "sourceBlobsVerified": 43
+  },
+  "tests": {
+    "originalVerifier": "27/27 named Node checks passed on exact previously committed source, including 720 permutations; 3600 partial report rejections; 11 alternative setups blocked; 16384 response vectors; 243 rubric vectors.",
+    "existingUnit": "38/38 passed",
+    "existingBrowser": "12/12 grouped checks passed, including algebra, career, campus navigation, synthetic local pass.",
+    "newBrowser": "3/3 grouped isolated real Chromium checks passed: desktop 1200 keyboard and 320/390px touch-emulation, reduced motion, all six trial paths, no Q&A in replay, critical practice and rubric gate, original starter, route reset and reflow; no requests beyond intercepted static assets and no local/session progress storage for lesson.",
+    "independentReview": {
+      "status": "PASS: separate actual Chromium harness and academic review on exact candidate; original six source files unchanged",
+      "widths": [
+        1200,
+        320,
+        390
+      ],
+      "desktop": "Out-of-order six trial IDs, all 42 counter actions, exact ledger/math, CSS matrix3d and preserve-3d, keyboard focus after disabling controls, skip retains all six records, separate assessment 6/7 with critical miss blocked, retry clears. Mixed remote/local mocked voice inventory selected only local; no autoplay; stop and route cleanup worked.",
+      "mobile": "Wrong-gap blocked, corrected 11-counter replay, incomplete reference blocked, six-row fallback and no overflow; remote-only mock voices disabled, no speech. Synthetic session-only pass restored 2/9 checkmarks, study link to bridge, 7/7 practice target not stored, study still 2/9. Only existing pass schema in session storage, no local storage. GET-only static interception, no API or JS errors.",
+      "sha256": {
+        "bridge-campus-build.mjs": "95612a013991ad04aefd710e37156827db3e4001ba13d87e2e806f8be722608e",
+        "bridge-campus-view.js": "3f9b5f7deb9adfe6ee61f7cd5df7ee7db931dfed72f3a481082262d2aa53a458",
+        "campus.js": "af1aa957c35377e939caa0c918a4e90f33b34b93288e02687e475f5354314b9b",
+        "study-view.js": "819991fe49209e50a332bafbcd50e6e1b19cd693bc48b94348d6c54cd9192933"
+      },
+      "audioLimit": "Mocked local voice selection and remote-only denial tested; audible speech not tested."
+    },
+    "limits": [
+      "No full WCAG 2.1 AA claim",
+      "Screen reader and physical mobile hardware not tested",
+      "Audible local speech not asserted",
+      "CSS three-dimensional diagram, not measured physics or external WebGL validation",
+      "Private Site checkout and live integration not verified"
+    ]
+  },
+  "catalog": {
+    "planDerivedDirectory": 67,
+    "publicStarterPracticeItems": 335,
+    "supplementStatus": "Existing written candidate integrated and tested in reserve; no new completed course, STEM game or Doctor Academy part counted.",
+    "appliedTransferItems": 7,
+    "actualLearnerCompletionOrMastery": null,
+    "privacy": "Device memory only for this exercise; no PII, tracker, uploads, API changes or paid services. Existing private enrollment-pass behavior unchanged."
+  },
+  "release": {
+    "state": "hold; unique nondeploying school-only reserve branch",
+    "privateSite": "Version 14 active, custom access revision 1 (one allowed user, no groups/external); authorized source helper TLS certificate chain error; preserved access.",
+    "main": "d4c045bf766241eda33f7eeb719efb189fb69fcb",
+    "parentVsMain": "41 ahead / 218 behind, 117 comparison paths including 62 outside institute/school-simulators; no main merge.",
+    "mainCloudflareRun": "52702573686 succeeded; existing main only",
+    "mainAzureRun": "52702573713 checks success; deployment skipped",
+    "mainMonitorRun": "52702952433 succeeded; not complete map gate",
+    "schoolWorker": "194eb8022aa24a0db9316f13481be3345e9e14d1; isolated Worker deployment 52068503539 passed; broader QA 52068503543 failed; Worker does not package academic campus bundle.",
+    "workflowAudit": "27 unique workflow blobs; proposed reserve branch absent and does not match push triggers; no PR, dispatch, main push, or deployment planned.",
+    "mapPause": "No map-related edits, new geographic layers, acquisition, expansion, deployment or rollback. Existing map-worker suspension tracked #615; separate task remains responsible."
+  },
+  "specialistCheckpoint": {
+    "rosterEntries": 27,
+    "public": 23,
+    "held": 4,
+    "matrixCommit": "7ecddb4048edd07fd3121a4f86f2027a49dbb1c2",
+    "matrixBlob": "680e1acc5357cc689992dc45c8c3c0ac2a21256a",
+    "nextEligible": "SWIM (last 12/29 05:47), open PR #538 already covers fictional powered/coast model. This STEM run was a prior lesson integration, not a simulator-engine upgrade; avoid duplicating swim engineering.",
+    "next": "Validate isolated campus release, physical mobile/screen reader and actual local narration; authorized source checkout still blocked. No accreditation claim."
+  }
+}

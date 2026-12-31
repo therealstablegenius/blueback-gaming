@@ -1,0 +1,12 @@
+{
+  "passed": true,
+  "unique_geometry_ids": 7277,
+  "regions": 56,
+  "by_type": {
+    "congress-119": 441,
+    "state-upper": 1961,
+    "state-lower": 4875
+  },
+  "runtime_mapped": 0,
+  "gameplay_verified": 0
+}

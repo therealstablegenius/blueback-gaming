@@ -1,0 +1,245 @@
+{
+  "version": 1,
+  "status": "geometry-ready-reference-only",
+  "sourceRelease": "2026-10-14",
+  "sourceTerms": "https://www2.census.gov/geo/pdfs/maps-data/data/tiger/tgrshp2026/TGRSHP2026_TechDoc_Ch1.pdf",
+  "sourceLicense": "U.S. government public domain; credit U.S. Census Bureau",
+  "sourceCRS": "EPSG:4269",
+  "clipCRS": "EPSG:26915",
+  "outputCRS": "EPSG:4326; lon/lat",
+  "bufferMeters": 1000,
+  "routeSHA256": "59459a78252e1785382626a96b4c1b83850efb7f930218b75d81aa7c888775e3",
+  "gameRouteMiles": [
+    0.0,
+    250.06
+  ],
+  "sourceArchives": 12,
+  "requestedArchives": 12,
+  "sourceIds": 926,
+  "distinctNonemptySourceNameLabels": 15,
+  "polygonParts": 936,
+  "classes": {
+    "H3010": 21,
+    "H2030": 915
+  },
+  "sumClippedPolygonAreaKm2": 9.789,
+  "areaCaveat": "Sum of clipped polygon part areas, not union area or completeness estimate. Hydrography source geometry does not establish road-deck elevations, seasonal water extent or surface navigation.",
+  "held": [],
+  "chunks": [
+    {
+      "fips": "29019",
+      "name": "Boone County",
+      "file": "tl_2026_29019_areawater.zip",
+      "url": "https://www2.census.gov/geo/tiger/TIGER2026/AREAWATER/tl_2026_29019_areawater.zip",
+      "sha256": "ac790e695acd0c369be8520fad983735fc198c8f9e8bbb8b5033ee6059e3aa77",
+      "bytes": 161692,
+      "output": "29019.geojson.gz",
+      "geometrySHA256": "31b8d93a91b7377e638820ea1b67bb5428f0225ba0d86c2afd9edf100835921d",
+      "gzipSHA256": "f8f47ce238fb7ef54c7a5b60348790290d2c79c87b9db2619fb3a177ab12431d",
+      "parts": 13,
+      "sourceIds": 13,
+      "sumClippedPolygonAreaKm2": 0.4952,
+      "classes": {
+        "H3010": 1,
+        "H2030": 12
+      }
+    },
+    {
+      "fips": "29027",
+      "name": "Callaway County",
+      "file": "tl_2026_29027_areawater.zip",
+      "url": "https://www2.census.gov/geo/tiger/TIGER2026/AREAWATER/tl_2026_29027_areawater.zip",
+      "sha256": "bd7e51e9e59f2c4640688d1f6343572f1443a55509a5904c8713b6d9d8acf9b5",
+      "bytes": 1866630,
+      "output": "29027.geojson.gz",
+      "geometrySHA256": "5834147276da198ca272a9c78d1398305e225d6461b8850aa176069e688de212",
+      "gzipSHA256": "31d1ccd1a607fa6a2a02171f9333cf2d8e027c6ab05b1ffc6af0906eeaa5a508",
+      "parts": 324,
+      "sourceIds": 324,
+      "sumClippedPolygonAreaKm2": 0.9409,
+      "classes": {
+        "H2030": 324
+      }
+    },
+    {
+      "fips": "29047",
+      "name": "Clay County",
+      "file": "tl_2026_29047_areawater.zip",
+      "url": "https://www2.census.gov/geo/tiger/TIGER2026/AREAWATER/tl_2026_29047_areawater.zip",
+      "sha256": "29762c4fa5ee84956e59361b6f7233c632f16a60a37500c90e659d7e688ace2c",
+      "bytes": 133530,
+      "output": "29047.geojson.gz",
+      "geometrySHA256": "b14950dd4a60c627d193efb8d0705c16347af66bb52455a368039b8dc8fbec5a",
+      "gzipSHA256": "4a0aedf1f667ac506e9c82e714f8705e328e0d51638226b118ea752b8d6ae278",
+      "parts": 1,
+      "sourceIds": 1,
+      "sumClippedPolygonAreaKm2": 0.4166,
+      "classes": {
+        "H3010": 1
+      }
+    },
+    {
+      "fips": "29053",
+      "name": "Cooper County",
+      "file": "tl_2026_29053_areawater.zip",
+      "url": "https://www2.census.gov/geo/tiger/TIGER2026/AREAWATER/tl_2026_29053_areawater.zip",
+      "sha256": "af4ec8b18b24e3d4ada6aef6161096a2284364cd133d878dcf50c825d304932a",
+      "bytes": 88987,
+      "output": "29053.geojson.gz",
+      "geometrySHA256": "f46d0a9fe1df2a2844161b28301ab298f21eff4fb1f667b3c61c8d89e51fc30b",
+      "gzipSHA256": "fa5f61a06a44fac836579f5068b3930386d900ad22d987c993324d74da0874f0",
+      "parts": 27,
+      "sourceIds": 23,
+      "sumClippedPolygonAreaKm2": 1.3157,
+      "classes": {
+        "H3010": 7,
+        "H2030": 20
+      }
+    },
+    {
+      "fips": "29095",
+      "name": "Jackson County",
+      "file": "tl_2026_29095_areawater.zip",
+      "url": "https://www2.census.gov/geo/tiger/TIGER2026/AREAWATER/tl_2026_29095_areawater.zip",
+      "sha256": "9ff6b385bfd96a304f9b9178aa4f3bc7963e490ae637f03021fbe707465f5e2d",
+      "bytes": 183870,
+      "output": "29095.geojson.gz",
+      "geometrySHA256": "2de131deccfcac96aeeb4dc76dce37aa9054c5a40b76ce2cfc75b6c05f4cecd1",
+      "gzipSHA256": "c0d77eb3baf7f9e439c7725d968d4fc0f1a999d6d582dd1f746c52eed5679080",
+      "parts": 8,
+      "sourceIds": 8,
+      "sumClippedPolygonAreaKm2": 0.7289,
+      "classes": {
+        "H2030": 5,
+        "H3010": 3
+      }
+    },
+    {
+      "fips": "29107",
+      "name": "Lafayette County",
+      "file": "tl_2026_29107_areawater.zip",
+      "url": "https://www2.census.gov/geo/tiger/TIGER2026/AREAWATER/tl_2026_29107_areawater.zip",
+      "sha256": "779237451a9813f0eed9912f3f1ce451258017ad3b7bb0f58ff57bbab0891a22",
+      "bytes": 573976,
+      "output": "29107.geojson.gz",
+      "geometrySHA256": "dda121531dbefbc24851619a9a8c0f9df91dfe47421a29846fc4e976d476d787",
+      "gzipSHA256": "47de9c92d75800bfccafda8ea1710c8b3dea088f1493905d21df9e5dd34907ac",
+      "parts": 135,
+      "sourceIds": 135,
+      "sumClippedPolygonAreaKm2": 0.7176,
+      "classes": {
+        "H2030": 134,
+        "H3010": 1
+      }
+    },
+    {
+      "fips": "29139",
+      "name": "Montgomery County",
+      "file": "tl_2026_29139_areawater.zip",
+      "url": "https://www2.census.gov/geo/tiger/TIGER2026/AREAWATER/tl_2026_29139_areawater.zip",
+      "sha256": "56c60e8aaed7358c65dfd856f63cec207d57a19502a347f811e689784b2def37",
+      "bytes": 739009,
+      "output": "29139.geojson.gz",
+      "geometrySHA256": "033dfe55d221e32176a8d3966f58b89ea53baeaba00bdba5467d51d9536525cd",
+      "gzipSHA256": "32f463737fe2c7a8d3fb321a9a8c8e758e3d0f76a45fe23ee2fb427b54b2e4d0",
+      "parts": 128,
+      "sourceIds": 128,
+      "sumClippedPolygonAreaKm2": 0.6033,
+      "classes": {
+        "H2030": 128
+      }
+    },
+    {
+      "fips": "29183",
+      "name": "St. Charles County",
+      "file": "tl_2026_29183_areawater.zip",
+      "url": "https://www2.census.gov/geo/tiger/TIGER2026/AREAWATER/tl_2026_29183_areawater.zip",
+      "sha256": "b2951eedc3ce300e859f3c771f746eecb28e31af98868fabb7a0848fe3283028",
+      "bytes": 224746,
+      "output": "29183.geojson.gz",
+      "geometrySHA256": "d0c6e5c71637776bb46b2d8912d548250d36378a3b1a0163d21a5b86e8e46a78",
+      "gzipSHA256": "9e39acbb09393c75c6f8cdf5e50927601a4377cfa2f1f0a066a811c00278ca73",
+      "parts": 9,
+      "sourceIds": 8,
+      "sumClippedPolygonAreaKm2": 1.7422,
+      "classes": {
+        "H3010": 1,
+        "H2030": 8
+      }
+    },
+    {
+      "fips": "29189",
+      "name": "St. Louis County",
+      "file": "tl_2026_29189_areawater.zip",
+      "url": "https://www2.census.gov/geo/tiger/TIGER2026/AREAWATER/tl_2026_29189_areawater.zip",
+      "sha256": "4645e6f5cdd3826265cbb2e82ed7f9322d01701c1b83e7c73bd57d021f625a5e",
+      "bytes": 175123,
+      "output": "29189.geojson.gz",
+      "geometrySHA256": "e890f987f0feaa935bdc40ac60f8e081a722c48e44a0afb9509dc9c1a7c0c03e",
+      "gzipSHA256": "3db47033e874851d2a529e01d3f0ac7c2a1025911a6adca3d65f0ad65748f661",
+      "parts": 7,
+      "sourceIds": 6,
+      "sumClippedPolygonAreaKm2": 0.5072,
+      "classes": {
+        "H2030": 4,
+        "H3010": 3
+      }
+    },
+    {
+      "fips": "29195",
+      "name": "Saline County",
+      "file": "tl_2026_29195_areawater.zip",
+      "url": "https://www2.census.gov/geo/tiger/TIGER2026/AREAWATER/tl_2026_29195_areawater.zip",
+      "sha256": "fd39eff0976f54b68acb2646ab80dc3db720cff66d01cd53675eb6ab869f9f3c",
+      "bytes": 449698,
+      "output": "29195.geojson.gz",
+      "geometrySHA256": "eda8e26e0ed33e0fae48da2baf8c66d86c7b29154c94e637dc09a76ea91294e3",
+      "gzipSHA256": "ac88e4b9d31759ec14859fbffba9d116f71a41c88e3db3ddb7137d77b7b3d285",
+      "parts": 47,
+      "sourceIds": 46,
+      "sumClippedPolygonAreaKm2": 0.3856,
+      "classes": {
+        "H2030": 47
+      }
+    },
+    {
+      "fips": "29219",
+      "name": "Warren County",
+      "file": "tl_2026_29219_areawater.zip",
+      "url": "https://www2.census.gov/geo/tiger/TIGER2026/AREAWATER/tl_2026_29219_areawater.zip",
+      "sha256": "d94ae7a6243026f15677dd00e35bccb2bb205cb161714bc09a6c02a6a01f7ae1",
+      "bytes": 667144,
+      "output": "29219.geojson.gz",
+      "geometrySHA256": "1002961b36ce91251499eb5ed7d3275b8db5b2ac19f4d152b76d370c25df0440",
+      "gzipSHA256": "48b648ffcdcd43b159d014dd974c383690cd02c7817011bb5ca8fab51e86b4ac",
+      "parts": 230,
+      "sourceIds": 230,
+      "sumClippedPolygonAreaKm2": 1.2992,
+      "classes": {
+        "H2030": 230
+      }
+    },
+    {
+      "fips": "29510",
+      "name": "St. Louis city",
+      "file": "tl_2026_29510_areawater.zip",
+      "url": "https://www2.census.gov/geo/tiger/TIGER2026/AREAWATER/tl_2026_29510_areawater.zip",
+      "sha256": "1c1d0ad71e389a812bd489fb669c8007d8795742c88232db954679ad428ee5a0",
+      "bytes": 30714,
+      "output": "29510.geojson.gz",
+      "geometrySHA256": "40072c978b93dfde6807efbfdfa85aad36a238bcbb4aaac4bb6457b4e1eaa54b",
+      "gzipSHA256": "fd9f2e4ed6df636c587eaa29088e8dbb48ba503f9c86da92621bbfa45339f0ae",
+      "parts": 7,
+      "sourceIds": 4,
+      "sumClippedPolygonAreaKm2": 0.6366,
+      "classes": {
+        "H3010": 4,
+        "H2030": 3
+      }
+    }
+  ],
+  "missing": [],
+  "runtimeMapped": 0,
+  "gameplayVerified": 0,
+  "playableStreetIdentities": 0
+}

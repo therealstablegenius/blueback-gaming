@@ -16,3 +16,11 @@ dist/
 margin-shots/
 margin-report.md
 shots-*/
+market_drop*.zip
+real_estate.db*
+for_sale_3d.geojson
+homes.json
+homes-photos-*.json
+/photos/
+/places.json
+/pins.json

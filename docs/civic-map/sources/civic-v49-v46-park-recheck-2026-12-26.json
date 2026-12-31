@@ -1,0 +1,22 @@
+{
+  "date": "2026-12-26",
+  "dataset": "6mtg-8522",
+  "terms": "https://data.kcmo.org/terms",
+  "CRS": "EPSG:4326",
+  "query": "https://data.kcmo.org/resource/6mtg-8522.json?$where=objectid%20in%20%28442%2C539%29&$select=objectid,parkname,the_geom&$limit=2",
+  "response_sha256": "5754e604dd89a9bc7c705e3d75f54aac89715f105474b258e69e409f85551ac0",
+  "record_count": 2,
+  "http": 200,
+  "verification": [
+    {
+      "objectid": "442",
+      "name": "Oak Park",
+      "exact_retained_geometry": true
+    },
+    {
+      "objectid": "539",
+      "name": "Kansas City Plaza",
+      "exact_retained_geometry": true
+    }
+  ]
+}

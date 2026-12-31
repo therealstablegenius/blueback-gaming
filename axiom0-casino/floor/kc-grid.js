@@ -19,7 +19,80 @@ export const DISTRICTS = Object.freeze([
 ].map(([id, name, lat, lon]) => Object.freeze({ id, name, lat, lon })));
 
 export function tileAt(lat, lon) { return { c: Math.floor((lon - GRID.lon0) / GRID.dLon + 1e-9), r: Math.floor((lat - GRID.lat0) / GRID.dLat + 1e-9) }; }
-export const onGrid = (c, r) => c >= 0 && r >= 0 && c < GRID.cols && r < GRID.rows;
+// World extension (Howard, 2026-12-27: "kc-3d should go to St. Louis then Chicago afterwards
+// Oklahoma"): the KC lattice, its tile keys, projection and cache IDs never move — new country
+// is admitted east in the same lattice. The west leg joins the original grid; the east leg
+// covers the I-70 corridor and the St. Louis metro. Same pattern admits the next regions:
+// add a band here and in src/kc-tiles.ts (the two onGrid copies are tested identical in reach).
+const inMissouriExtension = (c, r) => c >= 88 && c <= 950 && r >= (c <= 400 ? 5 : -105) && r < 145;
+// Chicago and Oklahoma (Howard, 2026-12-27, after St. Louis): the same lattice, admitted
+// the same way — a band around each interstate's real line plus a metro box at each
+// destination. The anchor points below are tiles on the roads' own routed centerlines
+// (the named cities among them), close enough together that the band hugs the road:
+// every centerline sample sits within 10 tiles of the line, and the band runs 22 wide.
+// Tile coordinates run negative south and west of the KC origin; nothing already
+// admitted changes.
+const segDist = (c, r, a, b) => { const dx = b[0] - a[0], dy = b[1] - a[1], L2 = dx * dx + dy * dy || 1, t = Math.max(0, Math.min(1, ((c - a[0]) * dx + (r - a[1]) * dy) / L2)); return Math.hypot(c - (a[0] + dx * t), r - (a[1] + dy * t)); };
+const nearLine = (c, r, pts, w) => pts.some((p, i) => i > 0 && segDist(c, r, pts[i - 1], p) <= w);
+const I55_LINE = [[916, -47], [973, -26], [1006, 37], [1028, 102], [1026, 240], [1074, 340], [1094, 341], [1159, 415], [1202, 460], [1222, 520], [1318, 623], [1317, 658], [1340, 676], [1408, 686], [1431, 723], [1430, 764]]; // the I-55 centerline's own tiles: St. Louis, Springfield IL, Bloomington, Joliet, Chicago
+const I35_LINE = [[41, 69], [-11, 4], [-90, -52], [-157, -92], [-280, -104], [-433, -260], [-482, -286], [-511, -283], [-502, -633], [-529, -805], [-547, -839]]; // the I-35 centerline's own tiles: Kansas City, Ottawa, Emporia, Wichita, Perry, Oklahoma City
+const I44_LINE = [[-547, -839], [-530, -806], [-374, -769], [-264, -702], [-242, -667]]; // the I-44 centerline's own tiles: Oklahoma City, Stroud, Tulsa
+const inChicagoExtension = (c, r) => (c >= 1350 && c <= 1475 && r >= 630 && r <= 905) || nearLine(c, r, I55_LINE, 22);
+const inOklahomaExtension = (c, r) => (c >= -585 && c <= -435 && r >= -355 && r <= -210) || (c >= -645 && c <= -445 && r >= -910 && r <= -765) || (c >= -325 && c <= -155 && r >= -735 && r <= -595) || nearLine(c, r, I35_LINE, 22) || nearLine(c, r, I44_LINE, 22);
+// Route 66 (Howard, 2026-12-28: "Create a Route 66 end to end driving experience"):
+// the Mother Road admitted the same way — a band around its routed centerline
+// (us66-route.js: Chicago to Santa Monica on the drivable modern shadow, I-55 /
+// I-44 / I-40 / I-15 / I-10; worst route sample 11 tiles off the anchor line,
+// band 22 wide) plus metro boxes at the stops the road makes cities of. Two
+// more lines ride the same construction: the Kansas segment (the historic
+// alignment itself — Joplin, Galena, Baxter Springs, Miami) and the Kansas City
+// joiner (I-49 to Joplin; Kansas City is not a Route 66 town, it joins the road
+// at Joplin). East of Oklahoma City the line runs through country the earlier
+// extensions already admitted; nothing already admitted changes.
+const US66_LINE = [[1430, 764], [1431, 729], [1419, 699], [1388, 683], [1353, 673], [1325, 665], [1318, 632], [1302, 602], [1277, 575], [1253, 550], [1229, 525], [1216, 493], [1202, 461], [1176, 437], [1151, 420], [1138, 390], [1114, 363], [1087, 340], [1071, 317], [1050, 288], [1037, 257], [1027, 231], [1027, 195], [1027, 159], [1028, 123], [1020, 88], [1005, 56], [994, 25], [977, -7], [957, -32], [926, -46], [898, -51], [868, -70], [835, -79], [799, -83], [771, -102], [747, -126], [724, -151], [696, -173], [665, -192], [632, -205], [599, -217], [565, -221], [540, -243], [509, -256], [473, -264], [439, -269], [419, -299], [391, -323], [377, -356], [354, -380], [321, -392], [297, -403], [265, -407], [229, -409], [200, -429], [165, -437], [129, -436], [93, -435], [57, -435], [35, -455], [6, -475], [-18, -499], [-37, -528], [-68, -545], [-92, -571], [-119, -595], [-143, -620], [-172, -640], [-195, -665], [-230, -666], [-250, -682], [-274, -706], [-303, -727], [-331, -747], [-364, -761], [-398, -771], [-433, -779], [-467, -790], [-501, -799], [-533, -811], [-544, -840], [-577, -840], [-610, -830], [-645, -826], [-680, -823], [-714, -823], [-749, -823], [-783, -825], [-819, -826], [-852, -835], [-884, -847], [-918, -851], [-949, -861], [-970, -889], [-1003, -898], [-1039, -898], [-1074, -899], [-1109, -899], [-1145, -899], [-1179, -901], [-1212, -910], [-1247, -910], [-1280, -904], [-1315, -904], [-1350, -900], [-1383, -907], [-1416, -907], [-1451, -908], [-1486, -903], [-1520, -896], [-1554, -888], [-1589, -888], [-1623, -901], [-1656, -910], [-1689, -923], [-1723, -924], [-1755, -912], [-1789, -913], [-1817, -926], [-1851, -930], [-1885, -938], [-1920, -944], [-1952, -957], [-1984, -969], [-2018, -963], [-2053, -961], [-2088, -958], [-2123, -956], [-2158, -955], [-2193, -954], [-2229, -954], [-2263, -949], [-2295, -933], [-2325, -935], [-2357, -931], [-2381, -929], [-2413, -942], [-2447, -952], [-2481, -959], [-2511, -948], [-2545, -944], [-2577, -937], [-2607, -926], [-2630, -901], [-2646, -869], [-2679, -858], [-2712, -846], [-2744, -831], [-2778, -823], [-2810, -829], [-2838, -847], [-2861, -875], [-2893, -885], [-2921, -905], [-2952, -923], [-2985, -934], [-3016, -952], [-3050, -959], [-3078, -978], [-3109, -967], [-3144, -962], [-3177, -951], [-3209, -939], [-3243, -930], [-3278, -924], [-3310, -913], [-3344, -904], [-3375, -907], [-3406, -897], [-3440, -893], [-3474, -890], [-3506, -900], [-3540, -901], [-3575, -896], [-3607, -883], [-3640, -878], [-3673, -888], [-3704, -905], [-3737, -909], [-3770, -915], [-3805, -910], [-3839, -902], [-3863, -919], [-3867, -948], [-3871, -957], [-3873, -993], [-3892, -1020], [-3927, -1024], [-3957, -1017], [-3975, -987], [-4008, -987], [-4042, -995], [-4076, -1001], [-4111, -1005], [-4144, -1017], [-4177, -1025], [-4212, -1023], [-4246, -1026], [-4281, -1024], [-4314, -1015], [-4347, -1005], [-4382, -998], [-4417, -993], [-4448, -982], [-4467, -1007], [-4486, -1036], [-4502, -1067], [-4519, -1098], [-4540, -1123], [-4523, -1151], [-4503, -1178], [-4523, -1188], [-4558, -1189], [-4591, -1186], [-4625, -1187], [-4659, -1187], [-4692, -1191], [-4723, -1198], [-4743, -1203]]; // the Route 66 centerline's own tiles: Chicago, Joliet, Springfield IL, St. Louis, Springfield MO, Joplin, Tulsa, Oklahoma City, Amarillo, Tucumcari, Albuquerque, Gallup, Flagstaff, Kingman, Barstow, San Bernardino, Santa Monica
+const US66_KS_LINE = [[54, -434], [39, -434], [26, -437], [12, -438], [9, -451], [3, -463], [-7, -470], [-18, -474], [-19, -487]]; // the Kansas segment's own tiles: Joplin, Galena, Baxter Springs, Miami
+const US66_JOIN_LINE = [[41, 69], [47, 36], [52, 1], [69, -30], [86, -57], [88, -93], [87, -129], [86, -164], [82, -198], [88, -232], [94, -265], [98, -301], [96, -337], [98, -372], [91, -404], [65, -420], [54, -434]]; // the I-49 joiner's own tiles: Kansas City to Joplin
+const inRoute66Extension = (c, r) => (c >= 280 && c <= 316 && r >= -422 && r <= -383) || (c >= 36 && c <= 72 && r >= -450 && r <= -418) || (c >= -1428 && c <= -1392 && r >= -922 && r <= -888) || (c >= -2015 && c <= -1950 && r >= -975 && r <= -905) || (c >= -2396 && c <= -2352 && r >= -955 && r <= -911) || (c >= -3392 && c <= -3356 && r >= -925 && r <= -891) || (c >= -4760 && c <= -4720 && r >= -1215 && r <= -1186) || nearLine(c, r, US66_LINE, 22) || nearLine(c, r, US66_KS_LINE, 22) || nearLine(c, r, US66_JOIN_LINE, 22);
+export const onGrid = (c, r) => Number.isInteger(c) && Number.isInteger(r) && ((c >= 0 && r >= 0 && c < GRID.cols && r < GRID.rows) || inMissouriExtension(c, r) || inChicagoExtension(c, r) || inOklahomaExtension(c, r) || inRoute66Extension(c, r));
+export const cityAt = (lat, lon) => lat >= 41.3 && lon >= -88.1 ? 'CHI' : lat >= 35.85 && lat < 36.5 && lon >= -96.45 && lon < -95.5 ? 'TULSA' : lat < 35.85 && lat >= 34.9 && lon <= -96.95 ? 'OKC' : lat >= 37.3 && lat < 38.05 && lon <= -96.9 && lon >= -97.75 ? 'WICHITA' : lon >= -90.75 && lat < 40.0 ? 'STL' : lon <= -94.344 ? 'KC' : 'CORRIDOR';
+export const STL_DISTRICTS = Object.freeze([
+  ['stl-downtown', 'St. Louis · Downtown', 38.631, -90.196], ['stl-old-north', 'St. Louis · Old North', 38.653, -90.200], ['stl-central-west-end', 'St. Louis · Central West End', 38.644, -90.261], ['stl-grand-center', 'St. Louis · Grand Center', 38.640, -90.231], ['stl-soulard', 'St. Louis · Soulard', 38.610, -90.207], ['stl-tower-grove', 'St. Louis · Tower Grove', 38.606, -90.251], ['stl-the-hill', 'St. Louis · The Hill', 38.615, -90.274], ['stl-baden', 'St. Louis · Baden', 38.706, -90.234], ['stl-the-ville', 'St. Louis · The Ville', 38.662, -90.242], ['stl-carondelet', 'St. Louis · Carondelet', 38.561, -90.249],
+].map(([id, name, lat, lon]) => Object.freeze({ id, name, lat, lon })));
+/** Towns on the I-70 drive east: real places on the corridor, in driving order from KC. */
+export const CORRIDOR_TOWNS = Object.freeze([
+  ['town-odessa', 'Odessa', 38.9925, -93.8309], ['town-higginsville', 'Higginsville', 39.0723, -93.7238], ['town-sweet-springs', 'Sweet Springs', 38.9637, -93.4143], ['town-marshall', 'Marshall', 39.1231, -93.1965], ['town-boonville', 'Boonville', 38.9734, -92.7476], ['town-columbia', 'Columbia', 38.9517, -92.3341], ['town-kingdom-city', 'Kingdom City', 38.9493, -91.9361], ['town-williamsburg', 'Williamsburg', 38.9193, -91.6997], ['town-warrenton', 'Warrenton', 38.8106, -91.1403], ['town-wright-city', 'Wright City', 38.8623, -91.0234], ['town-wentzville', 'Wentzville', 38.8114, -90.8520], ['town-ofallon', "O'Fallon", 38.8106, -90.6998], ['town-st-charles', 'St. Charles', 38.7881, -90.4974],
+].map(([id, name, lat, lon]) => Object.freeze({ id, name, lat, lon })));
+export const CHI_DISTRICTS = Object.freeze([
+  ['chi-loop', 'Chicago · The Loop', 41.8781, -87.6298], ['chi-river-north', 'Chicago · River North', 41.8925, -87.6341], ['chi-lincoln-park', 'Chicago · Lincoln Park', 41.9254, -87.6465], ['chi-wicker-park', 'Chicago · Wicker Park', 41.9088, -87.6776], ['chi-logan-square', 'Chicago · Logan Square', 41.9230, -87.7090], ['chi-pilsen', 'Chicago · Pilsen', 41.8562, -87.6573], ['chi-bronzeville', 'Chicago · Bronzeville', 41.8269, -87.6205], ['chi-hyde-park', 'Chicago · Hyde Park', 41.7943, -87.5907], ['chi-south-shore', 'Chicago · South Shore', 41.7629, -87.5732], ['chi-evanston', 'Evanston', 42.0411, -87.6901],
+].map(([id, name, lat, lon]) => Object.freeze({ id, name, lat, lon })));
+/** Towns on the I-55 drive north: real places on the corridor, in driving order from St. Louis. */
+export const I55_TOWNS = Object.freeze([
+  ['town-springfield-il', 'Springfield, IL', 39.7817, -89.6501], ['town-lincoln-il', 'Lincoln, IL', 40.1483, -89.3647], ['town-bloomington', 'Bloomington, IL', 40.4842, -88.9937], ['town-pontiac', 'Pontiac, IL', 40.8808, -88.6298], ['town-joliet', 'Joliet, IL', 41.5249, -88.0817],
+].map(([id, name, lat, lon]) => Object.freeze({ id, name, lat, lon })));
+export const OKC_DISTRICTS = Object.freeze([
+  ['okc-downtown', 'Oklahoma City · Downtown', 35.4676, -97.5164], ['okc-bricktown', 'Oklahoma City · Bricktown', 35.4659, -97.5087], ['okc-midtown', 'Oklahoma City · Midtown', 35.4779, -97.5197], ['okc-plaza', 'Oklahoma City · Plaza District', 35.4789, -97.5415], ['okc-paseo', 'Oklahoma City · Paseo Arts', 35.4853, -97.5220], ['okc-stockyards', 'Oklahoma City · Stockyards City', 35.4527, -97.5537], ['okc-nichols-hills', 'Nichols Hills', 35.5463, -97.5430], ['okc-edmond', 'Edmond', 35.6528, -97.4781], ['okc-moore', 'Moore', 35.3395, -97.4867], ['okc-norman', 'Norman', 35.2226, -97.4395],
+].map(([id, name, lat, lon]) => Object.freeze({ id, name, lat, lon })));
+export const WICHITA_DISTRICTS = Object.freeze([
+  ['wichita-downtown', 'Wichita · Downtown', 37.6889, -97.3375], ['wichita-old-town', 'Wichita · Old Town', 37.6910, -97.3304], ['wichita-riverside', 'Wichita · Riverside', 37.6918, -97.3569], ['wichita-college-hill', 'Wichita · College Hill', 37.6867, -97.2908],
+].map(([id, name, lat, lon]) => Object.freeze({ id, name, lat, lon })));
+export const TULSA_DISTRICTS = Object.freeze([
+  ['tulsa-downtown', 'Tulsa · Downtown', 36.1540, -95.9923], ['tulsa-greenwood', 'Tulsa · Greenwood', 36.1600, -95.9865], ['tulsa-cherry-street', 'Tulsa · Cherry Street', 36.1397, -95.9580], ['tulsa-brookside', 'Tulsa · Brookside', 36.1328, -95.9755], ['tulsa-midtown', 'Tulsa · Midtown', 36.1318, -95.9220], ['tulsa-gathering-place', 'Tulsa · Gathering Place', 36.1240, -95.9860], ['tulsa-jenks', 'Jenks', 36.0225, -95.9770], ['tulsa-broken-arrow', 'Broken Arrow', 36.0609, -95.7975],
+].map(([id, name, lat, lon]) => Object.freeze({ id, name, lat, lon })));
+/** Towns on the I-35 drive south: real places on the corridor, in driving order from Kansas City. */
+export const I35_TOWNS = Object.freeze([
+  ['town-ottawa-ks', 'Ottawa, KS', 38.6158, -95.2675], ['town-emporia', 'Emporia, KS', 38.4039, -96.1817], ['town-wellington', 'Wellington, KS', 37.2650, -97.3717], ['town-blackwell', 'Blackwell, OK', 36.8040, -97.2886], ['town-perry', 'Perry, OK', 36.2864, -97.2892], ['town-guthrie', 'Guthrie, OK', 35.8784, -97.4253],
+].map(([id, name, lat, lon]) => Object.freeze({ id, name, lat, lon })));
+/** Towns on the I-44 drive east: real places on the corridor, in driving order from Oklahoma City. */
+export const I44_TOWNS = Object.freeze([
+  ['town-chandler', 'Chandler, OK', 35.7090, -96.8772], ['town-stroud', 'Stroud, OK', 35.7463, -96.6526], ['town-bristow', 'Bristow, OK', 35.8308, -96.3880], ['town-sapulpa', 'Sapulpa, OK', 35.9987, -96.1082],
+].map(([id, name, lat, lon]) => Object.freeze({ id, name, lat, lon })));
+/** The stops of Route 66, westbound from Chicago (Howard, 2026-12-28). Mileages live in
+ *  us66-route.js (US66_TOWNS); this is the Places list. The Kansas-segment towns ride the
+ *  historic alignment itself; Kansas City is not among the stops — it joins at Joplin. */
+export const US66_STOPS = Object.freeze([
+  ['r66-chicago', 'Route 66 · Chicago, IL — the start', 41.8781, -87.6298], ['r66-joliet', 'Route 66 · Joliet, IL', 41.5249, -88.0817], ['r66-springfield-il', 'Route 66 · Springfield, IL', 39.7817, -89.6501], ['r66-st-louis', 'Route 66 · St. Louis, MO', 38.6332, -90.1994], ['r66-springfield-mo', 'Route 66 · Springfield, MO', 37.2090, -93.2923], ['r66-joplin', 'Route 66 · Joplin, MO', 37.0842, -94.5133], ['r66-galena', 'Route 66 · Galena, KS (the Kansas segment)', 37.0757, -94.6395], ['r66-baxter-springs', 'Route 66 · Baxter Springs, KS (the Kansas segment)', 37.0236, -94.7356], ['r66-miami', 'Route 66 · Miami, OK', 36.8745, -94.8773], ['r66-tulsa', 'Route 66 · Tulsa, OK', 36.1540, -95.9923], ['r66-oklahoma-city', 'Route 66 · Oklahoma City, OK', 35.4676, -97.5164], ['r66-amarillo', 'Route 66 · Amarillo, TX', 35.1989, -101.8313], ['r66-adrian', 'Route 66 · Adrian, TX — the midpoint', 35.2739, -102.6646], ['r66-tucumcari', 'Route 66 · Tucumcari, NM', 35.1717, -103.7278], ['r66-santa-rosa', 'Route 66 · Santa Rosa, NM', 35.1033, -104.6820], ['r66-albuquerque', 'Route 66 · Albuquerque, NM', 35.0844, -106.6504], ['r66-gallup', 'Route 66 · Gallup, NM', 35.5285, -108.7426], ['r66-holbrook', 'Route 66 · Holbrook, AZ', 34.9023, -110.1665], ['r66-winslow', 'Route 66 · Winslow, AZ', 35.0242, -110.6974], ['r66-flagstaff', 'Route 66 · Flagstaff, AZ', 35.1982, -111.6513], ['r66-seligman', 'Route 66 · Seligman, AZ', 35.3256, -112.8744], ['r66-kingman', 'Route 66 · Kingman, AZ', 35.0222, -114.0719], ['r66-needles', 'Route 66 · Needles, CA', 34.8483, -114.6144], ['r66-barstow', 'Route 66 · Barstow, CA', 34.8958, -117.0228], ['r66-san-bernardino', 'Route 66 · San Bernardino, CA', 34.1083, -117.2898], ['r66-santa-monica', 'Route 66 · Santa Monica, CA — the end of the trail', 34.0100, -118.4957],
+].map(([id, name, lat, lon]) => Object.freeze({ id, name, lat, lon })));
+export const ALL_DISTRICTS = Object.freeze([...DISTRICTS, ...STL_DISTRICTS, ...CHI_DISTRICTS, ...OKC_DISTRICTS, ...WICHITA_DISTRICTS, ...TULSA_DISTRICTS]);
 export const tileSW = (c, r) => ({ lat: GRID.lat0 + r * GRID.dLat, lon: GRID.lon0 + c * GRID.dLon });
 export function ringTiles(c, r, n) {
   const out = []; for (let i = -n; i <= n; i++) for (let j = -n; j <= n; j++) if (onGrid(c + i, r + j)) out.push({ c: c + i, r: r + j, d: i * i + j * j });
@@ -64,9 +137,20 @@ export function decodeTile(t, toMeters) {
   }
   return { c: t.c, r: t.r, missing: t.missing || [], origin: at(GRID.dLon * 5e5, GRID.dLat * 5e5), streets,
     buildings: t.b.map(([h, kind, a]) => ({ h: h / 10, kind, pts: line(a) })),
-    addresses: t.a.map(([num, s, x, y, zip]) => ({ num: String(num), street: t.n[s], zip, ...at(x, y) })) };
+    addresses: t.a.map(([num, s, x, y, zip]) => ({ num: String(num), street: t.n[s], zip, ...at(x, y) })),
+    // Water (Census TIGER hydrography): areal outlines are true widths; named streams carry
+    // the map's stated width. `level` is filled in by the renderer from the terrain.
+    water: (t.w || []).map(([name, a]) => ({ name, pts: line(a), level: null })),
+    streams: (t.wl || []).map(([name, width, a]) => ({ name, width, pts: line(a), level: null })) };
 }
 const inPoly = (p, x, z) => { let k = false; for (let i = 0, j = p.length - 1; i < p.length; j = i++) if ((p[i].z > z) !== (p[j].z > z) && x < p[j].x + (z - p[j].z) / (p[i].z - p[j].z) * (p[i].x - p[j].x)) k = !k; return k; };
+/** The water at a point of this tile, or null: areal outlines by containment, named
+ *  streams by half their stated width from the centre line. Boats float on this. */
+export function waterAt(tile, x, z) {
+  for (const w of tile.water || []) if (w.pts.length > 2 && inPoly(w.pts, x, z)) return w;
+  for (const s of tile.streams || []) if (s.pts.length > 1 && edgeDist(s.pts, x, z) <= s.width / 2) return s;
+  return null;
+}
 const edgeDist = (p, x, z) => { let d = Infinity; for (let i = 0, j = p.length - 1; i < p.length; j = i++) { const a = p[j], b = p[i], dx = b.x - a.x, dz = b.z - a.z, L2 = dx * dx + dz * dz || 1, t = Math.max(0, Math.min(1, ((x - a.x) * dx + (z - a.z) * dz) / L2)); d = Math.min(d, Math.hypot(x - a.x - dx * t, z - a.z - dz * t)); } return d; };
 const overlap = (P, Q) => { // two convex outlines, separating axis
   for (const R of [P, Q]) for (let i = 0; i < R.length; i++) { const a = R[i], b = R[(i + 1) % R.length], nx = b.z - a.z, nz = a.x - b.x; let p0 = Infinity, p1 = -Infinity, q0 = Infinity, q1 = -Infinity;
@@ -220,11 +304,11 @@ export function buildGeometry(tile, { height = () => 0, triangulate, detail = tr
     const house = b.kind <= 2 && A < 330 && (b.h || 7) < 12.5, gable = house && A > box.A * 0.7 && box.W > 1.8;
     let top = b.h || (house ? 5.2 + seed * 2.6 : 4.4 + Math.min(3.6, A / 700)); top = Math.max(top, 2.8);
     const rise = gable ? Math.min(3.2, Math.max(1.1, box.W * 0.72), top * 0.45) : 0, eave = Math.max(2.4, top - rise);
-    const wall = house ? (seed2 > 0.72 ? 'brick' : 'siding') : top > 32 ? 'glass' : b.kind === 4 || seed > 0.45 ? 'brick' : 'stone';
-    const col = wall === 'siding' ? SIDING[Math.floor(seed * SIDING.length)] : NONE, roof = SHINGLE[Math.floor(seed2 * SHINGLE.length)];
+    const own = house && b.look, wall = own?.wall ? 'siding' : house ? (seed2 > 0.72 ? 'brick' : 'siding') : top > 32 ? 'glass' : b.kind === 4 || seed > 0.45 ? 'brick' : 'stone';
+    const col = own?.wall ? rgb(own.wall) : wall === 'siding' ? SIDING[Math.floor(seed * SIDING.length)] : NONE, roof = own?.roof ? rgb(own.roof) : SHINGLE[Math.floor(seed2 * SHINGLE.length)]; // look: a home for sale wears the colors in its own front photo
     // Houses stand on a limestone foundation. About a third of the frame houses are Kansas City shirtwaists: a stone or brick
     // first storey under a frame second storey (ours: which houses, and the split height).
-    const shirt = house && wall === 'siding' && seed2 > 0.42 && eave > 4.8, split = shirt ? 3.1 : house ? Math.min(0.85, eave * 0.2) : 0, low = shirt && seed > 0.5 ? 'brick' : 'stone';
+    const shirt = house && !own?.wall && wall === 'siding' && seed2 > 0.42 && eave > 4.8, split = shirt ? 3.1 : house ? Math.min(0.85, eave * 0.2) : 0, low = shirt && seed > 0.5 ? 'brick' : 'stone';
     for (let i = 0; i < p.length; i++) { const a = p[i], c = p[(i + 1) % p.length], len = Math.hypot(c.x - a.x, c.z - a.z), n = [(c.z - a.z) / len, 0, -(c.x - a.x) / len];
       if (split) quad(low, [a.x, base, a.z], [c.x, base, c.z], [c.x, g + split, c.z], [a.x, g + split, a.z], n, NONE);
       quad(wall, [a.x, split ? g + split : base, a.z], [c.x, split ? g + split : base, c.z], [c.x, g + eave, c.z], [a.x, g + eave, a.z], n, col); }
@@ -323,23 +407,52 @@ export function addressIndex(list, cell = 40) {
   return { count: list.length, near(x, z, r) { const out = []; for (let i = Math.floor((x - r) / cell); i <= Math.floor((x + r) / cell); i++) for (let j = Math.floor((z - r) / cell); j <= Math.floor((z + r) / cell); j++) for (const g of cells.get(i + ':' + j) || []) { const d = Math.hypot(g.x - x, g.z - z); if (d <= r) out.push({ ...g, d }); } return out.sort((a, b) => a.d - b.d); } };
 }
 
-/** Loads tiles a few at a time, nearest first, and remembers them. A failed tile rests for 30 s. */
+/** Loads tiles a few at a time, nearest first, and remembers them. A failed tile rests for 30 s.
+ *  Perf pass (2026-12-28): six fetches in flight instead of four (a cold tile is a
+ *  multi-second server build of seven federal queries, so pipe width is what keeps
+ *  Drive and Fly fed); eviction drops the tile FARTHEST from the player's centre
+ *  instead of the oldest-loaded, which could evict the tile under the player on a
+ *  long drive; and raw tile JSON persists in Cache Storage, so a tile fetched once
+ *  never pays the server build again on this device - repeat visits, backtracking
+ *  and return trips into the expansion cities stream from local cache. The tile
+ *  data is static and versioned (v:1); any cache failure degrades to the network. */
 export class TileStore {
-  constructor(toMeters, { base = '/api/kc/tile/', parallel = 4, keep = 120, fetcher = (u) => fetch(u) } = {}) { Object.assign(this, { toMeters, base, parallel, keep, fetcher }); this.tiles = new Map(); this.jobs = new Map(); this.rest = new Map(); this.queue = []; this.active = 0; }
+  constructor(toMeters, { base = '/api/kc/tile/', parallel = 6, keep = 120, fetcher = (u) => fetch(u) } = {}) { Object.assign(this, { toMeters, base, parallel, keep, fetcher }); this.tiles = new Map(); this.jobs = new Map(); this.rest = new Map(); this.queue = []; this.active = 0; this.focusAt = null;
+    this.pcache = null;
+    if (typeof caches !== 'undefined') { try { this.pcache = caches.open('kc-tiles-v1'); this.pcache.catch(() => { this.pcache = null; }); } catch { this.pcache = null; } }
+  }
   get(c, r) { return this.tiles.get(c + ',' + r); }
   load(c, r) {
     const k = c + ',' + r; if (this.tiles.has(k)) return Promise.resolve(this.tiles.get(k)); if (this.jobs.has(k)) return this.jobs.get(k);
     if (!onGrid(c, r) || (this.rest.get(k) || 0) > Date.now()) return Promise.resolve(null);
+    if (!this.focusAt) this.focusAt = { c, r }; // focus() owns the centre from here on; load() only seeds it
     const p = new Promise((done) => this.queue.push({ c, r, k, done })); this.jobs.set(k, p); this.pump(); return p;
   }
   /** Drop queued work the player has already left behind. */
-  focus(c, r, n) { this.queue = this.queue.filter((q) => { const far = Math.max(Math.abs(q.c - c), Math.abs(q.r - r)) > n; if (far) { this.jobs.delete(q.k); q.done(null); } return !far; }); }
+  focus(c, r, n) { this.focusAt = { c, r }; this.queue = this.queue.filter((q) => { const far = Math.max(Math.abs(q.c - c), Math.abs(q.r - r)) > n; if (far) { this.jobs.delete(q.k); q.done(null); } return !far; }); }
+  /** Evict the remembered tile farthest from the player's centre - never the centre tile itself. */
+  evict() {
+    const f = this.focusAt; if (!f) { this.tiles.delete(this.tiles.keys().next().value); return; }
+    let worst = null, wd = 0;
+    for (const k of this.tiles.keys()) { const i = k.indexOf(','), d = Math.max(Math.abs(Number(k.slice(0, i)) - f.c), Math.abs(Number(k.slice(i + 1)) - f.r)); if (d > wd) { wd = d; worst = k; } }
+    this.tiles.delete(worst || this.tiles.keys().next().value);
+  }
+  /** Raw tile JSON: local persistent cache first, network second, network result stored. */
+  async rawTile(url, skipCache = false) {
+    const cache = !skipCache && this.pcache ? await this.pcache.catch(() => null) : null;
+    if (cache) { try { const hit = await cache.match(url); if (hit) return { raw: await hit.json(), cache, fromCache: true }; } catch { /* fall through to the network */ } }
+    const res = await this.fetcher(url); if (!res.ok) throw Error('HTTP ' + res.status); const raw = await res.json();
+    if (cache && raw && raw.v === 1) { try { cache.put(url, new Response(JSON.stringify(raw), { headers: { 'Content-Type': 'application/json' } })); } catch { /* persistence is best-effort */ } }
+    return { raw, cache, fromCache: false };
+  }
   async pump() {
     while (this.active < this.parallel && this.queue.length) {
       const q = this.queue.shift(); this.active++;
       (async () => {
         let t = null;
-        try { const res = await this.fetcher(this.base + q.c + '/' + q.r); if (!res.ok) throw Error('HTTP ' + res.status); const raw = await res.json(); if (raw.v !== 1) throw Error('tile version'); t = decodeTile(raw, this.toMeters); t.made = fillAddresses(t); t.index = addressIndex(t.addresses); this.tiles.set(q.k, t); if (this.tiles.size > this.keep) this.tiles.delete(this.tiles.keys().next().value); }
+        try { const url = this.base + q.c + '/' + q.r; let got = await this.rawTile(url);
+          if ((!got.raw || got.raw.v !== 1) && got.fromCache) { if (got.cache) { try { await got.cache.delete(url); } catch { /* ignore */ } } got = await this.rawTile(url, true); }
+          const raw = got.raw; if (!raw || raw.v !== 1) throw Error('tile version'); t = decodeTile(raw, this.toMeters); t.made = fillAddresses(t); t.index = addressIndex(t.addresses); this.tiles.set(q.k, t); if (this.tiles.size > this.keep) this.evict(); }
         catch { this.rest.set(q.k, Date.now() + 30000); }
         this.jobs.delete(q.k); this.active--; q.done(t); this.pump();
       })();

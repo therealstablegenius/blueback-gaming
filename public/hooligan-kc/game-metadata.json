@@ -1,0 +1,162 @@
+{
+  "schemaVersion": 1,
+  "title": "Hooligan KC",
+  "slug": "hooligan-kc",
+  "description": "Original Blueback Gaming / Howard Rice Media 18+ Godot 4 arcade-stealth crime thriller inspired by Kansas City. All-Black adult cast and 13 distinct campaign objectives; standalone procedural 3D prototype.",
+  "studio": "Blueback Gaming",
+  "creativeCredit": "Howard Rice Media",
+  "campaignSequences": 13,
+  "setting": "Fictionalized environments inspired by Kansas City, Missouri",
+  "genre": [
+    "arcade stealth",
+    "crime thriller"
+  ],
+  "platforms": [
+    "Godot 4 desktop source candidate"
+  ],
+  "engine": "Godot 4 GL Compatibility",
+  "language": "GDScript",
+  "releaseStage": "tested standalone browser-preview candidate",
+  "productionDeployment": "not live; GitHub Pages publishing source not configured at validation",
+  "contentNotice": "18+ fictional crime themes; non-graphic failure outcomes.",
+  "topics": [
+    "blueback-gaming",
+    "howard-rice-media",
+    "godot",
+    "godot4",
+    "gdscript",
+    "3d-game",
+    "stealth-game",
+    "kansas-city",
+    "original-game"
+  ],
+  "features": [
+    "13 authored objectives",
+    "all-Black adult cast",
+    "procedural 3D environment",
+    "guarded capture state",
+    "session progression",
+    "isolated autoload namespace"
+  ],
+  "verification": {
+    "recorded": "Godot 4.3 project import, thirteen distinct campaign-objective smoke checks, release-mode Web export, and headless Chromium WebGL startup all passed.",
+    "workflowRun": "https://github.com/therealstablegenius/hooligan-kc/actions/runs/52460851251",
+    "outstanding": [
+      "manual full campaign playthrough",
+      "visual quality and performance across devices",
+      "physical keyboard/mouse and mobile compatibility",
+      "production assets and narration"
+    ]
+  },
+  "source": {
+    "repository": "therealstablegenius/blueback-gaming",
+    "ref": "reserve/hooligan-kc-godot-20261228",
+    "originalPath": "apps/hooligan_kc/",
+    "files": [
+      {
+        "path": ".gitignore",
+        "blobSha": "e596fa69f53fb6b903e673cdecacfbd90d3fb2b7"
+      },
+      {
+        "path": "CAMPAIGN.md",
+        "blobSha": "b87dc5b1f18c6a28225a2662619a5cb4fee83507"
+      },
+      {
+        "path": "README.md",
+        "blobSha": "5b550cda63cb59d4b14211fb752f35f6bbd32228"
+      },
+      {
+        "path": "addons/dev_kit/hk_debug.gd",
+        "blobSha": "d46c2747b57e335da1b46e0167f4b4a88c8493d0"
+      },
+      {
+        "path": "assets/hk/README.md",
+        "blobSha": "ef04288d4ad5f7fb8296864887e3832da62c5906"
+      },
+      {
+        "path": "project.godot",
+        "blobSha": "0a7f758f3dff5b22912802c2f293cbcba38ea459"
+      },
+      {
+        "path": "scenes/dealer_patrol.tscn",
+        "blobSha": "7a2cf9988419327492be66dbdc6b05a032ca0c42"
+      },
+      {
+        "path": "scenes/dungeon_fail.tscn",
+        "blobSha": "e0030fbe036bea6b616567812eb6b09bc7007738"
+      },
+      {
+        "path": "scenes/jail_screen.tscn",
+        "blobSha": "ca5d12628a736f7f4b0c2f0932b28bf78c6b46b7"
+      },
+      {
+        "path": "scenes/main_alley.tscn",
+        "blobSha": "5d8b68e0101e9cf962ae494ed4c07786bbaef180"
+      },
+      {
+        "path": "scenes/parent_stash_zone.tscn",
+        "blobSha": "c6ee8cfa42492734f0452834fec390bf21a5bc1e"
+      },
+      {
+        "path": "scenes/player_hooligan.tscn",
+        "blobSha": "c0922717ac8efa2a5fbddda27abb02852d269791"
+      },
+      {
+        "path": "scenes/stash_node.tscn",
+        "blobSha": "ab8ca96b4933462d1c7ceaf4ba616f6e00920847"
+      },
+      {
+        "path": "scripts/dealer_ai.gd",
+        "blobSha": "5e796051bafbd7df8313a50cbaa0aa5f8f755584"
+      },
+      {
+        "path": "scripts/dungeon_controller.gd",
+        "blobSha": "9a1838e2707e922d87cc5f84b1a490565ae6ffef"
+      },
+      {
+        "path": "scripts/hk_campaign_spec.gd",
+        "blobSha": "2aa5e68fb73b91a37a7fc7285dc99b3f370df5b6"
+      },
+      {
+        "path": "scripts/hk_cast_visual.gd",
+        "blobSha": "15a785dc3f3d8520f6a065a613e32a6e078310a7"
+      },
+      {
+        "path": "scripts/hk_game_state.gd",
+        "blobSha": "48e25b7f44723f97f6a6713ae6911a3172e414d8"
+      },
+      {
+        "path": "scripts/hk_objective_marker.gd",
+        "blobSha": "410c2f7b315e4bcd400b86685dd0d9a2979d7dc0"
+      },
+      {
+        "path": "scripts/hooligan_controller.gd",
+        "blobSha": "44134c5217a1652c3ba4411b1e34cefacde92798"
+      },
+      {
+        "path": "scripts/main_alley.gd",
+        "blobSha": "92e1a392e1570490dfebd453c57550929b110816"
+      },
+      {
+        "path": "scripts/safe_spot_bank.gd",
+        "blobSha": "839b2000c91c7bb0df1d038c79734aa010d1c523"
+      },
+      {
+        "path": "scripts/squad_follower.gd",
+        "blobSha": "130ec40bfb2da66c46a84c62eb24e5d45ea158e5"
+      },
+      {
+        "path": "scripts/stash_node.gd",
+        "blobSha": "a010a5bd1479331878112df91aedf47ff4a5bcc8"
+      },
+      {
+        "path": "tests/hk_smoke.gd",
+        "blobSha": "34cb6f521bae6def1a398c758d0cef27edf34e9f"
+      },
+      {
+        "path": "tests/hk_smoke.tscn",
+        "blobSha": "0063678e7f1baba937065243ef6202a2107f734e"
+      }
+    ]
+  }
+}

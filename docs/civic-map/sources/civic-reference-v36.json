@@ -1,0 +1,237 @@
+{
+  "reviewDate": "2026-12-25",
+  "references": [
+    {
+      "group": "City / regional",
+      "name": "MARC downloadable regional maps",
+      "description": "Regional boundary, Census, digital equity and housing map downloads; check each dataset’s vintage and terms",
+      "url": "https://marc.org/data-maps/download-data-and-maps",
+      "finalURL": "https://marc.org/data-maps/download-data-and-maps",
+      "publisher": "Mid-America Regional Council",
+      "coverage": "Greater Kansas City region and listed surrounding Kansas/Missouri counties",
+      "response": 200,
+      "sha256AtReview": "d900af86dbb7801c7de7fd4fd0a0e3696d43de8427eaf8a9894a181a9cf0193a",
+      "termsURL": "https://marc.org/privacy-policy-and-terms-use",
+      "termsResponse": 200,
+      "termsSHA256": "7d55398393bede28c8348cc02fb4380fb5644a02487f4a889a745f65e8dc8876",
+      "termsScope": "Official outbound static link only. No copied records, maps, coordinates or data; dataset-specific terms apply before acquisition.",
+      "datasetId": "MARC map catalog; 2020 Census geographies and other mixed-vintage products",
+      "sourceDate": "Various vintages including 2020; publisher checked 2026-12-25",
+      "crs": "Not applicable to static link; any linked dataset has its own CRS",
+      "reviewDate": "2026-12-25",
+      "integration": "static-link",
+      "importedRecords": 0
+    },
+    {
+      "group": "City / regional",
+      "name": "MARC GIS and data services",
+      "description": "Publisher directory of regional research services and public developer data sources; no service fee or availability claim",
+      "url": "https://marc.org/data-maps/data-services-and-resources",
+      "finalURL": "https://marc.org/data-maps/data-services-and-resources",
+      "publisher": "Mid-America Regional Council",
+      "coverage": "Greater Kansas City region; linked national sources",
+      "response": 200,
+      "sha256AtReview": "a88e80d0bb2abe5c0f4aacf4d83f92a17c0ddb29080d0fba3c6798e135446447",
+      "termsURL": "https://marc.org/privacy-policy-and-terms-use",
+      "termsResponse": 200,
+      "termsSHA256": "7d55398393bede28c8348cc02fb4380fb5644a02487f4a889a745f65e8dc8876",
+      "termsScope": "Official outbound static link only. No copied records, maps, coordinates or data; dataset-specific terms apply before acquisition.",
+      "datasetId": "Service directory; no single dataset ID",
+      "sourceDate": "Publisher checked 2026-12-25; linked data vintages vary",
+      "crs": "Not applicable to static link; any linked dataset has its own CRS",
+      "reviewDate": "2026-12-25",
+      "integration": "static-link",
+      "importedRecords": 0
+    },
+    {
+      "group": "Missouri",
+      "name": "Missouri public health information system",
+      "description": "State community health profiles and aggregate data tools; not personal health records or current clinical services",
+      "url": "https://health.mo.gov/data-dashboards-tools/mophims-missouri-public-health-information-management-system",
+      "finalURL": "https://health.mo.gov/data-dashboards-tools/mophims-missouri-public-health-information-management-system",
+      "publisher": "Missouri Department of Health and Senior Services",
+      "coverage": "Missouri statewide, county and other published aggregate geographies",
+      "response": 200,
+      "sha256AtReview": "cad63a99ef39d8842e58d7a072bd44453ce7afc914591ee9145707f78082eae4",
+      "termsURL": "https://health.mo.gov/about-dhss/notice-privacy-practices",
+      "termsResponse": 200,
+      "termsSHA256": "cacc2dc25d4884eb5ba0b151dceb0f68d262b8a4ee0121c96fa49747fb4a2130",
+      "termsScope": "Official outbound static link only. No copied records, maps, coordinates or data; dataset-specific terms apply before acquisition.",
+      "datasetId": "MOPHIMS; Community Data Profiles, MICA and Environmental Tracking",
+      "sourceDate": "Publisher checked 2026-12-25; each data table has its own vintage",
+      "crs": "Not applicable to static link; any linked dataset has its own CRS",
+      "reviewDate": "2026-12-25",
+      "integration": "static-link",
+      "importedRecords": 0,
+      "additionalPolicy": {
+        "requested": "https://health.mo.gov/conditions-and-diseases/communicable-diseases/data-release-policy",
+        "status": 200,
+        "finalURL": "https://health.mo.gov/conditions-diseases/communicable-diseases/data-release-policy-cd",
+        "contentType": "text/html; charset=utf-8",
+        "sha256": "92e7165ff99034cda6a3a42f29c7212f1797f52798b7b94067e1d390c4ecd6a2",
+        "bytes": 107572,
+        "error": ""
+      }
+    },
+    {
+      "group": "Missouri",
+      "name": "Missouri community assessment data",
+      "description": "Official aggregate public health statistics and downloadable tables and maps; consult source vintage and suppression",
+      "url": "https://health.mo.gov/data-dashboards-tools/data-micas",
+      "finalURL": "https://health.mo.gov/data-dashboards-tools/data-micas",
+      "publisher": "Missouri Department of Health and Senior Services",
+      "coverage": "Missouri statewide, county and ZIP-code aggregate geographies as available",
+      "response": 200,
+      "sha256AtReview": "a0826b489145d8ccac491644d73db4ff65748c5c4f298ea64da9d0272bba471e",
+      "termsURL": "https://health.mo.gov/about-dhss/notice-privacy-practices",
+      "termsResponse": 200,
+      "termsSHA256": "cacc2dc25d4884eb5ba0b151dceb0f68d262b8a4ee0121c96fa49747fb4a2130",
+      "termsScope": "Official outbound static link only. No copied records, maps, coordinates or data; dataset-specific terms apply before acquisition.",
+      "datasetId": "Missouri Information for Community Assessment (MICA); multiple data tables",
+      "sourceDate": "Publisher checked 2026-12-25; data years vary by table",
+      "crs": "Not applicable to static link; any linked dataset has its own CRS",
+      "reviewDate": "2026-12-25",
+      "integration": "static-link",
+      "importedRecords": 0,
+      "additionalPolicy": {
+        "requested": "https://health.mo.gov/conditions-and-diseases/communicable-diseases/data-release-policy",
+        "status": 200,
+        "finalURL": "https://health.mo.gov/conditions-diseases/communicable-diseases/data-release-policy-cd",
+        "contentType": "text/html; charset=utf-8",
+        "sha256": "92e7165ff99034cda6a3a42f29c7212f1797f52798b7b94067e1d390c4ecd6a2",
+        "bytes": 107572,
+        "error": ""
+      }
+    },
+    {
+      "group": "Federal",
+      "name": "Census disaster response resilience data",
+      "description": "2024 aggregate socioeconomic and housing indicators for disaster planning; not current alerts or individual risk scores",
+      "url": "https://www.census.gov/programs-surveys/community-resilience-estimates/data/cre-response.html",
+      "finalURL": "https://www.census.gov/programs-surveys/community-resilience-estimates/data/cre-response.html",
+      "publisher": "U.S. Census Bureau",
+      "coverage": "United States national, state, county and tract aggregate tables",
+      "response": 200,
+      "sha256AtReview": "6ce2b071847eec6935214ac611a9e53df04d8a526ffbf65a8c2cae9753de9fb9",
+      "termsURL": "https://www.census.gov/topics/research/research-transparency-public-access/open-data.html",
+      "termsResponse": 200,
+      "termsSHA256": "630045db42cb37e3595ae22f0240cf56b0825bd21597c2cd81ab1e0e9185509f",
+      "termsScope": "Official outbound static link only. No copied records, maps, coordinates or data; dataset-specific terms apply before acquisition.",
+      "datasetId": "2024 Community Resilience Estimates for Response / Disaster Response Supplement",
+      "sourceDate": "2024 data; April 7, 2026 release page",
+      "crs": "Not applicable to static link; any linked dataset has its own CRS",
+      "reviewDate": "2026-12-25",
+      "integration": "static-link",
+      "importedRecords": 0
+    }
+  ],
+  "candidateTotals": {
+    "staticLinks": 215,
+    "tourStops": 44
+  },
+  "nationalCoverage": {
+    "newRuntimeMaps": 0,
+    "importedRecords": 0,
+    "notes": "Census and MARC catalog links; no source geography imported. Separate street reference ledger is not counted as civic coverage."
+  },
+  "policies": {
+    "marc-download": {
+      "requested": "https://marc.org/data-maps/download-data-and-maps",
+      "status": 200,
+      "finalURL": "https://marc.org/data-maps/download-data-and-maps",
+      "contentType": "text/html; charset=UTF-8",
+      "sha256": "d900af86dbb7801c7de7fd4fd0a0e3696d43de8427eaf8a9894a181a9cf0193a",
+      "bytes": 100694,
+      "error": ""
+    },
+    "marc-services": {
+      "requested": "https://marc.org/data-maps/data-services-and-resources",
+      "status": 200,
+      "finalURL": "https://marc.org/data-maps/data-services-and-resources",
+      "contentType": "text/html; charset=UTF-8",
+      "sha256": "a88e80d0bb2abe5c0f4aacf4d83f92a17c0ddb29080d0fba3c6798e135446447",
+      "bytes": 72825,
+      "error": ""
+    },
+    "mo-mophims": {
+      "requested": "https://health.mo.gov/data-dashboards-tools/mophims-missouri-public-health-information-management-system",
+      "status": 200,
+      "finalURL": "https://health.mo.gov/data-dashboards-tools/mophims-missouri-public-health-information-management-system",
+      "contentType": "text/html; charset=utf-8",
+      "sha256": "cad63a99ef39d8842e58d7a072bd44453ce7afc914591ee9145707f78082eae4",
+      "bytes": 96079,
+      "error": ""
+    },
+    "mo-mica": {
+      "requested": "https://health.mo.gov/data-dashboards-tools/data-micas",
+      "status": 200,
+      "finalURL": "https://health.mo.gov/data-dashboards-tools/data-micas",
+      "contentType": "text/html; charset=utf-8",
+      "sha256": "a0826b489145d8ccac491644d73db4ff65748c5c4f298ea64da9d0272bba471e",
+      "bytes": 101066,
+      "error": ""
+    },
+    "census-response": {
+      "requested": "https://www.census.gov/programs-surveys/community-resilience-estimates/data/cre-response.html",
+      "status": 200,
+      "finalURL": "https://www.census.gov/programs-surveys/community-resilience-estimates/data/cre-response.html",
+      "contentType": "text/html; charset=UTF-8",
+      "sha256": "6ce2b071847eec6935214ac611a9e53df04d8a526ffbf65a8c2cae9753de9fb9",
+      "bytes": 329477,
+      "error": ""
+    },
+    "marc-policy": {
+      "requested": "https://marc.org/privacy-policy-and-terms-use",
+      "status": 200,
+      "finalURL": "https://marc.org/privacy-policy-and-terms-use",
+      "contentType": "text/html; charset=UTF-8",
+      "sha256": "7d55398393bede28c8348cc02fb4380fb5644a02487f4a889a745f65e8dc8876",
+      "bytes": 64986,
+      "error": ""
+    },
+    "mo-policy": {
+      "requested": "https://health.mo.gov/about-dhss/notice-privacy-practices",
+      "status": 200,
+      "finalURL": "https://health.mo.gov/about-dhss/notice-privacy-practices",
+      "contentType": "text/html; charset=utf-8",
+      "sha256": "cacc2dc25d4884eb5ba0b151dceb0f68d262b8a4ee0121c96fa49747fb4a2130",
+      "bytes": 128228,
+      "error": ""
+    },
+    "mo-data-policy": {
+      "requested": "https://health.mo.gov/conditions-and-diseases/communicable-diseases/data-release-policy",
+      "status": 200,
+      "finalURL": "https://health.mo.gov/conditions-diseases/communicable-diseases/data-release-policy-cd",
+      "contentType": "text/html; charset=utf-8",
+      "sha256": "92e7165ff99034cda6a3a42f29c7212f1797f52798b7b94067e1d390c4ecd6a2",
+      "bytes": 107572,
+      "error": ""
+    },
+    "census-policy": {
+      "requested": "https://www.census.gov/topics/research/research-transparency-public-access/open-data.html",
+      "status": 200,
+      "finalURL": "https://www.census.gov/topics/research/research-transparency-public-access/open-data.html",
+      "contentType": "text/html; charset=UTF-8",
+      "sha256": "630045db42cb37e3595ae22f0240cf56b0825bd21597c2cd81ab1e0e9185509f",
+      "bytes": 333973,
+      "error": ""
+    }
+  },
+  "readOnlyLiveBaseline": {
+    "commit": "c3cb937884b59a20dc86fc6e05ee00a8b7a8c26e",
+    "route": "https://bluebackgaming.com/kc-3d",
+    "status": 200,
+    "modules": {
+      "kc-civic-data.js": {
+        "live_sha256": "cdb5a6187afc3a182633087a8d9cfc6218f3b519808d3d8cc227ab0a25a4ace6",
+        "main_sha256": "cdb5a6187afc3a182633087a8d9cfc6218f3b519808d3d8cc227ab0a25a4ace6",
+        "matched": true
+      },
+      "kc-third-tour.js": {
+        "live_sha256": "3c9f36cc016850b0669fb8aaa7eda2899f29e9727b58e34ad3a7c499744f34f9",
+        "main_sha256": "3c9f36cc016850b0669fb8aaa7eda2899f29e9727b58e34ad3a7c499744f34f9",
+        "matched": true
+      }
+    }
+  }
+}

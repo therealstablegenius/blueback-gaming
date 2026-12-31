@@ -1,0 +1,42 @@
+{
+  "result": {
+    "input": {
+      "address": {
+        "address": "6432 Sni-A-Bar Rd, Kansas City, MO 64129"
+      },
+      "benchmark": {
+        "isDefault": true,
+        "benchmarkDescription": "Public Address Ranges - Current Benchmark",
+        "id": "4",
+        "benchmarkName": "Public_AR_Current"
+      }
+    },
+    "addressMatches": [
+      {
+        "tigerLine": {
+          "side": "L",
+          "tigerLineId": "91527212"
+        },
+        "coordinates": {
+          "x": -94.509916463794,
+          "y": 39.036086707641
+        },
+        "addressComponents": {
+          "zip": "64129",
+          "streetName": "SNI A BAR",
+          "preType": "",
+          "city": "KANSAS CITY",
+          "preDirection": "",
+          "suffixDirection": "",
+          "fromAddress": "6368",
+          "state": "MO",
+          "suffixType": "RD",
+          "toAddress": "6498",
+          "suffixQualifier": "",
+          "preQualifier": ""
+        },
+        "matchedAddress": "6432 SNI A BAR RD, KANSAS CITY, MO, 64129"
+      }
+    ]
+  }
+}

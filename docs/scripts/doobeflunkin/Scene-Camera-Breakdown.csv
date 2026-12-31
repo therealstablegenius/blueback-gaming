@@ -1,0 +1,10 @@
+Act,Level,Title,Map anchor,Camera,Interactive learning activity,Expected result
+I,1,The Last Bus,Fictional classroom,"Entrance reveal; board close-up","Pair eight and five tokens; compare; add","Difference 3; total 13"
+I,2,The Case of the Missing Crayons,Fictional art corner,"Top-down tokens; comedic search","Subtract with movable objects","12 minus 4 equals 8; 15 minus 6 equals 9"
+I,3,Mr. DooBeFlunkin's Lunch Order,Fictional cafeteria,"Wide cafeteria; overhead tables","Build equal groups","3 times 4 equals 12; 2 times 5 equals 10"
+II,4,Share Fair,Fictional classroom,"Overhead four trays","Distribute equally","12 divided by 4 equals 3; 15 divided by 5 equals 3"
+II,5,The Half-and-Quarter Mystery,Fictional art room,"Overhead labeled fraction board","Divide into equal parts; compare","1/2 equals 2/4"
+II,6,Read the Whole Thing,Fictional library,"Text zoom; character medium","Listen/read; identify evidence; sequence","Kai sees a tiny green shoot"
+III,7,The Measuring Machine,Fictional maker room,"Stable tabletop ruler view","Measure; compare strips; build","12 cm; difference 4 cm"
+III,8,The Garden Experiment,Fictional school garden,"Wide supervised space; observation close-up","Control variables; compare observations","Vary light while holding other conditions equal"
+III,9,The Students Become the Teachers,Fictional classroom,"Wide celebration; learning station close-ups","Nine-question practice challenge; invent a question","Practice all eight skills; unlock learning hub"

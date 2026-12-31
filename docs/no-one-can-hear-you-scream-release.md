@@ -1,0 +1,5 @@
+# No One Can Hear You Scream — V3 production candidate
+
+Isolated new-game release from Howard Rice's saved V3 The Examination reserve archive (SHA-256 a8a6ef6c6aab5687dec1fa4ef5b5d7644957c6aaf184ec085f40b4129dac8909). The supplied ten original synthetic narration tracks and vendored MIT Three.js r170 are retained byte-for-byte. Only three imports were made relative and the inline import map removed to comply with a strict same-origin script policy. Game assets are copied by the existing public-directory build. Added menu entries and exact new-game routes only. No I-70 changes, no existing game modifications or asset deletions, no unrelated reserve changes.
+
+Canonical public path: /no-one-can-hear-you-scream/index.html. Fictional survival horror prototype. Clinical practice is not provided; medical sequences are fictional anatomy quizzes and synthetic game tasks. Original source archive retained; read its README and QA for limitations. Fresh release tests are required before publishing; no claim of a full campaign playthrough or physical mobile audio test.

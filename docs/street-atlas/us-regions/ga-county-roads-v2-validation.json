@@ -1,0 +1,562 @@
+{
+  "county_associations": 244738,
+  "county_count": 123,
+  "county_topology": {
+    "13001": {
+      "endpoint_components": 1012,
+      "exact_endpoint_nodes": 2874
+    },
+    "13003": {
+      "endpoint_components": 634,
+      "exact_endpoint_nodes": 1768
+    },
+    "13005": {
+      "endpoint_components": 708,
+      "exact_endpoint_nodes": 1831
+    },
+    "13007": {
+      "endpoint_components": 279,
+      "exact_endpoint_nodes": 1488
+    },
+    "13009": {
+      "endpoint_components": 1167,
+      "exact_endpoint_nodes": 3074
+    },
+    "13011": {
+      "endpoint_components": 828,
+      "exact_endpoint_nodes": 2956
+    },
+    "13017": {
+      "endpoint_components": 629,
+      "exact_endpoint_nodes": 1895
+    },
+    "13019": {
+      "endpoint_components": 778,
+      "exact_endpoint_nodes": 2599
+    },
+    "13021": {
+      "endpoint_components": 3272,
+      "exact_endpoint_nodes": 7727
+    },
+    "13023": {
+      "endpoint_components": 470,
+      "exact_endpoint_nodes": 1297
+    },
+    "13025": {
+      "endpoint_components": 840,
+      "exact_endpoint_nodes": 3376
+    },
+    "13027": {
+      "endpoint_components": 526,
+      "exact_endpoint_nodes": 1700
+    },
+    "13029": {
+      "endpoint_components": 1092,
+      "exact_endpoint_nodes": 3098
+    },
+    "13031": {
+      "endpoint_components": 2095,
+      "exact_endpoint_nodes": 5790
+    },
+    "13033": {
+      "endpoint_components": 953,
+      "exact_endpoint_nodes": 2574
+    },
+    "13037": {
+      "endpoint_components": 343,
+      "exact_endpoint_nodes": 1195
+    },
+    "13039": {
+      "endpoint_components": 1789,
+      "exact_endpoint_nodes": 5803
+    },
+    "13043": {
+      "endpoint_components": 619,
+      "exact_endpoint_nodes": 1659
+    },
+    "13047": {
+      "endpoint_components": 1807,
+      "exact_endpoint_nodes": 4422
+    },
+    "13049": {
+      "endpoint_components": 710,
+      "exact_endpoint_nodes": 3329
+    },
+    "13051": {
+      "endpoint_components": 4431,
+      "exact_endpoint_nodes": 10777
+    },
+    "13053": {
+      "endpoint_components": 560,
+      "exact_endpoint_nodes": 1962
+    },
+    "13055": {
+      "endpoint_components": 1010,
+      "exact_endpoint_nodes": 2549
+    },
+    "13059": {
+      "endpoint_components": 1778,
+      "exact_endpoint_nodes": 4634
+    },
+    "13061": {
+      "endpoint_components": 280,
+      "exact_endpoint_nodes": 968
+    },
+    "13065": {
+      "endpoint_components": 734,
+      "exact_endpoint_nodes": 4098
+    },
+    "13069": {
+      "endpoint_components": 1464,
+      "exact_endpoint_nodes": 4601
+    },
+    "13071": {
+      "endpoint_components": 1516,
+      "exact_endpoint_nodes": 4437
+    },
+    "13073": {
+      "endpoint_components": 2669,
+      "exact_endpoint_nodes": 6471
+    },
+    "13075": {
+      "endpoint_components": 713,
+      "exact_endpoint_nodes": 1929
+    },
+    "13079": {
+      "endpoint_components": 430,
+      "exact_endpoint_nodes": 1067
+    },
+    "13081": {
+      "endpoint_components": 642,
+      "exact_endpoint_nodes": 1812
+    },
+    "13083": {
+      "endpoint_components": 829,
+      "exact_endpoint_nodes": 2030
+    },
+    "13087": {
+      "endpoint_components": 1202,
+      "exact_endpoint_nodes": 3535
+    },
+    "13091": {
+      "endpoint_components": 1052,
+      "exact_endpoint_nodes": 2779
+    },
+    "13093": {
+      "endpoint_components": 626,
+      "exact_endpoint_nodes": 2033
+    },
+    "13095": {
+      "endpoint_components": 1739,
+      "exact_endpoint_nodes": 4570
+    },
+    "13099": {
+      "endpoint_components": 755,
+      "exact_endpoint_nodes": 2722
+    },
+    "13101": {
+      "endpoint_components": 396,
+      "exact_endpoint_nodes": 1317
+    },
+    "13103": {
+      "endpoint_components": 1619,
+      "exact_endpoint_nodes": 3946
+    },
+    "13105": {
+      "endpoint_components": 934,
+      "exact_endpoint_nodes": 2602
+    },
+    "13107": {
+      "endpoint_components": 1456,
+      "exact_endpoint_nodes": 3964
+    },
+    "13109": {
+      "endpoint_components": 637,
+      "exact_endpoint_nodes": 2473
+    },
+    "13111": {
+      "endpoint_components": 2201,
+      "exact_endpoint_nodes": 5333
+    },
+    "13119": {
+      "endpoint_components": 927,
+      "exact_endpoint_nodes": 2696
+    },
+    "13123": {
+      "endpoint_components": 2264,
+      "exact_endpoint_nodes": 6109
+    },
+    "13125": {
+      "endpoint_components": 247,
+      "exact_endpoint_nodes": 877
+    },
+    "13127": {
+      "endpoint_components": 2411,
+      "exact_endpoint_nodes": 6522
+    },
+    "13131": {
+      "endpoint_components": 1180,
+      "exact_endpoint_nodes": 4210
+    },
+    "13133": {
+      "endpoint_components": 740,
+      "exact_endpoint_nodes": 1940
+    },
+    "13137": {
+      "endpoint_components": 1907,
+      "exact_endpoint_nodes": 4836
+    },
+    "13141": {
+      "endpoint_components": 776,
+      "exact_endpoint_nodes": 2932
+    },
+    "13145": {
+      "endpoint_components": 1343,
+      "exact_endpoint_nodes": 3782
+    },
+    "13147": {
+      "endpoint_components": 1891,
+      "exact_endpoint_nodes": 5143
+    },
+    "13153": {
+      "endpoint_components": 3402,
+      "exact_endpoint_nodes": 9453
+    },
+    "13155": {
+      "endpoint_components": 527,
+      "exact_endpoint_nodes": 2155
+    },
+    "13157": {
+      "endpoint_components": 2076,
+      "exact_endpoint_nodes": 5249
+    },
+    "13161": {
+      "endpoint_components": 722,
+      "exact_endpoint_nodes": 2085
+    },
+    "13163": {
+      "endpoint_components": 1001,
+      "exact_endpoint_nodes": 2672
+    },
+    "13165": {
+      "endpoint_components": 552,
+      "exact_endpoint_nodes": 1494
+    },
+    "13167": {
+      "endpoint_components": 485,
+      "exact_endpoint_nodes": 1324
+    },
+    "13169": {
+      "endpoint_components": 1007,
+      "exact_endpoint_nodes": 2617
+    },
+    "13173": {
+      "endpoint_components": 424,
+      "exact_endpoint_nodes": 1415
+    },
+    "13175": {
+      "endpoint_components": 1810,
+      "exact_endpoint_nodes": 4605
+    },
+    "13177": {
+      "endpoint_components": 626,
+      "exact_endpoint_nodes": 1641
+    },
+    "13179": {
+      "endpoint_components": 1608,
+      "exact_endpoint_nodes": 4941
+    },
+    "13181": {
+      "endpoint_components": 630,
+      "exact_endpoint_nodes": 1581
+    },
+    "13183": {
+      "endpoint_components": 762,
+      "exact_endpoint_nodes": 3443
+    },
+    "13185": {
+      "endpoint_components": 2481,
+      "exact_endpoint_nodes": 5725
+    },
+    "13187": {
+      "endpoint_components": 1598,
+      "exact_endpoint_nodes": 3836
+    },
+    "13189": {
+      "endpoint_components": 838,
+      "exact_endpoint_nodes": 2660
+    },
+    "13191": {
+      "endpoint_components": 1027,
+      "exact_endpoint_nodes": 3232
+    },
+    "13193": {
+      "endpoint_components": 643,
+      "exact_endpoint_nodes": 1853
+    },
+    "13195": {
+      "endpoint_components": 843,
+      "exact_endpoint_nodes": 2305
+    },
+    "13197": {
+      "endpoint_components": 485,
+      "exact_endpoint_nodes": 1492
+    },
+    "13201": {
+      "endpoint_components": 297,
+      "exact_endpoint_nodes": 1062
+    },
+    "13205": {
+      "endpoint_components": 768,
+      "exact_endpoint_nodes": 2349
+    },
+    "13207": {
+      "endpoint_components": 963,
+      "exact_endpoint_nodes": 2364
+    },
+    "13209": {
+      "endpoint_components": 448,
+      "exact_endpoint_nodes": 1220
+    },
+    "13213": {
+      "endpoint_components": 1004,
+      "exact_endpoint_nodes": 2709
+    },
+    "13215": {
+      "endpoint_components": 3095,
+      "exact_endpoint_nodes": 7709
+    },
+    "13219": {
+      "endpoint_components": 1052,
+      "exact_endpoint_nodes": 2714
+    },
+    "13221": {
+      "endpoint_components": 803,
+      "exact_endpoint_nodes": 2202
+    },
+    "13225": {
+      "endpoint_components": 770,
+      "exact_endpoint_nodes": 2017
+    },
+    "13229": {
+      "endpoint_components": 977,
+      "exact_endpoint_nodes": 2582
+    },
+    "13233": {
+      "endpoint_components": 1476,
+      "exact_endpoint_nodes": 3696
+    },
+    "13235": {
+      "endpoint_components": 567,
+      "exact_endpoint_nodes": 1926
+    },
+    "13237": {
+      "endpoint_components": 925,
+      "exact_endpoint_nodes": 2258
+    },
+    "13239": {
+      "endpoint_components": 269,
+      "exact_endpoint_nodes": 777
+    },
+    "13241": {
+      "endpoint_components": 1818,
+      "exact_endpoint_nodes": 5325
+    },
+    "13243": {
+      "endpoint_components": 506,
+      "exact_endpoint_nodes": 1595
+    },
+    "13245": {
+      "endpoint_components": 3899,
+      "exact_endpoint_nodes": 11013
+    },
+    "13249": {
+      "endpoint_components": 262,
+      "exact_endpoint_nodes": 714
+    },
+    "13251": {
+      "endpoint_components": 898,
+      "exact_endpoint_nodes": 2644
+    },
+    "13253": {
+      "endpoint_components": 370,
+      "exact_endpoint_nodes": 1124
+    },
+    "13257": {
+      "endpoint_components": 1147,
+      "exact_endpoint_nodes": 3091
+    },
+    "13259": {
+      "endpoint_components": 551,
+      "exact_endpoint_nodes": 1879
+    },
+    "13261": {
+      "endpoint_components": 732,
+      "exact_endpoint_nodes": 2049
+    },
+    "13263": {
+      "endpoint_components": 474,
+      "exact_endpoint_nodes": 1709
+    },
+    "13265": {
+      "endpoint_components": 282,
+      "exact_endpoint_nodes": 988
+    },
+    "13267": {
+      "endpoint_components": 1242,
+      "exact_endpoint_nodes": 4105
+    },
+    "13269": {
+      "endpoint_components": 488,
+      "exact_endpoint_nodes": 1891
+    },
+    "13271": {
+      "endpoint_components": 667,
+      "exact_endpoint_nodes": 1929
+    },
+    "13273": {
+      "endpoint_components": 434,
+      "exact_endpoint_nodes": 1294
+    },
+    "13275": {
+      "endpoint_components": 1516,
+      "exact_endpoint_nodes": 4431
+    },
+    "13277": {
+      "endpoint_components": 1215,
+      "exact_endpoint_nodes": 3534
+    },
+    "13279": {
+      "endpoint_components": 1098,
+      "exact_endpoint_nodes": 2668
+    },
+    "13281": {
+      "endpoint_components": 1116,
+      "exact_endpoint_nodes": 3970
+    },
+    "13283": {
+      "endpoint_components": 312,
+      "exact_endpoint_nodes": 1314
+    },
+    "13287": {
+      "endpoint_components": 459,
+      "exact_endpoint_nodes": 1544
+    },
+    "13289": {
+      "endpoint_components": 656,
+      "exact_endpoint_nodes": 1866
+    },
+    "13291": {
+      "endpoint_components": 2762,
+      "exact_endpoint_nodes": 6224
+    },
+    "13293": {
+      "endpoint_components": 812,
+      "exact_endpoint_nodes": 2034
+    },
+    "13297": {
+      "endpoint_components": 1872,
+      "exact_endpoint_nodes": 4322
+    },
+    "13299": {
+      "endpoint_components": 1689,
+      "exact_endpoint_nodes": 5135
+    },
+    "13301": {
+      "endpoint_components": 392,
+      "exact_endpoint_nodes": 1489
+    },
+    "13305": {
+      "endpoint_components": 1248,
+      "exact_endpoint_nodes": 3960
+    },
+    "13307": {
+      "endpoint_components": 262,
+      "exact_endpoint_nodes": 979
+    },
+    "13309": {
+      "endpoint_components": 345,
+      "exact_endpoint_nodes": 990
+    },
+    "13311": {
+      "endpoint_components": 1739,
+      "exact_endpoint_nodes": 4362
+    },
+    "13315": {
+      "endpoint_components": 471,
+      "exact_endpoint_nodes": 1500
+    },
+    "13319": {
+      "endpoint_components": 655,
+      "exact_endpoint_nodes": 1884
+    },
+    "13321": {
+      "endpoint_components": 1431,
+      "exact_endpoint_nodes": 3900
+    }
+  },
+  "cumulative_ga_county_archives": 158,
+  "cumulative_ga_unique_geometry_ids": 412443,
+  "endpoint_components_by_county_sum": 134691,
+  "exact_endpoint_nodes_by_county_sum": 380930,
+  "excluded_class_associations": {
+    "S1740": 16358,
+    "S1750": 1584,
+    "S1780": 492,
+    "S1830": 1
+  },
+  "gameplay_verified": 0,
+  "held_count": 0,
+  "limitations": "Endpoint-only connected components are summed by county, not merged across borders, and not a turn-restricted, grade-aware navigation graph.",
+  "line_parts": 276601,
+  "missing_counties": [
+    "13013",
+    "13015",
+    "13035",
+    "13045",
+    "13057",
+    "13063",
+    "13067",
+    "13077",
+    "13085",
+    "13089",
+    "13097",
+    "13113",
+    "13115",
+    "13117",
+    "13121",
+    "13129",
+    "13135",
+    "13139",
+    "13143",
+    "13149",
+    "13151",
+    "13159",
+    "13171",
+    "13199",
+    "13211",
+    "13217",
+    "13223",
+    "13227",
+    "13231",
+    "13247",
+    "13255",
+    "13285",
+    "13295",
+    "13303",
+    "13313",
+    "13317"
+  ],
+  "multi_county_ids": 913,
+  "new_playable_identities": 0,
+  "new_vs_prior_reference": 235383,
+  "passed": true,
+  "prior_ga_target_overlap": 96,
+  "runtime_mapped": 0,
+  "source_length_km": 249152.331341,
+  "state_remaining_missing_counties": [
+    "13303"
+  ],
+  "unique_geometry_ids": 243825,
+  "unique_source_ids": 262252
+}

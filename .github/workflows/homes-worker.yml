@@ -1,0 +1,33 @@
+# Homes for sale in Kansas City 3D, looked after around the clock. See tools/homes/worker.py and tools/homes/README.md.
+# It changes only the HOMES store at Cloudflare. It never commits, deploys or touches a game.
+name: Homes worker
+on:
+  schedule:
+    - cron: '17 * * * *'   # every hour, all day, every day
+  workflow_dispatch:
+    inputs:
+      force: { description: 'Load the drop even if it is unchanged or much smaller', type: boolean, default: false }
+permissions:
+  contents: read
+concurrency:
+  group: homes-worker
+  cancel-in-progress: false
+jobs:
+  homes:
+    runs-on: ubuntu-latest
+    timeout-minutes: 55
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          sparse-checkout: tools/homes
+      - uses: actions/setup-python@v5
+        with: { python-version: '3.13' }
+      - run: pip install --quiet 'pillow>=11,<14'
+      - run: python tools/homes/worker.py
+        env:
+          CLOUDFLARE_API_TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN }}
+          CLOUDFLARE_ACCOUNT_ID: ${{ vars.CLOUDFLARE_ACCOUNT_ID }}
+          HOMES_KV_ID: ${{ vars.HOMES_KV_ID }}
+          MARKET_DROP_URL: ${{ secrets.MARKET_DROP_URL }}
+          MARKET_DROP_TOKEN: ${{ secrets.MARKET_DROP_TOKEN }}
+          FORCE: ${{ inputs.force }}

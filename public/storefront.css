@@ -1,0 +1,50 @@
+/* Blueback Gaming — Storefront (2026-12-27): hero spotlight + curated lanes.
+   Additive section styles; sf- prefixed so nothing else in the lobby moves. */
+.sf{--sf-gold:#ecc37b;--sf-ink:#f6f1e8;--sf-muted:#b0bdcc;--sf-panel:#111c29;--sf-line:#ffffff22;background:#080d15;color:var(--sf-ink);padding:0 0 8px;font-family:inherit}
+.sf a{color:inherit}
+.sf-hero{position:relative;overflow:hidden;border-bottom:1px solid var(--sf-line);min-height:340px;display:flex;align-items:flex-end}
+.sf-hero-art{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;opacity:.55}
+.sf-hero-shade{position:absolute;inset:0;background:linear-gradient(90deg,#080d15ee 8%,#080d15b3 46%,#080d1566 78%)}
+.sf-hero-body{position:relative;max-width:760px;padding:44px 22px 30px}
+.sf-kicker{letter-spacing:.22em;font-size:11px;color:var(--sf-gold);font-weight:700}
+.sf-hero-title{font-size:52px;line-height:1.02;margin:10px 0 8px;letter-spacing:.01em}
+.sf-hero-hook{font-size:17px;line-height:1.55;color:var(--sf-ink);max-width:620px;margin:0 0 12px}
+.sf-len{color:var(--sf-gold);white-space:nowrap}
+.sf-badges{display:flex;flex-wrap:wrap;gap:6px;margin:10px 0 16px}
+.sf-badges span{font-size:11px;letter-spacing:.06em;padding:4px 9px;border:1px solid var(--sf-line);border-radius:999px;color:var(--sf-muted);background:#0a111ecc;text-transform:uppercase}
+.sf-hero-actions{display:flex;flex-wrap:wrap;gap:12px;align-items:center}
+.sf-play{display:inline-block;background:var(--sf-gold);color:#131313;font-weight:800;letter-spacing:.05em;padding:14px 22px;border-radius:10px;text-decoration:none;font-size:16px}
+.sf-play:hover{background:#f6d894}
+.sf-alt{color:var(--sf-gold);text-decoration:none;font-weight:600}
+.sf-note{margin:12px 0 0;color:var(--sf-muted);font-size:13px}
+.sf-note-touch{display:none}
+.sf.sf-touch .sf-note-touch{display:block}
+.sf.sf-touch .sf-note-keys{display:none}
+.sf-pulse{display:flex;flex-wrap:wrap;gap:10px 26px;padding:16px 22px;border-bottom:1px solid var(--sf-line);color:var(--sf-muted);font-size:14px}
+.sf-pulse strong{color:var(--sf-gold)}
+.sf-free{padding:12px 22px 0;color:var(--sf-muted);font-size:14px;margin:0}
+.sf-lane{padding:20px 22px 4px}
+.sf-lane-title{font-size:20px;margin:0 0 12px;letter-spacing:.02em}
+.sf-lane-title small{color:var(--sf-muted);font-size:13px;font-weight:400;letter-spacing:.04em}
+.sf-row{display:grid;grid-template-columns:repeat(auto-fill,minmax(250px,1fr));gap:14px}
+.sf-card{background:var(--sf-panel);border:1px solid var(--sf-line);border-radius:14px;padding:16px;display:flex;flex-direction:column}
+.sf-card-kind{font-size:10.5px;letter-spacing:.18em;color:var(--sf-gold);font-weight:700}
+.sf-card h4{margin:8px 0 6px;font-size:19px}
+.sf-card p{margin:0 0 10px;color:var(--sf-muted);font-size:14px;line-height:1.55;flex:1}
+.sf-card .sf-badges{margin:0 0 12px}
+.sf-card .sf-badges span{background:#080d15}
+.sf-go{color:var(--sf-gold);text-decoration:none;font-weight:700;font-size:14px}
+.sf-go:hover{text-decoration:underline}
+@media (max-width:640px){.sf-hero-title{font-size:38px}.sf-hero-body{padding:30px 16px 22px}.sf-lane,.sf-pulse,.sf-free{padding-left:16px;padding-right:16px}}
+
+/* Readiness badges + Tonight's Bill (2026-12-27 lobby package): every chip is
+   a verified fact about the game it sits on - readiness, platform fit, and
+   who you play with. sf-ready = storefront cards; tile-ready/arch-ready =
+   the Grand Lobby's room tiles and arcade doors (this sheet loads there). */
+.sf-ready{display:flex;flex-wrap:wrap;gap:6px;margin:0 0 12px}
+.sf-ready span{font-size:11px;letter-spacing:.06em;padding:4px 9px;border:1px solid var(--sf-gold);border-radius:999px;color:var(--sf-gold);background:#0a111ecc;text-transform:uppercase;font-weight:700}
+.sf-hero .sf-ready{margin:0 0 16px}
+.sf-bill{border-bottom:1px solid var(--sf-line)}
+.sf-controls{color:var(--sf-muted);font-size:12.5px;line-height:1.5;margin:0 0 12px}
+.tile-ready{display:inline-block;font-size:11px;letter-spacing:.05em;text-transform:uppercase;font-weight:700;color:#ecc37b;border:1px solid #ecc37b88;border-radius:999px;padding:4px 10px;margin:8px 0 4px;background:#0a111e99}
+.arch-ready{display:block;font-size:10px;letter-spacing:.04em;text-transform:uppercase;color:#ecc37b;font-weight:700;margin-top:2px}

@@ -1,0 +1,70 @@
+/* Property sheets: the /homes page, the panel and the address card in Kansas City 3D. Ivory paper and deep green, like the yard signs. */
+.homes-page, #homes-panel, #card { --paper: #f7f5ef; --ink: #1c1f1d; --soft: #575c57; --rule: #d8d4c7; --green: #0f5c4a; --face: "Iowan Old Style", "Palatino Linotype", Palatino, Georgia, serif; }
+.homes-page { margin: 0; background: var(--paper); color: var(--ink); font: 16px/1.45 system-ui, -apple-system, "Segoe UI", sans-serif; }
+.homes-page * { box-sizing: border-box; } .homes-page main { max-width: 720px; margin: 0 auto; padding: calc(28px + env(safe-area-inset-top)) 20px 24px; }
+.homes-page h1 { font: 600 34px/1.1 var(--face); margin: 0 0 20px; text-wrap: balance; }
+.homes-page footer { max-width: 720px; margin: 0 auto; padding: 0 20px calc(28px + env(safe-area-inset-bottom)); display: flex; flex-wrap: wrap; gap: 4px 20px; } .homes-page footer a { padding: 10px 0; }
+.homes-page a, #homes-panel a, #card-sale a { color: var(--green); text-underline-offset: 3px; }
+.homes-page :focus-visible, #homes-panel :focus-visible, #card :focus-visible { outline: 2px solid var(--green); outline-offset: 2px; }
+.homes-page button, #homes-panel button { font: inherit; font-weight: 600; color: var(--green); background: transparent; border: 1px solid var(--green); border-radius: 6px; padding: 9px 14px; min-height: 44px; cursor: pointer; } .homes-page button:hover, #homes-panel button:hover { background: var(--green); color: #fff; }
+
+/* one sheet */
+.sheet-price { font: 600 28px/1.15 var(--face); font-variant-numeric: lining-nums tabular-nums; color: var(--green); margin: 12px 0 0; }
+.sheet dl { margin: 0; } .sheet dd { margin: 0; }
+.sheet-specs { display: flex; flex-wrap: wrap; gap: 10px 28px; margin-top: 12px !important; } .sheet-specs > div { display: flex; flex-direction: column-reverse; } .sheet-specs dd { font: 600 20px/1.2 var(--face); font-variant-numeric: lining-nums tabular-nums; } .sheet-specs dt { font-size: 13px; color: var(--soft); }
+.sheet-lines { margin-top: 14px !important; border-top: 1px solid var(--rule); } .sheet-lines > div { display: flex; justify-content: space-between; gap: 20px; padding: 7px 0; border-bottom: 1px solid var(--rule); font-size: 14px; } .sheet-lines dt { color: var(--soft); flex: none; } .sheet-lines dd { text-align: right; overflow-wrap: anywhere; min-width: 0; }
+.sheet summary { cursor: pointer; padding: 11px 0; font-size: 14px; font-weight: 600; color: var(--green); } .sheet ul { margin: 0; padding: 0 0 8px 18px; font-size: 14px; } .sheet ul li { margin: 3px 0; }
+
+.sheet-photos { margin: 12px 0 0; } .sheet-photos img { display: block; width: 100%; height: auto; aspect-ratio: 3 / 2; object-fit: cover; background: var(--rule); border-radius: 4px; }
+.sheet-photos figcaption { display: flex; justify-content: space-between; align-items: center; gap: 10px; margin-top: 6px; font-size: 14px; color: var(--soft); font-variant-numeric: tabular-nums; }
+.homes-page .sheet-photos button, #homes-panel .sheet-photos button, #card .sheet-photos button { font: inherit; font-weight: 600; color: var(--green); background: transparent; border: 0; padding: 8px 4px; min-height: 44px; cursor: pointer; text-decoration: underline; text-underline-offset: 3px; }
+
+.sheet-about, #card .sheet-about { margin: 6px 0 0; font-size: 15px; line-height: 1.55; color: var(--ink); max-width: 62ch; } .sheet h4 + .sheet-lines { margin-top: 6px !important; }
+.tour-facts { --rule: #d8d4c7; position: absolute; right: 12px; top: calc(12px + env(safe-area-inset-top)); bottom: calc(76px + env(safe-area-inset-bottom)); width: min(400px, calc(100vw - 24px)); box-sizing: border-box; overflow: auto; overscroll-behavior: contain; padding: 18px; background: var(--paper); color: var(--ink); border-radius: 8px; box-shadow: 0 10px 34px rgba(0, 0, 0, .4); font: 15px/1.45 system-ui, sans-serif; } .tour-facts[hidden] { display: none; } .tour-facts dt, .tour-facts dd, .tour-facts dl { margin: 0; } .tour-facts p { margin-bottom: 0; } .tour-facts .sheet-photos { margin-top: 0; } .tour-bar button[aria-pressed=true] { background: var(--green); color: #fff; }
+.tour-facts button { font: inherit; font-weight: 600; min-height: 44px; padding: 9px 14px; border-radius: 6px; border: 1px solid var(--green); background: transparent; color: var(--green); cursor: pointer; } .tour-facts .commute-find button { background: var(--green); color: #fff; } .tour-facts .sheet-photos button, .tour-facts .commute-clear { border: 0; padding: 8px 4px; text-decoration: underline; text-underline-offset: 3px; } .tour-facts :focus-visible { outline: 2px solid var(--green); outline-offset: 2px; }
+@media (max-width: 720px) { .tour-facts { bottom: calc(136px + env(safe-area-inset-bottom)); left: 12px; right: 12px; width: auto; } .tour-bar button { font-size: 14px; padding: 10px 12px; } }
+
+/* nearby places, and the drive to work */
+.sheet h4, .commute h4, #card h4, #homes-panel h4 { font: 600 19px/1.2 var(--face); margin: 24px 0 4px; color: var(--ink); text-transform: none; letter-spacing: 0; }
+.nearby dl > div { display: flex; justify-content: space-between; align-items: end; gap: 18px; padding: 11px 0; border-bottom: 1px solid var(--rule); } .nearby dt, .nearby dd { display: grid; gap: 1px; min-width: 0; } .nearby dt span, .nearby dd span { font-size: 13px; color: var(--soft); } .nearby dt b { font-size: 15px; font-weight: 600; overflow-wrap: anywhere; } .nearby dd { text-align: right; flex: none; } .nearby dd b { font: 600 19px/1.15 var(--face); font-variant-numeric: lining-nums tabular-nums; }
+.commute-fine, #card .commute-fine { margin: 8px 0 0; font-size: 13px; color: var(--soft); }
+.homes-page .commute, #homes-panel .commute { margin: 0 0 18px; padding: 0 0 16px; border-bottom: 1px solid var(--rule); } .homes-page .commute h4, #homes-panel .commute h4 { margin-top: 0; }
+.commute-find { display: flex; gap: 8px; margin-top: 8px; } .commute input:not([type=checkbox]) { flex: 1; width: 100%; min-width: 0; min-height: 44px; font: inherit; font-size: 16px; padding: 8px 10px; color: var(--ink); background: #fff; border: 1px solid #8d918a; border-radius: 6px; box-sizing: border-box; } .commute input::placeholder { color: #666b66; }
+.homes-page .commute button, #homes-panel .commute button, #card .commute button { font: inherit; font-weight: 600; min-height: 44px; padding: 9px 14px; border-radius: 6px; border: 1px solid var(--green); background: transparent; color: var(--green); cursor: pointer; } .homes-page .commute .commute-find button, #homes-panel .commute .commute-find button, #card .commute .commute-find button { background: var(--green); color: #fff; }
+.commute [hidden] { display: none !important; }
+.commute-choices { display: grid; gap: 6px; margin-top: 8px; } .commute-choices button { text-align: left; } .commute-note, #card .commute-note { margin: 6px 0 0; font-size: 13px; color: var(--soft); } .commute-note:empty { display: none; }
+.commute-big, #card .commute-big { display: flex; align-items: baseline; flex-wrap: wrap; gap: 4px 12px; margin: 6px 0 0; color: var(--soft); font-size: 14px; } .commute-big b { font: 600 38px/1.1 var(--face); font-variant-numeric: lining-nums tabular-nums; color: var(--green); }
+.commute dl { margin: 10px 0 0; } .commute-to, #card .commute-to { margin: 4px 0 0; font-size: 15px; color: var(--ink); }
+.commute-set summary { cursor: pointer; padding: 12px 0; font-size: 14px; font-weight: 600; color: var(--green); } .commute-rush { display: flex; align-items: center; gap: 10px; min-height: 44px; font-size: 15px; } .commute-rush input { width: 20px; height: 20px; accent-color: var(--green); }
+.commute-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 10px; align-items: end; padding-bottom: 10px; } .commute-grid label { display: grid; gap: 4px; font-size: 13px; color: var(--soft); }
+.commute-row { display: flex; flex-wrap: wrap; align-items: center; gap: 4px 18px; } .homes-page .commute .commute-clear, #homes-panel .commute .commute-clear, #card .commute .commute-clear { border: 0; padding: 8px 0; text-decoration: underline; text-underline-offset: 3px; } .commute-row a { color: var(--green); font-weight: 600; padding: 10px 0; text-underline-offset: 3px; }
+.to-work { margin: 8px 0 0; font-size: 15px; color: var(--ink); } .to-work b { color: var(--green); }
+
+/* walking inside, through the listing's pictures */
+.tour-in { position: fixed; inset: 0; z-index: 60; background: #14150f; --paper: #f7f5ef; --ink: #1c1f1d; --soft: #575c57; --green: #0f5c4a; --face: "Iowan Old Style", "Palatino Linotype", Palatino, Georgia, serif; } .tour-in canvas { display: block; width: 100%; height: 100%; touch-action: none; cursor: grab; }
+.tour-head { position: absolute; left: 12px; top: calc(12px + env(safe-area-inset-top)); max-width: min(420px, calc(100vw - 24px)); padding: 12px 16px; background: var(--paper); color: var(--ink); border-radius: 8px; display: grid; gap: 2px; pointer-events: none; } .tour-head b { font: 600 20px/1.2 var(--face); } .tour-head span { font-size: 15px; color: var(--green); font-weight: 600; } .tour-head small { font-size: 13px; color: var(--soft); }
+.tour-bar { position: absolute; left: 12px; right: 12px; bottom: calc(14px + env(safe-area-inset-bottom)); display: flex; justify-content: center; flex-wrap: wrap; gap: 8px; pointer-events: none; } .tour-bar button { pointer-events: auto; font: 600 15px/1.2 system-ui, sans-serif; min-height: 46px; padding: 10px 16px; border: 1px solid var(--green); border-radius: 6px; background: var(--paper); color: var(--green); cursor: pointer; } .tour-bar button:nth-child(2) { background: var(--green); color: #fff; } .tour-bar button:focus-visible { outline: 3px solid #fff; outline-offset: 2px; }
+
+/* the list */
+.homes-find { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 8px; } .homes-find input { grid-column: 1 / -1; }
+.homes-find input, .homes-find select { width: 100%; min-width: 0; min-height: 44px; font: inherit; font-size: 16px; padding: 8px 10px; color: var(--ink); background: #fff; border: 1px solid #8d918a; border-radius: 6px; } .homes-find input::placeholder { color: #666b66; }
+@media (max-width: 520px) { .homes-find { grid-template-columns: 1fr 1fr; } .homes-find select:last-of-type { grid-column: 1 / -1; } } #homes-panel .homes-find { grid-template-columns: 1fr 1fr; } #homes-panel .homes-find select:last-of-type { grid-column: 1 / -1; }
+.homes-count { margin: 16px 0 0; color: var(--soft); font-size: 14px; } .homes-rows { list-style: none; margin: 0 0 16px; padding: 0; }
+.homes-rows > li { padding: 24px 0 18px; border-bottom: 2px solid var(--ink); } .homes-rows > li[data-on] { background: #e6eee6; box-shadow: 0 0 0 10px #e6eee6; }
+.homes-rows h3 { font: 600 22px/1.2 var(--face); color: var(--ink); margin: 0; text-transform: none; letter-spacing: 0; overflow-wrap: anywhere; text-wrap: balance; }
+.sheet-place { margin: 3px 0 0; color: var(--soft); font-size: 14px; }
+.homes-acts { display: flex; flex-wrap: wrap; align-items: center; gap: 6px 20px; margin-top: 12px; } .homes-acts a { padding: 10px 0; font-weight: 600; }
+.homes-credit { margin: 18px 0 0; color: var(--soft); font-size: 13px; }
+
+/* the panel in Kansas City 3D */
+#homes-panel { position: fixed; right: 12px; top: calc(12px + env(safe-area-inset-top)); width: 390px; max-height: calc(100dvh - 24px - var(--hud-base)); overflow: auto; overscroll-behavior: contain; z-index: 42; padding: 16px; background: var(--paper); color: var(--ink); border-radius: 8px; box-shadow: 0 10px 34px rgba(0, 0, 0, .4); }
+#homes-panel .homes-top { display: flex; justify-content: space-between; align-items: center; margin-bottom: 12px; } #homes-panel h2 { font: 600 24px/1.1 var(--face); }
+
+/* the address card in Kansas City 3D */
+#card { z-index: 42; width: 330px; padding: 18px; background: var(--paper); color: var(--ink); border: 0; border-radius: 8px; box-shadow: 0 10px 34px rgba(0, 0, 0, .4); }
+#card h2 { font: 600 23px/1.18 var(--face); padding-right: 44px; text-wrap: balance; } #card #card-text, #card .sheet-place { margin: 3px 0 0; color: var(--soft); font-size: 14px; }
+#card .sheet-price { margin: 4px 0 0; color: var(--green); font-size: 28px; } #card .sheet-tag { margin: 16px 0 0; padding-top: 14px; border-top: 2px solid var(--green); color: var(--green); font-weight: 700; font-size: 14px; }
+#card-sale { margin-bottom: 16px; }
+#card #card-x { background: transparent; color: var(--ink); border-color: var(--rule); min-height: 40px; min-width: 40px; }
+#card #card-in, #card #drop { display: block; width: 100%; margin: 8px 0 0; padding: 10px 14px; border-radius: 6px; border: 1px solid var(--green); font-weight: 600; } #card #card-in { background: var(--green); color: #fff; } #card #drop { background: transparent; color: var(--green); }
+@media (max-width: 720px) { #homes-panel { left: 10px; right: 10px; width: auto; } #card { left: 10px; right: 10px; width: auto; max-width: none; } }

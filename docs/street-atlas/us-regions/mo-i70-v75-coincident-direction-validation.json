@@ -1,0 +1,17 @@
+{
+  "passed": true,
+  "counts": {
+    "screened_reference_points": 505,
+    "separation_lt50m": 505,
+    "both_tiger_offsets_le15m": 505,
+    "distinct_tiger_ids": 504,
+    "review_eligible": 504
+  },
+  "review_flags": {
+    "same-independent-source-id-held": 1
+  },
+  "independent_tiger_line_parts": 31,
+  "new_playable_identities": 0,
+  "runtime_mapped": 0,
+  "gameplay_verified": 0
+}

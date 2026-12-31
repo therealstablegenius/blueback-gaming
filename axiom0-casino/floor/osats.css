@@ -1,0 +1,10 @@
+body { font-family: system-ui, sans-serif; background: #0f172a; color: #f8fafc; margin: 0; padding: 24px; }
+    .card { background: #1e293b; border-radius: 10px; padding: 20px; margin-bottom: 16px; border: 1px solid #334155; }
+    h1, h2 { margin-top: 0; color: #38bdf8; }
+    .row { display: flex; justify-content: space-between; align-items: center; padding: 8px 0; border-bottom: 1px solid #334155; }
+    input[type="range"] { width: 160px; }
+    .badge { padding: 4px 10px; border-radius: 999px; font-weight: bold; font-size: 0.85em; }
+    .pass { background: #065f46; color: #a7f3d0; }
+    .fail { background: #7f1d1d; color: #fecaca; }
+a { color: #38bdf8; }
+@media (max-width: 600px) { .row { flex-direction: column; align-items: flex-start; gap: 6px; } }

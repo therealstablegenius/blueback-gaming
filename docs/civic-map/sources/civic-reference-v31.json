@@ -1,0 +1,631 @@
+{
+  "reviewDate": "2026-12-25",
+  "baseCommit": "225089555be863f1907f21e2eca3c14a0fb3566c",
+  "candidateTotals": {
+    "staticLinks": 198,
+    "tourStops": 44,
+    "newLinksOverV30": 15,
+    "newTourStopsOverV30": 0
+  },
+  "source": {
+    "datasetId": "PLS_FY24_Outlet_pud24i",
+    "sourceURL": "https://www.imls.gov/sites/default/files/2026-06/pls_fy2024_csv.zip",
+    "sourceLandingPage": "https://www.imls.gov/research-evaluation/surveys/public-libraries-survey-pls",
+    "userGuideURL": "https://www.imls.gov/sites/default/files/2026-06/PublicLibrariesSurvey_FiscalYear2024_DataDocumentationandUsersGuide.pdf",
+    "sourceDate": "Fiscal year 2024; public data files published 2026, ZIP outlet entry dated 2026-04-21",
+    "sourceZipSHA256": "73910b723f23d5ab6a45d472195621d5733a26c79e089494ae1e45f908bbbb8c",
+    "sourceOutletCSV_SHA256": "314c9eeec36b95c9edca860be2ccefa7496993482f781a50e9a1146f06ba5a80",
+    "licenseTerms": "IMLS public-use data files are available without restriction and require no license; see source landing page. Use of public survey outlet names and locations only. No individual names, contact records, address strings, survey statistics or library phone numbers copied.",
+    "crs": "EPSG:4326 longitude, latitude"
+  },
+  "referencePack": {
+    "libraryFileId": "libfile_fde3_f-3d132593c3788191a0f9599be4726497_5b02d22908b48191bfdd13f99fffdb44",
+    "totalReady": 14275,
+    "reviewHeld": 2046,
+    "regions": {
+      "Columbia Truth Ave OSM box": {
+        "candidateCount": 1,
+        "sourceIds": [
+          "MO0034-004"
+        ],
+        "integrated": 0
+      },
+      "Jefferson City Truth Ave OSM box": {
+        "candidateCount": 1,
+        "sourceIds": [
+          "MO0175-002"
+        ],
+        "integrated": 0
+      },
+      "KC 3D grid": {
+        "candidateCount": 40,
+        "sourceIds": [
+          "KS0133-002",
+          "KS0133-003",
+          "KS0133-004",
+          "KS0133-007",
+          "KS0134-002",
+          "KS0134-004",
+          "KS0134-005",
+          "KS0134-006",
+          "KS0134-009",
+          "KS0134-011",
+          "KS0134-014",
+          "KS0134-016",
+          "KS0134-017",
+          "MO0004-003",
+          "MO0004-011",
+          "MO0004-012",
+          "MO0004-013",
+          "MO0004-018",
+          "MO0004-020",
+          "MO0004-022",
+          "MO0004-025",
+          "MO0004-028",
+          "MO0004-029",
+          "MO0004-030",
+          "MO0004-032",
+          "MO0004-035",
+          "MO0004-039",
+          "MO0004-042",
+          "MO0004-043",
+          "MO0014-002",
+          "MO0014-004",
+          "MO0014-005",
+          "MO0014-006",
+          "MO0014-007",
+          "MO0014-008",
+          "MO0014-009",
+          "MO0014-010",
+          "MO0014-011",
+          "MO0014-013",
+          "MO0058-002"
+        ],
+        "integrated": 0
+      },
+      "KC Official District 3 polygon": {
+        "candidateCount": 1,
+        "sourceIds": [
+          "MO0014-004"
+        ],
+        "integrated": 0
+      },
+      "KC Truth Ave OSM box": {
+        "candidateCount": 0,
+        "sourceIds": [],
+        "integrated": 0
+      },
+      "St Louis Truth Ave OSM box": {
+        "candidateCount": 2,
+        "sourceIds": [
+          "MO0030-021",
+          "MO0030-022"
+        ],
+        "integrated": 0
+      }
+    },
+    "runtimeIntegrated": 0
+  },
+  "references": [
+    {
+      "key": "central",
+      "group": "City / regional",
+      "name": "Kansas City Central Library",
+      "description": "Central Library public resources and venue information; check current hours",
+      "url": "https://kclibrary.org/locations/central",
+      "checkedURL": "https://kclibrary.org/locations/central",
+      "title": "Central Library | Kansas City Public Library",
+      "publisher": "Kansas City Public Library",
+      "coverage": "KANSAS CITY, Missouri",
+      "response": 200,
+      "sha256AtReview": "85a7448f4faa63cce8e6042a6ad490fdcd7f6716ecd6b8495e33d790d641b948",
+      "termsURL": "https://kclibrary.org/policies",
+      "termsResponse": 200,
+      "termsSHA256": "2fd74c6c12fd558494677827aa33419e0106e6f93afd3d4248a3cdec6bdf441e",
+      "termsScope": "Official public-information link only; web page not copied. IMLS public-use geographic evidence separately licensed without restriction. No services promised.",
+      "datasetId": "PLS_FY24_Outlet_pud24i",
+      "sourceDate": "FY2024",
+      "sourceId": "MO0014-002",
+      "sourcePoint": {
+        "type": "Point",
+        "coordinates": [
+          -94.58345805,
+          39.10228348
+        ]
+      },
+      "sourcePointStatus": "source_point_reference_ready",
+      "sourceGeocodeType": "POINTADDRESS",
+      "sourceGeocodeScore": 100.0,
+      "reviewReasons": [],
+      "reviewDate": "2026-12-25",
+      "integration": "static-link-candidate-only",
+      "importedRecords": 0
+    },
+    {
+      "key": "plaza",
+      "group": "City / regional",
+      "name": "Kansas City Plaza Branch Library",
+      "description": "Public branch resources; check current hours",
+      "url": "https://kclibrary.org/locations/plaza",
+      "checkedURL": "https://kclibrary.org/locations/plaza",
+      "title": "Plaza Branch | Kansas City Public Library",
+      "publisher": "Kansas City Public Library",
+      "coverage": "KANSAS CITY, Missouri",
+      "response": 200,
+      "sha256AtReview": "1e89e17bdbea1b953a22339d70705757172281bb57bb1e0b0ba2f58d091840de",
+      "termsURL": "https://kclibrary.org/policies",
+      "termsResponse": 200,
+      "termsSHA256": "2fd74c6c12fd558494677827aa33419e0106e6f93afd3d4248a3cdec6bdf441e",
+      "termsScope": "Official public-information link only; web page not copied. IMLS public-use geographic evidence separately licensed without restriction. No services promised.",
+      "datasetId": "PLS_FY24_Outlet_pud24i",
+      "sourceDate": "FY2024",
+      "sourceId": "MO0014-006",
+      "sourcePoint": {
+        "type": "Point",
+        "coordinates": [
+          -94.58709705,
+          39.03923032
+        ]
+      },
+      "sourcePointStatus": "source_point_reference_ready",
+      "sourceGeocodeType": "POINTADDRESS",
+      "sourceGeocodeScore": 100.0,
+      "reviewReasons": [],
+      "reviewDate": "2026-12-25",
+      "integration": "static-link-candidate-only",
+      "importedRecords": 0
+    },
+    {
+      "key": "waldo",
+      "group": "City / regional",
+      "name": "Kansas City Waldo Branch Library",
+      "description": "Public branch resources; check current hours",
+      "url": "https://kclibrary.org/locations/waldo",
+      "checkedURL": "https://kclibrary.org/locations/waldo",
+      "title": "Waldo Branch | Kansas City Public Library",
+      "publisher": "Kansas City Public Library",
+      "coverage": "KANSAS CITY, Missouri",
+      "response": 200,
+      "sha256AtReview": "0d7dd000d767e25540b605087844240a4ce95f9e47a1ccee7ff8a6d8e3f77b1f",
+      "termsURL": "https://kclibrary.org/policies",
+      "termsResponse": 200,
+      "termsSHA256": "2fd74c6c12fd558494677827aa33419e0106e6f93afd3d4248a3cdec6bdf441e",
+      "termsScope": "Official public-information link only; web page not copied. IMLS public-use geographic evidence separately licensed without restriction. No services promised.",
+      "datasetId": "PLS_FY24_Outlet_pud24i",
+      "sourceDate": "FY2024",
+      "sourceId": "MO0014-007",
+      "sourcePoint": {
+        "type": "Point",
+        "coordinates": [
+          -94.58666237,
+          38.99198145
+        ]
+      },
+      "sourcePointStatus": "source_point_reference_ready",
+      "sourceGeocodeType": "POINTADDRESS",
+      "sourceGeocodeScore": 100.0,
+      "reviewReasons": [],
+      "reviewDate": "2026-12-25",
+      "integration": "static-link-candidate-only",
+      "importedRecords": 0
+    },
+    {
+      "key": "westport",
+      "group": "City / regional",
+      "name": "Kansas City Westport Branch Library",
+      "description": "Public branch resources; check current hours",
+      "url": "https://kclibrary.org/locations/westport",
+      "checkedURL": "https://kclibrary.org/locations/westport",
+      "title": "Westport Branch | Kansas City Public Library",
+      "publisher": "Kansas City Public Library",
+      "coverage": "KANSAS CITY, Missouri",
+      "response": 200,
+      "sha256AtReview": "466308fdd0b2b7afc60f83d9499c22828b07898785718ce2b15910b77f8855e2",
+      "termsURL": "https://kclibrary.org/policies",
+      "termsResponse": 200,
+      "termsSHA256": "2fd74c6c12fd558494677827aa33419e0106e6f93afd3d4248a3cdec6bdf441e",
+      "termsScope": "Official public-information link only; web page not copied. IMLS public-use geographic evidence separately licensed without restriction. No services promised.",
+      "datasetId": "PLS_FY24_Outlet_pud24i",
+      "sourceDate": "FY2024",
+      "sourceId": "MO0014-010",
+      "sourcePoint": {
+        "type": "Point",
+        "coordinates": [
+          -94.58822635,
+          39.05442051
+        ]
+      },
+      "sourcePointStatus": "source_point_reference_ready",
+      "sourceGeocodeType": "POINTADDRESS",
+      "sourceGeocodeScore": 100.0,
+      "reviewReasons": [],
+      "reviewDate": "2026-12-25",
+      "integration": "static-link-candidate-only",
+      "importedRecords": 0
+    },
+    {
+      "key": "southeast",
+      "group": "City / regional",
+      "name": "Kansas City Southeast Branch Library",
+      "description": "Public branch resources and digital media lab information; verify access",
+      "url": "https://kclibrary.org/locations/southeast",
+      "checkedURL": "https://kclibrary.org/locations/southeast",
+      "title": "Southeast Branch | Kansas City Public Library",
+      "publisher": "Kansas City Public Library",
+      "coverage": "KANSAS CITY, Missouri",
+      "response": 200,
+      "sha256AtReview": "36186dfedba255604874393688e493ad0933b9691a160c236fbd8fd002c9de13",
+      "termsURL": "https://kclibrary.org/policies",
+      "termsResponse": 200,
+      "termsSHA256": "2fd74c6c12fd558494677827aa33419e0106e6f93afd3d4248a3cdec6bdf441e",
+      "termsScope": "Official public-information link only; web page not copied. IMLS public-use geographic evidence separately licensed without restriction. No services promised.",
+      "datasetId": "PLS_FY24_Outlet_pud24i",
+      "sourceDate": "FY2024",
+      "sourceId": "MO0014-011",
+      "sourcePoint": {
+        "type": "Point",
+        "coordinates": [
+          -94.54233551,
+          39.01236343
+        ]
+      },
+      "sourcePointStatus": "source_point_reference_ready",
+      "sourceGeocodeType": "POINTADDRESS",
+      "sourceGeocodeScore": 100.0,
+      "reviewReasons": [],
+      "reviewDate": "2026-12-25",
+      "integration": "static-link-candidate-only",
+      "importedRecords": 0
+    },
+    {
+      "key": "ruiz",
+      "group": "City / regional",
+      "name": "Kansas City Irene H. Ruiz Branch Library",
+      "description": "Public branch resources and community information; check current hours",
+      "url": "https://kclibrary.org/locations/ruiz",
+      "checkedURL": "https://kclibrary.org/locations/ruiz",
+      "title": "Irene H. Ruiz Branch | Kansas City Public Library",
+      "publisher": "Kansas City Public Library",
+      "coverage": "KANSAS CITY, Missouri",
+      "response": 200,
+      "sha256AtReview": "90e40ce5f075e56bdc70ef5ea07db03deac538e027a597c9c8016c665b8eb97c",
+      "termsURL": "https://kclibrary.org/policies",
+      "termsResponse": 200,
+      "termsSHA256": "2fd74c6c12fd558494677827aa33419e0106e6f93afd3d4248a3cdec6bdf441e",
+      "termsScope": "Official public-information link only; web page not copied. IMLS public-use geographic evidence separately licensed without restriction. No services promised.",
+      "datasetId": "PLS_FY24_Outlet_pud24i",
+      "sourceDate": "FY2024",
+      "sourceId": "MO0014-009",
+      "sourcePoint": {
+        "type": "Point",
+        "coordinates": [
+          -94.5947494,
+          39.08878325
+        ]
+      },
+      "sourcePointStatus": "source_point_reference_ready",
+      "sourceGeocodeType": "POINTADDRESS",
+      "sourceGeocodeScore": 100.0,
+      "reviewReasons": [],
+      "reviewDate": "2026-12-25",
+      "integration": "static-link-candidate-only",
+      "importedRecords": 0
+    },
+    {
+      "key": "red-bridge",
+      "group": "City / regional",
+      "name": "Mid-Continent Red Bridge Branch",
+      "description": "Kansas City regional public library information; check current hours",
+      "url": "https://www.mymcpl.org/locations/red-bridge",
+      "checkedURL": "https://www.mymcpl.org/locations/red-bridge",
+      "title": "Red Bridge | Mid-Continent Public Library",
+      "publisher": "Mid-Continent Public Library",
+      "coverage": "KANSAS CITY, Missouri",
+      "response": 200,
+      "sha256AtReview": "c8a264cb7bb2cdf9be96c96b8453f7e47bade418773504b21206f9a8d8b41c90",
+      "termsURL": "https://www.mymcpl.org/about/library-operations/library-policies/privacy-policy",
+      "termsResponse": 200,
+      "termsSHA256": "b8dfb3c6a95728e51632bb8d4824805e39aeb0220055ab958a974035fc95e683",
+      "termsScope": "Official public-information link only; web page not copied. IMLS public-use geographic evidence separately licensed without restriction. No services promised.",
+      "datasetId": "PLS_FY24_Outlet_pud24i",
+      "sourceDate": "FY2024",
+      "sourceId": "MO0004-021",
+      "sourcePoint": {
+        "type": "Point",
+        "coordinates": [
+          -94.5863203,
+          38.9253005
+        ]
+      },
+      "sourcePointStatus": "review_required",
+      "sourceGeocodeType": "MANUAL",
+      "sourceGeocodeScore": 100.0,
+      "reviewReasons": [
+        "not_point_or_subaddress"
+      ],
+      "reviewDate": "2026-12-25",
+      "integration": "static-link-candidate-only",
+      "importedRecords": 0
+    },
+    {
+      "key": "blue-ridge",
+      "group": "City / regional",
+      "name": "Mid-Continent Blue Ridge Branch",
+      "description": "Kansas City regional public library information; check current hours",
+      "url": "https://www.mymcpl.org/locations/blue-ridge",
+      "checkedURL": "https://www.mymcpl.org/locations/blue-ridge",
+      "title": "Blue Ridge | Mid-Continent Public Library",
+      "publisher": "Mid-Continent Public Library",
+      "coverage": "KANSAS CITY, Missouri",
+      "response": 200,
+      "sha256AtReview": "056dc58eb2ef30b76d6b752ece22c53bc6eea0226203595696c1ac8be9ffc55d",
+      "termsURL": "https://www.mymcpl.org/about/library-operations/library-policies/privacy-policy",
+      "termsResponse": 200,
+      "termsSHA256": "b8dfb3c6a95728e51632bb8d4824805e39aeb0220055ab958a974035fc95e683",
+      "termsScope": "Official public-information link only; web page not copied. IMLS public-use geographic evidence separately licensed without restriction. No services promised.",
+      "datasetId": "PLS_FY24_Outlet_pud24i",
+      "sourceDate": "FY2024",
+      "sourceId": "MO0004-028",
+      "sourcePoint": {
+        "type": "Point",
+        "coordinates": [
+          -94.50471493,
+          38.95666883
+        ]
+      },
+      "sourcePointStatus": "source_point_reference_ready",
+      "sourceGeocodeType": "POINTADDRESS",
+      "sourceGeocodeScore": 100.0,
+      "reviewReasons": [],
+      "reviewDate": "2026-12-25",
+      "integration": "static-link-candidate-only",
+      "importedRecords": 0
+    },
+    {
+      "key": "north-oak",
+      "group": "City / regional",
+      "name": "Mid-Continent North Oak Branch",
+      "description": "Kansas City regional public library information; check current hours",
+      "url": "https://www.mymcpl.org/locations/north-oak",
+      "checkedURL": "https://www.mymcpl.org/locations/north-oak",
+      "title": "North Oak | Mid-Continent Public Library",
+      "publisher": "Mid-Continent Public Library",
+      "coverage": "KANSAS CITY, Missouri",
+      "response": 200,
+      "sha256AtReview": "582236380c5f6074969fa876f9f332be9746765864de4895b6e86ca6e8b8e127",
+      "termsURL": "https://www.mymcpl.org/about/library-operations/library-policies/privacy-policy",
+      "termsResponse": 200,
+      "termsSHA256": "b8dfb3c6a95728e51632bb8d4824805e39aeb0220055ab958a974035fc95e683",
+      "termsScope": "Official public-information link only; web page not copied. IMLS public-use geographic evidence separately licensed without restriction. No services promised.",
+      "datasetId": "PLS_FY24_Outlet_pud24i",
+      "sourceDate": "FY2024",
+      "sourceId": "MO0004-030",
+      "sourcePoint": {
+        "type": "Point",
+        "coordinates": [
+          -94.57592775,
+          39.25186538
+        ]
+      },
+      "sourcePointStatus": "source_point_reference_ready",
+      "sourceGeocodeType": "POINTADDRESS",
+      "sourceGeocodeScore": 100.0,
+      "reviewReasons": [],
+      "reviewDate": "2026-12-25",
+      "integration": "static-link-candidate-only",
+      "importedRecords": 0
+    },
+    {
+      "key": "woodneath",
+      "group": "City / regional",
+      "name": "Mid-Continent Woodneath Library Center",
+      "description": "Kansas City regional library center information; check current hours",
+      "url": "https://www.mymcpl.org/locations/woodneath-library-center",
+      "checkedURL": "https://www.mymcpl.org/locations/woodneath",
+      "title": "Woodneath Library Center | Mid-Continent Public Library",
+      "publisher": "Mid-Continent Public Library",
+      "coverage": "KANSAS CITY, Missouri",
+      "response": 200,
+      "sha256AtReview": "ff8e0f1b0335b68f31baba2dbdbac880d9302747addd07869654983e12c4b708",
+      "termsURL": "https://www.mymcpl.org/about/library-operations/library-policies/privacy-policy",
+      "termsResponse": 200,
+      "termsSHA256": "b8dfb3c6a95728e51632bb8d4824805e39aeb0220055ab958a974035fc95e683",
+      "termsScope": "Official public-information link only; web page not copied. IMLS public-use geographic evidence separately licensed without restriction. No services promised.",
+      "datasetId": "PLS_FY24_Outlet_pud24i",
+      "sourceDate": "FY2024",
+      "sourceId": "MO0004-038",
+      "sourcePoint": {
+        "type": "Point",
+        "coordinates": [
+          -94.4676999,
+          39.2539343
+        ]
+      },
+      "sourcePointStatus": "review_required",
+      "sourceGeocodeType": "MANUAL",
+      "sourceGeocodeScore": 100.0,
+      "reviewReasons": [
+        "not_point_or_subaddress"
+      ],
+      "reviewDate": "2026-12-25",
+      "integration": "static-link-candidate-only",
+      "importedRecords": 0
+    },
+    {
+      "key": "green-hills",
+      "group": "City / regional",
+      "name": "Mid-Continent Green Hills Library Center",
+      "description": "Kansas City regional library center information; check current hours",
+      "url": "https://www.mymcpl.org/locations/green-hills-library-center",
+      "checkedURL": "https://www.mymcpl.org/locations/green-hills-library-center",
+      "title": "Green Hills Library Center | Mid-Continent Public Library",
+      "publisher": "Mid-Continent Public Library",
+      "coverage": "KANSAS CITY, Missouri",
+      "response": 200,
+      "sha256AtReview": "fee1ee9ccc5d68c4c1b5a01b792aceef90272acde6da09e02632e6fc2dd0c1a6",
+      "termsURL": "https://www.mymcpl.org/about/library-operations/library-policies/privacy-policy",
+      "termsResponse": 200,
+      "termsSHA256": "b8dfb3c6a95728e51632bb8d4824805e39aeb0220055ab958a974035fc95e683",
+      "termsScope": "Official public-information link only; web page not copied. IMLS public-use geographic evidence separately licensed without restriction. No services promised.",
+      "datasetId": "PLS_FY24_Outlet_pud24i",
+      "sourceDate": "FY2024",
+      "sourceId": "MO0004-043",
+      "sourcePoint": {
+        "type": "Point",
+        "coordinates": [
+          -94.6308899,
+          39.24932478
+        ]
+      },
+      "sourcePointStatus": "source_point_reference_ready",
+      "sourceGeocodeType": "POINTADDRESS",
+      "sourceGeocodeScore": 100.0,
+      "reviewReasons": [],
+      "reviewDate": "2026-12-25",
+      "integration": "static-link-candidate-only",
+      "importedRecords": 0
+    },
+    {
+      "key": "stl",
+      "group": "Missouri",
+      "name": "St. Louis Central Library",
+      "description": "St. Louis public library visitor and resource information; confirm hours",
+      "url": "https://www.slpl.org/locations/9/",
+      "checkedURL": "https://www.slpl.org/locations/9/",
+      "title": "Central | St. Louis Public Library",
+      "publisher": "St. Louis Public Library",
+      "coverage": "ST. LOUIS, Missouri",
+      "response": 200,
+      "sha256AtReview": "2b714df1460f5944b63ab98c9604efe2a27b44b7db094064f83a2d5cf5cfe3f5",
+      "termsURL": "https://www.slpl.org/service-policies/",
+      "termsResponse": 200,
+      "termsSHA256": "e4b614d97d4682cb31c6059bf64aabb0fd89c319430847bc543ffe72599cbffa",
+      "termsScope": "Official public-information link only; web page not copied. IMLS public-use geographic evidence separately licensed without restriction. No services promised.",
+      "datasetId": "PLS_FY24_Outlet_pud24i",
+      "sourceDate": "FY2024",
+      "sourceId": "MO0030-021",
+      "sourcePoint": {
+        "type": "Point",
+        "coordinates": [
+          -90.19960023,
+          38.63016516
+        ]
+      },
+      "sourcePointStatus": "source_point_reference_ready",
+      "sourceGeocodeType": "POINTADDRESS",
+      "sourceGeocodeScore": 100.0,
+      "reviewReasons": [],
+      "reviewDate": "2026-12-25",
+      "integration": "static-link-candidate-only",
+      "importedRecords": 0
+    },
+    {
+      "key": "columbia",
+      "group": "Missouri",
+      "name": "Columbia Public Library",
+      "description": "Daniel Boone Regional Library public resources; confirm hours",
+      "url": "https://www.dbrl.org/locations-hours/columbia-public-library",
+      "checkedURL": "https://www.dbrl.org/locations-hours/columbia-public-library",
+      "title": "Columbia Public Library - Daniel Boone Regional Library",
+      "publisher": "Daniel Boone Regional Library",
+      "coverage": "COLUMBIA, Missouri",
+      "response": 200,
+      "sha256AtReview": "e772b48d8025f1a239b401658735d6433812328685248d573b6c6e767d604c26",
+      "termsURL": "https://www.dbrl.org/about/policies",
+      "termsResponse": 200,
+      "termsSHA256": "4c031d0648b0f3a3862b61d619bb0b7929922a1e1c301db04b496d91912eabe2",
+      "termsScope": "Official public-information link only; web page not copied. IMLS public-use geographic evidence separately licensed without restriction. No services promised.",
+      "datasetId": "PLS_FY24_Outlet_pud24i",
+      "sourceDate": "FY2024",
+      "sourceId": "MO0034-004",
+      "sourcePoint": {
+        "type": "Point",
+        "coordinates": [
+          -92.33968351,
+          38.95153043
+        ]
+      },
+      "sourcePointStatus": "source_point_reference_ready",
+      "sourceGeocodeType": "POINTADDRESS",
+      "sourceGeocodeScore": 100.0,
+      "reviewReasons": [],
+      "reviewDate": "2026-12-25",
+      "integration": "static-link-candidate-only",
+      "importedRecords": 0
+    },
+    {
+      "key": "imls",
+      "group": "Federal",
+      "name": "IMLS Public Libraries Survey",
+      "description": "Nationwide public library datasets including FY2024 outlet locations; historical survey, not service availability",
+      "url": "https://www.imls.gov/research-evaluation/surveys/public-libraries-survey-pls",
+      "title": "Public Libraries Survey (PLS) | Institute of Museum and Library Services",
+      "publisher": "Institute of Museum and Library Services",
+      "coverage": "50 states and DC; territories in original source",
+      "response": 200,
+      "sha256AtReview": "b7b7fa3ada591a6797855c2d715cf07ded00152f7eebff38892309b6ee25881b",
+      "termsURL": "https://www.imls.gov/research-evaluation/surveys/public-libraries-survey-pls",
+      "termsResponse": 200,
+      "termsSHA256": "b7b7fa3ada591a6797855c2d715cf07ded00152f7eebff38892309b6ee25881b",
+      "termsScope": "Link only; no agency account, patron data, API or page content integrated. IMLS public-use data available without restriction.",
+      "datasetId": "PLS_FY24_Outlet_pud24i",
+      "sourceDate": "FY2024",
+      "reviewDate": "2026-12-25",
+      "integration": "static-link-candidate-only",
+      "importedRecords": 0
+    },
+    {
+      "key": "usagov",
+      "group": "Federal",
+      "name": "USA.gov libraries and archives",
+      "description": "Public libraries, archives and depository library directory; contact providers for availability",
+      "url": "https://www.usa.gov/libraries-and-archives",
+      "title": "Find libraries and archives | USAGov",
+      "publisher": "USA.gov",
+      "coverage": "United States",
+      "response": 200,
+      "sha256AtReview": "b520f24afe836fabf5f86c1bf4b642cec1afe7625a0b5f27e6c6df130aa5ff61",
+      "termsURL": "https://www.usa.gov/privacy-security",
+      "termsResponse": 200,
+      "termsSHA256": "d194e35a69a5c052ebf55663453001615acad4b5d6d7ab623277a46557f0fe76",
+      "termsScope": "Link only; no agency account, patron data, API or page content integrated. IMLS public-use data available without restriction.",
+      "datasetId": null,
+      "sourceDate": null,
+      "reviewDate": "2026-12-25",
+      "integration": "static-link-candidate-only",
+      "importedRecords": 0
+    }
+  ],
+  "blufordMapStopReview": {
+    "sourceId": "MO0014-004",
+    "publicSite": "https://kclibrary.org/locations/bluford",
+    "sourcePoint": {
+      "type": "Point",
+      "coordinates": [
+        -94.55284885,
+        39.0702248
+      ]
+    },
+    "existingMapStop": [
+      -94.552872644295,
+      39.070750626888
+    ],
+    "approxOffsetM": 58.47,
+    "insideOfficialDistrict3": true,
+    "decision": "Keep the existing approximate map stop; independent IMLS building address point differs from Census roadside map reference. No entrance or route verified."
+  },
+  "held": [
+    {
+      "name": "North-East Branch Library",
+      "reason": "Official address Wilson Avenue vs IMLS Wilson Road; retained existing link, no new waypoint."
+    },
+    {
+      "name": "Jefferson City Main Library",
+      "reason": "Two direct website checks timed out; source point remains catalog-only."
+    },
+    {
+      "name": "St Louis Central Express",
+      "reason": "Independent official outlet page not established; source point remains catalog-only."
+    }
+  ]
+}

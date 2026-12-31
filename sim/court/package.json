@@ -1,0 +1,11 @@
+{
+  "name": "blueback-fictional-court-dev",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "test": "node --test court_system.test.mjs court_bridge.test.mjs court_seed.test.mjs",
+    "demo:court": "node run_court_demo.mjs",
+    "audit:gate": "node replay_court_audit.mjs logs/court_audit.ndjson --max-skew=0.35 --fail-on-hearsay --fail-on-hung --json",
+    "smoke:ws": "node smoke_ws.mjs"
+  }
+}

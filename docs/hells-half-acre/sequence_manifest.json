@@ -1,0 +1,1550 @@
+[
+  {
+    "title": "The Still House",
+    "act": 1,
+    "original_chapter": 1,
+    "theme": "house",
+    "place": "West Bottoms / house",
+    "path": [
+      [
+        2,
+        2
+      ],
+      [
+        13,
+        2
+      ]
+    ],
+    "goals": [
+      [
+        6,
+        2,
+        "Examine the clock",
+        "clock"
+      ],
+      [
+        13,
+        2,
+        "Inspect the wedding band",
+        "ring"
+      ]
+    ],
+    "props": [
+      [
+        4,
+        3,
+        "lamp"
+      ],
+      [
+        10,
+        3,
+        "table"
+      ]
+    ],
+    "story": "The house is still. On the scarred kitchen table, a wedding band waits beside a mug. The clock is the only thing moving.",
+    "style": "Symmetric tracking",
+    "dread_level": 0.23,
+    "cutoff": 3600,
+    "pan": 0,
+    "tilt": 0,
+    "view": 0.7,
+    "hush": 0.0,
+    "cue": "ACT1_fridge_60hz_hum.wav",
+    "stereo_width": 1,
+    "width": 2,
+    "hint": "Follow the objective marker through the passage."
+  },
+  {
+    "title": "The Discovery",
+    "act": 1,
+    "original_chapter": 1,
+    "theme": "house",
+    "place": "House / doorway",
+    "path": [
+      [
+        2,
+        2
+      ],
+      [
+        7,
+        2
+      ],
+      [
+        7,
+        9
+      ],
+      [
+        12,
+        9
+      ]
+    ],
+    "goals": [
+      [
+        7,
+        2,
+        "Read the crumpled receipt",
+        "ledger"
+      ],
+      [
+        12,
+        9,
+        "Look toward the front door",
+        "door"
+      ]
+    ],
+    "props": [
+      [
+        6,
+        3,
+        "lamp"
+      ],
+      [
+        11,
+        8,
+        "figure"
+      ]
+    ],
+    "story": "A receipt supplies the missing truth. Boots sound beyond the front door. He is home early. The air goes still.",
+    "style": "Silence and sharp focus",
+    "dread_level": 0.39,
+    "cutoff": 2200,
+    "pan": 0,
+    "tilt": -0.025,
+    "view": 0.66,
+    "hush": 1.05,
+    "cue": "ACT1_sub_pulse_40hz.wav",
+    "stereo_width": 1,
+    "width": 2,
+    "hint": "Follow the objective marker through the passage."
+  },
+  {
+    "title": "The Breach",
+    "act": 1,
+    "original_chapter": 2,
+    "theme": "house",
+    "place": "House / rear exit",
+    "path": [
+      [
+        2,
+        2
+      ],
+      [
+        5,
+        2
+      ],
+      [
+        5,
+        8
+      ],
+      [
+        13,
+        8
+      ]
+    ],
+    "goals": [
+      [
+        5,
+        8,
+        "Move past the overturned table",
+        "debris"
+      ],
+      [
+        13,
+        8,
+        "Break into the alley",
+        "door"
+      ]
+    ],
+    "props": [
+      [
+        4,
+        2,
+        "table"
+      ],
+      [
+        10,
+        8,
+        "debris"
+      ]
+    ],
+    "story": "The room erupts into noise. He turns toward the rear exit while broken ceramic scatters across the floor.",
+    "style": "Fragmented cuts",
+    "dread_level": 0.5,
+    "cutoff": 4200,
+    "pan": 0.6,
+    "tilt": 0.038,
+    "view": 0.86,
+    "hush": 0.42,
+    "cue": "ACT1_table_breach_LR.wav",
+    "stereo_width": 1,
+    "width": 1,
+    "hint": "Follow the objective marker through the passage.",
+    "hazard": "pursuit"
+  },
+  {
+    "title": "Porch to Alley",
+    "act": 1,
+    "original_chapter": 2,
+    "theme": "alley",
+    "place": "West Bottoms / alley",
+    "path": [
+      [
+        2,
+        2
+      ],
+      [
+        2,
+        10
+      ],
+      [
+        7,
+        10
+      ],
+      [
+        7,
+        4
+      ],
+      [
+        13,
+        4
+      ]
+    ],
+    "goals": [
+      [
+        7,
+        10,
+        "Reach the fence opening",
+        "fence"
+      ],
+      [
+        13,
+        4,
+        "Leave the alley",
+        "mark"
+      ]
+    ],
+    "props": [
+      [
+        2,
+        7,
+        "dog"
+      ],
+      [
+        10,
+        4,
+        "lamp"
+      ]
+    ],
+    "story": "Sodium light stretches his shadow across the mud. Dogs bark from the alley. Beyond the fence lies the bluff.",
+    "style": "Expressionist oblique shadows",
+    "dread_level": 0.58,
+    "cutoff": 3000,
+    "pan": -0.25,
+    "tilt": -0.06,
+    "view": 0.89,
+    "hush": 0.15,
+    "cue": null,
+    "stereo_width": 1,
+    "width": 1,
+    "hint": "Follow the objective marker through the passage.",
+    "hazard": "pursuit",
+    "branch": [
+      [
+        2,
+        7
+      ],
+      [
+        6,
+        7
+      ],
+      [
+        6,
+        10
+      ]
+    ]
+  },
+  {
+    "title": "Freight Line",
+    "act": 1,
+    "original_chapter": 2,
+    "theme": "freight",
+    "place": "Rail freight corridor",
+    "path": [
+      [
+        2,
+        2
+      ],
+      [
+        13,
+        2
+      ],
+      [
+        13,
+        8
+      ],
+      [
+        6,
+        8
+      ]
+    ],
+    "goals": [
+      [
+        10,
+        2,
+        "Follow the rusted boxcars",
+        "boxcar"
+      ],
+      [
+        6,
+        8,
+        "Pass the rail siding",
+        "rail"
+      ]
+    ],
+    "props": [
+      [
+        5,
+        3,
+        "boxcar"
+      ],
+      [
+        9,
+        3,
+        "boxcar"
+      ],
+      [
+        13,
+        6,
+        "lamp"
+      ]
+    ],
+    "story": "Boxcars form a corridor of rust and dark steel. A low diesel rumble travels behind him, nearly like breathing.",
+    "style": "Cold industrial corridor",
+    "dread_level": 0.55,
+    "cutoff": 1700,
+    "pan": -0.65,
+    "tilt": 0,
+    "view": 0.65,
+    "hush": 0.1,
+    "cue": null,
+    "stereo_width": 1,
+    "width": 1,
+    "hint": "Follow the objective marker through the passage."
+  },
+  {
+    "title": "Leaving Concrete",
+    "act": 1,
+    "original_chapter": 2,
+    "theme": "alley",
+    "place": "Industrial edge / bluff",
+    "path": [
+      [
+        2,
+        2
+      ],
+      [
+        7,
+        2
+      ],
+      [
+        7,
+        7
+      ],
+      [
+        12,
+        7
+      ]
+    ],
+    "goals": [
+      [
+        7,
+        2,
+        "Enter the brush line",
+        "roots"
+      ],
+      [
+        12,
+        7,
+        "Find the drainage channel",
+        "reeds"
+      ]
+    ],
+    "props": [
+      [
+        4,
+        2,
+        "rail"
+      ],
+      [
+        8,
+        7,
+        "roots"
+      ]
+    ],
+    "story": "The city falls away behind him. A line of snapping branches leads toward the limestone and the creek.",
+    "style": "Receding ambience",
+    "dread_level": 0.62,
+    "cutoff": 1500,
+    "pan": -0.3,
+    "tilt": -0.025,
+    "view": 0.83,
+    "hush": 0.15,
+    "cue": null,
+    "stereo_width": 1,
+    "width": 1,
+    "hint": "Follow the objective marker through the passage."
+  },
+  {
+    "title": "Drainage Creek",
+    "act": 2,
+    "original_chapter": 3,
+    "theme": "creek",
+    "place": "Drainage creek",
+    "path": [
+      [
+        2,
+        2
+      ],
+      [
+        2,
+        8
+      ],
+      [
+        8,
+        8
+      ],
+      [
+        8,
+        13
+      ]
+    ],
+    "goals": [
+      [
+        2,
+        8,
+        "Wade past the submerged debris",
+        "rock"
+      ],
+      [
+        8,
+        13,
+        "Reach the concrete bank",
+        "mark"
+      ]
+    ],
+    "props": [
+      [
+        5,
+        8,
+        "reeds"
+      ],
+      [
+        8,
+        11,
+        "debris"
+      ]
+    ],
+    "story": "Cold runoff reaches his waist. The walls throw every splash back at him while a distant light scans the bank.",
+    "style": "Low gliding waterline",
+    "dread_level": 0.64,
+    "cutoff": 1900,
+    "pan": 0,
+    "tilt": 0,
+    "view": 0.76,
+    "hush": 0.0,
+    "cue": "ACT2_creek_slapback_bed.wav",
+    "stereo_width": 1,
+    "width": 2,
+    "hint": "Follow the objective marker through the passage.",
+    "hazard": "water"
+  },
+  {
+    "title": "In the Brush",
+    "act": 2,
+    "original_chapter": 3,
+    "theme": "bank",
+    "place": "Creek brush / embankment",
+    "path": [
+      [
+        2,
+        2
+      ],
+      [
+        7,
+        2
+      ],
+      [
+        7,
+        10
+      ],
+      [
+        13,
+        10
+      ]
+    ],
+    "goals": [
+      [
+        7,
+        10,
+        "Crouch behind the brush",
+        "reeds",
+        "crouch"
+      ],
+      [
+        13,
+        10,
+        "Cross the exposed bend",
+        "mark"
+      ]
+    ],
+    "props": [
+      [
+        5,
+        2,
+        "dog"
+      ],
+      [
+        9,
+        10,
+        "roots"
+      ]
+    ],
+    "story": "The brush goes quiet. Something snuffles to the right. He lowers himself and chooses the sheltered bend.",
+    "style": "Still oblique framing",
+    "dread_level": 0.72,
+    "cutoff": 2500,
+    "pan": 0.8,
+    "tilt": -0.05,
+    "view": 0.81,
+    "hush": 0.95,
+    "cue": "ACT2_brush_snuffle_R.wav",
+    "stereo_width": 1,
+    "width": 1,
+    "hint": "Follow the objective marker through the passage.",
+    "hazard": "wildlife"
+  },
+  {
+    "title": "Mouth of the Cave",
+    "act": 2,
+    "original_chapter": 4,
+    "theme": "cave",
+    "place": "Limestone bluff / entrance",
+    "path": [
+      [
+        2,
+        2
+      ],
+      [
+        8,
+        2
+      ],
+      [
+        8,
+        6
+      ],
+      [
+        13,
+        6
+      ]
+    ],
+    "goals": [
+      [
+        8,
+        2,
+        "Inspect the distorted limestone opening",
+        "rock"
+      ],
+      [
+        13,
+        6,
+        "Enter beneath the roots",
+        "roots"
+      ]
+    ],
+    "props": [
+      [
+        5,
+        2,
+        "roots"
+      ],
+      [
+        10,
+        6,
+        "rock"
+      ]
+    ],
+    "story": "A narrow fissure opens behind the roots. The city disappears one sound at a time as he moves into the dark.",
+    "style": "Expressionist limestone",
+    "dread_level": 0.71,
+    "cutoff": 1100,
+    "pan": 0,
+    "tilt": 0.045,
+    "view": 0.9,
+    "hush": 0.15,
+    "cue": null,
+    "stereo_width": 1,
+    "width": 1,
+    "hint": "Follow the objective marker through the passage."
+  },
+  {
+    "title": "The Squeeze",
+    "act": 2,
+    "original_chapter": 4,
+    "theme": "crawl",
+    "place": "Limestone / tight passage",
+    "path": [
+      [
+        2,
+        2
+      ],
+      [
+        6,
+        2
+      ],
+      [
+        6,
+        8
+      ],
+      [
+        12,
+        8
+      ]
+    ],
+    "goals": [
+      [
+        6,
+        8,
+        "Crouch beneath the tight ledge",
+        "roots",
+        "crouch"
+      ],
+      [
+        12,
+        8,
+        "Clear the squeeze",
+        "rock",
+        "crouch"
+      ]
+    ],
+    "props": [
+      [
+        4,
+        2,
+        "roots"
+      ],
+      [
+        9,
+        8,
+        "roots"
+      ]
+    ],
+    "story": "Wet stone crowds his shoulders. The dying light makes the passage feel impossibly narrow. His breathing seems to fill the entire cave.",
+    "style": "Compressed claustrophobic framing",
+    "dread_level": 0.79,
+    "cutoff": 900,
+    "pan": -0.1,
+    "tilt": 0,
+    "view": 0.58,
+    "hush": 0.2,
+    "cue": "ACT2_cave_stone_scrape_binaural.wav",
+    "stereo_width": 0.35,
+    "width": 0,
+    "hint": "Follow the objective marker through the passage.",
+    "hazard": "tight"
+  },
+  {
+    "title": "The Swarm",
+    "act": 2,
+    "original_chapter": 4,
+    "theme": "swarm",
+    "place": "Cave / insect chamber",
+    "path": [
+      [
+        2,
+        2
+      ],
+      [
+        2,
+        8
+      ],
+      [
+        8,
+        8
+      ],
+      [
+        8,
+        12
+      ],
+      [
+        13,
+        12
+      ]
+    ],
+    "goals": [
+      [
+        8,
+        8,
+        "Crouch away from the crawling wall",
+        "web",
+        "crouch"
+      ],
+      [
+        13,
+        12,
+        "Find the passage beyond",
+        "mark"
+      ]
+    ],
+    "props": [
+      [
+        2,
+        6,
+        "web"
+      ],
+      [
+        5,
+        8,
+        "roots"
+      ],
+      [
+        9,
+        12,
+        "web"
+      ]
+    ],
+    "story": "Pale crawlers spread along the rock. He keeps low beneath the hanging webs and moves toward the passage beyond.",
+    "style": "Moving pools of light, no strobe",
+    "dread_level": 0.86,
+    "cutoff": 4400,
+    "pan": 0.25,
+    "tilt": 0.025,
+    "view": 0.77,
+    "hush": 0.1,
+    "cue": "ACT2_swarm_chitin_4_9khz.wav",
+    "stereo_width": 1,
+    "width": 1,
+    "hint": "Follow the objective marker through the passage.",
+    "hazard": "swarm",
+    "branch": [
+      [
+        2,
+        5
+      ],
+      [
+        6,
+        5
+      ],
+      [
+        6,
+        8
+      ]
+    ]
+  },
+  {
+    "title": "Underground Drop",
+    "act": 2,
+    "original_chapter": 5,
+    "theme": "shaft",
+    "place": "Cave junction / utility shaft",
+    "path": [
+      [
+        2,
+        2
+      ],
+      [
+        2,
+        7
+      ],
+      [
+        8,
+        7
+      ],
+      [
+        8,
+        12
+      ],
+      [
+        13,
+        12
+      ]
+    ],
+    "goals": [
+      [
+        8,
+        7,
+        "Secure the rope at the junction",
+        "rope"
+      ],
+      [
+        13,
+        12,
+        "Descend toward the river",
+        "shaft"
+      ]
+    ],
+    "props": [
+      [
+        5,
+        7,
+        "bones"
+      ],
+      [
+        11,
+        7,
+        "roots"
+      ],
+      [
+        13,
+        3,
+        "holler"
+      ]
+    ],
+    "story": "A pebble falls into a black chamber. For a moment there is no sound. Beside the shaft, a side tunnel leads to a neighboring darkness.",
+    "style": "Silhouette and distant depth",
+    "dread_level": 0.82,
+    "cutoff": 1200,
+    "pan": 0,
+    "tilt": 0,
+    "view": 0.67,
+    "hush": 3.0,
+    "cue": "ACT2_pebble_drop_3s_tail.wav",
+    "stereo_width": 1,
+    "width": 1,
+    "hint": "The side tunnel connects to The Holler. Investigate the sign before continuing to the river.",
+    "branch": [
+      [
+        8,
+        7
+      ],
+      [
+        13,
+        7
+      ],
+      [
+        13,
+        3
+      ]
+    ],
+    "clue": [
+      13,
+      3
+    ],
+    "clue_id": "holler"
+  },
+  {
+    "title": "The Cliff Edge",
+    "act": 2,
+    "original_chapter": 6,
+    "theme": "cliff",
+    "place": "Deep cavern / river ledge",
+    "path": [
+      [
+        2,
+        2
+      ],
+      [
+        7,
+        2
+      ],
+      [
+        7,
+        7
+      ],
+      [
+        13,
+        7
+      ]
+    ],
+    "goals": [
+      [
+        7,
+        7,
+        "Follow the water below",
+        "mark"
+      ],
+      [
+        13,
+        7,
+        "Reach the edge of the ledge",
+        "shaft"
+      ]
+    ],
+    "props": [
+      [
+        5,
+        2,
+        "lamp"
+      ],
+      [
+        10,
+        7,
+        "rock"
+      ]
+    ],
+    "story": "The cavern opens above black water. The passage behind is no longer safe. He sees how far the drop stretches below him.",
+    "style": "Forced-perspective ledge",
+    "dread_level": 0.88,
+    "cutoff": 1700,
+    "pan": -0.2,
+    "tilt": -0.055,
+    "view": 1.03,
+    "hush": 0.35,
+    "cue": null,
+    "stereo_width": 1,
+    "width": 1,
+    "hint": "Follow the objective marker through the passage.",
+    "hazard": "pursuit"
+  },
+  {
+    "title": "The Blind Jump",
+    "act": 3,
+    "original_chapter": 7,
+    "theme": "cliff",
+    "place": "Ledge / descent",
+    "path": [
+      [
+        2,
+        2
+      ],
+      [
+        2,
+        7
+      ],
+      [
+        9,
+        7
+      ]
+    ],
+    "goals": [
+      [
+        2,
+        7,
+        "Steady yourself at the ledge",
+        "mark"
+      ],
+      [
+        9,
+        7,
+        "Commit to the plunge",
+        "shaft"
+      ]
+    ],
+    "props": [
+      [
+        6,
+        7,
+        "rock"
+      ]
+    ],
+    "story": "He takes one breath and steps forward. The world falls away into darkness. Water waits below.",
+    "style": "Dark cut into water",
+    "dread_level": 0.94,
+    "cutoff": 300,
+    "pan": 0,
+    "tilt": 0.025,
+    "view": 0.93,
+    "hush": 0.25,
+    "cue": "ACT3_jump_lpf300_thump.wav",
+    "stereo_width": 1,
+    "width": 1,
+    "hint": "Follow the objective marker through the passage."
+  },
+  {
+    "title": "Under the Current",
+    "act": 3,
+    "original_chapter": 8,
+    "theme": "river",
+    "place": "Black water / submerged channel",
+    "path": [
+      [
+        2,
+        2
+      ],
+      [
+        2,
+        8
+      ],
+      [
+        8,
+        8
+      ],
+      [
+        8,
+        12
+      ]
+    ],
+    "goals": [
+      [
+        2,
+        8,
+        "Orient toward the surface",
+        "mark"
+      ],
+      [
+        8,
+        12,
+        "Swim toward a pocket of air",
+        "reeds"
+      ]
+    ],
+    "props": [
+      [
+        5,
+        8,
+        "debris"
+      ],
+      [
+        8,
+        10,
+        "rock"
+      ]
+    ],
+    "story": "The current rolls him beneath the surface. He follows the dim reflection that tells him where the air is.",
+    "style": "Submerged camera and muffled sound",
+    "dread_level": 0.93,
+    "cutoff": 300,
+    "pan": 0,
+    "tilt": 0.05,
+    "view": 0.8,
+    "hush": 0.0,
+    "cue": null,
+    "stereo_width": 0.4,
+    "width": 2,
+    "hint": "Follow the objective marker through the passage.",
+    "hazard": "swim"
+  },
+  {
+    "title": "River Gauntlet",
+    "act": 3,
+    "original_chapter": 9,
+    "theme": "bank",
+    "place": "River bend / wildlife",
+    "path": [
+      [
+        2,
+        2
+      ],
+      [
+        6,
+        2
+      ],
+      [
+        6,
+        9
+      ],
+      [
+        10,
+        9
+      ],
+      [
+        10,
+        13
+      ]
+    ],
+    "goals": [
+      [
+        6,
+        9,
+        "Move quietly past the reeds",
+        "reeds",
+        "crouch"
+      ],
+      [
+        10,
+        13,
+        "Find the shallows",
+        "mark"
+      ]
+    ],
+    "props": [
+      [
+        3,
+        2,
+        "snake"
+      ],
+      [
+        6,
+        6,
+        "turtle"
+      ],
+      [
+        10,
+        10,
+        "dog"
+      ]
+    ],
+    "story": "Shapes glide past in the current. Turtles, snakes and distant snarls make every ripple uncertain. Keep to the sheltered water.",
+    "style": "Restrained creature silhouettes",
+    "dread_level": 0.94,
+    "cutoff": 1050,
+    "pan": -0.15,
+    "tilt": -0.02,
+    "view": 0.78,
+    "hush": 0.12,
+    "cue": null,
+    "stereo_width": 1,
+    "width": 1,
+    "hint": "Follow the objective marker through the passage.",
+    "hazard": "wildlife"
+  },
+  {
+    "title": "Washing Ashore",
+    "act": 3,
+    "original_chapter": 10,
+    "theme": "swarm",
+    "place": "Reeds / muddy floodplain",
+    "path": [
+      [
+        2,
+        2
+      ],
+      [
+        2,
+        7
+      ],
+      [
+        8,
+        7
+      ],
+      [
+        8,
+        12
+      ],
+      [
+        13,
+        12
+      ]
+    ],
+    "goals": [
+      [
+        8,
+        7,
+        "Crouch beneath the hanging webs",
+        "web",
+        "crouch"
+      ],
+      [
+        13,
+        12,
+        "Climb out onto the mud",
+        "reeds"
+      ]
+    ],
+    "props": [
+      [
+        2,
+        6,
+        "web"
+      ],
+      [
+        5,
+        7,
+        "roots"
+      ],
+      [
+        9,
+        12,
+        "figure"
+      ]
+    ],
+    "story": "He battles the last overhanging brush, then finds mud beneath his fingers. Boots wait silently above the waterline.",
+    "style": "Ground-level revelation",
+    "dread_level": 0.95,
+    "cutoff": 2800,
+    "pan": 0.25,
+    "tilt": 0,
+    "view": 0.68,
+    "hush": 0.8,
+    "cue": "ACT3_latch_click_dry.wav",
+    "stereo_width": 1,
+    "width": 1,
+    "hint": "Follow the objective marker through the passage.",
+    "hazard": "swarm"
+  },
+  {
+    "title": "Capture & Execution",
+    "act": 3,
+    "original_chapter": 11,
+    "theme": "capture",
+    "place": "Floodwall / waiting lights",
+    "path": [
+      [
+        2,
+        2
+      ],
+      [
+        7,
+        2
+      ],
+      [
+        7,
+        9
+      ],
+      [
+        12,
+        9
+      ]
+    ],
+    "goals": [
+      [
+        7,
+        9,
+        "Crawl toward the floodwall",
+        "mark",
+        "crouch"
+      ],
+      [
+        12,
+        9,
+        "Face the waiting figures",
+        "figure"
+      ]
+    ],
+    "props": [
+      [
+        9,
+        9,
+        "figure"
+      ],
+      [
+        11,
+        8,
+        "lamp"
+      ]
+    ],
+    "story": "Figures step into the beam. The light closes around him. The world goes black. He cannot tell whether he is alive.",
+    "style": "Hard cut to black",
+    "dread_level": 0.98,
+    "cutoff": 900,
+    "pan": 0,
+    "tilt": -0.04,
+    "view": 0.82,
+    "hush": 0.5,
+    "cue": "ACT3_tinnitus_8khz_decay6s.wav",
+    "stereo_width": 1,
+    "width": 2,
+    "hint": "Follow the objective marker through the passage.",
+    "scripted_capture": true
+  },
+  {
+    "title": "Waking Below Ground",
+    "act": 4,
+    "original_chapter": 12,
+    "theme": "clinic",
+    "place": "Subterranean clinic / passage",
+    "path": [
+      [
+        2,
+        2
+      ],
+      [
+        7,
+        2
+      ],
+      [
+        7,
+        8
+      ],
+      [
+        12,
+        8
+      ]
+    ],
+    "goals": [
+      [
+        7,
+        2,
+        "Inspect the harsh overhead light",
+        "lamp"
+      ],
+      [
+        12,
+        8,
+        "Find the clinic entrance",
+        "door"
+      ]
+    ],
+    "props": [
+      [
+        4,
+        3,
+        "lamp"
+      ],
+      [
+        10,
+        8,
+        "table"
+      ]
+    ],
+    "story": "A green-white lamp hums over raw stone. He wakes to the color of steel. The air is unnaturally dry.",
+    "style": "Cold sterile corridor",
+    "dread_level": 0.81,
+    "cutoff": 1700,
+    "pan": 0,
+    "tilt": 0,
+    "view": 0.67,
+    "hush": 0.2,
+    "cue": "ACT4_ballast_120hz_buzz.wav",
+    "stereo_width": 1,
+    "width": 1,
+    "hint": "Follow the objective marker through the passage."
+  },
+  {
+    "title": "Subterranean Doctor",
+    "act": 4,
+    "original_chapter": 12,
+    "theme": "clinic",
+    "place": "Clinic / Doctor’s ledger",
+    "path": [
+      [
+        2,
+        2
+      ],
+      [
+        7,
+        2
+      ],
+      [
+        7,
+        7
+      ],
+      [
+        12,
+        7
+      ]
+    ],
+    "goals": [
+      [
+        7,
+        2,
+        "Read the Doctor’s ledger",
+        "ledger"
+      ],
+      [
+        12,
+        7,
+        "Approach the Doctor",
+        "figure"
+      ]
+    ],
+    "props": [
+      [
+        4,
+        3,
+        "lamp"
+      ],
+      [
+        10,
+        7,
+        "figure"
+      ]
+    ],
+    "story": "The Doctor waits beside a brass scale and ledger. He speaks in a calm voice. The record of debts includes two neighboring territories.",
+    "style": "Cold symmetry",
+    "dread_level": 0.84,
+    "cutoff": 2100,
+    "pan": 0,
+    "tilt": 0,
+    "view": 0.69,
+    "hush": 0.1,
+    "cue": null,
+    "stereo_width": 1,
+    "width": 2,
+    "hint": "Read the optional tunnel record before approaching the Doctor.",
+    "clue": [
+      7,
+      4
+    ],
+    "clue_id": "ledger"
+  },
+  {
+    "title": "The Trade",
+    "act": 4,
+    "original_chapter": 12,
+    "theme": "clinic",
+    "place": "Clinic / bargain",
+    "path": [
+      [
+        2,
+        2
+      ],
+      [
+        7,
+        2
+      ],
+      [
+        7,
+        7
+      ]
+    ],
+    "goals": [
+      [
+        7,
+        2,
+        "Examine the bargain",
+        "ledger"
+      ],
+      [
+        7,
+        7,
+        "Accept the debt",
+        "table"
+      ]
+    ],
+    "props": [
+      [
+        4,
+        3,
+        "lamp"
+      ],
+      [
+        6,
+        7,
+        "figure"
+      ]
+    ],
+    "story": "The price of a heartbeat is written in the ledger. He understands the terms. The light dims, leaving the act itself unseen.",
+    "style": "Mechanical clinical stillness",
+    "dread_level": 0.91,
+    "cutoff": 1300,
+    "pan": 0,
+    "tilt": 0,
+    "view": 0.66,
+    "hush": 0.6,
+    "cue": "ACT4_suction_pump_1hz.wav",
+    "stereo_width": 1,
+    "width": 2,
+    "hint": "Follow the objective marker through the passage.",
+    "bargain": true
+  },
+  {
+    "title": "Stitched & Hollow",
+    "act": 4,
+    "original_chapter": 12,
+    "theme": "clinic",
+    "place": "Clinic / recovery corridor",
+    "path": [
+      [
+        2,
+        2
+      ],
+      [
+        2,
+        7
+      ],
+      [
+        8,
+        7
+      ],
+      [
+        13,
+        7
+      ]
+    ],
+    "goals": [
+      [
+        2,
+        7,
+        "Find your footing",
+        "mark"
+      ],
+      [
+        13,
+        7,
+        "Follow the exit light",
+        "door"
+      ]
+    ],
+    "props": [
+      [
+        5,
+        7,
+        "lamp"
+      ],
+      [
+        10,
+        7,
+        "table"
+      ]
+    ],
+    "story": "The heartbeat returns, but sounds different. A new scar marks the bargain. He follows a distant light out of the clinic.",
+    "style": "Slow widening, cold light",
+    "dread_level": 0.74,
+    "cutoff": 400,
+    "pan": 0,
+    "tilt": 0,
+    "view": 0.85,
+    "hush": 0.2,
+    "cue": "ACT4_hollow_heartbeat_110hz.wav",
+    "stereo_width": 1,
+    "width": 1,
+    "hint": "Follow the objective marker through the passage."
+  },
+  {
+    "title": "Dawn / West Bottoms",
+    "act": 4,
+    "original_chapter": 13,
+    "theme": "dawn",
+    "place": "West Bottoms / dawn railyards",
+    "path": [
+      [
+        2,
+        2
+      ],
+      [
+        2,
+        7
+      ],
+      [
+        8,
+        7
+      ],
+      [
+        8,
+        12
+      ],
+      [
+        13,
+        12
+      ]
+    ],
+    "goals": [
+      [
+        8,
+        7,
+        "Stand beneath the viaduct",
+        "rail"
+      ],
+      [
+        13,
+        12,
+        "Walk toward the dawn",
+        "mark"
+      ]
+    ],
+    "props": [
+      [
+        3,
+        7,
+        "rail"
+      ],
+      [
+        8,
+        10,
+        "rail"
+      ]
+    ],
+    "story": "Gray dawn spills across the West Bottoms railyards. He is alive, scarred, and aware that the ledger never closes. Something of the cavern follows him into the waking city.",
+    "style": "Long expressive dawn frame",
+    "dread_level": 0.3,
+    "cutoff": 1700,
+    "pan": 0,
+    "tilt": -0.02,
+    "view": 0.93,
+    "hush": 0.0,
+    "cue": null,
+    "stereo_width": 1,
+    "width": 2,
+    "hint": "Follow the objective marker through the passage."
+  }
+]

@@ -17,9 +17,12 @@ export const aeroModel = (id) => (typeof id === 'string' && Object.hasOwn(AERO, 
 /* ---------------- the ducted-fan craft ---------------- */
 export const CRAFT = Object.freeze({ id: 'apex', name: 'OV-VTOL Apex 300', code: 'OV-VTOL', color: 0x3b4454, trim: 0x2aa3dd, cruise: 65, top: 134.11 /* 300 mph */ });
 /** Hover to 300 mph. in: { ahead, side, up, turn: -1..1, jets }. ground(x, z) → height; blocked(x, y, z) → a wall is there. */
+/* withTrack(track) puts it on Howard's aerospace kernel (kc-flight.js KernelTrack): each move is the kernel's RK4 step, and the fans
+   push and lift with the air density at its height (thrust and drag both follow the air, so the top speed is still 300 mph). */
 export class DuctedCraft {
   constructor(x = 0, y = 0, z = 0, yaw = 0) { Object.assign(this, { x, y, z, yaw, vx: 0, vy: 0, vz: 0, tilt: 0, pitch: 0, roll: 0, jets: false, landed: true, bump: 0 }); }
   get speed() { return Math.hypot(this.vx, this.vz); }
+  withTrack(track) { Object.defineProperty(this, 'track', { value: track, enumerable: false, configurable: true }); track.place(this.x, this.y, this.z, this.vx, this.vy, this.vz, Math.PI - this.yaw); return this; }
   step(dt, { ahead = 0, side = 0, up = 0, turn = 0, jets = false } = {}, ground = () => 0, blocked = () => false) {
     const n = Math.max(1, Math.ceil(dt * Math.max(60, this.speed / 2))); for (let i = 0; i < n; i++) this._sub(dt / n, ahead, side, up, turn, jets, ground, blocked); // never more than 2 m a step: no tunnelling
   }
@@ -28,10 +31,12 @@ export class DuctedCraft {
     this.jets = !!jets && ahead > 0; this.yaw += turn * 1.25 * dt / (1 + this.speed / 90);
     const fx = Math.sin(this.yaw), fz = Math.cos(this.yaw), rx = -fz, rz = fx, along = this.vx * fx + this.vz * fz, across = this.vx * rx + this.vz * rz;
     this.tilt += ((this.jets ? 1 : Math.max(0, Math.min(1, (Math.abs(along) - 8) / 38))) - this.tilt) * Math.min(1, dt * 2.8);
-    const top = this.jets ? CRAFT.top : CRAFT.cruise, push = this.jets ? 34 : 20, k = push / top; // drag balances thrust exactly at top speed
+    const sg = this.track ? this.track.air(this.y).sigma : 1; // air density over sea level's, from the kernel's 1976 atmosphere
+    const top = this.jets ? CRAFT.top : CRAFT.cruise, push = (this.jets ? 34 : 20) * sg, k = push / top; // drag balances thrust exactly at top speed
     const a = along + (ahead * push - along * (ahead ? k : 0.55)) * dt, c = across + (side * 16 - across * (side ? 0.7 : 2.2)) * dt;
-    this.vx = fx * a + rx * c; this.vz = fz * a + rz * c; this.vy += (up * 26 - this.vy * 1.5) * dt;
-    const nx = this.x + this.vx * dt, ny = this.y + this.vy * dt, nz = this.z + this.vz * dt; this.bump = Math.max(0, this.bump - dt);
+    this.vx = fx * a + rx * c; this.vz = fz * a + rz * c; this.vy += (up * 26 * sg - this.vy * 1.5) * dt;
+    let nx = this.x + this.vx * dt, ny = this.y + this.vy * dt, nz = this.z + this.vz * dt; this.bump = Math.max(0, this.bump - dt);
+    if (this.track) { const p = this.track.move(dt, this.x, this.y, this.z, this.vx, this.vy, this.vz, Math.PI - this.yaw, -this.pitch, -this.roll); nx = p[0]; ny = p[1]; nz = p[2]; }
     if (blocked(nx, Math.max(ny, ground(nx, nz)) + 0.9, nz)) { if (this.speed > 6) this.bump = 1; if (blocked(this.x, ny + 0.9, this.z)) { this.vy = Math.max(0, this.vy); this.y += 6 * dt; } else this.y = ny; this.vx *= -0.25; this.vz *= -0.25; } else { this.x = nx; this.y = ny; this.z = nz; }
     const g = ground(this.x, this.z); if (this.y <= g) { this.y = g; if (this.vy < 0) this.vy = 0; if (this.speed < 5 && up <= 0) this.landed = true; }
     const e = Math.min(1, dt * 5); this.pitch += ((this.jets ? 0.07 : ahead * 0.17 * (1 - this.tilt * 0.6)) - this.pitch) * e; this.roll += (side * 0.3 - turn * 0.3 * this.tilt - this.roll) * e;

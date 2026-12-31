@@ -1,0 +1,70 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Medical Procedure Simulator — OSATS Debrief Dashboard</title>
+  <style>
+    body { font-family: system-ui, sans-serif; background: #0f172a; color: #f8fafc; margin: 0; padding: 24px; }
+    .card { background: #1e293b; border-radius: 10px; padding: 20px; margin-bottom: 16px; border: 1px solid #334155; }
+    h1, h2 { margin-top: 0; color: #38bdf8; }
+    .row { display: flex; justify-content: space-between; align-items: center; padding: 8px 0; border-bottom: 1px solid #334155; }
+    input[type="range"] { width: 160px; }
+    .badge { padding: 4px 10px; border-radius: 999px; font-weight: bold; font-size: 0.85em; }
+    .pass { background: #065f46; color: #a7f3d0; }
+    .fail { background: #7f1d1d; color: #fecaca; }
+  </style>
+</head>
+<body>
+  <h1>Medical Procedure Simulator — OSATS Debrief</h1>
+  <p><em>FOR SIMULATION AND EDUCATION ONLY</em></p>
+
+  <div class="card">
+    <h2>OSATS Global Rating Scale (Pass &ge; 28 / 35)</h2>
+    <div id="domains"></div>
+    <h3>Total Score: <span id="total">28</span> / 35 <span id="status" class="badge pass">PASS</span></h3>
+  </div>
+
+  <script>
+    const domains = [
+      "Respect for Tissue",
+      "Time and Motion",
+      "Instrument Handling",
+      "Knowledge of Instruments",
+      "Flow of Operation",
+      "Use of Assistants / Environment",
+      "Knowledge of Specific Procedure"
+    ];
+    const container = document.getElementById("domains");
+    const values = domains.map(() => 4);
+
+    function render() {
+      const sum = values.reduce((a, b) => a + b, 0);
+      document.getElementById("total").textContent = sum;
+      const badge = document.getElementById("status");
+      if (sum >= 28) {
+        badge.textContent = "PASS";
+        badge.className = "badge pass";
+      } else {
+        badge.textContent = "REMEDIATE";
+        badge.className = "badge fail";
+      }
+    }
+
+    domains.forEach((d, i) => {
+      const row = document.createElement("div");
+      row.className = "row";
+      row.innerHTML = `<span>${d}</span><div><input type="range" min="1" max="5" value="4" data-idx="${i}"> <strong id="val-${i}">4</strong>/5</div>`;
+      container.appendChild(row);
+    });
+
+    container.addEventListener("input", (e) => {
+      if (e.target.tagName === "INPUT") {
+        const idx = Number(e.target.dataset.idx);
+        values[idx] = Number(e.target.value);
+        document.getElementById(`val-${idx}`).textContent = values[idx];
+        render();
+      }
+    });
+  </script>
+</body>
+</html>

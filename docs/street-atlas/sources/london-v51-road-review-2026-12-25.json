@@ -1,0 +1,1340 @@
+{
+  "source_extract": "https://download.geofabrik.de/europe/united-kingdom/england/greater-london/greater-london-261224.osm.pbf",
+  "source_sha256": "e9750eb6b42d05d3e6ebd79e572cbf4813fede1adf73f12a57694b309f11c289",
+  "source_terms": "https://www.openstreetmap.org/copyright",
+  "reviewed": "2026-12-25",
+  "play_box": [
+    -0.1295,
+    51.499,
+    -0.073,
+    51.514
+  ],
+  "ways": [
+    {
+      "street_key": "ldn-aldwych",
+      "street": "Aldwych",
+      "municipality": "London",
+      "game_spaces": "Kansas City Werewolf in London",
+      "source_id": 2190803,
+      "source_url": "https://www.openstreetmap.org/way/2190803",
+      "source_date": "2026/10/12 11:55:03",
+      "source_version": 43,
+      "reference": [
+        -0.1156234,
+        51.5132173
+      ],
+      "tags": {
+        "cycleway:both": "no",
+        "highway": "primary",
+        "lanes": "4",
+        "lit": "yes",
+        "maxspeed": "20 mph",
+        "name": "Aldwych",
+        "ref": "A4",
+        "sidewalk:both": "separate",
+        "surface": "asphalt",
+        "wikidata": "Q620182"
+      },
+      "geometry": [
+        [
+          -0.1189767,
+          51.5114855
+        ],
+        [
+          -0.1189719,
+          51.5115286
+        ],
+        [
+          -0.1189783,
+          51.5116106
+        ],
+        [
+          -0.1189871,
+          51.5116498
+        ],
+        [
+          -0.1189936,
+          51.511695
+        ],
+        [
+          -0.1189772,
+          51.5119203
+        ],
+        [
+          -0.1189579,
+          51.5119959
+        ],
+        [
+          -0.1189345,
+          51.5120871
+        ]
+      ],
+      "width": 9.0,
+      "hold": null
+    },
+    {
+      "street_key": "ldn-all_hallows_ln",
+      "street": "All Hallows Lane",
+      "municipality": "London",
+      "game_spaces": "Kansas City Werewolf in London",
+      "source_id": 3978940,
+      "source_url": "https://www.openstreetmap.org/way/3978940",
+      "source_date": "2025/10/14 19:08:39",
+      "source_version": 11,
+      "reference": [
+        -0.0905,
+        51.50981
+      ],
+      "tags": {
+        "highway": "unclassified",
+        "maxspeed": "20 mph",
+        "name": "All Hallows Lane",
+        "ref:GB:usrn": "8100014",
+        "sidewalk:both": "separate",
+        "surface": "asphalt"
+      },
+      "geometry": [
+        [
+          -0.0902377,
+          51.5103381
+        ],
+        [
+          -0.0902593,
+          51.5102915
+        ],
+        [
+          -0.0902672,
+          51.5102749
+        ],
+        [
+          -0.0903439,
+          51.5101288
+        ],
+        [
+          -0.0907616,
+          51.5092824
+        ]
+      ],
+      "width": 9.0,
+      "hold": "desktop candidate 1/20 blocked centerline samples; needs collision review"
+    },
+    {
+      "street_key": "ldn-clink_st",
+      "street": "Clink Street",
+      "municipality": "London",
+      "game_spaces": "Kansas City Werewolf in London",
+      "source_id": 4253877,
+      "source_url": "https://www.openstreetmap.org/way/4253877",
+      "source_date": "2026/09/04 23:24:13",
+      "source_version": 21,
+      "reference": [
+        -0.0923625,
+        51.5071065
+      ],
+      "tags": {
+        "cycleway:both": "no",
+        "foot": "yes",
+        "highway": "unclassified",
+        "lane_markings": "no",
+        "lanes": "1",
+        "lit": "yes",
+        "maxspeed": "20 mph",
+        "name": "Clink Street",
+        "name:etymology:wikidata": "Q7723415",
+        "parking:both": "no",
+        "paving_stones:material": "brick",
+        "postal_code": "SE1",
+        "ref:GB:usrn": "22500526",
+        "sidewalk": "both",
+        "surface": "paving_stones",
+        "wikidata": "Q5133874"
+      },
+      "geometry": [
+        [
+          -0.0927363,
+          51.5071119
+        ],
+        [
+          -0.0926279,
+          51.5071101
+        ]
+      ],
+      "width": 9.0,
+      "hold": "single-lane geometry requires independent width and clearance verification"
+    },
+    {
+      "street_key": "ldn-wellington_st",
+      "street": "Wellington Street",
+      "municipality": "London",
+      "game_spaces": "Kansas City Werewolf in London",
+      "source_id": 17933748,
+      "source_url": "https://www.openstreetmap.org/way/17933748",
+      "source_date": "2026/11/05 08:34:27",
+      "source_version": 28,
+      "reference": [
+        -0.1208713,
+        51.5123716
+      ],
+      "tags": {
+        "bicycle": "yes",
+        "cycleway:both": "shared_lane",
+        "cycleway:both:lane": "pictogram",
+        "highway": "unclassified",
+        "lanes": "2",
+        "lit": "yes",
+        "maxspeed": "20 mph",
+        "name": "Wellington Street",
+        "name:etymology:wikidata": "Q131691",
+        "operator": "City of Westminster",
+        "operator:wikidata": "Q179351",
+        "parking:left": "no",
+        "parking:right": "lane",
+        "parking:right:orientation": "parallel",
+        "postal_code": "WC2",
+        "ref:GB:usrn": "8400700",
+        "sidewalk:both": "separate",
+        "smoothness": "good",
+        "surface": "asphalt",
+        "wikidata": "Q67187269"
+      },
+      "geometry": [
+        [
+          -0.1212083,
+          51.5126672
+        ],
+        [
+          -0.1211308,
+          51.5125987
+        ],
+        [
+          -0.1206201,
+          51.5121514
+        ],
+        [
+          -0.1205229,
+          51.5120922
+        ]
+      ],
+      "width": 9.0,
+      "hold": null
+    },
+    {
+      "street_key": "ldn-wellington_st",
+      "street": "Wellington Street",
+      "municipality": "London",
+      "game_spaces": "Kansas City Werewolf in London",
+      "source_id": 17933751,
+      "source_url": "https://www.openstreetmap.org/way/17933751",
+      "source_date": "2026/11/05 08:34:27",
+      "source_version": 26,
+      "reference": [
+        -0.1208713,
+        51.5123716
+      ],
+      "tags": {
+        "bicycle": "yes",
+        "cycleway:both": "shared_lane",
+        "cycleway:both:lane": "pictogram",
+        "highway": "unclassified",
+        "lanes": "2",
+        "lit": "yes",
+        "maxspeed": "20 mph",
+        "name": "Wellington Street",
+        "name:etymology:wikidata": "Q131691",
+        "operator": "City of Westminster",
+        "operator:wikidata": "Q179351",
+        "postal_code": "WC2",
+        "ref:GB:usrn": "8400700",
+        "sidewalk:left": "yes",
+        "sidewalk:right": "separate",
+        "surface": "asphalt",
+        "wikidata": "Q67187269"
+      },
+      "geometry": [
+        [
+          -0.1205229,
+          51.5120922
+        ],
+        [
+          -0.120479,
+          51.512073
+        ],
+        [
+          -0.1199358,
+          51.5118533
+        ],
+        [
+          -0.119913,
+          51.5118441
+        ],
+        [
+          -0.1198861,
+          51.5118331
+        ]
+      ],
+      "width": 9.0,
+      "hold": null
+    },
+    {
+      "street_key": "ldn-bishopsgate",
+      "street": "Bishopsgate",
+      "municipality": "London",
+      "game_spaces": "Kansas City Werewolf in London",
+      "source_id": 27112789,
+      "source_url": "https://www.openstreetmap.org/way/27112789",
+      "source_date": "2026/04/07 16:57:14",
+      "source_version": 31,
+      "reference": [
+        -0.0838889,
+        51.51403
+      ],
+      "tags": {
+        "bicycle": "yes",
+        "bus": "yes",
+        "cycleway:right": "share_busway",
+        "highway": "primary",
+        "lanes": "3",
+        "lanes:psv:backward": "1",
+        "lit": "yes",
+        "maxspeed": "20 mph",
+        "name": "Bishopsgate",
+        "operator": "Transport for London",
+        "operator:wikidata": "Q682520",
+        "postal_code": "EC2",
+        "ref": "A1213",
+        "sidewalk:left": "separate",
+        "sidewalk:right": "yes",
+        "sidewalk:right:surface": "paving_stones",
+        "smoothness": "good",
+        "surface": "asphalt",
+        "vehicle:backward:conditional": "no @ (Mo-Fr 07:00-19:00)",
+        "vehicle:forward:conditional": "no @ (Mo-Fr 00:00-07:00,19:00-24:00)",
+        "wikidata": "Q19399894"
+      },
+      "geometry": [
+        [
+          -0.084084,
+          51.513558
+        ],
+        [
+          -0.0840705,
+          51.5135942
+        ],
+        [
+          -0.0840546,
+          51.513639
+        ],
+        [
+          -0.0840479,
+          51.5136558
+        ],
+        [
+          -0.084007,
+          51.513758
+        ]
+      ],
+      "width": 9.0,
+      "hold": "conditional access/direction"
+    },
+    {
+      "street_key": "ldn-catherine_st",
+      "street": "Catherine Street",
+      "municipality": "London",
+      "game_spaces": "Kansas City Werewolf in London",
+      "source_id": 32728729,
+      "source_url": "https://www.openstreetmap.org/way/32728729",
+      "source_date": "2026/11/05 08:34:27",
+      "source_version": 21,
+      "reference": [
+        -0.1203855,
+        51.5126125
+      ],
+      "tags": {
+        "highway": "unclassified",
+        "image": "https://archive.org/details/west-end-2019-05-24/DSCN9768.JPG",
+        "lit": "yes",
+        "maxspeed": "20 mph",
+        "name": "Catherine Street",
+        "name:etymology:wikidata": "Q176253",
+        "operator": "City of Westminster",
+        "operator:wikidata": "Q179351",
+        "postal_code": "WC2",
+        "ref:GB:usrn": "8400312",
+        "sidewalk": "both",
+        "source:name": "survey",
+        "surface": "asphalt",
+        "wikidata": "Q48698947"
+      },
+      "geometry": [
+        [
+          -0.1198884,
+          51.5124024
+        ],
+        [
+          -0.1208295,
+          51.5128003
+        ],
+        [
+          -0.120883,
+          51.512823
+        ]
+      ],
+      "width": 9.0,
+      "hold": "desktop candidate 1/10 blocked centerline samples; needs collision review"
+    },
+    {
+      "street_key": "ldn-aldwych",
+      "street": "Aldwych",
+      "municipality": "London",
+      "game_spaces": "Kansas City Werewolf in London",
+      "source_id": 38901195,
+      "source_url": "https://www.openstreetmap.org/way/38901195",
+      "source_date": "2025/07/30 10:05:22",
+      "source_version": 28,
+      "reference": [
+        -0.1156234,
+        51.5132173
+      ],
+      "tags": {
+        "highway": "primary",
+        "lanes": "4",
+        "lit": "yes",
+        "maxspeed": "20 mph",
+        "name": "Aldwych",
+        "operator": "City of Westminster",
+        "ref": "A4",
+        "sidewalk:left": "yes",
+        "sidewalk:right": "separate",
+        "surface": "asphalt",
+        "turn:lanes:backward": "through|right",
+        "wikidata": "Q620182"
+      },
+      "geometry": [
+        [
+          -0.1166577,
+          51.5133026
+        ],
+        [
+          -0.1165214,
+          51.5133091
+        ],
+        [
+          -0.1164021,
+          51.5133109
+        ],
+        [
+          -0.1163036,
+          51.5133088
+        ],
+        [
+          -0.1162229,
+          51.5133044
+        ],
+        [
+          -0.1161724,
+          51.5133014
+        ],
+        [
+          -0.116068,
+          51.513295
+        ]
+      ],
+      "width": 9.0,
+      "hold": null
+    },
+    {
+      "street_key": "ldn-aldwych",
+      "street": "Aldwych",
+      "municipality": "London",
+      "game_spaces": "Kansas City Werewolf in London",
+      "source_id": 38901196,
+      "source_url": "https://www.openstreetmap.org/way/38901196",
+      "source_date": "2025/07/30 10:05:22",
+      "source_version": 19,
+      "reference": [
+        -0.1156234,
+        51.5132173
+      ],
+      "tags": {
+        "highway": "primary",
+        "lit": "yes",
+        "maxspeed": "20 mph",
+        "name": "Aldwych",
+        "operator": "City of Westminster",
+        "ref": "A4",
+        "sidewalk:left": "yes",
+        "sidewalk:right": "separate",
+        "surface": "asphalt",
+        "wikidata": "Q620182"
+      },
+      "geometry": [
+        [
+          -0.1151841,
+          51.5131096
+        ],
+        [
+          -0.1150747,
+          51.5130719
+        ],
+        [
+          -0.1150229,
+          51.5130548
+        ]
+      ],
+      "width": 9.0,
+      "hold": null
+    },
+    {
+      "street_key": "ldn-aldwych",
+      "street": "Aldwych",
+      "municipality": "London",
+      "game_spaces": "Kansas City Werewolf in London",
+      "source_id": 39123705,
+      "source_url": "https://www.openstreetmap.org/way/39123705",
+      "source_date": "2026/02/01 19:04:57",
+      "source_version": 25,
+      "reference": [
+        -0.1156234,
+        51.5132173
+      ],
+      "tags": {
+        "highway": "primary",
+        "lanes": "4",
+        "lit": "yes",
+        "maxspeed": "20 mph",
+        "name": "Aldwych",
+        "operator": "City of Westminster",
+        "ref": "A4",
+        "sidewalk:both": "separate",
+        "surface": "asphalt",
+        "wikidata": "Q620182"
+      },
+      "geometry": [
+        [
+          -0.1150229,
+          51.5130548
+        ],
+        [
+          -0.1149377,
+          51.5130288
+        ],
+        [
+          -0.1148711,
+          51.5130063
+        ],
+        [
+          -0.1148143,
+          51.5129829
+        ],
+        [
+          -0.1147216,
+          51.5129394
+        ],
+        [
+          -0.1146699,
+          51.5129096
+        ],
+        [
+          -0.114614,
+          51.5128688
+        ],
+        [
+          -0.1145202,
+          51.5127745
+        ]
+      ],
+      "width": 9.0,
+      "hold": null
+    },
+    {
+      "street_key": "ldn-aldwych",
+      "street": "Aldwych",
+      "municipality": "London",
+      "game_spaces": "Kansas City Werewolf in London",
+      "source_id": 43892838,
+      "source_url": "https://www.openstreetmap.org/way/43892838",
+      "source_date": "2026/10/02 13:08:19",
+      "source_version": 21,
+      "reference": [
+        -0.1156234,
+        51.5132173
+      ],
+      "tags": {
+        "cycleway:both": "no",
+        "highway": "primary",
+        "lane_markings": "no",
+        "lit": "yes",
+        "maxspeed": "20 mph",
+        "maxspeed:type": "GB:zone20",
+        "name": "Aldwych",
+        "ref": "A4",
+        "sidewalk:left": "no",
+        "sidewalk:right": "separate",
+        "surface": "asphalt",
+        "wikidata": "Q620182"
+      },
+      "geometry": [
+        [
+          -0.1175413,
+          51.5131575
+        ],
+        [
+          -0.1173602,
+          51.5132056
+        ]
+      ],
+      "width": 9.0,
+      "hold": null
+    },
+    {
+      "street_key": "ldn-friday_st",
+      "street": "Friday Street",
+      "municipality": "London",
+      "game_spaces": "Kansas City Werewolf in London",
+      "source_id": 48741701,
+      "source_url": "https://www.openstreetmap.org/way/48741701",
+      "source_date": "2025/03/28 21:51:10",
+      "source_version": 18,
+      "reference": [
+        -0.0957732,
+        51.5123768
+      ],
+      "tags": {
+        "highway": "tertiary",
+        "lit": "yes",
+        "maxspeed": "20 mph",
+        "name": "Friday Street",
+        "ref:GB:usrn": "8100222",
+        "sidewalk:both": "separate",
+        "surface": "asphalt"
+      },
+      "geometry": [
+        [
+          -0.0957978,
+          51.5119765
+        ],
+        [
+          -0.0958233,
+          51.5120956
+        ],
+        [
+          -0.0958245,
+          51.5121122
+        ],
+        [
+          -0.0958216,
+          51.5121542
+        ],
+        [
+          -0.0958128,
+          51.5121991
+        ],
+        [
+          -0.0957331,
+          51.5125594
+        ],
+        [
+          -0.0957239,
+          51.5126025
+        ],
+        [
+          -0.0957133,
+          51.5126524
+        ],
+        [
+          -0.0956783,
+          51.5127731
+        ]
+      ],
+      "width": 9.0,
+      "hold": null
+    },
+    {
+      "street_key": "ldn-aldwych",
+      "street": "Aldwych",
+      "municipality": "London",
+      "game_spaces": "Kansas City Werewolf in London",
+      "source_id": 405787811,
+      "source_url": "https://www.openstreetmap.org/way/405787811",
+      "source_date": "2025/08/17 10:45:57",
+      "source_version": 16,
+      "reference": [
+        -0.1156234,
+        51.5132173
+      ],
+      "tags": {
+        "cycleway": "no",
+        "highway": "primary",
+        "lanes": "4",
+        "lit": "yes",
+        "maxspeed": "20 mph",
+        "maxspeed:type": "GB:zone20",
+        "name": "Aldwych",
+        "ref": "A4",
+        "sidewalk:both": "separate",
+        "surface": "asphalt",
+        "wikidata": "Q620182"
+      },
+      "geometry": [
+        [
+          -0.1188924,
+          51.5121919
+        ],
+        [
+          -0.1188187,
+          51.5123397
+        ],
+        [
+          -0.1187414,
+          51.5124367
+        ]
+      ],
+      "width": 9.0,
+      "hold": "desktop candidate 5/10 blocked centerline samples; needs collision review"
+    },
+    {
+      "street_key": "ldn-aldwych",
+      "street": "Aldwych",
+      "municipality": "London",
+      "game_spaces": "Kansas City Werewolf in London",
+      "source_id": 431040155,
+      "source_url": "https://www.openstreetmap.org/way/431040155",
+      "source_date": "2026/07/21 15:47:54",
+      "source_version": 15,
+      "reference": [
+        -0.1156234,
+        51.5132173
+      ],
+      "tags": {
+        "cycleway:left": "no",
+        "highway": "primary",
+        "lanes": "2",
+        "lit": "yes",
+        "maxspeed": "20 mph",
+        "maxspeed:type": "GB:zone20",
+        "name": "Aldwych",
+        "ref": "A4",
+        "sidewalk:both": "separate",
+        "surface": "asphalt",
+        "wikidata": "Q620182"
+      },
+      "geometry": [
+        [
+          -0.1181265,
+          51.5129341
+        ],
+        [
+          -0.1178866,
+          51.5130503
+        ],
+        [
+          -0.1178188,
+          51.5130736
+        ],
+        [
+          -0.1177629,
+          51.5130928
+        ],
+        [
+          -0.1177063,
+          51.5131106
+        ],
+        [
+          -0.1175413,
+          51.5131575
+        ]
+      ],
+      "width": 9.0,
+      "hold": null
+    },
+    {
+      "street_key": "ldn-the_sanctuary",
+      "street": "The Sanctuary",
+      "municipality": "London",
+      "game_spaces": "Kansas City Werewolf in London",
+      "source_id": 474368743,
+      "source_url": "https://www.openstreetmap.org/way/474368743",
+      "source_date": "2026/09/03 19:06:31",
+      "source_version": 17,
+      "reference": [
+        -0.1290411,
+        51.4994138
+      ],
+      "tags": {
+        "cycleway:both": "no",
+        "highway": "residential",
+        "lit": "yes",
+        "maxspeed": "20 mph",
+        "name": "The Sanctuary",
+        "postal_code": "SW1",
+        "sidewalk:left": "separate",
+        "sidewalk:right": "no",
+        "smoothness": "excellent",
+        "surface": "asphalt",
+        "width": "10 m",
+        "wikidata": "Q115868468"
+      },
+      "geometry": [
+        [
+          -0.128936,
+          51.4996943
+        ],
+        [
+          -0.1288958,
+          51.4996591
+        ],
+        [
+          -0.1288582,
+          51.4996168
+        ],
+        [
+          -0.1288728,
+          51.4994964
+        ],
+        [
+          -0.1288828,
+          51.4994229
+        ],
+        [
+          -0.1289212,
+          51.4994117
+        ],
+        [
+          -0.1291705,
+          51.4994191
+        ],
+        [
+          -0.129452,
+          51.4994205
+        ],
+        [
+          -0.1294981,
+          51.4994479
+        ]
+      ],
+      "width": 10.0,
+      "hold": null
+    },
+    {
+      "street_key": "ldn-spring_gardens",
+      "street": "Spring Gardens",
+      "municipality": "London",
+      "game_spaces": "Kansas City Werewolf in London",
+      "source_id": 498958807,
+      "source_url": "https://www.openstreetmap.org/way/498958807",
+      "source_date": "2026/10/13 08:31:19",
+      "source_version": 12,
+      "reference": [
+        -0.1287022,
+        51.5063186
+      ],
+      "tags": {
+        "bicycle": "yes",
+        "highway": "residential",
+        "lit": "yes",
+        "maxspeed": "20 mph",
+        "maxspeed:type": "GB:zone20",
+        "name": "Spring Gardens",
+        "name:etymology:wikidata": "Q7529778",
+        "name:ja": "\u30b9\u30d7\u30ea\u30f3\u30b0\u30fb\u30ac\u30fc\u30c7\u30f3\u30ba",
+        "sidewalk:left": "separate",
+        "surface": "paving_stones",
+        "wikidata": "Q3494229"
+      },
+      "geometry": [
+        [
+          -0.128137,
+          51.5069342
+        ],
+        [
+          -0.1280782,
+          51.5068868
+        ],
+        [
+          -0.1280286,
+          51.5068251
+        ],
+        [
+          -0.12799,
+          51.5067509
+        ],
+        [
+          -0.1278709,
+          51.5064342
+        ],
+        [
+          -0.1278101,
+          51.5062901
+        ]
+      ],
+      "width": 9.0,
+      "hold": null
+    },
+    {
+      "street_key": "ldn-aldwych",
+      "street": "Aldwych",
+      "municipality": "London",
+      "game_spaces": "Kansas City Werewolf in London",
+      "source_id": 697252314,
+      "source_url": "https://www.openstreetmap.org/way/697252314",
+      "source_date": "2025/08/17 10:45:56",
+      "source_version": 11,
+      "reference": [
+        -0.1156234,
+        51.5132173
+      ],
+      "tags": {
+        "cycleway:left": "no",
+        "highway": "primary",
+        "lanes": "4",
+        "lit": "yes",
+        "maxspeed": "20 mph",
+        "maxspeed:type": "GB:zone20",
+        "name": "Aldwych",
+        "ref": "A4",
+        "sidewalk:both": "separate",
+        "surface": "asphalt",
+        "wikidata": "Q620182"
+      },
+      "geometry": [
+        [
+          -0.1187414,
+          51.5124367
+        ],
+        [
+          -0.1187238,
+          51.5124589
+        ],
+        [
+          -0.1185681,
+          51.5126247
+        ],
+        [
+          -0.1184583,
+          51.512723
+        ]
+      ],
+      "width": 9.0,
+      "hold": "desktop candidate 5/15 blocked centerline samples; needs collision review"
+    },
+    {
+      "street_key": "ldn-princes_st",
+      "street": "Princes Street",
+      "municipality": "London",
+      "game_spaces": "Kansas City Werewolf in London",
+      "source_id": 773853949,
+      "source_url": "https://www.openstreetmap.org/way/773853949",
+      "source_date": "2025/03/28 10:46:14",
+      "source_version": 5,
+      "reference": [
+        -0.089503,
+        51.5142215
+      ],
+      "tags": {
+        "cycleway:left": "lane",
+        "foot": "yes",
+        "highway": "tertiary",
+        "lanes": "2",
+        "lit": "yes",
+        "maxspeed": "20 mph",
+        "name": "Princes Street",
+        "not:name": "Prince's Street",
+        "oneway": "no",
+        "proposed:highway": "service",
+        "proposed:oneway": "yes",
+        "proposed:oneway:bicycle": "no",
+        "proposed:oneway:bus": "no",
+        "sidewalk:both": "separate",
+        "source:name": "local knowledge;street sign;web",
+        "surface": "asphalt"
+      },
+      "geometry": [
+        [
+          -0.0893108,
+          51.5139427
+        ],
+        [
+          -0.0891583,
+          51.5137237
+        ]
+      ],
+      "width": 9.0,
+      "hold": "proposed road attributes not yet resolved"
+    },
+    {
+      "street_key": "ldn-aldwych",
+      "street": "Aldwych",
+      "municipality": "London",
+      "game_spaces": "Kansas City Werewolf in London",
+      "source_id": 974889687,
+      "source_url": "https://www.openstreetmap.org/way/974889687",
+      "source_date": "2025/08/17 10:45:57",
+      "source_version": 7,
+      "reference": [
+        -0.1156234,
+        51.5132173
+      ],
+      "tags": {
+        "cycleway": "no",
+        "highway": "primary",
+        "lanes": "4",
+        "lit": "yes",
+        "maxspeed": "20 mph",
+        "maxspeed:type": "GB:zone20",
+        "name": "Aldwych",
+        "ref": "A4",
+        "sidewalk:both": "separate",
+        "surface": "asphalt",
+        "wikidata": "Q620182"
+      },
+      "geometry": [
+        [
+          -0.1189345,
+          51.5120871
+        ],
+        [
+          -0.1189007,
+          51.5121711
+        ],
+        [
+          -0.1188924,
+          51.5121919
+        ]
+      ],
+      "width": 9.0,
+      "hold": null
+    },
+    {
+      "street_key": "ldn-aldwych",
+      "street": "Aldwych",
+      "municipality": "London",
+      "game_spaces": "Kansas City Werewolf in London",
+      "source_id": 975104460,
+      "source_url": "https://www.openstreetmap.org/way/975104460",
+      "source_date": "2026/10/25 11:24:32",
+      "source_version": 12,
+      "reference": [
+        -0.1156234,
+        51.5132173
+      ],
+      "tags": {
+        "cycleway:both": "no",
+        "highway": "primary",
+        "lane_markings": "yes",
+        "lanes": "4",
+        "lit": "yes",
+        "maxspeed": "20 mph",
+        "maxspeed:type": "GB:zone20",
+        "name": "Aldwych",
+        "operator": "City of Westminster",
+        "ref": "A4",
+        "sidewalk:both": "separate",
+        "surface": "asphalt",
+        "turn:lanes:backward": "through|right",
+        "wikidata": "Q620182"
+      },
+      "geometry": [
+        [
+          -0.1173602,
+          51.5132056
+        ],
+        [
+          -0.1172776,
+          51.5132219
+        ],
+        [
+          -0.1172026,
+          51.5132352
+        ],
+        [
+          -0.117122,
+          51.5132496
+        ],
+        [
+          -0.1169498,
+          51.5132746
+        ],
+        [
+          -0.1168907,
+          51.5132809
+        ]
+      ],
+      "width": 9.0,
+      "hold": null
+    },
+    {
+      "street_key": "ldn-aldwych",
+      "street": "Aldwych",
+      "municipality": "London",
+      "game_spaces": "Kansas City Werewolf in London",
+      "source_id": 975104461,
+      "source_url": "https://www.openstreetmap.org/way/975104461",
+      "source_date": "2025/08/17 10:45:56",
+      "source_version": 4,
+      "reference": [
+        -0.1156234,
+        51.5132173
+      ],
+      "tags": {
+        "cycleway:left": "no",
+        "highway": "primary",
+        "lanes": "2",
+        "lit": "yes",
+        "maxspeed": "20 mph",
+        "maxspeed:type": "GB:zone20",
+        "name": "Aldwych",
+        "ref": "A4",
+        "sidewalk:both": "separate",
+        "surface": "asphalt",
+        "wikidata": "Q620182"
+      },
+      "geometry": [
+        [
+          -0.1184583,
+          51.512723
+        ],
+        [
+          -0.1183857,
+          51.5127795
+        ],
+        [
+          -0.1183118,
+          51.5128236
+        ]
+      ],
+      "width": 9.0,
+      "hold": "desktop candidate 9/10 blocked centerline samples; needs collision review"
+    },
+    {
+      "street_key": "ldn-aldwych",
+      "street": "Aldwych",
+      "municipality": "London",
+      "game_spaces": "Kansas City Werewolf in London",
+      "source_id": 975429217,
+      "source_url": "https://www.openstreetmap.org/way/975429217",
+      "source_date": "2026/01/22 15:45:00",
+      "source_version": 8,
+      "reference": [
+        -0.1156234,
+        51.5132173
+      ],
+      "tags": {
+        "highway": "primary",
+        "lanes": "4",
+        "lit": "yes",
+        "maxspeed": "20 mph",
+        "name": "Aldwych",
+        "operator": "City of Westminster",
+        "ref": "A4",
+        "sidewalk:left": "yes",
+        "sidewalk:left:surface": "paving_stones",
+        "sidewalk:right": "separate",
+        "surface": "asphalt",
+        "turn:lanes:backward": "through|through",
+        "wikidata": "Q620182"
+      },
+      "geometry": [
+        [
+          -0.116068,
+          51.513295
+        ],
+        [
+          -0.115839,
+          51.5132696
+        ],
+        [
+          -0.1157993,
+          51.5132604
+        ],
+        [
+          -0.1157324,
+          51.5132447
+        ],
+        [
+          -0.1151841,
+          51.5131096
+        ]
+      ],
+      "width": 9.0,
+      "hold": null
+    },
+    {
+      "street_key": "ldn-aldwych",
+      "street": "Aldwych",
+      "municipality": "London",
+      "game_spaces": "Kansas City Werewolf in London",
+      "source_id": 976825076,
+      "source_url": "https://www.openstreetmap.org/way/976825076",
+      "source_date": "2025/08/17 10:45:55",
+      "source_version": 3,
+      "reference": [
+        -0.1156234,
+        51.5132173
+      ],
+      "tags": {
+        "cycleway:left": "no",
+        "highway": "primary",
+        "lanes": "2",
+        "lit": "yes",
+        "maxspeed": "20 mph",
+        "maxspeed:type": "GB:zone20",
+        "name": "Aldwych",
+        "ref": "A4",
+        "sidewalk:both": "separate",
+        "surface": "asphalt",
+        "wikidata": "Q620182"
+      },
+      "geometry": [
+        [
+          -0.1183118,
+          51.5128236
+        ],
+        [
+          -0.1181265,
+          51.5129341
+        ]
+      ],
+      "width": 9.0,
+      "hold": "desktop candidate 2/5 blocked centerline samples; needs collision review"
+    },
+    {
+      "street_key": "ldn-storeys_gate",
+      "street": "Storey's Gate",
+      "municipality": "London",
+      "game_spaces": "Kansas City Werewolf in London",
+      "source_id": 1258910351,
+      "source_url": "https://www.openstreetmap.org/way/1258910351",
+      "source_date": "2025/09/23 19:11:58",
+      "source_version": 4,
+      "reference": [
+        -0.1296039,
+        51.5005426
+      ],
+      "tags": {
+        "bicycle": "yes",
+        "cycleway": "no",
+        "foot": "yes",
+        "highway": "residential",
+        "horse": "yes",
+        "lanes": "1",
+        "lit": "yes",
+        "maxspeed": "20 mph",
+        "maxspeed:type": "GB:zone20",
+        "name": "Storey's Gate",
+        "postal_code": "SW1",
+        "ref:GB:usrn": "8401574",
+        "sidewalk:both": "no",
+        "smoothness": "excellent",
+        "surface": "asphalt",
+        "wikidata": "Q65972768"
+      },
+      "geometry": [
+        [
+          -0.1294235,
+          51.4995646
+        ],
+        [
+          -0.1293713,
+          51.4995099
+        ]
+      ],
+      "width": 9.0,
+      "hold": "single-lane geometry requires independent width and clearance verification"
+    },
+    {
+      "street_key": "ldn-bishopsgate",
+      "street": "Bishopsgate",
+      "municipality": "London",
+      "game_spaces": "Kansas City Werewolf in London",
+      "source_id": 1377485897,
+      "source_url": "https://www.openstreetmap.org/way/1377485897",
+      "source_date": "2026/06/13 20:23:26",
+      "source_version": 4,
+      "reference": [
+        -0.0838889,
+        51.51403
+      ],
+      "tags": {
+        "bicycle": "yes",
+        "bus": "yes",
+        "cycleway:right": "share_busway",
+        "highway": "primary",
+        "lanes": "3",
+        "lanes:backward": "1",
+        "lanes:forward": "1",
+        "lanes:psv:backward": "1",
+        "lit": "yes",
+        "maxspeed": "20 mph",
+        "name": "Bishopsgate",
+        "operator": "Transport for London",
+        "operator:wikidata": "Q682520",
+        "parking:both": "no",
+        "parking:both:restriction": "no_stopping",
+        "parking:both:restriction:reason": "markings",
+        "postal_code": "EC2",
+        "ref": "A1213",
+        "sidewalk:both": "separate",
+        "smoothness": "good",
+        "surface": "asphalt",
+        "vehicle:backward:conditional": "no @ (Mo-Fr 07:00-19:00)",
+        "vehicle:forward:conditional": "no @ (Mo-Fr 00:00-07:00,19:00-24:00)",
+        "wikidata": "Q19399894"
+      },
+      "geometry": [
+        [
+          -0.0841383,
+          51.5134164
+        ],
+        [
+          -0.084084,
+          51.513558
+        ]
+      ],
+      "width": 9.0,
+      "hold": "conditional access/direction"
+    },
+    {
+      "street_key": "ldn-aldwych",
+      "street": "Aldwych",
+      "municipality": "London",
+      "game_spaces": "Kansas City Werewolf in London",
+      "source_id": 1418624810,
+      "source_url": "https://www.openstreetmap.org/way/1418624810",
+      "source_date": "2025/07/30 10:05:22",
+      "source_version": 1,
+      "reference": [
+        -0.1156234,
+        51.5132173
+      ],
+      "tags": {
+        "highway": "primary",
+        "lanes": "4",
+        "lit": "yes",
+        "maxspeed": "20 mph",
+        "name": "Aldwych",
+        "operator": "City of Westminster",
+        "ref": "A4",
+        "sidewalk:both": "separate",
+        "surface": "asphalt",
+        "turn:lanes:backward": "through|right",
+        "wikidata": "Q620182"
+      },
+      "geometry": [
+        [
+          -0.1168907,
+          51.5132809
+        ],
+        [
+          -0.1167794,
+          51.513293
+        ],
+        [
+          -0.1166577,
+          51.5133026
+        ]
+      ],
+      "width": 9.0,
+      "hold": null
+    }
+  ]
+}

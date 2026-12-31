@@ -31,7 +31,7 @@ export class CivicMap {
     this.results=el('div','','civic-links');filter.addEventListener('input',()=>this.list(filter.value));this.list('');
     host.append(head,controls,this.map,this.mapStatus,el('small','Regional historical imagery: NASA EOSDIS GIBS, MODIS and VIIRS teams. Not live, not street-level. Streets, addresses and terrain elevation use their own mapped sources.'),
       this.weatherStatus,this.report,sourceTerms,heading,el('p','Links open official public sites. Blueback does not file requests, apply for benefits or send your position. Check eligibility, hours and service conditions with each agency.'),
-      filter,this.results,el('small','Source pages checked '+CHECKED+'.'),link('Official NWS radar and warnings','https://radar.weather.gov/'));
+      filter,this.results,el('small','Latest source review '+CHECKED+'.'),link('Official NWS radar and warnings','https://radar.weather.gov/'));
     this.img.onerror=()=>{this.mapStatus.textContent='NASA regional imagery unavailable.';};
     host.addEventListener('close',()=>{this.weather(false);});
     this.base('relief');

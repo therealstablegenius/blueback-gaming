@@ -1,0 +1,161 @@
+{
+  "version": 53,
+  "baselineCommit": "9db73a90b5b6e8528f8622e287eca1a628c54604",
+  "city": "ldn",
+  "identified": 976,
+  "newIdentities": 0,
+  "newlyMapped": 8,
+  "existingIdentitiesExtended": 11,
+  "sourceWays": 98,
+  "heldWays": {
+    "4255852": "baseline centerline samples already labeled and collision-clear; no duplication",
+    "27747227": "baseline centerline samples already labeled and collision-clear; no duplication",
+    "36101971": "baseline centerline samples already labeled and collision-clear; no duplication",
+    "44511379": "baseline centerline samples already labeled and collision-clear; no duplication",
+    "134630572": "baseline centerline samples already labeled and collision-clear; no duplication",
+    "171759888": "baseline centerline samples already labeled and collision-clear; no duplication",
+    "171759889": "baseline centerline samples already labeled and collision-clear; no duplication",
+    "211779461": "baseline centerline samples already labeled and collision-clear; no duplication",
+    "370833361": "baseline centerline samples already labeled and collision-clear; no duplication",
+    "392134506": "baseline centerline samples already labeled and collision-clear; no duplication",
+    "406364948": "baseline centerline samples already labeled and collision-clear; no duplication",
+    "406370787": "baseline centerline samples already labeled and collision-clear; no duplication",
+    "406750219": "baseline centerline samples already labeled and collision-clear; no duplication",
+    "413047211": "baseline centerline samples already labeled and collision-clear; no duplication",
+    "416965843": "baseline centerline samples already labeled and collision-clear; no duplication",
+    "424891748": "baseline centerline samples already labeled and collision-clear; no duplication",
+    "447569407": "baseline centerline samples already labeled and collision-clear; no duplication",
+    "462430761": "baseline centerline samples already labeled and collision-clear; no duplication",
+    "462430762": "baseline centerline samples already labeled and collision-clear; no duplication",
+    "470852293": "baseline centerline samples already labeled and collision-clear; no duplication",
+    "472245262": "baseline centerline samples already labeled and collision-clear; no duplication",
+    "496207560": "baseline centerline samples already labeled and collision-clear; no duplication",
+    "497711858": "baseline centerline samples already labeled and collision-clear; no duplication",
+    "507948594": "baseline centerline samples already labeled and collision-clear; no duplication",
+    "507959016": "baseline centerline samples already labeled and collision-clear; no duplication",
+    "507959019": "baseline centerline samples already labeled and collision-clear; no duplication",
+    "507998492": "baseline centerline samples already labeled and collision-clear; no duplication",
+    "524789887": "baseline centerline samples already labeled and collision-clear; no duplication",
+    "539540870": "baseline centerline samples already labeled and collision-clear; no duplication",
+    "557184996": "baseline centerline samples already labeled and collision-clear; no duplication",
+    "557200201": "baseline centerline samples already labeled and collision-clear; no duplication",
+    "564893446": "baseline centerline samples already labeled and collision-clear; no duplication",
+    "570004139": "baseline centerline samples already labeled and collision-clear; no duplication",
+    "617843185": "baseline centerline samples already labeled and collision-clear; no duplication",
+    "661855274": "baseline centerline samples already labeled and collision-clear; no duplication",
+    "670633895": "baseline centerline samples already labeled and collision-clear; no duplication",
+    "683816940": "baseline centerline samples already labeled and collision-clear; no duplication",
+    "1053430131": "baseline centerline samples already labeled and collision-clear; no duplication",
+    "1067864766": "baseline centerline samples already labeled and collision-clear; no duplication",
+    "1067864767": "baseline centerline samples already labeled and collision-clear; no duplication",
+    "1067864768": "baseline centerline samples already labeled and collision-clear; no duplication",
+    "1067864769": "baseline centerline samples already labeled and collision-clear; no duplication",
+    "1070252748": "baseline centerline samples already labeled and collision-clear; no duplication",
+    "1128951599": "baseline centerline samples already labeled and collision-clear; no duplication",
+    "1164030883": "baseline centerline samples already labeled and collision-clear; no duplication",
+    "1185517968": "baseline centerline samples already labeled and collision-clear; no duplication",
+    "1198421128": "baseline centerline samples already labeled and collision-clear; no duplication",
+    "1256937721": "baseline centerline samples already labeled and collision-clear; no duplication",
+    "1380643510": "baseline centerline samples already labeled and collision-clear; no duplication",
+    "1380760414": "baseline centerline samples already labeled and collision-clear; no duplication",
+    "1392369217": "baseline centerline samples already labeled and collision-clear; no duplication",
+    "1488992936": "baseline centerline samples already labeled and collision-clear; no duplication",
+    "1564039557": "baseline centerline samples already labeled and collision-clear; no duplication",
+    "1566824862": "baseline centerline samples already labeled and collision-clear; no duplication"
+  },
+  "playableBboxWgs84": [
+    -0.1295,
+    51.499,
+    -0.073,
+    51.514
+  ],
+  "cityProfile": "axiom0-casino/floor/truth-ave-city.js",
+  "cityProfileSha256": "dc620dcddd812649e3b809a2dd1a2b8165c7005e6c003ea6a1fa0ad223053fa6",
+  "centerlinePackSha256": "5deaae58c29d52b30cd0fe2d49e98850455df4aa961aebb719916c74cb26e0d3",
+  "sourceReviewSha256": "e950d8a8de8e2b5c8b1bfa7866ab3a22adbe1be542c5e141b79a4312f8bbdabf",
+  "scope": "Partial surface centerlines only. Existing bounds unchanged; lanes, grade, direction, legal navigation and full street connectivity not established.",
+  "baselineCheckpoints": {
+    "total": 1270,
+    "exact": 3,
+    "blocked": 123,
+    "roundtripFailures": 0
+  },
+  "layouts": {
+    "desktop": {
+      "sourceCheckpoints": {
+        "total": 1270,
+        "exact": 1270,
+        "blocked": 0,
+        "roundtripFailures": 0
+      },
+      "nearestCrossStreetLabels": [
+        "OLD PALACE YARD",
+        "ST. MARGARET STREET"
+      ],
+      "movement": {
+        "name": "THE CUT",
+        "walked": 15.226024331659705,
+        "walkStreet": "THE CUT",
+        "driven": 6.803753858416384,
+        "driveStreet": "THE CUT"
+      },
+      "isolatedContinuationFilterPassed": true,
+      "preexistingCheckpoints": {
+        "total": 815,
+        "exact": 815,
+        "blocked": 0,
+        "roundtripFailures": 0
+      },
+      "v52RegressionCheckpoints": {
+        "total": 1990,
+        "exact": 1990,
+        "blocked": 0,
+        "roundtripFailures": 0
+      },
+      "v52ControlCheckpoints": {
+        "total": 205,
+        "exact": 205,
+        "blocked": 0,
+        "roundtripFailures": 0
+      }
+    },
+    "touch": {
+      "sourceCheckpoints": {
+        "total": 1270,
+        "exact": 1270,
+        "blocked": 0,
+        "roundtripFailures": 0
+      },
+      "nearestCrossStreetLabels": [
+        "OLD PALACE YARD",
+        "ST. MARGARET STREET"
+      ],
+      "movement": {
+        "name": "THE CUT",
+        "walked": 15.226024331659705,
+        "walkStreet": "THE CUT",
+        "driven": 6.803753858416384,
+        "driveStreet": "THE CUT"
+      },
+      "isolatedContinuationFilterPassed": true,
+      "preexistingCheckpoints": {
+        "total": 815,
+        "exact": 815,
+        "blocked": 0,
+        "roundtripFailures": 0
+      },
+      "v52RegressionCheckpoints": {
+        "total": 1990,
+        "exact": 1990,
+        "blocked": 0,
+        "roundtripFailures": 0
+      },
+      "v52ControlCheckpoints": {
+        "total": 205,
+        "exact": 205,
+        "blocked": 0,
+        "roundtripFailures": 0
+      }
+    }
+  }
+}

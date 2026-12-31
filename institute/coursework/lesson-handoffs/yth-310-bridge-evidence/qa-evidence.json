@@ -1,0 +1,103 @@
+{
+  "schemaVersion": 1,
+  "id": "BBU-QA-YTH-310-W3-W6-01-20261229",
+  "date": "2026-12-29",
+  "lessonId": "BBU-LESSON-YTH-310-W3-W6-01",
+  "version": "0.1.1-reserve",
+  "parentAcademicCatalogCommit": "6c28358d75ce2003d78732843b33c1cbc118da66",
+  "candidateCommit": "348eece56ebddbb412075548a698005808ef0272",
+  "sourceLessonPlan": {
+    "schoolCommit": "194eb8022aa24a0db9316f13481be3345e9e14d1",
+    "path": "institute/coursework/subjects/youth.md",
+    "blob": "3ce51f22b3956d28a018e803472f26446ceb0ae1"
+  },
+  "exactCandidatePins": [
+    {
+      "path": "institute/coursework/lesson-handoffs/yth-310-bridge-evidence/assessment.mjs",
+      "blob": "0c57c9043fc987ecb1d0c782e62d553b88734fb3"
+    },
+    {
+      "path": "institute/coursework/lesson-handoffs/yth-310-bridge-evidence/bridge-replay.mjs",
+      "blob": "3b5c1ba2de8ff6dbd242c0249304eb84db267dda"
+    },
+    {
+      "path": "institute/coursework/lesson-handoffs/yth-310-bridge-evidence/lab.html",
+      "blob": "8228b063726c292473d2bc2a99df10af6922e9f1"
+    },
+    {
+      "path": "institute/coursework/lesson-handoffs/yth-310-bridge-evidence/lesson.json",
+      "blob": "8380b49b824dbc815baef345f83e6d7010d98125"
+    },
+    {
+      "path": "institute/coursework/lesson-handoffs/yth-310-bridge-evidence/verify.mjs",
+      "blob": "5898e62314275a10bc776acca66d7988ac066322"
+    }
+  ],
+  "status": "held-source-QA-passed-runtime-not-verified",
+  "independentReview": {
+    "method": "Separate read-only academic QA reviewer fetched final remote source, compared exact diffs and source pins, independently calculated content and reran exact committed pure functions/fixtures in V8. Node/browser not run.",
+    "initial": "Initial candidate cdae4dabe7ed748d69df555b753074f368e61e39: 25 named source checks passed; two minor UI source cautions identified.",
+    "corrected": [
+      "Native empty placeholders now disabled so invalid clearing cannot silently restore earlier value.",
+      "Successful action disabling the focused control now directs focus to next enabled action or final reference. Browser and assistive technology behavior still needs validation."
+    ],
+    "final": "Passed 27 named source checks including the two corrections; replay and assessment blobs unchanged, exact post-refinement content verified. Original arithmetic, answer keys and capstone critical gate independently checked. No source blocker found.",
+    "counts": {
+      "namedChecks": [
+        "source dataset exact",
+        "lesson source records exact",
+        "five measurable outcomes, original distinct items, four choices each",
+        "key and critical item mapping",
+        "rubric and objective mapping",
+        "source identity and held readiness",
+        "worked example arithmetic",
+        "transfer data and numeric keys",
+        "transfer criterion unique B",
+        "one reference configuration, all eleven alternatives fail closed",
+        "all 720 distinct trial orders produce identical six records and statistics",
+        "partial report withheld after each of five incomplete trial counts",
+        "discard unfinished selection retains empty evidence",
+        "snapshot copies cannot alter state",
+        "returned state mutation cannot alter recorded value",
+        "discard after a completed trial keeps prior record",
+        "reset clears all evidence, no report",
+        "16 mastered vectors; six total-only false passes prevented",
+        "invalid practice forms fail closed",
+        "all 243 rubric vectors match critical rule, eight invalid forms rejected",
+        "all required UI elements unique and present",
+        "every selection has a native label and initial disabled guard",
+        "text fallback and all six fixed values present",
+        "native controls, no drag-only handler, no external assets or storage/telemetry calls",
+        "comparison placeholders disabled after selection",
+        "disabled focused controls receive an explicit next-focus target in source",
+        "assessment not imported into room; local speech only, no autoplay"
+      ],
+      "trialOrderPermutations": 720,
+      "partialReportsBlocked": 3600,
+      "referenceConfigurations": 1,
+      "alternativeConfigurationsBlocked": 11,
+      "practiceVectors": 16384,
+      "practiceMasteredVectors": 16,
+      "practiceTotalOnlyFalsePassesPrevented": 6,
+      "invalidPracticeFormsRejected": 14,
+      "rubricVectors": 243,
+      "rubricMasteredVectors": 15,
+      "rubricTotalOnlyFalsePassesPrevented": 6,
+      "invalidRubricFormsRejected": 8
+    }
+  },
+  "releaseGate": {
+    "decision": "hold",
+    "schoolSourceOnly": true,
+    "actual3DPhysics": false,
+    "browser": false,
+    "mobile": false,
+    "speech": false,
+    "accessibilityConformance": false,
+    "nodeVerifier": false,
+    "privateSourceCheckout": false,
+    "isolatedReleaseVerified": false,
+    "reason": "Execution environment unavailable; private Site v14 custom access unchanged; independent School Worker path does not independently publish this coursework path. No main merge/deployment or PR. No child PII, no learner/mastery claim."
+  },
+  "nextMilestone": "Execute Node verifier on exact checkout, independently test keyboard focus/live announcements, text fallback, mobile 320px reflow, speech stop/local voices, CSS3D and integration to actual private source. Keep formal questions separate from action room. Do not count this candidate as a complete STEM game, course or validated physical simulation."
+}

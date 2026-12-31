@@ -1,0 +1,372 @@
+{
+  "rechecked": "2026-12-25",
+  "baseCommit": "72b9cb10d9bde1da5fa9e44f72c388f23263201c",
+  "scope": "24 candidate resource destination URLs and 12 prior terms pages; one superseded terms link replaced; read-only HTTP only, no service availability claim",
+  "checks": [
+    {
+      "name": "Kansas City Central Library",
+      "url": "https://kclibrary.org/locations/central",
+      "type": "destination",
+      "status": 200,
+      "final": "https://kclibrary.org/locations/central",
+      "content_type": "text/html; charset=UTF-8",
+      "title": "Central Library | Kansas City Public Library",
+      "bytes": 151625
+    },
+    {
+      "name": "Kansas City Plaza Branch Library",
+      "url": "https://kclibrary.org/locations/plaza",
+      "type": "destination",
+      "status": 200,
+      "final": "https://kclibrary.org/locations/plaza",
+      "content_type": "text/html; charset=UTF-8",
+      "title": "Plaza Branch | Kansas City Public Library",
+      "bytes": 150171
+    },
+    {
+      "name": "Kansas City Waldo Branch Library",
+      "url": "https://kclibrary.org/locations/waldo",
+      "type": "destination",
+      "status": 200,
+      "final": "https://kclibrary.org/locations/waldo",
+      "content_type": "text/html; charset=UTF-8",
+      "title": "Waldo Branch | Kansas City Public Library",
+      "bytes": 150339
+    },
+    {
+      "name": "Kansas City Westport Branch Library",
+      "url": "https://kclibrary.org/locations/westport",
+      "type": "destination",
+      "status": 200,
+      "final": "https://kclibrary.org/locations/westport",
+      "content_type": "text/html; charset=UTF-8",
+      "title": "Westport Branch | Kansas City Public Library",
+      "bytes": 147114
+    },
+    {
+      "name": "Kansas City Southeast Branch Library",
+      "url": "https://kclibrary.org/locations/southeast",
+      "type": "destination",
+      "status": 200,
+      "final": "https://kclibrary.org/locations/southeast",
+      "content_type": "text/html; charset=UTF-8",
+      "title": "Southeast Branch | Kansas City Public Library",
+      "bytes": 151668
+    },
+    {
+      "name": "Kansas City Irene H. Ruiz Branch Library",
+      "url": "https://kclibrary.org/locations/ruiz",
+      "type": "destination",
+      "status": 200,
+      "final": "https://kclibrary.org/locations/ruiz",
+      "content_type": "text/html; charset=UTF-8",
+      "title": "Irene H. Ruiz Branch | Kansas City Public Library",
+      "bytes": 146799
+    },
+    {
+      "name": "Mid-Continent Red Bridge Branch",
+      "url": "https://www.mymcpl.org/locations/red-bridge",
+      "type": "destination",
+      "status": 200,
+      "final": "https://www.mymcpl.org/locations/red-bridge",
+      "content_type": "text/html; charset=utf-8",
+      "title": "Red Bridge | Mid-Continent Public Library",
+      "bytes": 59978
+    },
+    {
+      "name": "Mid-Continent Blue Ridge Branch",
+      "url": "https://www.mymcpl.org/locations/blue-ridge",
+      "type": "destination",
+      "status": 200,
+      "final": "https://www.mymcpl.org/locations/blue-ridge",
+      "content_type": "text/html; charset=utf-8",
+      "title": "Blue Ridge | Mid-Continent Public Library",
+      "bytes": 59869
+    },
+    {
+      "name": "Mid-Continent North Oak Branch",
+      "url": "https://www.mymcpl.org/locations/north-oak",
+      "type": "destination",
+      "status": 200,
+      "final": "https://www.mymcpl.org/locations/north-oak",
+      "content_type": "text/html; charset=utf-8",
+      "title": "North Oak | Mid-Continent Public Library",
+      "bytes": 60736
+    },
+    {
+      "name": "Mid-Continent Woodneath Library Center",
+      "url": "https://www.mymcpl.org/locations/woodneath-library-center",
+      "type": "destination",
+      "status": 200,
+      "final": "https://www.mymcpl.org/locations/woodneath-library-center",
+      "content_type": "text/html; charset=utf-8",
+      "title": "Woodneath Library Center | Mid-Continent Public Library",
+      "bytes": 61798
+    },
+    {
+      "name": "Mid-Continent Green Hills Library Center",
+      "url": "https://www.mymcpl.org/locations/green-hills-library-center",
+      "type": "destination",
+      "status": 200,
+      "final": "https://www.mymcpl.org/locations/green-hills-library-center",
+      "content_type": "text/html; charset=utf-8",
+      "title": "Green Hills Library Center | Mid-Continent Public Library",
+      "bytes": 61741
+    },
+    {
+      "name": "Blue Valley Park",
+      "url": "https://kcparks.org/places/blue-valley-park/",
+      "type": "destination",
+      "status": 200,
+      "final": "https://kcparks.org/places/blue-valley-park/",
+      "content_type": "text/html; charset=UTF-8",
+      "title": "Blue Valley Park - Kansas City Parks &amp; Recreation",
+      "bytes": 641521
+    },
+    {
+      "name": "Parade Park",
+      "url": "https://kcparks.org/places/the-parade-park/",
+      "type": "destination",
+      "status": 200,
+      "final": "https://kcparks.org/places/the-parade-park/",
+      "content_type": "text/html; charset=UTF-8",
+      "title": "Parade Park - Kansas City Parks &amp; Recreation",
+      "bytes": 642384
+    },
+    {
+      "name": "Bales Lake",
+      "url": "https://kcparks.org/places/bales-lake/",
+      "type": "destination",
+      "status": 200,
+      "final": "https://kcparks.org/places/bales-lake/",
+      "content_type": "text/html; charset=UTF-8",
+      "title": "Bales Lake - Kansas City Parks &amp; Recreation",
+      "bytes": 627239
+    },
+    {
+      "name": "Charlie Parker Memorial",
+      "url": "https://kcparks.org/places/charlie-parker-memorial/",
+      "type": "destination",
+      "status": 200,
+      "final": "https://kcparks.org/places/charlie-parker-memorial/",
+      "content_type": "text/html; charset=UTF-8",
+      "title": "Charlie Parker Memorial - Bird Lives - Kansas City Parks &amp; Recreation",
+      "bytes": 630920
+    },
+    {
+      "name": "MARC Transportation Improvement Program",
+      "url": "https://marc.org/transportation/plans-and-studies/transportation-improvement-program",
+      "type": "destination",
+      "status": 200,
+      "final": "https://marc.org/transportation/plans-and-studies/transportation-improvement-program",
+      "content_type": "text/html; charset=UTF-8",
+      "title": "Transportation Improvement Program | MARC",
+      "bytes": 107939
+    },
+    {
+      "name": "MARC Connected Freight KC 2050",
+      "url": "https://marc.org/transportation/plans-and-studies/connected-freight-kc-2050",
+      "type": "destination",
+      "status": 200,
+      "final": "https://marc.org/transportation/plans-and-studies/connected-freight-kc-2050",
+      "content_type": "text/html; charset=UTF-8",
+      "title": "Connected Freight KC 2050 | MARC",
+      "bytes": 93223
+    },
+    {
+      "name": "MARC transportation planning products",
+      "url": "https://marc.org/transportation/metropolitan-planning/transportation-planning-products",
+      "type": "destination",
+      "status": 200,
+      "final": "https://marc.org/transportation/metropolitan-planning/transportation-planning-products",
+      "content_type": "text/html; charset=UTF-8",
+      "title": "Transportation Planning Products | MARC",
+      "bytes": 77282
+    },
+    {
+      "name": "St. Louis Central Library",
+      "url": "https://www.slpl.org/locations/9/",
+      "type": "destination",
+      "status": 200,
+      "final": "https://www.slpl.org/locations/9/",
+      "content_type": "text/html; charset=UTF-8",
+      "title": "Central | St. Louis Public Library",
+      "bytes": 362535
+    },
+    {
+      "name": "Columbia Public Library",
+      "url": "https://www.dbrl.org/locations-hours/columbia-public-library",
+      "type": "destination",
+      "status": 200,
+      "final": "https://www.dbrl.org/locations-hours/columbia-public-library",
+      "content_type": "text/html; charset=UTF-8",
+      "title": "Columbia Public Library - Daniel Boone Regional Library",
+      "bytes": 49179
+    },
+    {
+      "name": "IMLS Public Libraries Survey",
+      "url": "https://www.imls.gov/research-evaluation/surveys/public-libraries-survey-pls",
+      "type": "destination",
+      "status": 200,
+      "final": "https://www.imls.gov/research-evaluation/surveys/public-libraries-survey-pls",
+      "content_type": "text/html; charset=UTF-8",
+      "title": "Public Libraries Survey (PLS) | Institute of Museum and Library Services",
+      "bytes": 66931
+    },
+    {
+      "name": "USA.gov libraries and archives",
+      "url": "https://www.usa.gov/libraries-and-archives",
+      "type": "destination",
+      "status": 200,
+      "final": "https://www.usa.gov/libraries-and-archives",
+      "content_type": "text/html",
+      "title": "Find libraries and archives | USAGov",
+      "bytes": 38452
+    },
+    {
+      "name": "U.S. DOL state labor offices",
+      "url": "https://www.dol.gov/agencies/whd/state/contacts",
+      "type": "destination",
+      "status": 200,
+      "final": "https://www.dol.gov/agencies/whd/state/contacts",
+      "content_type": "text/html; charset=UTF-8",
+      "title": "State Labor Offices | U.S. Department of Labor",
+      "bytes": 92966
+    },
+    {
+      "name": "USA.gov unemployment benefits",
+      "url": "https://www.usa.gov/unemployment-benefits/",
+      "type": "destination",
+      "status": 200,
+      "final": "https://www.usa.gov/unemployment-benefits/",
+      "content_type": "text/html",
+      "title": "Unemployment benefits | USAGov",
+      "bytes": 39342
+    },
+    {
+      "name": "https://data.kcmo.org/terms",
+      "url": "https://data.kcmo.org/terms",
+      "type": "terms",
+      "status": 200,
+      "final": "https://data.kcmo.org/terms",
+      "content_type": "text/html; charset=utf-8",
+      "title": "Terms of Use | KCMO | Open Data KC | data.kcmo.org",
+      "bytes": 600245
+    },
+    {
+      "name": "https://kclibrary.org/policies",
+      "url": "https://kclibrary.org/policies",
+      "type": "terms",
+      "status": 200,
+      "final": "https://kclibrary.org/policies",
+      "content_type": "text/html; charset=UTF-8",
+      "title": "Policies | Kansas City Public Library",
+      "bytes": 133980
+    },
+    {
+      "name": "https://kcparks.org/legal-disclaimer/",
+      "url": "https://kcparks.org/legal-disclaimer/",
+      "type": "terms",
+      "status": 200,
+      "final": "https://kcparks.org/legal-disclaimer/",
+      "content_type": "text/html; charset=UTF-8",
+      "title": "Legal Disclaimer - Kansas City Parks &amp; Recreation",
+      "bytes": 604093
+    },
+    {
+      "name": "https://marc.org/privacy-policy-and-terms-use",
+      "url": "https://marc.org/privacy-policy-and-terms-use",
+      "type": "terms",
+      "status": 200,
+      "final": "https://marc.org/privacy-policy-and-terms-use",
+      "content_type": "text/html; charset=UTF-8",
+      "title": "Privacy Policy and Terms of Use | MARC",
+      "bytes": 64986
+    },
+    {
+      "name": "https://www.census.gov/about/policies/quality/copyright.html",
+      "url": "https://www.census.gov/about/policies/quality/copyright.html",
+      "type": "terms",
+      "status": 404,
+      "final": "https://www.census.gov/about/policies/quality/copyright.html",
+      "error": ""
+    },
+    {
+      "name": "https://www.dbrl.org/about/policies",
+      "url": "https://www.dbrl.org/about/policies",
+      "type": "terms",
+      "status": 200,
+      "final": "https://www.dbrl.org/about/policies",
+      "content_type": "text/html; charset=UTF-8",
+      "title": "Policies - Daniel Boone Regional Library",
+      "bytes": 55929
+    },
+    {
+      "name": "https://www.dol.gov/general/aboutdol/copyright",
+      "url": "https://www.dol.gov/general/aboutdol/copyright",
+      "type": "terms",
+      "status": 200,
+      "final": "https://www.dol.gov/general/aboutdol/copyright",
+      "content_type": "text/html; charset=UTF-8",
+      "title": "Public Domain Copyright Trademark &amp; Patent Information Schedule | U.S. Department of Labor",
+      "bytes": 68286
+    },
+    {
+      "name": "https://www.imls.gov/research-evaluation/surveys/public-libraries-survey-pls",
+      "url": "https://www.imls.gov/research-evaluation/surveys/public-libraries-survey-pls",
+      "type": "terms",
+      "status": 200,
+      "final": "https://www.imls.gov/research-evaluation/surveys/public-libraries-survey-pls",
+      "content_type": "text/html; charset=UTF-8",
+      "title": "Public Libraries Survey (PLS) | Institute of Museum and Library Services",
+      "bytes": 66931
+    },
+    {
+      "name": "https://www.mymcpl.org/about/library-operations/library-policies/privacy-policy",
+      "url": "https://www.mymcpl.org/about/library-operations/library-policies/privacy-policy",
+      "type": "terms",
+      "status": 200,
+      "final": "https://www.mymcpl.org/about/library-operations/library-policies/privacy-policy",
+      "content_type": "text/html; charset=utf-8",
+      "title": "Privacy Policy | Mid-Continent Public Library",
+      "bytes": 42041
+    },
+    {
+      "name": "https://www.slpl.org/service-policies/",
+      "url": "https://www.slpl.org/service-policies/",
+      "type": "terms",
+      "status": 200,
+      "final": "https://www.slpl.org/service-policies/",
+      "content_type": "text/html; charset=UTF-8",
+      "title": "Library Policies | St. Louis Public Library",
+      "bytes": 322057
+    },
+    {
+      "name": "https://www.usa.gov/government-copyright",
+      "url": "https://www.usa.gov/government-copyright",
+      "type": "terms",
+      "status": 200,
+      "final": "https://www.usa.gov/government-copyright",
+      "content_type": "text/html",
+      "title": "Learn about copyright and federal government materials | USAGov",
+      "bytes": 42279
+    },
+    {
+      "name": "https://www.usa.gov/privacy-security",
+      "url": "https://www.usa.gov/privacy-security",
+      "type": "terms",
+      "status": 200,
+      "final": "https://www.usa.gov/privacy-security",
+      "content_type": "text/html",
+      "title": "USA.gov privacy and security policies | USAGov",
+      "bytes": 40294
+    },
+    {
+      "name": "Census public-use citation policy",
+      "url": "https://www.census.gov/about/policies/citation.html",
+      "status": 200,
+      "type": "replacement terms",
+      "final": "https://www.census.gov/about/policies/citation.html"
+    }
+  ]
+}

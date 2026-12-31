@@ -1,0 +1,65 @@
+[
+  {
+    "url": "https://kcparks.org/places/belvidere-park/",
+    "status": "200\thttps://kcparks.org/places/belvidere-park/\ttext/html; charset=UTF-8",
+    "title": "Belvidere Park: CLOSED - Kansas City Parks &amp; Recreation",
+    "sha256": "c3c6dea8c8031489cc24db31c8e0c37a8046ea9ee7c36e58f5e8151c2465ecb8",
+    "rc": 0
+  },
+  {
+    "url": "https://kcparks.org/places/linwood-green/",
+    "status": "200\thttps://kcparks.org/places/linwood-green/\ttext/html; charset=UTF-8",
+    "title": "Linwood Green Park - Kansas City Parks &amp; Recreation",
+    "sha256": "d8a5c1cc4ddaf3b0e50fcedc457b26b9cc6939031b3370d95e48b67c5c125c21",
+    "rc": 0
+  },
+  {
+    "url": "https://kcparks.org/places/tracy-center-park/",
+    "status": "000\thttps://kcparks.org/places/tracy-center-park/\t",
+    "title": "",
+    "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "rc": 28
+  },
+  {
+    "url": "https://kcparks.org/places/liberty-park/",
+    "status": "503\thttps://kcparks.org/places/liberty-park/\ttext/html; charset=iso-8859-1",
+    "title": "503 Service Unavailable",
+    "sha256": "d046bacfbb21a7dc29ba445752fc56df8c5d60ce5903e3bfcfc6807e4e1532d1",
+    "rc": 0
+  },
+  {
+    "url": "https://kcparks.org/places/traber-layfayette-garden/",
+    "status": "503\thttps://kcparks.org/places/traber-layfayette-garden/\ttext/html; charset=iso-8859-1",
+    "title": "503 Service Unavailable",
+    "sha256": "ab7bc88d9d292e557a5e17fbdbae30690f00aa74835cd3785f98e1d031e0df4e",
+    "rc": 0
+  },
+  {
+    "url": "https://kcparks.org/places/brush-creek-park/",
+    "status": "404\thttps://kcparks.org/places/brush-creek-park/\ttext/html; charset=UTF-8",
+    "title": "Page not found - Kansas City Parks &amp; Recreation",
+    "sha256": "5a68bb72c1dd2d85abaab6244054b5347e2b0e06bc2fcbdc0f60416b4ba12885",
+    "rc": 0
+  },
+  {
+    "url": "https://kcparks.org/places/sports-complex-park/",
+    "status": "404\thttps://kcparks.org/places/sports-complex-park/\ttext/html; charset=UTF-8",
+    "title": "Page not found - Kansas City Parks &amp; Recreation",
+    "sha256": "be333772910370e9befc336627589a1022b2f49326098fb4858f568254cf7522",
+    "rc": 0
+  },
+  {
+    "url": "https://data.kcmo.org/terms",
+    "status": "200\thttps://data.kcmo.org/terms\ttext/html; charset=utf-8",
+    "title": "Terms of Use | KCMO | Open Data KC | data.kcmo.org",
+    "sha256": "6ec7bbee3d090f3aa0e5f27b8e2d140c582859bea40de4d287a011a0ea569ae1",
+    "rc": 0
+  },
+  {
+    "url": "https://kcparks.org/",
+    "status": "200\thttps://kcparks.org/\ttext/html; charset=UTF-8",
+    "title": "Home - Kansas City Parks &amp; Recreation",
+    "sha256": "76319a44e3f3c6781b30377c27a20b3afc688959ed53e477718dbc1c723d474d",
+    "rc": 0
+  }
+]

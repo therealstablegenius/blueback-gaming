@@ -1,0 +1,151 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="referrer" content="no-referrer">
+<title>Bridge Evidence Studio | Blueback University · reserve prototype</title>
+<style>
+:root{color-scheme:light;--ink:#12253b;--muted:#415671;--blue:#184a76;--line:#c5d2df;--paper:#f5f8fc;--panel:#fff;--accent:#f2af30}
+*{box-sizing:border-box}body{margin:0;background:var(--paper);color:var(--ink);font-size:1rem;line-height:1.55;font-family:system-ui,-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif}
+main{max-width:70rem;margin:auto;padding:1.25rem;display:grid;gap:1rem}h1,h2,h3{line-height:1.2;margin:0 0 .5rem}h1{font-size:clamp(1.75rem,5vw,2.75rem)}h2{font-size:1.35rem}h3{font-size:1.1rem}p{margin:.45rem 0 .8rem}a{color:#174d80}header{padding:1rem 0}.sub{color:var(--muted)}.notice{border-left:5px solid #8b5b00;background:#fff5d7;padding:.75rem 1rem}
+.grid{display:grid;grid-template-columns:1fr 1fr;gap:1rem;align-items:start}.panel{background:var(--panel);border:1px solid var(--line);border-radius:.7rem;padding:1rem;min-width:0}.controls{display:grid;grid-template-columns:1fr 1fr;gap:.7rem}label{display:block;font-weight:650}select,button{font:inherit;min-height:44px;max-width:100%;padding:.55rem .7rem;border-radius:.4rem;border:1px solid #6b849f;background:white;color:var(--ink)}
+select{width:100%;margin-top:.2rem}button{cursor:pointer;font-weight:650}button.primary{background:var(--blue);color:white;border-color:var(--blue)}button:disabled,select:disabled{cursor:not-allowed;opacity:.56}button:focus-visible,select:focus-visible,summary:focus-visible{outline:3px solid #a65700;outline-offset:3px}.buttons{display:flex;flex-wrap:wrap;gap:.55rem;margin:.75rem 0}fieldset{border:1px solid var(--line);border-radius:.4rem;padding:.7rem;min-width:0;margin:.8rem 0}legend{font-weight:700;padding:0 .3rem}
+.status{border:1px solid #859db8;background:#e9f3fc;padding:.65rem;border-radius:.4rem;min-height:3.3rem}.status.blocked{border-color:#a35e06;background:#fff4dd}
+figure{margin:0}.viewport{position:relative;display:grid;place-items:center;min-height:15.5rem;overflow:hidden;background:linear-gradient(#dce8f2,#f1f6fa);border:1px solid var(--line);border-radius:.5rem;perspective:650px;isolation:isolate}.model{position:relative;width:220px;height:132px;transform:rotateX(49deg) rotateZ(-22deg);transform-style:preserve-3d}.ground{position:absolute;inset:0;background:repeating-linear-gradient(0deg,#a6b5c025 0 1px,transparent 1px 18px),repeating-linear-gradient(90deg,#a6b5c025 0 1px,transparent 1px 18px);border:1px solid #adc2d2}.support{position:absolute;top:24px;width:38px;height:84px;background:#576c80;box-shadow:0 15px 0 #273a50;transform:translateZ(17px);border:2px solid #30485f;border-radius:2px}.support.left{left:7px}.support.right{right:7px}.deck{position:absolute;top:38px;left:32px;width:156px;height:56px;transform:translateZ(35px);border:2px solid #6d551c;background:#f8deb0;box-shadow:0 4px 0 #b08f50;transform-style:preserve-3d}.deck.folded{background:repeating-linear-gradient(90deg,#f8deb0 0 8px,#cfa761 8px 11px,#fff0cb 11px 18px);box-shadow:0 7px 0 #a78343}.fold-side{display:none;position:absolute;left:0;right:0;top:0;height:12px;transform-origin:top;transform:rotateX(-55deg);background:#c6a36a;border:1px solid #6d551c}.folded .fold-side{display:block}.token-stack{position:absolute;left:0;top:0;height:56px;width:156px;transform:translateZ(0);transform-style:preserve-3d}.counter{position:absolute;left:calc(50% - 13px);top:calc(50% - 13px);width:26px;height:26px;border:2px solid #7c4900;border-radius:50%;background:#ffbe48;box-shadow:0 2px 0 #9b5d10;transform:translateZ(calc(2px + var(--level) * 4px))}.model[data-gap="8"] .support.left{left:16px}.model[data-gap="8"] .support.right{right:16px}.model[data-gap="12"] .support.left{left:0}.model[data-gap="12"] .support.right{right:0}.model[data-paper="different-sheet"] .deck{background:#d1d7db}
+figcaption{font-size:.95rem;margin:.65rem 0}.big{font-size:1.3rem;font-weight:750}.table{border-collapse:collapse;width:100%;font-variant-numeric:tabular-nums}caption{text-align:left;font-weight:700;margin:.4rem 0}th,td{text-align:left;border-bottom:1px solid var(--line);padding:.4rem .35rem}th{background:#edf3f9}summary{cursor:pointer;font-weight:700;padding:.4rem 0}.summary{background:#eaf1f8;padding:.75rem;border-radius:.4rem}.sr-only{position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0,0,0,0);white-space:nowrap;border:0}
+@media(max-width:48rem){main{padding:.8rem}.grid{grid-template-columns:1fr}.viewport{min-height:13rem}}@media(max-width:24rem){.controls{grid-template-columns:1fr}.panel{padding:.75rem}.model{scale:.88}.buttons button{width:100%}}
+@media(prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important;scroll-behavior:auto!important}}
+</style>
+</head>
+<body>
+<main>
+<header>
+<p class="sub">Blueback University · YTH-310 · Grades 6–8 · prototype, not published</p>
+<h1>Bridge Evidence Studio</h1>
+<p>Replay six supplied classroom observations. Compare the flat and folded paper diagrams using a table, mean, and range.</p>
+<p class="notice"><strong>Model limitation:</strong> This is an illustrative three-dimensional diagram with virtual counters, not a physics solver or load experiment. The source does not specify real dimensions or setup. The 10 model-unit gap, same sheet, and center placement are nominal classroom controls, not surveyed or measured conditions. Never use this for real bridge safety.</p>
+</header>
+<section class="grid" aria-label="Replay workspace">
+<div class="panel">
+<h2>Prepare a trial</h2>
+<p id="setupHelp">Pick a design and trial, then set comparable controls before placing the virtual counters. Different setups have no supplied observation.</p>
+<div class="controls">
+<label for="shape">Design<select id="shape" disabled><option value="flat">Flat</option><option value="folded">Folded</option></select></label>
+<label for="trial">Trial<select id="trial" disabled><option value="1">1</option><option value="2">2</option><option value="3">3</option></select></label>
+</div>
+<div class="buttons"><button class="primary" id="selectTrial" disabled>Select trial</button><button id="discard" disabled>Discard unfinished trial</button></div>
+<fieldset aria-describedby="setupHelp">
+<legend>Nominal reference controls</legend>
+<div class="controls">
+<label for="paper">Paper<select id="paper" disabled><option value="" disabled>Select paper</option><option value="same-sheet">Same sheet</option><option value="different-sheet">Different sheet</option></select></label>
+<label for="gap">Support gap<select id="gap" disabled><option value="" disabled>Select gap</option><option value="8">8 model units</option><option value="10">10 model units</option><option value="12">12 model units</option></select></label>
+<label for="placement">Counter placement<select id="placement" disabled><option value="" disabled>Select placement</option><option value="center">Center</option><option value="edge">Edge</option></select></label>
+</div>
+<p class="sub">Reference: same sheet, gap 10 model units, center placement. Matching controls unlock the supplied record; changed conditions cannot generate another value.</p>
+</fieldset>
+<div class="buttons"><button class="primary" id="begin" disabled>Begin replay</button><button id="add" disabled>Add one counter</button><button id="record" disabled>Record observed count</button></div>
+<p id="status" class="status" role="status" aria-live="polite" aria-atomic="true">If interactive controls do not start, use the complete text-only table below.</p>
+</div>
+<div class="panel">
+<h2>Paper diagram</h2>
+<figure>
+<div class="viewport" aria-hidden="true"><div class="model" id="model" data-gap="" data-paper=""><div class="ground"></div><div class="support left"></div><div class="support right"></div><div class="deck" id="deck"><div class="fold-side"></div><div class="token-stack" id="tokens"></div></div></div></div>
+<figcaption id="diagramText">No trial selected. Diagram shows two supports and a paper deck. Numeric observation text below is equivalent to the visual counters.</figcaption>
+<p id="placed" class="big">Virtual counters placed: 0</p>
+</figure>
+<p>Stop at the supplied observed count. The next-counter outcome is unknown, not a simulated failure. No extra results can be generated.</p>
+</div>
+</section>
+<section class="panel">
+<h2>Observation log</h2>
+<p id="progress">0 of 6 supplied trials recorded</p>
+<table class="table"><caption>Recorded classroom observations</caption><thead><tr><th scope="col">Design</th><th scope="col">Trial</th><th scope="col">Count (counters)</th></tr></thead><tbody id="ledger"><tr><td colspan="3">No observations recorded.</td></tr></tbody></table>
+<p>After all six, calculate each mean and range using the recorded counts before opening reference calculations.</p>
+<div class="buttons"><button id="reference" disabled>Show reference calculations</button><button id="reset" disabled>Clear all local observations</button></div>
+<div id="results" class="summary" hidden></div>
+<p class="sub">The replay log lives only in this page's memory and disappears on reload. It is not an assessment score, registrar record, or proof of learner mastery.</p>
+</section>
+<section class="panel">
+<h2>Text-only equivalent</h2>
+<p>Use these supplied records without the 3D diagram. All data are illustrative. There are three observations for each design. Record design, trial and count; compute the mean and range. Use the same nominal controls in your written comparison, and explain why the records do not establish real structure safety.</p>
+<details><summary>Open complete supplied-record table</summary>
+<table class="table"><caption>Original six YTH-310 supplied values</caption><thead><tr><th scope="col">Design</th><th scope="col">Trial</th><th scope="col">Count (counters)</th></tr></thead><tbody><tr><td>Flat</td><td>1</td><td>4</td></tr><tr><td>Flat</td><td>2</td><td>5</td></tr><tr><td>Flat</td><td>3</td><td>6</td></tr><tr><td>Folded</td><td>1</td><td>8</td></tr><tr><td>Folded</td><td>2</td><td>8</td></tr><tr><td>Folded</td><td>3</td><td>11</td></tr></tbody></table></details>
+<details><summary>Open worked calculations</summary><p>Flat: 15 ÷ 3 = 5 counters; range 6 − 4 = 2. Folded: 27 ÷ 3 = 9 counters; range 11 − 8 = 3. Mean difference 9 − 5 = 4. The folded observations have higher mean, and the flat records have narrower range. No conclusion about real structural safety follows.</p></details>
+</section>
+<section class="panel">
+<h2>Narration and transcript</h2>
+<p id="voiceStatus" role="status" aria-live="polite">Written transcript always available. Audio requires a device-local speech voice; not verified in this prototype.</p>
+<div class="buttons"><button id="read" disabled>Read transcript aloud</button><button id="stop" disabled>Stop reading</button></div>
+<p id="transcript">Welcome to Bridge Evidence Studio. These paper diagrams represent flat and folded designs. The counter records are classroom examples, not real bridge tests. Pick a trial. Set the same sheet, a gap of ten model units, and center placement. These are nominal comparison controls. Begin and place one virtual counter at a time. When the supplied count is reached, record it. Repeat all three trials for each design. The table provides an equivalent to the visual replay. After recording all six, add the three counts in each design and divide by three to find the mean. Subtract the smallest from the largest to find the range. Compare both measures and describe what remains unknown. Neither design is proven safe. Good evidence starts with controlled comparisons and honest limits.</p>
+<p>Separate original transfer practice and capstone are in the lesson handoff, not inside this replay workspace.</p>
+</section>
+<noscript><p class="notice">JavaScript is off. Use the complete supplied-record table and transcript; you can finish the evidence comparison without interactivity.</p></noscript>
+</main>
+<script type="module">
+import {createReplay} from './bridge-replay.mjs';
+const engine=createReplay();const by=id=>document.getElementById(id);
+const controls=['paper','gap','placement'];const designName=s=>s==='flat'?'Flat':'Folded';
+const feedback=(message,ok)=>{by('status').textContent=message;by('status').classList.toggle('blocked',!ok)};
+const cell=(tr,value)=>{const td=document.createElement('td');td.textContent=String(value);tr.append(td)};
+function render(){
+  const s=engine.snapshot(),a=s.active,prepare=a?.stage==='prepare';
+  const canSelect=!a||a.stage==='recorded';
+  for(const id of ['shape','trial','selectTrial'])by(id).disabled=!canSelect;
+  by('discard').disabled=!a||a.stage==='recorded';
+  for(const id of controls){by(id).disabled=!prepare;by(id).value=a?.controls[id]??''}
+  by('begin').disabled=!prepare;by('add').disabled=a?.stage!=='loading';by('record').disabled=a?.stage!=='ready';
+  by('reset').disabled=!a&&s.ledger.length===0;
+  by('model').dataset.gap=a?.controls.gap??'';by('model').dataset.paper=a?.controls.paper??'';
+  by('deck').classList.toggle('folded',a?.shape==='folded');
+  const count=a?.placed??0;by('tokens').replaceChildren();
+  for(let i=0;i<count;i++){const el=document.createElement('div');el.className='counter';el.style.setProperty('--level',String(i));by('tokens').append(el)}
+  by('placed').textContent='Virtual counters placed: '+count;
+  by('diagramText').textContent=a?designName(a.shape)+' design, trial '+a.trial+'. Symbolic paper deck on two supports. State: '+a.stage+'.': 'No trial selected. Diagram shows two supports and a paper deck.';
+  by('progress').textContent=s.ledger.length+' of 6 supplied trials recorded';
+  by('ledger').replaceChildren();
+  if(!s.ledger.length){const tr=document.createElement('tr');cell(tr,'No observations recorded.');tr.firstChild.colSpan=3;by('ledger').append(tr)}
+  else for(const rec of s.ledger){const tr=document.createElement('tr');cell(tr,designName(rec.shape));cell(tr,rec.trial);cell(tr,rec.count);by('ledger').append(tr)}
+  by('reference').disabled=!engine.report().ready;if(!engine.report().ready){by('results').hidden=true;by('results').replaceChildren()}
+}
+function send(action){
+ const before=document.activeElement,r=engine.dispatch(action);feedback(r.message,r.ok);render();
+ // A keyboard-activated control must not strand focus when the new state disables it.
+ if(r.ok&&before?.disabled){
+  const stage=engine.snapshot().active?.stage;
+  const next=stage==='prepare'?'paper':stage==='loading'?'add':stage==='ready'?'record':engine.report().ready?'reference':'shape';
+  by(next).focus();
+ }
+}
+by('selectTrial').addEventListener('click',()=>send({type:'select',shape:by('shape').value,trial:Number(by('trial').value)}));
+for(const key of controls)by(key).addEventListener('change',()=>send({type:'configure',key,value:key==='gap'?Number(by(key).value):by(key).value}));
+for(const id of ['discard','begin','add','record','reset'])by(id).addEventListener('click',()=>send({type:id}));
+by('reference').addEventListener('click',()=>{
+  const r=engine.report();if(!r.ready)return;
+  const box=by('results');box.replaceChildren();
+  const line=(str)=>{const p=document.createElement('p');p.textContent=str;box.append(p)};
+  for(const k of ['flat','folded']){const v=r[k];line(designName(k)+': '+v.sum+' ÷ '+v.n+' = '+(v.mean.numerator/v.mean.denominator)+' counters; range '+v.max+' − '+v.min+' = '+v.range+' counters.')}
+  line('Difference in means: '+(r.meanDifference.numerator/r.meanDifference.denominator)+' counters. '+r.limit);box.hidden=false;
+  feedback('Reference calculations are visible below the observation table.',true);
+});
+let speech=null;try{speech=globalThis.speechSynthesis}catch{}
+let currentSpeech=null;
+const localVoice=()=>{try{return speech?.getVoices().find(v=>v.localService===true&&/^en(?:$|[-_])/i.test(v.lang))}catch{return null}};
+function voiceAvailable(){const v=localVoice();by('read').disabled=!v;by('voiceStatus').textContent=v?'Device-local English voice available; playback starts only when requested.':'No device-local English voice available yet. Read the visible transcript.'}
+if(speech&&typeof globalThis.SpeechSynthesisUtterance==='function'){
+ try{speech.addEventListener('voiceschanged',voiceAvailable)}catch{}voiceAvailable();
+ by('read').addEventListener('click',()=>{
+  const voice=localVoice();if(!voice){voiceAvailable();return}
+  try{currentSpeech=null;speech.cancel();const u=new SpeechSynthesisUtterance(by('transcript').textContent);u.voice=voice;u.lang=voice.lang;u.rate=.9;currentSpeech=u;
+   u.onend=()=>{if(currentSpeech!==u)return;currentSpeech=null;by('stop').disabled=true;voiceAvailable()};
+   u.onerror=()=>{if(currentSpeech!==u)return;currentSpeech=null;by('stop').disabled=true;by('voiceStatus').textContent='Audio unavailable. The complete transcript remains visible.'};
+   by('stop').disabled=false;by('voiceStatus').textContent='Reading transcript aloud.';speech.speak(u);
+  }catch{currentSpeech=null;by('stop').disabled=true;by('voiceStatus').textContent='Audio unavailable. The complete transcript remains visible.'}
+ });
+ by('stop').addEventListener('click',()=>{currentSpeech=null;try{speech.cancel()}catch{}by('stop').disabled=true;by('voiceStatus').textContent='Reading stopped. The transcript remains visible.'});
+ globalThis.addEventListener('pagehide',()=>{currentSpeech=null;try{speech.cancel()}catch{}});
+}
+feedback('Select one design and trial to prepare a replay.',true);render();
+</script>
+</body>
+</html>

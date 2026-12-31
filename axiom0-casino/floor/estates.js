@@ -5,6 +5,8 @@
  *  FLIGHT  STRATUS SJ50 personal jet (jet-core.js): cockpit view with the glass displays or chase view,
  *          simulated ATC from clearance to "clear of the runway", autopilot, autoland, CAPS, sim rate.
  *          True-scale Missouri with real USGS aerial imagery under you; GPS on every display.
+ *          Every aircraft in the hangar flies on Howard's aerospace kernel (HyperAerospaceCore: RK4 translation, 1976
+ *          standard atmosphere, speed of sound and transonic drag), with its glass-cockpit telemetry readout.
  *  SAVE    deeds, eggs, chapters read and exactly where you are (on the ground or mid-flight) autosave on
  *          this device — CONTINUE puts you back there.
  *  ONLINE  the shared sky: other players' jets and walkers with name tags, plus COMMS (text, quick calls,
@@ -37,6 +39,8 @@ import { HANDS_OFFLINE, HANDS_DEFENDED, loseRanch, winRanch, payToll } from './e
 import { heistJob } from './heist-hook.js';
 import { createKCSky } from './kc-sky.js';
 import { createRecord } from './run-record.js';
+import { AerospaceTelemetryHUD } from './aerospace-hud.js';
+import { BRIDGE_SLOTS } from './aerospace-bridge-slots.js';
 const record = createRecord({ game: 'Blueback Estates', state: () => [{ mode: st.mode, estate: st.estate, rate: st.rate }, { x: me.x, z: me.z, yaw: me.yaw, speed: me.speed }, jet], playing: () => st.mode !== 'menu' && !st.paused }); // counted time, full-state hash, SHA-256 seals
 
 const sfx = new SFX();
@@ -479,7 +483,7 @@ function startFlight(fromId, toId, resume = null) {
   if (fight.active) { netSend({ t: 'raid-quit' }); fight.stop(true); raid.side = null; toast('You left the fight.', 2500); }
   const from = ESTATE[fromId], to = toId ? ESTATE[toId] : null, rw = runwayOf(from);
   const type = (resume && resume.type) || st.aircraft, AC = AIRCRAFT[type]; st.flying = type;
-  jet = new JetCore(type); jet.msl0 = MSL0; jet.ground = ground; EYE.fromArray(AC.eye); jet.wind = { dir: (250 + Math.random() * 50) * Math.PI / 180, kt: 4 + Math.random() * 10, gust: 0.6 + Math.random() * 0.8 };
+  jet = new JetCore(type, { kernel: true }); jet.msl0 = MSL0; jet.ground = ground; EYE.fromArray(AC.eye); jet.wind = { dir: (250 + Math.random() * 50) * Math.PI / 180, kt: 4 + Math.random() * 10, gust: 0.6 + Math.random() * 0.8 };
   const fx = Math.sin(rw.heading), fz = -Math.cos(rw.heading);
   jet.place(rw.x - fx * (rw.length / 2 - 70), rw.z - fz * (rw.length / 2 - 70), rw.heading); jet.flaps = 1;
   if (resume) { jet.pos.fromArray(resume.pos); jet.vel.fromArray(resume.vel); Object.assign(jet, { heading: resume.heading, pitch: resume.pitch, roll: resume.roll, n1: resume.n1, throttle: resume.throttle, flaps: resume.flaps, gear: resume.gear, onGround: resume.onGround }); jet.updateQuat(); }
@@ -1091,7 +1095,19 @@ function loop(now) {
   netUpdate(dt); comms.update(dt);
   st.saveT += dt; if (st.saveT > 4) { st.saveT = 0; if (st.mode !== 'menu') autosave(); }
   if (Math.floor(st.t * 4) !== Math.floor((st.t - dt) * 4)) gps();
+  aeroHud();
   renderer.render(st.mode==='house' && interiorScene ? interiorScene : scene, camera);
+}
+/* Glass-cockpit telemetry from the aerospace kernel: attitude, true airspeed and Mach, altitude above sea level, heading, the state hash. */
+const telemetry = { hud: null, snap: new Float64Array(BRIDGE_SLOTS) };
+function aeroHud() {
+  if (st.mode !== 'flight' || !jet || !jet.aero) { if (telemetry.hud) telemetry.hud.canvas.style.display = 'none'; return; }
+  if (!telemetry.hud) { telemetry.hud = new AerospaceTelemetryHUD(document.body); telemetry.hud.canvas.style.zIndex = '8'; } // under the game's own panels, buttons and toasts
+  const c = jet.aero, s = telemetry.snap, tas = jet.tas;
+  jet.syncAero(); s.set(c.state, 0);
+  s[13] = jet.msl; s[14] = tas; s[15] = tas / jet.sos; s[16] = 0.5 * jet.rho * tas * tas; s[17] = (jet.lift || 0) / (jet.ac.mass * 9.80665) || 1; s[18] = jet.aeroHash;
+  s[19] = c.force[0]; s[20] = c.force[1]; s[21] = c.force[2]; s[32] = jet.ap ? 1 : 0; s[40] = jet.t; s[41] = Number(c.tickCount);
+  telemetry.hud.canvas.style.display = ''; telemetry.hud.render(s);
 }
 renderMenu();
 const kcSky = createKCSky(THREE, { scene, camera, selfTick: true, fogDistance: false }); // real Kansas City time and weather (kc-sky.js)

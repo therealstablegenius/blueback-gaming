@@ -1,0 +1,641 @@
+{
+  "version": 1,
+  "datasetId": "cb_2025_us_place_500k",
+  "sourceURL": "https://www2.census.gov/geo/tiger/GENZ2025/shp/cb_2025_us_place_500k.zip",
+  "metadataURL": "https://www.census.gov/geographies/mapping-files/2025/geo/carto-boundary-file.html",
+  "termsURL": "https://www.census.gov/topics/research/research-transparency-public-access/open-data.html",
+  "sourceDate": "2025 vintage; archive last modified 2026-04-23; DBF generation 2026-04-10",
+  "retrieved": "2026-12-25",
+  "sourceCRS": "EPSG:4269",
+  "outputCRS": "EPSG:4326 (longitude, latitude)",
+  "sourceSHA256": "ce0e4019ecd4123d03d53aaa936eed0459b82e3e14b89a3dcd4d5e8b3308627d",
+  "sourceBytes": 23057021,
+  "sourceMembers": {
+    "cb_2025_us_place_500k.shp.ea.iso.xml": {
+      "bytes": 28740,
+      "crc32": "7b0bcb16",
+      "archiveTimestamp": "(2026, 4, 10, 17, 0, 12)"
+    },
+    "cb_2025_us_place_500k.shp.iso.xml": {
+      "bytes": 46630,
+      "crc32": "45f716bf",
+      "archiveTimestamp": "(2026, 4, 10, 17, 0, 10)"
+    },
+    "cb_2025_us_place_500k.shp": {
+      "bytes": 32818944,
+      "crc32": "1d90e632",
+      "archiveTimestamp": "(2026, 4, 10, 15, 41, 2)"
+    },
+    "cb_2025_us_place_500k.shx": {
+      "bytes": 261132,
+      "crc32": "6586d59b",
+      "archiveTimestamp": "(2026, 4, 10, 15, 41, 2)"
+    },
+    "cb_2025_us_place_500k.dbf": {
+      "bytes": 12105777,
+      "crc32": "9dc2695b",
+      "archiveTimestamp": "(2026, 4, 10, 15, 41, 2)"
+    },
+    "cb_2025_us_place_500k.prj": {
+      "bytes": 165,
+      "crc32": "aa147e60",
+      "archiveTimestamp": "(2026, 4, 10, 15, 41, 2)"
+    },
+    "cb_2025_us_place_500k.cpg": {
+      "bytes": 5,
+      "crc32": "0e813c50",
+      "archiveTimestamp": "(2026, 4, 10, 15, 40, 46)"
+    }
+  },
+  "scale": "1:500,000 generalized for thematic mapping, not legal/survey/road geometry",
+  "observed": 32629,
+  "geometryReady": 32629,
+  "quarantine": [],
+  "regions": [
+    {
+      "state": "AK",
+      "observed": 355,
+      "geometryReady": 355,
+      "file": "AK.geojson.gz",
+      "bytes": 467105,
+      "sha256": "43ea6b383b88e075571ea5f0e0293d40f2f445a8e9a0ef8dd1ce79c717005f5b",
+      "runtimeMapped": 0,
+      "gameplayVerified": 0
+    },
+    {
+      "state": "AL",
+      "observed": 594,
+      "geometryReady": 594,
+      "file": "AL.geojson.gz",
+      "bytes": 620435,
+      "sha256": "f0af7e1503c1cf8a0298b1b7f099a5df6d9a8666f79e03e552c6a05870419c87",
+      "runtimeMapped": 0,
+      "gameplayVerified": 0
+    },
+    {
+      "state": "AR",
+      "observed": 626,
+      "geometryReady": 626,
+      "file": "AR.geojson.gz",
+      "bytes": 257275,
+      "sha256": "b34e239aad13594ce32722b7dd977fc225857ad2b7f6943280cb8dffa67240e7",
+      "runtimeMapped": 0,
+      "gameplayVerified": 0
+    },
+    {
+      "state": "AS",
+      "observed": 77,
+      "geometryReady": 77,
+      "file": "AS.geojson.gz",
+      "bytes": 15259,
+      "sha256": "0c2c87243059f84d2dde4707ee23a281c738c17511ac724cf4fbc70daa285e22",
+      "runtimeMapped": 0,
+      "gameplayVerified": 0
+    },
+    {
+      "state": "AZ",
+      "observed": 467,
+      "geometryReady": 467,
+      "file": "AZ.geojson.gz",
+      "bytes": 296670,
+      "sha256": "b2d5bd2fb547ce7b927497474dfbd52bc73f676ab69866930255581b0b4a48a6",
+      "runtimeMapped": 0,
+      "gameplayVerified": 0
+    },
+    {
+      "state": "CA",
+      "observed": 1619,
+      "geometryReady": 1619,
+      "file": "CA.geojson.gz",
+      "bytes": 952210,
+      "sha256": "a28c8bae5b93a4acdb2a71daa0bb79a827b8faa47c027806cb0b0799fd51b234",
+      "runtimeMapped": 0,
+      "gameplayVerified": 0
+    },
+    {
+      "state": "CO",
+      "observed": 482,
+      "geometryReady": 482,
+      "file": "CO.geojson.gz",
+      "bytes": 305445,
+      "sha256": "6e7f3b05c7354b203c0254b1dab3b8e4a3012e2f22e3e113c47974c7e866a401",
+      "runtimeMapped": 0,
+      "gameplayVerified": 0
+    },
+    {
+      "state": "CT",
+      "observed": 215,
+      "geometryReady": 215,
+      "file": "CT.geojson.gz",
+      "bytes": 76466,
+      "sha256": "1cfc478e72e5cf58960594f825ba57494d49d80a25d0376ad5321d8fd138232f",
+      "runtimeMapped": 0,
+      "gameplayVerified": 0
+    },
+    {
+      "state": "DC",
+      "observed": 1,
+      "geometryReady": 1,
+      "file": "DC.geojson.gz",
+      "bytes": 3129,
+      "sha256": "e1304aae13041851dc0062e71bb9cba7a289dc46d5142292a5c7703587822cff",
+      "runtimeMapped": 0,
+      "gameplayVerified": 0
+    },
+    {
+      "state": "DE",
+      "observed": 79,
+      "geometryReady": 79,
+      "file": "DE.geojson.gz",
+      "bytes": 39232,
+      "sha256": "7be6876039e4ea323fb22c6a4625f15f050425521f797f14c38b68c10fcc0370",
+      "runtimeMapped": 0,
+      "gameplayVerified": 0
+    },
+    {
+      "state": "FL",
+      "observed": 958,
+      "geometryReady": 958,
+      "file": "FL.geojson.gz",
+      "bytes": 669272,
+      "sha256": "5286c6526056f707083eeacf01ade12f787383615cad47181c948aa9e3eddabf",
+      "runtimeMapped": 0,
+      "gameplayVerified": 0
+    },
+    {
+      "state": "GA",
+      "observed": 676,
+      "geometryReady": 676,
+      "file": "GA.geojson.gz",
+      "bytes": 522707,
+      "sha256": "4e69aa1d901095a21231f87996bb206af037de43b57cc52fa2071d50841caa7a",
+      "runtimeMapped": 0,
+      "gameplayVerified": 0
+    },
+    {
+      "state": "GU",
+      "observed": 57,
+      "geometryReady": 57,
+      "file": "GU.geojson.gz",
+      "bytes": 12659,
+      "sha256": "365e3c9b9f609ece54d6e08c72d3ed267cf2d066190ad059475f3abd91ce9bc3",
+      "runtimeMapped": 0,
+      "gameplayVerified": 0
+    },
+    {
+      "state": "HI",
+      "observed": 163,
+      "geometryReady": 163,
+      "file": "HI.geojson.gz",
+      "bytes": 139820,
+      "sha256": "6131a7acb38f5e8a89f3e7e8ec03eeffe64c789cf9fac690a78f80c9b37ab2b4",
+      "runtimeMapped": 0,
+      "gameplayVerified": 0
+    },
+    {
+      "state": "IA",
+      "observed": 1026,
+      "geometryReady": 1026,
+      "file": "IA.geojson.gz",
+      "bytes": 215472,
+      "sha256": "3969ce96f89c9be29773e3a36df5d87666557ce1790599d9dee45ee95c2fbcbc",
+      "runtimeMapped": 0,
+      "gameplayVerified": 0
+    },
+    {
+      "state": "ID",
+      "observed": 236,
+      "geometryReady": 236,
+      "file": "ID.geojson.gz",
+      "bytes": 123366,
+      "sha256": "f887b5748774fb5546f35241a0b771ddce94ed994709d540c74896a7508a1022",
+      "runtimeMapped": 0,
+      "gameplayVerified": 0
+    },
+    {
+      "state": "IL",
+      "observed": 1461,
+      "geometryReady": 1461,
+      "file": "IL.geojson.gz",
+      "bytes": 752362,
+      "sha256": "8d9dd1699a81ff4c237c1578d7b0aafbbb9ce878913a7ec837f579437d15bfde",
+      "runtimeMapped": 0,
+      "gameplayVerified": 0
+    },
+    {
+      "state": "IN",
+      "observed": 974,
+      "geometryReady": 974,
+      "file": "IN.geojson.gz",
+      "bytes": 315970,
+      "sha256": "de3726578b7a93b570ae3c68fb52426af9dc6410384df3d90cb98205d8e6b43c",
+      "runtimeMapped": 0,
+      "gameplayVerified": 0
+    },
+    {
+      "state": "KS",
+      "observed": 740,
+      "geometryReady": 740,
+      "file": "KS.geojson.gz",
+      "bytes": 205832,
+      "sha256": "796617e6343995d0b0036d82f1c38511b77d8c8da1fa65b6f16188cf1bd4c24e",
+      "runtimeMapped": 0,
+      "gameplayVerified": 0
+    },
+    {
+      "state": "KY",
+      "observed": 555,
+      "geometryReady": 555,
+      "file": "KY.geojson.gz",
+      "bytes": 313194,
+      "sha256": "5a44e8511e10ef708fc5d682809272421df0285b62ad96718ab6de6c79e89fb0",
+      "runtimeMapped": 0,
+      "gameplayVerified": 0
+    },
+    {
+      "state": "LA",
+      "observed": 484,
+      "geometryReady": 484,
+      "file": "LA.geojson.gz",
+      "bytes": 240815,
+      "sha256": "694faf1d1bb481ee3d91fd9d4ab33a6109e8e33a60afd1695a19d85ce4b1135b",
+      "runtimeMapped": 0,
+      "gameplayVerified": 0
+    },
+    {
+      "state": "MA",
+      "observed": 248,
+      "geometryReady": 248,
+      "file": "MA.geojson.gz",
+      "bytes": 106151,
+      "sha256": "9b1f44d817b6b9c6218b81ef20bd52d8614ff493b6ec8ec5cf64a0a07adf668c",
+      "runtimeMapped": 0,
+      "gameplayVerified": 0
+    },
+    {
+      "state": "MD",
+      "observed": 536,
+      "geometryReady": 536,
+      "file": "MD.geojson.gz",
+      "bytes": 242874,
+      "sha256": "ee4d4e75905ca48d51bba53853b72079ecfde4c365264b259df6d5ce2bff5db8",
+      "runtimeMapped": 0,
+      "gameplayVerified": 0
+    },
+    {
+      "state": "ME",
+      "observed": 155,
+      "geometryReady": 155,
+      "file": "ME.geojson.gz",
+      "bytes": 63371,
+      "sha256": "315c4b32521dad941a2fdabce04963f134b62ba7af642319d610a7a19ffad85b",
+      "runtimeMapped": 0,
+      "gameplayVerified": 0
+    },
+    {
+      "state": "MI",
+      "observed": 745,
+      "geometryReady": 745,
+      "file": "MI.geojson.gz",
+      "bytes": 233089,
+      "sha256": "2d8fd13c1ab32b9b28e824467175886ba988dfc82a07c1987e7f13e6819f442c",
+      "runtimeMapped": 0,
+      "gameplayVerified": 0
+    },
+    {
+      "state": "MN",
+      "observed": 916,
+      "geometryReady": 916,
+      "file": "MN.geojson.gz",
+      "bytes": 276558,
+      "sha256": "93b7b7ad285cf3e2053757edf81f3ec6dbbc8ee80730d6ab7d5167e0f00d5a3c",
+      "runtimeMapped": 0,
+      "gameplayVerified": 0
+    },
+    {
+      "state": "MO",
+      "observed": 1081,
+      "geometryReady": 1081,
+      "file": "MO.geojson.gz",
+      "bytes": 401623,
+      "sha256": "d5a356b464aef18ae704dd59caf25a0d19b25ca373c009d849ff73123fd7a467",
+      "runtimeMapped": 0,
+      "gameplayVerified": 0
+    },
+    {
+      "state": "MP",
+      "observed": 135,
+      "geometryReady": 135,
+      "file": "MP.geojson.gz",
+      "bytes": 25590,
+      "sha256": "49a756a64224801333ed42087ed611de23643f9613da4ec0ae8609c81c4da921",
+      "runtimeMapped": 0,
+      "gameplayVerified": 0
+    },
+    {
+      "state": "MS",
+      "observed": 427,
+      "geometryReady": 427,
+      "file": "MS.geojson.gz",
+      "bytes": 151954,
+      "sha256": "289d64163ffc579a896770a70807f76c0a2b7e921ad65a78acb59932b0082a45",
+      "runtimeMapped": 0,
+      "gameplayVerified": 0
+    },
+    {
+      "state": "MT",
+      "observed": 497,
+      "geometryReady": 497,
+      "file": "MT.geojson.gz",
+      "bytes": 204403,
+      "sha256": "b7d89e4a741c53fd15a78c56ddd5b6ff5e446904ab64dd4f30d1509e544d8774",
+      "runtimeMapped": 0,
+      "gameplayVerified": 0
+    },
+    {
+      "state": "NC",
+      "observed": 776,
+      "geometryReady": 776,
+      "file": "NC.geojson.gz",
+      "bytes": 783256,
+      "sha256": "5157991b3d8798f27aadc862a0ad08113f2eca426bc5ac42a5fc6d4fe4dd91d9",
+      "runtimeMapped": 0,
+      "gameplayVerified": 0
+    },
+    {
+      "state": "ND",
+      "observed": 406,
+      "geometryReady": 406,
+      "file": "ND.geojson.gz",
+      "bytes": 74812,
+      "sha256": "d6e247dce928abab75f4a62ea8a4d9111bebaa09543c64a266e50e9ac643bdd1",
+      "runtimeMapped": 0,
+      "gameplayVerified": 0
+    },
+    {
+      "state": "NE",
+      "observed": 593,
+      "geometryReady": 593,
+      "file": "NE.geojson.gz",
+      "bytes": 130851,
+      "sha256": "1edf5f39594afa80c126814687338dd0867e8aea28a7be1f379bd0adc85b0a75",
+      "runtimeMapped": 0,
+      "gameplayVerified": 0
+    },
+    {
+      "state": "NH",
+      "observed": 100,
+      "geometryReady": 100,
+      "file": "NH.geojson.gz",
+      "bytes": 36892,
+      "sha256": "d9e77ec26d417e2ac25d8b3e0a02526dcc7c7561fc6426591c7fdf6c3d2871a9",
+      "runtimeMapped": 0,
+      "gameplayVerified": 0
+    },
+    {
+      "state": "NJ",
+      "observed": 700,
+      "geometryReady": 700,
+      "file": "NJ.geojson.gz",
+      "bytes": 211524,
+      "sha256": "1394cfa071bcba43e3e0069296450a4e76f6ad67139156752c1bb5f60f036948",
+      "runtimeMapped": 0,
+      "gameplayVerified": 0
+    },
+    {
+      "state": "NM",
+      "observed": 528,
+      "geometryReady": 528,
+      "file": "NM.geojson.gz",
+      "bytes": 229533,
+      "sha256": "f53ffd26774d22b3b8be09f319342064033097eb22fdc50b591ff2167700bbad",
+      "runtimeMapped": 0,
+      "gameplayVerified": 0
+    },
+    {
+      "state": "NV",
+      "observed": 138,
+      "geometryReady": 138,
+      "file": "NV.geojson.gz",
+      "bytes": 86699,
+      "sha256": "39675befdf1f10692e8cfb0626397a9d70d7031d3060e9a04fe7f7820134571b",
+      "runtimeMapped": 0,
+      "gameplayVerified": 0
+    },
+    {
+      "state": "NY",
+      "observed": 1293,
+      "geometryReady": 1293,
+      "file": "NY.geojson.gz",
+      "bytes": 419133,
+      "sha256": "abfda7122be61b41af63414eb687a48b199f3967dbecb1d2ff61f275f80d14c5",
+      "runtimeMapped": 0,
+      "gameplayVerified": 0
+    },
+    {
+      "state": "OH",
+      "observed": 1265,
+      "geometryReady": 1265,
+      "file": "OH.geojson.gz",
+      "bytes": 539585,
+      "sha256": "2ea3d834a7257f29d44b7f586bd12aabf6cc348d5bad62cde121a59d5afed860",
+      "runtimeMapped": 0,
+      "gameplayVerified": 0
+    },
+    {
+      "state": "OK",
+      "observed": 846,
+      "geometryReady": 846,
+      "file": "OK.geojson.gz",
+      "bytes": 339659,
+      "sha256": "ebedbd1e6a2241aa46babd622c43e7d49c89f00721f45f41718c363f93077456",
+      "runtimeMapped": 0,
+      "gameplayVerified": 0
+    },
+    {
+      "state": "OR",
+      "observed": 426,
+      "geometryReady": 426,
+      "file": "OR.geojson.gz",
+      "bytes": 222505,
+      "sha256": "5150ecdd04581f998299d9abcee643d9a6d1e740a970fac317d6c7dcfb2bd2c0",
+      "runtimeMapped": 0,
+      "gameplayVerified": 0
+    },
+    {
+      "state": "PA",
+      "observed": 2003,
+      "geometryReady": 2003,
+      "file": "PA.geojson.gz",
+      "bytes": 455679,
+      "sha256": "a5c192fece16cd00ad4e5c98f1ee2b0740cb9c0e35a2d45bb72937e4cb1dadb4",
+      "runtimeMapped": 0,
+      "gameplayVerified": 0
+    },
+    {
+      "state": "PR",
+      "observed": 292,
+      "geometryReady": 292,
+      "file": "PR.geojson.gz",
+      "bytes": 81638,
+      "sha256": "b07fa73f6c71b5ae7742f5349ffaf2a4e05b9d09dbbb9b1fd37988187ba6e41b",
+      "runtimeMapped": 0,
+      "gameplayVerified": 0
+    },
+    {
+      "state": "RI",
+      "observed": 36,
+      "geometryReady": 36,
+      "file": "RI.geojson.gz",
+      "bytes": 17900,
+      "sha256": "b42a4346a1e3b0f852d9bd59b1f80f3fcff52a2714295f385db4c907b881951d",
+      "runtimeMapped": 0,
+      "gameplayVerified": 0
+    },
+    {
+      "state": "SC",
+      "observed": 475,
+      "geometryReady": 475,
+      "file": "SC.geojson.gz",
+      "bytes": 428723,
+      "sha256": "3350fef1d27553d82d3bae06172b0bfd0e895b3e4d8b5e426985e665b4869129",
+      "runtimeMapped": 0,
+      "gameplayVerified": 0
+    },
+    {
+      "state": "SD",
+      "observed": 485,
+      "geometryReady": 485,
+      "file": "SD.geojson.gz",
+      "bytes": 108437,
+      "sha256": "bffe5d5d279fe2876e9896d0368478d01b7dadd6dd46ac5b343461281fcad606",
+      "runtimeMapped": 0,
+      "gameplayVerified": 0
+    },
+    {
+      "state": "TN",
+      "observed": 504,
+      "geometryReady": 504,
+      "file": "TN.geojson.gz",
+      "bytes": 428620,
+      "sha256": "ead5368868c9db795a0412d2151038bd0b573b08bec83e9bd78d035ef9896c5e",
+      "runtimeMapped": 0,
+      "gameplayVerified": 0
+    },
+    {
+      "state": "TX",
+      "observed": 1863,
+      "geometryReady": 1863,
+      "file": "TX.geojson.gz",
+      "bytes": 1143711,
+      "sha256": "e2c51b17f5b3bd71627721b7956eefb74ca6a1209a32eab5ed1a1416ff934a10",
+      "runtimeMapped": 0,
+      "gameplayVerified": 0
+    },
+    {
+      "state": "UT",
+      "observed": 334,
+      "geometryReady": 334,
+      "file": "UT.geojson.gz",
+      "bytes": 174162,
+      "sha256": "6df168e1031162f64a9a1351e4be2070f02d63a7a30247430ca1f4d999da254b",
+      "runtimeMapped": 0,
+      "gameplayVerified": 0
+    },
+    {
+      "state": "VA",
+      "observed": 700,
+      "geometryReady": 700,
+      "file": "VA.geojson.gz",
+      "bytes": 284204,
+      "sha256": "1972f3cf56693a6e068065f80cd6fb0eb093b6917df4bb30b7d4559430b75377",
+      "runtimeMapped": 0,
+      "gameplayVerified": 0
+    },
+    {
+      "state": "VI",
+      "observed": 10,
+      "geometryReady": 10,
+      "file": "VI.geojson.gz",
+      "bytes": 4683,
+      "sha256": "c4321b68320890dfe70f957c9b9e508f9cffdb9395777bd68bc2299d8a225f07",
+      "runtimeMapped": 0,
+      "gameplayVerified": 0
+    },
+    {
+      "state": "VT",
+      "observed": 180,
+      "geometryReady": 180,
+      "file": "VT.geojson.gz",
+      "bytes": 49478,
+      "sha256": "34c7cc9392873d2cf46a8289ebb85c59c88e6826e982f82acf6390bfef585b6c",
+      "runtimeMapped": 0,
+      "gameplayVerified": 0
+    },
+    {
+      "state": "WA",
+      "observed": 639,
+      "geometryReady": 639,
+      "file": "WA.geojson.gz",
+      "bytes": 307049,
+      "sha256": "b5317640a40549aa8af7f2e1df55af9e99b8f3e54a2e29b14223f267c89edc70",
+      "runtimeMapped": 0,
+      "gameplayVerified": 0
+    },
+    {
+      "state": "WI",
+      "observed": 808,
+      "geometryReady": 808,
+      "file": "WI.geojson.gz",
+      "bytes": 360808,
+      "sha256": "942872e822b5fdd8bbe5035c7dd33dfb65311bb3b288879b6fcd9adb4767933f",
+      "runtimeMapped": 0,
+      "gameplayVerified": 0
+    },
+    {
+      "state": "WV",
+      "observed": 439,
+      "geometryReady": 439,
+      "file": "WV.geojson.gz",
+      "bytes": 168896,
+      "sha256": "f61499f6668a33c4ee0ba711503ec677d7463e8bf17a0962e2664e300d4f1bf4",
+      "runtimeMapped": 0,
+      "gameplayVerified": 0
+    },
+    {
+      "state": "WY",
+      "observed": 205,
+      "geometryReady": 205,
+      "file": "WY.geojson.gz",
+      "bytes": 93452,
+      "sha256": "00b1d1e98cc49c5ca4758ef1e32d8dfb18a8e05a1683d92816176c5c7c3bb202",
+      "runtimeMapped": 0,
+      "gameplayVerified": 0
+    }
+  ],
+  "runtimeMapped": 0,
+  "gameplayVerified": 0,
+  "newCivicResources": 0,
+  "newPlayableStreetIdentities": 0,
+  "kcSourcePlaceGEOID": "2938000",
+  "coverageKind": "offline civic thematic municipal/place boundary reference; no runtime activation",
+  "privacy": "official public place boundaries and identifiers only; no address, private person, or player data",
+  "metadataEvidence": {
+    "requested": "https://www.census.gov/geographies/mapping-files/2025/geo/carto-boundary-file.html",
+    "status": 200,
+    "finalURL": "https://www.census.gov/geographies/mapping-files/2025/geo/carto-boundary-file.html",
+    "contentType": "text/html; charset=UTF-8",
+    "sha256": "120f9f38f4f6905b006732a9c56d2783c0ebf563254a2a48224ccb1e2643c1c5",
+    "bytes": 1049613,
+    "error": ""
+  },
+  "termsEvidence": {
+    "requested": "https://www.census.gov/topics/research/research-transparency-public-access/open-data.html",
+    "status": 200,
+    "finalURL": "https://www.census.gov/topics/research/research-transparency-public-access/open-data.html",
+    "contentType": "text/html; charset=UTF-8",
+    "sha256": "b685a3216f894865404eb65587641315a572b9ca5ee52d0ef6b459b5ddda6ea7",
+    "bytes": 333973,
+    "error": ""
+  }
+}

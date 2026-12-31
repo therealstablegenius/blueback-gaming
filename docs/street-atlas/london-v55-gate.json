@@ -1,0 +1,198 @@
+{
+  "version": 55,
+  "baselineCommit": "59900bf24b5dafde1ea1c76932832048156ce574",
+  "candidateSourceBase": "c3cb937884b59a20dc86fc6e05ee00a8b7a8c26e",
+  "city": "ldn",
+  "identified": 976,
+  "newIdentities": 0,
+  "newlyMapped": 9,
+  "sourceWays": 85,
+  "heldWays": {
+    "19545041": "baseline centerline samples already labeled and collision-clear; no duplication",
+    "19545043": "baseline centerline samples already labeled and collision-clear; no duplication",
+    "35901233": "baseline centerline samples already labeled and collision-clear; no duplication",
+    "47007079": "baseline centerline samples already labeled and collision-clear; no duplication",
+    "51979800": "road class or source note",
+    "52066806": "road class or source note; restriction",
+    "60273940": "road class or source note",
+    "61995638": "road class or source note; restriction",
+    "126427012": "restriction",
+    "156043630": "road class or source note; restriction",
+    "156052877": "road class or source note; restriction",
+    "183499315": "road class or source note",
+    "184841492": "baseline centerline samples already labeled and collision-clear; no duplication",
+    "206416997": "road class or source note; restriction",
+    "206418726": "road class or source note",
+    "215643450": "road class or source note",
+    "216997282": "baseline centerline samples already labeled and collision-clear; no duplication",
+    "237742801": "road class or source note; restriction",
+    "243511079": "road class or source note",
+    "244641195": "road class or source note",
+    "245601870": "road class or source note; restriction",
+    "318359974": "baseline centerline samples already labeled and collision-clear; no duplication",
+    "318359976": "baseline centerline samples already labeled and collision-clear; no duplication",
+    "318359978": "baseline centerline samples already labeled and collision-clear; no duplication",
+    "318835971": "baseline centerline samples already labeled and collision-clear; no duplication",
+    "406735799": "restriction",
+    "444829918": "road class or source note; restriction",
+    "507948581": "baseline centerline samples already labeled and collision-clear; no duplication",
+    "507948582": "baseline centerline samples already labeled and collision-clear; no duplication",
+    "507948588": "baseline centerline samples already labeled and collision-clear; no duplication",
+    "507948589": "baseline centerline samples already labeled and collision-clear; no duplication",
+    "507949954": "baseline centerline samples already labeled and collision-clear; no duplication",
+    "507959018": "baseline centerline samples already labeled and collision-clear; no duplication",
+    "507998510": "baseline centerline samples already labeled and collision-clear; no duplication",
+    "524789883": "baseline centerline samples already labeled and collision-clear; no duplication",
+    "524789884": "baseline centerline samples already labeled and collision-clear; no duplication",
+    "557185026": "baseline centerline samples already labeled and collision-clear; no duplication",
+    "557185046": "baseline centerline samples already labeled and collision-clear; no duplication",
+    "557197339": "baseline centerline samples already labeled and collision-clear; no duplication",
+    "564893442": "baseline centerline samples already labeled and collision-clear; no duplication",
+    "670613147": "road class or source note",
+    "687867571": "road class or source note",
+    "687867573": "road class or source note",
+    "687867574": "road class or source note",
+    "687867575": "road class or source note",
+    "687867576": "road class or source note",
+    "687867577": "road class or source note",
+    "697252913": "baseline centerline samples already labeled and collision-clear; no duplication",
+    "697659444": "road class or source note",
+    "697659447": "road class or source note",
+    "784644555": "baseline centerline samples already labeled and collision-clear; no duplication",
+    "971616048": "road class or source note; restriction",
+    "971616053": "road class or source note; restriction",
+    "971902660": "road class or source note; restriction",
+    "971902661": "road class or source note; restriction",
+    "971902662": "road class or source note; restriction",
+    "971954889": "road class or source note; restriction",
+    "1018387287": "road class or source note",
+    "1018387288": "road class or source note",
+    "1052168030": "road class or source note",
+    "1052168031": "road class or source note",
+    "1053164441": "road class or source note",
+    "1054548780": "road class or source note",
+    "1064845341": "baseline centerline samples already labeled and collision-clear; no duplication",
+    "1064845846": "baseline centerline samples already labeled and collision-clear; no duplication",
+    "1064846177": "baseline centerline samples already labeled and collision-clear; no duplication",
+    "1068268854": "baseline centerline samples already labeled and collision-clear; no duplication",
+    "1068268855": "baseline centerline samples already labeled and collision-clear; no duplication",
+    "1069542818": "road class or source note",
+    "1069542858": "road class or source note; restriction",
+    "1069976324": "road class or source note",
+    "1080155807": "restriction",
+    "1080156034": "restriction",
+    "1098826623": "road class or source note",
+    "1098830477": "baseline centerline samples already labeled and collision-clear; no duplication",
+    "1098830478": "baseline centerline samples already labeled and collision-clear; no duplication",
+    "1098830479": "baseline centerline samples already labeled and collision-clear; no duplication",
+    "1193723213": "road class or source note",
+    "1211247895": "restriction",
+    "1217910151": "road class or source note",
+    "1217910152": "road class or source note",
+    "1242702170": "baseline centerline samples already labeled and collision-clear; no duplication",
+    "1263993681": "road class or source note",
+    "1336818432": "road class or source note",
+    "1353658508": "road class or source note",
+    "1353722381": "road class or source note",
+    "1371184962": "baseline centerline samples already labeled and collision-clear; no duplication",
+    "1379400804": "road class or source note",
+    "1414990140": "baseline centerline samples already labeled and collision-clear; no duplication",
+    "1563931902": "restriction"
+  },
+  "playableBboxWgs84": [
+    -0.1295,
+    51.499,
+    -0.073,
+    51.514
+  ],
+  "cityProfile": "axiom0-casino/floor/truth-ave-city.js",
+  "cityProfileSha256": "dc620dcddd812649e3b809a2dd1a2b8165c7005e6c003ea6a1fa0ad223053fa6",
+  "centerlinePackSha256": "d2f8ac66a3d65e4f548e01fd139303f36382d91f6e546f47b5f4e4c89a7eef75",
+  "sourceReviewSha256": "1fb53e8f5aa282ec1306882c99734e966a0f1adb83066a3a44b7623b6778193c",
+  "scope": "In-bound partial surface centerlines only. No route, access, lane, grade, direction or whole-road certification.",
+  "baselineCheckpoints": {
+    "total": 1120,
+    "exact": 0,
+    "blocked": 138,
+    "roundtripFailures": 0
+  },
+  "layouts": {
+    "desktop": {
+      "sourceCheckpoints": {
+        "total": 1120,
+        "exact": 1120,
+        "blocked": 0,
+        "roundtripFailures": 0
+      },
+      "preexistingCheckpoints": {
+        "total": 390,
+        "exact": 390,
+        "blocked": 0,
+        "roundtripFailures": 0
+      },
+      "v53RegressionCheckpoints": {
+        "total": 1270,
+        "exact": 1270,
+        "blocked": 0,
+        "roundtripFailures": 0
+      },
+      "v53ControlCheckpoints": {
+        "total": 815,
+        "exact": 815,
+        "blocked": 0,
+        "roundtripFailures": 0
+      },
+      "isolatedContinuationFilterPassed": true,
+      "walkingDrivingTest": "Redcross Way; character 15.226 m, vehicle 6.803 m; simulated movement only",
+      "junctionTest": "Old Palace Yard / St. Margaret Street exact source legs and cross labels"
+    },
+    "touch": {
+      "sourceCheckpoints": {
+        "total": 1120,
+        "exact": 1120,
+        "blocked": 0,
+        "roundtripFailures": 0
+      },
+      "preexistingCheckpoints": {
+        "total": 390,
+        "exact": 390,
+        "blocked": 0,
+        "roundtripFailures": 0
+      },
+      "v53RegressionCheckpoints": {
+        "total": 1270,
+        "exact": 1270,
+        "blocked": 0,
+        "roundtripFailures": 0
+      },
+      "v53ControlCheckpoints": {
+        "total": 815,
+        "exact": 815,
+        "blocked": 0,
+        "roundtripFailures": 0
+      },
+      "isolatedContinuationFilterPassed": true,
+      "walkingDrivingTest": "Redcross Way; character 15.226 m, vehicle 6.803 m; simulated movement only",
+      "junctionTest": "Old Palace Yard / St. Margaret Street exact source legs and cross labels"
+    }
+  },
+  "initialTimeout": "First desktop junction HUD wait timed out although telemetry matched; complete isolated retry passed both layouts, prior controls also passed.",
+  "rebasedConfirmation": {
+    "base": "3c91e971a72c5b2570508d7b0218ece8703bcf67",
+    "layouts": {
+      "desktop": {
+        "total": 1120,
+        "exact": 1120,
+        "blocked": 0,
+        "roundtripFailures": 0
+      },
+      "touch": {
+        "total": 1120,
+        "exact": 1120,
+        "blocked": 0,
+        "roundtripFailures": 0
+      }
+    },
+    "movementJunctionContinuationPassed": true
+  }
+}

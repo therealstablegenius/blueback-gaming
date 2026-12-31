@@ -1,0 +1,165 @@
+/**
+ * KC-3D LAW ENFORCEMENT ENGINE — overlay styles.
+ * Howard's kit (2026-12-28: src/ui/enforcement.css), applied as written.
+ * ONE adaptation, marked per his instruction: the kit's global `button` rule is
+ * scoped to the enforcement overlays (.officer-panel / .court-drawer) so it cannot
+ * restyle the floor's own buttons. [BUILD-COMPLETED — scoping only; no restyle.]
+ */
+:root {
+  --hud-bg: rgba(11, 15, 23, 0.92);
+  --hud-surface: rgba(20, 27, 40, 0.96);
+  --hud-border: rgba(120, 162, 214, 0.28);
+  --hud-text: #e6edf7;
+  --hud-muted: #94a3b8;
+  --hud-accent: #38bdf8;
+  --hud-warn: #f59e0b;
+  --hud-danger: #ef4444;
+  --hud-ok: #22c55e;
+}
+
+.hud-jurisdiction-banner {
+  position: fixed;
+  top: 16px;
+  left: 50%;
+  transform: translateX(-50%);
+  z-index: 40;
+  padding: 10px 18px;
+  border-radius: 6px;
+  background: var(--hud-bg);
+  border: 1px solid var(--hud-accent);
+  color: var(--hud-text);
+  font: 600 13px/1.2 system-ui, -apple-system, sans-serif;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+  box-shadow: 0 10px 28px rgba(0, 0, 0, 0.45);
+}
+
+.officer-panel,
+.court-drawer {
+  background: var(--hud-surface);
+  border: 1px solid var(--hud-border);
+  border-radius: 8px;
+  color: var(--hud-text);
+  padding: 16px;
+  max-width: 560px;
+  box-shadow: 0 16px 40px rgba(0, 0, 0, 0.55);
+}
+
+.officer-panel header {
+  font-size: 15px;
+  font-weight: 700;
+  border-bottom: 1px solid var(--hud-border);
+  padding-bottom: 8px;
+  margin-bottom: 10px;
+}
+
+.officer-panel .voice-line {
+  margin: 0 0 12px;
+  padding: 10px 12px;
+  border-left: 3px solid var(--hud-warn);
+  background: rgba(245, 158, 11, 0.08);
+  color: #fef3c7;
+  font-style: italic;
+}
+
+.officer-panel dl {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 8px 14px;
+  margin: 0 0 14px;
+}
+
+.officer-panel dt {
+  font-size: 11px;
+  text-transform: uppercase;
+  color: var(--hud-muted);
+}
+
+.officer-panel dd {
+  margin: 2px 0 0;
+  font-weight: 600;
+}
+
+.actions,
+.docket-row {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  align-items: center;
+  justify-content: space-between;
+}
+
+.docket-row {
+  padding: 10px 12px;
+  border-radius: 6px;
+  background: rgba(11, 15, 23, 0.72);
+  border: 1px solid var(--hud-border);
+  margin-bottom: 8px;
+}
+
+.officer-panel button,
+.court-drawer button {
+  cursor: pointer;
+  border-radius: 5px;
+  border: 1px solid var(--hud-border);
+  background: rgba(56, 189, 248, 0.14);
+  color: var(--hud-text);
+  padding: 7px 12px;
+  font-size: 12px;
+  font-weight: 600;
+}
+
+.officer-panel button:hover,
+.court-drawer button:hover {
+  border-color: var(--hud-accent);
+  background: rgba(56, 189, 248, 0.25);
+}
+
+.court-drawer select {
+  background: rgba(11, 15, 23, 0.92);
+  color: var(--hud-text);
+  border: 1px solid var(--hud-border);
+  border-radius: 5px;
+  padding: 6px 10px;
+  font-size: 12px;
+}
+
+.sr-only {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  padding: 0;
+  margin: -1px;
+  overflow: hidden;
+  clip: rect(0, 0, 0, 0);
+  border: 0;
+}
+
+.tactical-strip {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  margin-bottom: 10px;
+}
+
+.tactical-badge {
+  font-size: 10px;
+  font-weight: 700;
+  letter-spacing: 0.05em;
+  text-transform: uppercase;
+  padding: 3px 7px;
+  border-radius: 4px;
+  border: 1px solid var(--hud-border);
+  background: rgba(11, 15, 23, 0.85);
+  color: var(--hud-accent);
+}
+
+.tactical-badge.tier {
+  color: var(--hud-warn);
+  border-color: rgba(245, 158, 11, 0.45);
+}
+
+.tactical-badge.safe {
+  color: var(--hud-ok);
+  border-color: rgba(34, 197, 94, 0.45);
+}

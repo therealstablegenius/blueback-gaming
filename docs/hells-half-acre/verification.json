@@ -1,0 +1,18 @@
+{
+  "status": "PASS",
+  "wav_count": 20,
+  "stems": 5,
+  "one_shots": 15,
+  "format": "48,000 Hz / signed 24-bit PCM / stereo",
+  "all_ffmpeg_decoded": true,
+  "peak_dbfs_max": -2.53,
+  "sample_peak_clipping": false,
+  "total_asset_duration_sec": 109.1,
+  "verified_fridge_fundamental_hz": 60.0,
+  "markers": 23,
+  "marker_spacing_seconds": 15,
+  "marker_total_seconds": 345,
+  "automation_points": 3,
+  "hardware_test": "not run; Pi 5, MPC/MV and DAW not connected",
+  "notes": "Peak is measured sample peak, not true peak; loudness/mastering not certified. These are guide assets. Several labels imply foley or processing not actually synthesized."
+}

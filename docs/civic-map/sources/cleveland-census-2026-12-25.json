@@ -1,0 +1,42 @@
+{
+  "result": {
+    "input": {
+      "address": {
+        "address": "4211 Cleveland Ave, Kansas City, MO 64130"
+      },
+      "benchmark": {
+        "isDefault": true,
+        "benchmarkDescription": "Public Address Ranges - Current Benchmark",
+        "id": "4",
+        "benchmarkName": "Public_AR_Current"
+      }
+    },
+    "addressMatches": [
+      {
+        "tigerLine": {
+          "side": "L",
+          "tigerLineId": "91452971"
+        },
+        "coordinates": {
+          "x": -94.539991087502,
+          "y": 39.049361050997
+        },
+        "addressComponents": {
+          "zip": "64130",
+          "streetName": "CLEVELAND",
+          "preType": "",
+          "city": "KANSAS CITY",
+          "preDirection": "",
+          "suffixDirection": "",
+          "fromAddress": "4101",
+          "state": "MO",
+          "suffixType": "AVE",
+          "toAddress": "4299",
+          "suffixQualifier": "",
+          "preQualifier": ""
+        },
+        "matchedAddress": "4211 CLEVELAND AVE, KANSAS CITY, MO, 64130"
+      }
+    ]
+  }
+}

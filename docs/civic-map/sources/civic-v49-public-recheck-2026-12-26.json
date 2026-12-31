@@ -1,0 +1,41 @@
+{
+  "main": "ec0dc6c1613971b0f9ca4aa912d36900f2c49235",
+  "publicBuildStart": "ec0dc6c1613971b0f9ca4aa912d36900f2c49235",
+  "publicBuildEnd": "ec0dc6c1613971b0f9ca4aa912d36900f2c49235",
+  "rows": [
+    {
+      "path": "/kc-3d",
+      "http": "200\thttps://bluebackgaming.com/casino-floor/kc-3d.html\ttext/html",
+      "returncode": 0,
+      "sha256": "f645b5076fbba55ac5ed6130fd32494161e2a3d74235106148ec51c2ed254970"
+    },
+    {
+      "path": "/casino-floor/kc-civic-data.js",
+      "http": "200\thttps://bluebackgaming.com/casino-floor/kc-civic-data.js\ttext/javascript",
+      "returncode": 0,
+      "sha256": "e7c568d09bbfa45fc09c307dc16e5e16fb2d8a456d42ebc5995386ddbc60e91c",
+      "sourceMatch": true
+    },
+    {
+      "path": "/casino-floor/kc-civic.js",
+      "http": "200\thttps://bluebackgaming.com/casino-floor/kc-civic.js\ttext/javascript",
+      "returncode": 0,
+      "sha256": "2651b3dc76c958b6ceb6b1632303b3147827f35dacd9a286454a30ddb5f7e707",
+      "sourceMatch": true
+    },
+    {
+      "path": "/casino-floor/kc-third-tour.js",
+      "http": "200\thttps://bluebackgaming.com/casino-floor/kc-third-tour.js\ttext/javascript",
+      "returncode": 0,
+      "sha256": "26f0cac703075bade995f3d1ac67715b41c28bddf2fa8a8e14d5b92857b03dcc",
+      "sourceMatch": true
+    },
+    {
+      "path": "/casino-floor/kc-3d.js",
+      "http": "200\thttps://bluebackgaming.com/casino-floor/kc-3d.js\ttext/javascript",
+      "returncode": 0,
+      "sha256": "d1810bb2d511bf6e4599d3bc815b6a208e1fc612e95728bd354b88250c33f66a",
+      "sourceMatch": true
+    }
+  ]
+}

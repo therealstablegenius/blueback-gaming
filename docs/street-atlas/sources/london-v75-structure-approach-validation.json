@@ -1,0 +1,32 @@
+{
+  "counts": {
+    "bridge_pairs": 46,
+    "distinct_bridge_source_names": 15,
+    "exact_nodes": 352,
+    "existing_identity_associations": 145,
+    "held": 341,
+    "name_change_pairs": 34,
+    "offline_name_change_pairs": 32,
+    "offline_pairs": 321,
+    "pairs": 364,
+    "reference_eligible": 23,
+    "review_eligible_identity_associations": 10,
+    "source_ways": 570,
+    "tunnel_pairs": 318
+  },
+  "gameplay_verified": 0,
+  "hold_reason_counts": {
+    "deflection-over-30-degrees-held": 29,
+    "direction-unknown-or-conflicting-held": 311,
+    "no-existing-inventory-association-held": 81,
+    "non-motor-road-class-held": 261,
+    "offline-boundary-held": 43,
+    "source-access-policy-held": 25,
+    "source-node-policy-held": 16
+  },
+  "independent_source_nodes": 352,
+  "independent_source_ways": 5375,
+  "new_playable_identities": 0,
+  "passed": true,
+  "runtime_mapped": 0
+}

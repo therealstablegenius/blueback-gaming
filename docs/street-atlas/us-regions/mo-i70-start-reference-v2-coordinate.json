@@ -1,0 +1,10 @@
+{
+  "passed": true,
+  "distinctReferenceCandidates": 505,
+  "maxRouteGPSRoundtripDegrees": 0,
+  "minSimulatedStepM": 1.048503182619047,
+  "maxSimulatedStepM": 1.0990087646936402,
+  "runtimeMapped": 0,
+  "gameplayVerified": 0,
+  "limitations": "route function arithmetic only, not activation, lane collisions, actual movement or safe spawn"
+}

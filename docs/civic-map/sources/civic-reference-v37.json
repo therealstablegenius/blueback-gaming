@@ -1,0 +1,132 @@
+{
+  "version": 37,
+  "date": "2026-12-25",
+  "references": [
+    {
+      "group": "Missouri",
+      "name": "Missouri environmental public health tracking",
+      "description": "Official aggregate environmental health maps and data; source dates vary; not individual records or current clinical information",
+      "url": "https://health.mo.gov/data-dashboards-tools/mophims-missouri-public-health-information-management-system/environmental-tracking",
+      "finalURL": "https://health.mo.gov/data-dashboards-tools/mophims-missouri-public-health-information-management-system/environmental-tracking",
+      "publisher": "Missouri Department of Health and Senior Services",
+      "coverage": "Missouri statewide and aggregate local geographies",
+      "response": 200,
+      "sha256AtReview": "4b4c8353732f5004bb957bae04574dcd08852a02bdff9b7a9b816e4a56ed208c",
+      "termsURL": "https://health.mo.gov/about-dhss/notice-privacy-practices",
+      "termsResponse": 200,
+      "termsSHA256": "2bdcc0e2a124ebea5f1a9f389eadbf18e3bc2a48345b29e11b21f9b1a2da68b1",
+      "termsScope": "Official outbound static link only. No copied records, maps, coordinates or data; dataset-specific terms apply before acquisition.",
+      "datasetId": "Missouri Environmental Public Health Tracking (EPHT); multiple datasets",
+      "sourceDate": "Publisher checked 2026-12-25; data years vary",
+      "crs": "Not applicable to static link; any linked dataset has its own CRS",
+      "reviewDate": "2026-12-25",
+      "integration": "static-link",
+      "importedRecords": 0,
+      "additionalPolicy": {
+        "requested": "https://health.mo.gov/conditions-and-diseases/communicable-diseases/data-release-policy",
+        "status": 200,
+        "finalURL": "https://health.mo.gov/conditions-diseases/communicable-diseases/data-release-policy-cd",
+        "contentType": "text/html; charset=utf-8",
+        "sha256": "67363eb11742451ac59dc854d5dac8094f4a5eca527e11adfbda5a54e49022e8",
+        "bytes": 107571,
+        "error": ""
+      }
+    },
+    {
+      "group": "Federal",
+      "name": "Census 2025 cartographic boundaries",
+      "description": "Official simplified boundaries for thematic maps; not survey, legal parcel or road navigation geometry",
+      "url": "https://www.census.gov/geographies/mapping-files/2025/geo/carto-boundary-file.html",
+      "finalURL": "https://www.census.gov/geographies/mapping-files/2025/geo/carto-boundary-file.html",
+      "publisher": "U.S. Census Bureau",
+      "coverage": "United States, DC and published territories; multiple geographic layers",
+      "response": 200,
+      "sha256AtReview": "120f9f38f4f6905b006732a9c56d2783c0ebf563254a2a48224ccb1e2643c1c5",
+      "termsURL": "https://www.census.gov/topics/research/research-transparency-public-access/open-data.html",
+      "termsResponse": 200,
+      "termsSHA256": "b685a3216f894865404eb65587641315a572b9ca5ee52d0ef6b459b5ddda6ea7",
+      "termsScope": "Official outbound static link only. No copied records, maps, coordinates or data; dataset-specific terms apply before acquisition.",
+      "datasetId": "2025 Cartographic Boundary Files; 1:500,000 places archive cb_2025_us_place_500k",
+      "sourceDate": "2025 vintage; archive April 2026",
+      "crs": "Not applicable to static link; any linked dataset has its own CRS",
+      "reviewDate": "2026-12-25",
+      "integration": "static-link",
+      "importedRecords": 0
+    },
+    {
+      "group": "Federal",
+      "name": "CDC PLACES community health data",
+      "description": "Aggregate small-area health estimates and maps; not individual health records or clinical services",
+      "url": "https://www.cdc.gov/places/",
+      "finalURL": "https://www.cdc.gov/places/",
+      "publisher": "Centers for Disease Control and Prevention",
+      "coverage": "USA county, place, census tract and ZCTA aggregate geographies as provided",
+      "response": 200,
+      "sha256AtReview": "7c93980e4fe9dcf2c26307a3382ebe4589668078b544f7835b0d6f2a2d5ea53b",
+      "termsURL": "https://www.cdc.gov/other/agencymaterials.html",
+      "termsResponse": 200,
+      "termsSHA256": "a739f909f94854345557e3a92767848ba3ab07e77629dad34cc36b8181b9977b",
+      "termsScope": "Official outbound static link only. No copied records, maps, coordinates or data; dataset-specific terms apply before acquisition.",
+      "datasetId": "PLACES local data for better health; multiple releases",
+      "sourceDate": "Publisher checked 2026-12-25; dataset release vintages vary",
+      "crs": "Not applicable to static link; any linked dataset has its own CRS",
+      "reviewDate": "2026-12-25",
+      "integration": "static-link",
+      "importedRecords": 0
+    }
+  ],
+  "candidateTotals": {
+    "staticLinks": 218,
+    "tourStops": 44
+  },
+  "held": {
+    "USGS PAD-US": "403 for publisher and terms URL; no integration"
+  },
+  "nationalCoverage": {
+    "newRuntimeMaps": 0,
+    "importedRecords": 0,
+    "offlineCensusPlacesGeometryReady": 32629,
+    "manifest": "civic-places-v1-manifest.json",
+    "allStatesAndDCGeometryReady": 32058,
+    "territoriesGeometryReady": 571,
+    "regions": 56
+  },
+  "existingRechecked": [
+    {
+      "group": "City / regional",
+      "name": "MARC data and maps directory",
+      "description": "Regional publisher directory of city and county profiles, open data and thematic maps; data vintages and terms vary",
+      "url": "https://marc.org/data-and-maps",
+      "finalURL": "https://marc.org/data-and-maps",
+      "publisher": "Mid-America Regional Council",
+      "coverage": "Greater Kansas City regional jurisdiction coverage",
+      "response": 200,
+      "sha256AtReview": "8b7153c60fba3d4dd3b84611598e9cb2ae473b4654d25f884def9e6fbd7d5cfc",
+      "termsURL": "https://marc.org/privacy-policy-and-terms-use",
+      "termsResponse": 200,
+      "termsSHA256": "92f83b625e9956a312f4c0f248b0f19d6a34c7511d9894b95f0b56a857cdcc21",
+      "termsScope": "Official outbound static link only. No copied records, maps, coordinates or data; dataset-specific terms apply before acquisition.",
+      "datasetId": "MARC thematic map and aggregate data directory",
+      "sourceDate": "Publisher checked 2026-12-25; dataset vintages vary",
+      "crs": "Not applicable to static link; any linked dataset has its own CRS",
+      "reviewDate": "2026-12-25",
+      "integration": "static-link",
+      "importedRecords": 0
+    }
+  ],
+  "readOnlyLiveBaseline": {
+    "build": "dcf0c5593686121aa04001a1e0d8db88dc272177",
+    "route": "https://bluebackgaming.com/kc-3d",
+    "status": 200,
+    "modules": {
+      "kc-civic-data.js": {
+        "sha256": "cdb5a6187afc3a182633087a8d9cfc6218f3b519808d3d8cc227ab0a25a4ace6",
+        "matchedMain": true
+      },
+      "kc-third-tour.js": {
+        "sha256": "3c9f36cc016850b0669fb8aaa7eda2899f29e9727b58e34ad3a7c499744f34f9",
+        "matchedMain": true
+      }
+    }
+  }
+}

@@ -1,0 +1,47 @@
+{
+  "version": 60,
+  "sourceReviewSha256": "58b02567247b5485363a3831dd05a2a9ad4e1d8c42c0dad741f3210a5f3e2de6",
+  "centerlinePackSha256": "3b955af453bd671fc53659f06f5d315c88feb8e329d95daad6afa06f0aadd4b7",
+  "structureGraphSha256": "7e2d365d650f0baff36def02520513bfa900ec881f6c65f7ae0244294d2ae240",
+  "newIdentities": 0,
+  "newlyMappedStreetKeys": [
+    "ldn-great_st_thomas_apostle",
+    "ldn-parliament_square",
+    "ldn-parliament_st"
+  ],
+  "candidateNotLive": true,
+  "layouts": {
+    "desktop": {
+      "total": 575,
+      "exact": 575,
+      "blocked": 0,
+      "roundtripFailures": 0
+    },
+    "touch": {
+      "total": 575,
+      "exact": 575,
+      "blocked": 0,
+      "roundtripFailures": 0
+    }
+  },
+  "junctionMovementOnlineFilterPassed": {
+    "desktop": true,
+    "touch": true
+  },
+  "v58ControlLayouts": {
+    "desktop": {
+      "total": 6210,
+      "exact": 6210,
+      "blocked": 0,
+      "roundtripFailures": 0
+    },
+    "touch": {
+      "total": 6210,
+      "exact": 6210,
+      "blocked": 0,
+      "roundtripFailures": 0
+    }
+  },
+  "v58ControlTouchAssetSmokeRetryClean": true,
+  "v58ControlTouchLimitation": "Initial concurrent rebuild caused transient missing asset requests; separate post-build clean touch retry passed."
+}

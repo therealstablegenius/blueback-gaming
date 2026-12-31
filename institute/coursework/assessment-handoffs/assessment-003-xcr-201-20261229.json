@@ -1,0 +1,109 @@
+{
+  "schemaVersion": 1,
+  "id": "BBU-ASMT-003-XCR-201",
+  "version": "0.1.0-reserve",
+  "date": "2026-12-29",
+  "lane": "Assessment",
+  "status": "held-tested-integrated-campus-candidate",
+  "title": "Howard Rice’s Metacognitive Algebra — optional deep practice",
+  "courseId": "XCR-201",
+  "catalogRelationship": "existing plan-only extra-credit outline; no new course ID or registrar promotion",
+  "source": {
+    "repo": "therealstablegenius/blueback-gaming",
+    "parent": "ebcf5fbf4ec10bbc9d662b516992c21ede6064de",
+    "schoolRelease": "194eb8022aa24a0db9316f13481be3345e9e14d1",
+    "mainObserved": "829736141031806d5b3200eb0d256484767776e1",
+    "planPath": "institute/coursework/subjects/extra.md",
+    "planBlob": "f6a31243da5421d30ae8eac9d9336636b2391377",
+    "catalogCrosswalkBlob": "81fa2dae61fb570d35e46f812d9e0eb192b5be6f",
+    "publicBankBlob": "6dc7d2b92cdcb26e520494612178719edba7ea7f",
+    "priorAssessmentId": "BBU-ASMT-002 (preserved separately)"
+  },
+  "catalogProgress": {
+    "newCourses": 0,
+    "newGames": 0,
+    "completedFullLessons": 0,
+    "existingPlanIdPreserved": "XCR-201",
+    "originalFormativeItemsCandidate": 12,
+    "optionalForms": 2,
+    "appliedCapstone": 1,
+    "existingPublicStarterBanksPreserved": 67,
+    "existingPublicStarterQuestionsPreserved": 335,
+    "releasedThisRun": 0,
+    "learnerCompletionMastery": "unknown, no student records accessed"
+  },
+  "learnerDesign": {
+    "level": "suggested grades 7–8 and beginning algebra learners, 20–25 minutes; prerequisite signed arithmetic, distribution, equality",
+    "outcomes": 6,
+    "review": "one worked example with two equivalent solution routes, diagnosis and original substitution; narration transcript plus optional local English voice",
+    "sources": [
+      {
+        "url": "https://www.thecorestandards.org/Math/Content/7/EE/",
+        "applicability": "partial design alignment 7.EE.A.1–2 and 7.EE.B.3–4a; not standards attainment"
+      },
+      {
+        "url": "https://ies.ed.gov/ncee/wwc/practiceguide/20",
+        "applicability": "April 2015, revised January 2019; guidance on worked examples, structure and alternative strategies, with differing evidence levels"
+      }
+    ],
+    "formativeOnly": "6 items per form, each with original answer explanations and corrective methods; target >=5/6 AND item 1 and 5 correct on same complete attempt; no invalid/incomplete score; retry fresh, no attempt averaging or graded credit; optional predicted correct count vs actual; forms parallel by objective only, no empirical equivalence/reliability claim",
+    "capstone": "fictional equal groups, two paths, first error, substitution, prediction comparison; five 0–2 self-rated criteria, >=8/10 and criteria 2 and 4 must be 2; no official grade or submission"
+  },
+  "implementation": {
+    "existingRoutes": "XCR-201 starter remains unchanged; new optional campus routes #practice/XCR-201/deep-a and #practice/XCR-201/deep-b outside simulation rooms and private assessments",
+    "publicBundle": "buildCampus appends independently testable public formative source into its existing allowlisted bu-campus.js. No new runtime asset, route or shared server file. Earlier dynamic-import version passed missing-asset fallback; replaced after exact Azure allowlist and isolated Worker audit found missing root serving.",
+    "privacy": "no new network API, personal fields, local/session storage or official grades; all new results ephemeral, local voice requested only; ordinary campus/enrollment paths unchanged"
+  },
+  "validation": {
+    "baseline": "exact local source snapshot, 26/26 Node catalog/simulation-room/study-pass regressions passed; 67 × 5 public bank; actual buildCampus static output tested",
+    "candidate": "31/31 Node tests passed, including 26 preserved regressions and five new checks; 8,192 complete six-answer vectors (4^6 × 2 forms), 243 complete capstone vectors (3^5), malformed inputs, exact public bundle and no private question serialization; 13 passing vectors per form; 10 rubric pass vectors",
+    "independentAcademicQA": "Different reviewer audited all 12 keys/rationales and capstone, ran 31/31 tests independently before and after intermediate lazy-import fix and again on final embedded module; verified all private graded stems excluded, existing grade banks unchanged, no additional root asset or server route. No source defect blocking reserve. Separate release auditor checked current workflow/publishing path and identified Azure root allowlist and isolated Worker scope; final embedding avoids a shared server change.",
+    "browser": "Actual local Chromium 158.0.8127.0 against exact generated campus build; public hostname simulated solely by Playwright route interception; no request reached live site. Four browser groups passed sequentially.",
+    "browserGroups": [
+      "desktop: 67-course search, original five starter questions, two deep forms, incomplete fail-closed, critical gate, prediction, rubric, retry reset, no API/storage/network writes",
+      "390px touch emulation: no horizontal overflow, six native selections, narration stop/fallback, result",
+      "keyboard: native select, radio, submit, focused result",
+      "direct deep link with only existing campus root assets allowed; all six answers and 6/6 result, no new module request or server route; no errors/blocked requests"
+    ],
+    "notVerified": [
+      "actual audible narration, physical mobile devices, full WCAG/assistive technology audit",
+      "empirical learner mastery/reliability, course completion, actual enrollment",
+      "full shared repository production build, Azure integration, live serving route, private Site source/runtime",
+      "no simulator physics/hardware validation; not applicable to separate formal formative assessment"
+    ]
+  },
+  "release": {
+    "privateSite": "v14 active, custom access rev1 (one authorized user, zero groups/external), source opening blocked by TLS certificate chain; no bypass or private edits",
+    "schoolWorkflow": "prior isolated school Worker release 52068503539 succeeded; school QA 52068503543 integration failed npm run test:azure. Latest main worker 52615437232 and Azure 52615437205 failures. No deployment, PR, workflow dispatch or merge. Exact deploy/build-casino.mjs calls buildCampus as shared dist-casino; Azure local.mjs allows bu-campus.js but not new root module. School-simulators/worker.mjs upstream directory passthrough and injection only, does not build coursework. Cannot independently publish campus update through existing isolated Worker.",
+    "mapPause": "no map assets, expansion, acquisition, shared runtime changes or production writes. Preserve prior reserve. Existing Map worker expansion workflow observed ACTIVE, not triggered/modified; separate owner authorized remediation if needed.",
+    "workforceMatrix": "Latest PR #614 d72ec1e9af290c4fa1015fc66c9769fc74bce7a2, docs/engineering/simulation-standards-coverage-20261229-1549-barber.json (27 workstreams; 23 public eligible/4 restricted holds; next engineering dump). Assessment remains separate; no simulator checkpoint claimed.",
+    "next": "hold until independent release audit confirms full school-only serving path or separately approved safe alternative; full accessibility/audio validation and red integration gates repaired; no map expansion"
+  },
+  "exactCandidatePins": [
+    {
+      "path": "institute/coursework/build.mjs",
+      "baselineBlob": "3f8a989244f0cd9b0479ee14882b4ffbc28336c0",
+      "candidateBlob": "9c1d14232f2e81f42ca88a8b48753e6dc9eb7a79"
+    },
+    {
+      "path": "institute/coursework/web/campus.js",
+      "baselineBlob": "b5711ed35c0f2f364971a986cfafe733628c6b43",
+      "candidateBlob": "ef8d963c91f7bbab45e0d46b181fc921410ed84b"
+    },
+    {
+      "path": "institute/coursework/web/metacognitive-algebra.mjs",
+      "baselineBlob": null,
+      "candidateBlob": "eb10edb157fd1ab18a95bcc637294c39e4909691"
+    },
+    {
+      "path": "institute/coursework/test/metacognitive-algebra.test.mjs",
+      "baselineBlob": null,
+      "candidateBlob": "d6d2bd2421e76cc6048fb455ab73e3c9e971b3cd"
+    },
+    {
+      "path": "institute/coursework/test/metacognitive-algebra-browser.mjs",
+      "baselineBlob": null,
+      "candidateBlob": "5cbfa5bae584ba8b1e7ad98a4c0d10af720ca159"
+    }
+  ]
+}

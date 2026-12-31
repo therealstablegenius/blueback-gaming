@@ -1,0 +1,18 @@
+{
+  "passed": true,
+  "unique_geometry_ids": 2644,
+  "states_50_and_dc": true,
+  "additional_territories": [
+    "AS",
+    "GU",
+    "MP",
+    "PR",
+    "VI"
+  ],
+  "missouri": 81,
+  "kansas_city": "43912",
+  "runtime_integrated": 0,
+  "gameplay_verified": 0,
+  "held": 0,
+  "quality_flags": 0
+}

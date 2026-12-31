@@ -58,3 +58,29 @@
 /* The two requested series stay together; Kansas City in 3D has its own launch link. */
 .featured-series{grid-template-columns:repeat(3,minmax(0,1fr));max-width:680px}
 @media(max-width:560px){.featured-series{grid-template-columns:repeat(2,minmax(0,1fr))}.featured-series a:last-child{grid-column:1/-1}}
+
+/* Blueback University: its own look, apart from the casino gold */
+.club-nav nav a.nav-uni{color:#04122b;background:linear-gradient(130deg,#bfe6ff,#5ab8ff);padding:4px 12px;border-radius:99px;font-weight:800;box-shadow:0 0 18px #5ab8ff66}.club-nav nav a.nav-uni:hover{color:#04122b;filter:brightness(1.08)}
+.featured-series a.uni-feature{border-color:#7cc8ff;background:#0b2a55d9;box-shadow:0 0 22px #4aa8ff55}.featured-series a.uni-feature strong{color:#bfe6ff}
+.uni{position:relative;max-width:1450px;margin:28px auto;padding:48px 5.3% 40px;border-radius:22px;isolation:isolate;overflow:hidden;background:radial-gradient(120% 90% at 0% 0%,#1d5fb4 0%,#0b2a5b 38%,#06152e 75%),#06152e;border:1px solid #7cc8ff66;box-shadow:0 0 0 1px #ffffff10 inset,0 30px 80px #0008,0 0 60px #2f8cff33}
+.uni:before{content:"";position:absolute;inset:0;z-index:-1;background-image:linear-gradient(#ffffff08 1px,transparent 1px),linear-gradient(90deg,#ffffff08 1px,transparent 1px);background-size:34px 34px;mask-image:linear-gradient(180deg,#000,transparent 85%)}
+.uni-head{display:grid;grid-template-columns:auto 1fr auto;gap:22px;align-items:center;margin-bottom:28px}
+.uni-crest{width:84px;height:96px;display:grid;place-items:center;font:800 32px Georgia,serif;color:#06152e;background:linear-gradient(160deg,#fff4d6,#ecc37b 60%,#b8873a);clip-path:polygon(50% 0,100% 12%,100% 62%,50% 100%,0 62%,0 12%);box-shadow:0 10px 30px #0007}
+.uni-kicker{font-size:11px;letter-spacing:.22em;font-weight:800;color:#9fd6ff}
+.uni h2{font:700 clamp(2.4rem,5.5vw,4.4rem)/1 Georgia,serif;margin:8px 0 10px;color:#fff;letter-spacing:-.025em;text-shadow:0 6px 40px #2f8cff66}
+.uni-intro p{margin:0;max-width:640px;color:#d7e8fb;font-size:clamp(1rem,1.4vw,1.15rem)}
+.uni-cta{display:flex;flex-direction:column;gap:10px}
+.uni-button{display:inline-flex;justify-content:center;align-items:center;min-height:50px;padding:12px 22px;border-radius:10px;font-weight:800;color:#04122b;background:linear-gradient(130deg,#e6f5ff,#5ab8ff);box-shadow:0 10px 30px #2f8cff55}
+.uni-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:14px}
+.uni-card{display:flex;flex-direction:column;gap:6px;padding:18px;border-radius:14px;background:#ffffff0d;border:1px solid #9fd6ff40;backdrop-filter:blur(4px);transition:transform .15s,border-color .15s,background .15s}
+.uni-card:hover,.uni-card:focus-visible{transform:translateY(-3px);border-color:#bfe6ff;background:#ffffff18}
+.uni-card small{font:800 10.5px ui-monospace,Menlo,monospace;letter-spacing:.18em;color:#9fd6ff}
+.uni-card strong{font:700 1.35rem Georgia,serif;color:#fff}
+.uni-card span{font-size:13.5px;color:#cfe0f3;line-height:1.45}
+.uni-card em{font-style:normal;font-weight:800;color:#ecc37b;margin-top:auto;padding-top:6px}
+.uni-card.uni-wide{grid-column:span 2;grid-row:span 2;justify-content:flex-end;min-height:260px;background:linear-gradient(160deg,#ffffff1f,#ffffff08),radial-gradient(80% 80% at 80% 10%,#5ab8ff55,transparent);border-color:#ecc37b88}
+.uni-card.uni-wide strong{font-size:clamp(1.8rem,3vw,2.6rem)}.uni-card.uni-wide span{font-size:15px;max-width:520px}
+.uni-note{margin:18px 0 0;font-size:12px;color:#9fb6d3}
+.universe-spans .uni-span h3{color:#7cc8ff}.universe-spans .uni-span a{color:#bfe6ff}
+@media (max-width:1100px){.uni-grid{grid-template-columns:repeat(2,1fr)}}
+@media (max-width:700px){.uni{margin:16px 10px;padding:30px 18px;border-radius:16px}.uni-head{grid-template-columns:1fr}.uni-crest{width:60px;height:68px;font-size:22px}.uni-cta{flex-direction:row;flex-wrap:wrap}.uni-grid{grid-template-columns:1fr}.uni-card.uni-wide{grid-column:auto;grid-row:auto;min-height:0}}

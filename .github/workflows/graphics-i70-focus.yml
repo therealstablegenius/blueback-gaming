@@ -1,0 +1,48 @@
+name: I-70 focus and input paired gate
+on:
+  pull_request:
+    paths:
+      - 'axiom0-casino/floor/i70.js'
+      - 'deploy/test-i70-focus.mjs'
+      - 'deploy/i70-focus-pair.mjs'
+      - '.github/workflows/graphics-i70-focus.yml'
+permissions:
+  contents: read
+concurrency:
+  group: i70-focus-${{ github.ref }}
+  cancel-in-progress: true
+jobs:
+  paired:
+    if: github.head_ref == 'graphics/i70-focus-input-20261225-sync'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 24
+      - run: npm install --no-audit --no-fund
+      - run: npm ci
+        working-directory: engine/axiom
+      - run: npx playwright install --with-deps chromium
+        working-directory: engine/axiom
+      - name: Pin the exact parent and reproduce focus bug
+        run: |
+          git fetch --no-tags --depth=1 origin 048e0efe28c12f9e0f44397cc4c965b160c1efc4
+          git show 048e0efe28c12f9e0f44397cc4c965b160c1efc4:axiom0-casino/floor/i70.js > /tmp/i70-before.js
+          test "$(git hash-object /tmp/i70-before.js)" = 82ebb61892c4a11250101c674f4e672b1eebe6e7
+          echo "I70_BASELINE_FILE=/tmp/i70-before.js" >> "$GITHUB_ENV"
+          if node deploy/test-i70-focus.mjs /tmp/i70-before.js > /tmp/i70-before.log 2>&1; then cat /tmp/i70-before.log; exit 1; fi
+          grep 'blur releases held keyboard' /tmp/i70-before.log
+          lscpu
+      - run: node deploy/test-i70-focus.mjs
+      - run: npm run build:casino
+      - run: npm run test:release
+      - run: npm run test:saas
+      - run: node deploy/i70-focus-pair.mjs
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: i70-focus-paired
+          path: engine/axiom/visual-output/i70-focus
+          if-no-files-found: ignore

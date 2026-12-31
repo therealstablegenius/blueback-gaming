@@ -1,0 +1,128 @@
+{
+  "sources": [
+    {
+      "name": "Oak Park",
+      "url": "https://kcparks.org/places/oak-park/",
+      "type": "publisher-link",
+      "status": "200\thttps://kcparks.org/places/oak-park/\ttext/html; charset=UTF-8",
+      "rc": 0,
+      "sha256": "186d0f4f1603d9a3c02a1229cd01ad7d14627d8491c01494476f34f825db1fc9",
+      "title": "Oak Park - Kansas City Parks & Recreation",
+      "checked": "2026-12-26T17:25:53.891681+00:00"
+    },
+    {
+      "name": "Goin\u2019 to Kansas City Plaza at Twelfth Street and Vine",
+      "url": "https://kcparks.org/places/goin-to-kansas-city-plaza-at-twelfth-street-and-vine/",
+      "type": "publisher-link",
+      "status": "200\thttps://kcparks.org/places/goin-to-kansas-city-plaza-at-twelfth-street-and-vine/\ttext/html; charset=UTF-8",
+      "rc": 0,
+      "sha256": "10dbcfed3d3d18f95692d030ba4901758c608fa2960316efc969c18ccd6a3048",
+      "title": "Goin' To Kansas City Plaza At Twelfth Street And Vine - Kansas City Parks & Recreation",
+      "checked": "2026-12-26T17:25:52.971894+00:00"
+    },
+    {
+      "name": "MARC older adult services and programs",
+      "url": "https://marc.org/aging/aging-and-adult-services/find-services-and-programs",
+      "type": "publisher-link",
+      "status": "200\thttps://marc.org/aging/aging-and-adult-services/find-services-and-programs\ttext/html; charset=UTF-8",
+      "rc": 0,
+      "sha256": "780ebe5643a8c13adeb4fd21b937b2b7edbaeef92e5aeab2ec22578c8768d52f",
+      "title": "Find Services and Programs | MARC",
+      "checked": "2026-12-26T17:25:50.689015+00:00"
+    },
+    {
+      "name": "MARC community center map",
+      "url": "https://marc.org/aging-health/aging-and-adult-services/community-centers",
+      "type": "publisher-link",
+      "status": "200\thttps://marc.org/aging-health/aging-and-adult-services/community-centers\ttext/html; charset=UTF-8",
+      "rc": 0,
+      "sha256": "2bb9f5f1175e125c56b55b3ce6086ff2f9d8f2b71fef426f2a88330781daebbc",
+      "title": "Community Centers | MARC",
+      "checked": "2026-12-26T17:25:56.613669+00:00"
+    },
+    {
+      "name": "MARC long-term care ombudsman",
+      "url": "https://marc.org/aging-health/aging-and-adult-services/long-term-care-ombudsman",
+      "type": "publisher-link",
+      "status": "200\thttps://marc.org/aging-health/aging-and-adult-services/long-term-care-ombudsman\ttext/html; charset=UTF-8",
+      "rc": 0,
+      "sha256": "de28ccb39b4f52d0f37825922b1e59acdd93186c4465ffea4285fda06d5a24b4",
+      "title": "Long-term Care Ombudsman | MARC",
+      "checked": "2026-12-26T17:25:56.869090+00:00"
+    },
+    {
+      "name": "Linwood Green Park",
+      "url": "https://kcparks.org/places/linwood-green/",
+      "type": "publisher-link",
+      "status": "200\thttps://kcparks.org/places/linwood-green/\ttext/html; charset=UTF-8",
+      "rc": 0,
+      "sha256": "b0fb333b1524bdcf2f2d92dcd0d982971ca1ee487e6aaa56b14271c0ae151f5d",
+      "title": "Linwood Green Park - Kansas City Parks & Recreation",
+      "checked": "2026-12-26T17:26:02.324094+00:00"
+    },
+    {
+      "name": "Belvidere Park closure notice",
+      "url": "https://kcparks.org/places/belvidere-park/",
+      "type": "publisher-link",
+      "status": "200\thttps://kcparks.org/places/belvidere-park/\ttext/html; charset=UTF-8",
+      "rc": 0,
+      "sha256": "91725db03018e627d7e9b0c1fa1fe37bc4d4057a2dbb62208f7a6fabb8d8e391",
+      "title": "Belvidere Park: CLOSED - Kansas City Parks & Recreation",
+      "checked": "2026-12-26T17:26:03.512046+00:00",
+      "closure_statement": true
+    },
+    {
+      "name": "publisher terms",
+      "url": "https://data.kcmo.org/terms",
+      "type": "terms",
+      "status": "200\thttps://data.kcmo.org/terms\ttext/html; charset=utf-8",
+      "rc": 0,
+      "sha256": "b418aaecddb6a7b9aeb999bf6b98732c39370093719009ee76358cfc86ee7a58",
+      "title": "Terms of Use | KCMO | Open Data KC | data.kcmo.org",
+      "checked": "2026-12-26T17:26:03.542662+00:00"
+    },
+    {
+      "name": "publisher terms",
+      "url": "https://marc.org/about-marc/policies",
+      "type": "terms",
+      "status": "200\thttps://marc.org/about-marc/policies\ttext/html; charset=UTF-8",
+      "rc": 0,
+      "sha256": "d73aca8b64bf4d7521d763968a2ebd2208aacb79bc8ef55f604456c8cfee5d5b",
+      "title": "Policies | MARC",
+      "checked": "2026-12-26T17:26:10.526048+00:00"
+    },
+    {
+      "name": "district",
+      "url": "https://data.kcmo.org/resource/5qar-bf4m.json?$where=dist_id%3D%273%27&$select=dist_id,the_geom&$limit=1",
+      "type": "geometry",
+      "dataset": "5qar-bf4m",
+      "crs": "EPSG:4326",
+      "expected_sha256": "da27ad6888ba5caba70e13912a78164b662de92104aca13b428989cbae335e3f",
+      "extent": "KCMO council district 3",
+      "status": "200\thttps://data.kcmo.org/resource/5qar-bf4m.json?$where=dist_id%3D%273%27&$select=dist_id,the_geom&$limit=1\tapplication/json;charset=utf-8",
+      "rc": 0,
+      "sha256": "da27ad6888ba5caba70e13912a78164b662de92104aca13b428989cbae335e3f",
+      "title": "",
+      "checked": "2026-12-26T17:26:11.308191+00:00",
+      "record_count": 1,
+      "unchanged": true
+    },
+    {
+      "name": "parks",
+      "url": "https://data.kcmo.org/resource/6mtg-8522.json?$where=objectid%20in%20%28434%2C409%29&$select=objectid,parkname,the_geom&$limit=2",
+      "type": "geometry",
+      "dataset": "6mtg-8522",
+      "crs": "EPSG:4326",
+      "expected_sha256": "6be079b8ae6c0415ee9e433d9e883ca5f54d7effe1f8f5ee4d307eda835010a8",
+      "extent": "Two public park polygons",
+      "status": "200\thttps://data.kcmo.org/resource/6mtg-8522.json?$where=objectid%20in%20%28434%2C409%29&$select=objectid,parkname,the_geom&$limit=2\tapplication/json;charset=utf-8",
+      "rc": 0,
+      "sha256": "6be079b8ae6c0415ee9e433d9e883ca5f54d7effe1f8f5ee4d307eda835010a8",
+      "title": "",
+      "checked": "2026-12-26T17:26:10.630135+00:00",
+      "record_count": 2,
+      "unchanged": true
+    }
+  ],
+  "scope": "Bounded public GET of source links, terms and public geometry sources only. No provider data imported or player location accessed."
+}

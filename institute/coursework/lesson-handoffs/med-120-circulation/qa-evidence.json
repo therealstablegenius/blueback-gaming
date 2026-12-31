@@ -1,0 +1,118 @@
+{
+  "schemaVersion": 1,
+  "version": "0.1.0-reserve",
+  "date": "2026-12-29",
+  "lane": "Doctor Academy (started 11:57 CST)",
+  "id": "BBU-QA-MED-120-W1-W8-01-20261229",
+  "lessonId": "BBU-LESSON-MED-120-W1-W8-01",
+  "courseId": "MED-120",
+  "existingMissionId": "DA-09",
+  "level": "grades 6–8",
+  "courseSource": {
+    "path": "institute/coursework/subjects/medicine.md",
+    "blob": "3def447a0975f44ab620f35f918d3a88194e2d23"
+  },
+  "baseAcademicCommit": "c60f1010df9ddde70b85c0b866870638dabbffe3",
+  "schoolReleaseCommit": "194eb8022aa24a0db9316f13481be3345e9e14d1",
+  "mainObserved": "6e25daa0a3c5783b670fb4c859d1d3e78f225d8e",
+  "status": "held-reserve-local-browser-and-independent-source-QA-passed",
+  "catalog": {
+    "newCourses": 0,
+    "newDoctorMissions": 0,
+    "existingMissionRecordsPreserved": 50,
+    "fullyWrittenExpandedLessonsCandidate": 1,
+    "newOriginalSeparateFormativeItems": 7,
+    "actionLabCandidate": 1,
+    "publishedInThisRun": 0,
+    "actualLearnerActivity": "unknown; no records accessed"
+  },
+  "academicQuality": {
+    "outcomes": 5,
+    "prerequisiteLevel": true,
+    "instructionParagraphs": 5,
+    "workedExample": true,
+    "sourcesReviewed": [
+      "https://www.nhlbi.nih.gov/health/heart/blood-flow",
+      "https://www.nhlbi.nih.gov/health/heart/anatomy",
+      "https://www.nhlbi.nih.gov/health/lungs/respiratory-system",
+      "https://www.nextgenscience.org/pe/ms-ls1-3-molecules-organisms-structures-and-processes"
+    ],
+    "standardsAlignment": "partial NGSS MS-LS1-3, no claim of coverage certification",
+    "transcript": true,
+    "speech": "expanded narration requests local English voice only; full transcript fallback; actual audible playback not tested",
+    "formativeMastery": "same attempt ≥6/7 and items 3 and 4 correct; incomplete no mastery; session-only; legacy check unchanged",
+    "capstone": "5 criteria x 0–2; target ≥8/10 and R2/R4 both 2; no credential; learner self-evaluation",
+    "clinicalReview": "not performed; educational topology only"
+  },
+  "simulation": {
+    "baseline": "existing schematic heart has inspection and camera only; remains available",
+    "candidate": "optional six-node linked circuit with six rendered direction markers and one movable blood token; two complete cycles; invalid destinations preserve state; labels are after exchange at lung/body; neutral pipe colors; original heart model retained",
+    "assumptions": "dimensionless geometry, one symbolic token and discrete transitions; no physiological units, flow rates, blood pressure, saturation, timing, anatomy fidelity or personal data; no physical validation",
+    "data": "synthetic, all new progress session-only; no new API or storage key"
+  },
+  "evidence": {
+    "baselineNodeTests": "3/3 pass; exact school source",
+    "candidateNodeTests": "6/6 pass; 117 transition/destination combinations, 16,384 complete 7-answer vectors, seven malformed inputs; 16 mastery vectors; exact legacy missions and geometry tests",
+    "browser": "actual local Chromium 158.0.8127.0 + software WebGL2, pinned Three.js 0.170.0 SHA256 ce1fa418de16a19495a9f72495580e3015d7745c296d3ce0485897f902ddedfb; existing school browser harness from exact parent updated and executed against locally assembled isolated static preview",
+    "browserPasses": [
+      "all 50 desktop missions, WebGL draws, structure inspection, keyboard camera, legacy assessment retries/persistence, no external browser requests",
+      "12 directed moves and blocked wrong move, visible canvas frame change on token move, Space activation, WebGL context loss/recovery, original model restored, critical item mastery and session-only new results",
+      "390px mobile-emulated touch camera and movement, no horizontal overflow, separate practice",
+      "WebGL-denied text fallback, full one-loop exercise"
+    ],
+    "independentSourceQA": "separate faculty review verified NIH/NGSS; reviewed code and independently ran 6/6 tests before and after corrections. Corrected post-exchange state, neutral pipes, adjacent local speech stop/status, speech callback guard and fieldset feedback. No source blocker remaining for reserve.",
+    "notMeasured": [
+      "actual audible speech",
+      "physical mobile devices",
+      "screen reader/manual full WCAG audit",
+      "human qualified clinical review",
+      "full repository build or Azure integration",
+      "live private source or authenticated UI",
+      "shared game map runtime or map preservation"
+    ]
+  },
+  "release": {
+    "privateSite": "v14 active; custom access gate verified by read-only sign-in redirect; authorized source checkout failed TLS certificate chain, no bypass. No Site modification.",
+    "schoolWorkflow": "prior isolated-school-browser passed but separate school-integration failed at npm run test:azure (52068503543), historical not candidate evidence.",
+    "mapFreeze": "No shared map/runtime modifications; no merge, production writes, rollback or deploy. Branch only; no PR or dispatch.",
+    "next": "Independent later release check: qualified review when appropriate, actual audio/mobile and accessibility, complete school build/Azure and isolated school release gate; retain 50 missions, no new completed-count claim."
+  },
+  "exactCandidatePins": [
+    {
+      "path": "school-simulators/doctor-academy-browser.mjs",
+      "baselineBlob": "ffab97256877651bfb2f3aadfb33ad1d3a2ac814",
+      "candidateBlob": "e1ce8697a4facb11275c934c56f582bf12656a4e"
+    },
+    {
+      "path": "school-simulators/doctor-academy.test.mjs",
+      "baselineBlob": "e80677b5998bfa9352663e954334745c7d675de9",
+      "candidateBlob": "cad0332c51240b023de4b55ebae1c266700e8da8"
+    },
+    {
+      "path": "school-simulators/doctor-academy/doctor-academy-data.js",
+      "baselineBlob": "733c009bc95707eda5ddf9b7e720debf006346f4",
+      "candidateBlob": "4e3bcf2b0e32c06526da18e1fdc35ddf3128bfe9"
+    },
+    {
+      "path": "school-simulators/doctor-academy/doctor-academy-model.js",
+      "baselineBlob": "776033acfd761f73fa3a5cf8b3004896ab5fb826",
+      "candidateBlob": "4abae2ad7ca7c0fa8aebd1f4fdfff4f4cc66b30b"
+    },
+    {
+      "path": "school-simulators/doctor-academy/doctor-academy.css",
+      "baselineBlob": "797c0d48a6336211703375bfbe8206c1abcde63c",
+      "candidateBlob": "498c0f346f791203237bbb3a714a7ec1a8980ca4"
+    },
+    {
+      "path": "school-simulators/doctor-academy/doctor-academy.html",
+      "baselineBlob": "7c08e835e4e05639094d7b694a73e6e9274ed39c",
+      "candidateBlob": "6d40822b7752b56fe3295f3e363f38a8525cc1b3"
+    },
+    {
+      "path": "school-simulators/doctor-academy/doctor-academy.js",
+      "baselineBlob": "cecebd25098c360c12ec986ff368321c8ba725f8",
+      "candidateBlob": "00aa36890af1f61dcae726a614142a6a696a0bfb"
+    }
+  ],
+  "exactRuntimeCandidateCommit": "95b1c50ccbb1d8977376e850ea8ed5ebe30fe8d3"
+}

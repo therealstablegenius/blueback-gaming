@@ -1,0 +1,86 @@
+{
+  "version": 58,
+  "sourceReviewSha256": "89ed8c7f673e10c03d9fbeb8422804f12b0d1cd0664fd82657f45404be617d17",
+  "centerlinePackSha256": "9958efebb86cb08058744ece8e1b4ab499f4ef9922337e52cc59b13812075463",
+  "newIdentities": 0,
+  "newlyMappedStreetKeys": [
+    "ldn-adelphi_ter",
+    "ldn-barons_pl",
+    "ldn-battle_bridge_ln",
+    "ldn-broad_sanctuary",
+    "ldn-carlisle_ave",
+    "ldn-carlisle_ln",
+    "ldn-catherine_st",
+    "ldn-cloak_ln",
+    "ldn-corner_house_st",
+    "ldn-crucifix_ln",
+    "ldn-drury_ln",
+    "ldn-earlham_st",
+    "ldn-ewer_st",
+    "ldn-exeter_st",
+    "ldn-gerridge_st",
+    "ldn-gracechurch_st",
+    "ldn-jewry_st",
+    "ldn-king_st",
+    "ldn-kingsway",
+    "ldn-leathermarket_st",
+    "ldn-little_trinity_ln",
+    "ldn-long_acre",
+    "ldn-mepham_st",
+    "ldn-middle_temple_ln",
+    "ldn-morley_st",
+    "ldn-muscovy_st",
+    "ldn-northumberland_alley",
+    "ldn-roper_ln",
+    "ldn-sandell_st",
+    "ldn-seething_ln",
+    "ldn-shand_st",
+    "ldn-skinners_ln",
+    "ldn-st_martins_ln",
+    "ldn-surrey_row",
+    "ldn-surrey_st",
+    "ldn-the_mall",
+    "ldn-trafalgar_square",
+    "ldn-winchester_square"
+  ],
+  "candidateNotLive": true,
+  "layouts": {
+    "desktop": {
+      "total": 6210,
+      "exact": 6210,
+      "blocked": 0,
+      "roundtripFailures": 0
+    },
+    "touch": {
+      "total": 6210,
+      "exact": 6210,
+      "blocked": 0,
+      "roundtripFailures": 0
+    }
+  },
+  "junctionMovementOnlineFilterPassed": {
+    "desktop": true,
+    "touch": true
+  },
+  "priorControls": {
+    "v56Retained": {
+      "desktop": 1075,
+      "touch": 1075
+    },
+    "v56New": {
+      "desktop": 1595,
+      "touch": 1595
+    },
+    "v55Retained": {
+      "desktop": 390,
+      "touch": 390
+    },
+    "v55New": {
+      "desktop": 1120,
+      "touch": 1120
+    },
+    "allExactNoCollisionOrRoundTripFailure": true
+  },
+  "releaseGate": "HELD: root suite 437/437 + 22 mock adapters passed; release suite 212/213 failed on existing Blackfriars Road/Surry Row nearest cross label. Do not release. Remaining sequential gates not run.",
+  "limitations": "Source centerline and selected checkpoint tests only; 436 source ways tagged one-way; direction, turns, widths, bridge grades and routability are not verified. No production player use or physical GPS."
+}

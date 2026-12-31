@@ -1,0 +1,46 @@
+name: No One Can Hear You Scream release gate
+on:
+  pull_request:
+    paths:
+      - 'public/no-one-can-hear-you-scream/**'
+      - 'tests/no-one-can-hear-you-scream/**'
+      - '.github/workflows/scream-release-gate.yml'
+permissions:
+  contents: read
+concurrency:
+  group: scream-release-gate-${{ github.ref }}
+  cancel-in-progress: true
+jobs:
+  verify:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 40
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 24
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: npm install --no-audit --no-fund
+      - run: npm test
+      - run: npm run build:casino
+      - run: npm run test:genine
+      - run: npm run test:release
+      - run: npm run test:saas
+      - name: Validate isolated game against built production bytes
+        run: |
+          set -e
+          CANDIDATE="$(mktemp -d)"
+          cp -a dist-casino/no-one-can-hear-you-scream/. "$CANDIDATE/"
+          mkdir "$CANDIDATE/tests"
+          cp tests/no-one-can-hear-you-scream/*.js tests/no-one-can-hear-you-scream/*.py "$CANDIDATE/tests/"
+          cp tests/no-one-can-hear-you-scream/package.json "$CANDIDATE/"
+          cd "$CANDIDATE"
+          npm test
+          python -m pip install playwright
+          python -m playwright install --with-deps chromium
+          export BROWSER_PATH="$(python -c 'from playwright.sync_api import sync_playwright; p=sync_playwright().start(); print(p.chromium.executable_path); p.stop()')"
+          python tests/browser_smoke.py
+          python tests/surgical_browser.py
+          python tests/city_browser.py

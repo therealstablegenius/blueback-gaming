@@ -1,0 +1,135 @@
+{
+  "version": 52,
+  "baselineCommit": "d279955d5524ad838f61566ff03f8d7a8bde6d16",
+  "baselineMapSourceCommit": "eaf689a06fc074e2401d0dad35831b84c00170ae",
+  "city": "ldn",
+  "identified": 976,
+  "newIdentities": 0,
+  "newlyMapped": 0,
+  "existingIdentitiesExtended": 49,
+  "sourceWays": 148,
+  "heldWays": {
+    "4211233": "baseline centerline samples already labeled and collision-clear; no duplication",
+    "4256735": "baseline centerline samples already labeled and collision-clear; no duplication",
+    "5003469": "single-lane geometry requires independent width and clearance verification",
+    "8020674": "baseline centerline samples already labeled and collision-clear; no duplication",
+    "35787904": "baseline centerline samples already labeled and collision-clear; no duplication",
+    "155450988": "cross-street regression: St Paul's Churchyard previously exact samples mislabeled Godliman Street; junction geometry needs review",
+    "240228802": "proposed or construction attributes not resolved",
+    "371146645": "proposed or construction attributes not resolved",
+    "583376197": "proposed or construction attributes not resolved",
+    "647037412": "single-lane geometry requires independent width and clearance verification",
+    "666115819": "baseline centerline samples already labeled and collision-clear; no duplication",
+    "666129475": "baseline centerline samples already labeled and collision-clear; no duplication",
+    "669100570": "structure, access, grade or route restrictions",
+    "896794986": "baseline centerline samples already labeled and collision-clear; no duplication",
+    "901407352": "baseline centerline samples already labeled and collision-clear; no duplication",
+    "902848240": "baseline centerline samples already labeled and collision-clear; no duplication",
+    "902848245": "single-lane geometry requires independent width and clearance verification",
+    "902848246": "single-lane geometry requires independent width and clearance verification",
+    "902848247": "proposed or construction attributes not resolved",
+    "902848248": "proposed or construction attributes not resolved",
+    "902848249": "cross-street regression: Druid Street previously exact samples mislabeled Tooley Street; shared approach needs review",
+    "902848250": "cross-street regression: Druid Street previously exact samples mislabeled Tooley Street; shared approach needs review",
+    "902848251": "single-lane geometry requires independent width and clearance verification",
+    "958716470": "baseline centerline samples already labeled and collision-clear; no duplication",
+    "975142235": "baseline centerline samples already labeled and collision-clear; no duplication",
+    "975142238": "baseline centerline samples already labeled and collision-clear; no duplication",
+    "975142239": "baseline centerline samples already labeled and collision-clear; no duplication",
+    "975142240": "baseline centerline samples already labeled and collision-clear; no duplication",
+    "1015370710": "single-lane geometry requires independent width and clearance verification",
+    "1065083428": "baseline centerline samples already labeled and collision-clear; no duplication",
+    "1065083431": "baseline centerline samples already labeled and collision-clear; no duplication",
+    "1065099803": "baseline centerline samples already labeled and collision-clear; no duplication",
+    "1069331413": "baseline centerline samples already labeled and collision-clear; no duplication",
+    "1069331414": "baseline centerline samples already labeled and collision-clear; no duplication",
+    "1096404373": "baseline centerline samples already labeled and collision-clear; no duplication",
+    "1096404375": "baseline centerline samples already labeled and collision-clear; no duplication",
+    "1240918752": "proposed or construction attributes not resolved",
+    "1264496223": "baseline centerline samples already labeled and collision-clear; no duplication",
+    "1276258938": "baseline centerline samples already labeled and collision-clear; no duplication",
+    "1336509875": "proposed or construction attributes not resolved",
+    "1378991585": "baseline centerline samples already labeled and collision-clear; no duplication",
+    "1383345647": "baseline centerline samples already labeled and collision-clear; no duplication",
+    "1383345649": "baseline centerline samples already labeled and collision-clear; no duplication",
+    "1420261254": "baseline centerline samples already labeled and collision-clear; no duplication",
+    "1556854750": "baseline centerline samples already labeled and collision-clear; no duplication",
+    "1556854754": "baseline centerline samples already labeled and collision-clear; no duplication"
+  },
+  "playableBboxWgs84": [
+    -0.1295,
+    51.499,
+    -0.073,
+    51.514
+  ],
+  "cityProfile": "axiom0-casino/floor/truth-ave-city.js",
+  "centerlinePackSha256": "2dd94feb6ec32df4571625c130bc8551ee8d43db379a4394bf4418f9c40ca764",
+  "scope": "Selected source legs only. Legal directions, lanes, width, bridge heights, whole-road connectivity and adjacent streets unverified. No change to city bounds.",
+  "cityProfileSha256": "dc620dcddd812649e3b809a2dd1a2b8165c7005e6c003ea6a1fa0ad223053fa6",
+  "baselineCheckpoints": {
+    "total": 1990,
+    "exact": 328,
+    "blocked": 252,
+    "roundtripFailures": 0
+  },
+  "allEligibleBaselineCheckpoints": {
+    "total": 2220,
+    "exact": 533,
+    "blocked": 252,
+    "roundtripFailures": 0
+  },
+  "layouts": {
+    "desktop": {
+      "sourceCheckpoints": {
+        "total": 1990,
+        "exact": 1990,
+        "blocked": 0,
+        "roundtripFailures": 0
+      },
+      "nearestCrossStreetLabels": [
+        "OLD PALACE YARD",
+        "ST. MARGARET STREET"
+      ],
+      "movement": {
+        "name": "WILLIAM IV STREET",
+        "walked": 15.226024331672232,
+        "walkStreet": "WILLIAM IV STREET",
+        "driven": 6.804426429780434,
+        "driveStreet": "WILLIAM IV STREET"
+      },
+      "isolatedContinuationFilterPassed": true,
+      "preexistingCheckpoints": {
+        "total": 205,
+        "exact": 205,
+        "blocked": 0,
+        "roundtripFailures": 0
+      }
+    },
+    "touch": {
+      "sourceCheckpoints": {
+        "total": 1990,
+        "exact": 1990,
+        "blocked": 0,
+        "roundtripFailures": 0
+      },
+      "nearestCrossStreetLabels": [
+        "OLD PALACE YARD",
+        "ST. MARGARET STREET"
+      ],
+      "movement": {
+        "name": "WILLIAM IV STREET",
+        "walked": 15.226024331672232,
+        "walkStreet": "WILLIAM IV STREET",
+        "driven": 6.804426429780434,
+        "driveStreet": "WILLIAM IV STREET"
+      },
+      "isolatedContinuationFilterPassed": true,
+      "preexistingCheckpoints": {
+        "total": 205,
+        "exact": 205,
+        "blocked": 0,
+        "roundtripFailures": 0
+      }
+    }
+  }
+}

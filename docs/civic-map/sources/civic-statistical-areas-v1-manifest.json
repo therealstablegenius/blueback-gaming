@@ -1,0 +1,284 @@
+{
+  "citation": "https://www.census.gov/about/policies/citation.html",
+  "distinct_states_with_positive_overlap": 52,
+  "feature_count": 1156,
+  "gameplay_verified": 0,
+  "held": [],
+  "inventory_sha256": "15661b6a050fe958112d1c201b2e5bbd95ce4d4f6e10789f10ffa57f6f8f2f96",
+  "layers": {
+    "cbsa": {
+      "counts": {
+        "M1": 393,
+        "M2": 542,
+        "valid": 935
+      },
+      "geometry_bytes": 3394872,
+      "geometry_sha256": "42ff3875da2ffcdd5effa94c4e53ebdaf7d1a2a541d069905797bb486ea3c2fd",
+      "source_bytes": 4692433,
+      "source_records": 935,
+      "source_sha256": "81b03427132380e392be59827d4412f82e624bf1ca63c6fabc420817dfa3fe96",
+      "source_url": "https://www2.census.gov/geo/tiger/GENZ2025/shp/cb_2025_us_cbsa_500k.zip"
+    },
+    "csa": {
+      "counts": {
+        "M0": 184,
+        "valid": 184
+      },
+      "geometry_bytes": 1389864,
+      "geometry_sha256": "9f77e31f490d1df866888e86c783ce3c4afddf94401f66e9e401bb0aa22bd24b",
+      "source_bytes": 1906198,
+      "source_records": 184,
+      "source_sha256": "375e8287e698fd73c4ab06b08e06934055a96067e45a4f1c6ae6a23e83146f61",
+      "source_url": "https://www2.census.gov/geo/tiger/GENZ2025/shp/cb_2025_us_csa_500k.zip"
+    },
+    "metdiv": {
+      "counts": {
+        "M3": 37,
+        "valid": 37
+      },
+      "geometry_bytes": 247652,
+      "geometry_sha256": "de08259fde211e61ce339ca49ac9715e0353fa647575975edd317d1ec71d0315",
+      "source_bytes": 332093,
+      "source_records": 37,
+      "source_sha256": "df8e02f549e6aa3324c97449286eca2419f106150be4429924bf8dbe67ecae98",
+      "source_url": "https://www2.census.gov/geo/tiger/GENZ2025/shp/cb_2025_us_metdiv_500k.zip"
+    }
+  },
+  "limitations": "Generalized statistical area geometries only, not legal boundaries, parcels, road/access navigation, current service availability or game activation. Multi-layer geographies overlap; do not sum as unique areas across layers. State associations validate source-name state codes with positive polygon overlap; not a legal delineation. No player location or private data.",
+  "metadata": "https://www.census.gov/geographies/mapping-files/2025/geo/carto-boundary-file.html",
+  "outputCRS": "EPSG:4326 longitude latitude",
+  "quality_flags": [],
+  "retrieved": "2026-12-26",
+  "runtime_integrated": 0,
+  "scale": "1:500,000",
+  "source": "U.S. Census Bureau, 2025 Cartographic Boundary Files, national shapefile 1:500,000",
+  "sourceCRS": "EPSG:4269",
+  "state_coverage_by_source_name_and_positive_area": {
+    "AK": {
+      "cbsa": 4
+    },
+    "AL": {
+      "cbsa": 26,
+      "csa": 9
+    },
+    "AR": {
+      "cbsa": 21,
+      "csa": 4
+    },
+    "AZ": {
+      "cbsa": 11,
+      "csa": 2
+    },
+    "CA": {
+      "cbsa": 35,
+      "csa": 7,
+      "metdiv": 5
+    },
+    "CO": {
+      "cbsa": 17,
+      "csa": 3
+    },
+    "CT": {
+      "cbsa": 7,
+      "csa": 2
+    },
+    "DC": {
+      "cbsa": 1,
+      "csa": 1,
+      "metdiv": 1
+    },
+    "DE": {
+      "cbsa": 3,
+      "csa": 1,
+      "metdiv": 1
+    },
+    "FL": {
+      "cbsa": 28,
+      "csa": 7,
+      "metdiv": 5
+    },
+    "GA": {
+      "cbsa": 39,
+      "csa": 7,
+      "metdiv": 2
+    },
+    "HI": {
+      "cbsa": 4
+    },
+    "IA": {
+      "cbsa": 24,
+      "csa": 7
+    },
+    "ID": {
+      "cbsa": 17,
+      "csa": 5
+    },
+    "IL": {
+      "cbsa": 33,
+      "csa": 14,
+      "metdiv": 3
+    },
+    "IN": {
+      "cbsa": 40,
+      "csa": 10,
+      "metdiv": 1
+    },
+    "KS": {
+      "cbsa": 20,
+      "csa": 3
+    },
+    "KY": {
+      "cbsa": 24,
+      "csa": 8
+    },
+    "LA": {
+      "cbsa": 19,
+      "csa": 6
+    },
+    "MA": {
+      "cbsa": 10,
+      "csa": 2,
+      "metdiv": 2
+    },
+    "MD": {
+      "cbsa": 10,
+      "csa": 3,
+      "metdiv": 3
+    },
+    "ME": {
+      "cbsa": 4,
+      "csa": 1
+    },
+    "MI": {
+      "cbsa": 35,
+      "csa": 8,
+      "metdiv": 2
+    },
+    "MN": {
+      "cbsa": 28,
+      "csa": 6
+    },
+    "MO": {
+      "cbsa": 26,
+      "csa": 6
+    },
+    "MS": {
+      "cbsa": 21,
+      "csa": 6
+    },
+    "MT": {
+      "cbsa": 7
+    },
+    "NC": {
+      "cbsa": 39,
+      "csa": 9
+    },
+    "ND": {
+      "cbsa": 8,
+      "csa": 1
+    },
+    "NE": {
+      "cbsa": 13,
+      "csa": 3
+    },
+    "NH": {
+      "cbsa": 6,
+      "csa": 2,
+      "metdiv": 1
+    },
+    "NJ": {
+      "cbsa": 6,
+      "csa": 3,
+      "metdiv": 5
+    },
+    "NM": {
+      "cbsa": 17,
+      "csa": 2
+    },
+    "NV": {
+      "cbsa": 8,
+      "csa": 2
+    },
+    "NY": {
+      "cbsa": 27,
+      "csa": 7,
+      "metdiv": 2
+    },
+    "OH": {
+      "cbsa": 44,
+      "csa": 11
+    },
+    "OK": {
+      "cbsa": 22,
+      "csa": 6
+    },
+    "OR": {
+      "cbsa": 20,
+      "csa": 4
+    },
+    "PA": {
+      "cbsa": 36,
+      "csa": 12,
+      "metdiv": 2
+    },
+    "PR": {
+      "cbsa": 10,
+      "csa": 3
+    },
+    "RI": {
+      "cbsa": 1,
+      "csa": 1
+    },
+    "SC": {
+      "cbsa": 16,
+      "csa": 4
+    },
+    "SD": {
+      "cbsa": 12,
+      "csa": 2
+    },
+    "TN": {
+      "cbsa": 27,
+      "csa": 7
+    },
+    "TX": {
+      "cbsa": 67,
+      "csa": 13,
+      "metdiv": 2
+    },
+    "UT": {
+      "cbsa": 11,
+      "csa": 1
+    },
+    "VA": {
+      "cbsa": 15,
+      "csa": 4,
+      "metdiv": 1
+    },
+    "VT": {
+      "cbsa": 6,
+      "csa": 2
+    },
+    "WA": {
+      "cbsa": 23,
+      "csa": 6,
+      "metdiv": 3
+    },
+    "WI": {
+      "cbsa": 29,
+      "csa": 11
+    },
+    "WV": {
+      "cbsa": 15,
+      "csa": 5,
+      "metdiv": 1
+    },
+    "WY": {
+      "cbsa": 10
+    }
+  },
+  "state_source_sha256": "9cbfe171dad1555e11770c981d8f4db9e687a65c86f5bdae684eeb487e2e9b80",
+  "state_source_url": "https://www2.census.gov/geo/tiger/GENZ2025/shp/cb_2025_us_state_500k.zip",
+  "terms": "https://www.census.gov/topics/research/research-transparency-public-access/open-data.html",
+  "version": 1
+}

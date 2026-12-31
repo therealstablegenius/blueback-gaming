@@ -59,6 +59,22 @@ test('dedicated City Hall screen finds one clear, grounded street-side spot and 
   assert.equal(selectCityHallSpot({x:0,z:0},[],()=>43),null);
 });
 
+test('the world map screen fits the real block around the Central Library, and stays out of the campaign rotation',async()=>{
+  const src=readFileSync(F+'kc3d/world-map-billboard.js','utf8').replace('./city-hall-billboard.js','./city-hall-billboard.mjs');
+  writeFileSync(join(dir,'world-map-billboard.mjs'),src);
+  const {selectCityHallSpot,inFront}=await load('city-hall-billboard'),{WORLD_MAP,WIDE}=await load('world-map-billboard'),G=await load('kc-grid');
+  assert.ok(Math.abs(WIDE.width/WIDE.height-16/9)<1e-9);assert.ok(WIDE.clear>WIDE.width/2);
+  const {tiles:raw}=JSON.parse(readFileSync('deploy/fixtures/central-library-block.json','utf8')),k=Math.cos(39.1*Math.PI/180)*111320;
+  const M=(lat,lon)=>({x:(lon+94.583889)*k,z:-(lat-39.102682)*111000}),tiles=raw.map(t=>G.decodeTile(t,M));
+  for(const t of tiles)t.colliders=G.buildGeometry(t,{triangulate:p=>p.slice(2).map((_,i)=>[0,i+1,i+2]),step:14,lift:.22,detail:true}).colliders;
+  const s=selectCityHallSpot(M(WORLD_MAP.lat,WORLD_MAP.lon),tiles,()=>43,WIDE.clear,WIDE.view);assert.equal(inFront(s,tiles.flatMap(t=>t.colliders),WIDE.view),0,'no tree in front');assert.ok(tiles.some(t=>t.colliders.some(c=>c.tree)));
+  assert.ok(s,'an open spot');assert.ok(Math.hypot(s.x,s.z)<=100);
+  for(const b of tiles.flatMap(t=>t.buildings))assert.ok(!(s.x>Math.min(...b.pts.map(p=>p.x))-4&&s.x<Math.max(...b.pts.map(p=>p.x))+4&&s.z>Math.min(...b.pts.map(p=>p.z))-4&&s.z<Math.max(...b.pts.map(p=>p.z))+4),'clear of buildings');
+  const pack=JSON.parse(readFileSync(F+'campaign/pack.json','utf8'));assert.ok(!pack.videos.some(v=>v.includes('world-map')));
+  assert.equal(readFileSync(F+'kc3d/world-map-video.mp4').subarray(4,8).toString(),'ftyp');assert.ok(existsSync(F+'kc3d/world-map-video.webp'));
+  assert.equal((readFileSync(F+'kc-3d.js','utf8').match(/new WorldMapBillboard\(/g)||[]).length,1);
+});
+
 test('new campaign clips are in the shared rotation while the mayor recording is reserved for City Hall',()=>{
   const files=['howard-clip-01.mp4','howard-welcome-01.mp4','howard-final-cut-01.mp4'];
   for(const f of files){assert.equal(pack.videos.filter(x=>x===f).length,1);assert.equal(readFileSync(F+'campaign/'+f).subarray(4,8).toString(),'ftyp');}

@@ -1,0 +1,51 @@
+"""Planning-only aggregate EMS replay. No dispatch, live incident, individual or patient records."""
+from collections import defaultdict
+from math import isfinite
+
+def _dataset(db, dataset_id, kind):
+    row=db.execute("SELECT source_tag,kind FROM ems_datasets WHERE dataset_id=?", (dataset_id,)).fetchone()
+    if not row or row[1]!=kind or row[0] not in ("SIM","HISTORICAL"):
+        raise ValueError("separate SIM/HISTORICAL dataset required")
+    return row[0]
+
+def coverage_bands(db, dataset_id, bands=(300,600,900)):
+    """Per-station network travel estimate bands, NOT actual response times or polygons."""
+    tag=_dataset(db,dataset_id,"PARCEL_ROUTES")
+    if not bands or sorted(set(bands))!=list(bands) or any(type(v) is not int or v<=0 for v in bands):
+        raise ValueError("strict ascending positive seconds")
+    return [{"parcel_id":p,"station_id":s,"drive_sec_est":d,"band_upper_sec":next((b for b in bands if d<=b),None),"source_tag":"SIM","input_source":tag,"dataset_id":dataset_id}
+            for p,s,d in db.execute("SELECT parcel_id,station_id,drive_sec FROM ems_parcel_routes WHERE dataset_id=? ORDER BY parcel_id,station_id",(dataset_id,))]
+
+def replay(db, waves_id, routes_id, station_capacity, hospital_capacity, *, traffic_factor=1.0, diverted=()):
+    """Deterministic hourly batch accounting. Capacity means hypothetical calls/hour, not crew dispatch."""
+    wave_tag=_dataset(db,waves_id,"CALL_WAVES")
+    route_tag=_dataset(db,routes_id,"CELL_ROUTES")
+    if not isfinite(traffic_factor) or not 1<=traffic_factor<=5:
+        raise ValueError("invalid traffic scenario")
+    for cap in (station_capacity,hospital_capacity):
+        if any(not isinstance(k,str) or type(v) is not int or not 0<=v<=100000 for k,v in cap.items()):
+            raise ValueError("invalid hypothetical hourly capacity")
+    routes=defaultdict(lambda: [[],[]])
+    for h,f,d,c in db.execute("SELECT h3_r8,facility_id,direction,drive_sec FROM ems_cell_routes WHERE dataset_id=? ORDER BY h3_r8,facility_id",(routes_id,)):
+        routes[h][0 if d=="STATION_TO_CELL" else 1].append((c,f))
+    waves=defaultdict(list)
+    for t,h,n in db.execute("SELECT bucket_ms,h3_r8,call_count FROM ems_call_waves WHERE dataset_id=? ORDER BY bucket_ms,h3_r8",(waves_id,)):
+        waves[t].append((h,n))
+    result=[]
+    for t,cells in sorted(waves.items()):
+        stations=dict(station_capacity); hospitals={k:(0 if k in diverted else v) for k,v in hospital_capacity.items()}
+        for cell,count in cells:
+            base={"bucket_ms":t,"h3_r8":cell,"source_tag":"SIM","wave_source":wave_tag,"route_source":route_tag,"wave_dataset_id":waves_id,"route_dataset_id":routes_id}
+            if count is None:
+                result.append({**base,"status":"SUPPRESSED_OR_UNKNOWN","demand":None,"modeled_served":None,"modeled_unserved":None});continue
+            station_routes,hospital_routes=routes[cell]
+            pairs=sorted((sd+hd,s,h) for sd,s in station_routes for hd,h in hospital_routes)
+            remaining=count; total=0
+            for seconds,s,h in pairs:
+                n=min(remaining,stations.get(s,0),hospitals.get(h,0))
+                stations[s]=stations.get(s,0)-n;hospitals[h]=hospitals.get(h,0)-n
+                remaining-=n;total+=n*seconds*traffic_factor
+                if not remaining:break
+            served=count-remaining
+            result.append({**base,"status":"MODELED" if pairs else "NO_ROUTE","demand":count,"modeled_served":served,"modeled_unserved":remaining,"mean_route_sec_est":round(total/served) if served else None})
+    return result

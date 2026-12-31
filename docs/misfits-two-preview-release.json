@@ -1,0 +1,18 @@
+{
+  "title": "Blueback Gaming / Misfits Theatre — isolated preview release",
+  "sourceCommits": {
+    "hooligan-kc": "3893406ecd32cf0febae190e0c0fbdcbf0a73b1f",
+    "what-the-mind-cannot": "1d5682d2ebec5a6acf2ededa95cab4c20442d96f"
+  },
+  "baseCommit": "2aa1d743569ecb0082b68a746a154d8cfb7dbff6",
+  "scope": "Only two new titles. No existing game source or production setting changes.",
+  "standaloneValidation": {
+    "hooligan-kc": 52460851251,
+    "what-the-mind-cannot": 52460857631
+  },
+  "routes": [
+    "/hooligan-kc",
+    "/what-the-mind-cannot"
+  ],
+  "stage": "Preview candidate; production deployment requires the existing full release gates."
+}

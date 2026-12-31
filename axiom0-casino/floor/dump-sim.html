@@ -1,0 +1,82 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>DUMP TRUCK SIM // CITY WORKS</title>
+<link rel="stylesheet" href="dump-sim.css">
+<script type="module" src="/casino-floor/narrator.js" data-narrator></script>
+<link rel="stylesheet" href="/casino-floor/sexchun8.css">
+</head>
+<body>
+<header>
+  <h1>DUMP TRUCK SIM — CITY WORKS</h1>
+  <p>West Bottoms yard. Drive the shift: load, haul, position, dump, come home. Play credits only.</p>
+</header>
+
+<section id="jobbar" aria-label="Shift board">
+  <label>Site <select id="job-site"></select></label>
+  <label>Material <select id="job-material"></select></label>
+  <label>Load F/M/R
+    <input id="job-u0" type="number" min="0" max="9" value="4">
+    <input id="job-u1" type="number" min="0" max="9" value="4">
+    <input id="job-u2" type="number" min="0" max="9" value="4">
+  </label>
+  <label>Route <select id="job-route"></select></label>
+  <label>Depart <input id="job-depart" type="number" min="5" max="14" step="0.5" value="7"></label>
+  <button id="job-start" type="button">Start shift</button>
+  <span id="job-plan" role="status"></span>
+</section>
+
+<main id="stage" aria-label="Dump truck simulator">
+  <canvas id="sim-canvas" width="900" height="520"></canvas>
+  <div id="side-wrap" aria-hidden="true"><canvas id="side-canvas" width="196" height="92"></canvas></div>
+</main>
+
+<section id="hud" aria-label="Cab instruments">
+  <span>Speed <b id="hud-speed">0 km/h</b></span>
+  <span>Load <b id="hud-load">0%</b></span>
+  <span>Bed <b id="hud-bed">0°</b></span>
+  <span>Clock <b id="hud-clock">07:00</b></span>
+  <span>Window <b id="hud-window">—</b></span>
+  <span>Standing <b id="hud-standing">—</b></span>
+  <span id="hud-phase">On the pad.</span>
+  <span id="hud-hold" role="status"></span>
+  <span id="hud-line"></span>
+</section>
+
+<section id="controls" aria-label="Truck controls">
+  <div class="cluster">
+    <button id="ctl-steer-left" type="button">◀ Steer</button>
+    <button id="ctl-steer-right" type="button">Steer ▶</button>
+    <button id="ctl-bed-up" type="button">Bed ▲</button>
+    <button id="ctl-bed-down" type="button">Bed ▼</button>
+  </div>
+  <div class="cluster">
+    <button id="ctl-gate" type="button">Tailgate</button>
+    <button id="ctl-park" type="button">Parking hold</button>
+    <button id="ctl-end" type="button">End shift</button>
+    <button id="ctl-log" type="button">Practice log</button>
+  </div>
+  <div class="cluster">
+    <button id="ctl-brake" type="button">Brake</button>
+    <button id="ctl-throttle" type="button">Throttle ▲</button>
+    <button id="ctl-reverse" type="button">Reverse ▼</button>
+    <button id="ctl-horn" type="button" aria-hidden="true">·</button>
+  </div>
+</section>
+
+<section id="card-panel" aria-label="Shift report card">
+  <pre id="card-text"></pre>
+  <div class="row"><button id="card-again" type="button">Take another shift</button></div>
+</section>
+
+<p class="sim-notice">Fictional simulator on the Blueback SimKit runtime. Masses, hydraulics, rates and wear are classroom abstractions; prices and earnings are play credits. Keys: W/▲ throttle, S/▼ reverse, A D steer, Space brake, R raise bed, F lower bed, G tailgate, P parking hold.</p>
+
+<script type="module" src="dump-sim-page.js"></script>
+<script type="module" src="/casino-floor/sexchun8.js" data-sexchun8 data-youtube="yes" data-corner="2"></script>
+<script type="module" src="https://static.cloudflareinsights.com/beacon.min.js/vce701823e78c4301a35b7e07294d87301792088814092" integrity="sha512-UKNk8GbxkABxKcXYuLkO16EleLGUkcvJWtpSNmExE0Too3ZaFAxTscNWEc1OdAv5/BikHawapSCaiD2XCmp+Bw==" data-cf-beacon='{"version":"2024.11.0","token":"db8e735036b2461691eaae5bf61463ab","r":1,"spa":2}' crossorigin="anonymous"></script>
+<script type="module" src="https://static.cloudflareinsights.com/beacon.min.js/vce701823e78c4301a35b7e07294d87301792088814092" integrity="sha512-UKNk8GbxkABxKcXYuLkO16EleLGUkcvJWtpSNmExE0Too3ZaFAxTscNWEc1OdAv5/BikHawapSCaiD2XCmp+Bw==" data-cf-beacon='{"version":"2024.11.0","token":"db8e735036b2461691eaae5bf61463ab","r":1,"spa":2}' crossorigin="anonymous"></script>
+<script type="module" src="https://static.cloudflareinsights.com/beacon.min.js/vce701823e78c4301a35b7e07294d87301792088814092" integrity="sha512-UKNk8GbxkABxKcXYuLkO16EleLGUkcvJWtpSNmExE0Too3ZaFAxTscNWEc1OdAv5/BikHawapSCaiD2XCmp+Bw==" data-cf-beacon='{"version":"2024.11.0","token":"db8e735036b2461691eaae5bf61463ab","r":1,"spa":2}' crossorigin="anonymous"></script>
+</body>
+</html>

@@ -9,6 +9,7 @@ import {DatabaseSync} from 'node:sqlite';
 import {MachineCore,SECURITY} from './src/machine.ts';
 import {kcToday} from './src/kc-today.ts';
 import {kcMap} from './src/kc-tiles.ts';
+import {homesFeed} from './src/homes.ts';
 import {siteAssetPath,sitePagePolicy,assetCacheControl,siteRedirect,siteFrameOptions} from './src/site-assets.ts';
 const here=path.dirname(fileURLToPath(import.meta.url));
 export function openStore(filename=':memory:'){
@@ -28,6 +29,29 @@ export function localServer(core,options={}){
   // Every built subfolder (hall, kc3d, london3d/models, ...), so a new 3D asset folder is never left out.
   for(const e of fs.readdirSync(path.join(root,'casino-floor'),{recursive:true,withFileTypes:true}))if(e.isFile()){const rel=path.relative(root,path.join(e.parentPath,e.name)).split(path.sep).join('/');assets['/'+rel]=rel;}
   assets['/casino-floor/']='casino-floor/index.html';
+  for(const f of ['university-directory.html','bu-campus.css','bu-campus.js','bu-course-list.js','bu-study-pass.js','bu-study-view.js'])if(fs.existsSync(path.join(root,f)))assets['/'+f]=f;
+  // Restore parity for the existing public Africa page; do not recursively expose the directory.
+  const africaPage='africa/index.html';
+  if(fs.existsSync(path.join(root,africaPage)))assets['/'+africaPage]=africaPage;
+  // The labs serve a single compiled DSP module. Keep the other WASM paths unchanged.
+  const labDsp='blueback-university/axiom0.wasm';
+  if(fs.existsSync(path.join(root,labDsp)))assets['/'+labDsp]=labDsp;
+  // Only these additional public build outputs belong in the static allowlist.
+  // Never scan the application root, uploaded data or registrar directories.
+  for(const f of ['misfits-theatre.css','presented-by.css','presented-by.js','storefront.css','storefront.js','terms.html']){
+    if(fs.existsSync(path.join(root,f)))assets['/'+f]=f;
+  }
+  for(const name of ['blueback-university','hells-half-acre','hooligan-kc','hooligan-kc-3d','misfits',
+    'night-shift-on-the-river','no-one-can-hear-you-scream','the-don-saga','the-holler',
+    'what-the-mind-cannot','what-the-mind-cannot-3d']){
+    const dir=path.join(root,name);
+    if(!fs.existsSync(dir))continue;
+    for(const e of fs.readdirSync(dir,{recursive:true,withFileTypes:true})){
+      if(!e.isFile()||!/(?:\.(?:css|html|js|mjs|pdf|webp|mp3|mp4|png|json|pck|wasm\.gz|txt|md|glb)|^(?:three-)?LICENSE)$/.test(e.name))continue;
+      const rel=path.relative(root,path.join(e.parentPath,e.name)).split(path.sep).join('/');
+      assets['/'+rel]=rel;
+    }
+  }
   const nasa=path.join(root,'nasa-maps');if(fs.existsSync(nasa))for(const e of fs.readdirSync(nasa,{recursive:true,withFileTypes:true}))if(e.isFile()){const rel=path.relative(root,path.join(e.parentPath,e.name)).split(path.sep).join('/');assets['/'+rel]=rel;}
   const donDir=path.join(root,'the-don');if(fs.existsSync(donDir))for(const e of fs.readdirSync(donDir,{recursive:true,withFileTypes:true}))if(e.isFile()){const rel=path.relative(root,path.join(e.parentPath,e.name)).split(path.sep).join('/');assets['/'+rel]=rel;}
   const geninedir=path.join(root,'genine');
@@ -45,7 +69,7 @@ export function localServer(core,options={}){
   assets['/slots.html']='slots.html';assets['/orbital.html']='orbital.html';
  }
  if(fs.existsSync(path.join(root,'voice')))for(const file of fs.readdirSync(path.join(root,'voice')))if(/^[a-z-]+\.mp3$/.test(file))assets['/voice/'+file]='voice/'+file;
- const types={'.json':'application/json','.mp3':'audio/mpeg','.html':'text/html; charset=utf-8','.css':'text/css','.js':'text/javascript','.jpg':'image/jpeg','.png':'image/png','.webp':'image/webp','.mp4':'video/mp4','.webmanifest':'application/manifest+json','.wasm':'application/wasm','.task':'application/octet-stream','.txt':'text/plain; charset=utf-8','.glb':'model/gltf-binary','.gz':'application/gzip','.md':'text/markdown; charset=utf-8'};
+ const types={'.pdf':'application/pdf','.mjs':'text/javascript','.pck':'application/octet-stream','':'text/plain; charset=utf-8','.json':'application/json','.mp3':'audio/mpeg','.html':'text/html; charset=utf-8','.css':'text/css','.js':'text/javascript','.jpg':'image/jpeg','.png':'image/png','.webp':'image/webp','.mp4':'video/mp4','.webmanifest':'application/manifest+json','.wasm':'application/wasm','.task':'application/octet-stream','.txt':'text/plain; charset=utf-8','.glb':'model/gltf-binary','.gz':'application/gzip','.md':'text/markdown; charset=utf-8'};
  return http.createServer(async(req,res)=>{
   try{
    if(options.resolveTenant&&req.url==='/_ready'&&req.method==='GET'){res.writeHead(200,{'Content-Type':'text/plain','Cache-Control':'no-store'});res.end('ready');return;}
@@ -80,14 +104,14 @@ export function localServer(core,options={}){
    }
    const chunks=[];let n=0;for await(const c of req){n+=c.length;if(n>8192){res.writeHead(413);res.end();return;}chunks.push(c);}
    const body=chunks.length?Buffer.concat(chunks):undefined;
-   const r=(p==='/api/kc-today'&&await kcToday(new Request(url,{method:req.method}),{fetch:options.todayFetch}))||(p.startsWith('/api/kc/')&&await kcMap(new Request(url,{method:req.method,headers,body}),{fetch:options.kcFetch,cache:options.kcCache}))||await (tenant?.core||core).fetch(new Request(url,{method:req.method,headers,body}));res.writeHead(r.status,Object.fromEntries(r.headers));res.end(Buffer.from(await r.arrayBuffer()));
+   const r=((p==='/api/homes'||p.startsWith('/api/homes/'))&&await homesFeed(new Request(url,{method:req.method}),options.homes))||(p==='/api/kc-today'&&await kcToday(new Request(url,{method:req.method}),{fetch:options.todayFetch}))||(p.startsWith('/api/kc/')&&await kcMap(new Request(url,{method:req.method,headers,body}),{fetch:options.kcFetch,cache:options.kcCache,realKey:options.realKey||process.env.GOOGLE_TILES_KEY}))||await (tenant?.core||core).fetch(new Request(url,{method:req.method,headers,body}));res.writeHead(r.status,Object.fromEntries(r.headers));res.end(Buffer.from(await r.arrayBuffer()));
   }catch(e){console.error(e);if(!res.headersSent)res.writeHead(500);res.end();}
  });
 }
 if(process.argv[1]===fileURLToPath(import.meta.url)){
  const dataDir=process.env.DATA_DIR||path.join(here,'data');fs.mkdirSync(dataDir,{recursive:true,mode:0o700});process.umask(0o077);
  if(process.env.BIND_HOST&&process.env.BIND_HOST!=='127.0.0.1'&&!process.env.PUBLIC_ORIGIN)throw Error('Non-loopback binding requires PUBLIC_ORIGIN');
- const store=openStore(path.join(dataDir,'machine.sqlite')),core=new MachineCore(store,process.env.ADMIN_API_KEY,{readKey:process.env.ORACLE_READ_KEY,signingKey:process.env.ORACLE_SIGNING_KEY,peerWalletAddress:process.env.ORACLE_PEER_WALLET_ADDRESS}),server=localServer(core,{publicOrigin:process.env.PUBLIC_ORIGIN,assetsDir:process.env.CASINO_ASSETS_DIR});
+ const store=openStore(path.join(dataDir,'machine.sqlite')),core=new MachineCore(store,process.env.ADMIN_API_KEY,{readKey:process.env.ORACLE_READ_KEY,signingKey:process.env.ORACLE_SIGNING_KEY,peerWalletAddress:process.env.ORACLE_PEER_WALLET_ADDRESS}),server=localServer(core,{publicOrigin:process.env.PUBLIC_ORIGIN,assetsDir:process.env.CASINO_ASSETS_DIR,homes:process.env.HOMES_FEED&&{get:async(k)=>k==='feed'?fs.readFileSync(process.env.HOMES_FEED,'utf8'):fs.readFileSync(path.join(process.env.HOMES_PHOTOS||'photos',k.slice(6)+'.webp'))}});
    if(process.env.OLLAMA_MODEL){core.casino.welcome=hostSelector({fetch},process.env.OLLAMA_MODEL);core.casino.opening=openingSelector({fetch},process.env.OLLAMA_MODEL);}
  const timer=setInterval(()=>core.settleDue(),1500);timer.unref();
  server.listen(Number(process.env.PORT)||3000,process.env.BIND_HOST||'127.0.0.1',()=>console.log('AXIOM VLT demo: http://127.0.0.1:'+(Number(process.env.PORT)||3000)));

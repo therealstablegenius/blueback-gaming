@@ -1,0 +1,23 @@
+[
+  {
+    "sha": "a631fe00aec7257c12c782eb3bc6ab8b3492cc2e",
+    "runs": [
+      {
+        "name": "Deploy casino to Azure",
+        "status": "completed",
+        "conclusion": "failure",
+        "id": 51967552199
+      },
+      {
+        "name": "Deploy casino (bluebackgaming worker)",
+        "status": "completed",
+        "conclusion": "failure",
+        "id": 51967552202
+      }
+    ]
+  },
+  {
+    "sha": "e7550133854f7313f1b90697618b5de24797a34f",
+    "runs": []
+  }
+]

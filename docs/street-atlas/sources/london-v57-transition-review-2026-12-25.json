@@ -1,0 +1,134 @@
+{
+  "source_extract": "https://download.geofabrik.de/europe/united-kingdom/england/greater-london/greater-london-261224.osm.pbf",
+  "source_sha256": "e9750eb6b42d05d3e6ebd79e572cbf4813fede1adf73f12a57694b309f11c289",
+  "source_terms": "https://www.openstreetmap.org/copyright",
+  "reviewed": "2026-12-25",
+  "play_box": [
+    -0.1295,
+    51.499,
+    -0.073,
+    51.514
+  ],
+  "ways": [
+    {
+      "street_key": "ldn-queen_victoria_st",
+      "street": "Queen Victoria Street",
+      "municipality": "London",
+      "game_spaces": "Kansas City Werewolf in London",
+      "source_id": 494886934,
+      "source_url": "https://www.openstreetmap.org/way/494886934",
+      "source_date": "2026/04/24 15:46:42",
+      "source_version": 13,
+      "reference": [
+        -0.100491,
+        51.51206
+      ],
+      "tags": {
+        "dual_carriageway": "yes",
+        "lit": "yes",
+        "maxspeed": "20 mph",
+        "name:etymology:wikidata": "Q9439",
+        "ref:GB:usrn": "8100442",
+        "sidewalk:left": "separate",
+        "sidewalk:right": "no",
+        "wikidata": "Q4581969",
+        "wikipedia": "en:Queen Victoria Street, London",
+        "name": "Queen Victoria Street",
+        "highway": "tertiary",
+        "oneway": "yes",
+        "surface": "asphalt",
+        "z_order": "4"
+      },
+      "geometry": [
+        [
+          -0.0943201,
+          51.5122617
+        ],
+        [
+          -0.0942644,
+          51.5123163
+        ],
+        [
+          -0.0941834,
+          51.5123325
+        ],
+        [
+          -0.0938985,
+          51.5123852
+        ]
+      ],
+      "width": 9.0,
+      "hold": null,
+      "baseline_samples": {
+        "name": "QUEEN VICTORIA STREET",
+        "total": 15,
+        "exact": 15,
+        "blocked": 0,
+        "roundtripFailures": 0,
+        "otherNames": []
+      },
+      "prior_hold": "baseline centerline samples already labeled and collision-clear; no duplication",
+      "decision": "restore identical source centerline at prior control carriageway after the v56 introduction of adjacent named lines caused four mismatches each; retain baseline control in regression suite"
+    },
+    {
+      "street_key": "ldn-cannon_st",
+      "street": "Cannon Street",
+      "municipality": "London",
+      "game_spaces": "Kansas City Werewolf in London",
+      "source_id": 680253229,
+      "source_url": "https://www.openstreetmap.org/way/680253229",
+      "source_date": "2025/10/16 18:11:30",
+      "source_version": 10,
+      "reference": [
+        -0.089999,
+        51.511557
+      ],
+      "tags": {
+        "dual_carriageway": "yes",
+        "lit": "yes",
+        "maxspeed": "20 mph",
+        "postal_code": "EC4",
+        "sidewalk:left": "separate",
+        "sidewalk:right": "no",
+        "wikidata": "Q2936432",
+        "wikipedia": "en:Cannon Street",
+        "name": "Cannon Street",
+        "highway": "tertiary",
+        "oneway": "yes",
+        "surface": "asphalt",
+        "z_order": "4"
+      },
+      "geometry": [
+        [
+          -0.0935728,
+          51.5123798
+        ],
+        [
+          -0.0933784,
+          51.5123336
+        ],
+        [
+          -0.0933002,
+          51.5123129
+        ],
+        [
+          -0.0932295,
+          51.5122653
+        ]
+      ],
+      "width": 9.0,
+      "hold": null,
+      "baseline_samples": {
+        "name": "CANNON STREET",
+        "total": 15,
+        "exact": 15,
+        "blocked": 0,
+        "roundtripFailures": 0,
+        "otherNames": []
+      },
+      "prior_hold": "baseline centerline samples already labeled and collision-clear; no duplication",
+      "decision": "restore identical source centerline at prior control carriageway after the v56 introduction of adjacent named lines caused four mismatches each; retain baseline control in regression suite"
+    }
+  ],
+  "prior_control_failure": "desktop v56: 1067/1075 exact; four Cannon Street and four Queen Victoria Street mislabels"
+}

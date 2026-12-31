@@ -1,0 +1,39 @@
+{
+  "id": 0,
+  "name": "Aging Senior Centers",
+  "type": "Feature Layer",
+  "geometryType": "esriGeometryPoint",
+  "extent": {
+    "xmin": 2736368.4694319963,
+    "ymin": 911841.5950584859,
+    "xmax": 2933139.285535246,
+    "ymax": 1169812.0912555754,
+    "spatialReference": {
+      "wkid": 102698,
+      "latestWkid": 102698,
+      "xyTolerance": 0.003280833333333333,
+      "zTolerance": 0.001,
+      "mTolerance": 0.001,
+      "falseX": -15658800,
+      "falseY": -45949000,
+      "xyUnits": 3048.0060960121928,
+      "falseZ": -100000,
+      "zUnits": 10000,
+      "falseM": -100000,
+      "mUnits": 10000
+    }
+  },
+  "copyrightText": "MARC's Aging and Adult Services Department.",
+  "description": "Senior Center locations used by MARC's Aging and Adult Services Department.",
+  "capabilities": "Map,Query,Data",
+  "objectIdField": null,
+  "maxRecordCount": 2000,
+  "serviceItemId": "f3b364b51275467983041b1b860f7765",
+  "minScale": 0,
+  "maxScale": 0,
+  "sourceURL": "https://gis2.marc2.org/arcgis/rest/services/HumanServices/AgingSeniorCenters/MapServer/0?f=json",
+  "sourceSHA256": "9d60f783ab29945f3ece800215605487ff3c5af85015143f420e340a13d02d2c",
+  "reviewed": "2026-12-26",
+  "status": "catalog only; feature download and redistribution not authorized by metadata",
+  "HTTP": "200"
+}
