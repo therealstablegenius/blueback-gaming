@@ -1,0 +1,69 @@
+{
+  "pass": true,
+  "checks": [
+    {
+      "side": -1,
+      "zCenter": -13,
+      "oldSolids": 1,
+      "newSolids": 7,
+      "oldWallGapM": 0.3499996185302727,
+      "newWallGapM": 0,
+      "undersideGapM": 0,
+      "addedTriangles": 72
+    },
+    {
+      "side": -1,
+      "zCenter": -4,
+      "oldSolids": 1,
+      "newSolids": 7,
+      "oldWallGapM": 0.3499996185302727,
+      "newWallGapM": 0,
+      "undersideGapM": 0,
+      "addedTriangles": 72
+    },
+    {
+      "side": -1,
+      "zCenter": 5,
+      "oldSolids": 1,
+      "newSolids": 7,
+      "oldWallGapM": 0.3499996185302727,
+      "newWallGapM": 0,
+      "undersideGapM": 0,
+      "addedTriangles": 72
+    },
+    {
+      "side": 1,
+      "zCenter": -13,
+      "oldSolids": 1,
+      "newSolids": 7,
+      "oldWallGapM": 0.3499996185302727,
+      "newWallGapM": 0,
+      "undersideGapM": 0,
+      "addedTriangles": 72
+    },
+    {
+      "side": 1,
+      "zCenter": -4,
+      "oldSolids": 1,
+      "newSolids": 7,
+      "oldWallGapM": 0.3499996185302727,
+      "newWallGapM": 0,
+      "undersideGapM": 0,
+      "addedTriangles": 72
+    },
+    {
+      "side": 1,
+      "zCenter": 5,
+      "oldSolids": 1,
+      "newSolids": 7,
+      "oldWallGapM": 0.3499996185302727,
+      "newWallGapM": 0,
+      "undersideGapM": 0,
+      "addedTriangles": 72
+    }
+  ],
+  "exactSourceDelta": "one decorative shelf block; all remaining bytes unchanged",
+  "totalAddedTriangles": 432,
+  "newMaterials": 0,
+  "newTextures": 0
+}
