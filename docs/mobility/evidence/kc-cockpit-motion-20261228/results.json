@@ -1,0 +1,164 @@
+{
+  "dateLocal": "2026-12-28T18:01:43-06:00",
+  "checkedMain": "aa9c7e71be082f25d4fd9b4d5ada5dd909249f4c",
+  "sourceBlobs": {
+    "kcFlight": "f45cd13e8a7e3a15f7119e1ce2691b94c3086b49",
+    "hud": "8975444baf2205ef3ea4a1c286c3f90dcb1a745a",
+    "slots": "41ec3126a0f620c479660546c558b3a5568d66f5"
+  },
+  "method": "Exact test callback bodies in V8 JS isolate with imports/exports stripped, small assertion adapter; actual KernelTrack source held from GitHub, attitude/snapshot methods called on synthetic receiver with ISA.G0 constant (not actual engine step). Preview data function executed without DOM. No native Node, browser, rendering, full build or physical hardware; workspace handshake failed. Real SharedArrayBuffer unavailable; non-ArrayBuffer guard confirmed with invalid buffer fixture; actual SAB gate unrun.",
+  "tests": [
+    {
+      "name": "3D world speed is not horizontal ground speed; track differs from heading",
+      "ok": true
+    },
+    {
+      "name": "wind TOWARD ENU vector subtraction distinguishes tailwind, headwind, crosswind, rising air",
+      "ok": true
+    },
+    {
+      "name": "cardinal and diagonal heading and track respect KC south-positive z",
+      "ok": true
+    },
+    {
+      "name": "stationary and near-vertical nose do not invent a bearing",
+      "ok": true
+    },
+    {
+      "name": "tick bounds, pause and epoch mismatch fail closed; no previous reading held",
+      "ok": true
+    },
+    {
+      "name": "does not consume observed, forecast, scheduled, replay or unspecified source",
+      "ok": true
+    },
+    {
+      "name": "malformed exact snapshot and nonunit attitude rejected",
+      "ok": true
+    },
+    {
+      "name": "wind lineage: reject unsupported sources, axis, age, epoch, future, invalid and excessive lifetime",
+      "ok": true
+    },
+    {
+      "name": "freshness boundaries and age labels use original local wind tick; no wall-time claims",
+      "ok": true
+    },
+    {
+      "name": "no 360-degree display, no fabricated zero when unavailable, no source/clock confusion",
+      "ok": true
+    },
+    {
+      "name": "deterministic replay, no input mutation; changes only in derived display",
+      "ok": true
+    },
+    {
+      "name": "bounded analytic vector sweep across headings, wind, climb and descent",
+      "ok": true
+    },
+    {
+      "name": "actual KC producer attitude and snapshot boundary: keep 3D speed apart from ground and model air-relative speed",
+      "ok": true
+    },
+    {
+      "name": "offline preview selectors exercise known, missing, stale and paused states",
+      "ok": true
+    }
+  ],
+  "analyticVectorCases": 3888,
+  "headingCases": 72,
+  "replayRepeats": 500,
+  "mutations": {
+    "windAdd": [
+      "wind TOWARD ENU vector subtraction distinguishes tailwind, headwind, crosswind, rising air",
+      "bounded analytic vector sweep across headings, wind, climb and descent",
+      "actual KC producer attitude and snapshot boundary: keep 3D speed apart from ground and model air-relative speed",
+      "offline preview selectors exercise known, missing, stale and paused states"
+    ],
+    "southWrong": [
+      "3D world speed is not horizontal ground speed; track differs from heading",
+      "wind TOWARD ENU vector subtraction distinguishes tailwind, headwind, crosswind, rising air",
+      "cardinal and diagonal heading and track respect KC south-positive z",
+      "no 360-degree display, no fabricated zero when unavailable, no source/clock confusion",
+      "bounded analytic vector sweep across headings, wind, climb and descent",
+      "actual KC producer attitude and snapshot boundary: keep 3D speed apart from ground and model air-relative speed",
+      "offline preview selectors exercise known, missing, stale and paused states"
+    ],
+    "sourceBypass": [
+      "does not consume observed, forecast, scheduled, replay or unspecified source",
+      "actual KC producer attitude and snapshot boundary: keep 3D speed apart from ground and model air-relative speed"
+    ],
+    "windStale": [
+      "wind lineage: reject unsupported sources, axis, age, epoch, future, invalid and excessive lifetime",
+      "freshness boundaries and age labels use original local wind tick; no wall-time claims",
+      "offline preview selectors exercise known, missing, stale and paused states"
+    ],
+    "staleSample": [
+      "tick bounds, pause and epoch mismatch fail closed; no previous reading held",
+      "offline preview selectors exercise known, missing, stale and paused states"
+    ],
+    "epochBypass": [
+      "tick bounds, pause and epoch mismatch fail closed; no previous reading held",
+      "offline preview selectors exercise known, missing, stale and paused states"
+    ],
+    "verticalGround": [
+      "3D world speed is not horizontal ground speed; track differs from heading",
+      "stationary and near-vertical nose do not invent a bearing",
+      "bounded analytic vector sweep across headings, wind, climb and descent",
+      "actual KC producer attitude and snapshot boundary: keep 3D speed apart from ground and model air-relative speed",
+      "offline preview selectors exercise known, missing, stale and paused states"
+    ],
+    "noWindAssumesCalm": [
+      "3D world speed is not horizontal ground speed; track differs from heading",
+      "wind TOWARD ENU vector subtraction distinguishes tailwind, headwind, crosswind, rising air",
+      "wind lineage: reject unsupported sources, axis, age, epoch, future, invalid and excessive lifetime",
+      "no 360-degree display, no fabricated zero when unavailable, no source/clock confusion",
+      "offline preview selectors exercise known, missing, stale and paused states"
+    ],
+    "headingRound": [
+      "no 360-degree display, no fabricated zero when unavailable, no source/clock confusion"
+    ],
+    "badQuaternion": [
+      "malformed exact snapshot and nonunit attitude rejected"
+    ],
+    "unnormalized": [
+      "stationary and near-vertical nose do not invent a bearing"
+    ],
+    "invalidBuffer": [
+      "malformed exact snapshot and nonunit attitude rejected"
+    ]
+  },
+  "fixture": {
+    "speedWorldMS": 51.419840528729765,
+    "speedGroundMS": 50,
+    "trackDeg": 36.86989764584402,
+    "headingDeg": 90,
+    "verticalMS": 12,
+    "airRelativeWithSyntheticWindMS": 50.24937810560445,
+    "withUnknownWind": null
+  },
+  "feedObservation": {
+    "candidateServices": 2,
+    "sourceClass": "scheduled only, date independently corroborated using general public schedule and public timetable, near-due at pass start",
+    "scope": "MCI schedule only, not Wheeler Field 15 km",
+    "directAircraftRequests": 0,
+    "directRailRequests": 0,
+    "eligibleObservations": 0,
+    "freshness": "no original position observed",
+    "rawRetained": false,
+    "reason": "Sole-poller HOLD pending provider rights/privacy/altitude, shared cache and release qualification; no private or unfiltered lookups",
+    "gmail": "2 saved DRAFT; targeted sent=0, matching inbound=0; credentials not verified"
+  },
+  "release": {
+    "monitorRun": 52398037628,
+    "assertions": "22/36 shared service; 0/5 browser; reporter success does not equal health",
+    "workerRun": 52397743102,
+    "workerResult": "failure",
+    "azureRun": 52397743136,
+    "azureResult": "failure",
+    "liveIndependent": "web open failed for main/selected routes/endpoints; existing #347 separate 17:38 observer reported healthy DEMO_ONLY and matching manifest. No new assertion of live status.",
+    "workflowsChecked": 24,
+    "decision": "HOLD; no merge or deployment"
+  },
+  "cost": 0
+}

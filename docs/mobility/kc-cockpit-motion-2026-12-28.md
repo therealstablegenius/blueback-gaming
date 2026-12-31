@@ -1,0 +1,47 @@
+# #233 — KC fictional cockpit motion source qualification (Dec 28, 2026, 18:01 CST)
+**Reserve only.** Main `aa9c7e71be082f25d4fd9b4d5ada5dd909249f4c`; parent main rechecked before commit. Separate from dedicated earlier #238 and #349 apron geometry, #345/#430 school fixed-wing, #274/#290 airport scenes, #286/#271 aircraft activation and #291/#360 rail. New experiment paths only; no import from game code, no route, build, maps, assets, shared HUD, engine, authentication or game state changes. Original HTML instrument bench; no OEM/proprietary interface reproduced. No spend or external library.
+
+## Baseline and improvement
+Current `axiom0-casino/floor/kc-flight.js` documents x east, y up and z south; `KernelTrack.move` sets speed to the three-dimensional velocity norm, `snapshot` copies the kernel state/velocity and exports that speed in slot 14, simulation seconds in 40 and numeric tick in 41. `aerospace-hud.js` shows slot 14 as TAS. That convention is not an explicit wind-provenance contract: in a non-calm synthetic scenario the 3D earth-relative norm and air-relative norm are distinct, and the horizontal norm is different for a climbing craft. Do not change the shared HUD or aerospace engine while the repair owner is restoring the missing step API (#347). The mathematical distinction between ground and air-relative velocity is supported by the FAA AIM Pilot/Controller Glossary (Aug 7 2025, https://www.faa.gov/Air_Traffic/publications/media/AIM_Basic_w_Chg_1_dtd_8-7-25.pdf#page=760). Definitions only, no real operating guidance, limits, source geometry, or certification.
+
+For a local synthetic fixture with E/U/N velocity (30,12,40) m/s:
+| Instrument | Existing snapshot | New derived fixture |
+|---|---:|---:|
+| 3D world speed | 51.41984 m/s (slot 14) | 51.41984 m/s |
+| Horizontal ground speed | not separate in this HUD contract | 50.00000 m/s |
+| ground track, local north axis | not separate | 36.86990° |
+| heading, local north axis | attitude-derived | 90.00000° |
+| vertical motion | 12 m/s | +12 m/s |
+| modeled air-relative speed with synthetic ENU wind (10,-5,2) m/s toward vector (E,N,U) | no explicit wind lineage | 50.24938 m/s |
+| modeled air-relative speed when wind absent | no explicit unavailable value | unavailable |
+
+A pure, read-only local decoder rejects non-SIM provenance, unsupported axis, old/future tick, epoch mismatch, pause, nonfinite values, nonunit quaternion, unsupported storage, and malformed wind. Heading derives from normalized forward vector; track is east/north velocity bearing; undefined near vertical or rest. The wind vector is in ENU **toward** components; subtract it from earth-relative motion. Explicit calm differs from unknown; false/live/forecast/stale wind never generates a reading. Fictional bounds: velocity components +/-1000 m/s, wind components +/-100 m/s, age <=3 ticks, wind validity span <=3600 ticks. All are arbitrary software test envelopes rather than aircraft limits; independent host clock and session epoch must be supplied, incremented/reset by host, and advance independently of sample receipt. Tick freshness is not wall-clock freshness; paused state intentionally suppresses readouts. Local typed array only; no shared buffer contract or cross-process atomicity. Caller source tag is a local contract, not a cryptographic attestation; use only a trusted fictional producer. No calibrated TAS/IAS, Mach, sensor, actual weather, aircraft-class dynamics, navigation, magnetic model or real-flight fit. 
+The offline preview exposes native selects for wind and local age/epoch/pause and text readouts with keyboard focus and no animation. Fixture velocities are fixed, not a running simulator. This pass establishes the motion-data and display contract, not production cockpit geometry; no claim of measured visual quality.
+
+## Verification and gates
+14/14 exact V8 test callback bodies passed: 12 core, one exact KC producer method fixture and one preview model fixture. 3,888 analytic vector cases, 72 heading cases, 500 deterministic replays; 12/12 code mutants rejected (wrong axis, wind sign, missing source/stale/epoch guard, treating unknown as calm, wrong ground norm, angle wrap, bad quaternion/normalization, invalid backing storage). Actual SharedArrayBuffer unavailable in isolate; test includes a conditional native-case check. Source producer methods evaluated from current fetched exact code on a synthetic receiver with a constant ISA.G0, not the actual physics kernel. No runtime movement or camera/graphics tests. See [results](evidence/kc-cockpit-motion-20261228/results.json).
+Native reproduction on checkout:
+```
+node --test experiments/mobility/kc-cockpit-motion.test.mjs experiments/mobility/kc-cockpit-motion-source.test.mjs experiments/mobility/kc-cockpit-motion-preview.test.mjs
+python -m http.server 8080
+# Open http://localhost:8080/experiments/mobility/kc-cockpit-motion-preview.html
+```
+Unrun: full native build, graphics and input tests, physical GPU, phone, accessibility screen-reader and visual baseline screenshot; workspace connection failed. In browser verify native keyboard/touch changes, stale/paused/previous-session display clears readings, no horizontal scrolling at 390x844, 1280x800, reduced motion, focus, text contrast and status announcements, no external requests. Integration owner must first restore kernel API and confirm independent host clock/epoch, real game read-only snapshot path, source separation, no shared HUD change, normal KC flight and parachute modes, local-only preview disposal, full release gates.
+
+## Aircraft and rail source register checkpoint (not activation)
+- ADSB.lol: official https://www.adsb.lol/docs/open-data/api (updated Dec 4) says ODbL 1.0, keyless 500/day/IP, 429 Retry-After; https://www.adsb.lol/docs/unfiltered-vs-filtered confirms unfiltered publication, not acceptable eligibility/opt-out proof. Blueback cap remains 2/hour, 48/day sole worker. At pass start two date-corroborated near-due MCI commercial passenger schedules (public timetable/status plus airline-side scheduled data; https://flykc.com/flight-information and https://flight-status.com/airport/mci-arrivals/). Scheduled only, not observed. No direct calls, no observed source timestamp/freshness, no actual track, no raw identifiers/positions stored. Wheeler Field 15 km and MCI remain separate. Existing #271 HOLD/rights/privacy/altitude and shared cache gates unchanged; keyless terms not acceptance for gaming use.
+- RideKC agency https://ridekc.org/open-data/ describes static GTFS, not real-time streetcar rights. Swiftly endpoint/key, permission/redistribution, exact route coverage, cache, polling limits, CORS, availability and observation age remain unverified. No provider request. #291/#360 remain separate. 
+- Gmail: both saved inquiry messages explicitly DRAFT; targeted searches found zero SENT and zero inbound matching providers after Dec 25. No verified issued key or consent; do not send saved drafts without required explicit review/send approval. No duplicate outreach or cost. FlightAware remains off.
+- Direct read-only Blueback lobby, KC 3D, Truth Ave, I-70 and air/rail API requests were inaccessible via web connector; other regional routes not independently verified. Existing site monitor job 162080499193 (run 52398037628) reports Dec 28 16:24 CST 22/36 service assertions and 0/5 browser smoke (12 HTTP 403; 2 WS failures). Repo #347 last 17:38 independent health DEMO_ONLY/manifest match; do not infer broad outage or new activation. Prior public KMKC / rail NOT_CONFIGURED/0 and MCI 404 not reverified this pass. Standard main Worker and Azure runs 52397743102, 52397743136 failed; no release. See #347 existing stability coordination. 
+- No new feed was activated, no provider requests (apart from public schedule/documentation), no refresh interval changed. Source register remains distinct from #437 London flood list, #431 MRMS, #424 Waterloo cycle-hire, #416 forecast qualification, #378 static schedule, #381 road and #412 river sources.
+
+## #233 capability checkpoint
+| Workstream | Status / next gate |
+|---|---|
+| Authorized commercial aircraft source and type mapping | Blocked #271/#286/#365; no current position or approved provider key; exact eligible commercial-only source and vertical provenance required. |
+| Original cockpit | This offline original motion instrument prototype is tested in V8; actual 3D cockpit and device wiring still unverified. |
+| Deterministic class dynamics | Existing isolated #238 and related graphics work; kernel API regression #347 remains; no dynamics change today. |
+| Weather-conditioned SIM | Explicit fictional wind lineage and unknown suppression tested here; no real weather input. #346/#416 remain distinct. |
+| Airport taxi/fuel/park/hangar | #349 fictional turn/wheel poses under separate reserve; no surveyed or current game-integrated claim. |
+| Passenger rail/maritime and fictional freight | #291/#360 pending real authorized credential/cache/lineage; #300/#378 static schedules and separate river source candidates; no freight tracker. |
+No measured sessions, engagement, premium interest, leads or revenue; $1M/month aspiration only. Cost $0. All 24 current main workflow files inspected: production filters main, azure-**, or other scoped exact refs; proposed roadmap branch and experiment/docs paths do not trigger production deploy. No merge/deploy or configuration changes.
