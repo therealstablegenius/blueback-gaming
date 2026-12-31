@@ -1,0 +1,150 @@
+{
+  "main": "4463352c3e40e83aa17b904b54e0873f810b58bf",
+  "sources": [
+    {
+      "path": "axiom0-casino/floor/drag.js",
+      "gitBlob": "9b4df8fae5ec9f8c38cc90c4310e347880a0df95",
+      "verified": true
+    },
+    {
+      "path": "axiom0-casino/floor/drag.css",
+      "gitBlob": "474e06e26d2b68a93f330105830b2ac950bd3c4d",
+      "verified": true
+    },
+    {
+      "path": "test-drag-live.mjs",
+      "gitBlob": "618014368e62fb8d95538003701684463cf44f0b",
+      "verified": true
+    },
+    {
+      "path": "axiom0-casino/floor/drag.html",
+      "gitBlob": "6ae3f17ff5a23f46299feb0d02b77e94c99b1e9a",
+      "verified": true
+    },
+    {
+      "path": "package.json",
+      "gitBlob": "445d0517385aa1b07dd3e85e70d49d2a86aa146b",
+      "verified": true
+    },
+    {
+      "path": "axiom0-casino/floor/walk-kit.js",
+      "gitBlob": "dc9bf3332161244efafc8c4e6ee6f47f38d87518",
+      "verified": true
+    },
+    {
+      "path": "axiom0-casino/floor/kc-people.js",
+      "gitBlob": "24d8b66a0d578b3903f50d9b714f9a97e266a89a",
+      "verified": true
+    },
+    {
+      "path": "axiom0-casino/floor/drag-live.js",
+      "gitBlob": "1e7fd4559ff2e81daf068ad8d4b88311fe67b396",
+      "verified": true
+    },
+    {
+      "path": "axiom0-casino/floor/truth-ave-humans.js",
+      "gitBlob": "15fef2ee2b4e7b633adc85ffbe0aad881670bb3f",
+      "verified": true
+    },
+    {
+      "path": "axiom0-casino/floor/bb-campaign.js",
+      "gitBlob": "df3cd9c2c0bd28ea2fdcaef8da3eae90da90c8d8",
+      "verified": true
+    },
+    {
+      "path": "src/drag-core.mjs",
+      "gitBlob": "225dd89dfa3177b6ec22766258b65e40aa806ad7",
+      "verified": true
+    },
+    {
+      "path": "axiom0-casino/floor/aero-vehicles.js",
+      "gitBlob": "1372891d8018d7463b0bc31236c6a309c6e24fde",
+      "verified": true
+    },
+    {
+      "path": "axiom0-casino/floor/walk-kit.css",
+      "gitBlob": "3365852edb51e930a5fe57ddba7ab3871c70f809",
+      "verified": true
+    },
+    {
+      "path": "axiom0-casino/floor/kc-vehicles.js",
+      "gitBlob": "4c9351472c3b0ed091a75047d5554781a5783d6c",
+      "verified": true
+    },
+    {
+      "path": "axiom0-casino/floor/aero-models.js",
+      "gitBlob": "d13f3ecadba455456ce02695c3a9553a8b9b284b",
+      "verified": true
+    },
+    {
+      "path": "axiom0-casino/floor/kc3d/humans.js",
+      "gitBlob": "666ca51e47e1da28195227c3203f1f3fcfa7fe01",
+      "verified": true
+    },
+    {
+      "path": "axiom0-casino/floor/motor-pool.js",
+      "gitBlob": "1ccf52151d3c2ad0f9b59886e985e42b3989e116",
+      "verified": true
+    },
+    {
+      "path": "axiom0-casino/floor/i70-bike.js",
+      "gitBlob": "b6a32046591ab5168ff3f509421875ac6ea974fa",
+      "verified": true
+    },
+    {
+      "path": "axiom0-casino/floor/i70-vehicle.js",
+      "gitBlob": "10b978d0328bde035ce31d9b6c713b7b755920d0",
+      "verified": true
+    },
+    {
+      "path": "axiom0-casino/floor/i70-fleet.js",
+      "gitBlob": "085372ec0f841055499e7d022f4af438afc6b60a",
+      "verified": true
+    },
+    {
+      "path": "axiom0-casino/floor/i70-light.js",
+      "gitBlob": "106176cbae4e43fd6f0f5ef58e958403e82189d6",
+      "verified": true
+    },
+    {
+      "path": "axiom0-casino/floor/i70-car.js",
+      "gitBlob": "b74a8ee7c1451fe4ce5c48f9906b49171db9fff1",
+      "verified": true
+    },
+    {
+      "path": "src/drag-hub.ts",
+      "gitBlob": "cf8d99367d262055ad29f59cb79196eb01be2f86",
+      "verified": true
+    },
+    {
+      "path": "src/world.ts",
+      "gitBlob": "80a702481ca17d3ed42b43e60a8b79a2364ccc68",
+      "verified": true
+    }
+  ],
+  "generated": [
+    {
+      "path": "axiom0-casino/floor/drag-core.js",
+      "from": "src/drag-core.mjs",
+      "method": "same copy operation as deploy/build-casino.mjs"
+    },
+    {
+      "path": "axiom0-casino/floor/three.module.js",
+      "from": "read-only served runtime; build pins three 0.170.0",
+      "revision": "170",
+      "sha256": "ce1fa418de16a19495a9f72495580e3015d7745c296d3ce0485897f902ddedfb"
+    }
+  ],
+  "fixture": [
+    {
+      "path": "/media/dealer-howard.jpg",
+      "from": "read-only existing authorized game asset",
+      "sha256": "3ad679ae6c4ed8ce9dd9546a25bee4d0a3975e55d60d8c97006b5baa424828e7"
+    },
+    {
+      "path": "campaign/pack.json",
+      "from": "test-only disabled campaign config (no campaign media loaded)"
+    }
+  ],
+  "candidateRuntimeBlob": "3551a5ed09a3cfc641f6098c22026ec549421edc"
+}

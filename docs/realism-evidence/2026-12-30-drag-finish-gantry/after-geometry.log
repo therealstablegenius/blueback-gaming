@@ -1,0 +1,13 @@
+{"instances":50,"triangles":600,"drawBatches":3,"beamToFaceY":0.12499981522560155,"panelDepth":0.11999999731779099,"mounts":[{"x":-5.900000095367432,"beamOverlap":0.1100003719329834,"panelOverlap":0.08499947190284729},{"x":5.900000095367432,"beamOverlap":0.1100003719329834,"panelOverlap":0.08499947190284729}]}
+✔ existing gantry and all three original material batches preserved (2.598707ms)
+✔ existing front face retains exact placement and seated backing (0.325831ms)
+✔ two independent support paths join original crossbeam and housing (0.123516ms)
+✔ original crossbeam clearance and instance budget (0.152179ms)
+ℹ tests 4
+ℹ suites 0
+ℹ pass 4
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 508.459413

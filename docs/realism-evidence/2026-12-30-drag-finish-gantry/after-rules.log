@@ -1,0 +1,14 @@
+✔ a run is its presses: late news replays to exactly the same car (26.03171ms)
+✔ two strangers are paired, race, and hear the same verdict from both sides (12.074997ms)
+✔ a red light loses to a slow clean run, and quick reactions beat quick cars (4.145958ms)
+✔ cheating: no made-up times, no presses from the future or worked out afterwards, no swapping cars (3.861229ms)
+✔ walking away: no-shows lose, leavers lose, stalled cars lose, sleepers lose their place (3.574346ms)
+✔ a friend’s invite works once, for that friend, and names are cleaned (1.175051ms)
+ℹ tests 6
+ℹ suites 0
+ℹ pass 6
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 422.667651
