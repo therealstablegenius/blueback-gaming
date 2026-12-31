@@ -1,0 +1,32 @@
+✖ all fifteen existing data modules contact the actual visible arena surface; ring stays 3 cm clear (26.232994ms)
+ℹ [{"episode":3,"id":"o0","x":-9,"z":14,"floor":-0.06,"caseBottom":0.06500001192092897,"gap":0.12500001192092897,"ringClearance":0.08999999999999969},{"episode":3,"id":"o1","x":9,"z":6.6,"floor":-0.06,"caseBottom":0.06500001192092897,"gap":0.12500001192092897,"ringClearance":0.08999999999999969},{"episode":3,"id":"o2","x":-16,"z":-0.8000000000000007,"floor":-0.06,"caseBottom":0.06500001192092897,"gap":0.12500001192092897,"ringClearance":0.08999999999999969},{"episode":3,"id":"o3","x":16,"z":-8.200000000000003,"floor":-0.06,"caseBottom":0.06500001192092897,"gap":0.12500001192092897,"ringClearance":0.08999999999999969},{"episode":5,"id":"o0","x":-9,"z":14,"floor":-0.06,"caseBottom":0.06500001192092897,"gap":0.12500001192092897,"ringClearance":0.08999999999999969},{"episode":5,"id":"o1","x":9,"z":6.6,"floor":0.045,"caseBottom":0.06500001192092897,"gap":0.02000001192092897,"ringClearance":-0.015000000000000298},{"episode":5,"id":"o2","x":-16,"z":-0.8000000000000007,"floor":-0.06,"caseBottom":0.06500001192092897,"gap":0.12500001192092897,"ringClearance":0.08999999999999969},{"episode":5,"id":"o3","x":16,"z":-8.200000000000003,"floor":-0.06,"caseBottom":0.06500001192092897,"gap":0.12500001192092897,"ringClearance":0.08999999999999969},{"episode":5,"id":"o4","x":-23,"z":-15.600000000000001,"floor":-0.06,"caseBottom":0.06500001192092897,"gap":0.12500001192092897,"ringClearance":0.08999999999999969},{"episode":8,"id":"o0","x":-9,"z":14,"floor":-0.06,"caseBottom":0.06500001192092897,"gap":0.12500001192092897,"ringClearance":0.08999999999999969},{"episode":8,"id":"o1","x":9,"z":6.6,"floor":-0.06,"caseBottom":0.06500001192092897,"gap":0.12500001192092897,"ringClearance":0.08999999999999969},{"episode":8,"id":"o2","x":-16,"z":-0.8000000000000007,"floor":-0.06,"caseBottom":0.06500001192092897,"gap":0.12500001192092897,"ringClearance":0.08999999999999969},{"episode":8,"id":"o3","x":16,"z":-8.200000000000003,"floor":-0.06,"caseBottom":0.06500001192092897,"gap":0.12500001192092897,"ringClearance":0.08999999999999969},{"episode":8,"id":"o4","x":-23,"z":-15.600000000000001,"floor":-0.06,"caseBottom":0.06500001192092897,"gap":0.12500001192092897,"ringClearance":0.08999999999999969},{"episode":8,"id":"o5","x":23,"z":-23,"floor":-0.06,"caseBottom":0.06500001192092897,"gap":0.12500001192092897,"ringClearance":0.08999999999999969}]
+✔ objective core interactions, all original x/z coordinates and score remain unchanged (5.225176ms)
+ℹ tests 2
+ℹ suites 0
+ℹ pass 1
+ℹ fail 1
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 338.718771
+
+✖ failing tests:
+
+test at the-don-tests/data-module-contact.test.mjs:15:1
+✖ all fifteen existing data modules contact the actual visible arena surface; ring stays 3 cm clear (26.232994ms)
+  AssertionError [ERR_ASSERTION]: grounded housing count
+  
+  0 !== 15
+  
+      at TestContext.<anonymous> (file:///workspace/scratch/59fe050f4587/donrepo/the-don-tests/data-module-contact.test.mjs:40:10)
+      at Test.runInAsyncScope (node:internal/test_runner/test:882:14)
+      at Test.run (node:internal/test_runner/test:1432:25)
+      at Test.start (node:internal/test_runner/test:1292:17)
+      at startSubtestAfterBootstrap (node:internal/test_runner/harness:358:17) {
+    generatedMessage: false,
+    code: 'ERR_ASSERTION',
+    actual: 0,
+    expected: 15,
+    operator: 'strictEqual',
+    diff: 'simple'
+  }

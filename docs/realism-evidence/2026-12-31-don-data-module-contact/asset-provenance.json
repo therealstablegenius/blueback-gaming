@@ -1,0 +1,10 @@
+{
+  "asset":"existing original fictional THE DON data module and circular objective indicator",
+  "source":"public/the-don/render.js at 0cd8eaa8b273ec3a394759419db912ba3c019721",
+  "origin":"unchanged internal original primitive geometry; no third-party model, image, music, new texture, or new acquisition",
+  "reference":"actual prior original arena floor plane y=-0.06 and road top y=0.045; raycast measured visible surfaces",
+  "scale":"arena units treated as metres by prior title evidence; body 0.95 x 0.65 x 0.75; cap 0.62 x 0.18 x 0.60; overlap 0.025; ring radius 1.2–1.35; clearance 0.03",
+  "material":"unchanged existing dark green MeshStandardMaterial body (0x485651, roughness 0.8, metalness 0) and gold emissive cap (0xf0ce75, emissive 0xbf8c30, intensity 1); gold double-sided unlit ring",
+  "geometry":{"beforeMeshes":3,"afterMeshes":3,"beforeTriangles":84,"afterTriangles":84,"newTextureBytes":0,"collision":"none added; existing core interactions unchanged","desktopAndMobile":"same marker budget; existing profile settings kept"},
+  "limitations":"flat existing arena surfaces only, not arbitrary uneven terrain or geographic accuracy; original low-poly style and stylized rotation retained"
+}
