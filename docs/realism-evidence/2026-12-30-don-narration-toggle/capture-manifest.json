@@ -1,0 +1,58 @@
+[
+  {
+    "image": "after-desktop-playing.jpg",
+    "originalPNG_SHA256": "5a35a3ab617ab396a98deed762573f288fe5833ffae4cb9465164f8cf3cf9163",
+    "JPEG_SHA256": "c7b7180906f3828b797af1da1a3cca6a5c7e34cc5cf13cd25f0d1ce151d8e9fb",
+    "width": 1366,
+    "height": 768
+  },
+  {
+    "image": "after-desktop-resumed.jpg",
+    "originalPNG_SHA256": "1218e88b02218433b71bd19ebcfb68fe7d8ff5d5074b458518f9c8c68673a6a9",
+    "JPEG_SHA256": "841258312dd3ea7283c951a3a8da7308f3ae9814728d1e10dbd6d90df7210e80",
+    "width": 1366,
+    "height": 768
+  },
+  {
+    "image": "after-touch-playing.jpg",
+    "originalPNG_SHA256": "c26d62e8ace678e0dff0d4b880b7f43a7e378e5e945d1d49ef0113061ed1296c",
+    "JPEG_SHA256": "1fcc3c5a4452d0fb427e554f50aa1797e2020be71b6eeead23d2cfa09e477226",
+    "width": 390,
+    "height": 844
+  },
+  {
+    "image": "after-touch-resumed.jpg",
+    "originalPNG_SHA256": "c8686534b8b5d9b610fa24934d20528b4b09b1d7062053f75034ee2a5000aaea",
+    "JPEG_SHA256": "b5e90c58802da303b7055f1e87d61ffaa29ddbf9699487655c83e080fd054e7e",
+    "width": 390,
+    "height": 844
+  },
+  {
+    "image": "before-desktop-playing.jpg",
+    "originalPNG_SHA256": "a2cd7a8f4f5c7fe298398a8e44e5afe9272b33767032a525159307a87e1ec7d8",
+    "JPEG_SHA256": "d55e7b0ea3f361f37aa1095025526ec317b6062e5c201158c70e42e27871ac24",
+    "width": 1366,
+    "height": 768
+  },
+  {
+    "image": "before-desktop-resumed.jpg",
+    "originalPNG_SHA256": "c79cfe375bbbbbb461cece50cf7a1d13d2159552d494d4e1bc5979f699e87a40",
+    "JPEG_SHA256": "2ab8b36c3d4e9ef7f6c4c023a3d6fc3b69ad44e6d1394b238fafa0abcfaa5e2f",
+    "width": 1366,
+    "height": 768
+  },
+  {
+    "image": "before-touch-playing.jpg",
+    "originalPNG_SHA256": "30270e07c2633feb380a842a2e48e14860260ba293012a94bd923ba850ced47e",
+    "JPEG_SHA256": "270250af5393d7f62e4851622015402a14ff8a12f73760bcfbcfbe24e20cd48c",
+    "width": 390,
+    "height": 844
+  },
+  {
+    "image": "before-touch-resumed.jpg",
+    "originalPNG_SHA256": "d4bc8efc62f26ee11c9ffca4c70c7fd5dc77894f040bf45371c2ef91583490be",
+    "JPEG_SHA256": "1bb209ab1a5ffbbd1d3a471bc2a3272b2a69ccaaaa4039538dadb57c2228f6af",
+    "width": 390,
+    "height": 844
+  }
+]

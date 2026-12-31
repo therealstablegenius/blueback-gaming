@@ -1,0 +1,75 @@
+✖ enabling during a still-visible recorded check-in starts exactly one original recording with measured display time (15.444648ms)
+✖ enabling while paused defers the still-visible recorded check-in until explicit resume (5.579329ms)
+✖ restoring audio for a text-only cue accurately reports text-only without inventing media or extending it (1.405318ms)
+✔ expired cues are never started, and disabling a deferred request before resume cancels it (2.777787ms)
+ℹ tests 4
+ℹ suites 0
+ℹ pass 1
+ℹ fail 3
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 522.405696
+
+✖ failing tests:
+
+test at exact-base/the-don-tests/narration-toggle-visible.test.mjs:37:1
+✖ enabling during a still-visible recorded check-in starts exactly one original recording with measured display time (15.444648ms)
+  AssertionError [ERR_ASSERTION]: Expected values to be strictly equal:
+  
+  0 !== 1
+  
+      at TestContext.<anonymous> (file:///workspace/scratch/72e84aff55b4/exact-base/the-don-tests/narration-toggle-visible.test.mjs:40:9)
+      at Test.runInAsyncScope (node:internal/test_runner/test:882:14)
+      at Test.run (node:internal/test_runner/test:1432:25)
+      at Test.start (node:internal/test_runner/test:1292:17)
+      at startSubtestAfterBootstrap (node:internal/test_runner/harness:358:17) {
+    generatedMessage: true,
+    code: 'ERR_ASSERTION',
+    actual: 0,
+    expected: 1,
+    operator: 'strictEqual',
+    diff: 'simple'
+  }
+
+test at exact-base/the-don-tests/narration-toggle-visible.test.mjs:46:1
+✖ enabling while paused defers the still-visible recorded check-in until explicit resume (5.579329ms)
+  AssertionError [ERR_ASSERTION]: Expected values to be strictly equal:
+  
+  1 !== 2
+  
+      at TestContext.<anonymous> (file:///workspace/scratch/72e84aff55b4/exact-base/the-don-tests/narration-toggle-visible.test.mjs:51:9)
+      at Test.runInAsyncScope (node:internal/test_runner/test:882:14)
+      at Test.run (node:internal/test_runner/test:1432:25)
+      at Test.processPendingSubtests (node:internal/test_runner/test:1004:18)
+      at Test.postRun (node:internal/test_runner/test:1572:19)
+      at Test.run (node:internal/test_runner/test:1497:12)
+      at async startSubtestAfterBootstrap (node:internal/test_runner/harness:358:3) {
+    generatedMessage: true,
+    code: 'ERR_ASSERTION',
+    actual: 1,
+    expected: 2,
+    operator: 'strictEqual',
+    diff: 'simple'
+  }
+
+test at exact-base/the-don-tests/narration-toggle-visible.test.mjs:55:1
+✖ restoring audio for a text-only cue accurately reports text-only without inventing media or extending it (1.405318ms)
+  AssertionError [ERR_ASSERTION]: Expected values to be strictly equal:
+  
+  false !== true
+  
+      at TestContext.<anonymous> (file:///workspace/scratch/72e84aff55b4/exact-base/the-don-tests/narration-toggle-visible.test.mjs:57:9)
+      at Test.runInAsyncScope (node:internal/test_runner/test:882:14)
+      at Test.run (node:internal/test_runner/test:1432:25)
+      at Test.processPendingSubtests (node:internal/test_runner/test:1004:18)
+      at Test.postRun (node:internal/test_runner/test:1572:19)
+      at Test.run (node:internal/test_runner/test:1497:12)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:1004:7) {
+    generatedMessage: true,
+    code: 'ERR_ASSERTION',
+    actual: false,
+    expected: true,
+    operator: 'strictEqual',
+    diff: 'simple'
+  }

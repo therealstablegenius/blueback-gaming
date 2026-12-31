@@ -51,10 +51,21 @@ function caption(msg,dur=4,context=null){
  paintCaption(captions.show(msg,Math.max(dur,voiced?voiced+.15:0),context,now));
  if(screen==='playing')narration.presentGameplayCaption(msg)
 }
+// Enabling narration is a fresh opt-in for the still-visible cue. Replay an
+// installed recording from its start, keep the existing facial context and
+// extend only the spoken cue's deadline to its measured duration.
+function startVisibleNarration(active,now=performance.now()){
+ if(!narrationEnabled||!active||now>=active.until)return;
+ const voiced=narration.captionPlaybackDuration(active.text);
+ if(voiced)active.until=Math.max(active.until,now+(voiced+.15)*1000);
+ narration.presentGameplayCaption(active.text);
+}
 function restorePlayingCaption(){
  const now=performance.now(),restored=captions.restore(now);
- // Resume the media independently; never queue the same fictional line twice.
+ // Normal pause/resume retains the media owner. Muting clears that owner;
+ // an opt-in made while paused may start the restored cue only on resume.
  if(!restored)narration.clearGameplayCaption();
+ else if(narration.gameplayCaption===null)startVisibleNarration(restored,now);
  paintCaption(restored||captions.show('Resumed.',1,null,now));
 }
 function launch(){if(!world)return;stopAudio();const ep=EPISODES[current];state=createRun(ep,save.mode,difficulty);character=createCharacterSession(ep,save.mode,memory,save.completed);world.setup(ep,state);openPanel('playing');$('ally-name').textContent=save.mode==='ally'?'THE DON':'ALLY';$('mission-label').textContent='EPISODE '+ep.id+' · '+ep.name;caption(openingLine(character,ep),6,character.lastContext);last=performance.now();refreshHUD()}
@@ -87,7 +98,7 @@ for(const b of document.querySelectorAll('[data-key]')){b.addEventListener('poin
 $('touch-fire').addEventListener('pointerdown',e=>{e.preventDefault();input.fire=true;input.aim=null;$('touch-fire').setPointerCapture?.(e.pointerId)});for(const ev of ['pointerup','pointercancel','lostpointercapture'])$('touch-fire').addEventListener(ev,()=>input.fire=false);
 $('touch-interact').addEventListener('click',doInteraction);$('touch-shield').addEventListener('click',doShield);
 $('play-don').onclick=()=>setMode('don');$('play-ally').onclick=()=>setMode('ally');$('continue').onclick=()=>{const i=EPISODES.findIndex(e=>!save.completed.includes(e.id));showBrief(i<0?0:i,!save.completed.length)};$('choose').onclick=menu;$('catalog-back').onclick=showHome;$('brief-back').onclick=showHome;$('launch').onclick=launch;$('retry').onclick=()=>showBrief(current);$('return-home').onclick=showHome;$('next').onclick=()=>current<8?showBrief(current+1):showHome();$('pause').onclick=togglePause;$('gameplay-camera').onclick=toggleGameplayCamera;$('inspect-character').onclick=toggleInspection;$('brief-narrate').onclick=()=>narrate(EPISODES[current].id,true);$('home-narrate').onclick=()=>narrate(0,true);
-$('sound').onclick=()=>{narrationEnabled=!narrationEnabled;save.narration=narrationEnabled;putSave(localStorage,save);narration.setEnabled(narrationEnabled);if(narrationEnabled&&screen==='home')narrate(0,true);else if(narrationEnabled&&screen==='briefing')narrate(EPISODES[current].id,true)};
+$('sound').onclick=()=>{narrationEnabled=!narrationEnabled;save.narration=narrationEnabled;putSave(localStorage,save);narration.setEnabled(narrationEnabled);if(narrationEnabled&&screen==='home')narrate(0,true);else if(narrationEnabled&&screen==='briefing')narrate(EPISODES[current].id,true);else if(narrationEnabled&&screen==='playing')startVisibleNarration(captions.active)};
 for(const link of SOURCES){const li=document.createElement('li'),a=document.createElement('a');a.textContent=link.label;a.href=link.href;a.target='_blank';a.rel='noopener';li.append(a);$('sources').append(li)}
 for(const q of HISTORICAL_QUOTES){const li=document.createElement('li'),a=document.createElement('a');li.append('Historical quotation (not gameplay): “'+q.text+'” — Donald Trump, '+q.date+' · ');a.textContent=q.context+' (archived transcript)';a.href=q.href;a.target='_blank';a.rel='noopener';li.append(a);$('sources').append(li)}
 for(const [i,ep] of EPISODES.entries()){const o=document.createElement('option');o.value=i;o.textContent=ep.id+' · '+ep.region;$('map-select').append(o)}
