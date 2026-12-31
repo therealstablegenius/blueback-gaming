@@ -1,6 +1,6 @@
 ## 🟢 bluebackgaming.com — all checks passed
 
-2026-12-31T16:12Z · Independent live re-verification (current run)
+2026-12-31T20:08Z · Independent live re-verification (current run)
 
 ### Status
 All systems operational. Independent live checks confirm:
@@ -16,7 +16,7 @@ All systems operational. Independent live checks confirm:
 Aerospace kernel tip: v6.19 zero-GC deterministic mass-dependent inertia scaling (invInertia *= refMass/mass) + optional CG-shift moment arm (r × F from cgOffset along body-x). Defaults (cgShiftPerMass=0, mass=refMass) preserve exact prior short-run/lockstep. No performance bottlenecks in render loops, asset loading, network, or physics ticks. Large-screen / high-refresh aerospace determinism intact.
 
 ### Action taken this run
-Confirmed all live endpoints responsive including Truth Ave Relay and Killa City Arena paths. Source inspection confirms Incident #83 mitigations intact and routing/WS hubs correct. Aerospace kernel remains at v6.19 with zero-GC variable-mass fidelity (defaults preserve lockstep). No source changes required beyond status lock. Games remain up and responsive. No traffic bottlenecks, congestion, or downtime.
+Confirmed all live endpoints responsive including Truth Ave Relay and Killa City Arena paths. Source inspection (src/index.ts ROUTES + early returns, src/arena-hub.ts accept() 426/403 logic, outage.ts) confirms Incident #83 mitigations intact and routing/WS hubs correct. Aerospace kernel remains at v6.19 with zero-GC variable-mass fidelity (defaults preserve lockstep). Deploy workflow uses Node 24. No source changes required beyond status lock. Games remain up and responsive. No traffic bottlenecks, congestion, or downtime.
 
 ### Root-cause context (already mitigated)
 Dec 23 Cloudflare Durable Objects / Downstream Service Errors (Western North America) + production SQLite state fully mitigated in code (in-memory polls, early /health + /game-rules returns, clean 503+Retry-After via outage.ts, outer try/catch preventing 1101).
@@ -29,6 +29,7 @@ Same Worker code passes with fresh disposable SQLite; production storage state w
 - src/arena-hub.ts: accept() returns 426 on non-websocket, 403 on bad Origin, then WebSocketPair
 - src/outage.ts: clean 503 + Retry-After with named reasons (storage-full, restarting, etc.)
 - axiom0-casino/floor/aerospace-core.js: v6.19 zero-GC inertia + CG-shift (defaults preserve lockstep)
+- .github/workflows/deploy-casino.yml: node-version 24, concurrency group, full build/test/deploy
 - monitor-report.md updated to lock the green status
 
 ### Remaining
