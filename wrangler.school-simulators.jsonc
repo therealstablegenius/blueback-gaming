@@ -112,6 +112,10 @@
       "zone_name": "bluebackgaming.com"
     },
     {
+      "pattern": "bluebackgaming.com/bu-course-list.js*",
+      "zone_name": "bluebackgaming.com"
+    },
+    {
       "pattern": "bluebackgaming.com/bu-study-view.js*",
       "zone_name": "bluebackgaming.com"
     },

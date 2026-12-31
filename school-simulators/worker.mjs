@@ -2,7 +2,7 @@ import {addSchoolNavigation,lobbyResponse} from './medical/entrances.mjs';
 import {medical} from './medical/routes.mjs';
 const ROOT='/simulation-lab/';
 const SCHOOL_HOST='bluebackgaming.com';
-const publicCampus=new Set(['/university-directory.html','/bu-campus.js','/bu-campus.css','/bu-study-view.js','/bu-study-pass.js']);
+const publicCampus=new Set(['/university-directory.html','/bu-campus.js','/bu-campus.css','/bu-course-list.js','/bu-study-view.js','/bu-study-pass.js']);
 const names=['cdl','flight','dump','law','swim','broker','barber','specialty','blockchain'];
 const legacy=new Map(names.flatMap(n=>[[`/${n}-school`,`${n}-school.html`],[`/casino-floor/${n}-school.html`,`${n}-school.html`]]));
 legacy.set('/truck-driving-school','cdl-school.html');
@@ -36,8 +36,11 @@ export function patchSchoolLanding(source){
  source=source.replace('href="/university-directory.html#labs">Hands-on simulator gallery','href="/simulation-lab/">Hands-on simulator gallery');
  source=addSchoolNavigation(source);
  const link='<a id="bu-simulator-gallery" href="/university-directory.html#labs">Simulation labs</a>';
- if(source.includes('id="bu-simulator-gallery"')||source.includes('href="/university-directory.html#labs"'))return source;
- return source.replace(/(<a[^>]+class="my-courses"[^>]*>[^<]*<\/a>)/i,'$1'+link);
+ if(!source.includes('id="bu-simulator-gallery"')&&!source.includes('href="/university-directory.html#labs"'))source=source.replace(/(<a[^>]+class="my-courses"[^>]*>[^<]*<\/a>)/i,'$1'+link);
+ // Preserve contextual lab navigation even when the upstream landing is older.
+ if(!source.includes('>Explore simulation labs</a>'))source=source.replace('href="/university-directory.html#practice">Practice all 67 courses</a>','href="/university-directory.html#practice">Practice all 67 courses</a> <a href="/university-directory.html#labs">Explore simulation labs</a>');
+ if(!source.includes('>Explore hands-on labs</a>'))source=source.replace('href="/practice">Original Institute practice tests</a>','href="/practice">Original Institute practice tests</a> &middot; <a href="/university-directory.html#labs">Explore hands-on labs</a>');
+ return source;
 }
 export function patchCampusHtml(source){
  const entry='<script type="module" src="/simulation-lab/school-entry.js"></script>';
