@@ -35,6 +35,13 @@ export function atFraction(t, fraction) {
   return {x,y,radius,elapsedSeconds:t.coastSeconds*fraction,
     speed:Math.sqrt(t.mu*(2/radius-1/t.a)), eccentricAnomaly:E};
 }
+// Original classroom extension: differentiate the existing focus ellipse in time.
+// The result is an inertial tangent, in m/s, for the ideal fictional model only.
+export function velocityAtFraction(t, fraction) {
+  const {eccentricAnomaly:E}=atFraction(t,fraction);
+  const rate=Math.sqrt(t.mu/t.a**3)/(1-t.e*Math.cos(E));
+  return {vx:-t.a*Math.sin(E)*rate,vy:t.a*Math.sqrt(1-t.e*t.e)*Math.cos(E)*rate};
+}
 export const TIERS=Object.freeze({mobile:24,medium:48,high:96});
 export function sampleArc(t,tier='medium'){
   const n=TIERS[tier];if(!Object.hasOwn(TIERS,tier))throw new RangeError('Unknown quality');

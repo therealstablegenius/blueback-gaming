@@ -1,0 +1,53 @@
+{
+  "main": "5eab7d1e50741a70615ec087e815ba1ca2e96ad5",
+  "parent": "0e7a420557fae8dfa5b5f634c70e2e038546c6e0",
+  "dedicatedDon": "1c87fde006311308057cfebc6186f38cb372e8e6",
+  "files": [
+    {
+      "path": "simkit/aerospace-sdk/hohmann-transfer/README.md",
+      "sha": "84313737c3073f965aa0391311cbbbaf32c0b10d"
+    },
+    {
+      "path": "simkit/aerospace-sdk/hohmann-transfer/browser.py",
+      "sha": "e5026faf5be129c383243225728fa5f8cc22965f"
+    },
+    {
+      "path": "simkit/aerospace-sdk/hohmann-transfer/diagram.mjs",
+      "sha": "71d6a44621b2efae9c3f1e81ddfbf09b1becb25a"
+    },
+    {
+      "path": "simkit/aerospace-sdk/hohmann-transfer/index.html",
+      "sha": "b03e7f0364bba9419d57162a00f7fc4df94c308e"
+    },
+    {
+      "path": "simkit/aerospace-sdk/hohmann-transfer/lab.mjs",
+      "sha": "affd4dfcec8aec6360345eb7c7e63c02b8a26328"
+    },
+    {
+      "path": "simkit/aerospace-sdk/hohmann-transfer/style.css",
+      "sha": "2a98df02d223b9e2e97ab553904d892ed0915334"
+    },
+    {
+      "path": "simkit/aerospace-sdk/hohmann-transfer/transfer.mjs",
+      "sha": "ade05abe17f69a42e8ca8476d4adada564d2f3b9"
+    },
+    {
+      "path": "simkit/aerospace-sdk/hohmann-transfer/transfer.test.mjs",
+      "sha": "9d23b4c9a78f4cc64f45d90ff3bf481fba4f5c63"
+    },
+    {
+      "path": "simkit/aerospace-sdk/hohmann-transfer/vendor/LICENSE",
+      "sha": "b27c9562a643906503fde92f6a219ec9b3801270"
+    },
+    {
+      "path": "simkit/aerospace-sdk/hohmann-transfer/vendor/poliastro-hohmann-excerpt.txt",
+      "sha": "0ea156a05a731a1a1eac4c6e92622389cae4750d"
+    },
+    {
+      "path": "simkit/aerospace-sdk/hohmann-transfer/vendor/provenance.json",
+      "sha": "292f067075fc72d6cd31da53f3c787f536c1754d"
+    }
+  ],
+  "mainDoorRegistrySha": "24d6e66064967d93da08f8e8ffebeee7adb0f383"
+}
+

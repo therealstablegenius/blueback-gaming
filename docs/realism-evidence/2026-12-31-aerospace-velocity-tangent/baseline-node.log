@@ -1,0 +1,15 @@
+✔ pinned scalar expression parity across teaching interval (2.699158ms)
+✔ equal radius circular half-period, zero changes (8.940925ms)
+✔ direction, symmetry, independent apsis angular momentum (0.308835ms)
+✔ all samples satisfy focus ellipse, time equation and energy (37.860134ms)
+✔ equal time is not equal geometric angle for eccentric orbits (1.543877ms)
+✔ input domain checks (1.002631ms)
+✔ tier geometry and finite safe SVG (3.481678ms)
+ℹ tests 7
+ℹ suites 0
+ℹ pass 7
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 212.709176

@@ -1,0 +1,303 @@
+[
+  {
+    "id": "truth-ave",
+    "name": "TRUTH AVE",
+    "route": "/casino-floor/truthave.html"
+  },
+  {
+    "id": "crossroads",
+    "name": "CROSSROADS: THE NINTH FREQUENCY",
+    "route": "/crossroads"
+  },
+  {
+    "id": "level-zero",
+    "name": "LEVEL ZERO: THE VEILED ARCHITECT",
+    "route": "/level-zero"
+  },
+  {
+    "id": "institute",
+    "name": "BLUEBACK INSTITUTE",
+    "route": "/institute"
+  },
+  {
+    "id": "anatomy",
+    "name": "THE HUMAN BODY",
+    "route": "/anatomy"
+  },
+  {
+    "id": "operating-room",
+    "name": "OPERATING ROOM",
+    "route": "/operating-room"
+  },
+  {
+    "id": "ekg",
+    "name": "EKG LAB",
+    "route": "/ekg"
+  },
+  {
+    "id": "slaughterhaus-8",
+    "name": "SLAUGHTERHAUS 8: THE EIGHTH DOOR",
+    "route": "/slaughterhaus-8"
+  },
+  {
+    "id": "alone",
+    "name": "ALONE",
+    "route": "/alone"
+  },
+  {
+    "id": "magic-girl-black",
+    "name": "MAGIC GIRL BLACK",
+    "route": "/magic-girl-black"
+  },
+  {
+    "id": "doobeflunkin",
+    "name": "MR. DOOBEFLUNKIN",
+    "route": "/doobeflunkin"
+  },
+  {
+    "id": "kc-3d",
+    "name": "KANSAS CITY IN 3D",
+    "route": "/kc-3d"
+  },
+  {
+    "id": "mall",
+    "name": "THE HOWARD MALL",
+    "route": "/mall"
+  },
+  {
+    "id": "queen",
+    "name": "INFINITE QUEEN",
+    "route": "/infinite-queen"
+  },
+  {
+    "id": "prospect",
+    "name": "PROSPECT",
+    "route": "/prospect"
+  },
+  {
+    "id": "paseo",
+    "name": "PASEO",
+    "route": "/paseo"
+  },
+  {
+    "id": "keeper",
+    "name": "KEEPER OF THE RAGE",
+    "route": "/keeper-of-the-rage"
+  },
+  {
+    "id": "she-devil",
+    "name": "SHE DEVIL",
+    "route": "/she-devil"
+  },
+  {
+    "id": "heist",
+    "name": "BLUEBACK HEIST",
+    "route": "/heist"
+  },
+  {
+    "id": "arena",
+    "name": "KILLA CITY ARENA",
+    "route": "/killa-city"
+  },
+  {
+    "id": "ales",
+    "name": "ALES CIRCLE",
+    "route": "/ales-circle"
+  },
+  {
+    "id": "badly",
+    "name": "BADLY BROKEN",
+    "route": "/badly-broken"
+  },
+  {
+    "id": "heavell",
+    "name": "HEAVELL: THE VEIL",
+    "route": "/heavell"
+  },
+  {
+    "id": "stlnights",
+    "name": "SHOW ME THE DARK",
+    "route": "/stl-nights"
+  },
+  {
+    "id": "wicked",
+    "name": "WICKED CRICKET",
+    "route": "/wicked-cricket"
+  },
+  {
+    "id": "salt1",
+    "name": "BLACK SALT",
+    "route": "/black-salt"
+  },
+  {
+    "id": "salt2",
+    "name": "BLACK SALT: THE DARKER CUT",
+    "route": "/black-salt-2"
+  },
+  {
+    "id": "salt3",
+    "name": "BLACK SALT: NO NAME LEFT",
+    "route": "/black-salt-3"
+  },
+  {
+    "id": "underground",
+    "name": "THE UNDERGROUND",
+    "route": "/underground"
+  },
+  {
+    "id": "courtroom",
+    "name": "COURTROOM",
+    "route": "/courtroom"
+  },
+  {
+    "id": "dungeon",
+    "name": "DUNGEON CHAMBER",
+    "route": "/dungeon"
+  },
+  {
+    "id": "prison-sim",
+    "name": "PRISON BLOCK",
+    "route": "/prison-sim"
+  },
+  {
+    "id": "prison-werewolf",
+    "name": "PRISON BREAKOUT",
+    "route": "/prison-werewolf"
+  },
+  {
+    "id": "last-exit",
+    "name": "THE LAST EXIT",
+    "route": "/last-exit"
+  },
+  {
+    "id": "cave-world",
+    "name": "THE CATHEDRALS",
+    "route": "/cave-world"
+  },
+  {
+    "id": "cave-kit",
+    "name": "CAVE EXPEDITION",
+    "route": "/cave-kit"
+  },
+  {
+    "id": "i70",
+    "name": "I-70 ACROSS MISSOURI",
+    "route": "/i70"
+  },
+  {
+    "id": "drag",
+    "name": "DRAG HOWARD AGAINST THE WORLD",
+    "route": "/drag"
+  },
+  {
+    "id": "train",
+    "name": "SHOW-ME BULLET",
+    "route": "/train"
+  },
+  {
+    "id": "diesel",
+    "name": "START YO DIESEL",
+    "route": "/start-yo-diesel"
+  },
+  {
+    "id": "sky-run",
+    "name": "SKY RUN",
+    "route": "/sky-run"
+  },
+  {
+    "id": "estates",
+    "name": "BLUEBACK ESTATES",
+    "route": "/estates"
+  },
+  {
+    "id": "fleet",
+    "name": "GULF FLEET",
+    "route": "/fleet"
+  },
+  {
+    "id": "river-run",
+    "name": "RIVER RUN",
+    "route": "/river-run"
+  },
+  {
+    "id": "dive",
+    "name": "OZARK DEEP",
+    "route": "/dive"
+  },
+  {
+    "id": "sunken-town",
+    "name": "THE SUNKEN TOWN",
+    "route": "/casino-floor/sunken-town.html"
+  },
+  {
+    "id": "crossing",
+    "name": "THE LONG SWIM",
+    "route": "/crossing"
+  },
+  {
+    "id": "stl",
+    "name": "THE RIVER LEDGER",
+    "route": "/st-louis"
+  },
+  {
+    "id": "como",
+    "name": "THE ASH LEDGER",
+    "route": "/columbia"
+  },
+  {
+    "id": "jc",
+    "name": "THE WALLS LEDGER",
+    "route": "/jefferson-city"
+  },
+  {
+    "id": "london",
+    "name": "WEREWOLF IN LONDON",
+    "route": "/london"
+  },
+  {
+    "id": "dubai",
+    "name": "WEREWOLF IN DUBAI",
+    "route": "/dubai"
+  },
+  {
+    "id": "cape-town",
+    "name": "WEREWOLF IN CAPE TOWN",
+    "route": "/cape-town"
+  },
+  {
+    "id": "tokyo",
+    "name": "WEREWOLF IN TOKYO",
+    "route": "/tokyo"
+  },
+  {
+    "id": "anchorage",
+    "name": "WEREWOLF IN ANCHORAGE",
+    "route": "/anchorage"
+  },
+  {
+    "id": "werewolf",
+    "name": "EVERY WEREWOLF",
+    "route": "/werewolf"
+  },
+  {
+    "id": "oracle-city",
+    "name": "THE ORACLE CITY",
+    "route": "/casino-floor/#/walk"
+  },
+  {
+    "id": "chess",
+    "name": "PINNACLE CHESS",
+    "route": "/casino-floor/#/chess"
+  },
+  {
+    "id": "tables",
+    "name": "EVERY TABLE",
+    "route": "/#rooms"
+  },
+  {
+    "id": "slots",
+    "name": "THE SLOTS",
+    "route": "/slots.html"
+  }
+]
+

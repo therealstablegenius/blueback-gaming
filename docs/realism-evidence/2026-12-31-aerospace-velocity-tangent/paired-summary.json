@@ -1,0 +1,30 @@
+{
+  "pairedStates": 18,
+  "perInputProfile": 9,
+  "baselineVectors": 0,
+  "candidateVectors": 18,
+  "maxDirectionErrorDegrees": 0.0005928227001734606,
+  "maxVectorLengthErrorSvgUnits": 0.0007601733069755312,
+  "maxComponentDistanceSvgUnits": 0.0007619295800562199,
+  "originalArcMarkerOrbitMetricsFramesIdentical": 18,
+  "svgDescendantElementsBeforeAfter": [
+    10,
+    13
+  ],
+  "modeStates": {
+    "desktop": 9,
+    "touch": 9
+  },
+  "svgSize": {
+    "desktop": [
+      712,
+      420
+    ],
+    "touch": [
+      362,
+      300.453125
+    ]
+  },
+  "minArrowLength": 18.47520861406802,
+  "maxArrowLength": 36.95041722813605
+}

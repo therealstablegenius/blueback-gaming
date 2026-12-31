@@ -1,0 +1,668 @@
+[
+  {
+    "metrics": "Departure radius\n8000.00 km\nArrival radius\n16000.00 km\nTotal ideal speed change\n2011.42 m/s\nCoast duration\n108.83 min\nElapsed\n0.00 min\nCurrent radius\n8000.00 km\nCurrent speed\n8164.97 m/s",
+    "viewBox": "0 0 400 332",
+    "orbits": [
+      71.5,
+      143
+    ],
+    "base": [
+      271.5,
+      162
+    ],
+    "expected": [
+      -9.2343591044757e-05,
+      -36.95041723042926
+    ],
+    "expectedLength": 36.95041722813605,
+    "speed": 8164.96580927726,
+    "vector": [
+      0,
+      -36.95
+    ],
+    "origin": [
+      271.5,
+      162
+    ],
+    "svgElements": 13,
+    "frame": [
+      712,
+      420
+    ],
+    "overflow": false,
+    "arcSha256": "63bc87d5a9e01f5eb23ede6dc4adf23f810f07d9c74aa106a45037e9e132fd8e",
+    "mode": "desktop",
+    "scenario": "out",
+    "target": 0,
+    "actual": 0
+  },
+  {
+    "metrics": "Departure radius\n8000.00 km\nArrival radius\n16000.00 km\nTotal ideal speed change\n2011.42 m/s\nCoast duration\n108.83 min\nElapsed\n54.41 min\nCurrent radius\n13245.92 km\nCurrent speed\n5202.17 m/s",
+    "viewBox": "0 0 400 332",
+    "orbits": [
+      71.5,
+      143
+    ],
+    "base": [
+      130.844,
+      65.914
+    ],
+    "expected": [
+      -22.49274153756819,
+      6.951175079268557
+    ],
+    "expectedLength": 23.542350285276914,
+    "speed": 5202.173603683862,
+    "vector": [
+      -22.492999999999995,
+      6.950999999999993
+    ],
+    "origin": [
+      130.844,
+      65.914
+    ],
+    "svgElements": 13,
+    "frame": [
+      712,
+      420
+    ],
+    "overflow": false,
+    "arcSha256": "63bc87d5a9e01f5eb23ede6dc4adf23f810f07d9c74aa106a45037e9e132fd8e",
+    "mode": "desktop",
+    "scenario": "out",
+    "target": 50,
+    "actual": 50
+  },
+  {
+    "metrics": "Departure radius\n8000.00 km\nArrival radius\n16000.00 km\nTotal ideal speed change\n2011.42 m/s\nCoast duration\n108.83 min\nElapsed\n108.83 min\nCurrent radius\n16000.00 km\nCurrent speed\n4082.48 m/s",
+    "viewBox": "0 0 400 332",
+    "orbits": [
+      71.5,
+      143
+    ],
+    "base": [
+      57,
+      162
+    ],
+    "expected": [
+      -2.3085736394029326e-05,
+      18.475208616927542
+    ],
+    "expectedLength": 18.47520861406802,
+    "speed": 4082.4829046386294,
+    "vector": [
+      0,
+      18.474999999999994
+    ],
+    "origin": [
+      57,
+      162
+    ],
+    "svgElements": 13,
+    "frame": [
+      712,
+      420
+    ],
+    "overflow": false,
+    "arcSha256": "63bc87d5a9e01f5eb23ede6dc4adf23f810f07d9c74aa106a45037e9e132fd8e",
+    "mode": "desktop",
+    "scenario": "out",
+    "target": 100,
+    "actual": 100
+  },
+  {
+    "metrics": "Departure radius\n16000.00 km\nArrival radius\n8000.00 km\nTotal ideal speed change\n2011.42 m/s\nCoast duration\n108.83 min\nElapsed\n0.00 min\nCurrent radius\n16000.00 km\nCurrent speed\n4082.48 m/s",
+    "viewBox": "0 0 400 332",
+    "orbits": [
+      143,
+      71.5
+    ],
+    "base": [
+      343,
+      162
+    ],
+    "expected": [
+      -2.3085736394693172e-05,
+      -18.475208613898474
+    ],
+    "expectedLength": 18.47520861406802,
+    "speed": 4082.4829046386294,
+    "vector": [
+      0,
+      -18.474999999999994
+    ],
+    "origin": [
+      343,
+      162
+    ],
+    "svgElements": 13,
+    "frame": [
+      712,
+      420
+    ],
+    "overflow": false,
+    "arcSha256": "f62543ec5fe12144e46d32edd10224d32af21e88904318e394de0c837cd4868d",
+    "mode": "desktop",
+    "scenario": "in",
+    "target": 0,
+    "actual": 0
+  },
+  {
+    "metrics": "Departure radius\n16000.00 km\nArrival radius\n8000.00 km\nTotal ideal speed change\n2011.42 m/s\nCoast duration\n108.83 min\nElapsed\n54.41 min\nCurrent radius\n13245.92 km\nCurrent speed\n5202.17 m/s",
+    "viewBox": "0 0 400 332",
+    "orbits": [
+      143,
+      71.5
+    ],
+    "base": [
+      269.156,
+      65.914
+    ],
+    "expected": [
+      -22.492741541440985,
+      -6.951175079914023
+    ],
+    "expectedLength": 23.542350285276914,
+    "speed": 5202.173603683862,
+    "vector": [
+      -22.49200000000002,
+      -6.9510000000000005
+    ],
+    "origin": [
+      269.156,
+      65.914
+    ],
+    "svgElements": 13,
+    "frame": [
+      712,
+      420
+    ],
+    "overflow": false,
+    "arcSha256": "f62543ec5fe12144e46d32edd10224d32af21e88904318e394de0c837cd4868d",
+    "mode": "desktop",
+    "scenario": "in",
+    "target": 50,
+    "actual": 50
+  },
+  {
+    "metrics": "Departure radius\n16000.00 km\nArrival radius\n8000.00 km\nTotal ideal speed change\n2011.42 m/s\nCoast duration\n108.83 min\nElapsed\n108.83 min\nCurrent radius\n8000.00 km\nCurrent speed\n8164.97 m/s",
+    "viewBox": "0 0 400 332",
+    "orbits": [
+      143,
+      71.5
+    ],
+    "base": [
+      128.5,
+      162
+    ],
+    "expected": [
+      -9.234359104210159e-05,
+      36.95041723027036
+    ],
+    "expectedLength": 36.95041722813605,
+    "speed": 8164.96580927726,
+    "vector": [
+      0,
+      36.94999999999999
+    ],
+    "origin": [
+      128.5,
+      162
+    ],
+    "svgElements": 13,
+    "frame": [
+      712,
+      420
+    ],
+    "overflow": false,
+    "arcSha256": "f62543ec5fe12144e46d32edd10224d32af21e88904318e394de0c837cd4868d",
+    "mode": "desktop",
+    "scenario": "in",
+    "target": 100,
+    "actual": 100
+  },
+  {
+    "metrics": "Departure radius\n8000.00 km\nArrival radius\n8000.00 km\nTotal ideal speed change\n0.00 m/s\nCoast duration\n59.24 min\nElapsed\n0.00 min\nCurrent radius\n8000.00 km\nCurrent speed\n7071.07 m/s",
+    "viewBox": "0 0 400 332",
+    "orbits": [
+      143,
+      143
+    ],
+    "base": [
+      343,
+      162
+    ],
+    "expected": [
+      -5.02659234230626e-05,
+      -32.000000000867544
+    ],
+    "expectedLength": 32,
+    "speed": 7071.067811865475,
+    "vector": [
+      0,
+      -32
+    ],
+    "origin": [
+      343,
+      162
+    ],
+    "svgElements": 13,
+    "frame": [
+      712,
+      420
+    ],
+    "overflow": false,
+    "arcSha256": "db857d491b76922dfdb916c4aa97449751f1675649847881202b65b0934eda07",
+    "mode": "desktop",
+    "scenario": "same",
+    "target": 0,
+    "actual": 0
+  },
+  {
+    "metrics": "Departure radius\n8000.00 km\nArrival radius\n8000.00 km\nTotal ideal speed change\n0.00 m/s\nCoast duration\n59.24 min\nElapsed\n29.62 min\nCurrent radius\n8000.00 km\nCurrent speed\n7071.07 m/s",
+    "viewBox": "0 0 400 332",
+    "orbits": [
+      143,
+      143
+    ],
+    "base": [
+      200,
+      19
+    ],
+    "expected": [
+      -31.999999999786713,
+      -0.0
+    ],
+    "expectedLength": 32,
+    "speed": 7071.067811865475,
+    "vector": [
+      -32,
+      0
+    ],
+    "origin": [
+      200,
+      19
+    ],
+    "svgElements": 13,
+    "frame": [
+      712,
+      420
+    ],
+    "overflow": false,
+    "arcSha256": "db857d491b76922dfdb916c4aa97449751f1675649847881202b65b0934eda07",
+    "mode": "desktop",
+    "scenario": "same",
+    "target": 50,
+    "actual": 50
+  },
+  {
+    "metrics": "Departure radius\n8000.00 km\nArrival radius\n8000.00 km\nTotal ideal speed change\n0.00 m/s\nCoast duration\n59.24 min\nElapsed\n59.24 min\nCurrent radius\n8000.00 km\nCurrent speed\n7071.07 m/s",
+    "viewBox": "0 0 400 332",
+    "orbits": [
+      143,
+      143
+    ],
+    "base": [
+      57,
+      162
+    ],
+    "expected": [
+      -5.0265923421617154e-05,
+      32.000000003421995
+    ],
+    "expectedLength": 32,
+    "speed": 7071.067811865475,
+    "vector": [
+      0,
+      32
+    ],
+    "origin": [
+      57,
+      162
+    ],
+    "svgElements": 13,
+    "frame": [
+      712,
+      420
+    ],
+    "overflow": false,
+    "arcSha256": "db857d491b76922dfdb916c4aa97449751f1675649847881202b65b0934eda07",
+    "mode": "desktop",
+    "scenario": "same",
+    "target": 100,
+    "actual": 100
+  },
+  {
+    "metrics": "Departure radius\n8000.00 km\nArrival radius\n16000.00 km\nTotal ideal speed change\n2011.42 m/s\nCoast duration\n108.83 min\nElapsed\n0.00 min\nCurrent radius\n8000.00 km\nCurrent speed\n8164.97 m/s",
+    "viewBox": "0 0 400 332",
+    "orbits": [
+      71.5,
+      143
+    ],
+    "base": [
+      271.5,
+      162
+    ],
+    "expected": [
+      -9.2343591044757e-05,
+      -36.95041723042926
+    ],
+    "expectedLength": 36.95041722813605,
+    "speed": 8164.96580927726,
+    "vector": [
+      0,
+      -36.95
+    ],
+    "origin": [
+      271.5,
+      162
+    ],
+    "svgElements": 13,
+    "frame": [
+      362,
+      300.453125
+    ],
+    "overflow": false,
+    "arcSha256": "ef92136549315a983ec90eea124afe61b9a8394420f333d9bf0cc5d9b2d58563",
+    "mode": "touch",
+    "scenario": "out",
+    "target": 0,
+    "actual": 0
+  },
+  {
+    "metrics": "Departure radius\n8000.00 km\nArrival radius\n16000.00 km\nTotal ideal speed change\n2011.42 m/s\nCoast duration\n108.83 min\nElapsed\n54.41 min\nCurrent radius\n13245.92 km\nCurrent speed\n5202.17 m/s",
+    "viewBox": "0 0 400 332",
+    "orbits": [
+      71.5,
+      143
+    ],
+    "base": [
+      130.844,
+      65.914
+    ],
+    "expected": [
+      -22.49274153756819,
+      6.951175079268557
+    ],
+    "expectedLength": 23.542350285276914,
+    "speed": 5202.173603683862,
+    "vector": [
+      -22.492999999999995,
+      6.950999999999993
+    ],
+    "origin": [
+      130.844,
+      65.914
+    ],
+    "svgElements": 13,
+    "frame": [
+      362,
+      300.453125
+    ],
+    "overflow": false,
+    "arcSha256": "ef92136549315a983ec90eea124afe61b9a8394420f333d9bf0cc5d9b2d58563",
+    "mode": "touch",
+    "scenario": "out",
+    "target": 50,
+    "actual": 50
+  },
+  {
+    "metrics": "Departure radius\n8000.00 km\nArrival radius\n16000.00 km\nTotal ideal speed change\n2011.42 m/s\nCoast duration\n108.83 min\nElapsed\n108.83 min\nCurrent radius\n16000.00 km\nCurrent speed\n4082.48 m/s",
+    "viewBox": "0 0 400 332",
+    "orbits": [
+      71.5,
+      143
+    ],
+    "base": [
+      57,
+      162
+    ],
+    "expected": [
+      -2.3085736394029326e-05,
+      18.475208616927542
+    ],
+    "expectedLength": 18.47520861406802,
+    "speed": 4082.4829046386294,
+    "vector": [
+      0,
+      18.474999999999994
+    ],
+    "origin": [
+      57,
+      162
+    ],
+    "svgElements": 13,
+    "frame": [
+      362,
+      300.453125
+    ],
+    "overflow": false,
+    "arcSha256": "ef92136549315a983ec90eea124afe61b9a8394420f333d9bf0cc5d9b2d58563",
+    "mode": "touch",
+    "scenario": "out",
+    "target": 100,
+    "actual": 100
+  },
+  {
+    "metrics": "Departure radius\n16000.00 km\nArrival radius\n8000.00 km\nTotal ideal speed change\n2011.42 m/s\nCoast duration\n108.83 min\nElapsed\n0.00 min\nCurrent radius\n16000.00 km\nCurrent speed\n4082.48 m/s",
+    "viewBox": "0 0 400 332",
+    "orbits": [
+      143,
+      71.5
+    ],
+    "base": [
+      343,
+      162
+    ],
+    "expected": [
+      -2.3085736394693172e-05,
+      -18.475208613898474
+    ],
+    "expectedLength": 18.47520861406802,
+    "speed": 4082.4829046386294,
+    "vector": [
+      0,
+      -18.474999999999994
+    ],
+    "origin": [
+      343,
+      162
+    ],
+    "svgElements": 13,
+    "frame": [
+      362,
+      300.453125
+    ],
+    "overflow": false,
+    "arcSha256": "75b8ddbad1206188293ee3a44771ec1d6c900216494028b93bdc934c7e3dd201",
+    "mode": "touch",
+    "scenario": "in",
+    "target": 0,
+    "actual": 0
+  },
+  {
+    "metrics": "Departure radius\n16000.00 km\nArrival radius\n8000.00 km\nTotal ideal speed change\n2011.42 m/s\nCoast duration\n108.83 min\nElapsed\n54.41 min\nCurrent radius\n13245.92 km\nCurrent speed\n5202.17 m/s",
+    "viewBox": "0 0 400 332",
+    "orbits": [
+      143,
+      71.5
+    ],
+    "base": [
+      269.156,
+      65.914
+    ],
+    "expected": [
+      -22.492741541440985,
+      -6.951175079914023
+    ],
+    "expectedLength": 23.542350285276914,
+    "speed": 5202.173603683862,
+    "vector": [
+      -22.49200000000002,
+      -6.9510000000000005
+    ],
+    "origin": [
+      269.156,
+      65.914
+    ],
+    "svgElements": 13,
+    "frame": [
+      362,
+      300.453125
+    ],
+    "overflow": false,
+    "arcSha256": "75b8ddbad1206188293ee3a44771ec1d6c900216494028b93bdc934c7e3dd201",
+    "mode": "touch",
+    "scenario": "in",
+    "target": 50,
+    "actual": 50
+  },
+  {
+    "metrics": "Departure radius\n16000.00 km\nArrival radius\n8000.00 km\nTotal ideal speed change\n2011.42 m/s\nCoast duration\n108.83 min\nElapsed\n108.83 min\nCurrent radius\n8000.00 km\nCurrent speed\n8164.97 m/s",
+    "viewBox": "0 0 400 332",
+    "orbits": [
+      143,
+      71.5
+    ],
+    "base": [
+      128.5,
+      162
+    ],
+    "expected": [
+      -9.234359104210159e-05,
+      36.95041723027036
+    ],
+    "expectedLength": 36.95041722813605,
+    "speed": 8164.96580927726,
+    "vector": [
+      0,
+      36.94999999999999
+    ],
+    "origin": [
+      128.5,
+      162
+    ],
+    "svgElements": 13,
+    "frame": [
+      362,
+      300.453125
+    ],
+    "overflow": false,
+    "arcSha256": "75b8ddbad1206188293ee3a44771ec1d6c900216494028b93bdc934c7e3dd201",
+    "mode": "touch",
+    "scenario": "in",
+    "target": 100,
+    "actual": 100
+  },
+  {
+    "metrics": "Departure radius\n8000.00 km\nArrival radius\n8000.00 km\nTotal ideal speed change\n0.00 m/s\nCoast duration\n59.24 min\nElapsed\n0.00 min\nCurrent radius\n8000.00 km\nCurrent speed\n7071.07 m/s",
+    "viewBox": "0 0 400 332",
+    "orbits": [
+      143,
+      143
+    ],
+    "base": [
+      343,
+      162
+    ],
+    "expected": [
+      -5.02659234230626e-05,
+      -32.000000000867544
+    ],
+    "expectedLength": 32,
+    "speed": 7071.067811865475,
+    "vector": [
+      0,
+      -32
+    ],
+    "origin": [
+      343,
+      162
+    ],
+    "svgElements": 13,
+    "frame": [
+      362,
+      300.453125
+    ],
+    "overflow": false,
+    "arcSha256": "bbd1beef4f992c7227269930af6a239c62c6972f5886990b2f8de6ccafe64401",
+    "mode": "touch",
+    "scenario": "same",
+    "target": 0,
+    "actual": 0
+  },
+  {
+    "metrics": "Departure radius\n8000.00 km\nArrival radius\n8000.00 km\nTotal ideal speed change\n0.00 m/s\nCoast duration\n59.24 min\nElapsed\n29.62 min\nCurrent radius\n8000.00 km\nCurrent speed\n7071.07 m/s",
+    "viewBox": "0 0 400 332",
+    "orbits": [
+      143,
+      143
+    ],
+    "base": [
+      200,
+      19
+    ],
+    "expected": [
+      -31.999999999786713,
+      -0.0
+    ],
+    "expectedLength": 32,
+    "speed": 7071.067811865475,
+    "vector": [
+      -32,
+      0
+    ],
+    "origin": [
+      200,
+      19
+    ],
+    "svgElements": 13,
+    "frame": [
+      362,
+      300.453125
+    ],
+    "overflow": false,
+    "arcSha256": "bbd1beef4f992c7227269930af6a239c62c6972f5886990b2f8de6ccafe64401",
+    "mode": "touch",
+    "scenario": "same",
+    "target": 50,
+    "actual": 50
+  },
+  {
+    "metrics": "Departure radius\n8000.00 km\nArrival radius\n8000.00 km\nTotal ideal speed change\n0.00 m/s\nCoast duration\n59.24 min\nElapsed\n59.24 min\nCurrent radius\n8000.00 km\nCurrent speed\n7071.07 m/s",
+    "viewBox": "0 0 400 332",
+    "orbits": [
+      143,
+      143
+    ],
+    "base": [
+      57,
+      162
+    ],
+    "expected": [
+      -5.0265923421617154e-05,
+      32.000000003421995
+    ],
+    "expectedLength": 32,
+    "speed": 7071.067811865475,
+    "vector": [
+      0,
+      32
+    ],
+    "origin": [
+      57,
+      162
+    ],
+    "svgElements": 13,
+    "frame": [
+      362,
+      300.453125
+    ],
+    "overflow": false,
+    "arcSha256": "bbd1beef4f992c7227269930af6a239c62c6972f5886990b2f8de6ccafe64401",
+    "mode": "touch",
+    "scenario": "same",
+    "target": 100,
+    "actual": 100
+  }
+]
