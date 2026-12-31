@@ -77,7 +77,7 @@ window.addEventListener("unhandledrejection", function (e) { if (!window.__kcErr
 </dialog>
 <dialog id="howidian-charter" aria-labelledby="howidian-charter-title"><h2 id="howidian-charter-title">The Charter of the Branch Howidian Church</h2><form method="dialog"><button autofocus>Close</button></form><div id="howidian-charter-body" tabindex="0"></div></dialog>
 <dialog id="living-city" aria-labelledby="living-city-title"><h2 id="living-city-title">Living city · fictional community</h2><form method="dialog"><button autofocus>Close</button></form><div data-living-body></div></dialog>
-<dialog id="companies" aria-labelledby="companies-title"><h2 id="companies-title">Companies</h2><form method="dialog"><button autofocus>Close</button></form><p>Fictional in-world companies of the living map — both of them in this one menu.</p><div data-companies-body></div></dialog>
+<dialog id="companies" aria-labelledby="companies-title"><h2 id="companies-title">Companies</h2><form method="dialog"><button autofocus>Close</button></form><p>Fictional in-world companies of the living map — both of them in this one menu.</p><div data-companies-body></div><div data-truth-desk></div></dialog>
 <dialog id="trip" aria-labelledby="trip-title"><h2 id="trip-title">Start a trip</h2><form method="dialog"><button autofocus>Close</button></form><p>Pick the ride, then a destination or a mapped route. One-way trips start at City Hall, Kansas City; the St. Louis run and the Grand Circuit start where their first leg starts. The route is drawn on the map in gold — drive it, or jump from Places.</p><h3>Your ride</h3><div class="sites" data-trip-vehicles></div><h3>Destinations — from Kansas City</h3><div class="sites" data-trip-body></div><h3>Mapped routes</h3><div class="sites" data-trip-routes></div><section data-trip-active hidden></section></dialog>
 <dialog id="members" aria-labelledby="members-title"><h2 id="members-title">Members — the living city's premium features</h2><form method="dialog"><button autofocus>Close</button></form><p class="members-beta">BETA — open to all players; members tiers at launch. Paid memberships are not on sale yet, so every feature below works for everyone today — gathered in this one tab so the premium layer lives in a single place when the tiers begin. The free city stays exactly as it is: the whole map, the regular trips and rides, and the church are untouched.</p><div data-members-body></div></dialog>
 <dialog id="city-news" aria-labelledby="city-news-title">
@@ -93,6 +93,12 @@ window.addEventListener("unhandledrejection", function (e) { if (!window.__kcErr
 <nav id="places" aria-label="Districts"></nav>
 <p id="google" hidden><b translate="no">Google Maps</b> <span>buildings and ground</span> <small></small></p>
 <footer><span id="keys">Drag to move · scroll to zoom · right-drag to turn · click a building</span> <span id="credit"></span> <a href="/truth-ave">Truth Ave</a> <a href="/nasa-maps/index.html?area=kc">Satellite atlas</a> <a href="/causeway">Causeway</a> <a href="/privacy/kansas-city-3d">Privacy</a></footer>
-<script type="module" src="./kc-3d.js?build=08349986"></script>
+<script src="./kc-member-identity.js"></script>
+<script src="./kc-exchange.js"></script>
+<script src="./kc-gameplay-capture.js"></script>
+<script src="./kc-bodycam.js"></script>
+<script type="module" src="./kc-3d.js?build=20261231"></script>
+<script src="./kc-premium-members.js"></script>
+<script src="./kc-premium-offerings.js"></script>
 </body>
 </html>

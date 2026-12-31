@@ -391,6 +391,37 @@ export class MachineCore{
     const pick=this.casino.opening?await this.casino.opening(n,mood):-1;
     return reply({pick,source:pick>=0?'ezmerelda':'shuffle'});
    }
+   // Anonymous play-time totals (Truth Ave): per-browser random id, kept only as daily sums per game.
+      if (req.method === "GET" && path === "/truth-ave/stats") {
+        this.db.exec("CREATE TABLE IF NOT EXISTS play_sessions(sid TEXT PRIMARY KEY,game TEXT NOT NULL,day TEXT NOT NULL,seconds INTEGER NOT NULL DEFAULT 0,ret INTEGER NOT NULL DEFAULT 0)");
+        this.db.exec("CREATE TABLE IF NOT EXISTS play_daily(game TEXT NOT NULL,day TEXT NOT NULL,sessions INTEGER NOT NULL DEFAULT 0,seconds INTEGER NOT NULL DEFAULT 0,returns_next_day INTEGER NOT NULL DEFAULT 0,PRIMARY KEY(game,day))");
+        const rows = this.db.exec("SELECT game,day,sessions,seconds,returns_next_day FROM play_daily ORDER BY day DESC,game LIMIT 120");
+        return reply({ days: rows.map((r:any) => ({ game: r.game, day: r.day, sessions: r.sessions, minutes: Math.round(r.seconds / 60), nextDayReturns: r.returns_next_day })) });
+      }
+      if (req.method === "POST" && path === "/truth-ave/play") {
+        ensure(req.headers.get("origin") === new URL(req.url).origin, 403, "Same-origin request required");
+        const ip = req.headers.get("CF-Connecting-IP") || "local";
+        this.limit("play:" + await sha256(ip), 120);
+        const data = await readBody(req);
+        ensure(data && typeof data === "object" && !Array.isArray(data), 400, "Invalid beacon");
+        ensure(typeof data.sid === "string" && /^[a-z0-9-]{8,40}$/i.test(data.sid), 400, "Invalid session id");
+        ensure(typeof data.game === "string" && /^[a-z0-9-]{2,24}$/.test(data.game), 400, "Invalid game");
+        ensure(data.kind === "start" || data.kind === "beat" || data.kind === "end", 400, "Invalid beacon kind");
+        ensure(data.returned_next_day === undefined || typeof data.returned_next_day === "boolean", 400, "Invalid return flag");
+        const seconds = Number.isSafeInteger(data.seconds) ? Math.max(0, Math.min(86400, data.seconds)) : 0;
+        const day = new Date(Date.now()).toISOString().slice(0, 10), key = data.game + ":" + data.sid, ret = data.returned_next_day === true ? 1 : 0;
+        this.db.exec("CREATE TABLE IF NOT EXISTS play_sessions(sid TEXT PRIMARY KEY,game TEXT NOT NULL,day TEXT NOT NULL,seconds INTEGER NOT NULL DEFAULT 0,ret INTEGER NOT NULL DEFAULT 0)");
+        this.db.exec("CREATE TABLE IF NOT EXISTS play_daily(game TEXT NOT NULL,day TEXT NOT NULL,sessions INTEGER NOT NULL DEFAULT 0,seconds INTEGER NOT NULL DEFAULT 0,returns_next_day INTEGER NOT NULL DEFAULT 0,PRIMARY KEY(game,day))");
+        const prev = this.one("SELECT seconds FROM play_sessions WHERE sid=?", key);
+        if (data.kind === "start" && !prev) {
+          this.db.exec("INSERT INTO play_sessions(sid,game,day,seconds,ret) VALUES(?,?,?,?,?)", key, data.game, day, seconds, ret);
+          this.db.exec("INSERT INTO play_daily(game,day,sessions,seconds,returns_next_day) VALUES(?,?,1,?,?) ON CONFLICT(game,day) DO UPDATE SET sessions=sessions+1,seconds=seconds+excluded.seconds,returns_next_day=returns_next_day+excluded.returns_next_day", data.game, day, seconds, ret);
+        } else if (prev && seconds > prev.seconds) {
+          this.db.exec("UPDATE play_sessions SET seconds=? WHERE sid=?", seconds, key);
+          this.db.exec("UPDATE play_daily SET seconds=seconds+? WHERE game=? AND day=?", seconds - prev.seconds, data.game, day);
+        }
+        return reply({ ok: true });
+      }
    if(path==='/api/radio/queue'){
     const ip=req.headers.get('CF-Connecting-IP')||'local';
     if(req.method==='GET'){this.limit('stage:radio:'+await sha256(ip),30);return reply(this.radio().publicView(NOW()));}

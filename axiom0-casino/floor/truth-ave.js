@@ -298,6 +298,49 @@ function renderAfk(force = false) {
 }
 
 /* ============================================================================
+   1b. PLAY-TIME TRACKER [TRUTH-FOCUS 2026-12-30] — play time + next-day returns.
+   Privacy-clean by construction: an anonymous per-browser id (random, stored
+   locally, never sent anywhere else), no names, no accounts, no fingerprints.
+   The server keeps only DAILY AGGREGATES per game (sessions, total seconds,
+   next-day returns) in the Machine store — see POST /truth-ave/play and
+   GET /truth-ave/stats in src/machine.ts. Fire-and-forget: a dead endpoint
+   costs the game nothing. Reusable for any floor game via BB_PLAY_TRACK.
+   ========================================================================== */
+const BB_PLAY_TRACK = (() => {
+  const GAME = 'truth-ave';
+  let sid = '', startedAt = Date.now(), visibleMs = 0, visSince = null, sent = false;
+  try {
+    sid = localStorage.getItem('bb-play-sid') || '';
+    if (!/^[a-z0-9-]{8,40}$/i.test(sid)) { sid = 'p' + Date.now().toString(36) + Math.random().toString(36).slice(2, 10); localStorage.setItem('bb-play-sid', sid); }
+  } catch { sid = 'p' + Date.now().toString(36); }
+  const todayStr = () => { const d = new Date(); return d.getFullYear() + '-' + String(d.getMonth() + 1).padStart(2, '0') + '-' + String(d.getDate()).padStart(2, '0'); };
+  let returnedNextDay = false;
+  try {
+    const last = localStorage.getItem('bb-play-last');
+    returnedNextDay = !!last && last < todayStr();
+    localStorage.setItem('bb-play-last', todayStr());
+  } catch { /* private mode: no memory, no return credit */ }
+  const post = (kind, beacon) => {
+    const body = JSON.stringify({ sid, game: GAME, kind, seconds: Math.round(visibleMs / 1000), returned_next_day: kind === 'start' ? returnedNextDay : undefined });
+    try {
+      if (beacon && navigator.sendBeacon) { navigator.sendBeacon('/truth-ave/play', new Blob([body], { type: 'application/json' })); return; }
+      fetch('/truth-ave/play', { method: 'POST', headers: { 'content-type': 'application/json' }, body, keepalive: true }).catch(() => {});
+    } catch { /* analytics never breaks the game */ }
+  };
+  const tick = () => { if (visSince !== null) { visibleMs += Date.now() - visSince; visSince = Date.now(); } };
+  if (document.visibilityState === 'visible') visSince = Date.now();
+  document.addEventListener('visibilitychange', () => {
+    if (document.visibilityState === 'visible') { visSince = Date.now(); }
+    else { tick(); visSince = null; post('end', true); }
+  });
+  window.addEventListener('pagehide', () => { tick(); post('end', true); });
+  setInterval(() => { tick(); post('beat'); }, 30000);
+  post('start');
+  startedAt = Date.now();
+  return { sid, get seconds() { tick(); return Math.round(visibleMs / 1000); } };
+})();
+
+/* ============================================================================
    2. RENDERER, SCENE, LIGHTS
    ========================================================================== */
 const stage = $('tv-stage');
@@ -1364,7 +1407,22 @@ function startRun(mode = 'runner') {
   if (transit) core.dynamic = transit.colliders;
   core.asphaltFriction = atlas.weatherState.surfaceFriction; if (CITY.id === 'kc') core.grip = kcSky.state.ground.grip;
   const h = wpPos(0);
-  core.setPosition(h.x, h.z + 5); yaw = 0; pitch = -0.05;
+  // [TRUTH-FOCUS 2026-12-30] First-minute fix (Howard): the Task 1 pod is a 1.2 m barrel of a
+  // cylinder; spawning dead-centre behind it filled the opening view with the barrel. Spawn
+  // offset to the side so the pod sits at the left edge of the frame — visible as the first
+  // objective, no longer blocking the street ahead.
+  // [RECONCILED 2026-12-30] The fixed +2.2/+7 offset only put the pod ~17° off-axis: at the
+  // left edge of a portrait-phone frame, but still centre-mass on a desktop-width frame
+  // (live browser check, 20:28 CST). The offset is now sized from the live viewport aspect
+  // so the pod lands at ~80% of the half-width in any frame: a wider lateral step plus a
+  // small rightward yaw bias on wide frames; on portrait phones it reduces to ~the original
+  // offset with a ~5° bias. The street ahead stays centred (bias capped at 0.40 rad).
+  const _asp = Math.max(0.4, Math.min(2.4, window.innerWidth / Math.max(1, window.innerHeight)));
+  const _halfH = Math.atan(Math.tan(0.6545) * _asp); // pose FOV is 75° vertical (half 37.5°)
+  const _lat = Math.min(4.6, Math.tan(Math.min(0.55 * _halfH, 0.55)) * 7.5);
+  const _geo = Math.atan2(_lat, 7.5);
+  const _yawBias = Math.max(0, Math.min(0.40, 0.80 * _halfH - _geo));
+  core.setPosition(h.x + _lat, h.z + 7.5); yaw = -_yawBias; pitch = -0.05;
   Object.assign(state, {
     phase: 'running', paused: false, taskIndex: 0, progress: 0, fragments: 0, truthOpen: false, inTruth: false, truthTraversed: false,
     soulSevered: false, t7Plugged: false, tunerOpen: false, invariants: 0, decoys: 0, anchorUsed: false, runTime: 0, lastTaunt: -99,
@@ -2160,7 +2218,11 @@ function animate() {
       const h = wpPos(0); if (!(['kc','ldn'].includes(CITY.id) && reducedMotion)) introAngle += dt * 0.12;
       const sw = Math.sin(introAngle) * 0.9;
       camera.position.set(h.x + Math.sin(sw) * 9, 2.6, h.z + 8 + Math.cos(sw) * 9);
-      camera.lookAt(h.x, 1.4, h.z + 8);
+      // [RECONCILED 2026-12-30] The old lookAt put wp0 — and the Task 1 pod on it — dead
+      // centre of the opening frame (introAngle starts at 0, pod on the view axis in front
+      // of the Safe House). Aim 4.5 m east of the lineup point instead: the pod now stays
+      // left of centre through the whole orbit swing, never dead centre.
+      camera.lookAt(h.x + 4.5, 1.4, h.z + 8);
       lineup.children.forEach((m, i) => animateHuman(m, dt, 0, 0.1 * i));
       if (lineup.userData.howard) tickHoward(lineup.userData.howard, t, blackbodyRGB(11500), 0.6);
       lantern.position.set(h.x, 6, h.z + 8);
@@ -2460,6 +2522,72 @@ function applyLight(force, date = window.__bbTime ? new Date(window.__bbTime) : 
   state.lightPhase = phase;
   const hw = $('hud-weather'); if (hw && hw.dataset.base) hw.textContent = `${hw.dataset.base} · ${phase.toUpperCase()} (KC SUN)`;
 }
+/* [TRUTH-FOCUS 2026-12-30] KC-3D look pass, bounded to the opening corner: dress the
+   streets around Waypoint 0 (the Safe House) in the living city's own visual language —
+   Kansas City street-name blades (the kc-3d.js label technique: dark-green blade, white
+   capitals, thin pole) naming the two real streets that meet at the corner, read from the
+   atlas's own road data at runtime (no invented names), plus the Safe House's name on the
+   nearest building face. Dressing only: same renderer, same gameplay paths, fail-soft. */
+function kcBladeTexture(text) {
+  const c = document.createElement('canvas'); c.width = 512; c.height = 64;
+  const g = c.getContext('2d');
+  g.fillStyle = '#14532d'; g.fillRect(0, 0, 512, 64);
+  g.strokeStyle = '#f8fafc'; g.lineWidth = 4; g.strokeRect(4, 4, 504, 56);
+  g.fillStyle = '#f8fafc'; g.font = '700 34px system-ui, sans-serif'; g.textAlign = 'center'; g.textBaseline = 'middle';
+  g.fillText(String(text).toUpperCase().slice(0, 26), 256, 34);
+  const t = new THREE.CanvasTexture(c); t.anisotropy = 4; return t;
+}
+function dressOpeningCorner() {
+  try {
+    if (CITY.id !== 'kc' || !atlas.roadSegments || !atlas.roadSegments.length) return;
+    const h = wpPos(0);
+    const distToSeg = (s) => {
+      const dx = s.x2 - s.x1, dz = s.z2 - s.z1, L2 = dx * dx + dz * dz || 1;
+      let t = ((h.x - s.x1) * dx + (h.z - s.z1) * dz) / L2; t = Math.max(0, Math.min(1, t));
+      return Math.hypot(h.x - (s.x1 + t * dx), h.z - (s.z1 + t * dz));
+    };
+    const names = [];
+    for (const s of atlas.roadSegments.slice().sort((a, b) => distToSeg(a) - distToSeg(b))) {
+      if (s.streetName && !names.includes(s.streetName)) names.push(s.streetName);
+      if (names.length >= 2) break;
+    }
+    if (!names.length) return;
+    const grp = new THREE.Group();
+    const px = h.x - 4.5, pz = h.z - 6;
+    const pole = new THREE.Mesh(new THREE.CylinderGeometry(0.07, 0.07, 3.4, 8), new THREE.MeshStandardMaterial({ color: 0x2b3442, roughness: 0.6, metalness: 0.6 }));
+    pole.position.set(px, 1.7, pz); grp.add(pole);
+    names.forEach((n, i) => {
+      const blade = new THREE.Mesh(new THREE.PlaneGeometry(2.6, 0.34), new THREE.MeshBasicMaterial({ map: kcBladeTexture(n), side: THREE.DoubleSide }));
+      blade.position.set(px, 3.15 - i * 0.42, pz); blade.rotation.y = i * Math.PI / 2; grp.add(blade);
+    });
+    scene.add(grp);
+    if (core) core.addCollider({ minX: px - 0.2, maxX: px + 0.2, minZ: pz - 0.2, maxZ: pz + 0.2, maxY: 3.4, tag: 'SIGN_POLE' });
+    // The Safe House names itself: gold on ink, on the nearest real building face.
+    let best = null, bestD = 40;
+    for (const c of atlas.colliders || []) {
+      if (!c || (c.maxY || 0) < 4 || (c.maxX - c.minX) < 5 || (c.maxZ - c.minZ) < 1) continue;
+      const cx = (c.minX + c.maxX) / 2, cz = (c.minZ + c.maxZ) / 2, d = Math.hypot(cx - h.x, cz - h.z);
+      if (d < bestD) { bestD = d; best = c; }
+    }
+    if (best) {
+      const c2 = document.createElement('canvas'); c2.width = 1024; c2.height = 128;
+      const g2 = c2.getContext('2d');
+      g2.fillStyle = '#0b0e14'; g2.fillRect(0, 0, 1024, 128);
+      g2.strokeStyle = '#f5b942'; g2.lineWidth = 6; g2.strokeRect(6, 6, 1012, 116);
+      g2.fillStyle = '#f5b942'; g2.font = '700 56px system-ui, sans-serif'; g2.textAlign = 'center'; g2.textBaseline = 'middle';
+      g2.fillText(CITY.labels.home, 512, 66);
+      const tex = new THREE.CanvasTexture(c2); tex.anisotropy = 4;
+      const w = Math.min(best.maxX - best.minX, 14);
+      const sign = new THREE.Mesh(new THREE.PlaneGeometry(w, w / 8), new THREE.MeshBasicMaterial({ map: tex }));
+      const cx = (best.minX + best.maxX) / 2, cz = (best.minZ + best.maxZ) / 2;
+      const faceSouth = Math.abs(h.z - best.maxZ) <= Math.abs(h.z - best.minZ);
+      sign.position.set(cx, Math.min((best.maxY || 8) - 1.2, 6.5), faceSouth ? best.maxZ + 0.06 : best.minZ - 0.06);
+      if (!faceSouth) sign.rotation.y = Math.PI;
+      scene.add(sign);
+    }
+  } catch { /* dressing is decoration: never let it break the boot */ }
+}
+
 async function boot() {
   howard.mesh = castShadows(buildHoward()); howard.mesh.visible = false; scene.add(howard.mesh);
   animate();
@@ -2490,6 +2618,7 @@ async function boot() {
   // Task 8's pod stands in the mouth between the two storefronts, just south of the arch.
   waypoints[7].worldPos = { x: atlas.truthAve.x, z: atlas.truthAve.southZ + 4 };
   waypoints[8].worldPos = { x: atlas.truthAve.x, z: waypoints[8].worldPos.z };
+  dressOpeningCorner(); // [TRUTH-FOCUS] KC street blades + Safe House sign at the opening corner (KC only, fail-soft)
   if (LDN) {
     nightmare = new LDN.NightmareWorld({ scene, camera, atlas, still: reducedMotion }); nightmare.prewarm(renderer);
     const add = (t, label) => { const b = document.createElement('button'); b.type = 'button'; b.dataset.t = t; b.textContent = label; document.querySelector('.touch-buttons').prepend(b); }; add('howl', 'HOWL'); add('wolf', 'WOLF');
