@@ -1,0 +1,9 @@
+# SPDX-License-Identifier: MIT
+# Exact scalar calculation excerpt from poliastro v0.17.0, core/maneuver.py.
+# The lines below remain Python source evidence; they are not imported/executed.
+    a_trans = (r_i + r_f) / 2
+
+    dv_a = np.sqrt(2 * k / r_i - k / a_trans) - v_i
+    dv_b = np.sqrt(k / r_f) - np.sqrt(2 * k / r_f - k / a_trans)
+
+    t_trans = np.pi * np.sqrt(a_trans**3 / k)

@@ -1,0 +1,10 @@
+# Blueback circular transfer classroom (reserve only)
+Original offline Blueback educational sandbox with a narrowly adapted MIT-licensed scalar Hohmann calculation from poliastro 0.17.0. No real satellite, date, orbit catalog, geographic coordinates, radio or external services. The hypothetical central body and concentric circular orbits are intentionally idealized. Not navigation, targeting, launch guidance, or an operational trajectory planner.
+
+- Run `node --test transfer.test.mjs` with Node 24.
+- Serve the folder locally, e.g. `python -m http.server --bind 127.0.0.1 8765`, and open index.html. No install/runtime dependencies.
+- Run `python browser.py` with local Playwright and Chromium; optionally set CHROMIUM to an installed executable. This gate was attempted but could not start Chromium on the test host.
+- Re-create native diagram evidence with `node render-evidence.mjs output-dir` after providing an existing `@napi-rs/canvas` install via CANVAS_MODULE (optional evidence tooling, not a runtime dependency).
+- Use `circularTransfer(mu,ri,rf)` (SI) to produce the immutable transfer record consumed by `atFraction(record,fraction)` and `sampleArc(record,tier)`. Signed first/second scalar changes are relative to local tangential direction, not inertial vectors. In the equal-radius case the half-orbit coast still has duration and zero speed change.
+- The solver assumes a fixed point mass, two circular coplanar orbits and instantaneous ideal changes; no finite burn, atmosphere, third bodies, launch, landing, collision, flight controls, real object state or operational guidance. Radius is measured from the common focus. The central symbol is deliberately not to scale. No PBR/3D asset or shared engine change; the visual is a dimensionally scaled educational schematic.
+- Source evidence, exact MIT notice, source pin and dependency inventory are in vendor/. The upstream project is archived; no Python package installation, transitive dependency or mutable remote import. The scalar port is intentionally small and independently checked. Do not treat upstream vetting as a security guarantee.
