@@ -1,0 +1,162 @@
+{
+  "month": "2026-02",
+  "previous_month": "2026-01",
+  "currency": "USD",
+  "warnings": [
+    "2026-02 includes unallocated records. Check the blueprintRow tags."
+  ],
+  "ignored_outside_period": 2,
+  "unallocated_records": {
+    "2026-01": {
+      "missing": 0,
+      "unknown": 0,
+      "malformed": 0,
+      "explicit": 0
+    },
+    "2026-02": {
+      "missing": 1,
+      "unknown": 1,
+      "malformed": 0,
+      "explicit": 0
+    }
+  },
+  "total": {
+    "blueprintRow": "Total",
+    "current_records": 12,
+    "budget_usd": "0.00",
+    "spend_usd": "16.00",
+    "positive_charges_usd": "18.25",
+    "vs_budget_usd": "16.00",
+    "previous_usd": "12.00",
+    "change_usd": "4.00",
+    "change_pct": "33.33",
+    "flags": [
+      "over_budget",
+      "positive_charge_on_zero_budget",
+      "spend_increased"
+    ]
+  },
+  "rows": [
+    {
+      "blueprintRow": "School",
+      "current_records": 1,
+      "budget_usd": "0.00",
+      "spend_usd": "4.00",
+      "positive_charges_usd": "4.00",
+      "vs_budget_usd": "4.00",
+      "previous_usd": "5.00",
+      "change_usd": "-1.00",
+      "change_pct": "-20.00",
+      "flags": [
+        "over_budget",
+        "positive_charge_on_zero_budget"
+      ]
+    },
+    {
+      "blueprintRow": "Registrar",
+      "current_records": 1,
+      "budget_usd": "0.00",
+      "spend_usd": "1.00",
+      "positive_charges_usd": "1.00",
+      "vs_budget_usd": "1.00",
+      "previous_usd": "0.00",
+      "change_usd": "1.00",
+      "change_pct": null,
+      "flags": [
+        "over_budget",
+        "positive_charge_on_zero_budget",
+        "spend_increased"
+      ]
+    },
+    {
+      "blueprintRow": "Simulation",
+      "current_records": 1,
+      "budget_usd": "0.00",
+      "spend_usd": "6.00",
+      "positive_charges_usd": "6.00",
+      "vs_budget_usd": "6.00",
+      "previous_usd": "4.00",
+      "change_usd": "2.00",
+      "change_pct": "50.00",
+      "flags": [
+        "over_budget",
+        "positive_charge_on_zero_budget",
+        "spend_increased"
+      ]
+    },
+    {
+      "blueprintRow": "Speech",
+      "current_records": 3,
+      "budget_usd": "0.00",
+      "spend_usd": "3.00",
+      "positive_charges_usd": "3.25",
+      "vs_budget_usd": "3.00",
+      "previous_usd": "2.00",
+      "change_usd": "1.00",
+      "change_pct": "50.00",
+      "flags": [
+        "over_budget",
+        "positive_charge_on_zero_budget",
+        "spend_increased"
+      ]
+    },
+    {
+      "blueprintRow": "Broadcast",
+      "current_records": 2,
+      "budget_usd": "0.00",
+      "spend_usd": "0.00",
+      "positive_charges_usd": "2.00",
+      "vs_budget_usd": "0.00",
+      "previous_usd": "0.00",
+      "change_usd": "0.00",
+      "change_pct": null,
+      "flags": [
+        "positive_charge_on_zero_budget"
+      ]
+    },
+    {
+      "blueprintRow": "Reporting",
+      "current_records": 1,
+      "budget_usd": "0.00",
+      "spend_usd": "0.00",
+      "positive_charges_usd": "0.00",
+      "vs_budget_usd": "0.00",
+      "previous_usd": "0.00",
+      "change_usd": "0.00",
+      "change_pct": null,
+      "flags": []
+    },
+    {
+      "blueprintRow": "Operations",
+      "current_records": 1,
+      "budget_usd": "0.00",
+      "spend_usd": "1.00",
+      "positive_charges_usd": "1.00",
+      "vs_budget_usd": "1.00",
+      "previous_usd": "1.00",
+      "change_usd": "0.00",
+      "change_pct": "0.00",
+      "flags": [
+        "over_budget",
+        "positive_charge_on_zero_budget"
+      ]
+    },
+    {
+      "blueprintRow": "Unallocated",
+      "current_records": 2,
+      "budget_usd": "0.00",
+      "spend_usd": "1.00",
+      "positive_charges_usd": "1.00",
+      "vs_budget_usd": "1.00",
+      "previous_usd": "0.00",
+      "change_usd": "1.00",
+      "change_pct": null,
+      "flags": [
+        "over_budget",
+        "positive_charge_on_zero_budget",
+        "spend_increased",
+        "review_tags"
+      ]
+    }
+  ]
+}

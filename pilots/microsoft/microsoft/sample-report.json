@@ -1,0 +1,269 @@
+{
+  "mode": "Offline planning only",
+  "new_cloud_spend_usd": 0,
+  "services_reviewed_locally": 20,
+  "account_access": "No live verification",
+  "policy": {
+    "decision": "OFFLINE_REVIEW_ONLY",
+    "budget_limit_cents": 0,
+    "requested_cents": 0,
+    "cloud_request": false,
+    "spending_authorized": false,
+    "cloud_integration_authorized": false,
+    "denial_reasons": [],
+    "all_access_marked_verified": false,
+    "unverified_services": 20,
+    "unverified_by_row": {
+      "School": [
+        "Microsoft Teams",
+        "OneNote",
+        "SharePoint",
+        "Outlook",
+        "Azure Blob Storage"
+      ],
+      "Registrar": [
+        "Azure SQL Database",
+        "Azure Queue Storage",
+        "Azure Functions"
+      ],
+      "Simulation": [
+        "Azure Web PubSub",
+        "PlayFab"
+      ],
+      "Speech": [
+        "Azure AI Speech",
+        "Microsoft Foundry",
+        "Azure GPU compute"
+      ],
+      "Broadcast": [
+        "Azure Container Apps"
+      ],
+      "Reporting": [
+        "Power BI",
+        "Microsoft Fabric"
+      ],
+      "Operations": [
+        "Microsoft Entra ID",
+        "Microsoft Cost Management",
+        "Azure Monitor",
+        "Azure Key Vault"
+      ]
+    },
+    "scope": "Local inventory review only. No Azure billing controls are applied."
+  },
+  "pilot_status": "Unprovisioned",
+  "template": "Bicep source checks passed, compilation and provider validation pending",
+  "blueprint_rows": [
+    "School",
+    "Registrar",
+    "Simulation",
+    "Speech",
+    "Broadcast",
+    "Reporting",
+    "Operations"
+  ],
+  "owner": "Howard Rice",
+  "environment": "pilot",
+  "assumptions": {
+    "sockets_per_unit": 1000,
+    "target_pct": 80,
+    "simulation_limit": 10000,
+    "target_by_units": {
+      "1": 800,
+      "2": 1600,
+      "5": 4000,
+      "10": 8000,
+      "20": 16000,
+      "50": 40000,
+      "100": 80000
+    }
+  },
+  "model": [
+    {
+      "simulated_sockets": 0,
+      "minimum_units": 0,
+      "tier_units": 0,
+      "target_capacity": 0,
+      "headroom_to_target": 0,
+      "peak_per_unit": 0,
+      "unit_loads": []
+    },
+    {
+      "simulated_sockets": 24,
+      "minimum_units": 1,
+      "tier_units": 1,
+      "target_capacity": 800,
+      "headroom_to_target": 776,
+      "peak_per_unit": 24,
+      "unit_loads": [
+        24
+      ]
+    },
+    {
+      "simulated_sockets": 800,
+      "minimum_units": 1,
+      "tier_units": 1,
+      "target_capacity": 800,
+      "headroom_to_target": 0,
+      "peak_per_unit": 800,
+      "unit_loads": [
+        800
+      ]
+    },
+    {
+      "simulated_sockets": 801,
+      "minimum_units": 2,
+      "tier_units": 2,
+      "target_capacity": 1600,
+      "headroom_to_target": 799,
+      "peak_per_unit": 401,
+      "unit_loads": [
+        401,
+        400
+      ]
+    },
+    {
+      "simulated_sockets": 1600,
+      "minimum_units": 2,
+      "tier_units": 2,
+      "target_capacity": 1600,
+      "headroom_to_target": 0,
+      "peak_per_unit": 800,
+      "unit_loads": [
+        800,
+        800
+      ]
+    },
+    {
+      "simulated_sockets": 1601,
+      "minimum_units": 3,
+      "tier_units": 5,
+      "target_capacity": 4000,
+      "headroom_to_target": 2399,
+      "peak_per_unit": 321,
+      "unit_loads": [
+        321,
+        320,
+        320,
+        320,
+        320
+      ]
+    },
+    {
+      "simulated_sockets": 4000,
+      "minimum_units": 5,
+      "tier_units": 5,
+      "target_capacity": 4000,
+      "headroom_to_target": 0,
+      "peak_per_unit": 800,
+      "unit_loads": [
+        800,
+        800,
+        800,
+        800,
+        800
+      ]
+    },
+    {
+      "simulated_sockets": 4001,
+      "minimum_units": 6,
+      "tier_units": 10,
+      "target_capacity": 8000,
+      "headroom_to_target": 3999,
+      "peak_per_unit": 401,
+      "unit_loads": [
+        401,
+        400,
+        400,
+        400,
+        400,
+        400,
+        400,
+        400,
+        400,
+        400
+      ]
+    },
+    {
+      "simulated_sockets": 8000,
+      "minimum_units": 10,
+      "tier_units": 10,
+      "target_capacity": 8000,
+      "headroom_to_target": 0,
+      "peak_per_unit": 800,
+      "unit_loads": [
+        800,
+        800,
+        800,
+        800,
+        800,
+        800,
+        800,
+        800,
+        800,
+        800
+      ]
+    },
+    {
+      "simulated_sockets": 8001,
+      "minimum_units": 11,
+      "tier_units": 20,
+      "target_capacity": 16000,
+      "headroom_to_target": 7999,
+      "peak_per_unit": 401,
+      "unit_loads": [
+        401,
+        400,
+        400,
+        400,
+        400,
+        400,
+        400,
+        400,
+        400,
+        400,
+        400,
+        400,
+        400,
+        400,
+        400,
+        400,
+        400,
+        400,
+        400,
+        400
+      ]
+    },
+    {
+      "simulated_sockets": 10000,
+      "minimum_units": 13,
+      "tier_units": 20,
+      "target_capacity": 16000,
+      "headroom_to_target": 6000,
+      "peak_per_unit": 500,
+      "unit_loads": [
+        500,
+        500,
+        500,
+        500,
+        500,
+        500,
+        500,
+        500,
+        500,
+        500,
+        500,
+        500,
+        500,
+        500,
+        500,
+        500,
+        500,
+        500,
+        500,
+        500
+      ]
+    }
+  ],
+  "limitations": "Synthetic counters only. No network load, latency, throughput, quota or license test."
+}

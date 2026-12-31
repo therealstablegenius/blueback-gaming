@@ -1,0 +1,13 @@
+# The reviewer, learner exports and billing records stay on private devices.
+/admin/
+Blueback-practice-*.json
+blueback-signal-cohort*.csv
+*.csv
+!microsoft/services.csv
+!cost-review/synthetic-costs.csv
+cost-review/*.json
+!cost-review/budget.json
+!cost-review/synthetic-review.json
+__pycache__/
+*.pyc
+.env
