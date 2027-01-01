@@ -1,0 +1,269 @@
+{
+  "models": [
+    {
+      "kind": "Tiger",
+      "before": {
+        "draws": 7,
+        "triangleCount": 1744,
+        "tailTriangles": 64,
+        "components": 2,
+        "degenerate": 0,
+        "nonManifold": 0,
+        "ringMetrics": null
+      },
+      "after": {
+        "draws": 7,
+        "triangleCount": 1888,
+        "tailTriangles": 208,
+        "components": 1,
+        "degenerate": 0,
+        "nonManifold": 0,
+        "ringMetrics": {
+          "rings": 13,
+          "baseRadius": 0.072,
+          "tipRadius": 0.036,
+          "maxBendDegrees": 22.612464,
+          "insideRoot": 8,
+          "root": [
+            0,
+            0.94,
+            -0.59
+          ],
+          "tip": [
+            0.25,
+            0.81,
+            -1.87
+          ],
+          "monotonic": true
+        }
+      },
+      "samePoseSamples": 72,
+      "retainedTriangles": 1680
+    },
+    {
+      "kind": "Crow",
+      "before": {
+        "draws": 5,
+        "triangleCount": 1724,
+        "tailTriangles": 0,
+        "components": 0,
+        "degenerate": 0,
+        "nonManifold": 0,
+        "ringMetrics": null
+      },
+      "after": {
+        "draws": 5,
+        "triangleCount": 1724,
+        "tailTriangles": 0,
+        "components": 0,
+        "degenerate": 0,
+        "nonManifold": 0,
+        "ringMetrics": null
+      },
+      "samePoseSamples": 72,
+      "retainedTriangles": 1724
+    },
+    {
+      "kind": "Walker",
+      "before": {
+        "draws": 8,
+        "triangleCount": 1884,
+        "tailTriangles": 0,
+        "components": 0,
+        "degenerate": 0,
+        "nonManifold": 0,
+        "ringMetrics": null
+      },
+      "after": {
+        "draws": 8,
+        "triangleCount": 1884,
+        "tailTriangles": 0,
+        "components": 0,
+        "degenerate": 0,
+        "nonManifold": 0,
+        "ringMetrics": null
+      },
+      "samePoseSamples": 72,
+      "retainedTriangles": 1884
+    },
+    {
+      "kind": "Goat",
+      "before": {
+        "draws": 7,
+        "triangleCount": 1752,
+        "tailTriangles": 0,
+        "components": 0,
+        "degenerate": 0,
+        "nonManifold": 0,
+        "ringMetrics": null
+      },
+      "after": {
+        "draws": 7,
+        "triangleCount": 1752,
+        "tailTriangles": 0,
+        "components": 0,
+        "degenerate": 0,
+        "nonManifold": 0,
+        "ringMetrics": null
+      },
+      "samePoseSamples": 72,
+      "retainedTriangles": 1752
+    }
+  ],
+  "steps": 5760,
+  "drawCallbacks": 192,
+  "acts": [
+    {
+      "act": 1,
+      "status": {
+        "progress": 1,
+        "metric": "5 / 5",
+        "message": "Cave 1 clear · All infected down",
+        "result": "won",
+        "serial": 17,
+        "event": "radio",
+        "hit": 0,
+        "flash": 0,
+        "detail": "4 HP / Arrow ready",
+        "hp": 4,
+        "lane": 1,
+        "arrowCool": 0,
+        "bladeCool": 0,
+        "targetId": null
+      }
+    },
+    {
+      "act": 2,
+      "status": {
+        "progress": 0.8333333333333334,
+        "metric": "5 / 6",
+        "message": "CENTER · Walker · 6 m",
+        "result": "",
+        "serial": 23,
+        "event": "arrow",
+        "hit": 0,
+        "flash": 0,
+        "detail": "4 HP / Arrow 0.4s",
+        "hp": 4,
+        "lane": 1,
+        "arrowCool": 0.33333333333333276,
+        "bladeCool": 0,
+        "targetId": null
+      }
+    },
+    {
+      "act": 3,
+      "status": {
+        "progress": 1,
+        "metric": "7 / 7",
+        "message": "Passage clear",
+        "result": "",
+        "serial": 24,
+        "event": "radio",
+        "hit": 0,
+        "flash": 0.14133333333333342,
+        "detail": "4 HP / Arrow 0.4s",
+        "hp": 4,
+        "lane": 2,
+        "arrowCool": 0.33333333333333276,
+        "bladeCool": 0,
+        "targetId": null
+      }
+    },
+    {
+      "act": 4,
+      "status": {
+        "progress": 0.875,
+        "metric": "7 / 8",
+        "message": "LEFT · Crow · 7 m",
+        "result": "",
+        "serial": 24,
+        "event": "arrow",
+        "hit": 0,
+        "flash": 0,
+        "detail": "4 HP / Arrow 0.4s",
+        "hp": 4,
+        "lane": 1,
+        "arrowCool": 0.33333333333333276,
+        "bladeCool": 0,
+        "targetId": null
+      }
+    },
+    {
+      "act": 5,
+      "status": {
+        "progress": 0.8888888888888888,
+        "metric": "8 / 9",
+        "message": "Next wave",
+        "result": "",
+        "serial": 25,
+        "event": "radio",
+        "hit": 0,
+        "flash": 0,
+        "detail": "4 HP / Arrow 0.4s",
+        "hp": 4,
+        "lane": 1,
+        "arrowCool": 0.33333333333333276,
+        "bladeCool": 0,
+        "targetId": null
+      }
+    },
+    {
+      "act": 6,
+      "status": {
+        "progress": 0.8,
+        "metric": "8 / 10",
+        "message": "Arrow · Crow",
+        "result": "",
+        "serial": 25,
+        "event": "radio",
+        "hit": 0,
+        "flash": 0.33533333333333337,
+        "detail": "4 HP / Arrow 0.4s",
+        "hp": 4,
+        "lane": 1,
+        "arrowCool": 0.33333333333333276,
+        "bladeCool": 0,
+        "targetId": null
+      }
+    },
+    {
+      "act": 7,
+      "status": {
+        "progress": 0.8181818181818182,
+        "metric": "9 / 11",
+        "message": "Arrow · Goat",
+        "result": "",
+        "serial": 25,
+        "event": "radio",
+        "hit": 0,
+        "flash": 0.33533333333333337,
+        "detail": "4 HP / Arrow 0.4s",
+        "hp": 4,
+        "lane": 1,
+        "arrowCool": 0.33333333333333276,
+        "bladeCool": 0,
+        "targetId": null
+      }
+    },
+    {
+      "act": 8,
+      "status": {
+        "progress": 0.75,
+        "metric": "9 / 12",
+        "message": "Arrow · Crow",
+        "result": "",
+        "serial": 27,
+        "event": "radio",
+        "hit": 0,
+        "flash": 0.33533333333333337,
+        "detail": "3 HP / Arrow 0.4s",
+        "hp": 3,
+        "lane": 1,
+        "arrowCool": 0.33333333333333276,
+        "bladeCool": 0,
+        "targetId": null
+      }
+    }
+  ]
+}
