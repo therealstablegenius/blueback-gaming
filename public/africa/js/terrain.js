@@ -175,6 +175,10 @@ function terrainHeightAt(x, z) {
 }
 
 function isRealTerrainActive() { return !!realGrid; }
+/** Back to the procedural savanna's heights. */
+function dropRealTerrain() { realGrid = null; realTerrainGroup = null; }
+/** How far from the middle there is ground to stand on. */
+function groundLimit() { return realGrid ? REAL_EXTENT - 15 : 1185; }
 
 const _lon2tile = (lon, z) => ((lon + 180) / 360) * Math.pow(2, z);
 const _lat2tile = (lat, z) => {
@@ -245,15 +249,19 @@ function _setTerrainStatus(state, detail) {
   if (window.__bootMark) window.__bootMark('terrain status [' + state + ']: ' + detail);
 }
 
-async function loadRealTerrainTiles({ lat, lon, timeoutMs = 30000 } = {}) {
-  _setTerrainStatus('loading', 'loading real elevation (keyless public tiles)…');
+// [2027-01-01, country picker: name, trees and current() are new. current() goes
+//  false when the player has already picked somewhere else, so a slow download
+//  for the last place can never replace the ground of this one.]
+async function loadRealTerrainTiles({ lat, lon, name = 'Serengeti', trees = 170, current = () => true, timeoutMs = 30000 } = {}) {
+  _setTerrainStatus('loading', name + ': loading real elevation (keyless public tiles)…');
   let lastErr = null;
   for (let attempt = 1; attempt <= 2; attempt++) {
+    if (!current()) return null;
     const ctrl = new AbortController();
     const timer = setTimeout(() => ctrl.abort(), timeoutMs);
     try {
       const group = await Promise.race([
-        _buildRealTerrain(lat, lon, ctrl.signal),
+        _buildRealTerrain(lat, lon, ctrl.signal, { name, trees, current }),
         new Promise((_, reject) => setTimeout(() => reject(new Error('real terrain timeout after ' + timeoutMs + ' ms')), timeoutMs + 500))
       ]);
       clearTimeout(timer);
@@ -265,6 +273,7 @@ async function loadRealTerrainTiles({ lat, lon, timeoutMs = 30000 } = {}) {
       if (attempt === 1) await new Promise((r) => setTimeout(r, 3000));
     }
   }
+  if (!current()) return null;
   const reason = lastErr && lastErr.message ? lastErr.message : String(lastErr);
   _setTerrainStatus('fallback',
     'PROCEDURAL FALLBACK — real elevation tiles failed (' + reason + '). ' +
@@ -274,12 +283,13 @@ async function loadRealTerrainTiles({ lat, lon, timeoutMs = 30000 } = {}) {
   return null;
 }
 
-async function _buildRealTerrain(lat0, lon0, signal) {
+async function _buildRealTerrain(lat0, lon0, signal, { name, trees: treeCount, current }) {
   const mLat = 111132.92;
   const mLon = 111412.84 * Math.cos(THREE.MathUtils.degToRad(lat0));
   const EZ = 14; // elevation zoom (~9.5 m/px at the equator)
   const elev = await _loadMosaic(lat0, lon0, EZ,
     (z, x, y) => `https://s3.amazonaws.com/elevation-tiles-prod/terrarium/${z}/${x}/${y}.png`, signal);
+  if (!current()) return null;
   const ectx = elev.ctx;
   const eimg = ectx.getImageData(0, 0, elev.canvas.width, elev.canvas.height).data;
   const sampleElev = (lat, lon) => {
@@ -288,7 +298,7 @@ async function _buildRealTerrain(lat0, lon0, signal) {
     const ix = THREE.MathUtils.clamp(Math.round(gx), 0, elev.canvas.width - 1);
     const iy = THREE.MathUtils.clamp(Math.round(gy), 0, elev.canvas.height - 1);
     const o = (iy * elev.canvas.width + ix) * 4;
-    return eimg[o] * 256 + eimg[o + 1] + eimg[o + 2] / 256 - 32768;
+    return Math.max(0, eimg[o] * 256 + eimg[o + 1] + eimg[o + 2] / 256 - 32768); // the sea is flat: no walking down the ocean floor
   };
   const originElev = sampleElev(lat0, lon0);
   // Height grid over the playable square, relative to the spawn origin
@@ -339,16 +349,16 @@ async function _buildRealTerrain(lat0, lon0, signal) {
   mesh.receiveShadow = true;
   const group = new THREE.Group();
   group.add(mesh);
-  const trees = scatterAcacias(terrainHeightAt, 170, 28, 1400);
+  const trees = scatterAcacias(terrainHeightAt, treeCount, 28, 1400);
   group.add(trees);
   group.userData.treePositions = trees.userData.treePositions;
   group.userData.isRealTerrain = true;
   group.userData.hasImagery = false;
   realTerrainGroup = group;
   if (window.__bootMark) window.__bootMark('real terrain built (relief ' + Math.round(span) + ' m, imagery pending)');
-  _setTerrainStatus('real', 'REAL — Serengeti elevation from public tiles (relief ' + Math.round(span) + ' m, keyless). Satellite imagery loading…');
+  _setTerrainStatus('real', 'REAL — ' + name + ' elevation from public tiles (relief ' + Math.round(span) + ' m, keyless). Satellite imagery loading…');
   // Background drape — never awaited, never gates the swap.
-  _drapeImagery(lat0, lon0, mLat, mLon, extent, mesh, group);
+  _drapeImagery(lat0, lon0, mLat, mLon, extent, mesh, group, name, current);
   return group;
 }
 
@@ -357,13 +367,14 @@ async function _buildRealTerrain(lat0, lon0, signal) {
 //  30 s budget; on success the live mesh's material gains the cropped
 //  satellite texture and the status line says so; on failure the
 //  status line names it and the elevation colors simply stay.]
-async function _drapeImagery(lat0, lon0, mLat, mLon, extent, mesh, group) {
+async function _drapeImagery(lat0, lon0, mLat, mLon, extent, mesh, group, name, current) {
   const ctrl = new AbortController();
   const timer = setTimeout(() => ctrl.abort(), 30000);
   try {
     const IZ = 15;
     const img = await _loadMosaic(lat0, lon0, IZ,
       (z, x, y) => `https://server.arcgisonline.com/ArcGIS/rest/services/World_Imagery/MapServer/tile/${z}/${y}/${x}`, ctrl.signal);
+    if (!current()) return;
     const latN = lat0 + extent / mLat, latS = lat0 - extent / mLat;
     const lonW = lon0 - extent / mLon, lonE = lon0 + extent / mLon;
     const px0 = _lon2tile(lonW, IZ) * 256 - img.x0, px1 = _lon2tile(lonE, IZ) * 256 - img.x0;
@@ -377,17 +388,18 @@ async function _drapeImagery(lat0, lon0, mLat, mLon, extent, mesh, group) {
     mesh.material = new THREE.MeshStandardMaterial({ map: texture, roughness: 0.95 });
     group.userData.hasImagery = true;
     if (window.__bootMark) window.__bootMark('satellite imagery draped on real terrain');
-    _setTerrainStatus('real', 'REAL — Serengeti elevation from public tiles (keyless), satellite imagery on.');
+    _setTerrainStatus('real', 'REAL — ' + name + ' elevation from public tiles (keyless), satellite imagery on.');
   } catch (imgErr) {
+    if (!current()) return;
     console.warn('[Africa] Satellite imagery unavailable; elevation colors carry the ground.', imgErr);
     if (window.__bootMark) window.__bootMark('satellite imagery failed: ' + (imgErr && imgErr.message ? imgErr.message : imgErr));
-    _setTerrainStatus('real', 'REAL — Serengeti elevation from public tiles (keyless). Satellite imagery unavailable this session — elevation colors shown.');
+    _setTerrainStatus('real', 'REAL — ' + name + ' elevation from public tiles (keyless). Satellite imagery unavailable this session — elevation colors shown.');
   } finally {
     clearTimeout(timer);
   }
 }
 
-export { buildFallbackSavannaTerrain, TileHeightfieldStreamer, savannaHeightAt, terrainHeightAt, loadRealTerrainTiles, isRealTerrainActive };
+export { buildFallbackSavannaTerrain, TileHeightfieldStreamer, savannaHeightAt, terrainHeightAt, loadRealTerrainTiles, isRealTerrainActive, dropRealTerrain, groundLimit };
 
 // [BUILD-COMPLETED: per-module load breadcrumb]
 if (window.__bootMark) window.__bootMark('module loaded: terrain.js');

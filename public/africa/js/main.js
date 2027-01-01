@@ -11,8 +11,11 @@ import { CoopMultiplayerSystem } from './coop.js';
 import { EcosystemManager } from './ecosystem.js';
 import { EnvironmentWeatherSystem } from './environment.js';
 import { MissionWaypointManager } from './missions.js';
-import { TileHeightfieldStreamer, buildFallbackSavannaTerrain, terrainHeightAt, loadRealTerrainTiles } from './terrain.js';
-import { createGtaPlayer } from './player.js';
+import { TileHeightfieldStreamer, buildFallbackSavannaTerrain, terrainHeightAt, loadRealTerrainTiles, dropRealTerrain, groundLimit } from './terrain.js';
+import { createTruthPlayer } from './player.js';
+import { COUNTRIES, LANDMARKS, REGIONS } from './places.js';
+import { buildCity, loadStreets } from './city.js';
+import { openGarage, mph, rideNote } from './rides.js';
 import { GLBAssetSwapper, TwoBoneFootIK, bindVehicleStage, buildHeliAt, buildJeepAt, buildPlaneAt, createRiggedBiped, createVehicles } from './vehicles.js';
 
 // [BUILD-COMPLETED: boot diagnostic breadcrumb — reaching this line
@@ -87,15 +90,15 @@ class TouchControlsOverlay {
   ">
     <div style="display: flex; gap: 8px; justify-content: flex-end;">
       <button data-act="PING" style="padding: 12px 14px; border-radius: 50%; background: #c53030; touch-action: none;">Ping</button>
-      <button data-act="PHOTO" style="padding: 12px 14px; border-radius: 50%; background: #805ad5; touch-action: none;">[P]</button>
-      <button data-act="CAM" style="padding: 12px 14px; border-radius: 50%; background: #2b3544; touch-action: none;">[C]</button>
+      <button data-hold="grapple" data-foot style="padding: 12px 14px; border-radius: 24px; background: #805ad5; touch-action: none;">Grapple</button>
+      <button data-act="CAM" style="padding: 12px 14px; border-radius: 50%; background: #2b3544; touch-action: none;">View</button>
       <button data-hold="sprint" style="padding: 12px 14px; border-radius: 24px; background: #2b6cb0; font-weight: 700; touch-action: none;">Sprint</button>
     </div>
     <div style="display: flex; gap: 8px; justify-content: flex-end;">
       <button data-act="MOUNT" style="padding: 12px 16px; border-radius: 24px; background: #d97724; font-weight: 700; touch-action: none;">Enter / Exit</button>
     </div>
     <div style="display: flex; gap: 8px; justify-content: flex-end;">
-      <button data-hold="down" style="padding: 14px 18px; border-radius: 12px; background: #2b3544; touch-action: none;">Down / Brake</button>
+      <button data-hold="down" style="padding: 14px 18px; border-radius: 12px; background: #2b3544; touch-action: none;">Slide / Brake</button>
       <button data-hold="up" style="padding: 14px 18px; border-radius: 12px; background: #2f855a; font-weight: 700; touch-action: none;">Jump / Thrust +</button>
     </div>
   </div>
@@ -181,6 +184,7 @@ class TouchControlsOverlay {
       if (kind === 'up') bindHold(btn, () => this.onInputChange({ up: 1 }), () => this.onInputChange({ up: 0 }));
       if (kind === 'down') bindHold(btn, () => this.onInputChange({ up: -1 }), () => this.onInputChange({ up: 0 }));
       if (kind === 'sprint') bindHold(btn, () => this.onInputChange({ sprint: 1 }), () => this.onInputChange({ sprint: 0 }));
+      if (kind === 'grapple') bindHold(btn, () => this.onInputChange({ grapple: 1 }), () => this.onInputChange({ grapple: 0 }));
       if (kind === 'yaw-left') bindHold(btn, () => this.onInputChange({ yaw: 1 }), () => this.onInputChange({ yaw: 0 }));
       if (kind === 'yaw-right') bindHold(btn, () => this.onInputChange({ yaw: -1 }), () => this.onInputChange({ yaw: 0 }));
     });
@@ -195,6 +199,7 @@ class TouchControlsOverlay {
   setMode(mode) {
     if (mode === this.mode) return;
     this.mode = mode;
+    this.root.querySelectorAll('[data-foot]').forEach((b) => { b.style.display = mode === 'WALK' ? '' : 'none'; });
     if (this.heliCluster) this.heliCluster.style.display = mode === 'HELI' ? 'flex' : 'none';
   }
 
@@ -294,14 +299,7 @@ function renderRadar(ctx, playerPos, playerYaw, ecosystem, jeepPos, planePos, pe
 //  (started below, before the first await) keeps the savanna on screen —
 //  crash-prevention rule 12: no single module may kill the scene.]
 async function startSimulation() {
-const LANDMARKS = [
-  { name: 'Serengeti Plains, Tanzania', lat: -2.3333, lon: 34.8333, height: 1550 },
-  { name: 'Mount Kilimanjaro, Tanzania', lat: -3.0674, lon: 37.3556, height: 5895 },
-  { name: 'Victoria Island, Lagos', lat: 6.4281, lon: 3.4219, height: 18 },
-  { name: 'Table Mountain, Cape Town', lat: -33.9628, lon: 18.4098, height: 1085 },
-  { name: 'Pyramids of Giza, Egypt', lat: 29.9792, lon: 31.1342, height: 140 },
-  { name: 'Victoria Falls, Zambia', lat: -17.9243, lon: 25.8572, height: 915 }
-];
+let here = LANDMARKS[0]; // where you are: a landmark or a country (places.js)
 
 const renderer = new THREE.WebGLRenderer({ antialias: true });
 renderer.setSize(window.innerWidth, window.innerHeight);
@@ -470,10 +468,10 @@ charController.enableSnapToGround(0.5);
 //  mount ranges, missions, co-op and photo capture read the position
 //  they have always read.]
 const USE_GTA_PLAYER = true;
-const playerCtl = createGtaPlayer({ heightAt: (x, z) => terrainHeightAt(x, z) });
+const playerCtl = createTruthPlayer({ heightAt: (x, z) => terrainHeightAt(x, z), limit: groundLimit }); // Truth Ave's physics (truth-physics.js)
 playerCtl.teleportTo(0, 0);
 scene.add(playerCtl.root);
-if (window.__bootMark) window.__bootMark('GTA player ready (NUMBER ONE FAN rig)');
+if (window.__bootMark) window.__bootMark('Truth Ave player physics ready');
 
 const { jeep, plane } = createVehicles(scene, world);
 // [BUILD-COMPLETED: primary helicopter + fleet registry for the v5 spawner]
@@ -506,7 +504,7 @@ if (window.__bootMark) window.__bootMark('ecosystem constructed'); // [BUILD-COM
 ecosystem.populateLocal(LANDMARKS[0].lat, LANDMARKS[0].lon);
 if (window.__bootMark) window.__bootMark('populateLocal done (herds/village local)'); // [BUILD-COMPLETED: boot diagnostic breadcrumb]
 
-const missions = new MissionWaypointManager({ scene, ecosystem });
+const missions = new MissionWaypointManager({ scene, ecosystem, enabled: false });
 if (window.__bootMark) window.__bootMark('missions constructed + first _syncUI done'); // [BUILD-COMPLETED: boot diagnostic breadcrumb — the constructor always runs _syncUI before returning (directly, or via nextMission -> _save)]
 const audio = new AfricaAudioEngine();
 const coop = new CoopMultiplayerSystem({ scene, jeep, plane, ecosystem, audio });
@@ -522,14 +520,13 @@ const camLook = new THREE.Vector3();
 const _posePos = new THREE.Vector3();
 const _poseLook = new THREE.Vector3();
 const keys = {};
-const touchState = { forward: 0, right: 0, up: 0, sprint: 0, yaw: 0 };
+const touchState = { forward: 0, right: 0, up: 0, sprint: 0, yaw: 0, grapple: 0 };
 
 const touchUI = new TouchControlsOverlay({
   onInputChange: (patch) => Object.assign(touchState, patch),
   onAction: (act, payload) => {
     if (act === 'MOUNT') toggleMount();
     if (act === 'CAM') firstPerson = !firstPerson;
-    if (act === 'PHOTO') missions.tryPhotoCapture(ranger.root.position);
     if (act === 'PING') coop.spawnPing(coop.playerId, getActivePosition(), `${mode} Beacon`); // [REPAIR: template literal restored]
     if (act === 'LOOK' && payload) {
       camYaw -= payload.dx * 0.005;
@@ -539,6 +536,7 @@ const touchUI = new TouchControlsOverlay({
 });
 
 function getActivePosition() {
+  if (mode === 'RIDE') return ranger.root.position; // kept on the ride every frame
   if (activeCraft) return activeCraft.mesh.position;
   if (mode === 'DRIVE' || mode === 'PASSENGER_JEEP') return jeep.mesh.position;
   if (mode === 'FLY' || mode === 'PASSENGER_PLANE') return plane.mesh.position;
@@ -556,11 +554,13 @@ window.addEventListener('mousemove', (e) => {
   }
 });
 window.addEventListener('keydown', (e) => {
-  if (document.activeElement.tagName === 'INPUT') return;
+  if (document.activeElement.tagName === 'INPUT' || tripDialog.open) return;
+  if (e.code === 'Space') e.preventDefault(); // never press a focused button by jumping
   keys[e.code] = true;
-  if (e.code === 'KeyC') firstPerson = !firstPerson;
+  // On foot C crouches and slides, as on Truth Ave; X changes the camera anywhere.
+  if (e.code === 'KeyX' || (e.code === 'KeyC' && mode !== 'WALK')) firstPerson = !firstPerson;
+  if (e.code === 'KeyT') openTrip();
   if (e.code === 'KeyF') toggleMount();
-  if (e.code === 'KeyP') missions.tryPhotoCapture(ranger.root.position);
   if (e.code === 'KeyG') coop.spawnPing(coop.playerId, getActivePosition(), `${mode} Marker`); // [REPAIR: template literal restored]
 });
 window.addEventListener('keyup', (e) => { keys[e.code] = false; });
@@ -572,11 +572,16 @@ window.addEventListener('keyup', (e) => { keys[e.code] = false; });
 //  clears every held key and the touch state.]
 window.addEventListener('blur', () => {
   for (const k of Object.keys(keys)) keys[k] = false;
-  Object.assign(touchState, { forward: 0, right: 0, up: 0, sprint: 0, yaw: 0 });
+  Object.assign(touchState, { forward: 0, right: 0, up: 0, sprint: 0, yaw: 0, grapple: 0 });
 });
 
 function toggleMount() {
   const badge = document.getElementById('mode-badge');
+  if (mode === 'RIDE') { // out of the driver's side; the ride stays where you parked it
+    const d = garage.drive.state; garage.stop();
+    mode = 'WALK'; charCollider.setEnabled(true); playerCtl.teleportTo(d.x + Math.cos(d.yaw) * 1.9, d.z - Math.sin(d.yaw) * 1.9);
+    badge.textContent = 'WALK'; badge.style.background = '#2f855a'; return;
+  }
   if (mode !== 'WALK') {
     const mount = activeCraft || (mode === 'DRIVE' || mode === 'PASSENGER_JEEP' ? jeep : mode === 'FLY' || mode === 'PASSENGER_PLANE' ? plane : heli);
     const exitPos = new THREE.Vector3();
@@ -592,6 +597,7 @@ function toggleMount() {
     return;
   }
   const p = ranger.root.position;
+  if (garage && garage.parked && Math.hypot(garage.drive.state.x - p.x, garage.drive.state.z - p.z) < 5) { getInRide(); return; }
   if (p.distanceTo(jeep.mesh.position) < 5.2) {
     const occupied = Boolean(coop.vehicleDrivers.JEEP);
     mode = occupied ? 'PASSENGER_JEEP' : 'DRIVE';
@@ -620,18 +626,20 @@ function toggleMount() {
       const d = p.distanceTo(c.mesh.position);
       if (d < bestD) { bestD = d; best = c; }
     }
-    if (best) {
-      activeCraft = best;
-      mode = best.category === 'JEEP' ? 'DRIVE' : best.category === 'PLANE' ? 'FLY' : 'HELI';
-      charCollider.setEnabled(false);
-      const seat = best.sockets.socket_driver_seat || best.sockets.socket_cockpit;
-      seat.add(ranger.root);
-      ranger.root.position.set(0, 0, 0);
-      ranger.root.rotation.set(0, 0, 0);
-      badge.textContent = `PILOT: ${best.label}`;
-      badge.style.background = best.category === 'JEEP' ? '#d97724' : '#2b6cb0';
-    }
+    if (best) mountCraft(best);
   }
+}
+function mountCraft(best) {
+  const badge = document.getElementById('mode-badge');
+  activeCraft = best;
+  mode = best.category === 'JEEP' ? 'DRIVE' : best.category === 'PLANE' ? 'FLY' : 'HELI';
+  charCollider.setEnabled(false);
+  const seat = best.sockets.socket_driver_seat || best.sockets.socket_cockpit;
+  seat.add(ranger.root);
+  ranger.root.position.set(0, 0, 0);
+  ranger.root.rotation.set(0, 0, 0);
+  badge.textContent = `PILOT: ${best.label}`;
+  badge.style.background = best.category === 'JEEP' ? '#d97724' : '#2b6cb0';
 }
 
 // --- UI Bindings ---
@@ -660,9 +668,10 @@ toggleRightBtn.addEventListener('click', () => {
   rightHud.classList.remove('collapsed');
   toggleRightBtn.style.display = 'none';
 });
-if (window.innerWidth <= 640) {
-  leftHud.classList.add('collapsed');
-  toggleLeftBtn.style.display = 'block';
+// A phone either way up: only the controller stays on screen, everything else is pulled up when needed.
+if (window.innerWidth <= 640 || window.innerHeight <= 500) {
+  leftHud.classList.add('collapsed'); toggleLeftBtn.style.display = 'block';
+  rightHud.classList.add('collapsed'); toggleRightBtn.style.display = 'block';
 }
 
 // [BUILD-COMPLETED — D3: render quality + overlay toggles, wired to the
@@ -686,51 +695,148 @@ diagToggleBtn.addEventListener('click', () => {
   diagToggleBtn.classList.toggle('active', show);
   diagToggleBtn.textContent = show ? 'Diag: ON' : 'Diag: OFF';
 });
-const beaconToggleBtn = document.getElementById('beacon-toggle-btn');
-beaconToggleBtn.addEventListener('click', () => {
-  missions.beacon.visible = !missions.beacon.visible;
-  beaconToggleBtn.classList.toggle('active', missions.beacon.visible);
-  beaconToggleBtn.textContent = missions.beacon.visible ? 'Beacon: ON' : 'Beacon: OFF';
-});
-
-const landmarkSelect = document.getElementById('landmark-select');
 const latInput = document.getElementById('lat-input');
 const lonInput = document.getElementById('lon-input');
-LANDMARKS.forEach((lm, i) => {
-  const opt = document.createElement('option');
-  opt.value = i;
-  opt.textContent = lm.name;
-  landmarkSelect.appendChild(opt);
-});
-landmarkSelect.addEventListener('change', () => {
-  const lm = LANDMARKS[Number(landmarkSelect.value)];
-  latInput.value = lm.lat;
-  lonInput.value = lm.lon;
-});
 document.getElementById('load-tiles-btn').addEventListener('click', () => {
   const key = document.getElementById('api-key-input').value.trim();
-  const lm = LANDMARKS[Number(landmarkSelect.value)];
-  attachGoogle3DTiles(key, { lat: parseFloat(latInput.value), lon: parseFloat(lonInput.value), height: lm.height });
+  attachGoogle3DTiles(key, { lat: parseFloat(latInput.value), lon: parseFloat(lonInput.value), height: here.height || 50 });
 });
-document.getElementById('teleport-btn').addEventListener('click', async () => {
-  const lat = parseFloat(latInput.value);
-  const lon = parseFloat(lonInput.value);
-  const lm = LANDMARKS[Number(landmarkSelect.value)];
-  const key = document.getElementById('api-key-input').value.trim();
+document.getElementById('teleport-btn').addEventListener('click', () => {
+  const lat = parseFloat(latInput.value), lon = parseFloat(lonInput.value);
+  if (!(Math.abs(lat) <= 85 && Math.abs(lon) <= 180)) { say('That is not a place on the map. Check the two numbers.'); return; }
+  travelTo({ key: 'custom', name: `${lat.toFixed(3)}, ${lon.toFixed(3)}`, city: '', lat, lon, height: 50, streets: '' });
+});
+
+// =========================================================================
+// START A TRIP (Howard, 2027-01-01): "Car selection should be like the living
+// map and country selection as well." The same panel as Kansas City 3D: your
+// ride on top, where to go below, and the one you picked in gold.
+// =========================================================================
+const tripDialog = document.getElementById('trip');
+const sayEl = document.getElementById('say');
+let sayTimer = 0;
+function say(text, hold = 6000) { sayEl.textContent = text; sayEl.hidden = false; clearTimeout(sayTimer); if (hold) sayTimer = setTimeout(() => { sayEl.hidden = true; }, hold); }
+function openTrip() {
+  if (tripDialog.open) return;
+  if (document.pointerLockElement) document.exitPointerLock();
+  for (const k of Object.keys(keys)) keys[k] = false;
+  Object.assign(touchState, { forward: 0, right: 0, up: 0, sprint: 0, yaw: 0, grapple: 0 });
+  tripDialog.showModal();
+}
+document.getElementById('trip-btn').addEventListener('click', openTrip);
+document.getElementById('choose-ride-btn').addEventListener('click', openTrip);
+document.getElementById('choose-country-btn').addEventListener('click', openTrip);
+document.getElementById('trip-x').addEventListener('click', () => tripDialog.close());
+
+// What stops you: buildings in a city, huts and tree trunks in open country.
+let worldBoxes = [], city = null;
+function refreshBoxes() {
+  worldBoxes = city ? [...city.boxes] : ecosystem.buildings.map((b) => ({ minX: b.x - 2.3, maxX: b.x + 2.3, minZ: b.z - 2.3, maxZ: b.z + 2.3, topY: b.y + 3.3 }));
+  for (const t of collectTreePositions()) worldBoxes.push({ minX: t.x - 0.35, maxX: t.x + 0.35, minZ: t.z - 0.35, maxZ: t.z + 0.35, topY: terrainHeightAt(t.x, t.z) + 4.9 });
+  playerCtl.setBoxes(worldBoxes);
+}
+const blockedAt = (x, z, r) => worldBoxes.some((b) => x > b.minX - r && x < b.maxX + r && z > b.minZ - r && z < b.maxZ + r);
+/** The nearest open ground to x, z. */
+function openSpot(x, z, r = 1.5) {
+  for (let d = 0; d < 60; d += 2) for (let a = 0; a < 12; a++) { const px = x + Math.cos(a * 0.5236) * d, pz = z + Math.sin(a * 0.5236) * d; if (!blockedAt(px, pz, r)) return { x: px, z: pz }; if (!d) break; }
+  return { x, z };
+}
+
+// ---- your ride ----
+let garage = null, pickedRide = '';
+const rideList = tripDialog.querySelector('[data-trip-rides]');
+const AFRICA_CRAFT = [
+  { key: 'JEEP', name: '4x4 Safari Jeep', note: 'built for open country' },
+  { key: 'PLANE', name: 'Bush Plane', note: 'short take-off, high wing' },
+  { key: 'HELI', name: 'Safari Helicopter', note: 'straight up, land anywhere' }
+];
+function rideButton(key, name, note, run) {
+  const b = document.createElement('button'), n = document.createElement('small'); b.type = 'button'; b.dataset.key = key; b.textContent = name; n.textContent = note; b.append(n);
+  b.setAttribute('aria-pressed', 'false'); b.addEventListener('click', () => { tripDialog.close(); run(); }); rideList.append(b);
+}
+function markRide(key) { pickedRide = key; for (const b of rideList.querySelectorAll('button')) b.setAttribute('aria-pressed', String(b.dataset.key === key)); }
+rideButton('WALK', 'On foot', 'run, slide, wall-run, grapple', () => { if (mode !== 'WALK') toggleMount(); markRide('WALK'); });
+for (const c of AFRICA_CRAFT) rideButton(c.key, c.name, c.note, () => { if (mode !== 'WALK') toggleMount(); mountCraft(spawnCraft(c.key, null)); markRide(c.key); say(`You're in the ${c.name}. F to get out.`); });
+markRide('WALK');
+function getInRide() {
+  const badge = document.getElementById('mode-badge'); mode = 'RIDE'; charCollider.setEnabled(false); playerCtl.core.releaseGrapple();
+  badge.textContent = garage.current.name; badge.style.background = '#d97724'; markRide(garage.current.key); camYaw = 0; camPitch = 0.22;
+}
+function takeRide(key) {
+  const r = garage.rides.find((q) => q.key === key), was = mode === 'RIDE' ? { ...garage.drive.state } : null;
+  if (!was && mode !== 'WALK') toggleMount();
+  const from = was || ranger.root.position, yaw = was ? was.yaw : playerCtl.yaw, spot = openSpot(from.x, from.z, 1.6);
+  garage.take(key, spot.x, spot.z, yaw); getInRide();
+  say(`${was ? 'Switched to' : "You're in"} ${r.mine && !r.small ? '' : 'the '}${r.name}. W/S gas and brake, A/D steer, Space hand brake, F to get out.`);
+}
+openGarage({ scene, heightAt: (x, z) => terrainHeightAt(x, z), blocked: blockedAt, limit: groundLimit }).then((g) => {
+  garage = g; for (const r of g.rides) rideButton(r.key, r.name, rideNote(r), () => takeRide(r.key)); markRide(pickedRide);
+  if (window.__bootMark) window.__bootMark('living map garage ready');
+}).catch((err) => { console.warn('[Africa] The garage did not load.', err); const n = document.createElement('p'); n.textContent = "The garage cars didn't load. Reload the page to try again; the jeep, plane and helicopter still work."; rideList.after(n); });
+
+// ---- where to ----
+const placeList = tripDialog.querySelector('[data-trip-places]');
+function placeButton(box, p) {
+  const b = document.createElement('button'), n = document.createElement('small'); b.type = 'button'; b.dataset.key = p.key; b.dataset.find = `${p.name} ${p.city}`.normalize('NFD').replace(/[\u0300-\u036f]/g, '').toLowerCase();
+  b.textContent = p.name; n.textContent = p.streets && !p.landmark ? `${p.city} · real streets` : p.city; b.append(n); b.addEventListener('click', () => { tripDialog.close(); travelTo(p); }); box.append(b);
+}
+for (const [title, list] of [...REGIONS.map((r) => [`${r} Africa`, COUNTRIES.filter((c) => c.region === r)]), ['Landmarks', LANDMARKS]]) {
+  const sec = document.createElement('section'), h = document.createElement('h3'), box = document.createElement('div'); h.textContent = title; box.className = 'sites'; for (const p of list) placeButton(box, p); sec.append(h, box); placeList.append(sec);
+}
+function markPlace() { for (const b of placeList.querySelectorAll('button')) b.setAttribute('aria-pressed', String(b.dataset.key === here.key)); document.getElementById('here').textContent = here.city ? `${here.name} · ${here.city}` : here.name; }
+markPlace();
+document.getElementById('trip-find').addEventListener('input', (e) => {
+  const q = e.target.value.trim().normalize('NFD').replace(/[\u0300-\u036f]/g, '').toLowerCase(); let n = 0;
+  for (const sec of placeList.children) { let any = 0; for (const b of sec.querySelectorAll('button')) { b.hidden = !b.dataset.find.includes(q); if (!b.hidden) { any++; n++; } } sec.hidden = !any; }
+  document.getElementById('trip-none').hidden = n > 0;
+});
+
+let tripNo = 0, realGround = null;
+function setGround(group) { // group: real ground, or null for the procedural savanna
+  if (realGround) { activeTerrainRoot.remove(realGround); realGround.traverse((o) => { o.geometry?.dispose(); if (o.material) { o.material.map?.dispose(); o.material.dispose(); } }); }
+  realGround = group;
+  if (group) { activeTerrainRoot.remove(fallbackTerrain); activeTerrainRoot.add(group); } else { dropRealTerrain(); activeTerrainRoot.add(fallbackTerrain); }
+}
+function setCity(next) {
+  if (city) { scene.remove(city.group); city.group.userData.dispose(); }
+  city = next; if (city) scene.add(city.group); ecosystem.setCity(city); document.getElementById('street-credit').hidden = !city;
+}
+/** Park the three Africa craft beside x, z on the ground that is there now, clear of anything solid. */
+function parkCraft(x, z) {
+  for (const [v, dx, dz, r] of [[jeep, 7, 6, 2.6], [plane, -14, 12, 6.5], [heli, 16, -10, 5]]) {
+    const s = openSpot(x + dx, z + dz, r);
+    v.rigidBody.setTranslation({ x: s.x, y: terrainHeightAt(s.x, s.z) - (v.category === 'HELI' ? 0.19 : 0) + 0.02, z: s.z }, true); v.rigidBody.setRotation({ x: 0, y: 0, z: 0, w: 1 }, true);
+    v.rigidBody.setLinvel({ x: 0, y: 0, z: 0 }, true); v.rigidBody.setAngvel({ x: 0, y: 0, z: 0 }, true); v.throttle = 0; v.mesh.position.copy(v.rigidBody.translation());
+  }
+}
+/** Go there: its real ground, its real streets where we have them, and your ride comes with you. first: the page is opening. */
+async function travelTo(place, first = false) {
+  const trip = ++tripNo, current = () => trip === tripNo;
+  if (!first) say(`Traveling to ${place.name}…`, 0);
+  const [ground, streets] = await Promise.all([
+    loadRealTerrainTiles({ lat: place.lat, lon: place.lon, name: place.name, trees: place.streets ? 0 : 170, current }),
+    place.streets ? loadStreets(place.streets).catch((err) => { console.warn('[Africa] Streets did not load.', err); return null; }) : null
+  ]);
+  if (!current()) return;
+  if (first && !ground) { refreshBoxes(); return; } // the savanna you started on simply stays
+  const riding = mode === 'RIDE' ? garage.current.key : '';
   if (mode !== 'WALK') toggleMount();
-  charBody.setNextKinematicTranslation({ x: 0, y: 18, z: 0 });
-  if (USE_GTA_PLAYER) playerCtl.teleportTo(0, 0);
-  verticalVel = 0;
-  jeep.rigidBody.setTranslation({ x: 7, y: 18, z: 6 }, true);
-  jeep.rigidBody.setLinvel({ x: 0, y: 0, z: 0 }, true);
-  plane.rigidBody.setTranslation({ x: -14, y: 18, z: 12 }, true);
-  plane.rigidBody.setLinvel({ x: 0, y: 0, z: 0 }, true);
-  heli.rigidBody.setTranslation({ x: 16, y: 18, z: -10 }, true);
-  heli.rigidBody.setLinvel({ x: 0, y: 0, z: 0 }, true);
-  if (key) attachGoogle3DTiles(key, { lat, lon, height: lm.height });
-  terrainStreamer.update(new THREE.Vector3(0, 0, 0), true);
-  await ecosystem.populateRegion(lat, lon);
-});
+  if (garage) garage.putAway();
+  here = place; latInput.value = place.lat; lonInput.value = place.lon;
+  setGround(ground); setCity(streets ? buildCity(streets, terrainHeightAt) : null);
+  ecosystem.populateLocal(place.lat, place.lon); refreshBoxes();
+  const key = document.getElementById('api-key-input').value.trim();
+  if (key) attachGoogle3DTiles(key, { lat: place.lat, lon: place.lon, height: place.height || 50 });
+  const start = city && city.points.length ? city.points.reduce((a, b) => (Math.hypot(b.x, b.z) < Math.hypot(a.x, a.z) ? b : a)) : openSpot(0, 0);
+  while (spawnedFleet.length) removeSpawnedCraft(spawnedFleet[0]);
+  updateFleetBadge(); parkCraft(start.x, start.z);
+  playerCtl.teleportTo(start.x, start.z); ranger.root.position.copy(playerCtl.position); ranger.root.rotation.set(0, 0, 0); verticalVel = 0;
+  camPos.copy(playerCtl.position).add(new THREE.Vector3(0, 3, -6));
+  terrainStreamer.update(playerCtl.position, true); missions._syncUI(); markPlace();
+  if (riding) takeRide(riding); else markRide('WALK');
+  if (!first) say(ground ? `Welcome to ${place.name}${place.city && !place.landmark ? `. This is ${place.city}` : ''}.` : `The real ground for ${place.name} didn't load, so this is the open savanna. Try again from Start a trip.`);
+  if (!city) ecosystem.populateRegion(place.lat, place.lon).then(() => { if (current()) { refreshBoxes(); missions._syncUI(); } }).catch((err) => console.warn('[Africa] Live survey refresh failed; local survey data stays.', err));
+}
 const audioBtn = document.getElementById('audio-btn');
 audioBtn.addEventListener('click', () => {
   const on = audio.toggle();
@@ -803,7 +909,7 @@ function findSpawnTransform(cat, anchor) {
   const trees = collectTreePositions();
   const isClear = (x, z) => {
     for (const t of trees) { const d = Math.hypot(t.x - x, t.z - z); if (d < spec.clearance) return false; }
-    for (const b of ecosystem.buildings) { const d = Math.hypot(b.x - x, b.z - z); if (d < spec.clearance + 2.5) return false; }
+    if (blockedAt(x, z, spec.clearance)) return false;
     for (const a of ecosystem.animals) { const d = Math.hypot(a.position.x - x, a.position.z - z); if (d < spec.clearance) return false; }
     for (const v of allCraft()) { const d = Math.hypot(v.mesh.position.x - x, v.mesh.position.z - z); if (d < spec.clearance + 2.0) return false; }
     return true;
@@ -837,11 +943,8 @@ function removeSpawnedCraft(craft) {
   scene.remove(craft.mesh);
   world.removeRigidBody(craft.rigidBody);
 }
-document.getElementById('spawn-vehicle-btn').addEventListener('click', () => {
-  const cat = document.getElementById('spawn-type-select').value;
-  const locMode = document.getElementById('spawn-loc-select').value;
-  const pingPos = coop.getLatestPingPosition();
-  const atPing = locMode === 'PING' && !!pingPos;
+function spawnCraft(cat, pingPos) {
+  const atPing = !!pingPos;
   const anchor = atPing ? pingPos.clone() : getActivePosition().clone();
   // Replacement cleanup: one spawned craft per category.
   const prev = spawnedFleet.find((c) => c.category === cat);
@@ -871,6 +974,12 @@ document.getElementById('spawn-vehicle-btn').addEventListener('click', () => {
   updateFleetBadge();
   coop.appendLog('System', `Spawned ${spawned.label} (${spawned.id})`);
   refreshBoneTree();
+  return spawned;
+}
+document.getElementById('spawn-vehicle-btn').addEventListener('click', () => {
+  const ping = coop.getLatestPingPosition();
+  if (!ping) { say('Drop a ping on the radar first, then a craft can land there.'); return; }
+  spawnCraft(document.getElementById('spawn-type-select').value, ping);
 });
 document.getElementById('clear-fleet-btn').addEventListener('click', () => {
   if (mode !== 'WALK' && activeCraft) toggleMount();
@@ -984,7 +1093,6 @@ fileInput.addEventListener('change', (e) => handleGLBFile(e.target.files[0]));
 document.getElementById('save-wp-btn').addEventListener('click', () => {
   missions.saveWaypoint(getActivePosition(), parseFloat(latInput.value), parseFloat(lonInput.value));
 });
-document.getElementById('next-mission-btn').addEventListener('click', () => missions.nextMission());
 document.getElementById('ping-here-btn').addEventListener('click', () => {
   coop.spawnPing(coop.playerId, getActivePosition(), `${mode} Beacon`); // [REPAIR: template literal restored]
 });
@@ -1036,6 +1144,13 @@ const radarCtx = radarCanvas.getContext('2d');
 const telemetryEl = document.getElementById('telemetry-text');
 const clock = new THREE.Clock();
 
+const rope = new THREE.Line(new THREE.BufferGeometry().setFromPoints([new THREE.Vector3(), new THREE.Vector3()]), new THREE.LineBasicMaterial({ color: 0xf5b942 }));
+rope.frustumCulled = false; rope.visible = false; scene.add(rope);
+function drawRope() { // the grapple line, hand to hook
+  const a = mode === 'WALK' ? playerCtl.tel.biometrics.grappleAnchor : null; rope.visible = !!a; if (!a) return;
+  const p = rope.geometry.attributes.position, q = playerCtl.position; p.setXYZ(0, q.x, q.y + 1.5, q.z); p.setXYZ(1, a.x, a.y, a.z); p.needsUpdate = true;
+}
+
 function animate() {
   // [BUILD-COMPLETED: main loop is live — the boot render loop stands down.]
   mainLoopLive = true;
@@ -1060,7 +1175,10 @@ function animate() {
       right: rightInput,
       sprint: !!(keys['ShiftLeft'] || keys['ShiftRight'] || touchState.sprint),
       jump: upInput,
-      camYaw
+      crouch: !!(keys['KeyC'] || upInput < 0),
+      grapple: !!(keys['KeyQ'] || touchState.grapple),
+      camYaw,
+      camPitch: firstPerson ? camPitch : camPitch - 0.3 // third person looks down at you; the grapple aims where a runner would look
     });
     const pp = playerCtl.position;
     charBody.setNextKinematicTranslation({ x: pp.x, y: pp.y + 1.0, z: pp.z });
@@ -1115,6 +1233,12 @@ function animate() {
     rangerIK.update(dt);
     activePos = ranger.root.position;
     activeYaw = ranger.root.rotation.y;
+  }
+
+  if (mode === 'RIDE') {
+    const s = garage.step(dt, { ahead: fwdInput, turn: -rightInput, brake: upInput !== 0 });
+    ranger.root.position.copy(garage.drive.car.position);
+    activePos = ranger.root.position; activeYaw = s.yaw; currentSpeed = Math.abs(s.v);
   }
 
   if (mode === 'DRIVE') {
@@ -1262,8 +1386,8 @@ function animate() {
   ecosystem.update(dt, activePos, coop.isHerdHost());
   envWeather.update(dt, activePos);
   missions.update(dt, activePos, mode === 'HELI' ? 'FLY' : mode, currentSpeed);
-  coop.update(dt, { mode, playerPos: activePos, playerYaw: activeYaw });
-  audio.update(dt, { mode, speed: currentSpeed, altitude: activePos.y, throttle: mode === 'HELI' ? (activeCraft || heli).throttle : mode === 'FLY' ? (activeCraft || plane).throttle : plane.throttle });
+  coop.update(dt, { mode: mode === 'RIDE' ? 'WALK' : mode, playerPos: activePos, playerYaw: activeYaw });
+  audio.update(dt, { mode: mode === 'RIDE' ? 'DRIVE' : mode, speed: currentSpeed, altitude: activePos.y, throttle: mode === 'HELI' ? (activeCraft || heli).throttle : mode === 'FLY' ? (activeCraft || plane).throttle : plane.throttle });
 
   const hrs = Math.floor(envWeather.timeOfDay);
   const mins = Math.floor((envWeather.timeOfDay % 1) * 60);
@@ -1275,7 +1399,9 @@ function animate() {
   if (USE_GTA_PLAYER) {
     const onFoot = mode === 'WALK';
     playerCtl.root.visible = onFoot;
-    ranger.root.visible = !onFoot;
+    ranger.root.visible = !onFoot && mode !== 'RIDE';
+    if (onFoot) playerCtl.root.visible = !firstPerson;
+    drawRope();
     touchUI.setMode(mode);
   }
 
@@ -1302,9 +1428,16 @@ function animate() {
       offset.set(0.55, 1.75, -3.8).applyQuaternion(orbit);
       lookOff.set(0.3, 1.4, 4.0).applyQuaternion(orbit);
     }
+  } else if (mode === 'RIDE') {
+    const d = garage.drive.state, u = garage.drive.car.userData, seat = u.driver, big = Math.max(5.6, (u.L || 4.5) + 2.4) + Math.abs(d.v) * 0.06;
+    targetPivot.copy(garage.drive.car.position);
+    targetQuat.setFromEuler(new THREE.Euler(0, d.yaw + camYaw, 0));
+    if (firstPerson && seat) { offset.set(seat.x, seat.y + 0.68, seat.z).applyEuler(new THREE.Euler(0, d.yaw, 0)); lookOff.copy(offset).add(new THREE.Vector3(0, -Math.sin(camPitch - 0.2) * 10, 10).applyQuaternion(targetQuat)); }
+    else { offset.set(0, 2.1 + Math.sin(camPitch) * 3, -big).applyQuaternion(targetQuat); lookOff.set(0, 1.2, 3).applyQuaternion(targetQuat); offset.y = Math.max(offset.y, terrainHeightAt(targetPivot.x + offset.x, targetPivot.z + offset.z) + 0.6 - targetPivot.y); }
   } else if (mode === 'DRIVE' || mode === 'PASSENGER_JEEP') {
-    jeep.mesh.getWorldPosition(targetPivot);
-    jeep.mesh.getWorldQuaternion(targetQuat);
+    const jc = activeCraft && activeCraft.category === 'JEEP' ? activeCraft : jeep; // the jeep you are in, not always the first one
+    jc.mesh.getWorldPosition(targetPivot);
+    jc.mesh.getWorldQuaternion(targetQuat);
     const seatX = mode === 'PASSENGER_JEEP' ? 0.45 : -0.45;
     offset.copy(firstPerson ? new THREE.Vector3(seatX, 1.52, 0.25) : new THREE.Vector3(0, 2.7, -6.8)).applyQuaternion(targetQuat);
     lookOff.copy(firstPerson ? new THREE.Vector3(seatX, 1.45, 12) : new THREE.Vector3(0, 1.3, 6.0)).applyQuaternion(targetQuat);
@@ -1325,74 +1458,33 @@ function animate() {
     offset.copy(firstPerson ? new THREE.Vector3(seatX, 1.62, 0.72) : new THREE.Vector3(0, 3.8, -13.5)).applyQuaternion(firstPerson ? targetQuat : hQuat);
     lookOff.copy(firstPerson ? new THREE.Vector3(seatX, 1.55, 25) : new THREE.Vector3(0, 1.2, 14)).applyQuaternion(firstPerson ? targetQuat : hQuat);
   }
-  const alpha = 1 - Math.exp(-12 * dt);
+  // Truth Ave's own lens on foot: it widens as you sprint and kicks on a slide.
+  const lens = mode === 'WALK' ? playerCtl.tel.pose.fov - (firstPerson ? 0 : 13) : mode === 'RIDE' ? 62 + Math.min(14, currentSpeed * 0.35) : 60;
+  if (Math.abs(camera.fov - lens) > 0.05) { camera.fov += (lens - camera.fov) * Math.min(1, dt * 10); camera.updateProjectionMatrix(); }
+  const alpha = firstPerson && (mode === 'WALK' || mode === 'RIDE') ? 1 : 1 - Math.exp(-12 * dt);
   camPos.lerp(targetPivot.clone().add(offset), alpha);
   camLook.lerp(targetPivot.clone().add(lookOff), alpha);
   camera.position.copy(camPos);
   camera.lookAt(camLook);
+  if (mode === 'WALK' && firstPerson) camera.rotateZ(playerCtl.tel.pose.roll);
 
   const heading = Math.atan2(camera.getWorldDirection(new THREE.Vector3()).x, camera.getWorldDirection(new THREE.Vector3()).z);
-  renderRadar(radarCtx, activePos, heading, ecosystem, jeep.mesh.position, plane.mesh.position, coop.peers, coop.pings, [heli.mesh.position, ...spawnedFleet.map((c) => c.mesh.position)]);
-  telemetryEl.textContent = `Speed: ${(currentSpeed * 3.6).toFixed(1)} km/h | Alt: ${activePos.y.toFixed(1)} m | Co-Op Peers: ${coop.peers.size}`; // [REPAIR: template literal restored]
+  renderRadar(radarCtx, activePos, heading, ecosystem, jeep.mesh.position, plane.mesh.position, coop.peers, coop.pings, [heli.mesh.position, ...spawnedFleet.map((c) => c.mesh.position), ...(garage && garage.parked ? [garage.drive.car.position] : [])]);
+  telemetryEl.textContent = `Speed: ${(currentSpeed * 3.6).toFixed(1)} km/h | Alt: ${activePos.y.toFixed(1)} m${mode === 'WALK' ? ` | Stamina: ${Math.round(playerCtl.tel.biometrics.stamina)}%` : mode === 'RIDE' ? ` | ${mph(currentSpeed)} mph` : ''} | Co-Op Peers: ${coop.peers.size}`; // [REPAIR: template literal restored]
   renderer.render(scene, camera);
   // [BUILD-COMPLETED: boot diagnostic breadcrumb — first full animate frame completed]
   if (!window.__africaAnimateMarked) { window.__africaAnimateMarked = true; if (window.__bootMark) window.__bootMark('animate() first frame completed'); }
 }
 animate();
 
-// [BUILD-COMPLETED: BACKGROUND LIVE SURVEY — fired only after the main
-//  loop is running. populateRegion() is internally bounded (6 s abort +
-//  race), rebuilds herds/village from GBIF data on success, and on any
-//  failure the local data simply stays; either way the mission panel is
-//  refreshed so it names the survey source. A mission that was generated
-//  fresh this boot as the no-animals fallback is upgraded once herds
-//  exist; a restored (saved) mission is never touched.]
-ecosystem.populateRegion(LANDMARKS[0].lat, LANDMARKS[0].lon)
-  .then(() => {
-    if (missions.createdFreshMission && missions.state.activeMission && missions.state.activeMission.type === 'BUSH_LANDING' && ecosystem.animals.length > 0) {
-      missions.nextMission();
-    } else {
-      missions._syncUI();
-    }
-  })
-  .catch((surveyErr) => {
-    console.warn('[Africa] Live survey refresh failed; local survey data stays.', surveyErr);
-    missions._syncUI();
-  });
-
-// [BUILD-COMPLETED — D2 REAL TERRAIN SWAP: real elevation + satellite
-//  imagery for the Serengeti region load in the background (bounded,
-//  fail-soft — a null result leaves the procedural savanna exactly as
-//  it is). On success the fallback group is REMOVED from the terrain
-//  root (not merely hidden — the heightfield streamer and the
-//  ecosystem sample by raycast, and a hidden mesh would still
-//  intercept their rays), the world is re-seated on real heights:
-//  herds/village rebuild through the same sampleY path, parked craft
-//  are set down at their rest heights, the heightfield collider chunk
-//  is rebuilt, and the player re-grounds. The Google 3D Tiles attach
-//  path above is untouched and still available with Howard's key.]
-loadRealTerrainTiles({ lat: LANDMARKS[0].lat, lon: LANDMARKS[0].lon })
-  .then((realGroup) => {
-    if (!realGroup) return;
-    activeTerrainRoot.add(realGroup);
-    activeTerrainRoot.remove(fallbackTerrain);
-    if (window.__bootMark) window.__bootMark('real terrain live — re-seating world on real heights');
-    ecosystem.populateLocal(LANDMARKS[0].lat, LANDMARKS[0].lon);
-    terrainStreamer.update(getActivePosition(), true);
-    for (const v of allCraft()) {
-      const cp = v.mesh.position;
-      const drop = v.category === 'HELI' ? 0.19 : 0.0; // [BUILD-COMPLETED — FOLLOW-UP REPAIR: matches SPAWN_SPEC rest heights (corrected collider bottoms)]
-      v.rigidBody.setTranslation({ x: cp.x, y: terrainHeightAt(cp.x, cp.z) - drop + 0.02, z: cp.z }, true);
-      v.rigidBody.setLinvel({ x: 0, y: 0, z: 0 }, true);
-      v.rigidBody.setAngvel({ x: 0, y: 0, z: 0 }, true);
-    }
-    if (mode === 'WALK' && USE_GTA_PLAYER) playerCtl.teleportTo(playerCtl.position.x, playerCtl.position.z);
-    missions._syncUI();
-    if (window.__bootMark) window.__bootMark('real terrain seated (imagery ' + (realGroup.userData.hasImagery ? 'on' : 'off') + ')');
-  })
-  .catch((terrErr) => {
-    console.warn('[Africa] Real terrain swap failed; procedural savanna stays.', terrErr);
-  });
+// The opening place loads like any other trip, in the background: real ground, then the
+// live wildlife survey. If its ground can't load, the savanna already on screen stays.
+refreshBoxes();
+travelTo(here, true).catch((err) => console.warn('[Africa] The opening place did not finish loading.', err));
+// The boot log steps aside once the game is running; Diag in the menu brings it back. If something failed, it stays up.
+const bootDiag = document.getElementById('boot-diag');
+if (bootDiag && !/\[ERR\]/.test(bootDiag.textContent)) { bootDiag.style.display = 'none'; diagToggleBtn.classList.remove('active'); diagToggleBtn.textContent = 'Diag: OFF'; }
+window.__africa = { travelTo, takeRide, player: playerCtl, get garage() { return garage; }, get mode() { return mode; }, get here() { return here; }, get city() { return city; }, touchState, keys }; // for tests
 }
 startSimulation().catch((err) => {
   // [BUILD-COMPLETED: last-resort fail-soft — a bootstrap error is logged

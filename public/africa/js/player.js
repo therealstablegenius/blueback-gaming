@@ -22,6 +22,7 @@
 //     and speeds (walk 4.2, sprint 8.5) so the feel matches the build
 //     Howard already played.]
 import * as THREE from 'https://esm.sh/three@0.170.0';
+import { TruthPhysics } from './truth-physics.js';
 
 function clamp(v, a, b) { return Math.max(a, Math.min(b, v)); }
 
@@ -181,7 +182,59 @@ function createGtaPlayer({ heightAt, look } = {}) {
   return state;
 }
 
-export { createGtaPlayer, makeHuman, animateHuman };
+// =========================================================================
+// TRUTH AVE PLAYER (Howard, 2027-01-01) — the default since then. Same rig as
+// above; every bit of movement comes from Truth Ave's own solver
+// (truth-physics.js). createGtaPlayer stays for reference, unselected.
+// =========================================================================
+function createTruthPlayer({ heightAt, limit, look } = {}) {
+  const root = makeHuman(look || { cloth: 0x5e4a2f, cloth2: 0x2e2a24, hat: true });
+  const core = new TruthPhysics({ heightAt, limit });
+  const parts = root.userData.parts; root.rotation.order = 'YXZ';
+  let pose = core.getHyperTelemetry(), lean = 0, low = 0, jumpHeld = false;
+  const state = {
+    root, core, position: root.position, yaw: 0, speed: 0,
+    get tel() { return pose; },
+    setBoxes(boxes) { core.setBoxes(boxes); },
+    /** input: { forward, right, sprint, jump, crouch, grapple, camYaw, camPitch }. Africa faces +(sin, cos); Truth Ave faces the other way, so yaw turns half round. */
+    update(dt, input) {
+      core.yaw = (input.camYaw || 0) + Math.PI; core.pitch = clamp(-(input.camPitch || 0), -1.35, 1.35);
+      const jump = (input.jump || 0) > 0;
+      pose = core.step(dt, { forward: clamp(input.forward || 0, -1, 1), right: clamp(input.right || 0, -1, 1), sprint: !!input.sprint, jumpPressed: jump && !jumpHeld, jumpHeld: jump, crouch: !!input.crouch, grappleHeld: !!input.grapple });
+      jumpHeld = jump;
+      const p = pose.pose, b = pose.biometrics;
+      root.position.set(p.x, p.feetY, p.z); this.speed = b.speedMps;
+      const moving = Math.hypot(input.forward || 0, input.right || 0) > 0.1;
+      if (moving || b.sliding) { // face where you are going, turning smoothly
+        const f = input.forward || 0, r = input.right || 0, want = (input.camYaw || 0) + (moving ? Math.atan2(-r, f) : 0);
+        this.yaw += Math.atan2(Math.sin(want - this.yaw), Math.cos(want - this.yaw)) * Math.min(1, dt * 14);
+      }
+      // the legs keep a human cadence at sprint speed instead of blurring
+      const stride = b.speedMps < 4.2 ? b.speedMps : 4.2 + (b.speedMps - 4.2) * 0.35, air = !b.grounded && !b.wallRunning;
+      animateHuman(root, air || b.sliding ? 0 : stride, dt, false);
+      if (!air && !b.sliding && b.speedMps > 9) for (const k of ['legL', 'legR', 'armL', 'armR']) parts[k].rotation.x *= 1.45;
+      if (air) { parts.legL.rotation.x = -0.7; parts.legR.rotation.x = 0.35; parts.armL.rotation.x = b.grappleActive ? -2.9 : -0.9; parts.armR.rotation.x = b.grappleActive ? -2.9 : 0.5; }
+      const ease = Math.min(1, dt * 12); lean += ((b.sliding ? -0.95 : 0) - lean) * ease; low += ((core.crouching && b.grounded && !b.sliding ? 1 : 0) - low) * ease;
+      for (const k of ['legL', 'legR']) { parts[k].scale.y = 1 - low * 0.38; parts[k].position.y = 0.98 - low * 0.36; }
+      parts.pelvis.position.y -= low * 0.36; parts.pelvis.rotation.x = low * 0.55 + (b.grounded && b.speedMps > 9 ? 0.16 : 0);
+      root.rotation.set(lean, this.yaw, b.wallRunning ? -p.roll * 1.4 : 0);
+      return this.speed;
+    },
+    teleportTo(x, z) { core.place(x, z); pose = core.getHyperTelemetry(); root.position.set(x, core.y - 1.75, z); this.speed = 0; },
+    /** Third person: behind you. First person is Truth Ave's own camera: bob, landing dip, slide height and roll. */
+    cameraPose(camYaw, camPitch, firstPerson, outPos, outLook) {
+      const p = pose.pose, sx = Math.sin(camYaw), cz = Math.cos(camYaw), cp = Math.cos(camPitch);
+      if (firstPerson) { outPos.set(p.x, p.y, p.z); outLook.set(p.x + sx * cp * 10, p.y - Math.sin(camPitch) * 10, p.z + cz * cp * 10); return; }
+      const back = 5.2, y = p.y - 1.75;
+      outPos.set(p.x - sx * back * cp, Math.max(core.heightAt(p.x - sx * back * cp, p.z - cz * back * cp) + 0.4, y + 1.6 + Math.sin(camPitch) * 3.4), p.z - cz * back * cp);
+      outLook.set(p.x, y + 1.55, p.z);
+    },
+    setVisible(v) { root.visible = !!v; }
+  };
+  return state;
+}
+
+export { createGtaPlayer, createTruthPlayer, makeHuman, animateHuman };
 
 // [BUILD-COMPLETED: per-module load breadcrumb]
 if (window.__bootMark) window.__bootMark('module loaded: player.js');
