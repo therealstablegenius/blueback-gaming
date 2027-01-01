@@ -196,8 +196,46 @@ export function infected(kit,kind,index,entity){
       }
     }
     if(tiger){
-      rod(body,fur,[0,.94,-.59],[0,.513,-1.58],.072);
-      rod(body,dark,[0,.513,-1.58],[.25,.81,-1.87],.063);
+      // Connected, tapered tail with original colour bands. Keep it in the
+      // torso batch: no added draw calls, texture downloads or pose joints.
+      const curve=new T.CatmullRomCurve3([
+        [0,.94,-.59],[0,.75,-1.05],[.025,.56,-1.43],[.115,.58,-1.66],[.25,.81,-1.87]
+      ].map(p=>new T.Vector3(...p)));
+      const segments=12,sides=8;
+      const tube=new T.TubeGeometry(curve,segments,.072,sides,false);
+      const points=tube.attributes.position,normals=tube.attributes.normal;
+      const positions=Array.from(points.array),normalValues=Array.from(normals.array);
+      const center=new T.Vector3(),radial=new T.Vector3();
+      for(let row=0;row<=segments;row++){
+        curve.getPointAt(row/segments,center);
+        const radius=.072-.036*row/segments;
+        for(let col=0;col<=sides;col++){
+          const i=row*(sides+1)+col;
+          radial.fromBufferAttribute(normals,i).multiplyScalar(radius).add(center);
+          radial.toArray(positions,i*3);
+        }
+      }
+      const bands=[[],[]],indices=Array.from(tube.index.array);
+      for(let row=0;row<segments;row++){
+        bands[+[2,5,8,10,11].includes(row)].push(...indices.slice(row*sides*6,(row+1)*sides*6));
+      }
+      // Close both ends; the two bands share identical ring coordinates.
+      for(const end of [0,1]){
+        const i=positions.length/3,ring=end*segments*(sides+1);
+        positions.push(...curve.getPointAt(end).toArray());
+        normalValues.push(...curve.getTangentAt(end).multiplyScalar(end?1:-1).toArray());
+        for(let j=0;j<sides;j++){
+          bands[end].push(...(end?[i,ring+j+1,ring+j]:[i,ring+j,ring+j+1]));
+        }
+      }
+      for(let i=0;i<2;i++){
+        const geo=new T.BufferGeometry();
+        geo.setAttribute('position',new T.Float32BufferAttribute(positions,3));
+        geo.setAttribute('normal',new T.Float32BufferAttribute(normalValues,3));
+        geo.setIndex(bands[i]);
+        kit.mesh(body,geo,i?dark:fur,0,0,0);
+      }
+      tube.dispose();
     }
   }
   batch(body);batch(skull);

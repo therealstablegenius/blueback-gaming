@@ -1,0 +1,18 @@
+node:internal/modules/run_main:107
+    triggerUncaughtException(
+    ^
+
+AssertionError [ERR_ASSERTION]: Expected values to be strictly equal:
+
+64 !== 208
+
+    at file:///tmp/sh9-tail-2247/native-test.mjs:96:10 {
+  generatedMessage: true,
+  code: 'ERR_ASSERTION',
+  actual: 64,
+  expected: 208,
+  operator: 'strictEqual',
+  diff: 'simple'
+}
+
+Node.js v24.24.0
