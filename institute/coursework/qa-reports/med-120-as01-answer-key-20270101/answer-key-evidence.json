@@ -1,0 +1,36 @@
+{
+  "assessmentId": "MED-120-AS01-CIRCULATION-MASTERY",
+  "candidatePr": 731,
+  "date": "2027-01-01",
+  "status": "reserve-hold",
+  "answerKeyReview": {
+    "itemsReviewed": 8,
+    "itemsPassing": 8,
+    "itemsWithKeyDefect": 0,
+    "rationalesAligned": true,
+    "remediationAligned": true,
+    "criticalItemsAligned": true,
+    "capstoneScoringAligned": true
+  },
+  "sourceCheck": {
+    "source": "NHLBI How Blood Flows through the Heart",
+    "scope": "right ventricle to lungs; pulmonary-vein return to left atrium; left ventricle systemic output",
+    "result": "pass"
+  },
+  "pending": [
+    "qualified second human educational/medical review",
+    "learner-facing UI wiring",
+    "keyboard/mobile and screen-reader validation",
+    "audio validation",
+    "complete repository build",
+    "school-only release gate"
+  ],
+  "notClaimed": [
+    "clinical proficiency",
+    "diagnosis or treatment",
+    "accreditation or licensure eligibility",
+    "student outcomes or activity",
+    "production publication"
+  ],
+  "releaseDecision": "HOLD"
+}
