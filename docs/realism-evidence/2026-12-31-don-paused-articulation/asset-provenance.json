@@ -1,0 +1,13 @@
+{
+  "scene": "THE DON existing fictional companion close inspection",
+  "source": "user's original existing character-rig.js and approved local narration line-0020.mp3 on the exact reserve parent",
+  "newAssets": 0,
+  "newTextures": 0,
+  "newGeometry": 0,
+  "meshBudgetChange": 0,
+  "triangleBudgetChange": 0,
+  "materialChange": false,
+  "qualityTiers": "Existing desktop/mobile quality, unchanged",
+  "license": "No external downloads/import, reuse existing authorized repo assets only",
+  "scope": "pause releases the mouth-seam additive aperture; existing skin morph sampler resamples 2 lips and 1 seam; no map or shared engine changes"
+}

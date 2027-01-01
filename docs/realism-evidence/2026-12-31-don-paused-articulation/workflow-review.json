@@ -1,0 +1,162 @@
+{
+  "initialMain": "2b898fc0e8bc270590b61d79be41f597d593ea67",
+  "latestMain": "12a6cf30144a4c5c1bedd165365af19d0e9b09eb",
+  "initialWorkflowSummary": [
+    [
+      "anatomy-build.yml",
+      "on:\n  workflow_dispatch:\n    inputs:\n      mode: {description: 'probe (list the data) or build', default: 'probe'}\n",
+      [
+        "for i in 1 2 3; do git pull --rebase -q origin main && git push -q origin main && exit 0; sleep 5; done; exit 1"
+      ]
+    ],
+    [
+      "court-audit-gate.yml",
+      "on:\n  pull_request:\n    paths:\n      - \"sim/court/**\"\n      - \".github/workflows/court-audit-gate.yml\"\n      - \"package-lock.json\"\n      - \"package.json\"\n  push:\n    branches: [main]\n    paths:\n      - \"sim/court/**\"\n      - \".github/workflows/court-audit-gate.yml\"\n      - \"package-lock.json\"\n      - \"package.json\"\n",
+      []
+    ],
+    [
+      "deploy-azure.yml",
+      "on:\n  push:\n    branches: [main, 'azure-**']\n  workflow_dispatch:\n\n",
+      [
+        "# Separate from the Cloudflare deploy. Every push builds and tests the real",
+        "az vm run-command invoke -g \"$GROUP\" -n blueback-vm --command-id RunShellScript --scripts @/tmp/deploy.sh --query 'value[0].message' -o tsv | tee /tmp/out.txt"
+      ]
+    ],
+    [
+      "deploy-casino.yml",
+      "on:\n  push:\n    branches: [main]\n  workflow_dispatch:\n\n",
+      []
+    ],
+    [
+      "deploy-school-simulators.yml",
+      "on:\n  push:\n    branches: ['school/reconcile-main-20261230']\n    paths:\n      - 'school-simulators/**'\n      - 'institute/**'\n      - 'axiom0-casino/floor/*-school.*'\n      - 'wrangler.school-simulators*.jsonc'\n      - '.github/workflows/deploy-school-simulators.yml'\n  workflow_dispatch:\n",
+      [
+        "npx wrangler deploy --config wrangler.school-simulators.jsonc"
+      ]
+    ],
+    [
+      "graphics-aerospace-npc.yml",
+      "on:\n  pull_request:\n    paths:\n      - 'axiom0-casino/floor/npc-aerospace-core.js'\n      - 'axiom0-casino/floor/kc-air-npcs.js'\n      - 'axiom0-casino/floor/kc-3d.js'\n      - 'axiom0-casino/floor/kc-3d.html'\n      - 'deploy/check-kc-air-npcs.mjs'\n      - '.github/workflows/graphics-aerospace-npc.yml'\n",
+      []
+    ],
+    [
+      "graphics-bullet-cab.yml",
+      "on:\n  pull_request:\n    paths:\n      - 'axiom0-casino/floor/bullet-cab.js'\n      - 'deploy/bullet-cab-paired.mjs'\n      - '.github/workflows/graphics-bullet-cab.yml'\n",
+      []
+    ],
+    [
+      "graphics-domino-inspect.yml",
+      "on:\n  pull_request:\n    paths:\n      - 'public/room.js'\n      - 'public/room.css'\n      - 'deploy/domino-inspect-pair.mjs'\n      - '.github/workflows/graphics-domino-inspect.yml'\n",
+      []
+    ],
+    [
+      "graphics-doobe-classroom.yml",
+      "on:\n  pull_request:\n    paths:\n      - 'axiom0-casino/floor/story-engine.js'\n      - 'axiom0-casino/floor/doobeflunkin.html'\n      - 'axiom0-casino/floor/misfits.css'\n      - 'deploy/check-doobe-classroom.mjs'\n      - '.github/workflows/graphics-doobe-classroom.yml'\n",
+      []
+    ],
+    [
+      "graphics-floor-domino.yml",
+      "on:\n  pull_request:\n    paths:\n      - 'axiom0-casino/floor/dominoes.js'\n      - 'axiom0-casino/floor/floor.css'\n      - 'deploy/check-floor-domino-*.mjs'\n      - '.github/workflows/graphics-floor-domino.yml'\n",
+      []
+    ],
+    [
+      "graphics-gate.yml",
+      "on:\n  pull_request:\n    paths:\n      - 'engine/axiom/**'\n      - 'assets/photoreal/**'\n      - 'axiom0-casino/floor/kc3d/*.glb'\n      - '.github/workflows/graphics-gate.yml'\n  workflow_dispatch:\n\n",
+      []
+    ],
+    [
+      "graphics-i70-focus.yml",
+      "on:\n  pull_request:\n    paths:\n      - 'axiom0-casino/floor/i70.js'\n      - 'deploy/test-i70-focus.mjs'\n      - 'deploy/i70-focus-pair.mjs'\n      - '.github/workflows/graphics-i70-focus.yml'\n",
+      []
+    ],
+    [
+      "graphics-i70-road-wear.yml",
+      "on:\n  pull_request:\n    paths:\n      - 'axiom0-casino/floor/i70.js'\n      - 'deploy/check-i70-road-wear.mjs'\n      - '.github/workflows/graphics-i70-road-wear.yml'\n",
+      []
+    ],
+    [
+      "graphics-live.yml",
+      "on:\n  pull_request:\n    paths:\n      - 'axiom0-casino/floor/**'\n      - 'engine/axiom/**'\n      - 'deploy/build-*.mjs'\n      - 'deploy/basis-csp.mjs'\n      - 'src/site-assets.ts'\n      - 'local.mjs'\n      - 'package.json'\n      - '.github/workflows/graphics-live.yml'\n  workflow_dispatch:\n\n",
+      []
+    ],
+    [
+      "graphics-truth-modal.yml",
+      "on:\n  pull_request:\n    paths:\n      - 'axiom0-casino/floor/truth-ave.*'\n      - 'axiom0-casino/floor/sexchun8.js'\n      - 'deploy/check-truth-modal-priority.mjs'\n      - '.github/workflows/graphics-truth-modal.yml'\n",
+      []
+    ],
+    [
+      "homes-worker.yml",
+      "on:\n  schedule:\n    - cron: '17 * * * *'   # every hour, all day, every day\n  workflow_dispatch:\n    inputs:\n      force: { description: 'Load the drop even if it is unchanged or much smaller', type: boolean, default: false }\n",
+      [
+        "# It changes only the HOMES store at Cloudflare. It never commits, deploys or touches a game."
+      ]
+    ],
+    [
+      "in-the-margin.yml",
+      "on:\n  push:\n    branches: [main]\n    paths: ['in-the-margin/**', '.github/workflows/in-the-margin.yml']\n  schedule:\n    - cron: '17 11 * * *'   # 5:17 AM Central (6:17 in summer)\n  workflow_dispatch:\n",
+      [
+        "for i in 1 2 3; do git pull --rebase origin main && git push origin HEAD:main && exit 0; sleep 8; done; exit 1",
+        "run: npx --yes wrangler@4 deploy --config in-the-margin/wrangler.jsonc",
+        "run: npx --yes wrangler@4 deploy --config in-the-margin/wrangler.jsonc && sleep 30 && URL=\"$LIVE\" node in-the-margin/tests/play.mjs shots-live"
+      ]
+    ],
+    [
+      "kc-municipal-release.yml",
+      "on:\n  pull_request:\n    paths:\n      - 'axiom0-casino/floor/kc-*.js'\n      - 'axiom0-casino/floor/kc-*.html'\n      - 'axiom0-casino/floor/kc-*.css'\n      - 'axiom0-casino/floor/public-safety-manager.js'\n      - 'axiom0-casino/floor/courtroom.js'\n      - 'axiom0-casino/floor/underground-store.js'\n      - 'axiom0-casino/floor/prison-sim.js'\n      - 'test-kc-map.mjs'\n      - 'test-public-safety-manager.mjs'\n      - 'deploy/build-casino.mjs'\n      - '.github/workflows/kc-municipal-release.yml'\n",
+      []
+    ],
+    [
+      "london-gauge.yml",
+      "on:\n  pull_request:\n    paths:\n      - 'axiom0-casino/floor/live-feeds.js'\n      - 'deploy/test-london-gauge.mjs'\n      - 'deploy/check-london-gauge.mjs'\n      - 'deploy/check-anchorage-gauge.mjs'\n      - 'deploy/check-stl-gauge.mjs'\n      - '.github/workflows/london-gauge.yml'\n",
+      []
+    ],
+    [
+      "map-worker.yml",
+      "on:\n  schedule:\n    - cron: '41 4 * * *'   # 10:41 PM Central (11:41 PM in summer), before the night's episodes are made\n  workflow_dispatch:\n    inputs:\n      count: { description: 'How many places', default: '8' }\n      only: { description: 'Or just these ids, with commas', default: '' }\n",
+      [
+        "for i in 1 2 3; do git pull --rebase origin main && git push origin HEAD:main && exit 0; sleep 10; done"
+      ]
+    ],
+    [
+      "misfits-two-preview-gate.yml",
+      "on:\n  push:\n    branches: ['release/misfits-two-preview-games-20261229']\n  workflow_dispatch:\n",
+      []
+    ],
+    [
+      "monitor.yml",
+      "on:\n  schedule:\n    - cron: '*/10 * * * *'\n    - cron: '7 * * * *'   # hourly: real-browser game boot test\n  workflow_run:\n    workflows: ['Deploy casino (bluebackgaming worker)']\n    types: [completed]\n  workflow_dispatch:\n\n",
+      []
+    ],
+    [
+      "reserve-voices.yml",
+      "on:\n  push:\n    branches: [main]\n    paths: ['reserve/**', '.github/workflows/reserve-voices.yml']\n  workflow_dispatch:\n",
+      []
+    ],
+    [
+      "scream-release-gate.yml",
+      "on:\n  pull_request:\n    paths:\n      - 'public/no-one-can-hear-you-scream/**'\n      - 'tests/no-one-can-hear-you-scream/**'\n      - '.github/workflows/scream-release-gate.yml'\n",
+      []
+    ],
+    [
+      "the-don-release-gate.yml",
+      "on:\n  push:\n    branches: [the-don-release]\n",
+      []
+    ],
+    [
+      "voice-worker.yml",
+      "on:\n  schedule:\n    - cron: '23 9 * * *'   # 3:23 AM Central\n  workflow_dispatch:\n  push:\n    branches: [voices]     # record there first, so nothing goes live half voiced\n",
+      []
+    ]
+  ],
+  "latestChanges": [
+    [
+      "deploy-casino.yml",
+      "on:\n  # Production is a single deliberate release lane. Monitoring and main pushes cannot publish.\n  workflow_dispatch:\n    inputs:\n      expected_sha:\n        description: 'Full 40-character reviewed main commit SHA to deploy'\n        required: true\n        type: string\n\n"
+    ],
+    [
+      "monitor.yml",
+      "on:\n  schedule:\n    - cron: '*/10 * * * *'\n    - cron: '7 * * * *'   # hourly: real-browser game boot test\n  workflow_run:\n    workflows: ['Deploy casino (bluebackgaming worker)']\n    types: [completed]\n  workflow_dispatch:\n\n"
+    ]
+  ],
+  "conclusion": "No production push or PR triggers for realism/don-paused-articulation-20261231-1847 or its exact parent. Existing parent workflow push targets main/azure-**/voices; schedule and manual workflows not dispatched. The latest main Cloudflare workflow now requires manually dispatched exact reviewed main SHA."
+}

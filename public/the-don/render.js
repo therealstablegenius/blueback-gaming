@@ -1,6 +1,6 @@
 import * as T from '../casino-floor/three.module.js';
 import {SIZE,EXIT,rng,COMPANION_RECOVERY_RANGE} from './game-core.js';
-import {buildCharacterRig,updateCharacterRig,rigSnapshot} from './character-rig.js';
+import {buildCharacterRig,updateCharacterRig,clearRecordedArticulation,rigSnapshot} from './character-rig.js';
 import {buildPalm} from './environment-palm.js';
 import {createCrateFactory} from './environment-crate.js';
 const TAU=Math.PI*2;
@@ -147,6 +147,8 @@ export class WorldRenderer{
   other.visible=false;try{this.renderer.render(this.scene,camera)}finally{other.visible=wasVisible}return true}
  endInspection(){this.inspectionState=null}
  renderGameplay(){this.endInspection();this.renderer.render(this.scene,this.camera)}
+ // No simulation step or camera update: only the paused recorded mouth pose.
+ freezeNarrationPose(){if(clearRecordedArticulation(this.ally))this.renderGameplay()}
  entity(id,kind){let o=this.objects.get(id);if(!o){o=kind==='drone'||kind==='boss'?drone(kind==='boss'):this.marker(kind);this.objects.set(id,o);this.world.add(o)}return o}
  update(s,dt,instant=false,speechLevel=0){
  this.lastGameplayState=s;

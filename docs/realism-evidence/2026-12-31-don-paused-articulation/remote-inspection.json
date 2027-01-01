@@ -1,0 +1,281 @@
+{
+  "initialMain": "2b898fc0e8bc270590b61d79be41f597d593ea67",
+  "latestMain": "12a6cf30144a4c5c1bedd165365af19d0e9b09eb",
+  "dedicated": "1c87fde006311308057cfebc6186f38cb372e8e6",
+  "candidateParent": "36bede466daac3156d3c69217ecf56f8b1e14d75",
+  "parentTree": "c535e70506aed5b325963475e8ca5ef79e117f81",
+  "latestMainDelta": [
+    ".github/workflows/deploy-casino.yml",
+    ".github/workflows/monitor.yml",
+    "README.md"
+  ],
+  "mapWorker": "disabled_manually",
+  "recentRuns": [
+    {
+      "name": "Homes worker",
+      "status": "completed",
+      "conclusion": "success",
+      "sha": "2b898fc0e8bc270590b61d79be41f597d593ea67",
+      "url": "https://github.com/therealstablegenius/blueback-gaming/actions/runs/53063282422"
+    },
+    {
+      "name": "Deploy casino (bluebackgaming worker)",
+      "status": "completed",
+      "conclusion": "success",
+      "sha": "2b898fc0e8bc270590b61d79be41f597d593ea67",
+      "url": "https://github.com/therealstablegenius/blueback-gaming/actions/runs/53061424784"
+    },
+    {
+      "name": "Monitor bluebackgaming.com",
+      "status": "completed",
+      "conclusion": "success",
+      "sha": "2b898fc0e8bc270590b61d79be41f597d593ea67",
+      "url": "https://github.com/therealstablegenius/blueback-gaming/actions/runs/53061372247"
+    },
+    {
+      "name": "Monitor bluebackgaming.com",
+      "status": "completed",
+      "conclusion": "success",
+      "sha": "2b898fc0e8bc270590b61d79be41f597d593ea67",
+      "url": "https://github.com/therealstablegenius/blueback-gaming/actions/runs/53054833976"
+    },
+    {
+      "name": "Deploy casino (bluebackgaming worker)",
+      "status": "completed",
+      "conclusion": "success",
+      "sha": "2b898fc0e8bc270590b61d79be41f597d593ea67",
+      "url": "https://github.com/therealstablegenius/blueback-gaming/actions/runs/53054582603"
+    },
+    {
+      "name": "Deploy casino to Azure",
+      "status": "completed",
+      "conclusion": "failure",
+      "sha": "2b898fc0e8bc270590b61d79be41f597d593ea67",
+      "url": "https://github.com/therealstablegenius/blueback-gaming/actions/runs/53054582503"
+    },
+    {
+      "name": "Monitor bluebackgaming.com",
+      "status": "completed",
+      "conclusion": "success",
+      "sha": "b863f2e5d74ac69faba750f3533305d203a72428",
+      "url": "https://github.com/therealstablegenius/blueback-gaming/actions/runs/53054532389"
+    },
+    {
+      "name": "Deploy casino (bluebackgaming worker)",
+      "status": "completed",
+      "conclusion": "failure",
+      "sha": "b863f2e5d74ac69faba750f3533305d203a72428",
+      "url": "https://github.com/therealstablegenius/blueback-gaming/actions/runs/53054404738"
+    },
+    {
+      "name": "Deploy casino to Azure",
+      "status": "completed",
+      "conclusion": "failure",
+      "sha": "b863f2e5d74ac69faba750f3533305d203a72428",
+      "url": "https://github.com/therealstablegenius/blueback-gaming/actions/runs/53054404762"
+    },
+    {
+      "name": "Monitor bluebackgaming.com",
+      "status": "completed",
+      "conclusion": "success",
+      "sha": "efc95ff21561009557f1aeead637278f9a551e57",
+      "url": "https://github.com/therealstablegenius/blueback-gaming/actions/runs/53049474311"
+    },
+    {
+      "name": "Monitor bluebackgaming.com",
+      "status": "completed",
+      "conclusion": "success",
+      "sha": "efc95ff21561009557f1aeead637278f9a551e57",
+      "url": "https://github.com/therealstablegenius/blueback-gaming/actions/runs/53032521506"
+    },
+    {
+      "name": "Deploy casino (bluebackgaming worker)",
+      "status": "completed",
+      "conclusion": "success",
+      "sha": "efc95ff21561009557f1aeead637278f9a551e57",
+      "url": "https://github.com/therealstablegenius/blueback-gaming/actions/runs/53032221702"
+    }
+  ],
+  "openPRs": [
+    {
+      "number": 733,
+      "title": "[RESERVE / DO NOT MERGE] Hell's Half Acre — original Still House ring and mug",
+      "head": "realism/hha-still-house-props-20261231-1747",
+      "base": "realism/hha-clock-motion-20261230-2347"
+    },
+    {
+      "number": 732,
+      "title": "[RESERVE / DO NOT MERGE] THE DON — ground existing data modules and restore road objective ring",
+      "head": "realism/don-data-module-contact-20261231-1647",
+      "base": "realism/don-manual-replay-stop-20261231-1447"
+    },
+    {
+      "number": 731,
+      "title": "[ASSESSMENT HOLD] MED-120 circulation mastery handoff",
+      "head": "school/assessment-med120-circulation-20261231-1558",
+      "base": "main"
+    },
+    {
+      "number": 730,
+      "title": "[RESERVE / DO NOT MERGE] Scream chapter 9 — ground six original observation monitors",
+      "head": "realism/scream-sanctum-monitor-20261231-1547",
+      "base": "realism/scream-pew-contact-20261231-0247"
+    },
+    {
+      "number": 728,
+      "title": "[RESERVE / DO NOT MERGE] THE DON — stop one-time original narration without opting in",
+      "head": "realism/don-manual-replay-stop-20261231-1447",
+      "base": "realism/don-wounded-checkin-20261231-1247"
+    },
+    {
+      "number": 727,
+      "title": "She Devil eases itself on slow devices; billboards never go black",
+      "head": "graphics/she-devil-adaptive-20261225",
+      "base": "main"
+    },
+    {
+      "number": 725,
+      "title": "[RESERVE / DO NOT MERGE] Level Zero — original grounded showcase platform",
+      "head": "realism/level-zero-showcase-stage-20261231-1347",
+      "base": "realism/level-zero-construct-contact-20261227"
+    },
+    {
+      "number": 724,
+      "title": "AXIOM: screenshot coverage for ten more 3D games",
+      "head": "graphics/axiom-visual-coverage",
+      "base": "main"
+    },
+    {
+      "number": 723,
+      "title": "[RESERVE / DO NOT MERGE] THE DON — wounded-player dialogue priority",
+      "head": "realism/don-wounded-checkin-20261231-1247",
+      "base": "realism/don-shield-feedback-20261231-0947"
+    },
+    {
+      "number": 722,
+      "title": "[DOCTOR ACADEMY HOLD] MED-110 body cavities lesson handoff",
+      "head": "school/doctor-academy-med110-cavities-20261231-1155",
+      "base": "main"
+    },
+    {
+      "number": 721,
+      "title": "[RESERVE / DO NOT MERGE] Restore v6.20 aerospace module parse",
+      "head": "reserve/aerospace-parser-20261231-1147",
+      "base": "main"
+    },
+    {
+      "number": 719,
+      "title": "[RESERVE / DO NOT MERGE] Dungeon Chamber — original held lantern and light origin",
+      "head": "realism/dungeon-lantern-grip-20261231-1047",
+      "base": "realism/dungeon-grounded-gait-20261229-1647"
+    },
+    {
+      "number": 717,
+      "title": "[RESERVE / DO NOT MERGE] THE DON — preserve original voice on rejected shield input",
+      "head": "realism/don-shield-feedback-20261231-0947",
+      "base": "realism/don-checkin-turn-taking-20261231-0747"
+    },
+    {
+      "number": 716,
+      "title": "[RESERVE / DO NOT MERGE] Civilian aerospace — original classroom velocity tangent",
+      "head": "realism/aerospace-velocity-tangent-20261231-0847",
+      "base": "realism/aerospace-hohmann-classroom-20261231-0047"
+    },
+    {
+      "number": 715,
+      "title": "[DOCTOR ACADEMY HOLD] MED-110 body planes lesson handoff",
+      "head": "school/doctor-academy-med110-planes-20261231-0804",
+      "base": "main"
+    },
+    {
+      "number": 714,
+      "title": "[RESERVE / DO NOT MERGE] THE DON — preserve original companion reply turn",
+      "head": "realism/don-checkin-turn-taking-20261231-0747",
+      "base": "realism/don-terminal-browser-20261231-0447"
+    },
+    {
+      "number": 713,
+      "title": "[RESERVE] Black Salt trilogy — physically attach existing cabin mirror",
+      "head": "realism/black-salt-mirror-mount-20261231-0647",
+      "base": "realism/black-salt-steering-grip-20261226-0147"
+    },
+    {
+      "number": 712,
+      "title": "[RESERVE / DO NOT MERGE] Yard Court — direction-correct original basketball backspin",
+      "head": "realism/yard-backspin-20261231-0547",
+      "base": "realism/yard-backstop-20261229-2247"
+    },
+    {
+      "number": 711,
+      "title": "University: restore missing course catalog module (school-only reserve)",
+      "head": "reserve/university-catalog-route-20261231",
+      "base": "main"
+    },
+    {
+      "number": 710,
+      "title": "[RESERVE / DO NOT MERGE] THE DON — verify original terminal narration on desktop and touch",
+      "head": "realism/don-terminal-browser-20261231-0447",
+      "base": "realism/don-terminal-narration-20261231-0347"
+    },
+    {
+      "number": 709,
+      "title": "[STEM HOLD] BBU-STEM-016 reflection lab curriculum handoff",
+      "head": "school/stem-optics-lesson-20261231-0402",
+      "base": "main"
+    },
+    {
+      "number": 708,
+      "title": "[RESERVE / DO NOT MERGE] THE DON — preserve original mission-complete narration",
+      "head": "realism/don-terminal-narration-20261231-0347",
+      "base": "realism/don-result-narration-20261231-0147"
+    },
+    {
+      "number": 706,
+      "title": "[RESERVE / DO NOT MERGE] Scream chapter 7 — ground twelve original pews",
+      "head": "realism/scream-pew-contact-20261231-0247",
+      "base": "realism/scream-gallery-shelf-contact-20261230-0347"
+    },
+    {
+      "number": 705,
+      "title": "[RESERVE / DO NOT MERGE] THE DON — restore original result-screen narration",
+      "head": "realism/don-result-narration-20261231-0147",
+      "base": "realism/don-narration-toggle-20261230-2247"
+    },
+    {
+      "number": 704,
+      "title": "[RESERVE / DO NOT MERGE] Civilian aerospace SDK — circular transfer classroom",
+      "head": "realism/aerospace-hohmann-classroom-20261231-0047",
+      "base": "main"
+    },
+    {
+      "number": 702,
+      "title": "[LEAD HOLD] Consolidate University integration and release evidence",
+      "head": "school/lead-integration-checkpoint-20261231-0002",
+      "base": "main"
+    },
+    {
+      "number": 701,
+      "title": "[RESERVE / DO NOT MERGE] Hell's Half Acre — original active-time analog clock",
+      "head": "realism/hha-clock-motion-20261230-2347",
+      "base": "main"
+    },
+    {
+      "number": 699,
+      "title": "[RESERVE / DO NOT MERGE] THE DON — restore current cue on narration opt-in",
+      "head": "realism/don-narration-toggle-20261230-2247",
+      "base": "realism/don-caption-occurrence-20261230-1447"
+    },
+    {
+      "number": 698,
+      "title": "[RESERVE / DO NOT MERGE] Civilian aerospace SDK — seven-layer standard atmosphere",
+      "head": "realism/aerospace-atmosphere-sdk-20261230-2147",
+      "base": "main"
+    },
+    {
+      "number": 697,
+      "title": "[RESERVE / DO NOT MERGE] HEAVELL — connect original pendant to the ceiling",
+      "head": "realism/heavell-pendant-contact-20261230-2047",
+      "base": "main"
+    }
+  ]
+}
