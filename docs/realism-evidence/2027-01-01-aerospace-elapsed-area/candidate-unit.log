@@ -1,0 +1,32 @@
+{ inspected: 72, maxCoordinateError: 0.000496469501683805 }
+{ inspected: 21, maxError: 1.16992322163334e-7 }
+✔ elapsed area has accurate endpoints and static underlying sector geometry (41.658892ms)
+✔ independent signed shoelace integral equals time fraction, including eccentric and circular coasts (114.45014ms)
+{"sectors":180,"maxCoordinateErrorSvgUnits":0.0004307699830974343,"maxAreaRelativeError":6.458550139143426e-8,"independentAreaIntegrationSamples":24576}
+✔ draw four equal-time sectors with original focus and ellipse radii, independently check area (90.534229ms)
+✔ sector geometry is stable while the marker moves and when switching render tiers (14.608127ms)
+✔ equal-time sector label shows the actual quarter duration and bounded edge cases stay finite (2.76699ms)
+18 actual-entry fixture states; no real DOM/browser/input
+✔ actual classroom entry handles both pointer quality profiles and retains all existing metrics (34.463312ms)
+{"derivativeSamples":297,"maxDerivativeError":6.982009733672895e-9,"maxDirectionError":4.440892098500626e-16}
+{"svgStates":45,"maxVectorError":0.0007071360562158898}
+✔ gravity points inward and agrees with independent time derivative of velocity (17.944424ms)
+✔ visible correctly scaled gravity arrow shares spacecraft origin across all three tiers (19.83266ms)
+✔ gravity arrow stays finite in original bounded domain including tiny relative lengths (2.891488ms)
+✔ pinned scalar expression parity across teaching interval (2.24907ms)
+✔ equal radius circular half-period, zero changes (2.589593ms)
+✔ direction, symmetry, independent apsis angular momentum (0.230277ms)
+✔ all samples satisfy focus ellipse, time equation and energy (27.218443ms)
+✔ equal time is not equal geometric angle for eccentric orbits (0.334824ms)
+✔ input domain checks (1.257065ms)
+✔ tier geometry and finite safe SVG (2.240668ms)
+✔ velocity tangent agrees with independent central position differentiation and existing speed (20.553302ms)
+✔ vector is drawn at the marker and points in the physically correct screen direction at all tiers (18.924172ms)
+ℹ tests 18
+ℹ suites 0
+ℹ pass 18
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 359.288496
