@@ -1,0 +1,90 @@
+✖ draw four equal-time sectors with original focus and ellipse radii, independently check area (47.081436ms)
+✖ sector geometry is stable while the marker moves and when switching render tiers (0.94201ms)
+✖ equal-time sector label shows the actual quarter duration and bounded edge cases stay finite (9.961333ms)
+18 actual-entry fixture states; no real DOM/browser/input
+✔ actual classroom entry handles both pointer quality profiles and retains all existing metrics (37.339003ms)
+{"derivativeSamples":297,"maxDerivativeError":6.982009733672895e-9,"maxDirectionError":4.440892098500626e-16}
+{"svgStates":45,"maxVectorError":0.0007071360562158898}
+✔ gravity points inward and agrees with independent time derivative of velocity (22.686331ms)
+✔ visible correctly scaled gravity arrow shares spacecraft origin across all three tiers (18.441653ms)
+✔ gravity arrow stays finite in original bounded domain including tiny relative lengths (4.460582ms)
+✔ pinned scalar expression parity across teaching interval (2.416572ms)
+✔ equal radius circular half-period, zero changes (4.053779ms)
+✔ direction, symmetry, independent apsis angular momentum (0.435566ms)
+✔ all samples satisfy focus ellipse, time equation and energy (29.143862ms)
+✔ equal time is not equal geometric angle for eccentric orbits (0.483939ms)
+✔ input domain checks (1.298757ms)
+✔ tier geometry and finite safe SVG (2.931959ms)
+✔ velocity tangent agrees with independent central position differentiation and existing speed (15.31446ms)
+✔ vector is drawn at the marker and points in the physically correct screen direction at all tiers (15.389043ms)
+ℹ tests 16
+ℹ suites 0
+ℹ pass 13
+ℹ fail 3
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 327.959602
+
+✖ failing tests:
+
+test at equal-area.test.mjs:22:1
+✖ draw four equal-time sectors with original focus and ellipse radii, independently check area (47.081436ms)
+  AssertionError [ERR_ASSERTION]: Expected values to be strictly equal:
+  
+  0 !== 4
+  
+      at TestContext.<anonymous> (file:///workspace/scratch/b63f77915fbb/baseline/equal-area.test.mjs:33:14)
+      at Test.runInAsyncScope (node:internal/test_runner/test:882:14)
+      at Test.run (node:internal/test_runner/test:1432:25)
+      at Test.start (node:internal/test_runner/test:1292:17)
+      at startSubtestAfterBootstrap (node:internal/test_runner/harness:358:17) {
+    generatedMessage: true,
+    code: 'ERR_ASSERTION',
+    actual: 0,
+    expected: 4,
+    operator: 'strictEqual',
+    diff: 'simple'
+  }
+
+test at equal-area.test.mjs:50:1
+✖ sector geometry is stable while the marker moves and when switching render tiers (0.94201ms)
+  AssertionError [ERR_ASSERTION]: Expected values to be strictly equal:
+  
+  0 !== 4
+  
+      at TestContext.<anonymous> (file:///workspace/scratch/b63f77915fbb/baseline/equal-area.test.mjs:53:12)
+      at Test.runInAsyncScope (node:internal/test_runner/test:882:14)
+      at Test.run (node:internal/test_runner/test:1432:25)
+      at Test.processPendingSubtests (node:internal/test_runner/test:1004:18)
+      at Test.postRun (node:internal/test_runner/test:1572:19)
+      at Test.run (node:internal/test_runner/test:1497:12)
+      at async startSubtestAfterBootstrap (node:internal/test_runner/harness:358:3) {
+    generatedMessage: true,
+    code: 'ERR_ASSERTION',
+    actual: 0,
+    expected: 4,
+    operator: 'strictEqual',
+    diff: 'simple'
+  }
+
+test at equal-area.test.mjs:62:1
+✖ equal-time sector label shows the actual quarter duration and bounded edge cases stay finite (9.961333ms)
+  AssertionError [ERR_ASSERTION]: The expression evaluated to a falsy value:
+  
+    assert.ok(diagram(t,0).includes('4 equal-time sectors · '+(t.coastSeconds/240).toFixed(1)+' min each'))
+  
+      at TestContext.<anonymous> (file:///workspace/scratch/b63f77915fbb/baseline/equal-area.test.mjs:64:10)
+      at Test.runInAsyncScope (node:internal/test_runner/test:882:14)
+      at Test.run (node:internal/test_runner/test:1432:25)
+      at Test.processPendingSubtests (node:internal/test_runner/test:1004:18)
+      at Test.postRun (node:internal/test_runner/test:1572:19)
+      at Test.run (node:internal/test_runner/test:1497:12)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:1004:7) {
+    generatedMessage: true,
+    code: 'ERR_ASSERTION',
+    actual: false,
+    expected: true,
+    operator: '==',
+    diff: 'simple'
+  }
