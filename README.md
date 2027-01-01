@@ -4,7 +4,7 @@ A cinematic casino lobby, two-player practice games and a touchscreen-capable di
 
 ## Publishing bluebackgaming.com
 
-Publish only by merging to `main`; the "Deploy casino (bluebackgaming worker)" workflow builds, tests and releases the whole site. Do not upload to the `bluebackgaming` Worker directly with Wrangler or the Cloudflare API: a direct upload replaces every file, and one on December 23, 2026 removed most of the site. `deploy/live-files.mjs` checks for missing files and republishes `main` when it finds them.
+Merging to `main` does **not** automatically publish the shared production Worker. After the owner authorizes a release and its exact complete build passes the release gates, manually dispatch the "Deploy casino (bluebackgaming worker)" workflow on `main` with the reviewed full 40-character `expected_sha`. The workflow rejects other branches, mismatched SHAs and a stale main head, and serializes shared releases. Do not upload to the `bluebackgaming` Worker directly with Wrangler or the Cloudflare API: a direct upload replaces every file, and one on December 23, 2026 removed most of the site. Run `node deploy/live-files.mjs` in report-only mode; never pass `--restore` or dispatch a release from routine monitoring. Keep incident reports open until independent production boot and dependency verification passes. A separately authorized, exact known-good recovery must not be replaced by a speculative rebuild from main.
 
 ## White-glove deployment
 
