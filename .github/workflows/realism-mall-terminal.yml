@@ -1,0 +1,87 @@
+name: Howard Mall original terminal evidence
+on:
+  pull_request:
+    paths:
+      - 'axiom0-casino/floor/howard-mall.js'
+      - 'tests/realism/mall-terminal-*'
+      - '.github/workflows/realism-mall-terminal.yml'
+permissions:
+  contents: read
+jobs:
+  pair:
+    if: github.head_ref == 'realism/mall-terminal-20270101-1647'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 25
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: b8b5d07884e491be29494cfcad28cdbed849803e
+          path: baseline
+          persist-credentials: false
+          sparse-checkout-cone-mode: false
+          sparse-checkout: |
+            /package.json
+            /axiom0-casino/floor/howard-mall*
+            /axiom0-casino/floor/walk-kit*
+            /axiom0-casino/floor/howard-shift.js
+            /axiom0-casino/floor/bb-campaign.js
+            /axiom0-casino/floor/kc-people.js
+            /axiom0-casino/floor/truth-ave-humans.js
+            /public/media/dealer-howard.jpg
+      - uses: actions/checkout@v4
+        with:
+          ref: ${{ github.event.pull_request.head.sha }}
+          path: candidate
+          persist-credentials: false
+          sparse-checkout-cone-mode: false
+          sparse-checkout: |
+            /package.json
+            /axiom0-casino/floor/howard-mall*
+            /axiom0-casino/floor/walk-kit*
+            /axiom0-casino/floor/howard-shift.js
+            /axiom0-casino/floor/bb-campaign.js
+            /axiom0-casino/floor/kc-people.js
+            /axiom0-casino/floor/truth-ave-humans.js
+            /public/media/dealer-howard.jpg
+            /tests/realism/mall-terminal-*
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 24
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: Prepare pinned original game code and renderer (loopback only)
+        shell: bash
+        run: |
+          set -euo pipefail
+          mkdir -p "$RUNNER_TEMP/mall-deps" surface/{before,after,media} evidence
+          npm install --prefix "$RUNNER_TEMP/mall-deps" --ignore-scripts --no-audit --no-fund three@0.170.0
+          ln -s "$RUNNER_TEMP/mall-deps/node_modules" candidate/node_modules
+          cp "$RUNNER_TEMP/mall-deps/node_modules/three/build/three.module.js" candidate/axiom0-casino/floor/three.module.js
+          for pair in baseline:before candidate:after; do
+            src="${pair%:*}/axiom0-casino/floor"
+            dest="surface/${pair#*:}"
+            for f in howard-mall.js howard-mall-core.js howard-mall.html howard-mall.css walk-kit.js walk-kit.css howard-shift.js bb-campaign.js kc-people.js truth-ave-humans.js; do cp "$src/$f" "$dest/"; done
+            cp "$RUNNER_TEMP/mall-deps/node_modules/three/build/three.module.js" "$dest/"
+            # Test-only offline symmetry: existing store-edition switch suppresses live campaign media.
+            sed -i 's/<head>/<head><meta name="bb-store" content="fixture">/' "$dest/howard-mall.html"
+          done
+          for f in howard-mall-core.js howard-mall.html howard-mall.css walk-kit.js walk-kit.css howard-shift.js bb-campaign.js kc-people.js truth-ave-humans.js; do cmp "surface/before/$f" "surface/after/$f"; done
+          cmp baseline/public/media/dealer-howard.jpg candidate/public/media/dealer-howard.jpg
+          cp baseline/public/media/dealer-howard.jpg surface/media/
+          python -m pip install playwright==1.56.0
+          python -m playwright install --with-deps chromium
+      - name: Native exact instance geometry and rules
+        working-directory: candidate
+        run: |
+          set -euo pipefail
+          if node tests/realism/mall-terminal-native.mjs ../baseline/axiom0-casino/floor/howard-mall.js ../baseline/axiom0-casino/floor/howard-mall.js > ../evidence/negative.log 2>&1; then echo 'Negative control unexpectedly passed'; exit 1; fi
+          grep -q '100 !== 0' ../evidence/negative.log
+          node tests/realism/mall-terminal-native.mjs ../baseline/axiom0-casino/floor/howard-mall.js | tee ../evidence/native.json
+      - name: Paired actual software-WebGL gameplay
+        run: python candidate/tests/realism/mall-terminal-browser.py surface evidence
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: mall-terminal-evidence
+          path: evidence/

@@ -1,0 +1,88 @@
+{
+  "three": "170",
+  "baseBlob": "f310e6af529270fa3325665eafc2baf6518825e1",
+  "candidateBlob": "4475674e7d56c51e0348613372a6da02977ca45e",
+  "geometry": [
+    {
+      "before": {
+        "tier": "desktop",
+        "oldBlocks": 100,
+        "bases": 0,
+        "stems": 0,
+        "housings": 0,
+        "screens": 0,
+        "groundedTerminals": 0,
+        "connectedStands": 0,
+        "clerkFacingScreens": 0,
+        "contactMM": null,
+        "meshBatches": 144,
+        "fullInstances": 8500,
+        "fullTriangles": 102000,
+        "stock": 3600
+      },
+      "after": {
+        "tier": "desktop",
+        "oldBlocks": 0,
+        "bases": 100,
+        "stems": 100,
+        "housings": 100,
+        "screens": 100,
+        "groundedTerminals": 100,
+        "connectedStands": 100,
+        "clerkFacingScreens": 100,
+        "contactMM": [
+          -2.000020816922188,
+          -1.999594271183014
+        ],
+        "meshBatches": 144,
+        "fullInstances": 8800,
+        "fullTriangles": 105600,
+        "stock": 3600
+      }
+    },
+    {
+      "before": {
+        "tier": "low",
+        "oldBlocks": 100,
+        "bases": 0,
+        "stems": 0,
+        "housings": 0,
+        "screens": 0,
+        "groundedTerminals": 0,
+        "connectedStands": 0,
+        "clerkFacingScreens": 0,
+        "contactMM": null,
+        "meshBatches": 144,
+        "fullInstances": 7300,
+        "fullTriangles": 87600,
+        "stock": 3600
+      },
+      "after": {
+        "tier": "low",
+        "oldBlocks": 0,
+        "bases": 100,
+        "stems": 100,
+        "housings": 100,
+        "screens": 100,
+        "groundedTerminals": 100,
+        "connectedStands": 100,
+        "clerkFacingScreens": 100,
+        "contactMM": [
+          -2.000020816922188,
+          -1.999594271183014
+        ],
+        "meshBatches": 144,
+        "fullInstances": 7600,
+        "fullTriangles": 91200,
+        "stock": 3600
+      }
+    }
+  ],
+  "rules": {
+    "reachableStores": 400,
+    "receiptCount": 9,
+    "receiptCents": 369,
+    "shiftSteps": 6000,
+    "distinctStations": 19
+  }
+}

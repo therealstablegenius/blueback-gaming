@@ -58,7 +58,15 @@ const fine = item => Object.assign(item,{fine:true});
 const wall = std(0xd7d0c1, .88), brass = std(0xb99352, 0.42, { metalness: 0.3 }), dark = std(0x403934, 0.65), lampM = new THREE.MeshBasicMaterial({ color: 0xfff2d4 }), A = [], B = [], C = [], L = [], G = [], S1 = [], P = [], stoneBase=[], plaster=[], fascia=[], fixture=[];
 for (let i = 0; i < M.PER_SIDE; i++) for (const s of [-1, 1]) {
   const z = -(i * M.PITCH + M.PITCH / 2), x = s * 8.15; A.push([x, 1.5, z - 3.05, 0.3, 3, 1.9], [x, 1.5, z + 3.05, 0.3, 3, 1.9], [x, 3.55, z, 0.3, 1.1, 8], [s * 12.5, 1.85, z - 4, 9, 3.7, 0.16], [s * 17, 1.85, z, 0.16, 3.7, 8]);
-  B.push([x - s * 0.05, 1.5, z - 2.06, 0.42, 3, 0.09], [x - s * 0.05, 1.5, z + 2.06, 0.42, 3, 0.09], [x - s * 0.05, 3.02, z, 0.42, 0.09, 4.2], [s * M.COUNTER, 1.1, z, 0.85, 0.06, 3.3]); C.push([s * M.COUNTER, 0.54, z, 0.7, 1.08, 3.1], [s * (M.COUNTER + 0.05), 1.27, z + 1.0, 0.4, 0.3, 0.42]); L.push([s * 11, 3.66, z, 0.5, 0.05, 3.4]);
+  B.push([x - s * 0.05, 1.5, z - 2.06, 0.42, 3, 0.09], [x - s * 0.05, 1.5, z + 2.06, 0.42, 3, 0.09], [x - s * 0.05, 3.02, z, 0.42, 0.09, 4.2], [s * M.COUNTER, 1.1, z, 0.85, 0.06, 3.3]); C.push([s * M.COUNTER, 0.54, z, 0.7, 1.08, 3.1]); L.push([s * 11, 3.66, z, 0.5, 0.05, 3.4]);
+  // Original fictional counter terminal: seated base, stem, narrow housing and
+  // clerk-facing matte display, inside the old block envelope. Same two
+  // existing instanced material batches at all tiers; no payment/UI logic.
+  const registerX = s * (M.COUNTER + .05), registerZ = z + 1;
+  C.push([registerX, 1.148, registerZ, .31, .04, .36],
+         [registerX, 1.219, registerZ, .10, .106, .15],
+         [s * (M.COUNTER + .06), 1.345, registerZ, .12, .15, .27]);
+  fixture.push([s * (M.COUNTER + .1235), 1.345, registerZ, .011, .12, .218]);
   for (const e of [-1, 1]) for (let r = 0; r < 3; r++) { S1.push([s * 11, 0.55 + r * 0.7, z + e * 3.7, 3.6, 0.05, 0.42]); for (let q = 0; q < 6; q++) { const h = 0.16 + ((i * 7 + q * 5 + r * 3) % 6) * 0.05; P.push([s * (9.5 + q * 0.6), 0.575 + r * 0.7 + h / 2, z + e * 3.7, 0.3 + (q % 3) * 0.06, h, 0.26, 0xffffff]); } }
   // The original shelf back is load-bearing in the visual model, not optional
   // trim: keep it at every quality/distance and seat it on the shop floor (y=.002).
