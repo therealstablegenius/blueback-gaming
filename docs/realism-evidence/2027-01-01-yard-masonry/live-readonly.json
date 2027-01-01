@@ -1,0 +1,54 @@
+{
+  "checkedAtCentral": "2027-01-01T09:49:48.954417-06:00",
+  "checks": [
+    {
+      "path": "/health",
+      "result": "200 application/json; charset=utf-8 https://bluebackgaming.com/health",
+      "bytes": 49,
+      "sha256": "dc952a5289998d4cf4c94235e6b91d784845dacd4a651c36d1720fc9fa23517d",
+      "returncode": 0,
+      "stderr": ""
+    },
+    {
+      "path": "/kc-3d",
+      "result": "200 text/html; charset=utf-8 https://bluebackgaming.com/casino-floor/kc-3d.html",
+      "bytes": 14598,
+      "sha256": "29e99f39c03a746302f74c48546485d3a36d132bc5ae6ca37f01ac6e25b5e90b",
+      "returncode": 0,
+      "stderr": ""
+    },
+    {
+      "path": "/truth-ave",
+      "result": "200 text/html; charset=utf-8 https://bluebackgaming.com/casino-floor/truth-ave.html",
+      "bytes": 24220,
+      "sha256": "38b4b9436f5984fa6ccdbcb8280cc40fea43cd5197088431b29801ffbb47baf2",
+      "returncode": 0,
+      "stderr": ""
+    },
+    {
+      "path": "/yard",
+      "result": "200 text/html; charset=utf-8 https://bluebackgaming.com/casino-floor/court-3d.html",
+      "bytes": 4695,
+      "sha256": "f7a345b472a6e342ae099000dee262b94c44e8cebe30c5ab2348eab8807c1202",
+      "returncode": 0,
+      "stderr": ""
+    },
+    {
+      "path": "/casino-floor/kc-3d.js",
+      "result": "200 text/javascript; charset=utf-8 https://bluebackgaming.com/casino-floor/kc-3d.js",
+      "bytes": 152400,
+      "sha256": "a128a0c6dcc2c90e75213e9a8276b2808a5dd09ac9fbc92f374c443fa35a8c4b",
+      "returncode": 0,
+      "stderr": ""
+    },
+    {
+      "path": "/casino-floor/truth-ave.js",
+      "result": "200 text/javascript; charset=utf-8 https://bluebackgaming.com/casino-floor/truth-ave.js",
+      "bytes": 210726,
+      "sha256": "03768b0695501390bec36b05536b8b7c19810384f38a49910c24750e54bb4189",
+      "returncode": 0,
+      "stderr": ""
+    }
+  ],
+  "note": "GET availability only; no game boot, auth or integrity-pin assertion."
+}

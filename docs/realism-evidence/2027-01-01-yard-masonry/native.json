@@ -1,0 +1,10 @@
+{
+  "result": "pass",
+  "scopedSource": "pass",
+  "unchangedDependencyFiles": 6,
+  "perfectReleases": 435,
+  "poorReleases": 200,
+  "poorMade": 37,
+  "pointRules": 4,
+  "timingGate": "pass"
+}
