@@ -102,7 +102,7 @@ test('actual world update keeps a downed companion and a range-accurate recovery
   assert.equal(JSON.stringify(s),before);
   assert.equal(r.ally.visible,true);
   assert.equal(ring.visible,true);
-  assert.deepEqual(ring.position.toArray(),[s.ally.x,.09,s.ally.z]);
+  assert.deepEqual(ring.position.toArray(),[s.ally.x,-.06+.03,s.ally.z]);
   assert.equal(r.characterSnapshot().player.recoveryBlend,0);
   for(let i=0;i<80;i++){step(s,.02);r.update(s,.02)}
   assert.equal(s.ally.hp,0);
@@ -115,7 +115,7 @@ test('actual world update keeps a downed companion and a range-accurate recovery
   r.update(s,.02);
   assert.equal(s.ally.reviveProgress,amount);
   assert.equal(ring.visible,true);
-  assert.deepEqual(ring.position.toArray(),[s.ally.x,.09,s.ally.z]);
+  assert.deepEqual(ring.position.toArray(),[s.ally.x,-.06+.03,s.ally.z]);
   s.player.x=0;
   for(let i=0;i<102;i++)step(s,.02);
   assert.equal(s.ally.hp,COMPANION_RECOVERY_TARGET);

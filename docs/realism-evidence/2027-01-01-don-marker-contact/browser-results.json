@@ -1,0 +1,394 @@
+[
+  {
+    "variant": "baseline",
+    "profile": "desktop",
+    "browser": "158.0.8127.0",
+    "metrics": [
+      {
+        "kind": "edge",
+        "rings": [
+          {
+            "name": "gold",
+            "min": -0.07500000000000022,
+            "max": 0.030000000000000297,
+            "buried": 20,
+            "radius": 1.35,
+            "visible": true
+          },
+          {
+            "name": "recovery",
+            "min": 0.04499999999999947,
+            "max": 0.15000000000000066,
+            "buried": 0,
+            "radius": 3,
+            "visible": true
+          }
+        ],
+        "counts": {
+          "frame": 127,
+          "calls": 153,
+          "triangles": 51278,
+          "points": 0,
+          "lines": 0
+        },
+        "camera": {
+          "position": [
+            6.4,
+            7.5,
+            11.2
+          ],
+          "aspect": 1.8363939899833055
+        },
+        "stateUnchanged": true
+      },
+      {
+        "kind": "sand",
+        "rings": [
+          {
+            "name": "gold",
+            "min": 0.0299999999999997,
+            "max": 0.030000000000000297,
+            "buried": 0,
+            "radius": 1.35,
+            "visible": true
+          },
+          {
+            "name": "recovery",
+            "min": 0.14999999999999933,
+            "max": 0.15000000000000066,
+            "buried": 0,
+            "radius": 3,
+            "visible": true
+          }
+        ],
+        "counts": {
+          "frame": 177,
+          "calls": 158,
+          "triangles": 51338,
+          "points": 0,
+          "lines": 0
+        },
+        "camera": {
+          "position": [
+            13.2,
+            7.5,
+            11.2
+          ],
+          "aspect": 1.8363939899833055
+        },
+        "stateUnchanged": true
+      }
+    ],
+    "playerTravel": -6.0650000000000155,
+    "survivorTravel": -1.7064000000000235,
+    "recordedMedia": {
+      "file": "cue-0215.mp3",
+      "t": 1.10275,
+      "peak": 0.19845250688427207,
+      "blocks": 18
+    },
+    "recovery": {
+      "hp": 40,
+      "progress": 0,
+      "ring": false
+    },
+    "saveUnchanged": true,
+    "memoryUnchanged": true,
+    "pageErrors": [],
+    "requestFailures": []
+  },
+  {
+    "variant": "baseline",
+    "profile": "touch",
+    "browser": "158.0.8127.0",
+    "metrics": [
+      {
+        "kind": "edge",
+        "rings": [
+          {
+            "name": "gold",
+            "min": -0.07500000000000022,
+            "max": 0.030000000000000297,
+            "buried": 20,
+            "radius": 1.35,
+            "visible": true
+          },
+          {
+            "name": "recovery",
+            "min": 0.04499999999999947,
+            "max": 0.15000000000000066,
+            "buried": 0,
+            "radius": 3,
+            "visible": true
+          }
+        ],
+        "counts": {
+          "frame": 172,
+          "calls": 157,
+          "triangles": 51326,
+          "points": 0,
+          "lines": 0
+        },
+        "camera": {
+          "position": [
+            6.4,
+            7.5,
+            9.5
+          ],
+          "aspect": 0.5635838150289018
+        },
+        "stateUnchanged": true
+      },
+      {
+        "kind": "sand",
+        "rings": [
+          {
+            "name": "gold",
+            "min": 0.0299999999999997,
+            "max": 0.030000000000000297,
+            "buried": 0,
+            "radius": 1.35,
+            "visible": true
+          },
+          {
+            "name": "recovery",
+            "min": 0.14999999999999933,
+            "max": 0.15000000000000066,
+            "buried": 0,
+            "radius": 3,
+            "visible": true
+          }
+        ],
+        "counts": {
+          "frame": 222,
+          "calls": 152,
+          "triangles": 51266,
+          "points": 0,
+          "lines": 0
+        },
+        "camera": {
+          "position": [
+            13.2,
+            7.5,
+            9.5
+          ],
+          "aspect": 0.5635838150289018
+        },
+        "stateUnchanged": true
+      }
+    ],
+    "playerTravel": -7.065999999999995,
+    "survivorTravel": -2.639199999999988,
+    "recordedMedia": {
+      "file": "cue-0215.mp3",
+      "t": 0.562053,
+      "peak": 0.15944544783601886,
+      "blocks": 7
+    },
+    "recovery": {
+      "hp": 40,
+      "progress": 0,
+      "ring": false
+    },
+    "saveUnchanged": true,
+    "memoryUnchanged": true,
+    "pageErrors": [],
+    "requestFailures": []
+  },
+  {
+    "variant": "candidate",
+    "profile": "desktop",
+    "browser": "158.0.8127.0",
+    "metrics": [
+      {
+        "kind": "edge",
+        "rings": [
+          {
+            "name": "gold",
+            "min": 0.02999999999999979,
+            "max": 0.1350000000000003,
+            "buried": 0,
+            "radius": 1.35,
+            "visible": true
+          },
+          {
+            "name": "recovery",
+            "min": 0.02999999999999947,
+            "max": 0.13500000000000068,
+            "buried": 0,
+            "radius": 3,
+            "visible": true
+          }
+        ],
+        "counts": {
+          "frame": 135,
+          "calls": 153,
+          "triangles": 51278,
+          "points": 0,
+          "lines": 0
+        },
+        "camera": {
+          "position": [
+            6.4,
+            7.5,
+            11.2
+          ],
+          "aspect": 1.8363939899833055
+        },
+        "stateUnchanged": true
+      },
+      {
+        "kind": "sand",
+        "rings": [
+          {
+            "name": "gold",
+            "min": 0.0299999999999997,
+            "max": 0.030000000000000297,
+            "buried": 0,
+            "radius": 1.35,
+            "visible": true
+          },
+          {
+            "name": "recovery",
+            "min": 0.029999999999999333,
+            "max": 0.030000000000000665,
+            "buried": 0,
+            "radius": 3,
+            "visible": true
+          }
+        ],
+        "counts": {
+          "frame": 185,
+          "calls": 158,
+          "triangles": 51338,
+          "points": 0,
+          "lines": 0
+        },
+        "camera": {
+          "position": [
+            13.2,
+            7.5,
+            11.2
+          ],
+          "aspect": 1.8363939899833055
+        },
+        "stateUnchanged": true
+      }
+    ],
+    "playerTravel": -6.665999999999997,
+    "survivorTravel": -2.1863999999999955,
+    "recordedMedia": {
+      "file": "cue-0215.mp3",
+      "t": 0.528673,
+      "peak": 0.15566315878936518,
+      "blocks": 7
+    },
+    "recovery": {
+      "hp": 40,
+      "progress": 0,
+      "ring": false
+    },
+    "saveUnchanged": true,
+    "memoryUnchanged": true,
+    "pageErrors": [],
+    "requestFailures": []
+  },
+  {
+    "variant": "candidate",
+    "profile": "touch",
+    "browser": "158.0.8127.0",
+    "metrics": [
+      {
+        "kind": "edge",
+        "rings": [
+          {
+            "name": "gold",
+            "min": 0.02999999999999979,
+            "max": 0.1350000000000003,
+            "buried": 0,
+            "radius": 1.35,
+            "visible": true
+          },
+          {
+            "name": "recovery",
+            "min": 0.02999999999999947,
+            "max": 0.13500000000000068,
+            "buried": 0,
+            "radius": 3,
+            "visible": true
+          }
+        ],
+        "counts": {
+          "frame": 167,
+          "calls": 157,
+          "triangles": 51326,
+          "points": 0,
+          "lines": 0
+        },
+        "camera": {
+          "position": [
+            6.4,
+            7.5,
+            9.5
+          ],
+          "aspect": 0.5635838150289018
+        },
+        "stateUnchanged": true
+      },
+      {
+        "kind": "sand",
+        "rings": [
+          {
+            "name": "gold",
+            "min": 0.0299999999999997,
+            "max": 0.030000000000000297,
+            "buried": 0,
+            "radius": 1.35,
+            "visible": true
+          },
+          {
+            "name": "recovery",
+            "min": 0.029999999999999333,
+            "max": 0.030000000000000665,
+            "buried": 0,
+            "radius": 3,
+            "visible": true
+          }
+        ],
+        "counts": {
+          "frame": 217,
+          "calls": 152,
+          "triangles": 51266,
+          "points": 0,
+          "lines": 0
+        },
+        "camera": {
+          "position": [
+            13.2,
+            7.5,
+            9.5
+          ],
+          "aspect": 0.5635838150289018
+        },
+        "stateUnchanged": true
+      }
+    ],
+    "playerTravel": -7.533000000000047,
+    "survivorTravel": -2.8800000000000026,
+    "recordedMedia": {
+      "file": "cue-0215.mp3",
+      "t": 1.30203,
+      "peak": 0.20935725252838405,
+      "blocks": 21
+    },
+    "recovery": {
+      "hp": 40,
+      "progress": 0,
+      "ring": false
+    },
+    "saveUnchanged": true,
+    "memoryUnchanged": true,
+    "pageErrors": [],
+    "requestFailures": []
+  }
+]

@@ -1,0 +1,7 @@
+Jan 1 2027 approximately 06:57 Central — read-only GET, redirected final HTTP status/time (seconds). Availability only, not interactive map boot:
+https://bluebackgaming.com/health 200 4.201582
+https://bluebackgaming.com/kc-3d 200 2.747538
+https://bluebackgaming.com/casino-floor/truthave.html 200 2.371838
+https://bluebackgaming.com/the-don 200 2.780344
+https://bluebackgaming.com/ 200 2.377045
+GitHub main 49719230d0f95686033ebca2dd096922c32c5711; prior Azure run 53137558827 failed, separate from primary deployment. Map worker state disabled_manually. No production request beyond GET; no rollback or deployment.

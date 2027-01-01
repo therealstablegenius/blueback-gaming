@@ -1,0 +1,724 @@
+✖ existing gold data and survivor rings clear the whole existing road edge while preserving their radius and actor contact (141.78561ms)
+ℹ {"checks":96,"buried":468,"min":-0.07500000000000029,"max":0.1350000000000003,"failedCases":24,"examples":[{"kind":"civilian","ep":7,"x":5.2,"z":20,"heading":0,"min":-0.07500000000000022,"max":0.030000000000000297,"buried":18,"samples":62},{"kind":"civilian","ep":7,"x":5.2,"z":20,"heading":0.39269908169872414,"min":-0.07500000000000018,"max":0.030000000000000297,"buried":19,"samples":62},{"kind":"civilian","ep":7,"x":5.2,"z":20,"heading":1.5707963267948966,"min":-0.07499999999999984,"max":0.03000000000000012,"buried":20,"samples":62},{"kind":"civilian","ep":7,"x":-5.2,"z":20,"heading":0,"min":-0.07500000000000022,"max":0.030000000000000297,"buried":20,"samples":62}]}
+✖ original recovery ring stays near the floor on both tiers and both roles, keeps range and follows road edges (2757.776891ms)
+ℹ {"checks":40,"failedCases":40,"min":0.04499999999999933,"max":0.15000000000000066,"examples":[{"ep":1,"mode":"don","low":false,"contact":"sand","min":0.14999999999999933,"max":0.15000000000000066,"buried":0,"samples":98},{"ep":1,"mode":"don","low":false,"contact":"inside road","min":0.14999999999999933,"max":0.15000000000000066,"buried":0,"samples":98},{"ep":1,"mode":"don","low":false,"contact":"edge","min":0.14999999999999933,"max":0.15000000000000066,"buried":0,"samples":98},{"ep":1,"mode":"don","low":false,"contact":"edge","min":0.14999999999999933,"max":0.15000000000000066,"buried":0,"samples":98},{"ep":1,"mode":"don","low":false,"contact":"edge","min":0.14999999999999933,"max":0.15000000000000066,"buried":0,"samples":98}]}
+ℹ tests 2
+ℹ suites 0
+ℹ pass 0
+ℹ fail 2
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 3497.945699
+
+✖ failing tests:
+
+test at the-don-tests/marker-surface-contact.test.mjs:31:1
+✖ existing gold data and survivor rings clear the whole existing road edge while preserving their radius and actor contact (141.78561ms)
+  AssertionError [ERR_ASSERTION]: Expected values to be strictly deep-equal:
+  + actual - expected
+  
+  + [
+  +   {
+  +     buried: 18,
+  +     ep: 7,
+  +     heading: 0,
+  +     kind: 'civilian',
+  +     max: 0.030000000000000297,
+  +     min: -0.07500000000000022,
+  +     samples: 62,
+  +     x: 5.2,
+  +     z: 20
+  +   },
+  +   {
+  +     buried: 19,
+  +     ep: 7,
+  +     heading: 0.39269908169872414,
+  +     kind: 'civilian',
+  +     max: 0.030000000000000297,
+  +     min: -0.07500000000000018,
+  +     samples: 62,
+  +     x: 5.2,
+  +     z: 20
+  +   },
+  +   {
+  +     buried: 20,
+  +     ep: 7,
+  +     heading: 1.5707963267948966,
+  +     kind: 'civilian',
+  +     max: 0.03000000000000012,
+  +     min: -0.07499999999999984,
+  +     samples: 62,
+  +     x: 5.2,
+  +     z: 20
+  +   },
+  +   {
+  +     buried: 20,
+  +     ep: 7,
+  +     heading: 0,
+  +     kind: 'civilian',
+  +     max: 0.030000000000000297,
+  +     min: -0.07500000000000022,
+  +     samples: 62,
+  +     x: -5.2,
+  +     z: 20
+  +   },
+  +   {
+  +     buried: 21,
+  +     ep: 7,
+  +     heading: 0.39269908169872414,
+  +     kind: 'civilian',
+  +     max: 0.030000000000000297,
+  +     min: -0.07500000000000029,
+  +     samples: 62,
+  +     x: -5.2,
+  +     z: 20
+  +   },
+  +   {
+  +     buried: 20,
+  +     ep: 7,
+  +     heading: 1.5707963267948966,
+  +     kind: 'civilian',
+  +     max: 0.030000000000000297,
+  +     min: -0.07500000000000029,
+  +     samples: 62,
+  +     x: -5.2,
+  +     z: 20
+  +   },
+  +   {
+  +     buried: 20,
+  +     ep: 7,
+  +     heading: 0,
+  +     kind: 'civilian',
+  +     max: 0.03000000000000012,
+  +     min: -0.07499999999999984,
+  +     samples: 62,
+  +     x: 20,
+  +     z: 12.2
+  +   },
+  +   {
+  +     buried: 19,
+  +     ep: 7,
+  +     heading: 0.39269908169872414,
+  +     kind: 'civilian',
+  +     max: 0.03000000000000022,
+  +     min: -0.07499999999999993,
+  +     samples: 62,
+  +     x: 20,
+  +     z: 12.2
+  +   },
+  +   {
+  +     buried: 20,
+  +     ep: 7,
+  +     heading: 1.5707963267948966,
+  +     kind: 'civilian',
+  +     max: 0.030000000000000297,
+  +     min: -0.07500000000000022,
+  +     samples: 62,
+  +     x: 20,
+  +     z: 12.2
+  +   },
+  +   {
+  +     buried: 20,
+  +     ep: 7,
+  +     heading: 0,
+  +     kind: 'civilian',
+  +     max: 0.030000000000000297,
+  +     min: -0.07500000000000029,
+  +     samples: 62,
+  +     x: 20,
+  +     z: 3.8
+  +   },
+  +   {
+  +     buried: 19,
+  +     ep: 7,
+  +     heading: 0.39269908169872414,
+  +     kind: 'civilian',
+  +     max: 0.030000000000000297,
+  +     min: -0.07500000000000029,
+  +     samples: 62,
+  +     x: 20,
+  +     z: 3.8
+  +   },
+  +   {
+  +     buried: 18,
+  +     ep: 7,
+  +     heading: 1.5707963267948966,
+  +     kind: 'civilian',
+  +     max: 0.030000000000000297,
+  +     min: -0.07500000000000022,
+  +     samples: 62,
+  +     x: 20,
+  +     z: 3.8
+  +   },
+  +   {
+  +     buried: 18,
+  +     ep: 7,
+  +     heading: 0,
+  +     kind: 'data',
+  +     max: 0.030000000000000297,
+  +     min: -0.07500000000000022,
+  +     samples: 62,
+  +     x: 5.2,
+  +     z: 20
+  +   },
+  +   {
+  +     buried: 19,
+  +     ep: 7,
+  +     heading: 0.39269908169872414,
+  +     kind: 'data',
+  +     max: 0.030000000000000297,
+  +     min: -0.07500000000000018,
+  +     samples: 62,
+  +     x: 5.2,
+  +     z: 20
+  +   },
+  +   {
+  +     buried: 20,
+  +     ep: 7,
+  +     heading: 1.5707963267948966,
+  +     kind: 'data',
+  +     max: 0.03000000000000012,
+  +     min: -0.07499999999999984,
+  +     samples: 62,
+  +     x: 5.2,
+  +     z: 20
+  +   },
+  +   {
+  +     buried: 20,
+  +     ep: 7,
+  +     heading: 0,
+  +     kind: 'data',
+  +     max: 0.030000000000000297,
+  +     min: -0.07500000000000022,
+  +     samples: 62,
+  +     x: -5.2,
+  +     z: 20
+  +   },
+  +   {
+  +     buried: 21,
+  +     ep: 7,
+  +     heading: 0.39269908169872414,
+  +     kind: 'data',
+  +     max: 0.030000000000000297,
+  +     min: -0.07500000000000029,
+  +     samples: 62,
+  +     x: -5.2,
+  +     z: 20
+  +   },
+  +   {
+  +     buried: 20,
+  +     ep: 7,
+  +     heading: 1.5707963267948966,
+  +     kind: 'data',
+  +     max: 0.030000000000000297,
+  +     min: -0.07500000000000029,
+  +     samples: 62,
+  +     x: -5.2,
+  +     z: 20
+  +   },
+  +   {
+  +     buried: 20,
+  +     ep: 7,
+  +     heading: 0,
+  +     kind: 'data',
+  +     max: 0.03000000000000012,
+  +     min: -0.07499999999999984,
+  +     samples: 62,
+  +     x: 20,
+  +     z: 12.2
+  +   },
+  +   {
+  +     buried: 19,
+  +     ep: 7,
+  +     heading: 0.39269908169872414,
+  +     kind: 'data',
+  +     max: 0.03000000000000022,
+  +     min: -0.07499999999999993,
+  +     samples: 62,
+  +     x: 20,
+  +     z: 12.2
+  +   },
+  +   {
+  +     buried: 20,
+  +     ep: 7,
+  +     heading: 1.5707963267948966,
+  +     kind: 'data',
+  +     max: 0.030000000000000297,
+  +     min: -0.07500000000000022,
+  +     samples: 62,
+  +     x: 20,
+  +     z: 12.2
+  +   },
+  +   {
+  +     buried: 20,
+  +     ep: 7,
+  +     heading: 0,
+  +     kind: 'data',
+  +     max: 0.030000000000000297,
+  +     min: -0.07500000000000029,
+  +     samples: 62,
+  +     x: 20,
+  +     z: 3.8
+  +   },
+  +   {
+  +     buried: 19,
+  +     ep: 7,
+  +     heading: 0.39269908169872414,
+  +     kind: 'data',
+  +     max: 0.030000000000000297,
+  +     min: -0.07500000000000029,
+  +     samples: 62,
+  +     x: 20,
+  +     z: 3.8
+  +   },
+  +   {
+  +     buried: 18,
+  +     ep: 7,
+  +     heading: 1.5707963267948966,
+  +     kind: 'data',
+  +     max: 0.030000000000000297,
+  +     min: -0.07500000000000022,
+  +     samples: 62,
+  +     x: 20,
+  +     z: 3.8
+  +   }
+  + ]
+  - []
+  
+      at TestContext.<anonymous> (file:///workspace/scratch/6849d68b6473/baseline/the-don-tests/marker-surface-contact.test.mjs:52:9)
+      at Test.runInAsyncScope (node:internal/test_runner/test:882:14)
+      at Test.run (node:internal/test_runner/test:1432:25)
+      at Test.start (node:internal/test_runner/test:1292:17)
+      at startSubtestAfterBootstrap (node:internal/test_runner/harness:358:17) {
+    generatedMessage: true,
+    code: 'ERR_ASSERTION',
+    actual: [ { kind: 'civilian', ep: 7, x: 5.2, z: 20, heading: 0, min: -0.07500000000000022, max: 0.030000000000000297, buried: 18, samples: 62 }, { kind: 'civilian', ep: 7, x: 5.2, z: 20, heading: 0.39269908169872414, min: -0.07500000000000018, max: 0.030000000000000297, buried: 19, samples: 62 }, { kind: 'civilian', ep: 7, x: 5.2, z: 20, heading: 1.5707963267948966, min: -0.07499999999999984, max: 0.03000000000000012, buried: 20, samples: 62 }, { kind: 'civilian', ep: 7, x: -5.2, z: 20, heading: 0, min: -0.07500000000000022, max: 0.030000000000000297, buried: 20, samples: 62 }, { kind: 'civilian', ep: 7, x: -5.2, z: 20, heading: 0.39269908169872414, min: -0.07500000000000029, max: 0.030000000000000297, buried: 21, samples: 62 }, { kind: 'civilian', ep: 7, x: -5.2, z: 20, heading: 1.5707963267948966, min: -0.07500000000000029, max: 0.030000000000000297, buried: 20, samples: 62 }, { kind: 'civilian', ep: 7, x: 20, z: 12.2, heading: 0, min: -0.07499999999999984, max: 0.03000000000000012, buried: 20, samples: 62 }, { kind: 'civilian', ep: 7, x: 20, z: 12.2, heading: 0.39269908169872414, min: -0.07499999999999993, max: 0.03000000000000022, buried: 19, samples: 62 }, { kind: 'civilian', ep: 7, x: 20, z: 12.2, heading: 1.5707963267948966, min: -0.07500000000000022, max: 0.030000000000000297, buried: 20, samples: 62 }, { kind: 'civilian', ep: 7, x: 20, z: 3.8, heading: 0, min: -0.07500000000000029, max: 0.030000000000000297, buried: 20, samples: 62 }, { kind: 'civilian', ep: 7, x: 20, z: 3.8, heading: 0.39269908169872414, min: -0.07500000000000029, max: 0.030000000000000297, buried: 19, samples: 62 }, { kind: 'civilian', ep: 7, x: 20, z: 3.8, heading: 1.5707963267948966, min: -0.07500000000000022, max: 0.030000000000000297, buried: 18, samples: 62 }, { kind: 'data', ep: 7, x: 5.2, z: 20, heading: 0, min: -0.07500000000000022, max: 0.030000000000000297, buried: 18, samples: 62 }, { kind: 'data', ep: 7, x: 5.2, z: 20, heading: 0.39269908169872414, min: -0.07500000000000018, max: 0.030000000000000297, buried: 19, samples: 62 }, { kind: 'data', ep: 7, x: 5.2, z: 20, heading: 1.5707963267948966, min: -0.07499999999999984, max: 0.03000000000000012, buried: 20, samples: 62 }, { kind: 'data', ep: 7, x: -5.2, z: 20, heading: 0, min: -0.07500000000000022, max: 0.030000000000000297, buried: 20, samples: 62 }, { kind: 'data', ep: 7, x: -5.2, z: 20, heading: 0.39269908169872414, min: -0.07500000000000029, max: 0.030000000000000297, buried: 21, samples: 62 }, { kind: 'data', ep: 7, x: -5.2, z: 20, heading: 1.5707963267948966, min: -0.07500000000000029, max: 0.030000000000000297, buried: 20, samples: 62 }, { kind: 'data', ep: 7, x: 20, z: 12.2, heading: 0, min: -0.07499999999999984, max: 0.03000000000000012, buried: 20, samples: 62 }, { kind: 'data', ep: 7, x: 20, z: 12.2, heading: 0.39269908169872414, min: -0.07499999999999993, max: 0.03000000000000022, buried: 19, samples: 62 }, { kind: 'data', ep: 7, x: 20, z: 12.2, heading: 1.5707963267948966, min: -0.07500000000000022, max: 0.030000000000000297, buried: 20, samples: 62 }, { kind: 'data', ep: 7, x: 20, z: 3.8, heading: 0, min: -0.07500000000000029, max: 0.030000000000000297, buried: 20, samples: 62 }, { kind: 'data', ep: 7, x: 20, z: 3.8, heading: 0.39269908169872414, min: -0.07500000000000029, max: 0.030000000000000297, buried: 19, samples: 62 }, { kind: 'data', ep: 7, x: 20, z: 3.8, heading: 1.5707963267948966, min: -0.07500000000000022, max: 0.030000000000000297, buried: 18, samples: 62 } ],
+    expected: [],
+    operator: 'deepStrictEqual',
+    diff: 'simple'
+  }
+
+test at the-don-tests/marker-surface-contact.test.mjs:54:1
+✖ original recovery ring stays near the floor on both tiers and both roles, keeps range and follows road edges (2757.776891ms)
+  AssertionError [ERR_ASSERTION]: Expected values to be strictly deep-equal:
+  + actual - expected
+  
+  + [
+  +   {
+  +     buried: 0,
+  +     contact: 'sand',
+  +     ep: 1,
+  +     low: false,
+  +     max: 0.15000000000000066,
+  +     min: 0.14999999999999933,
+  +     mode: 'don',
+  +     samples: 98
+  +   },
+  +   {
+  +     buried: 0,
+  +     contact: 'inside road',
+  +     ep: 1,
+  +     low: false,
+  +     max: 0.15000000000000066,
+  +     min: 0.14999999999999933,
+  +     mode: 'don',
+  +     samples: 98
+  +   },
+  +   {
+  +     buried: 0,
+  +     contact: 'edge',
+  +     ep: 1,
+  +     low: false,
+  +     max: 0.15000000000000066,
+  +     min: 0.14999999999999933,
+  +     mode: 'don',
+  +     samples: 98
+  +   },
+  +   {
+  +     buried: 0,
+  +     contact: 'edge',
+  +     ep: 1,
+  +     low: false,
+  +     max: 0.15000000000000066,
+  +     min: 0.14999999999999933,
+  +     mode: 'don',
+  +     samples: 98
+  +   },
+  +   {
+  +     buried: 0,
+  +     contact: 'edge',
+  +     ep: 1,
+  +     low: false,
+  +     max: 0.15000000000000066,
+  +     min: 0.14999999999999933,
+  +     mode: 'don',
+  +     samples: 98
+  +   },
+  +   {
+  +     buried: 0,
+  +     contact: 'sand',
+  +     ep: 1,
+  +     low: true,
+  +     max: 0.15000000000000066,
+  +     min: 0.14999999999999933,
+  +     mode: 'don',
+  +     samples: 98
+  +   },
+  +   {
+  +     buried: 0,
+  +     contact: 'inside road',
+  +     ep: 1,
+  +     low: true,
+  +     max: 0.15000000000000066,
+  +     min: 0.14999999999999933,
+  +     mode: 'don',
+  +     samples: 98
+  +   },
+  +   {
+  +     buried: 0,
+  +     contact: 'edge',
+  +     ep: 1,
+  +     low: true,
+  +     max: 0.15000000000000066,
+  +     min: 0.14999999999999933,
+  +     mode: 'don',
+  +     samples: 98
+  +   },
+  +   {
+  +     buried: 0,
+  +     contact: 'edge',
+  +     ep: 1,
+  +     low: true,
+  +     max: 0.15000000000000066,
+  +     min: 0.14999999999999933,
+  +     mode: 'don',
+  +     samples: 98
+  +   },
+  +   {
+  +     buried: 0,
+  +     contact: 'edge',
+  +     ep: 1,
+  +     low: true,
+  +     max: 0.15000000000000066,
+  +     min: 0.14999999999999933,
+  +     mode: 'don',
+  +     samples: 98
+  +   },
+  +   {
+  +     buried: 0,
+  +     contact: 'sand',
+  +     ep: 1,
+  +     low: false,
+  +     max: 0.15000000000000066,
+  +     min: 0.14999999999999933,
+  +     mode: 'ally',
+  +     samples: 98
+  +   },
+  +   {
+  +     buried: 0,
+  +     contact: 'inside road',
+  +     ep: 1,
+  +     low: false,
+  +     max: 0.15000000000000066,
+  +     min: 0.14999999999999933,
+  +     mode: 'ally',
+  +     samples: 98
+  +   },
+  +   {
+  +     buried: 0,
+  +     contact: 'edge',
+  +     ep: 1,
+  +     low: false,
+  +     max: 0.15000000000000066,
+  +     min: 0.14999999999999933,
+  +     mode: 'ally',
+  +     samples: 98
+  +   },
+  +   {
+  +     buried: 0,
+  +     contact: 'edge',
+  +     ep: 1,
+  +     low: false,
+  +     max: 0.15000000000000066,
+  +     min: 0.14999999999999933,
+  +     mode: 'ally',
+  +     samples: 98
+  +   },
+  +   {
+  +     buried: 0,
+  +     contact: 'edge',
+  +     ep: 1,
+  +     low: false,
+  +     max: 0.15000000000000066,
+  +     min: 0.14999999999999933,
+  +     mode: 'ally',
+  +     samples: 98
+  +   },
+  +   {
+  +     buried: 0,
+  +     contact: 'sand',
+  +     ep: 1,
+  +     low: true,
+  +     max: 0.15000000000000066,
+  +     min: 0.14999999999999933,
+  +     mode: 'ally',
+  +     samples: 98
+  +   },
+  +   {
+  +     buried: 0,
+  +     contact: 'inside road',
+  +     ep: 1,
+  +     low: true,
+  +     max: 0.15000000000000066,
+  +     min: 0.14999999999999933,
+  +     mode: 'ally',
+  +     samples: 98
+  +   },
+  +   {
+  +     buried: 0,
+  +     contact: 'edge',
+  +     ep: 1,
+  +     low: true,
+  +     max: 0.15000000000000066,
+  +     min: 0.14999999999999933,
+  +     mode: 'ally',
+  +     samples: 98
+  +   },
+  +   {
+  +     buried: 0,
+  +     contact: 'edge',
+  +     ep: 1,
+  +     low: true,
+  +     max: 0.15000000000000066,
+  +     min: 0.14999999999999933,
+  +     mode: 'ally',
+  +     samples: 98
+  +   },
+  +   {
+  +     buried: 0,
+  +     contact: 'edge',
+  +     ep: 1,
+  +     low: true,
+  +     max: 0.15000000000000066,
+  +     min: 0.14999999999999933,
+  +     mode: 'ally',
+  +     samples: 98
+  +   },
+  +   {
+  +     buried: 0,
+  +     contact: 'sand',
+  +     ep: 7,
+  +     low: false,
+  +     max: 0.15000000000000066,
+  +     min: 0.14999999999999933,
+  +     mode: 'don',
+  +     samples: 98
+  +   },
+  +   {
+  +     buried: 0,
+  +     contact: 'inside road',
+  +     ep: 7,
+  +     low: false,
+  +     max: 0.045000000000000664,
+  +     min: 0.04499999999999933,
+  +     mode: 'don',
+  +     samples: 98
+  +   },
+  +   {
+  +     buried: 0,
+  +     contact: 'edge',
+  +     ep: 7,
+  +     low: false,
+  +     max: 0.15000000000000066,
+  +     min: 0.044999999999999415,
+  +     mode: 'don',
+  +     samples: 98
+  +   },
+  +   {
+  +     buried: 0,
+  +     contact: 'edge',
+  +     ep: 7,
+  +     low: false,
+  +     max: 0.15000000000000066,
+  +     min: 0.044999999999999415,
+  +     mode: 'don',
+  +     samples: 98
+  +   },
+  +   {
+  +     buried: 0,
+  +     contact: 'edge',
+  +     ep: 7,
+  +     low: false,
+  +     max: 0.1500000000000003,
+  +     min: 0.04500000000000033,
+  +     mode: 'don',
+  +     samples: 98
+  +   },
+  +   {
+  +     buried: 0,
+  +     contact: 'sand',
+  +     ep: 7,
+  +     low: true,
+  +     max: 0.15000000000000066,
+  +     min: 0.14999999999999933,
+  +     mode: 'don',
+  +     samples: 98
+  +   },
+  +   {
+  +     buried: 0,
+  +     contact: 'inside road',
+  +     ep: 7,
+  +     low: true,
+  +     max: 0.045000000000000664,
+  +     min: 0.04499999999999933,
+  +     mode: 'don',
+  +     samples: 98
+  +   },
+  +   {
+  +     buried: 0,
+  +     contact: 'edge',
+  +     ep: 7,
+  +     low: true,
+  +     max: 0.15000000000000066,
+  +     min: 0.044999999999999415,
+  +     mode: 'don',
+  +     samples: 98
+  +   },
+  +   {
+  +     buried: 0,
+  +     contact: 'edge',
+  +     ep: 7,
+  +     low: true,
+  +     max: 0.15000000000000066,
+  +     min: 0.044999999999999415,
+  +     mode: 'don',
+  +     samples: 98
+  +   },
+  +   {
+  +     buried: 0,
+  +     contact: 'edge',
+  +     ep: 7,
+  +     low: true,
+  +     max: 0.1500000000000003,
+  +     min: 0.04500000000000033,
+  +     mode: 'don',
+  +     samples: 98
+  +   },
+  +   {
+  +     buried: 0,
+  +     contact: 'sand',
+  +     ep: 7,
+  +     low: false,
+  +     max: 0.15000000000000066,
+  +     min: 0.14999999999999933,
+  +     mode: 'ally',
+  +     samples: 98
+  +   },
+  +   {
+  +     buried: 0,
+  +     contact: 'inside road',
+  +     ep: 7,
+  +     low: false,
+  +     max: 0.045000000000000664,
+  +     min: 0.04499999999999933,
+  +     mode: 'ally',
+  +     samples: 98
+  +   },
+  +   {
+  +     buried: 0,
+  +     contact: 'edge',
+  +     ep: 7,
+  +     low: false,
+  +     max: 0.15000000000000066,
+  +     min: 0.044999999999999415,
+  +     mode: 'ally',
+  +     samples: 98
+  +   },
+  +   {
+  +     buried: 0,
+  +     contact: 'edge',
+  +     ep: 7,
+  +     low: false,
+  +     max: 0.15000000000000066,
+  +     min: 0.044999999999999415,
+  +     mode: 'ally',
+  +     samples: 98
+  +   },
+  +   {
+  +     buried: 0,
+  +     contact: 'edge',
+  +     ep: 7,
+  +     low: false,
+  +     max: 0.1500000000000003,
+  +     min: 0.04500000000000033,
+  +     mode: 'ally',
+  +     samples: 98
+  +   },
+  +   {
+  +     buried: 0,
+  +     contact: 'sand',
+  +     ep: 7,
+  +     low: true,
+  +     max: 0.15000000000000066,
+  +     min: 0.14999999999999933,
+  +     mode: 'ally',
+  +     samples: 98
+  +   },
+  +   {
+  +     buried: 0,
+  +     contact: 'inside road',
+  +     ep: 7,
+  +     low: true,
+  +     max: 0.045000000000000664,
+  +     min: 0.04499999999999933,
+  +     mode: 'ally',
+  +     samples: 98
+  +   },
+  +   {
+  +     buried: 0,
+  +     contact: 'edge',
+  +     ep: 7,
+  +     low: true,
+  +     max: 0.15000000000000066,
+  +     min: 0.044999999999999415,
+  +     mode: 'ally',
+  +     samples: 98
+  +   },
+  +   {
+  +     buried: 0,
+  +     contact: 'edge',
+  +     ep: 7,
+  +     low: true,
+  +     max: 0.15000000000000066,
+  +     min: 0.044999999999999415,
+  +     mode: 'ally',
+  +     samples: 98
+  +   },
+  +   {
+  +     buried: 0,
+  +     contact: 'edge',
+  +     ep: 7,
+  +     low: true,
+  +     max: 0.1500000000000003,
+  +     min: 0.04500000000000033,
+  +     mode: 'ally',
+  +     samples: 98
+  +   }
+  + ]
+  - []
+  
+      at TestContext.<anonymous> (file:///workspace/scratch/6849d68b6473/baseline/the-don-tests/marker-surface-contact.test.mjs:78:40)
+      at Test.runInAsyncScope (node:internal/test_runner/test:882:14)
+      at Test.run (node:internal/test_runner/test:1432:25)
+      at Test.processPendingSubtests (node:internal/test_runner/test:1004:18)
+      at Test.postRun (node:internal/test_runner/test:1572:19)
+      at Test.run (node:internal/test_runner/test:1497:12)
+      at async startSubtestAfterBootstrap (node:internal/test_runner/harness:358:3) {
+    generatedMessage: true,
+    code: 'ERR_ASSERTION',
+    actual: [ { ep: 1, mode: 'don', low: false, contact: 'sand', min: 0.14999999999999933, max: 0.15000000000000066, buried: 0, samples: 98 }, { ep: 1, mode: 'don', low: false, contact: 'inside road', min: 0.14999999999999933, max: 0.15000000000000066, buried: 0, samples: 98 }, { ep: 1, mode: 'don', low: false, contact: 'edge', min: 0.14999999999999933, max: 0.15000000000000066, buried: 0, samples: 98 }, { ep: 1, mode: 'don', low: false, contact: 'edge', min: 0.14999999999999933, max: 0.15000000000000066, buried: 0, samples: 98 }, { ep: 1, mode: 'don', low: false, contact: 'edge', min: 0.14999999999999933, max: 0.15000000000000066, buried: 0, samples: 98 }, { ep: 1, mode: 'don', low: true, contact: 'sand', min: 0.14999999999999933, max: 0.15000000000000066, buried: 0, samples: 98 }, { ep: 1, mode: 'don', low: true, contact: 'inside road', min: 0.14999999999999933, max: 0.15000000000000066, buried: 0, samples: 98 }, { ep: 1, mode: 'don', low: true, contact: 'edge', min: 0.14999999999999933, max: 0.15000000000000066, buried: 0, samples: 98 }, { ep: 1, mode: 'don', low: true, contact: 'edge', min: 0.14999999999999933, max: 0.15000000000000066, buried: 0, samples: 98 }, { ep: 1, mode: 'don', low: true, contact: 'edge', min: 0.14999999999999933, max: 0.15000000000000066, buried: 0, samples: 98 }, { ep: 1, mode: 'ally', low: false, contact: 'sand', min: 0.14999999999999933, max: 0.15000000000000066, buried: 0, samples: 98 }, { ep: 1, mode: 'ally', low: false, contact: 'inside road', min: 0.14999999999999933, max: 0.15000000000000066, buried: 0, samples: 98 }, { ep: 1, mode: 'ally', low: false, contact: 'edge', min: 0.14999999999999933, max: 0.15000000000000066, buried: 0, samples: 98 }, { ep: 1, mode: 'ally', low: false, contact: 'edge', min: 0.14999999999999933, max: 0.15000000000000066, buried: 0, samples: 98 }, { ep: 1, mode: 'ally', low: false, contact: 'edge', min: 0.14999999999999933, max: 0.15000000000000066, buried: 0, samples: 98 }, { ep: 1, mode: 'ally', low: true, contact: 'sand', min: 0.14999999999999933, max: 0.15000000000000066, buried: 0, samples: 98 }, { ep: 1, mode: 'ally', low: true, contact: 'inside road', min: 0.14999999999999933, max: 0.15000000000000066, buried: 0, samples: 98 }, { ep: 1, mode: 'ally', low: true, contact: 'edge', min: 0.14999999999999933, max: 0.15000000000000066, buried: 0, samples: 98 }, { ep: 1, mode: 'ally', low: true, contact: 'edge', min: 0.14999999999999933, max: 0.15000000000000066, buried: 0, samples: 98 }, { ep: 1, mode: 'ally', low: true, contact: 'edge', min: 0.14999999999999933, max: 0.15000000000000066, buried: 0, samples: 98 }, { ep: 7, mode: 'don', low: false, contact: 'sand', min: 0.14999999999999933, max: 0.15000000000000066, buried: 0, samples: 98 }, { ep: 7, mode: 'don', low: false, contact: 'inside road', min: 0.04499999999999933, max: 0.045000000000000664, buried: 0, samples: 98 }, { ep: 7, mode: 'don', low: false, contact: 'edge', min: 0.044999999999999415, max: 0.15000000000000066, buried: 0, samples: 98 }, { ep: 7, mode: 'don', low: false, contact: 'edge', min: 0.044999999999999415, max: 0.15000000000000066, buried: 0, samples: 98 }, { ep: 7, mode: 'don', low: false, contact: 'edge', min: 0.04500000000000033, max: 0.1500000000000003, buried: 0, samples: 98 }, { ep: 7, mode: 'don', low: true, contact: 'sand', min: 0.14999999999999933, max: 0.15000000000000066, buried: 0, samples: 98 }, { ep: 7, mode: 'don', low: true, contact: 'inside road', min: 0.04499999999999933, max: 0.045000000000000664, buried: 0, samples: 98 }, { ep: 7, mode: 'don', low: true, contact: 'edge', min: 0.044999999999999415, max: 0.15000000000000066, buried: 0, samples: 98 }, { ep: 7, mode: 'don', low: true, contact: 'edge', min: 0.044999999999999415, max: 0.15000000000000066, buried: 0, samples: 98 }, { ep: 7, mode: 'don', low: true, contact: 'edge', min: 0.04500000000000033, max: 0.1500000000000003, buried: 0, samples: 98 }, { ep: 7, mode: 'ally', low: false, contact: 'sand', min: 0.14999999999999933, max: 0.15000000000000066, buried: 0, samples: 98 }, { ep: 7, mode: 'ally', low: false, contact: 'inside road', min: 0.04499999999999933, max: 0.045000000000000664, buried: 0, samples: 98 }, { ep: 7, mode: 'ally', low: false, contact: 'edge', min: 0.044999999999999415, max: 0.15000000000000066, buried: 0, samples: 98 }, { ep: 7, mode: 'ally', low: false, contact: 'edge', min: 0.044999999999999415, max: 0.15000000000000066, buried: 0, samples: 98 }, { ep: 7, mode: 'ally', low: false, contact: 'edge', min: 0.04500000000000033, max: 0.1500000000000003, buried: 0, samples: 98 }, { ep: 7, mode: 'ally', low: true, contact: 'sand', min: 0.14999999999999933, max: 0.15000000000000066, buried: 0, samples: 98 }, { ep: 7, mode: 'ally', low: true, contact: 'inside road', min: 0.04499999999999933, max: 0.045000000000000664, buried: 0, samples: 98 }, { ep: 7, mode: 'ally', low: true, contact: 'edge', min: 0.044999999999999415, max: 0.15000000000000066, buried: 0, samples: 98 }, { ep: 7, mode: 'ally', low: true, contact: 'edge', min: 0.044999999999999415, max: 0.15000000000000066, buried: 0, samples: 98 }, { ep: 7, mode: 'ally', low: true, contact: 'edge', min: 0.04500000000000033, max: 0.1500000000000003, buried: 0, samples: 98 } ],
+    expected: [],
+    operator: 'deepStrictEqual',
+    diff: 'simple'
+  }

@@ -1,0 +1,441 @@
+[
+  {
+    "name": "deploy-azure.yml",
+    "ref": "49719230d0f95686033ebca2dd096922c32c5711",
+    "sha": "8f89adea795d554b68d193a7144aa66c1ebd32d0",
+    "trigger": "name: Deploy casino to Azure\n\n# Separate from the Cloudflare deploy. Every push builds and tests the real\n# container; only main deploys, and only once azure/setup.sh has been run and\n# its values are saved as repository variables.\non:\n  push:\n    branches: [main, 'azure-**']\n  workflow_dispatch:\n\nconcurrency:\n  group: deploy-azure-${{ github.ref }}\n  cancel-in-progress: false\n\npermissions:\n  contents: read\n\njobs:\n  check:\n    runs-on: ubuntu-latest\n    timeout-minutes: 30\n    steps:\n      - uses: actions/checkout@v4\n      - uses: actions/setup-node@v4\n        with:",
+    "deployLines": [
+      "name: Deploy casino to Azure",
+      "# Separate from the Cloudflare deploy. Every push builds and tests the real",
+      "# container; only main deploys, and only once azure/setup.sh has been run and",
+      "  group: deploy-azure-${{ github.ref }}",
+      "  deploy:",
+      "    if: github.ref == 'refs/heads/main' && vars.AZURE_CLIENT_ID != ''",
+      "    environment:",
+      "          { echo '#!/bin/bash'; for v in IMAGE RADIO_IMAGE STORAGE REGISTRY PUBLIC_HOST; do printf '%s=%q\\n' \"$v\" \"${!v}\"; done; tail -n +2 azure/vm-deploy.sh; } > /tmp/deploy.sh",
+      "          az vm run-command invoke -g \"$GROUP\" -n blueback-vm --command-id RunShellScript --scripts @/tmp/deploy.sh --query 'value[0].message' -o tsv | tee /tmp/out.txt",
+      "          grep -q BLUEBACK_DEPLOY_OK /tmp/out.txt"
+    ]
+  },
+  {
+    "name": "deploy-school-simulators.yml",
+    "ref": "49719230d0f95686033ebca2dd096922c32c5711",
+    "sha": "83c849a92297af9c509fb0c543ed4dc392fdd6f2",
+    "trigger": "name: Deploy school simulators only\non:\n  push:\n    branches: ['school/reconcile-main-20261230']\n    paths:\n      - 'school-simulators/**'\n      - 'institute/**'\n      - 'axiom0-casino/floor/*-school.*'\n      - 'wrangler.school-simulators*.jsonc'\n      - '.github/workflows/deploy-school-simulators.yml'\n  workflow_dispatch:\npermissions:\n  contents: read\nconcurrency:\n  group: deploy-blueback-school-simulators\n  cancel-in-progress: false\njobs:\n  publish-school:\n    if: github.ref == 'refs/heads/school/reconcile-main-20261230' || github.ref == 'refs/heads/main'\n    runs-on: ubuntu-latest\n    timeout-minutes: 25\n    steps:\n      - uses: actions/checkout@v4\n      - uses: actions/setup-node@v4\n        with:",
+    "deployLines": [
+      "name: Deploy school simulators only",
+      "      - 'wrangler.school-simulators*.jsonc'",
+      "      - '.github/workflows/deploy-school-simulators.yml'",
+      "  group: deploy-blueback-school-simulators",
+      "  publish-school:",
+      "    if: github.ref == 'refs/heads/school/reconcile-main-20261230' || github.ref == 'refs/heads/main'",
+      "      - name: Deploy isolated school Worker only",
+      "          WRANGLER_SEND_METRICS: 'false'",
+      "          npx wrangler deploy --config wrangler.school-simulators.jsonc",
+      "      - name: Verify published campus and laboratory"
+    ]
+  },
+  {
+    "name": "graphics-aerospace-npc.yml",
+    "ref": "49719230d0f95686033ebca2dd096922c32c5711",
+    "sha": "b12ed6ed86a1d6f95edc9d1e88e63fe1ceef1363",
+    "trigger": "name: KC3D optional civil NPC aerospace\non:\n  pull_request:\n    paths:\n      - 'axiom0-casino/floor/npc-aerospace-core.js'\n      - 'axiom0-casino/floor/kc-air-npcs.js'\n      - 'axiom0-casino/floor/kc-3d.js'\n      - 'axiom0-casino/floor/kc-3d.html'\n      - 'deploy/check-kc-air-npcs.mjs'\n      - '.github/workflows/graphics-aerospace-npc.yml'\npermissions:\n  contents: read\nconcurrency:\n  group: graphics-air-npc-${{ github.ref }}\n  cancel-in-progress: true\njobs:\n  checks:\n    if: github.head_ref == 'graphics/aerospace-npc-20261225'\n    runs-on: ubuntu-24.04\n    timeout-minutes: 25\n    steps:\n      - uses: actions/checkout@v4\n      - uses: actions/setup-node@v4\n        with:\n          node-version: 24",
+    "deployLines": [
+      "      - 'deploy/check-kc-air-npcs.mjs'",
+      "    if: github.head_ref == 'graphics/aerospace-npc-20261225'",
+      "      - run: node deploy/check-kc-air-npcs.mjs",
+      "        if: always()",
+      "      - uses: actions/upload-artifact@v4",
+      "        if: always()"
+    ]
+  },
+  {
+    "name": "anatomy-build.yml",
+    "ref": "49719230d0f95686033ebca2dd096922c32c5711",
+    "sha": "b3ffc63391301558af70483e7c0d6ddb8cac3bc8",
+    "trigger": "# Builds the 3D human body for the Blueback Institute anatomy explorer from\n# BodyParts3D (© The Database Center for Life Science, CC BY 4.0).\n# Howard approved (Dec 25, 2026) having GitHub's runners download the public\n# source data; only the compact converted .glb files are committed.\nname: Anatomy build\non:\n  workflow_dispatch:\n    inputs:\n      mode: {description: 'probe (list the data) or build', default: 'probe'}\npermissions:\n  contents: write\nconcurrency: {group: anatomy-build, cancel-in-progress: false}\njobs:\n  anatomy:\n    runs-on: ubuntu-latest\n    timeout-minutes: 40\n    steps:\n      - uses: actions/checkout@v4\n      - uses: actions/setup-node@v4\n        with: {node-version: 24}\n      - name: Download BodyParts3D 4.0 (PART-OF tree)\n        run: |\n          set -e\n          mkdir -p /tmp/bp3d && cd /tmp/bp3d\n          base=https://dbarchive.biosciencedbc.jp/data/bodyparts3d/LATEST",
+    "deployLines": [
+      "        if: inputs.mode == 'build'",
+      "        if: inputs.mode == 'build'"
+    ]
+  },
+  {
+    "name": "deploy-casino.yml",
+    "ref": "49719230d0f95686033ebca2dd096922c32c5711",
+    "sha": "a24656f95d521730528980c52326a62c5711876b",
+    "trigger": "name: Deploy casino (bluebackgaming worker)\n\non:\n  # Production is a single deliberate release lane. Monitoring and main pushes cannot publish.\n  workflow_dispatch:\n    inputs:\n      expected_sha:\n        description: 'Full 40-character reviewed main commit SHA to deploy'\n        required: true\n        type: string\n\npermissions:\n  contents: read\n\nconcurrency:\n  group: deploy-bluebackgaming\n  cancel-in-progress: false\n\njobs:\n  deploy:\n    runs-on: ubuntu-latest\n    timeout-minutes: 20\n    steps:\n      - uses: actions/checkout@v4\n",
+    "deployLines": [
+      "name: Deploy casino (bluebackgaming worker)",
+      "  # Production is a single deliberate release lane. Monitoring and main pushes cannot publish.",
+      "        description: 'Full 40-character reviewed main commit SHA to deploy'",
+      "  group: deploy-bluebackgaming",
+      "  deploy:",
+      "      - name: Build, test and deploy",
+      "          WRANGLER_SEND_METRICS: \"false\"",
+      "        run: npm run deploy:casino"
+    ]
+  },
+  {
+    "name": "court-audit-gate.yml",
+    "ref": "49719230d0f95686033ebca2dd096922c32c5711",
+    "sha": "11b43dd95d5930a7e26d24828931344681c924b2",
+    "trigger": "name: Fictional Court Audit Gate\non:\n  pull_request:\n    paths:\n      - \"sim/court/**\"\n      - \".github/workflows/court-audit-gate.yml\"\n      - \"package-lock.json\"\n      - \"package.json\"\n  push:\n    branches: [main]\n    paths:\n      - \"sim/court/**\"\n      - \".github/workflows/court-audit-gate.yml\"\n      - \"package-lock.json\"\n      - \"package.json\"\npermissions:\n  contents: read\njobs:\n  audit-and-test:\n    runs-on: ubuntu-latest\n    timeout-minutes: 10\n    steps:\n      - uses: actions/checkout@v4\n      - uses: actions/setup-node@v4\n        with:",
+    "deployLines": []
+  },
+  {
+    "name": "graphics-i70-focus.yml",
+    "ref": "49719230d0f95686033ebca2dd096922c32c5711",
+    "sha": "9d4edad576834d0174773690b7c9385691b56de6",
+    "trigger": "name: I-70 focus and input paired gate\non:\n  pull_request:\n    paths:\n      - 'axiom0-casino/floor/i70.js'\n      - 'deploy/test-i70-focus.mjs'\n      - 'deploy/i70-focus-pair.mjs'\n      - '.github/workflows/graphics-i70-focus.yml'\npermissions:\n  contents: read\nconcurrency:\n  group: i70-focus-${{ github.ref }}\n  cancel-in-progress: true\njobs:\n  paired:\n    if: github.head_ref == 'graphics/i70-focus-input-20261225-sync'\n    runs-on: ubuntu-24.04\n    timeout-minutes: 30\n    steps:\n      - uses: actions/checkout@v4\n      - uses: actions/setup-node@v4\n        with:\n          node-version: 24\n      - run: npm install --no-audit --no-fund\n      - run: npm ci",
+    "deployLines": [
+      "      - 'deploy/test-i70-focus.mjs'",
+      "      - 'deploy/i70-focus-pair.mjs'",
+      "    if: github.head_ref == 'graphics/i70-focus-input-20261225-sync'",
+      "          if node deploy/test-i70-focus.mjs /tmp/i70-before.js > /tmp/i70-before.log 2>&1; then cat /tmp/i70-before.log; exit 1; fi",
+      "      - run: node deploy/test-i70-focus.mjs",
+      "      - run: node deploy/i70-focus-pair.mjs",
+      "      - uses: actions/upload-artifact@v4",
+      "        if: always()"
+    ]
+  },
+  {
+    "name": "graphics-doobe-classroom.yml",
+    "ref": "49719230d0f95686033ebca2dd096922c32c5711",
+    "sha": "b23b6e14a8df923534b71fe0dc5e7163d7223843",
+    "trigger": "name: Mr DooBeFlunkin classroom visual pair\non:\n  pull_request:\n    paths:\n      - 'axiom0-casino/floor/story-engine.js'\n      - 'axiom0-casino/floor/doobeflunkin.html'\n      - 'axiom0-casino/floor/misfits.css'\n      - 'deploy/check-doobe-classroom.mjs'\n      - '.github/workflows/graphics-doobe-classroom.yml'\npermissions:\n  contents: read\nconcurrency:\n  group: doobe-classroom-${{ github.ref }}\n  cancel-in-progress: true\njobs:\n  pair:\n    if: github.head_ref == 'graphics/doobeflunkin-classroom-20261225'\n    runs-on: ubuntu-24.04\n    timeout-minutes: 25\n    steps:\n      - uses: actions/checkout@v4\n      - uses: actions/setup-node@v4\n        with:\n          node-version: 24\n      - run: npm install --no-audit --no-fund",
+    "deployLines": [
+      "      - 'deploy/check-doobe-classroom.mjs'",
+      "    if: github.head_ref == 'graphics/doobeflunkin-classroom-20261225'",
+      "      - run: node deploy/check-doobe-classroom.mjs",
+      "      - uses: actions/upload-artifact@v4",
+      "        if: always()"
+    ]
+  },
+  {
+    "name": "graphics-floor-domino.yml",
+    "ref": "49719230d0f95686033ebca2dd096922c32c5711",
+    "sha": "90b368982dc91363e562cad2076cf7e3a426afcf",
+    "trigger": "name: Floor domino face and navigation\non:\n  pull_request:\n    paths:\n      - 'axiom0-casino/floor/dominoes.js'\n      - 'axiom0-casino/floor/floor.css'\n      - 'deploy/check-floor-domino-*.mjs'\n      - '.github/workflows/graphics-floor-domino.yml'\npermissions:\n  contents: read\nconcurrency:\n  group: floor-domino-${{ github.ref }}\n  cancel-in-progress: true\njobs:\n  pair:\n    if: github.head_ref == 'graphics/floor-domino-current-20261225'\n    runs-on: ubuntu-24.04\n    timeout-minutes: 25\n    steps:\n      - uses: actions/checkout@v4\n      - uses: actions/setup-node@v4\n        with:\n          node-version: 24\n      - run: npm install --no-audit --no-fund\n      - run: npm ci && npx playwright install --with-deps chromium",
+    "deployLines": [
+      "      - 'deploy/check-floor-domino-*.mjs'",
+      "    if: github.head_ref == 'graphics/floor-domino-current-20261225'",
+      "      - run: node deploy/check-floor-domino-faces.mjs",
+      "      - run: node deploy/check-floor-domino-app.mjs",
+      "      - uses: actions/upload-artifact@v4",
+      "        if: always()"
+    ]
+  },
+  {
+    "name": "graphics-bullet-cab.yml",
+    "ref": "49719230d0f95686033ebca2dd096922c32c5711",
+    "sha": "9d4060084b9c85c66b54759131eee8ccc0f1d47c",
+    "trigger": "name: Show-Me Bullet cab display regression\non:\n  pull_request:\n    paths:\n      - 'axiom0-casino/floor/bullet-cab.js'\n      - 'deploy/bullet-cab-paired.mjs'\n      - '.github/workflows/graphics-bullet-cab.yml'\npermissions:\n  contents: read\njobs:\n  train:\n    if: github.head_ref == 'graphics/bullet-cab-display-20261225-refresh'\n    runs-on: ubuntu-24.04\n    timeout-minutes: 20\n    steps:\n      - uses: actions/checkout@v4\n        with:\n          fetch-depth: 0\n      - uses: actions/setup-node@v4\n        with:\n          node-version: 24\n      - run: npm install --no-audit --no-fund\n      - run: npm ci\n        working-directory: engine/axiom\n      - run: npx playwright install --with-deps chromium",
+    "deployLines": [
+      "      - 'deploy/bullet-cab-paired.mjs'",
+      "    if: github.head_ref == 'graphics/bullet-cab-display-20261225-refresh'",
+      "          node deploy/bullet-cab-paired.mjs",
+      "      - uses: actions/upload-artifact@v4",
+      "        if: always()"
+    ]
+  },
+  {
+    "name": "graphics-gate.yml",
+    "ref": "49719230d0f95686033ebca2dd096922c32c5711",
+    "sha": "afa7e9edd0c9dcd845a972ec73f5eb068baaf02d",
+    "trigger": "name: Graphics gate (AXIOM pipeline)\n\n# Rebuilds the compressed assets and re-renders fixed views on every pull request that touches the\n# graphics pipeline or its source models. A visible change fails the check until the new baseline is\n# reviewed and committed. This never deploys anything.\non:\n  pull_request:\n    paths:\n      - 'engine/axiom/**'\n      - 'assets/photoreal/**'\n      - 'axiom0-casino/floor/kc3d/*.glb'\n      - '.github/workflows/graphics-gate.yml'\n  workflow_dispatch:\n\npermissions:\n  contents: read\n\nconcurrency:\n  group: graphics-gate-${{ github.ref }}\n  cancel-in-progress: true\n\njobs:\n  gate:\n    runs-on: ubuntu-latest\n    timeout-minutes: 40",
+    "deployLines": [
+      "# reviewed and committed. This never deploys anything.",
+      "          restore-keys: axiom-tools-",
+      "      - uses: actions/upload-artifact@v4",
+      "        if: always()"
+    ]
+  },
+  {
+    "name": "graphics-domino-inspect.yml",
+    "ref": "49719230d0f95686033ebca2dd096922c32c5711",
+    "sha": "aa402b827251de76e7f66a8a88dd323211a6db27",
+    "trigger": "name: Domino chain paired evidence\non:\n  pull_request:\n    paths:\n      - 'public/room.js'\n      - 'public/room.css'\n      - 'deploy/domino-inspect-pair.mjs'\n      - '.github/workflows/graphics-domino-inspect.yml'\npermissions:\n  contents: read\nconcurrency:\n  group: domino-inspect-${{ github.ref }}\n  cancel-in-progress: true\njobs:\n  paired:\n    if: github.head_ref == 'graphics/domino-chain-inspect-20261225'\n    runs-on: ubuntu-24.04\n    timeout-minutes: 25\n    steps:\n      - uses: actions/checkout@v4\n      - uses: actions/setup-node@v4\n        with:\n          node-version: 24\n      - run: npm install --no-audit --no-fund\n      - run: npm ci",
+    "deployLines": [
+      "      - 'deploy/domino-inspect-pair.mjs'",
+      "    if: github.head_ref == 'graphics/domino-chain-inspect-20261225'",
+      "          node --check deploy/domino-inspect-pair.mjs",
+      "      - run: node deploy/domino-inspect-pair.mjs",
+      "      - uses: actions/upload-artifact@v4",
+      "        if: always()"
+    ]
+  },
+  {
+    "name": "in-the-margin.yml",
+    "ref": "49719230d0f95686033ebca2dd096922c32c5711",
+    "sha": "ad9f3ffa8037b94481afdf2cd391468e7bbc87bd",
+    "trigger": "# The In the Margin worker. A machine plays the whole game before anything goes live, and plays the live game every day.\n# If the live game breaks it puts the last version that passed back up, and opens an issue.\nname: In the Margin\non:\n  push:\n    branches: [main]\n    paths: ['in-the-margin/**', '.github/workflows/in-the-margin.yml']\n  schedule:\n    - cron: '17 11 * * *'   # 5:17 AM Central (6:17 in summer)\n  workflow_dispatch:\npermissions:\n  contents: write\n  issues: write\nconcurrency: in-the-margin\njobs:\n  play:\n    runs-on: ubuntu-latest\n    timeout-minutes: 40\n    env:\n      LIVE: https://inthemargin.bluebackgaming.com/\n      GH_TOKEN: ${{ github.token }}\n    steps:\n      - uses: actions/checkout@v4\n      - uses: actions/setup-node@v4\n        with: { node-version: 24 }",
+    "deployLines": [
+      "        if: github.event_name != 'schedule'",
+      "        run: npx --yes wrangler@4 deploy --config in-the-margin/wrangler.jsonc",
+      "          WRANGLER_SEND_METRICS: 'false'",
+      "        if: steps.live.outcome == 'failure'",
+      "        run: npx --yes wrangler@4 deploy --config in-the-margin/wrangler.jsonc && sleep 30 && URL=\"$LIVE\" node in-the-margin/tests/play.mjs shots-live",
+      "          WRANGLER_SEND_METRICS: 'false'",
+      "      - uses: actions/upload-artifact@v4",
+      "        if: always()",
+      "        if: always()"
+    ]
+  },
+  {
+    "name": "kc-municipal-release.yml",
+    "ref": "49719230d0f95686033ebca2dd096922c32c5711",
+    "sha": "0c88bcf067af0cabcf0b2632590ea341eaf32d46",
+    "trigger": "name: KC municipal release verification\non:\n  pull_request:\n    paths:\n      - 'axiom0-casino/floor/kc-*.js'\n      - 'axiom0-casino/floor/kc-*.html'\n      - 'axiom0-casino/floor/kc-*.css'\n      - 'axiom0-casino/floor/public-safety-manager.js'\n      - 'axiom0-casino/floor/courtroom.js'\n      - 'axiom0-casino/floor/underground-store.js'\n      - 'axiom0-casino/floor/prison-sim.js'\n      - 'test-kc-map.mjs'\n      - 'test-public-safety-manager.mjs'\n      - 'deploy/build-casino.mjs'\n      - '.github/workflows/kc-municipal-release.yml'\npermissions:\n  contents: read\njobs:\n  verify:\n    runs-on: ubuntu-latest\n    timeout-minutes: 25\n    steps:\n      - uses: actions/checkout@v4\n      - uses: actions/setup-node@v4\n        with:",
+    "deployLines": [
+      "      - 'deploy/build-casino.mjs'"
+    ]
+  },
+  {
+    "name": "graphics-live.yml",
+    "ref": "49719230d0f95686033ebca2dd096922c32c5711",
+    "sha": "7368d73599b081af0e7db90e55d18ea04b60a140",
+    "trigger": "name: Graphics gate (live games)\n\n# Screenshots real casino pages from the built site, plus the engine bundles under the production CSP.\n# The lab gate is graphics-gate.yml. This never deploys anything and does not gate deploys.\non:\n  pull_request:\n    paths:\n      - 'axiom0-casino/floor/**'\n      - 'engine/axiom/**'\n      - 'deploy/build-*.mjs'\n      - 'deploy/basis-csp.mjs'\n      - 'src/site-assets.ts'\n      - 'local.mjs'\n      - 'package.json'\n      - '.github/workflows/graphics-live.yml'\n  workflow_dispatch:\n\npermissions:\n  contents: read\n\nconcurrency:\n  group: graphics-live-${{ github.ref }}\n  cancel-in-progress: true\n\njobs:",
+    "deployLines": [
+      "# The lab gate is graphics-gate.yml. This never deploys anything and does not gate deploys.",
+      "      - 'deploy/build-*.mjs'",
+      "      - 'deploy/basis-csp.mjs'",
+      "      - uses: actions/upload-artifact@v4",
+      "        if: failure()"
+    ]
+  },
+  {
+    "name": "graphics-i70-road-wear.yml",
+    "ref": "49719230d0f95686033ebca2dd096922c32c5711",
+    "sha": "a620e38030de9ee5afc628d57fdcceb09b11d00c",
+    "trigger": "name: I-70 fallback road wear evidence\non:\n  pull_request:\n    paths:\n      - 'axiom0-casino/floor/i70.js'\n      - 'deploy/check-i70-road-wear.mjs'\n      - '.github/workflows/graphics-i70-road-wear.yml'\npermissions:\n  contents: read\nconcurrency:\n  group: i70-road-wear-${{ github.ref }}\n  cancel-in-progress: true\njobs:\n  paired:\n    if: github.head_ref == 'graphics/i70-low-road-material-20261225'\n    runs-on: ubuntu-24.04\n    timeout-minutes: 25\n    steps:\n      - uses: actions/checkout@v4\n      - uses: actions/setup-node@v4\n        with:\n          node-version: 24\n      - run: npm install --no-audit --no-fund\n      - run: npm ci\n        working-directory: engine/axiom",
+    "deployLines": [
+      "      - 'deploy/check-i70-road-wear.mjs'",
+      "    if: github.head_ref == 'graphics/i70-low-road-material-20261225'",
+      "          node --check deploy/check-i70-road-wear.mjs",
+      "      - run: node deploy/check-i70-road-wear.mjs",
+      "      - uses: actions/upload-artifact@v4",
+      "        if: always()"
+    ]
+  },
+  {
+    "name": "graphics-truth-modal.yml",
+    "ref": "49719230d0f95686033ebca2dd096922c32c5711",
+    "sha": "79309a307b72a4bfe2f2fb69eb84157d7c5556f2",
+    "trigger": "name: Truth modal priority evidence\non:\n  pull_request:\n    paths:\n      - 'axiom0-casino/floor/truth-ave.*'\n      - 'axiom0-casino/floor/sexchun8.js'\n      - 'deploy/check-truth-modal-priority.mjs'\n      - '.github/workflows/graphics-truth-modal.yml'\npermissions:\n  contents: read\nconcurrency:\n  group: truth-modal-${{ github.ref }}\n  cancel-in-progress: true\njobs:\n  paired:\n    if: github.head_ref == 'graphics/truth-modal-priority-20261225'\n    runs-on: ubuntu-24.04\n    timeout-minutes: 25\n    steps:\n      - uses: actions/checkout@v4\n      - uses: actions/setup-node@v4\n        with:\n          node-version: 24\n      - run: npm install --no-audit --no-fund\n      - run: npm ci",
+    "deployLines": [
+      "      - 'deploy/check-truth-modal-priority.mjs'",
+      "    if: github.head_ref == 'graphics/truth-modal-priority-20261225'",
+      "          node --check deploy/check-truth-modal-priority.mjs",
+      "      - run: node deploy/check-truth-modal-priority.mjs",
+      "      - uses: actions/upload-artifact@v4",
+      "        if: always()"
+    ]
+  },
+  {
+    "name": "homes-worker.yml",
+    "ref": "49719230d0f95686033ebca2dd096922c32c5711",
+    "sha": "0378bad464f202c505f68e24993bf690616f1ef3",
+    "trigger": "# Homes for sale in Kansas City 3D, looked after around the clock. See tools/homes/worker.py and tools/homes/README.md.\n# It changes only the HOMES store at Cloudflare. It never commits, deploys or touches a game.\nname: Homes worker\non:\n  schedule:\n    - cron: '17 * * * *'   # every hour, all day, every day\n  workflow_dispatch:\n    inputs:\n      force: { description: 'Load the drop even if it is unchanged or much smaller', type: boolean, default: false }\npermissions:\n  contents: read\nconcurrency:\n  group: homes-worker\n  cancel-in-progress: false\njobs:\n  homes:\n    runs-on: ubuntu-latest\n    timeout-minutes: 55\n    steps:\n      - uses: actions/checkout@v4\n        with:\n          sparse-checkout: tools/homes\n      - uses: actions/setup-python@v5\n        with: { python-version: '3.13' }\n      - run: pip install --quiet 'pillow>=11,<14'",
+    "deployLines": [
+      "# It changes only the HOMES store at Cloudflare. It never commits, deploys or touches a game."
+    ]
+  },
+  {
+    "name": "map-worker.yml",
+    "ref": "49719230d0f95686033ebca2dd096922c32c5711",
+    "sha": "9d29c694fd84960affbc27a524c3b67b81aa7daf",
+    "trigger": "# Adds real streets for the games: St. Louis first, then the world. See maps/README.md and deploy/map-worker.mjs.\nname: Map worker\non:\n  schedule:\n    - cron: '41 4 * * *'   # 10:41 PM Central (11:41 PM in summer), before the night's episodes are made\n  workflow_dispatch:\n    inputs:\n      count: { description: 'How many places', default: '8' }\n      only: { description: 'Or just these ids, with commas', default: '' }\npermissions:\n  contents: write\nconcurrency: map-worker\njobs:\n  map:\n    runs-on: ubuntu-latest\n    timeout-minutes: 45\n    steps:\n      - uses: actions/checkout@v4\n        with: { ref: main }\n      - uses: actions/setup-node@v4\n        with: { node-version: 24 }\n      - run: pip install --quiet overturemaps\n      - name: The world's cities (GeoNames, CC BY 4.0), for when the list runs out\n        run: curl -fsSL --retry 3 https://download.geonames.org/export/dump/cities15000.zip -o /tmp/c.zip && unzip -q -d /tmp /tmp/c.zip || echo \"::warning::GeoNames is not answering; using the list as it is\"\n      - run: node deploy/map-worker.mjs \"$COUNT\"",
+    "deployLines": [
+      "# Adds real streets for the games: St. Louis first, then the world. See maps/README.md and deploy/map-worker.mjs.",
+      "      - run: node deploy/map-worker.mjs \"$COUNT\""
+    ]
+  },
+  {
+    "name": "london-gauge.yml",
+    "ref": "49719230d0f95686033ebca2dd096922c32c5711",
+    "sha": "60e468263b51494354a56257ab5864f7ecf59d15",
+    "trigger": "name: Regional public water levels\non:\n  pull_request:\n    paths:\n      - 'axiom0-casino/floor/live-feeds.js'\n      - 'deploy/test-london-gauge.mjs'\n      - 'deploy/check-london-gauge.mjs'\n      - 'deploy/check-anchorage-gauge.mjs'\n      - 'deploy/check-stl-gauge.mjs'\n      - '.github/workflows/london-gauge.yml'\npermissions:\n  contents: read\nconcurrency:\n  group: london-gauge-${{ github.ref }}\n  cancel-in-progress: true\njobs:\n  check:\n    runs-on: ubuntu-24.04\n    timeout-minutes: 30\n    steps:\n      - uses: actions/checkout@v4\n      - uses: actions/setup-node@v4\n        with:\n          node-version: 24\n      - run: node --test deploy/test-london-gauge.mjs",
+    "deployLines": [
+      "      - 'deploy/test-london-gauge.mjs'",
+      "      - 'deploy/check-london-gauge.mjs'",
+      "      - 'deploy/check-anchorage-gauge.mjs'",
+      "      - 'deploy/check-stl-gauge.mjs'",
+      "      - run: node --test deploy/test-london-gauge.mjs",
+      "      - run: node deploy/check-london-gauge.mjs",
+      "      - run: node deploy/check-anchorage-gauge.mjs",
+      "      - run: node deploy/check-stl-gauge.mjs",
+      "      - uses: actions/upload-artifact@v4",
+      "        if: always()",
+      "      - uses: actions/upload-artifact@v4",
+      "        if: always()",
+      "      - uses: actions/upload-artifact@v4",
+      "        if: always()"
+    ]
+  },
+  {
+    "name": "reserve-voices.yml",
+    "ref": "49719230d0f95686033ebca2dd096922c32c5711",
+    "sha": "6569ba03851a0ffcc8c3866dcbc92c8ab866fcae",
+    "trigger": "# Puts every reserve recording in Azure, and records any that don't exist yet. Does nothing until azure/voices.sh has been run.\n# It never changes the repository or the live site.\nname: Reserve voices to Azure\non:\n  push:\n    branches: [main]\n    paths: ['reserve/**', '.github/workflows/reserve-voices.yml']\n  workflow_dispatch:\npermissions:\n  contents: read\n  id-token: write   # signs in to Azure without a stored password\nconcurrency:\n  group: reserve-voices\n  cancel-in-progress: false\njobs:\n  voices:\n    if: github.ref == 'refs/heads/main' && vars.VOICE_CLIENT_ID != ''\n    runs-on: ubuntu-latest\n    timeout-minutes: 90\n    env:\n      STORAGE: ${{ vars.VOICE_STORAGE }}\n    steps:\n      - uses: actions/checkout@v4\n      - uses: actions/setup-node@v4\n        with: { node-version: 24 }",
+    "deployLines": [
+      "    if: github.ref == 'refs/heads/main' && vars.VOICE_CLIENT_ID != ''",
+      "      - name: Upload, then check Azure has them all",
+      "          if [ -n \"$(find /tmp/out -name '*.mp3' -print -quit)\" ]; then az storage blob upload-batch --account-name \"$STORAGE\" -d reserve -s /tmp/out --pattern '*.mp3' --content-type audio/mpeg --auth-mode login --overwrite --no-progress -o none; fi"
+    ]
+  },
+  {
+    "name": "monitor.yml",
+    "ref": "49719230d0f95686033ebca2dd096922c32c5711",
+    "sha": "34ae8e50ad45394912fa274ff1e36b9f839ae7e2",
+    "trigger": "name: Monitor bluebackgaming.com\n\n# Every 10 minutes: pages, game code, APIs and live hubs. After every deploy: a deep run that also\n# joins the Arena for a moment. Anything red opens (or updates) one \"Site monitor\" issue — GitHub emails\n# Howard — and the issue closes itself when everything is green again.\non:\n  schedule:\n    - cron: '*/10 * * * *'\n    - cron: '7 * * * *'   # hourly: real-browser game boot test\n  workflow_run:\n    workflows: ['Deploy casino (bluebackgaming worker)']\n    types: [completed]\n  workflow_dispatch:\n\npermissions:\n  contents: read\n  issues: write\n\nconcurrency:\n  group: site-monitor\n  cancel-in-progress: false\n\njobs:\n  monitor:\n    runs-on: ubuntu-latest",
+    "deployLines": [
+      "# Every 10 minutes: pages, game code, APIs and live hubs. After every deploy: a deep run that also",
+      "    workflows: ['Deploy casino (bluebackgaming worker)']",
+      "            deploy/monitor.mjs",
+      "            deploy/smoke.mjs",
+      "            deploy/live-files.mjs",
+      "      - name: Deploy result",
+      "        id: deploy",
+      "        if: github.event_name == 'workflow_run'",
+      "      - name: Wait for the new deploy to settle",
+      "        if: github.event_name == 'workflow_run'",
+      "        run: node deploy/monitor.mjs ${{ github.event_name != 'schedule' && '--deep' || '' }}",
+      "        run: node deploy/live-files.mjs",
+      "        if: github.event_name != 'schedule' || github.event.schedule == '7 * * * *'",
+      "          node deploy/smoke.mjs",
+      "      - uses: actions/upload-artifact@v4",
+      "        if: steps.smoke.outcome == 'failure'",
+      "          DEPLOY: ${{ steps.deploy.outputs.conclusion }}",
+      "          BAD=false; [ \"$SITE_OK\" != \"true\" ] && BAD=true; [ -n \"$DEPLOY\" ] && [ \"$DEPLOY\" != \"success\" ] && BAD=true",
+      "          SIG=$( { echo \"$DEPLOY\"; cat monitor-report.md smoke-report.md 2>/dev/null | grep -E '^- \\*\\*' | sed -E 's/ \\([0-9]+ ms\\)$//'; } | sha1sum | cut -c1-12)",
+      "          { [ -n \"$DEPLOY\" ] && [ \"$DEPLOY\" != \"success\" ] && echo \"### ❌ The last deploy finished: **$DEPLOY**\" && echo; cat monitor-report.md; [ -f smoke-report.md ] && { echo; cat smoke-report.md; }; echo; echo \"Run: $RUN_URL\"; echo \"<!-- sig:$SIG -->\"; } > body.md"
+    ]
+  },
+  {
+    "name": "scream-release-gate.yml",
+    "ref": "49719230d0f95686033ebca2dd096922c32c5711",
+    "sha": "351c73f4fb08966c709e56db1b0a2cd1450455eb",
+    "trigger": "name: No One Can Hear You Scream release gate\non:\n  pull_request:\n    paths:\n      - 'public/no-one-can-hear-you-scream/**'\n      - 'tests/no-one-can-hear-you-scream/**'\n      - '.github/workflows/scream-release-gate.yml'\npermissions:\n  contents: read\nconcurrency:\n  group: scream-release-gate-${{ github.ref }}\n  cancel-in-progress: true\njobs:\n  verify:\n    runs-on: ubuntu-24.04\n    timeout-minutes: 40\n    steps:\n      - uses: actions/checkout@v4\n      - uses: actions/setup-node@v4\n        with:\n          node-version: 24\n      - uses: actions/setup-python@v5\n        with:\n          python-version: '3.12'\n      - run: npm install --no-audit --no-fund",
+    "deployLines": []
+  },
+  {
+    "name": "misfits-two-preview-gate.yml",
+    "ref": "49719230d0f95686033ebca2dd096922c32c5711",
+    "sha": "4b98ccb92a69f8317a8720513dd77cfc14f74d81",
+    "trigger": "name: Misfits two games publication gate\non:\n  push:\n    branches: ['release/misfits-two-preview-games-20261229']\n  workflow_dispatch:\npermissions:\n  contents: read\nconcurrency:\n  group: misfits-two-preview-release\n  cancel-in-progress: false\njobs:\n  stage-and-test:\n    runs-on: ubuntu-24.04\n    permissions:\n      contents: write\n    timeout-minutes: 25\n    steps:\n      - uses: actions/checkout@v4\n      - uses: actions/checkout@v4\n        with:\n          repository: therealstablegenius/hooligan-kc\n          ref: 3893406ecd32cf0febae190e0c0fbdcbf0a73b1f\n          path: _hooligan-src\n          persist-credentials: false\n      - uses: actions/setup-node@v4",
+    "deployLines": [
+      "            node deploy/prepare-misfits-preview.mjs \"$RUNNER_TEMP/hk-export\"",
+      "        if: github.ref == 'refs/heads/release/misfits-two-preview-games-20261229'",
+      "      - name: Existing production release gates (no deployment)",
+      "      - name: Upload title-specific verification evidence",
+      "        if: always()",
+      "        uses: actions/upload-artifact@v4"
+    ]
+  },
+  {
+    "name": "the-don-release-gate.yml",
+    "ref": "49719230d0f95686033ebca2dd096922c32c5711",
+    "sha": "c6595d8d89a6e383b2e1029f70438503de25ab36",
+    "trigger": "name: THE DON release gate\non:\n  push:\n    branches: [the-don-release]\nconcurrency:\n  group: the-don-release-validation\n  cancel-in-progress: true\npermissions:\n  contents: read\njobs:\n  full-release:\n    runs-on: ubuntu-latest\n    timeout-minutes: 40\n    steps:\n      - uses: actions/checkout@v4\n      - uses: actions/setup-node@v4\n        with:\n          node-version: '24'\n      - run: npm install\n      - run: npm test\n      - run: npm --prefix axiom0-casino test && node axiom0-casino/src/demo.js\n      - run: npm run build:casino\n      - run: npm run test:release\n      - run: npm run test:saas\n  the-don:",
+    "deployLines": [
+      "      - if: matrix.suite == 'campaign'"
+    ]
+  },
+  {
+    "name": "don-caption-handoff-reserve.yml",
+    "ref": "e3999045dd73b9038ef56915f99d4dcdcb798733",
+    "sha": "ba940ce29e3703b0e07efbd958f09831ef065edd",
+    "trigger": "name: DON grouped narration handoff reserve evidence\non:\n  pull_request:\n    branches: [the-don-production]\n    paths:\n      - 'public/the-don/narration-player.js'\n      - 'public/the-don/game.js'\n      - 'the-don-tests/caption-handoff.test.mjs'\n      - 'the-don-tests/caption_handoff_browser.py'\n      - '.github/workflows/don-caption-handoff-reserve.yml'\npermissions:\n  contents: read\njobs:\n  paired:\n    if: github.head_ref == 'reserve/don-caption-handoff-20261229'\n    runs-on: ubuntu-latest\n    timeout-minutes: 25\n    steps:\n      - uses: actions/checkout@v4\n        with:\n          ref: ${{ github.event.pull_request.head.sha }}\n          fetch-depth: 2\n          persist-credentials: false\n      - uses: actions/setup-node@v4\n        with:",
+    "deployLines": [
+      "    if: github.head_ref == 'reserve/don-caption-handoff-20261229'",
+      "      - uses: actions/upload-artifact@v4",
+      "        if: always()"
+    ]
+  },
+  {
+    "name": "deploy-casino.yml",
+    "ref": "e3999045dd73b9038ef56915f99d4dcdcb798733",
+    "sha": "13b0b8aec1fb606b8a7c4757243d94d3ed641f12",
+    "trigger": "name: Deploy casino (bluebackgaming worker)\n\non:\n  push:\n    branches: [main]\n  workflow_dispatch:\n\nconcurrency:\n  group: deploy-bluebackgaming\n  cancel-in-progress: false\n\njobs:\n  deploy:\n    runs-on: ubuntu-latest\n    timeout-minutes: 20\n    steps:\n      - uses: actions/checkout@v4\n\n      - uses: actions/setup-node@v4\n        with:\n          node-version: 24\n\n      - name: Check Cloudflare token\n        env:\n          CLOUDFLARE_API_TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN }}",
+    "deployLines": [
+      "name: Deploy casino (bluebackgaming worker)",
+      "  group: deploy-bluebackgaming",
+      "  deploy:",
+      "      - name: Build, test and deploy",
+      "          WRANGLER_SEND_METRICS: \"false\"",
+      "        run: npm run deploy:casino"
+    ]
+  },
+  {
+    "name": "voice-worker.yml",
+    "ref": "49719230d0f95686033ebca2dd096922c32c5711",
+    "sha": "d6973fbcb17abd0307ced6890545eca5500da073",
+    "trigger": "# Every game narrated: records any line that is new or changed, on ten machines at once. See deploy/narrate-lines.mjs.\nname: Voice worker\non:\n  schedule:\n    - cron: '23 9 * * *'   # 3:23 AM Central\n  workflow_dispatch:\n  push:\n    branches: [voices]     # record there first, so nothing goes live half voiced\npermissions:\n  contents: write\nconcurrency: voice-worker-${{ github.ref_name }}\njobs:\n  record:\n    runs-on: ubuntu-latest\n    timeout-minutes: 90\n    strategy:\n      fail-fast: false\n      matrix:\n        share: [0, 1, 2, 3, 4, 5, 6, 7, 8, 9]\n    steps:\n      - uses: actions/checkout@v4\n        with: { ref: '${{ github.ref_name }}' }\n      - uses: actions/setup-node@v4\n        with: { node-version: 24 }\n      - run: npm i --no-save --no-package-lock --ignore-scripts acorn@8 && node deploy/narrate-lines.mjs > /tmp/plan.json",
+    "deployLines": [
+      "# Every game narrated: records any line that is new or changed, on ten machines at once. See deploy/narrate-lines.mjs.",
+      "      - run: npm i --no-save --no-package-lock --ignore-scripts acorn@8 && node deploy/narrate-lines.mjs > /tmp/plan.json",
+      "      - run: python3 deploy/voice-worker.py /tmp/plan.json /tmp/kk /tmp/out ${{ matrix.share }}/10",
+      "      - uses: actions/upload-artifact@v4",
+      "        if: always()   # keep what was recorded even when a line fails",
+      "    if: always()",
+      "      - run: npm i --no-save --no-package-lock --ignore-scripts acorn@8 && node deploy/narrate-lines.mjs > /tmp/plan.json",
+      "      - run: mkdir -p /tmp/got && python3 deploy/voice-worker.py /tmp/plan.json --gather /tmp/got",
+      "          git add axiom0-casino/floor/*-voice axiom0-casino/floor/said.json deploy/voice-state.json"
+    ]
+  },
+  {
+    "name": "don-caption-status-reserve.yml",
+    "ref": "e3999045dd73b9038ef56915f99d4dcdcb798733",
+    "sha": "515ccc25b2c9d0f0fd60d11ad1432baf8d526508",
+    "trigger": "name: DON text-only cue status reserve evidence\non:\n  pull_request:\n    branches: [reserve/don-caption-handoff-20261229]\n    paths:\n      - 'public/the-don/narration-player.js'\n      - 'public/the-don/game.js'\n      - 'the-don-tests/caption-only-status.test.mjs'\n      - 'the-don-tests/caption_only_browser.py'\n      - '.github/workflows/don-caption-status-reserve.yml'\npermissions:\n  contents: read\njobs:\n  paired:\n    if: github.head_ref == 'reserve/don-caption-status-20261229-1747'\n    runs-on: ubuntu-latest\n    timeout-minutes: 25\n    steps:\n      - uses: actions/checkout@v4\n        with:\n          ref: ${{ github.event.pull_request.head.sha }}\n          fetch-depth: 3\n          persist-credentials: false\n      - uses: actions/setup-node@v4\n        with:",
+    "deployLines": [
+      "    if: github.head_ref == 'reserve/don-caption-status-20261229-1747'",
+      "      - uses: actions/upload-artifact@v4",
+      "        if: always()"
+    ]
+  },
+  {
+    "name": "deploy-azure.yml",
+    "ref": "e3999045dd73b9038ef56915f99d4dcdcb798733",
+    "sha": "73c0c89da754ffc3d4c24606422be98a24d2b3a2",
+    "trigger": "name: Deploy casino to Azure\n\n# Separate from the Cloudflare deploy. Every push builds and tests the real\n# container; only main deploys, and only once azure/setup.sh has been run and\n# its values are saved as repository variables.\non:\n  push:\n    branches: [main, 'azure-**']\n  workflow_dispatch:\n\nconcurrency:\n  group: deploy-azure-${{ github.ref }}\n  cancel-in-progress: false\n\npermissions:\n  contents: read\n\njobs:\n  check:\n    runs-on: ubuntu-latest\n    timeout-minutes: 30\n    steps:\n      - uses: actions/checkout@v4\n      - uses: actions/setup-node@v4\n        with:",
+    "deployLines": [
+      "name: Deploy casino to Azure",
+      "# Separate from the Cloudflare deploy. Every push builds and tests the real",
+      "# container; only main deploys, and only once azure/setup.sh has been run and",
+      "  group: deploy-azure-${{ github.ref }}",
+      "  deploy:",
+      "    if: github.ref == 'refs/heads/main' && vars.AZURE_CLIENT_ID != ''",
+      "    environment:",
+      "          { echo '#!/bin/bash'; for v in IMAGE RADIO_IMAGE STORAGE REGISTRY PUBLIC_HOST; do printf '%s=%q\\n' \"$v\" \"${!v}\"; done; tail -n +2 azure/vm-deploy.sh; } > /tmp/deploy.sh",
+      "          az vm run-command invoke -g \"$GROUP\" -n blueback-vm --command-id RunShellScript --scripts @/tmp/deploy.sh --query 'value[0].message' -o tsv | tee /tmp/out.txt",
+      "          grep -q BLUEBACK_DEPLOY_OK /tmp/out.txt"
+    ]
+  },
+  {
+    "name": "monitor.yml",
+    "ref": "e3999045dd73b9038ef56915f99d4dcdcb798733",
+    "sha": "b015cdcf5a7577d1e2db0e5a09e384fb6cecb05e",
+    "trigger": "name: Monitor bluebackgaming.com\n\n# Every 10 minutes: pages, game code, APIs and live hubs. After every deploy: a deep run that also\n# joins the Arena for a moment. Anything red opens (or updates) one \"Site monitor\" issue — GitHub emails\n# Howard — and the issue closes itself when everything is green again.\non:\n  schedule:\n    - cron: '*/10 * * * *'\n    - cron: '7 * * * *'   # hourly: real-browser game boot test\n  workflow_run:\n    workflows: ['Deploy casino (bluebackgaming worker)']\n    types: [completed]\n  workflow_dispatch:\n\npermissions:\n  contents: read\n  issues: write\n  actions: read\n\nconcurrency:\n  group: site-monitor\n  cancel-in-progress: false\n\njobs:\n  monitor:",
+    "deployLines": [
+      "# Every 10 minutes: pages, game code, APIs and live hubs. After every deploy: a deep run that also",
+      "    workflows: ['Deploy casino (bluebackgaming worker)']",
+      "            deploy/monitor.mjs",
+      "            deploy/smoke.mjs",
+      "      - name: Deploy result",
+      "        id: deploy",
+      "        if: github.event_name == 'workflow_run'",
+      "      - name: Wait for the new deploy to settle",
+      "        if: github.event_name == 'workflow_run'",
+      "        run: node deploy/monitor.mjs ${{ github.event_name != 'schedule' && '--deep' || '' }}",
+      "        if: github.event_name != 'schedule' || github.event.schedule == '7 * * * *'",
+      "          node deploy/smoke.mjs",
+      "      - uses: actions/upload-artifact@v4",
+      "        if: steps.smoke.outcome == 'failure'",
+      "          DEPLOY: ${{ steps.deploy.outputs.conclusion }}",
+      "          BAD=false; [ \"$SITE_OK\" != \"true\" ] && BAD=true; [ -n \"$DEPLOY\" ] && [ \"$DEPLOY\" != \"success\" ] && BAD=true",
+      "          SIG=$( { echo \"$DEPLOY\"; cat monitor-report.md smoke-report.md 2>/dev/null | grep -E '^- \\*\\*' | sed -E 's/ \\([0-9]+ ms\\)$//'; } | sha1sum | cut -c1-12)",
+      "          { [ -n \"$DEPLOY\" ] && [ \"$DEPLOY\" != \"success\" ] && echo \"### ❌ The last deploy finished: **$DEPLOY**\" && echo; cat monitor-report.md; [ -f smoke-report.md ] && { echo; cat smoke-report.md; }; echo; echo \"Run: $RUN_URL\"; echo \"<!-- sig:$SIG -->\"; } > body.md"
+    ]
+  }
+]

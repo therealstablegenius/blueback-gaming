@@ -9,9 +9,14 @@ const TAU=Math.PI*2;
 // feet and civilian markers sit on the visible surface. Only presentation Y changes.
 const FLOOR_Y=-.06,ROAD_Y=.005,ROAD_THICKNESS=.08;
 const cityTheme=theme=>['port','city','island','fortress','river'].includes(theme);
-const arenaGroundY=(ep,x,z)=>cityTheme(ep.theme)&&
- ((Math.abs(x)<=4.5&&Math.abs(z)<=51)||(Math.abs(x)<=51&&Math.abs(z-8)<=3.5))
+// Optional footprint radius is only for existing horizontal presentation
+// rings. A disk/rectangle intersection conservatively places their entire
+// unchanged circle above the highest existing surface it can overlap.
+const touchesRoad=(x,z,r)=>Math.max(0,Math.abs(x)-4.5)**2+Math.max(0,Math.abs(z)-51)**2<=r*r||
+ Math.max(0,Math.abs(x)-51)**2+Math.max(0,Math.abs(z-8)-3.5)**2<=r*r;
+const arenaGroundY=(ep,x,z,r=0)=>cityTheme(ep.theme)&&touchesRoad(x,z,r)
  ?ROAD_Y+ROAD_THICKNESS/2:FLOOR_Y;
+const RING_CLEARANCE=.03;
 const materials={};
 const mat=(color,roughness=.8,metalness=0)=>new T.MeshStandardMaterial({color,roughness,metalness});
 const mesh=(geo,m,x=0,y=0,z=0)=>{const o=new T.Mesh(geo,m);o.position.set(x,y,z);o.castShadow=true;o.receiveShadow=true;return o};
@@ -59,15 +64,19 @@ export class WorldRenderer{
   const slot=/^o[0-9]+$/.test(id??'')?Number(id.slice(1)):0;
   const g=kind==='data'?new T.Group():buildCharacterRig(false,true,slot);
   if(kind==='data')g.add(box(.95,.65,.75,mat(0x485651),0,.325,0),box(.62,.18,.6,new T.MeshStandardMaterial({color:0xf0ce75,emissive:0xbf8c30,emissiveIntensity:1}),0,.715,0));
-  const ring=new T.Mesh(new T.RingGeometry(1.2,1.35,30),new T.MeshBasicMaterial({color:0xf4d17d,side:T.DoubleSide}));ring.rotation.x=-Math.PI/2;ring.position.y=.03;g.add(ring);return g;
+  const ring=new T.Mesh(new T.RingGeometry(1.2,1.35,30),new T.MeshBasicMaterial({color:0xf4d17d,side:T.DoubleSide}));ring.rotation.x=-Math.PI/2;ring.position.y=RING_CLEARANCE;g.add(ring);g.userData.groundRing=ring;return g;
  }
  positionObjective(o,ob,dt,instant=false){
-  if(ob.kind==='data'){o.position.set(ob.x,arenaGroundY(this.ep,ob.x,ob.z),ob.z);return}
+  const floor=arenaGroundY(this.ep,ob.x,ob.z),ring=o.userData.groundRing;
+  // Keep the actor/case on its own floor; only its existing indicator lifts
+  // over a raised road when the circle straddles that edge.
+  ring.position.y=RING_CLEARANCE+(arenaGroundY(this.ep,ob.x,ob.z,ring.geometry.parameters.outerRadius)-floor);
+  if(ob.kind==='data'){o.position.set(ob.x,floor,ob.z);return}
   // Movement is still owned by game-core. Use its measured displacement
   // and heading to animate rescue/escort participants, without inventing a
   // second navigation system or changing objective positions.
   updateCharacterRig(o,{x:ob.x,z:ob.z,heading:ob.heading??o.rotation.y,hp:100},dt,instant);
-  o.position.y=arenaGroundY(this.ep,ob.x,ob.z);
+  o.position.y=floor;
  }
  objectiveSnapshot(){
   return this.lastGameplayState?.objects.map(ob=>{
@@ -163,7 +172,7 @@ export class WorldRenderer{
  // the recovery ring disappears only when they return to positive HP.
  this.ally.visible=true;
  this.recoveryRing.visible=s.ally.hp<=0;
- this.recoveryRing.position.set(s.ally.x,.09,s.ally.z);
+ this.recoveryRing.position.set(s.ally.x,arenaGroundY(this.ep,s.ally.x,s.ally.z,COMPANION_RECOVERY_RANGE)+RING_CLEARANCE,s.ally.z);
  let used=new Set();for(const d of s.drones){if(d.hp<=0)continue;const o=this.entity(d.id,'drone');o.position.set(d.x,.15*Math.sin(s.time*3+d.z),d.z);o.rotation.y=d.heading||0;used.add(d.id)}
  if(s.boss?.hp>0){const o=this.entity('boss','boss');o.position.set(s.boss.x,0,s.boss.z);o.rotation.y=Math.atan2(s.player.x-s.boss.x,s.player.z-s.boss.z);used.add('boss')}
  for(const ob of s.objects){if(ob.state==='secured')continue;const o=this.entity(ob.id,ob.kind);this.positionObjective(o,ob,dt,instant);if(ob.kind==='data')o.rotation.y=s.time*.8;used.add(ob.id)}
