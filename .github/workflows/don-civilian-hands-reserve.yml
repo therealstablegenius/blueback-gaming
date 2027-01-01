@@ -57,7 +57,8 @@ jobs:
           test "$code" -eq 1
           grep -E 'fail 2' "$E/before.txt"
           node --test the-don-tests/*.test.mjs | tee "$E/after.txt"
-          command -v ffmpeg
+          if ! command -v ffmpeg >/dev/null; then sudo apt-get update && sudo apt-get install -y ffmpeg; fi
+          ffmpeg -version | head -n 1
           python the-don-tests/verify_reconciled_audio.py | tee "$E/waveforms.txt"
       - name: Paired desktop and emulated-touch playable cases and closeups
         run: |
