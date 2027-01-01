@@ -1,0 +1,53 @@
+✖ survivors wear one continuous original cloth shirt instead of an overlapping armor plate; both forearms use the same cloth (63.253633ms)
+ℹ {"meshes":2,"vertices":494,"triangles":792,"forearm":[["41483d",0.73],["41483d",0.73]],"chest":["b08e65","41483d"]}
+✖ civilian shirt and cuffs follow the existing torso and arm articulation; both hero torso constructions stay distinct (31.878297ms)
+ℹ tests 2
+ℹ suites 0
+ℹ pass 0
+ℹ fail 2
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 535.137712
+
+✖ failing tests:
+
+test at the-don-tests/civilian-shirt.test.mjs:11:1
+✖ survivors wear one continuous original cloth shirt instead of an overlapping armor plate; both forearms use the same cloth (63.253633ms)
+  AssertionError [ERR_ASSERTION]: Expected values to be strictly equal:
+  
+  2 !== 1
+  
+      at TestContext.<anonymous> (file:///workspace/scratch/8e92bc1c48bb/work/the-don-tests/civilian-shirt.test.mjs:14:9)
+      at Test.runInAsyncScope (node:internal/test_runner/test:882:14)
+      at Test.run (node:internal/test_runner/test:1432:25)
+      at Test.start (node:internal/test_runner/test:1292:17)
+      at startSubtestAfterBootstrap (node:internal/test_runner/harness:358:17) {
+    generatedMessage: true,
+    code: 'ERR_ASSERTION',
+    actual: 2,
+    expected: 1,
+    operator: 'strictEqual',
+    diff: 'simple'
+  }
+
+test at the-don-tests/civilian-shirt.test.mjs:25:1
+✖ civilian shirt and cuffs follow the existing torso and arm articulation; both hero torso constructions stay distinct (31.878297ms)
+  AssertionError [ERR_ASSERTION]: The expression evaluated to a falsy value:
+  
+    assert.ok(m.torso)
+  
+      at TestContext.<anonymous> (file:///workspace/scratch/8e92bc1c48bb/work/the-don-tests/civilian-shirt.test.mjs:27:9)
+      at Test.runInAsyncScope (node:internal/test_runner/test:882:14)
+      at Test.run (node:internal/test_runner/test:1432:25)
+      at Test.processPendingSubtests (node:internal/test_runner/test:1004:18)
+      at Test.postRun (node:internal/test_runner/test:1572:19)
+      at Test.run (node:internal/test_runner/test:1497:12)
+      at async startSubtestAfterBootstrap (node:internal/test_runner/harness:358:3) {
+    generatedMessage: true,
+    code: 'ERR_ASSERTION',
+    actual: undefined,
+    expected: true,
+    operator: '==',
+    diff: 'simple'
+  }

@@ -1,0 +1,9 @@
+import {createHash} from 'node:crypto';
+import {buildCharacterRig as before} from './public/the-don/rig-parent-probe.js';
+import {buildCharacterRig as after} from './public/the-don/character-rig.js';
+function digest(fn,don){
+ const obj=fn(don);let hash=createHash('sha256');
+ obj.traverse(x=>{hash.update(JSON.stringify([x.name,x.type,x.position.toArray(),x.quaternion.toArray(),x.scale.toArray()]));if(x.isMesh){for(const [key,a] of Object.entries(x.geometry.attributes)){hash.update(key);hash.update(Buffer.from(a.array.buffer,a.array.byteOffset,a.array.byteLength));}if(x.geometry.index)hash.update(Buffer.from(x.geometry.index.array.buffer));hash.update(JSON.stringify([x.material.color.getHex(),x.material.roughness,x.material.metalness]));}});
+ return hash.digest('hex')
+}
+for(const don of [false,true]){const a=digest(before,don),b=digest(after,don);if(a!==b)throw Error('hero changed');console.log(JSON.stringify({don,before:a,after:b}));}
