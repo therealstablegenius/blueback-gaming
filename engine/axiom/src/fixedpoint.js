@@ -3,6 +3,8 @@
  *  Range ~±2^31, precision 2^-32 (~0.23 nm). Use for position, velocity, attitude integration.
  *  All operations pure functions or in-place on provided buffers to avoid allocation in hot ticks.
  *  Model/controller separation: pure model step + external controller inputs.
+ *  v1.5: zero-GC deterministic simple lift (optional liftCoeff, pitch*speed^2*dens) for aero fidelity;
+ *        defaults (0) preserve exact prior lockstep. Builds on ground contact + tighter ISA.
  *  v1.4: zero-GC ground-plane contact (clamp y=0, vertical damping, simple friction) for edge-case robustness;
  *        tighter ISA density series/clamps for improved low-altitude troposphere fidelity.
  *  v1.3: zero-GC ISA troposphere density ratio + altitude-scaled quadratic drag for higher-fidelity aero;
@@ -168,9 +170,11 @@ export function cosApprox(x) {
  * Mutates state in place. No GC — accelerations computed inline, no temporary arrays.
  * Optional residualVel: length-3 BigInt array for fractional carry (long-run frame-rate independence).
  * Optional groundContact: if true, applies zero-GC y=0 plane (clamp, vertical damp, simple friction).
+ * Optional liftCoeff: Q32.32 (default 0) for simple lift ~ coeff * dens * speed^2 * sin(pitch) (AoA proxy).
+ * v1.5: zero-GC deterministic simple lift for aero fidelity (defaults 0 preserve exact prior lockstep).
  * v1.4: ground contact + tighter density for edge-case robustness and low-altitude fidelity (still zero-GC).
  */
-export function vehicleTick(state, inputs, dt, residualVel = null, groundContact = false) {
+export function vehicleTick(state, inputs, dt, residualVel = null, groundContact = false, liftCoeff = 0n) {
   const { pos, vel, yaw, pitch } = state;
   const thrust = inputs.thrust || 0n;
   const turn = inputs.turn || 0n;
@@ -203,6 +207,18 @@ export function vehicleTick(state, inputs, dt, residualVel = null, groundContact
   ax = sub(ax, mul(dragScale, vel[0]));
   ay = sub(ay, mul(dragScale, vel[1]));
   az = sub(az, mul(dragScale, vel[2]));
+
+  // v1.5 zero-GC deterministic simple lift (optional). Defaults (liftCoeff=0) preserve exact prior lockstep.
+  // Lift ~ coeff * dens * speed^2 * sin(pitch) as AoA proxy; applied primarily vertical, small induced drag.
+  if (liftCoeff !== 0n) {
+    const qBar = mul(mul(dens, speed), speed);
+    const lift = mul(mul(liftCoeff, qBar), sp);
+    ay = add(ay, lift);
+    // Approximate induced drag (small horizontal penalty)
+    const ind = mul(lift, toFixed(0.08));
+    ax = sub(ax, ind);
+    az = sub(az, ind);
+  }
 
   // Semi-implicit Euler with optional residual carry for velocity (zero-GC long-run determinism)
   const integrateAxis = (i, a) => {
