@@ -43,8 +43,10 @@ test('source gives bounded contiguous cursor, redacted non-shop commands and sta
   const sale=j.execute(buy('second',2));const before=j.snapshot();
   assert.deepEqual(j.execute(buy('first')),refused);
   const a=j.receiptPage(null,3);assert.equal(a.scanned,3);assert.equal(a.remaining,4);
+  assert.deepEqual(a.prefixTotals,{committed:0,refused:0,units:0,charged:0,tax:0});
   assert.deepEqual(a.sales.map(x=>[x.seq,x.status,x.charged]),[[1,'refused',0]]);
   const b=j.receiptPage(a.cursor,3);assert.equal(b.scanned,3);assert.equal(b.remaining,1);assert.deepEqual(b.sales,[]);
+  assert.deepEqual(b.prefixTotals,{committed:0,refused:1,units:0,charged:0,tax:0});
   assert.doesNotMatch(JSON.stringify(b),/pilot-worker|applyJob/);
   const c=j.receiptPage(b.cursor,3);assert.equal(c.remaining,0);
   assert.deepEqual(c.sales.map(x=>[x.seq,x.receiptId,x.charged]),[[7,sale.id,420]]);
@@ -52,6 +54,9 @@ test('source gives bounded contiguous cursor, redacted non-shop commands and sta
   assert.throws(()=>{c.cursor.seq=0;},TypeError);
   assert.deepEqual(j.receiptPage(null,128).cursor,c.cursor);
   assert.deepEqual(j.receiptPage(c.cursor,1).sales,[]);
+  const prefix=j.receiptPage(c.cursor,1).prefixTotals;
+  assert.deepEqual(prefix,{committed:1,refused:1,units:2,charged:420,tax:20});
+  assert.throws(()=>{prefix.refused=0;},TypeError);
   assert.deepEqual(j.snapshot(),before);assert.equal(before.totalCredits,22000);assert.equal(before.totalUnits,100);
 });
 test('bad cursor, altered digest, future sequence and bad page limits fail closed',t=>{
@@ -153,4 +158,63 @@ test('wrong source world at genesis and internally inconsistent derived totals a
     assert.throws(()=>p.sync(j),/content mismatch/);
     assert.equal(j.snapshot().stock.visitorGoods,1);
   } finally {db.close();}
+});
+
+test('structurally valid but false derived totals cannot advance a valid cursor',t=>{
+  const f=fixture(t),{j,p}=openBoth(t,f);
+  j.execute(buy('initial-refusal'));prepare(j);
+  j.execute(buy('first-sale',2));p.sync(j);
+  const original=p.snapshot();
+  j.execute(buy('pending-sale'));const sourceBefore=j.snapshot();
+  const db=new DatabaseSync(f.dest);
+  try {
+    // Each mutation satisfies the legacy local arithmetic and cursor bounds.
+    const mutations=[
+      'committed=0,units=0,charged=0,tax=0', // drop valid sale
+      'units=3,charged=630,tax=30', // inflate physical units while retaining valid arithmetic
+      'committed=2', // inflate purchase count without inflating units
+      'refused=0', // erase a refusal
+      'refused=2' // invent a refusal
+    ];
+    for(const sql of mutations){
+      db.exec('UPDATE shop_checkpoint SET '+sql);
+      const suspect=p.snapshot(); // structural-only local inspection, not reconciled
+      assert.notDeepEqual(counts(suspect),counts(original));
+      assert.throws(()=>p.audit(j),/Shop checkpoint prefix totals mismatch/);
+      assert.throws(()=>p.sync(j),/Shop checkpoint prefix totals mismatch/);
+      assert.deepEqual(p.snapshot(),suspect); // no auto-repair, no cursor movement
+      assert.deepEqual(j.snapshot(),sourceBefore);
+      db.prepare('UPDATE shop_checkpoint SET committed=?,refused=?,units=?,charged=?,tax=?')
+        .run(original.committed,original.refused,original.units,original.charged,original.tax);
+    }
+    assert.deepEqual(counts(p.sync(j).summary),[2,1,3,630,30,600]);
+  }finally{db.close();}
+});
+
+test('reconciliation detects false totals even when source has no further rows',t=>{
+  const f=fixture(t),{j,p}=openBoth(t,f);prepare(j);j.execute(buy('sale'));p.sync(j);
+  const db=new DatabaseSync(f.dest);
+  try{
+    db.exec('UPDATE shop_checkpoint SET committed=0,units=0,charged=0,tax=0');
+    const suspect=p.snapshot();const sourceBefore=j.snapshot();
+    assert.throws(()=>p.sync(j),/Shop checkpoint prefix totals mismatch/);
+    assert.throws(()=>p.audit(j),/Shop checkpoint prefix totals mismatch/);
+    assert.deepEqual(p.snapshot(),suspect);
+    assert.deepEqual(j.snapshot(),sourceBefore);
+  }finally{db.close();}
+});
+
+test('read-only audit reconciles a lagging, caught-up or empty checkpoint without advancing it',t=>{
+  const f=fixture(t),{j,p}=openBoth(t,f);
+  assert.deepEqual(p.audit(j),{summary:p.snapshot(),pendingRows:0});
+  prepare(j);j.execute(buy('one'));
+  const old=p.snapshot(),src=j.snapshot();
+  assert.deepEqual(p.audit(j),{summary:old,pendingRows:5});
+  assert.deepEqual(p.snapshot(),old);
+  p.sync(j,4);const lag=p.snapshot();
+  assert.deepEqual(p.audit(j),{summary:lag,pendingRows:1});
+  assert.deepEqual(p.snapshot(),lag);
+  p.sync(j);
+  assert.deepEqual(p.audit(j),{summary:p.snapshot(),pendingRows:0});
+  assert.deepEqual(j.snapshot(),src);
 });

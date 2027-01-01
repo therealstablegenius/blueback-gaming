@@ -128,7 +128,21 @@ export class LocalEconomyJournal {
             typeof cursor.digest !== 'string' ||
             !/^[a-f0-9]{64}$/.test(cursor.digest))))
         throw new Error('Receipt cursor world, format or sequence mismatch');
-      for (let i = 0; i < at; i++) digest = hash(JSON.stringify([digest, rows[i].receipt_json]));
+      // Totals are derived from the same replay-verified prefix and read
+      // transaction as the cursor. A plausible cached count is not evidence.
+      const prefixTotals = { committed: 0, refused: 0, units: 0, charged: 0, tax: 0 };
+      for (let i = 0; i < at; i++) {
+        const r = JSON.parse(rows[i].receipt_json);
+        digest = hash(JSON.stringify([digest, rows[i].receipt_json]));
+        if (r.command.kind !== 'buy') continue;
+        if (r.status === 'committed') {
+          prefixTotals.committed++;
+          prefixTotals.units += r.command.quantity;
+          prefixTotals.charged += r.charged;
+          prefixTotals.tax += r.tax;
+        } else if (r.status === 'refused') prefixTotals.refused++;
+        else throw new Error('Unknown fictional receipt status');
+      }
       if (cursor !== null && cursor.digest !== digest)
         throw new Error('Receipt cursor prefix mismatch');
       const end = Math.min(rows.length, at + limit), sales = [];
@@ -144,6 +158,7 @@ export class LocalEconomyJournal {
       return Object.freeze({
         worldId: this.#worldId, fictional: true, realCheckoutEnabled: false,
         scanned: end - at, remaining: rows.length - end,
+        prefixTotals: Object.freeze(prefixTotals),
         cursor: Object.freeze({format: 'economy-receipt-feed-v1', worldId: this.#worldId, seq: end, digest}),
         sales: Object.freeze(sales)
       });

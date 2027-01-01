@@ -48,6 +48,13 @@ function view(world, state) {
     ...state, cursor: state.cursor && Object.freeze(state.cursor),
     subtotal: state.charged - state.tax});
 }
+function verifyPrefix(state, page, world) {
+  if (page.worldId !== world) throw new Error('Shop source world mismatch');
+  for (const field of ['committed','refused','units','charged','tax']) {
+    if (state[field] !== page.prefixTotals[field])
+      throw new Error('Shop checkpoint prefix totals mismatch');
+  }
+}
 
 export class LocalShopCheckpoint {
   #db;
@@ -82,7 +89,17 @@ export class LocalShopCheckpoint {
     try { read(db,world); return new LocalShopCheckpoint(TOKEN,db,world); }
     catch(e) { db.close(); throw e; }
   }
+  // Structural-only view for local diagnosis: it does not consult the journal.
   snapshot() { return view(this.#world,read(this.#db,this.#world)); }
+  audit(journal) {
+    if (!(journal instanceof LocalEconomyJournal)) throw new TypeError('Local fictional journal required');
+    // No checkpoint or journal write. The count represents the exact source
+    // snapshot observed by this read, not a claim about future appends.
+    const s = read(this.#db,this.#world);
+    const page = journal.receiptPage(s.cursor,1);
+    verifyPrefix(s,page,this.#world);
+    return Object.freeze({summary:view(this.#world,s),pendingRows:page.scanned+page.remaining});
+  }
   sync(journal, limit=64) {
     if (!(journal instanceof LocalEconomyJournal)) throw new TypeError('Local fictional journal required');
     // Cursor AND derived totals are updated in the same local transaction.
@@ -90,7 +107,7 @@ export class LocalShopCheckpoint {
     return tx(this.#db, () => {
       const s = read(this.#db,this.#world);
       const page = journal.receiptPage(s.cursor,limit);
-      if (page.worldId !== this.#world) throw new Error('Shop source world mismatch');
+      verifyPrefix(s,page,this.#world);
       for (const sale of page.sales) {
         if (sale.status === 'committed') {
           s.committed++; s.units += sale.quantity; s.charged += sale.charged; s.tax += sale.tax;
