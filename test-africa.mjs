@@ -52,3 +52,6 @@ test('it uses the shared physics and garage, which ship with the site, and has n
   assert.match(main, /enabled: false/); assert.match(read(A + 'js/rides.js'), /import\('\/casino-floor\/kc-drive\.js'\)/); assert.ok(!/Active Safari Mission|next-mission/.test(read(A + 'index.html')));
   for (const f of ['truth-ave-core.js', 'kc-drive.js', 'kc-rides.js', 'motor-pool.js']) { assert.ok(existsSync(F + f)); assert.ok(build.includes(`'${f}'`), f + ' ships'); }
 });
+test('the Google key is used only when Stream is pressed, and its box is not one browsers fill with passwords', () => {
+  const html = read(A + 'index.html'), main = read(A + 'js/main.js'); assert.ok(!/type="password"/.test(html)); assert.equal(main.split("getElementById('api-key-input')").length, 2); assert.match(main, /load-tiles-btn'\)\.addEventListener\('click', \(\) => \{\s+tilesKey = /);
+});

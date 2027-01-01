@@ -66,17 +66,18 @@ function scatterAcacias(heightFn, count = 140, rMin = 28, rMax = 578) {
   const trunkMat = new THREE.MeshStandardMaterial({ color: 0x4a3728 });
   const leafMat = new THREE.MeshStandardMaterial({ color: 0x4b632a });
   const treePositions = [];
+  if (!count) { acaciaGroup.userData.treePositions = treePositions; return acaciaGroup; }
+  // every trunk in one draw, every canopy in another
+  const trunks = new THREE.InstancedMesh(trunkGeom, trunkMat, count), leaves = new THREE.InstancedMesh(canopyGeom, leafMat, count), at = new THREE.Matrix4();
+  acaciaGroup.add(trunks, leaves);
   for (let i = 0; i < count; i++) {
     const angle = Math.random() * Math.PI * 2;
     const r = rMin + Math.random() * (rMax - rMin);
     const tx = Math.cos(angle) * r;
     const tz = Math.sin(angle) * r;
     const ty = heightFn(tx, tz);
-    const t = new THREE.Mesh(trunkGeom, trunkMat);
-    t.position.set(tx, ty + 2.1, tz);
-    const l = new THREE.Mesh(canopyGeom, leafMat);
-    l.position.set(tx, ty + 4.4, tz);
-    acaciaGroup.add(t, l);
+    trunks.setMatrixAt(i, at.makeTranslation(tx, ty + 2.1, tz));
+    leaves.setMatrixAt(i, at.makeTranslation(tx, ty + 4.4, tz));
     treePositions.push({ x: tx, z: tz });
   }
   acaciaGroup.userData.treePositions = treePositions;
