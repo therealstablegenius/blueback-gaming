@@ -705,6 +705,28 @@ const DON_SHOE_RINGS=Object.freeze([
   [.015,.082,-.081,.087,1.06],
   [.034,.077,-.071,.071,.97]
 ]);
+// Original coalition field boot and civilian low shoe. Both preserve the
+// existing -0.140 ankle-local standing datum, but their flat rubber soles
+// replace the old point-contact ellipsoids. No new collision or map geometry.
+// The field boot has a higher, wider cuff; the civilian shoe is shorter/lower.
+const COALITION_BOOT_RINGS=Object.freeze([
+  [-.140,.124,-.148,.269,.58],
+  [-.126,.133,-.154,.280,.66],
+  [-.102,.131,-.150,.275,.74],
+  [-.091,.128,-.147,.269,.98],
+  [-.057,.119,-.133,.241,1.05],
+  [.013,.109,-.101,.125,1.00],
+  [.055,.102,-.091,.093,.94]
+]);
+const CIVILIAN_SHOE_RINGS=Object.freeze([
+  [-.140,.111,-.127,.250,.58],
+  [-.127,.119,-.134,.259,.70],
+  [-.107,.117,-.130,.255,.78],
+  [-.097,.114,-.127,.250,1.00],
+  [-.062,.105,-.117,.218,1.06],
+  [-.012,.090,-.091,.118,1.02],
+  [.031,.080,-.072,.075,.95]
+]);
 // The minimum vertical projection of a rigid surface lies on the convex
 // hull in its local YZ plane. Build this small support profile only once,
 // so per-frame gait and recovery use actual shoe geometry without raycasts.
@@ -720,13 +742,13 @@ function shoeSupportHull(vertices){
   };
   return new Float32Array(chain(points).concat(chain(points.reverse())).flat());
 }
-function buildDonShoe(ankle,boot,side){
-  const segments=32,positions=[],colors=[],indices=[],color=new T.Color();
+function buildProfileShoe(ankle,boot,side,rings,segments,name,roughness){
+  const positions=[],colors=[],indices=[],color=new T.Color();
   const put=(x,y,z,tone)=>{
     positions.push(x,y,z);
     color.copy(boot.color).multiplyScalar(tone);colors.push(color.r,color.g,color.b);
   };
-  for(const [y,width,back,front,tone] of DON_SHOE_RINGS){
+  for(const [y,width,back,front,tone] of rings){
     for(let i=0;i<segments;i++){
       const a=2*Math.PI*i/segments,cos=Math.cos(a),sin=Math.sin(a);
       const squircle=v=>Math.sign(v)*Math.abs(v)**.80;
@@ -736,13 +758,13 @@ function buildDonShoe(ankle,boot,side){
       put(width*taper*squircle(sin)+medial,y,z,tone);
     }
   }
-  const last=DON_SHOE_RINGS.length-1;
+  const last=rings.length-1;
   for(let row=0;row<last;row++)for(let i=0;i<segments;i++){
     const a=row*segments+i,b=row*segments+(i+1)%segments,c=a+segments,d=b+segments;
     indices.push(a,b,c,b,d,c);
   }
   for(const [row,top] of [[0,false],[last,true]]){
-    const [y,,back,front,tone]=DON_SHOE_RINGS[row],cap=positions.length/3;
+    const [y,,back,front,tone]=rings[row],cap=positions.length/3;
     put(0,y,(back+front)*.5,tone);
     for(let i=0;i<segments;i++){
       const a=row*segments+i,b=row*segments+(i+1)%segments;
@@ -753,10 +775,13 @@ function buildDonShoe(ankle,boot,side){
   const p=new T.Float32BufferAttribute(positions,3);
   g.setAttribute('position',p);g.setAttribute('color',new T.Float32BufferAttribute(colors,3));
   g.setIndex(indices);g.computeVertexNormals();g.computeBoundingBox();g.computeBoundingSphere();
-  const m=boot.clone();m.color.set(0xffffff);m.vertexColors=true;m.roughness=.66;
-  const shoe=mesh(ankle,g,m);shoe.name=side<0?'don-shoe-left':'don-shoe-right';
+  const m=boot.clone();m.color.set(0xffffff);m.vertexColors=true;m.roughness=roughness;
+  const shoe=mesh(ankle,g,m);shoe.name=name+(side<0?'-left':'-right');
   const support=shoeSupportHull(p.array);
   return {shoe,support};
+}
+function buildDonShoe(ankle,boot,side){
+  return buildProfileShoe(ankle,boot,side,DON_SHOE_RINGS,32,'don-shoe',.66);
 }
 export function buildCharacterRig(don=false,civilian=false,civilianSlot=0){
   // Only existing survivor markers opt into these authored pose phases.
@@ -825,9 +850,9 @@ export function buildCharacterRig(don=false,civilian=false,civilianSlot=0){
       taper(knee,pants,0,-.19,0,.123,.108,.38);
     }else garments.push(weightedGarment(body,hip,knee,TROUSER_RINGS,.46,.12,pants,null,'trouser'));
     const ankle=group(knee,0,-.39,0);
-    const dress=don?buildDonShoe(ankle,boot,side):null;
-    if(!dress){const shoe=ell(ankle,boot,0,-.06,.063,.142,.092,.231);shoe.scale.y=.08;}
-    legs.push({hip,knee,ankle,shoeSupport:dress?.support??null});
+    const footwear=don?buildDonShoe(ankle,boot,side):buildProfileShoe(ankle,boot,side,
+      civilian?CIVILIAN_SHOE_RINGS:COALITION_BOOT_RINGS,24,civilian?'civilian-shoe':'coalition-boot',civilian ? .78 : .82);
+    legs.push({hip,knee,ankle,shoeSupport:footwear.support});
     const shoulder=pivot(chest,side*.42,.72,0,!civilian);
     const elbow=pivot(shoulder,0,-.36,0,!civilian);
     if(civilian){

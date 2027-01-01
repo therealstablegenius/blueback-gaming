@@ -1,0 +1,17 @@
+{
+  "date": "2027-01-01",
+  "scope": "THE DON, fictional non-geographic character footwear",
+  "source": "Original authored procedural profiles in public/the-don/character-rig.js, extending the existing project-owned dress-shoe ring generator",
+  "rights": "New original project code and generated geometry; no external model, texture, audio or data imported. Existing repository licensing applies; no new third-party license asserted.",
+  "reference": "Generic ordinary field-boot and casual low-shoe shapes; original fictional design, not a measured brand or scanned object",
+  "scale": "Existing ankle-local game units, world rig scale preserved; not surveyed SI metric dimensions",
+  "assets": [
+    {"role":"coalition","length":0.434,"soleArea":0.08037589,"roughness":0.82},
+    {"role":"civilian","length":0.393,"soleArea":0.06504777,"roughness":0.78}
+  ],
+  "geometry": {"verticesPerShoe":170,"trianglesPerShoe":336,"meshesPerFoot":1,"rings":7,"segments":24,"supportProfilePoints":11,"footBottom":-0.14},
+  "material": "Existing MeshStandardMaterial pipeline; original vertex color profiles, no image textures or new maps, no extra draw calls. Existing metalness setting retained.",
+  "contact": "Exact existing rig-plane projection with role-specific convex YZ support; no body collision change",
+  "lod": "Single low-complexity mesh used by existing quality settings; no additional LOD or texture allocation",
+  "intendedUse": "THE DON only. No cross-game compatibility claim, shared runtime modifications, live map changes or geographic expansion."
+}

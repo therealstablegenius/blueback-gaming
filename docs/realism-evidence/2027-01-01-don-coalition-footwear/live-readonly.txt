@@ -1,0 +1,7 @@
+2027-01-01 CST, HTTP GET only, redirects followed:
+200 49 https://bluebackgaming.com/health
+200 14598 https://bluebackgaming.com/casino-floor/kc-3d.html
+200 24220 https://bluebackgaming.com/casino-floor/truth-ave.html
+200 9538 https://bluebackgaming.com/the-don/index.html
+200 55446 https://bluebackgaming.com/
+These status/byte counts do not prove playable boot or map recovery. No write, rollout, deployment, or rollback. Latest main 49719230d0f95686033ebca2dd096922c32c5711; no queued/in-progress Actions results at inspection. Prior main Azure deployment failed; no changes made.
