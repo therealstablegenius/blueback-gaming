@@ -1,0 +1,6 @@
+base desktop contacts None triangles 12 moved 0.4899516584001171 calls 43
+base touch contacts None triangles 12 moved 1.1189819744724716 calls 39
+candidate desktop contacts {'feet': 4, 'tops': 4, 'aprons': 4, 'clueGap': -2.9802316170446375e-10} triangles 108 moved 0.9228032634477878 calls 51
+candidate touch contacts {'feet': 4, 'tops': 4, 'aprons': 4, 'clueGap': -2.9802316170446375e-10} triangles 108 moved 0.8836222247837084 calls 47
+Chromium 158.0.8127.0
+PASS: all four actual local title cases; contact, input, story/box/collider invariants and renderer checks.

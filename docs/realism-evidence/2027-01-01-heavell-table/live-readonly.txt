@@ -1,0 +1,2 @@
+2027-01-01 CST read-only shell GET: /health 200; /kc-3d 200; /truth-ave 200; /heavell 200; /the-don/ 200. These are route-availability checks, not playable map or graphics proof.
+Main latest inspected 7d62e25a38e5ca06156272454ed02efdffd0f2fc; Azure run https://github.com/therealstablegenius/blueback-gaming/actions/runs/53102205428 failed. Last observed Worker run 53061424784 succeeded. Public Don narration manifest files=[]; 29 reserve MP3 listed; no new audio acquired. No production writes.
