@@ -1,0 +1,47 @@
+✖ coalition and civilian shoes have distinct closed planar soles, cuff contact and no extra mesh or triangle cost (134.420832ms)
+ℹ [{"civilian":false,"metrics":[{"name":"","vertices":221,"triangles":352,"min":[-0.142,-0.14,-0.168],"max":[0.142,0.020000000000000004,0.29400000000000004],"soleArea":0,"volume":0.010529210687316822,"minTriangleArea":0.00039621440725994776,"openEdges":84,"supportPoints":0},{"name":"","vertices":221,"triangles":352,"min":[-0.142,-0.14,-0.168],"max":[0.142,0.020000000000000004,0.29400000000000004],"soleArea":0,"volume":0.010529210687316822,"minTriangleArea":0.00039621440725994776,"openEdges":84,"supportPoints":0}]},{"civilian":true,"metrics":[{"name":"","vertices":221,"triangles":352,"min":[-0.142,-0.14,-0.168],"max":[0.142,0.020000000000000004,0.29400000000000004],"soleArea":0,"volume":0.010529210687316822,"minTriangleArea":0.00039621440725994776,"openEdges":84,"supportPoints":0},{"name":"","vertices":221,"triangles":352,"min":[-0.142,-0.14,-0.168],"max":[0.142,0.020000000000000004,0.29400000000000004],"soleArea":0,"volume":0.010529210687316822,"minTriangleArea":0.00039621440725994776,"openEdges":84,"supportPoints":0}]}]
+✖ actual footwear vertex support and contact persist through gait, injury/recovery and stop (43.130819ms)
+ℹ tests 2
+ℹ suites 0
+ℹ pass 0
+ℹ fail 2
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 726.70309
+
+✖ failing tests:
+
+test at the-don-tests/coalition-footwear.test.mjs:33:1
+✖ coalition and civilian shoes have distinct closed planar soles, cuff contact and no extra mesh or triangle cost (134.420832ms)
+  AssertionError [ERR_ASSERTION]: planar load-bearing sole
+      at TestContext.<anonymous> (file:///workspace/scratch/382bf0dcb423/baseline/the-don-tests/coalition-footwear.test.mjs:43:11)
+      at Test.runInAsyncScope (node:internal/test_runner/test:882:14)
+      at Test.run (node:internal/test_runner/test:1432:25)
+      at Test.start (node:internal/test_runner/test:1292:17)
+      at startSubtestAfterBootstrap (node:internal/test_runner/harness:358:17) {
+    generatedMessage: false,
+    code: 'ERR_ASSERTION',
+    actual: false,
+    expected: true,
+    operator: '==',
+    diff: 'simple'
+  }
+
+test at the-don-tests/coalition-footwear.test.mjs:57:1
+✖ actual footwear vertex support and contact persist through gait, injury/recovery and stop (43.130819ms)
+  AssertionError [ERR_ASSERTION]: support profile exists
+      at TestContext.<anonymous> (file:///workspace/scratch/382bf0dcb423/baseline/the-don-tests/coalition-footwear.test.mjs:64:11)
+      at Test.runInAsyncScope (node:internal/test_runner/test:882:14)
+      at Test.run (node:internal/test_runner/test:1432:25)
+      at Test.processPendingSubtests (node:internal/test_runner/test:1004:18)
+      at Test.postRun (node:internal/test_runner/test:1572:19)
+      at Test.run (node:internal/test_runner/test:1497:12)
+      at async startSubtestAfterBootstrap (node:internal/test_runner/harness:358:3) {
+    generatedMessage: false,
+    code: 'ERR_ASSERTION',
+    actual: null,
+    expected: true,
+    operator: '==',
+    diff: 'simple'
+  }

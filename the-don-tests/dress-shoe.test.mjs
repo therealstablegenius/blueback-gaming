@@ -46,7 +46,7 @@ test('Don footwear provides a planar outsole, shorter original dress shoe, close
   }
   for(const [don,civilian] of [[false,false],[false,true]]){
     const other=R.buildCharacterRig(don,civilian);
-    for(const l of other.userData.legs){assert.equal(shoe(l).geometry.type,'SphereGeometry');assert.equal(l.shoeSupport??null,null);}
+    for(const l of other.userData.legs){assert.notEqual(shoe(l).name,'don-shoe-left');assert.notEqual(shoe(l).name,'don-shoe-right');assert.ok(shoe(l).name.startsWith(civilian?'civilian-shoe-':'coalition-boot-'));assert.ok(l.shoeSupport);}
   }
 });
 test('actual vertex support matches the compact convex YZ profile at 481 ankle angles',()=>{
