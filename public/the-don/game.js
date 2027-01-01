@@ -34,10 +34,10 @@ async function loadNarration(){
  narration.install(null);
 }
 function openPanel(id){clearShieldFeedback();stopAudio();captions.clear();paintCaption(null);closeInspection();$('inspect-character').hidden=true;$('pause').textContent='Pause';screen=id;for(const x of panels)$(x).hidden=x!==id;const play=id==='playing';hud.hidden=!play;touch.hidden=!play;$('pause').hidden=!play;$('gameplay-camera').hidden=!play;document.body.toggleAttribute('playing',play);keys.clear();input.fire=false}
-function setMode(mode){save.mode=mode;putSave(localStorage,save);$('play-don').setAttribute('aria-pressed',String(mode==='don'));$('play-ally').setAttribute('aria-pressed',String(mode==='ally'));if(screen==='home'&&world){state=createRun(EPISODES[0],save.mode,difficulty);world.setup(EPISODES[0],state)}}
+function setMode(mode){save.mode=mode;putSave(localStorage,save);$('play-don').setAttribute('aria-pressed',String(mode==='don'));$('play-ally').setAttribute('aria-pressed',String(mode==='ally'));if(screen==='home'&&world&&!world.contextLost){state=createRun(EPISODES[0],save.mode,difficulty);world.setup(EPISODES[0],state)}}
 function updateContinue(){$('continue').textContent=save.completed.length?'Continue campaign':'Start campaign';if(save.completed.length===9)$('continue').textContent='Replay campaign'}
 function showHome(){stopAudio();character=null;openPanel('home');updateContinue();setMode(save.mode)}
-function showBrief(i,includeOpening=false){character=null;current=i;const ep=EPISODES[i];$('episode-num').textContent='EPISODE '+ep.id+' / 9';$('ep-title').textContent=ep.name;$('region').textContent=ep.region;$('narrative').textContent=ep.narrative;$('objective').textContent=ep.brief;$('historical').textContent='Historical record: '+ep.history+' All gameplay and dialogue are fictional.';openPanel('briefing');if(world){state=createRun(ep,save.mode,difficulty);world.setup(ep,state)}narrate(ep.id,false,includeOpening)}
+function showBrief(i,includeOpening=false){character=null;current=i;const ep=EPISODES[i];$('episode-num').textContent='EPISODE '+ep.id+' / 9';$('ep-title').textContent=ep.name;$('region').textContent=ep.region;$('narrative').textContent=ep.narrative;$('objective').textContent=ep.brief;$('historical').textContent='Historical record: '+ep.history+' All gameplay and dialogue are fictional.';openPanel('briefing');if(world&&!world.contextLost){state=createRun(ep,save.mode,difficulty);world.setup(ep,state)}narrate(ep.id,false,includeOpening)}
 function menu(){openPanel('catalog');$('episode-grid').replaceChildren();for(const [i,ep] of EPISODES.entries()){const b=document.createElement('button'),s=document.createElement('span'),n=document.createElement('b'),d=document.createElement('small');s.textContent='EPISODE '+ep.id+(save.completed.includes(ep.id)?' · COMPLETED':'');n.textContent=ep.name;d.textContent=ep.region;b.append(s,n,d);b.addEventListener('click',()=>showBrief(i));$('episode-grid').append(b)}}
 function paintCaption(active){$('caption').textContent=active?.text||'';world?.setDialogueContext(active?.context??null)}
 let shieldFeedbackTimer=0;
@@ -75,7 +75,7 @@ function restorePlayingCaption(){
  else if(narration.gameplayCaption===null)startVisibleNarration(restored,now);
  paintCaption(restored||captions.show('Resumed.',1,null,now));
 }
-function launch(){if(!world)return;stopAudio();const ep=EPISODES[current];state=createRun(ep,save.mode,difficulty);character=createCharacterSession(ep,save.mode,memory,save.completed);world.setup(ep,state);openPanel('playing');$('ally-name').textContent=save.mode==='ally'?'THE DON':'ALLY';$('mission-label').textContent='EPISODE '+ep.id+' · '+ep.name;caption(openingLine(character,ep),6,character.lastContext);last=performance.now();refreshHUD()}
+function launch(){if(!world||world.contextLost)return;stopAudio();const ep=EPISODES[current];state=createRun(ep,save.mode,difficulty);character=createCharacterSession(ep,save.mode,memory,save.completed);world.setup(ep,state);openPanel('playing');$('ally-name').textContent=save.mode==='ally'?'THE DON':'ALLY';$('mission-label').textContent='EPISODE '+ep.id+' · '+ep.name;caption(openingLine(character,ep),6,character.lastContext);last=performance.now();refreshHUD()}
 // Results can remain on screen while the listener changes their narration
 // preference. Replay the existing outcome sequence, never the completion/save
 // transition itself, and use the already displayed fictional debrief text.
@@ -89,12 +89,12 @@ function end(){const won=state.status==='complete',ep=state.episode;if(won){memo
 function refreshHUD(){if(character){const c=characterSnapshot(character);$('character-status').textContent='Simulated team\nMorale '+c.morale+' · trust '+c.trust;$('character-status').title=c.goal;const spirit=c.spirit;$('spirit-status').textContent='Spirit · '+spirit.stance+'\nConviction '+spirit.conviction+' · Courage '+spirit.courage+' · Hope '+spirit.hope;}$('health').value=state.player.hp;$('ally-health').value=state.ally.hp;const recovery=companionRecoveryPresentation(state);updateRecoveryHud($('recovery-status'),recovery);$('shield').value=state.shield;$('score').textContent='Score '+state.score;$('goal').textContent=goalOf(state);$('progress').value=progressOf(state);const w=radar.width,h=radar.height,pt=(p)=>[w/2+p.x/SIZE*(w*.44),h/2+p.z/SIZE*(h*.44)];rc.clearRect(0,0,w,h);rc.strokeStyle='#839b87';rc.lineWidth=.6;for(let i=1;i<5;i++){rc.beginPath();rc.arc(w/2,h/2,i*w/10,0,Math.PI*2);rc.stroke()}const dot=(p,c,r)=>{const [x,y]=pt(p);rc.beginPath();rc.arc(x,y,r,0,Math.PI*2);rc.fillStyle=c;rc.fill()};dot(EXIT,'#7cdbe9',5);dot(state.player,'#d5f5db',4);drawCompanionRadar(rc,...pt(state.ally),recovery);for(const d of state.drones)if(d.hp>0)dot(d,'#e78b66',2);for(const o of state.objects)if(o.state!=='secured')dot(o,'#f4d27b',3);if(state.boss?.hp>0)dot(state.boss,'#f27d52',5);if(state.episode.mode==='defend')dot(state.beacon,'#92e2b3',4)}
 function keyInput(){return {x:(keys.has('KeyD')||keys.has('ArrowRight')?1:0)-(keys.has('KeyA')||keys.has('ArrowLeft')?1:0)+input.x,z:(keys.has('KeyS')||keys.has('ArrowDown')?1:0)-(keys.has('KeyW')||keys.has('ArrowUp')?1:0)+input.z,fire:keys.has('Space')||input.fire,aim:input.aim}}
 function closeInspection(){inspecting=false;document.body.removeAttribute('data-inspecting');world?.endInspection();$('inspect-character').setAttribute('aria-pressed','false');$('inspect-character').textContent='Character view';}
-function toggleInspection(){if(screen!=='paused'||!state||!world)return;if(inspecting){closeInspection();world.renderGameplay();caption('Paused. Select Resume to continue.',120);return}if(!world.inspectDon(state)){caption('Character view is unavailable while the companion is down.',120);return}inspecting=true;document.body.setAttribute('data-inspecting','');$('inspect-character').setAttribute('aria-pressed','true');$('inspect-character').textContent='Arena view';caption('THE DON · Original fictional character design. Campaign paused.',120)}
-function toggleGameplayCamera(){if(!['playing','paused'].includes(screen)||inspecting||!world||!state)return;
+function toggleInspection(){if(screen!=='paused'||!state||!world||world.contextLost)return;if(inspecting){closeInspection();world.renderGameplay();caption('Paused. Select Resume to continue.',120);return}if(!world.inspectDon(state)){caption('Character view is unavailable while the companion is down.',120);return}inspecting=true;document.body.setAttribute('data-inspecting','');$('inspect-character').setAttribute('aria-pressed','true');$('inspect-character').textContent='Arena view';caption('THE DON · Original fictional character design. Campaign paused.',120)}
+function toggleGameplayCamera(){if(!['playing','paused'].includes(screen)||inspecting||!world||world.contextLost||!state)return;
  const view=world.gameplayView==='close'?'wide':'close';input.fire=false;input.aim=null;world.setGameplayView(view,state);
  const b=$('gameplay-camera');b.textContent=view==='close'?'Wide view':'Close view';b.setAttribute('aria-pressed',String(view==='wide'));
 }
-function togglePause(){if(screen==='playing'){clearShieldFeedback();playingBeforePause=true;captions.suspend(performance.now(),{keepActive:narration.holdsGameplayCaption(captions.active?.text)});screen='paused';narration.pause();world?.freezeNarrationPose?.();keys.clear();input.fire=false;$('pause').textContent='Resume';$('inspect-character').hidden=false;caption('Paused. Select Resume to continue.',120)}else if(screen==='paused'){closeInspection();$('inspect-character').hidden=true;screen='playing';narration.resume();$('pause').textContent='Pause';last=performance.now();restorePlayingCaption()}}
+function togglePause(){if(screen==='playing'){clearShieldFeedback();playingBeforePause=true;captions.suspend(performance.now(),{keepActive:narration.holdsGameplayCaption(captions.active?.text)});screen='paused';narration.pause();world?.freezeNarrationPose?.();keys.clear();input.fire=false;$('pause').textContent='Resume';$('inspect-character').hidden=false;caption('Paused. Select Resume to continue.',120)}else if(screen==='paused'){if(world?.contextLost)return;closeInspection();$('inspect-character').hidden=true;screen='playing';narration.resume();$('pause').textContent='Pause';last=performance.now();restorePlayingCaption()}}
 function doInteraction(){
  if(screen!=='playing'||interact(state))return;
  // An ordinary repeat check-in must not cut off the current recorded reply.
@@ -137,9 +137,26 @@ for(const link of SOURCES){const li=document.createElement('li'),a=document.crea
 for(const q of HISTORICAL_QUOTES){const li=document.createElement('li'),a=document.createElement('a');li.append('Historical quotation (not gameplay): “'+q.text+'” — Donald Trump, '+q.date+' · ');a.textContent=q.context+' (archived transcript)';a.href=q.href;a.target='_blank';a.rel='noopener';li.append(a);$('sources').append(li)}
 for(const [i,ep] of EPISODES.entries()){const o=document.createElement('option');o.value=i;o.textContent=ep.id+' · '+ep.region;$('map-select').append(o)}
 $('atlas').onclick=async()=>{if(screen==='playing'){togglePause();pausedByMap=true}else pausedByMap=false;$('map-panel').hidden=false;$('map-select').value=current;if(!atlas)atlas=await createAtlas($('map'),EPISODES);atlas.select(current);atlas.zoom(false)};
-$('map-close').onclick=()=>{$('map-panel').hidden=true;if(pausedByMap&&screen==='paused')togglePause();pausedByMap=false};$('map-overview').onclick=()=>atlas?.zoom(false);$('map-zoom').onclick=()=>atlas?.zoom(true);$('map-select').onchange=e=>atlas?.select(Number(e.target.value));window.addEventListener('resize',()=>{if(!$('map-panel').hidden)atlas?.draw();if(screen==='paused')requestAnimationFrame(()=>{if(screen==='paused'&&world&&state){if(inspecting)world.inspectDon(state);else world.renderGameplay()}})});
+$('map-close').onclick=()=>{$('map-panel').hidden=true;if(pausedByMap&&screen==='paused')togglePause();pausedByMap=false};$('map-overview').onclick=()=>atlas?.zoom(false);$('map-zoom').onclick=()=>atlas?.zoom(true);$('map-select').onchange=e=>atlas?.select(Number(e.target.value));window.addEventListener('resize',()=>{if(!$('map-panel').hidden)atlas?.draw();if(screen==='paused')requestAnimationFrame(()=>{if(screen==='paused'&&world&&!world.contextLost&&state){if(inspecting)world.inspectDon(state);else world.renderGameplay()}})});
 window.addEventListener('pagehide',stopAudio);
-window.addEventListener('don-context-lost',()=>{if(screen==='playing')togglePause();caption('3D context lost. Reload this page to recover.',120)});
+// The renderer emits this non-bubbling event on document, not window.
+// Latch the loss for this page: even if the browser restores the context,
+// don't advance simulation or silently resume original narration without a reload.
+document.addEventListener('don-context-lost',()=>{
+ if(screen==='playing')togglePause();
+ $('graphics-loss').hidden=false;
+ $('launch').disabled=true;
+ if(screen==='paused'){
+  closeInspection();
+  $('pause').disabled=true;
+  $('pause').textContent='Paused';
+  $('inspect-character').disabled=true;
+  $('gameplay-camera').disabled=true;
+  // The persistent alert owns the recovery message; remove the ordinary
+  // Resume caption so it cannot contradict the disabled control.
+  caption('',0);
+ }
+});
 async function adaptBlueback(){try{const m=await import('../casino-floor/game-input.js');const settings=m.loadSettings();difficulty=settings.difficulty; m.installRemap([{id:'fire',label:'Pulse',code:'Space'},{id:'interact',label:'Interact',code:'KeyE'},{id:'reload',label:'Shield',code:'KeyQ'}],()=>settings); // Reuse Blueback controls where available.
  if(m.GamepadInput){pad=new m.GamepadInput({move(x,y){input.x=x;input.z=-y},look(){},fire(v){input.fire=v;input.aim=null},aim(){},press(code,down){if(!down)return;if(code==='KeyE')doInteraction();if(code==='KeyQ')doShield();if(code==='Escape')togglePause()},active:()=>screen==='playing'}, {0:'KeyE',1:'KeyQ',7:'fire',9:'Escape'},()=>settings)}}catch{/* standalone fallback: keyboard and touch remain functional */}}
 // A repeating damage advisory must not replace a speaking companion each second.
@@ -161,7 +178,7 @@ function tick(t){raf=requestAnimationFrame(tick);const dt=Math.min(.06,(t-last)/
  // The result panel immediately replaces terminal gameplay captions.
  // Its outcome sequence owns the recording instead of starting and cancelling it here.
  if(state.status==='playing')updateGameplayCaption(t);else state.events.splice(0);
- hudTime+=dt;if(hudTime>.08){refreshHUD();hudTime=0}if(state.status!=='playing'){refreshHUD();end()}}if(world&&state&&screen!=='paused'){world.update(state,dt,false,screen==='playing'?narration.speechLevel(captions.active?.text):0)}}
+ hudTime+=dt;if(hudTime>.08){refreshHUD();hudTime=0}if(state.status!=='playing'){refreshHUD();end()}}if(world&&state&&!world.contextLost&&screen!=='paused'){world.update(state,dt,false,screen==='playing'?narration.speechLevel(captions.active?.text):0)}}
 try{world=new WorldRenderer(stage);state=createRun(EPISODES[0],save.mode,difficulty);world.setup(EPISODES[0],state);soundLabel();showHome();loadNarration();adaptBlueback();raf=requestAnimationFrame(tick);document.body.dataset.ready='true'}catch(e){document.body.dataset.ready='error';$('continue').disabled=true;$('choose').disabled=true;const p=document.createElement('p');p.className='fiction';p.textContent='3D rendering is unavailable on this device. Try a modern WebGL-capable browser.';$('home').querySelector('.intro').append(p);console.warn('THE DON setup:',e.message)}
 // Local regression harness can inspect non-sensitive simulation state. No server, location or account data.
 window.TheDon={snapshot:()=>state?{screen,episode:current+1,mode:state.mode,player:{...state.player},ally:{...state.ally},status:state.status,progress:state.progress,score:state.score,drones:state.drones.length,character:characterSnapshot(character),rig:world?.characterSnapshot(),objectives:world?.objectiveSnapshot(),camera:world?.cameraSnapshot(),inspecting,ready:document.body.dataset.ready}:null};

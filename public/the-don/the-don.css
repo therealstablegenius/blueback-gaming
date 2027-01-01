@@ -23,3 +23,7 @@ body[data-inspecting] #hud .mission-hud,body[data-inspecting] #hud .health-hud,b
 /* Rejected shield input must not interrupt or cover spoken captions. */
 #shield-feedback{grid-column:1/-1;color:var(--gold);font-size:.8rem;line-height:1.3;overflow-wrap:anywhere}
 #shield-feedback:empty{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
+
+/* Visible only after native context loss; normal play/layout is unchanged. */
+#graphics-loss{position:absolute;z-index:7;top:48%;left:50%;transform:translate(-50%,-50%);width:max-content;max-width:calc(100% - 32px);padding:14px 18px;border:1px solid var(--danger);border-radius:6px;background:var(--bg);color:var(--text);text-align:center;pointer-events:none}
+#pause:disabled,#inspect-character:disabled,#gameplay-camera:disabled,#launch:disabled{opacity:.55;cursor:not-allowed}

@@ -1,0 +1,13 @@
+{
+  "milestone":"native context-loss coherence",
+  "assetsAdded":0,
+  "modelsAdded":0,
+  "trianglesAdded":0,
+  "textureBytesAdded":0,
+  "geospatialChanges":0,
+  "recordingsChanged":0,
+  "externalAerospaceAssetsAcquired":0,
+  "runtimeDependenciesAdded":0,
+  "existingOriginalNarration":{"clips":29,"missingPreparedCues":201,"publicManifestFiles":0,"source":"parent 77ba9a7892cfe87670bf4813b716d0206a437ce7; unchanged catalog, 29 MP3 blob SHAs verified against GitHub"},
+  "testOnly":{"three":"0.170.0","threeModuleSha256":"ce1fa418de16a19495a9f72495580e3015d7745c296d3ce0485897f902ddedfb","browser":"Chromium 158.0.8127.0 via @sparticuz/chromium 158.0.1 (MIT wrapper; not ingested into game or redistributed)","profile":"desktop and mobile-emulated touch, software WebGL"}
+}
