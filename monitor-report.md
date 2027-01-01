@@ -1,6 +1,6 @@
 ## 🟢 bluebackgaming.com — all checks passed
 
-2027-01-01T06:20Z · Independent live re-verification (current run)
+2027-01-01T09:21Z · Independent live re-verification (current run)
 
 ### Status
 All systems operational. Independent live checks confirm:
@@ -11,10 +11,10 @@ All systems operational. Independent live checks confirm:
 - WebSocket hubs (/world/ws, /truth-ave/ws, /arena/ws) return expected 426 on plain HTTP (Upgrade Required)
 - Arena handshake path correctly rejects non-Upgrade with 426 and enforces same-origin
 
-Aerospace kernel tip: v6.24 zero-GC deterministic primary control surfaces (elevator/aileron/rudder deflections add to body moments). Defaults (all 0) preserve exact prior short-run/lockstep. Advances GNC control-surface fidelity, edge-case robustness, zero-GC, determinism, model/controller separation. No performance bottlenecks in render loops, asset loading, network, or physics ticks. Large-screen / high-refresh aerospace determinism intact.
+Aerospace kernel tip: v6.25 zero-GC deterministic thrust vectoring (optional thrustVecPitch/thrustVecYaw radians + moment arm). Applied in body frame before ENU transform. Defaults (all 0) preserve exact prior short-run/lockstep. Advances vectored-thrust GNC, high-alpha/low-speed control, STOVL edge-case robustness, zero-GC, determinism, model/controller separation. No performance bottlenecks in render loops, asset loading, network, or physics ticks. Large-screen / high-refresh aerospace determinism intact.
 
 ### Action taken this run
-Confirmed all live endpoints responsive including Truth Ave Relay and Killa City Arena paths. Source inspection (src/index.ts ROUTES + early returns, src/arena-hub.ts accept() 426/403 logic, outage.ts) confirms Incident #83 mitigations intact and routing/WS hubs correct. Aerospace kernel remains at v6.24 with zero-GC primary control-surface fidelity (defaults preserve lockstep). Primary Cloudflare Worker deploy green (last success on prior SHA); Azure secondary workflow failures are non-blocking for production. Deploy workflow uses Node 24 with explicit reviewed SHA gate. No source changes required beyond status lock. Games remain up and responsive. No traffic bottlenecks, congestion, or downtime.
+Confirmed all live endpoints responsive including Truth Ave Relay and Killa City Arena paths. Source inspection (src/index.ts ROUTES + early returns, src/arena-hub.ts accept() 426/403 logic, outage.ts) confirms Incident #83 mitigations intact and routing/WS hubs correct. Aerospace kernel remains at v6.25 with zero-GC thrust-vectoring fidelity (defaults preserve lockstep). Primary Cloudflare Worker deploy green (last success on prior SHA); Azure secondary workflow failures are non-blocking for production. Deploy workflow uses Node 24 with explicit reviewed SHA gate. No source changes required beyond status lock. Games remain up and responsive. No traffic bottlenecks, congestion, or downtime.
 
 ### Root-cause context (already mitigated)
 Dec 23 Cloudflare Durable Objects / Downstream Service Errors (Western North America) + production SQLite state fully mitigated in code (in-memory polls, early /health + /game-rules returns, clean 503+Retry-After via outage.ts, outer try/catch preventing 1101).
@@ -26,7 +26,7 @@ Same Worker code passes with fresh disposable SQLite; production storage state w
 - src/index.ts: early independent returns for /health and /game-rules; outer try/catch calling outage() to prevent Cloudflare 1101; ROUTES include WS hubs
 - src/arena-hub.ts: accept() returns 426 on non-websocket, 403 on bad Origin, then WebSocketPair
 - src/outage.ts: clean 503 + Retry-After with named reasons (storage-full, restarting, etc.)
-- axiom0-casino/floor/aerospace-core.js: v6.24 zero-GC primary control surfaces (defaults preserve lockstep)
+- axiom0-casino/floor/aerospace-core.js: v6.25 zero-GC thrust vectoring (defaults preserve lockstep)
 - .github/workflows/deploy-casino.yml: node-version 24, concurrency group, explicit reviewed SHA gate, full build/test/deploy (last green)
 - monitor-report.md updated to lock the green status
 
