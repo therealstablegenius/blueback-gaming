@@ -1,0 +1,15 @@
+{
+  "asset": "Yard Court existing original fictional masonry enclosure",
+  "source": "Blueback original procedural canvas in axiom0-casino/floor/court-3d.js",
+  "license": "No external asset imported; author-owned repository material retained; no new license granted",
+  "referenceOnly": [
+    "https://www.cmha.org/resource/cmu-tec-001/",
+    "https://www.cmha.org/wp-content/uploads/2024/03/CMU-MAN-001-03.pdf"
+  ],
+  "metricScale": {"repeatTileM":0.8,"nominalBlockModuleM":[0.4,0.2],"jointM":0.009375},
+  "texture": {"pixels":[256,256],"channels":"RGBA albedo","colorSpace":"sRGB","roughness":0.94,"metalness":0,"repeat":"2 x 4 running bond; opaque mortar"},
+  "mesh": "existing four box walls and other scene elements unchanged",
+  "lod": "existing default and low visual modes tested; no new LOD",
+  "collision": "unchanged ball solver and scene geometry",
+  "cost": "no added textures, geometry, download assets, runtime dependencies or spending"
+}
