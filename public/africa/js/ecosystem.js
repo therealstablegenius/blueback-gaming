@@ -104,26 +104,30 @@ class EcosystemManager {
   //  crowd exist from the first rendered frame; no network involved.]
   populateLocal(lat, lon) {
     this._resetRegion(lat, lon);
-    this.surveySource = 'local data — live survey pending';
+    this.surveySource = this.city ? 'city streets' : 'local data — live survey pending';
     this._buildHerds(this._localSightings(lat, lon));
     this._buildVillageAndCrowd();
   }
 
   async populateRegion(lat, lon) {
-    this._resetRegion(lat, lon);
-    let sightings = this._localSightings(lat, lon);
-    this.surveySource = 'local data — live survey unavailable';
-    const live = await this._fetchSurveySightings(lat, lon);
-    if (live && live.length) {
-      sightings = live;
-      this.surveySource = 'GBIF live survey';
-    }
+    // [2027-01-01: the local herd and village stay on screen while the live survey loads, instead of vanishing.]
+    if (this.originLat !== lat || this.originLon !== lon || !this.villagerMesh) this.populateLocal(lat, lon);
+    const live = this.city ? null : await this._fetchSurveySightings(lat, lon);
+    if (this.originLat !== lat || this.originLon !== lon || this.city) return this.surveySource; // gone somewhere else meanwhile
+    this.surveySource = live && live.length ? 'GBIF live survey' : 'local data — live survey unavailable';
+    if (!live || !live.length) return this.surveySource;
+    const sightings = live;
+    this.dynamicGroup.clear(); this.animals = []; this.buildings = []; this.roads = []; this.villagers = []; this.animalMeshes = [];
     this._buildHerds(sightings);
     this._buildVillageAndCrowd();
     return this.surveySource;
   }
 
+  /** { points, roads } from city.js, or null for open country. Takes effect at the next populate. */
+  setCity(city) { this.city = city && city.points.length > 1 ? city : null; }
+
   _buildHerds(sightings) {
+    if (this.city) return;
     const styles = [
       { name: 'zebra', color: 0xe2e2e2, scale: [0.6, 1.15, 1.75], speed: 5.8 },
       { name: 'elephant', color: 0x73706b, scale: [1.45, 2.5, 3.4], speed: 3.4 },
@@ -168,7 +172,11 @@ class EcosystemManager {
     const wallMat = new THREE.MeshStandardMaterial({ color: 0xc9a679, roughness: 0.9 });
     const roofMat = new THREE.MeshStandardMaterial({ color: 0x8b4513, roughness: 0.75 });
     const waypoints = [];
-    for (let i = 0; i < 12; i++) {
+    // [2027-01-01: in a real city (setCity) the crowd walks its real streets; no huts, dirt road or herds downtown.]
+    if (this.city) {
+      waypoints.push(...this.city.points.map((p) => p.clone()));
+      this.roads = this.city.roads;
+    } else for (let i = 0; i < 12; i++) {
       const ang = (i / 12) * Math.PI * 2;
       const rad = 24 + (i % 3) * 11;
       const bx = 65 + Math.cos(ang) * rad;
@@ -182,6 +190,7 @@ class EcosystemManager {
       this.buildings.push(new THREE.Vector3(bx, by, bz));
       waypoints.push(new THREE.Vector3(bx + 3.5, by, bz));
     }
+    if (!this.city) {
     const roadPts = [
       new THREE.Vector3(-40, 0, 40),
       new THREE.Vector3(0, 0, 0),
@@ -196,6 +205,9 @@ class EcosystemManager {
     );
     tube.scale.y = 0.05;
     this.dynamicGroup.add(tube);
+    }
+    this.villagerMesh = null;
+    if (waypoints.length < 2) return;
     const count = 36;
     const bodyGeom = new THREE.CapsuleGeometry(0.25, 1.1, 4, 8);
     bodyGeom.translate(0, 0.8, 0);

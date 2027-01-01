@@ -9,7 +9,9 @@ import * as THREE from 'https://esm.sh/three@0.170.0';
 // 7. PERSISTENT WAYPOINT & SAFARI MISSION MANAGER
 // =========================================================================
 class MissionWaypointManager {
-  constructor({ scene, ecosystem }) {
+  /** enabled: Howard, 2027-01-01: "we don't need missions". Off, this keeps your saved waypoints and shows no mission or beacon. */
+  constructor({ scene, ecosystem, enabled = true }) {
+    this.enabled = enabled;
     this.scene = scene;
     this.ecosystem = ecosystem;
     this.STORAGE_KEY = 'africa_sim_missions_v1';
@@ -26,12 +28,14 @@ class MissionWaypointManager {
         depthWrite: false
       })
     );
+    this.beacon.visible = enabled;
     this.scene.add(this.beacon);
     // [BUILD-COMPLETED: remember when the active mission was generated
     //  fresh at this boot (vs. restored from storage), so the boot code
     //  may upgrade a fallback mission once live survey data lands.]
     this.createdFreshMission = !this.state.activeMission;
-    if (!this.state.activeMission) this.nextMission();
+    if (!enabled) { this.createdFreshMission = false; this._syncUI(); }
+    else if (!this.state.activeMission) this.nextMission();
     else this._syncUI();
   }
 
@@ -52,11 +56,11 @@ class MissionWaypointManager {
   }
 
   _syncUI() {
-    const m = this.state.activeMission;
+    const m = this.enabled ? this.state.activeMission : null;
     // [REPAIR: template literals restored — backticks were stripped in the paste]
     document.getElementById('mission-text').innerHTML = m
       ? `<b>[${this.state.completed} Done]</b> ${m.title}`
-      : 'All missions complete!';
+      : this.enabled ? 'All missions complete!' : 'Free roam. Go anywhere.';
     // [BUILD-COMPLETED: the panel always names its survey source, so a
     //  fallen-back local survey says so instead of spinning forever.]
     if (this.ecosystem && this.ecosystem.surveySource) {
@@ -82,6 +86,7 @@ class MissionWaypointManager {
   }
 
   nextMission() {
+    if (!this.enabled) return;
     const types = ['PHOTO_SAFARI', 'VILLAGE_SUPPLY', 'BUSH_LANDING'];
     const type = types[this.state.completed % types.length];
     if (type === 'PHOTO_SAFARI' && this.ecosystem.animals.length > 0) {
@@ -109,7 +114,7 @@ class MissionWaypointManager {
   }
 
   tryPhotoCapture(playerPos) {
-    const m = this.state.activeMission;
+    const m = this.enabled ? this.state.activeMission : null;
     if (!m || m.type !== 'PHOTO_SAFARI') return;
     const found = this.ecosystem.animals.find(
       (a) => a.style.name === m.species && a.position.distanceTo(playerPos) <= 28
@@ -121,6 +126,7 @@ class MissionWaypointManager {
   }
 
   update(dt, playerPos, mode, speed) {
+    if (!this.enabled) return;
     this.beacon.rotation.y += dt * 0.9;
     const m = this.state.activeMission;
     if (!m) return;

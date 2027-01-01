@@ -156,7 +156,32 @@
        touch controls own the bottom, the desktop mouse-help line is
        hidden, and the boot-diag panel is capped and moved clear of
        the joystick. Desktop layout above is untouched.] */
+    /* Start a trip: same look as the living map (kc-3d.css) */
+    #trip-btn { position: fixed; top: 12px; left: 50%; transform: translateX(-50%); z-index: 1002; font-size: 14px; padding: 8px 16px; border-radius: 9px; background: rgba(11,15,24,.92); border: 1px solid #f5b942; color: #eef2f8; }
+    #trip-btn small, #trip .sites small { display: block; font-weight: 400; font-size: 11.5px; color: #b8c2d1; }
+    #say { position: fixed; top: 66px; left: 50%; transform: translateX(-50%); z-index: 1002; width: max-content; max-width: min(520px, 92vw); padding: 8px 13px; border-radius: 9px; background: rgba(11,15,24,.92); border: 1px solid #343d4d; font-size: 13.5px; text-align: center; pointer-events: none; }
+    #say[hidden], #street-credit[hidden], #trip [hidden] { display: none; }
+    #street-credit { position: fixed; bottom: 2px; right: 8px; z-index: 1000; font-size: 10.5px; color: #e6ebf2; text-shadow: 0 1px 2px #000; } #street-credit a { color: inherit; }
+    #trip { margin: auto; width: min(680px, 94vw); max-height: 86vh; overflow: auto; overscroll-behavior: contain; touch-action: pan-y; padding: 0 16px 16px; color: #eef2f8; background: #0b0f18; border: 1px solid #343d4d; border-radius: 12px; }
+    #trip::backdrop { background: rgba(0,0,0,.55); }
+    #trip header { position: sticky; top: 0; z-index: 1; display: flex; justify-content: space-between; align-items: center; padding: 13px 0 9px; background: #0b0f18; }
+    #trip h2 { font-size: 19px; } #trip h3 { font-size: 12.5px; margin: 14px 0 6px; color: #b8c2d1; text-transform: uppercase; letter-spacing: .05em; }
+    #trip .sites { display: grid; grid-template-columns: repeat(auto-fill, minmax(190px, 1fr)); gap: 6px; }
+    #trip button { font-size: 14px; white-space: normal; text-align: left; min-height: 44px; padding: 8px 12px; border-radius: 8px; color: #eef2f8; background: #161d2b; border: 1px solid #4b5566; touch-action: manipulation; }
+    #trip button:hover { border-color: #f5b942; } #trip button:focus-visible, #trip-btn:focus-visible { outline: 2px solid #f5b942; outline-offset: 2px; }
+    #trip button[aria-pressed="true"] { background: #f5b942; border-color: #f5b942; color: #14100a; } #trip button[aria-pressed="true"] small { color: #3d2f10; }
+    #trip-find { width: 100%; font-size: 16px; padding: 10px 12px; background: #05080e; border-color: #4b5566; }
+
+    @media (max-height: 500px) {
+      #status-hud { top: 54px; bottom: auto; left: 10px; max-width: 46vw; padding: 5px 9px; font-size: 11px; }
+      #status-hud .controls-help { display: none; }
+      #touch-joy-base { bottom: 24px !important; }
+      #trip-btn { padding: 5px 12px; } #say { top: 58px; } #left-hud, #right-hud { max-height: calc(100vh - 24px); }
+    }
     @media (max-width: 640px) {
+      #trip .sites { grid-template-columns: 1fr 1fr; }
+      #touch-joy-base { bottom: 178px !important; }
+      #trip-btn { top: 10px; font-size: 13px; padding: 7px 12px; } #say { top: 108px; }
       #left-hud {
         width: min(84vw, 320px); max-height: 82vh; top: 10px; left: 10px;
       }
@@ -191,6 +216,20 @@
   <button id="toggle-left-btn" class="secondary">Menu</button>
   <button id="toggle-right-btn" class="secondary">Radar</button>
 
+  <!-- Start a trip: ride and country, the living map's panel -->
+  <button id="trip-btn" aria-haspopup="dialog" aria-controls="trip">Start a trip<small id="here"></small></button>
+  <p id="say" role="status" hidden></p>
+  <p id="street-credit" hidden>Streets © <a href="https://www.openstreetmap.org/copyright" target="_blank" rel="noopener">OpenStreetMap contributors</a></p>
+  <dialog id="trip" aria-labelledby="trip-title">
+    <header><h2 id="trip-title">Start a trip</h2><button type="button" id="trip-x">Close</button></header>
+    <h3>Your ride</h3>
+    <div class="sites" data-trip-rides></div>
+    <h3>Where to</h3>
+    <input id="trip-find" type="search" placeholder="Find a country or city" aria-label="Find a country or city" autocomplete="off" />
+    <p id="trip-none" hidden>No country or landmark by that name.</p>
+    <div data-trip-places></div>
+  </dialog>
+
   <!-- Top-Left Controls -->
   <div id="left-hud" class="panel">
     <div class="hud-title">
@@ -201,7 +240,7 @@
       <input id="api-key-input" type="password" placeholder="Google 3D Tiles API Key (Optional)" style="flex:1;" />
       <button id="load-tiles-btn" class="secondary">Stream</button>
     </div>
-    <select id="landmark-select"></select>
+    <div class="hud-row"><button id="choose-country-btn" style="flex:1;">Choose a country</button></div>
     <div class="hud-row">
       <input id="lat-input" class="half-input" type="number" step="0.0001" value="-2.3333" />
       <input id="lon-input" class="half-input" type="number" step="0.0001" value="34.8333" />
@@ -219,22 +258,19 @@
 
     <!-- Custom Vehicle & Aircraft Fleet Spawner (v5, Howard's paste) -->
     <div class="hud-title">
-      <span>2. Fleet Spawner (At Player or Ping)</span>
+      <span>2. Your Ride</span>
       <span id="fleet-count-badge" style="color:#68d391; font-size:10px;">Fleet: 3</span>
     </div>
+    <div class="hud-row"><button id="choose-ride-btn" style="flex:1;">Choose your ride</button></div>
     <div class="hud-row">
       <select id="spawn-type-select" style="margin-bottom:0; flex:1;">
         <option value="JEEP">4x4 Safari Jeep (Land Cruiser)</option>
         <option value="PLANE">STOL Bush Plane (High-Wing)</option>
         <option value="HELI">Safari Recon Helicopter (VTOL)</option>
       </select>
-      <select id="spawn-loc-select" style="margin-bottom:0; width:92px;">
-        <option value="PLAYER">Near Me</option>
-        <option value="PING">At Ping</option>
-      </select>
     </div>
     <div class="hud-row">
-      <button id="spawn-vehicle-btn" style="flex:1;">+ Spawn Craft</button>
+      <button id="spawn-vehicle-btn" style="flex:1;">Drop it at my ping</button>
       <button id="clear-fleet-btn" class="secondary">Reset Fleet</button>
     </div>
 
@@ -301,16 +337,15 @@
       </select>
     </div>
     <div class="hud-row">
-      <button id="beacon-toggle-btn" class="secondary active" style="flex:1;">Beacon: ON</button>
       <button id="diag-toggle-btn" class="secondary active" style="flex:1;">Diag: ON</button>
     </div>
-    <div style="font-size:10.5px; color:#9aa5b4;">Overlays on by default: radar/minimap, mission beacon, waypoints, co-op pings, boot diagnostics. The base 3D terrain is REAL elevation from public tiles — no key needed (live status in section 1). Only the Google 3D Tiles overlay needs a key: add it in section 1 and press Stream.</div>
+    <div style="font-size:10.5px; color:#9aa5b4;">Overlays on by default: radar/minimap, waypoints, co-op pings. The base 3D terrain is REAL elevation from public tiles — no key needed (live status in section 1). Only the Google 3D Tiles overlay needs a key: add it in section 1 and press Stream.</div>
   </div>
 
   <!-- Top-Right Radar, Missions & Co-Op Radio -->
   <div id="right-hud" class="panel">
     <div class="hud-title" style="margin-top:0;">
-      <span>Radar & Missions</span>
+      <span>Radar</span>
       <button id="collapse-right-btn" class="secondary" style="padding:2px 6px; font-size:10px;">Hide</button>
     </div>
     <canvas id="radar-canvas" width="196" height="196" title="Click radar to drop a tactical co-op ping"></canvas>
@@ -323,12 +358,11 @@
     </div>
 
     <div class="section-divider">
-      <div class="hud-title" style="margin-top:0;">Active Safari Mission</div>
+      <div class="hud-title" style="margin-top:0;">Waypoints</div>
       <div id="mission-text">Loading regional survey...</div>
       <div class="hud-row">
         <button id="save-wp-btn" class="secondary" style="flex:1;">+ Waypoint</button>
         <button id="ping-here-btn" class="secondary" title="Drop radar ping [G]">Ping [G]</button>
-        <button id="next-mission-btn" class="secondary">Skip</button>
       </div>
       <div id="waypoint-list"></div>
     </div>
@@ -351,7 +385,7 @@
     <span id="mode-badge">WALK</span>
     <span id="telemetry-text">Speed: 0 km/h | Alt: 0 m</span>
     <div class="controls-help" style="font-size:10.5px; color:#9aa5b4; margin-top:2px;">
-      Click canvas to lock mouse &bull; <b>[WASD]</b> Move &bull; <b>[Shift]</b> Sprint &bull; <b>[F]</b> Enter/Co-Pilot &bull; <b>[Q/E]</b> Heli Yaw &bull; <b>[Space/Ctrl]</b> Collective (Heli) &bull; <b>[F]</b> Enter/Co-Pilot &bull; <b>[C]</b> Cockpit &bull; <b>[G]</b> Ping &bull; <b>[P]</b> Photo
+Click to look around &bull; <b>[WASD]</b> Move &bull; <b>[Shift]</b> Sprint &bull; <b>[C]</b> Crouch / slide &bull; <b>[Space]</b> Jump, wall-kick &bull; <b>[Q]</b> Grapple &bull; <b>[F]</b> Get in / out &bull; <b>[T]</b> Ride and country &bull; <b>[X]</b> Camera &bull; <b>[G]</b> Ping &bull; Helicopter: <b>[Q/E]</b> turn, <b>[Space/Ctrl]</b> up and down
     </div>
   </div>
 
