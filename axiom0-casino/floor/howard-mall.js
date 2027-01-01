@@ -59,14 +59,18 @@ const wall = std(0xd7d0c1, .88), brass = std(0xb99352, 0.42, { metalness: 0.3 })
 for (let i = 0; i < M.PER_SIDE; i++) for (const s of [-1, 1]) {
   const z = -(i * M.PITCH + M.PITCH / 2), x = s * 8.15; A.push([x, 1.5, z - 3.05, 0.3, 3, 1.9], [x, 1.5, z + 3.05, 0.3, 3, 1.9], [x, 3.55, z, 0.3, 1.1, 8], [s * 12.5, 1.85, z - 4, 9, 3.7, 0.16], [s * 17, 1.85, z, 0.16, 3.7, 8]);
   B.push([x - s * 0.05, 1.5, z - 2.06, 0.42, 3, 0.09], [x - s * 0.05, 1.5, z + 2.06, 0.42, 3, 0.09], [x - s * 0.05, 3.02, z, 0.42, 0.09, 4.2], [s * M.COUNTER, 1.1, z, 0.85, 0.06, 3.3]); C.push([s * M.COUNTER, 0.54, z, 0.7, 1.08, 3.1], [s * (M.COUNTER + 0.05), 1.27, z + 1.0, 0.4, 0.3, 0.42]); L.push([s * 11, 3.66, z, 0.5, 0.05, 3.4]);
-  for (const e of [-1, 1]) for (let r = 0; r < 3; r++) { S1.push([s * 11, 0.55 + r * 0.7, z + e * 3.7, 3.6, 0.05, 0.42]); for (let q = 0; q < 6; q++) { const h = 0.16 + ((i * 7 + q * 5 + r * 3) % 6) * 0.05; P.push([s * (9.5 + q * 0.6), 0.58 + r * 0.7 + h / 2, z + e * 3.7, 0.3 + (q % 3) * 0.06, h, 0.26, 0xffffff]); } }
-  // Actual shelf construction, not floating boards: side-wall backing, shelf
-  // edge profile and base cabinet are within the existing wall/collision envelope.
-  // Reuse existing batches/materials and retain every merchandise transform.
-  if(!LOW) for(const e of [-1,1]) {
-    C.push(fine([s*11,1.37,z+e*3.93,3.68,2.42,.09]),
-           fine([s*11,.23,z+e*3.70,3.68,.46,.46]));
-    for(let r=0;r<3;r++) B.push(fine([s*11,.545+r*.7,z+e*3.45,3.62,.045,.035]));
+  for (const e of [-1, 1]) for (let r = 0; r < 3; r++) { S1.push([s * 11, 0.55 + r * 0.7, z + e * 3.7, 3.6, 0.05, 0.42]); for (let q = 0; q < 6; q++) { const h = 0.16 + ((i * 7 + q * 5 + r * 3) % 6) * 0.05; P.push([s * (9.5 + q * 0.6), 0.575 + r * 0.7 + h / 2, z + e * 3.7, 0.3 + (q % 3) * 0.06, h, 0.26, 0xffffff]); } }
+  // The original shelf back is load-bearing in the visual model, not optional
+  // trim: keep it at every quality/distance and seat it on the shop floor (y=.002).
+  // Its upper edge and horizontal envelope stay unchanged. Only the decorative
+  // cabinet and shelf edge profiles are near/high detail. No collision or stock
+  // order changes; each product rests on its original shelf top.
+  for(const e of [-1,1]) {
+    C.push([s*11,1.291,z+e*3.93,3.68,2.578,.09]);
+    if(!LOW) {
+      C.push(fine([s*11,.23,z+e*3.70,3.68,.46,.46]));
+      for(let r=0;r<3;r++) B.push(fine([s*11,.545+r*.7,z+e*3.45,3.62,.045,.035]));
+    }
   }
   // Recessed shadow reveal and a narrow metal border outside the existing
   // 4.6 x .86 sign face; the sign's words and view-dependent swaps are untouched.
