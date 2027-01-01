@@ -110,7 +110,12 @@ function qualityProbe() {
 }
 const software=qualityProbe(), LOW=params.get('quality')==='low'||touch||(params.get('quality')!=='high'&&software);
 const renderer = new THREE.WebGLRenderer({ canvas: $('view'), antialias: !LOW, logarithmicDepthBuffer: true });
-renderer.setPixelRatio(Math.min(devicePixelRatio, LOW ? 1.25 : 1.75)); renderer.toneMapping = THREE.ACESFilmicToneMapping;
+function standardRatio(w,h) {
+  const ratio = Math.min(window.devicePixelRatio || 1, kcStdCap());
+  if (!LOW || (!software && params.get('quality') !== 'low')) return ratio;
+  return Math.min(ratio, Math.sqrt(518400 / (Math.max(1,w) * Math.max(1,h))));
+}
+renderer.setPixelRatio(standardRatio(innerWidth,innerHeight)); renderer.toneMapping = THREE.ACESFilmicToneMapping;
 // [BUILD-COMPLETED 2026-12-31 — RENDER QUALITY TIERS (Howard: "4k tier",
 //  approved follow-on to Africa's live 4K tier; mirrors Africa's hardened
 //  applyRenderQuality math): 'standard' is the shipped behavior exactly
@@ -138,7 +143,7 @@ function applyRenderQuality(q) {
       pr = Math.min(target, capW, capH, 3);
     }
   }
-  renderer.setPixelRatio(Math.max(1, pr));
+  renderer.setPixelRatio(q === 'standard' ? standardRatio(iw,ih) : Math.max(1, pr));
   renderer.setSize(iw, ih, false);
 }
 safeFeature('Render quality control', () => {
@@ -1450,7 +1455,7 @@ function frame(now) {
     if (real.active) { real.mark(); googleLine.lastElementChild.textContent = real.words(); googleLine.style.bottom = innerHeight - $('tools').getBoundingClientRect().top + 8 + 'px'; } // clear of the buttons, on any screen
     const w = city.locate(x, z), g = geo.toLatLon(x, z); hudStreet = w.street; if (cam.mode === 'fly') $('flight').textContent = craft.landed ? 'Landed · Space to lift off' : `${Math.round(craft.speed * 2.237)} mph · ${Math.max(0, Math.round((craft.y - floorY) * 3.281)).toLocaleString()} ft up${craft.jets ? ' · jets' : ''}`; if (cam.mode === 'balloon' && balloon) $('flight').textContent = balloon.landed ? 'Balloon · on the ground — hold Space to burn and lift' : `Balloon · ${Math.round(balloon.alt).toLocaleString()} m up · wind ${balloon.wind ? balloon.wind.speed.toFixed(1) : '—'} m/s — climb or sink to steer`; if (cam.mode === 'boat' && boat) $('flight').textContent = boat.beached ? 'Boat · aground — S reverses off the shore' : `Boat · ${Math.abs(boat.v * 2.237).toFixed(0)} mph`; if (cam.mode === 'hover' && hover && !tripRoute) $('flight').textContent = hover.held ? 'Hovercraft · holding at the edge of the loaded map' : `Hovercraft · ${Math.abs(hover.v * 2.237).toFixed(0)} mph · over ${hover.kind === 'water' ? 'water' : 'land'}`; updateTripProgress(); $('street').textContent = w.street === 'OFF STREET' ? 'Off street' : w.street; $('cross').textContent = w.cross && 'Next corner: ' + w.cross; $('address').textContent = w.address && 'Near ' + w.address; $('gps').textContent = `${g.lat.toFixed(5)}, ${g.lon.toFixed(5)} · ${Math.round((y + BASE) * 3.281).toLocaleString()} ft`; if (!LOW) drawRadar(x, z, ridden ? ridden.yaw : cam.yaw); third.locate(g.lat, g.lon); const pj = $('jurisdiction'); if (pj) pj.textContent = `${police.law.jurisdiction} — ${police.law.department} · limit ${police.limit}${police.pursuitActive ? ' · STOP IN PROGRESS' : ''} · ${police.record.points} pts on record`; }
   const fov = cam.mode === 'fly' && !still ? 55 + craft.speed * 0.13 : 55; if (Math.abs(camera.fov - fov) > 0.05) { camera.fov += (fov - camera.fov) * Math.min(1, dt * 3); camera.updateProjectionMatrix(); }
-  if (camera.aspect !== innerWidth / innerHeight || renderer.domElement.width !== Math.floor(innerWidth * renderer.getPixelRatio())) { camera.aspect = innerWidth / innerHeight; camera.updateProjectionMatrix(); renderer.setSize(innerWidth, innerHeight, false); }
+  if (camera.aspect !== innerWidth / innerHeight || renderer.domElement.width !== Math.floor(innerWidth * renderer.getPixelRatio())) { camera.aspect = innerWidth / innerHeight; camera.updateProjectionMatrix(); applyRenderQuality(kcRenderQuality); }
   real.update(dt, x, z);
   aeroHud();
   if (!window.KC3D.hold) renderer.render(scene, camera);
