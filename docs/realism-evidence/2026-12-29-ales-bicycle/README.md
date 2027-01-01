@@ -1,0 +1,34 @@
+# Ales Circle — fictional bicycle mechanical contact (reserve only)
+
+**Baseline:** main `5e082b741d4a0e2f3735e3a602bd6059647fd22f`; branch `realism/ales-bicycle-20261229-2147`. No production change or map expansion. Gallery door and site router register Ales Circle; chapter 1 uses ordinary bicycle and chapter 6/7 use the bone variant. Prior `realism/ales-circle-contact-20261225-2147` landing work modifies a different section in the same model file and remains separate; reconcile non-overlapping hunks before any future release. No shared code altered.
+
+## Defect, references and provenance
+
+The original fork and two rear frame members terminate at the wheel centreline, crossing the tyre/spoke plane. The original model has no hubs, crank spindle or actual pedal platforms; one decorative crank ring and two rods spin. These are visual, not collision/physics problems. Create six original lateral supports ending inside the two wheel hubs, connect the central frame outside the tyre radii, add a spindle plus two free-bearing platforms. The bone variant retains bone material and the existing larger tube size; the opening road apparition still spins its crank independently. Existing game roll radius, ratio, rider animation, story, geometry of roads, controls and save state unchanged.
+
+General anatomy reference: [Trek bicycle owner's manual, component diagram](https://media.trekbikes.com/image/upload/v1772741823/TrekBicycleOwnersManual_EN_Rev6_Mar2026.pdf#page=64) and [GASGAS owner manual, component identification](https://www.gasgas.com/landing/downloads/manuals/general-manuals/Manual_CTR_EN_2022.pdf#page=2). Used only to identify hub, fork, chainstay, seatstay, crank and pedal relationships. No image, manufacturer's design or exact specifications imported. Geometry, dimensions (original game metres, not a certified real bike specification), and materials are original to Howard Rice Media / Blueback. Existing Three r170 MIT; no dependency changes, external meshes, textures, audio or geographic assets. Existing game materials: painted tube Standard roughness .4/metalness .4; rubber Standard .92/0; chrome Standard .25/.8; bone .55/0. No new textures/LOD files; low tier uses 8 rather than 12 radial segments for hubs/spindle. No new collision because this is a visual prop and ride physics remain unchanged.
+
+| Native actual model metric | Before | Candidate |
+|---|---:|---:|
+| Frame tubes terminating in wheel centreline | 3 | 0 |
+| Paired structural support tubes | 0 | 6 |
+| Hubs / pedal platforms | 0 / 0 | 2 / 2 |
+| Hub span and bearing contact | absent | 140 mm span, ±58 mm supports seated inside ±70 mm hub |
+| Minimum lateral clearance against 40-mm tyre (normal / bone; vertex range) | centreline penetration | 21 / 12 mm |
+| Free pedal platform angle error across 144 phases per variant/tier | no platforms | 0 measured vector error |
+| Draw meshes per bicycle | 33 | 33 (nine spokes batched per wheel, shared geometry) |
+| Triangles desktop / low | 2,116 / 2,116 | 2,636 / 2,588 (+520 / +472) |
+| Wheelbase / tyre outside radius | 1.04 m / .34 m | unchanged |
+| Width and length | .56 m / 1.72 m | unchanged |
+| Tyre resting mesh minimum Y | 1.863 mm | unchanged |
+
+## Evidence
+
+- [native-before.txt](native-before.txt), [native-after.txt](native-after.txt): existing seven rules cases passed baseline and candidate; four model cases per phase passed (ordinary/bone across desktop/low), each exercising 144 roll phases. 16 source closure and rule-test file blobs checked versus GitHub SHA; initial local staging contained solely one extra terminal newline, removed after browser execution with no semantic change. Three.js 0.170.0 local SHA256 `ce1fa418de16a19495a9f72495580e3015d7745c296d3ce0485897f902ddedfb`.
+- [results.json](results.json): four actual local Chromium 158 / SwiftShader browser sessions (baseline and candidate, desktop 1000×680 keyboard, 390×844 emulated touch). The original saved Chapter 1 was resumed; real held input advanced bike and rotated wheels/crank, release cleared the input, checkpoint stayed 1. No page errors, failed responses or external traffic in final run. Native game audio was muted by browser flag, desktop used existing `?kit=off` to scope out optional skinned body bundle, touch used `?quality=low`; no audio listening or high-body integration claim. Game's existing `g.fast=4` test accelerator used for movement, not a hardware benchmark. The desktop headless pointer-lock camera turned away from the bicycle after dialogue (both baseline and candidate), so desktop input evidence is valid but actual gameplay camera fidelity remains outstanding; the separate matched rendered asset views below are clear. Touch gameplay frames show the original rider and bicycle; scene draw calls 124→124, triangles 61,710→62,182 during the sampled active touch view. Frame timing in results is short, noisy, software-accelerated and perspective dependent; not a 60 FPS, throughput improvement or hardware claim.
+- Matched actual export renders in the same inspection camera/light: [before desktop](baseline-desktop-asset.png), [after desktop](candidate-desktop-asset.png), [before touch](baseline-touch-asset.png), [after touch](candidate-touch-asset.png). Pair renders 34 calls including ground; triangles 2,118→2,638/2,590. Touch asset pairs were re-rendered with a wider view after initial clipping; model and test source unchanged other than fixture camera. Original gameplay screenshots: [before desktop](baseline-desktop-play.png), [after desktop](candidate-desktop-play.png), [before touch](baseline-touch-play.png), [after touch](candidate-touch-play.png). Asset previews are QA inspection scenes, not new game maps or locations.
+- Exact hosted PR-only test workflow stages only this game source and runs tests against pinned Three; remote result pending until execution. All current 25 main workflows reviewed; production pushes target main / azure / named release branches, not this isolated branch. Existing main Cloudflare and Azure workflows failed; no shared build or live map release readiness claim. Existing map-worker scheduled workflow remains configured on main (separate coordination issue #615); no changes to production schedules or map settings in this pass.
+
+## Remaining
+
+Rider foot IK is still not synchronized to the pedals; brakes, drivetrain chain and high-quality character body are not included. No claim of photorealism or exact manufacturer geometry. Whole eight-chapter playthrough, hardware and physical mobile, normal-speed frame pacing, audible audio, desktop pointer-lock view, shared-build stability and complete release gates remain outstanding. No next deployment or map expansion authorized. Keep the dedicated DON branch and caption reserves intact; next eligible title is a verified fictional non-map asset defect or non-geographic civilian spaceflight code qualification; no code import or aerospace asset acquisition this pass.

@@ -1,0 +1,214 @@
+[
+  {
+    "side": "baseline",
+    "mode": "desktop",
+    "before": {
+      "chapter": 1,
+      "low": false,
+      "bikeZ": 190,
+      "crank": 0,
+      "wheels": [
+        0,
+        0
+      ],
+      "pedals": 0,
+      "calls": 6,
+      "triangles": 158452,
+      "saved": "1",
+      "goal": "Follow the river path to the stones",
+      "held": false,
+      "forward": false
+    },
+    "moved": {
+      "chapter": 1,
+      "low": false,
+      "bikeZ": 185.973057316319,
+      "crank": -3.6608569851645276,
+      "wheels": [
+        -11.843949069649943,
+        -11.843949069649943
+      ],
+      "pedals": 0,
+      "calls": 6,
+      "triangles": 158452,
+      "saved": "1",
+      "goal": "Follow the river path to the stones",
+      "held": false,
+      "forward": true
+    },
+    "inputReleased": true,
+    "softwareRafMs": [
+      16.599999999998545,
+      116.59999999999854,
+      300
+    ],
+    "asset": {
+      "low": false,
+      "drawCalls": 34,
+      "triangles": 2118,
+      "revision": "170"
+    },
+    "errors": [],
+    "failedResponses": [],
+    "blockedExternal": []
+  },
+  {
+    "side": "baseline",
+    "mode": "touch",
+    "before": {
+      "chapter": 1,
+      "low": true,
+      "bikeZ": 190,
+      "crank": 0,
+      "wheels": [
+        0,
+        0
+      ],
+      "pedals": 0,
+      "calls": 124,
+      "triangles": 61710,
+      "saved": "1",
+      "goal": "Follow the river path to the stones",
+      "held": false,
+      "forward": false
+    },
+    "moved": {
+      "chapter": 1,
+      "low": true,
+      "bikeZ": 183.08963198219195,
+      "crank": -6.282152743461819,
+      "wheels": [
+        -20.32461181708236,
+        -20.32461181708236
+      ],
+      "pedals": 0,
+      "calls": 124,
+      "triangles": 61710,
+      "saved": "1",
+      "goal": "Follow the river path to the stones",
+      "held": false,
+      "forward": true
+    },
+    "inputReleased": true,
+    "softwareRafMs": [
+      16.700000000000728,
+      100,
+      300
+    ],
+    "asset": {
+      "low": true,
+      "drawCalls": 34,
+      "triangles": 2118,
+      "revision": "170"
+    },
+    "errors": [],
+    "failedResponses": [],
+    "blockedExternal": []
+  },
+  {
+    "side": "candidate",
+    "mode": "desktop",
+    "before": {
+      "chapter": 1,
+      "low": false,
+      "bikeZ": 190,
+      "crank": 0,
+      "wheels": [
+        0,
+        0
+      ],
+      "pedals": 2,
+      "calls": 124,
+      "triangles": 173170,
+      "saved": "1",
+      "goal": "Follow the river path to the stones",
+      "held": false,
+      "forward": false
+    },
+    "moved": {
+      "chapter": 1,
+      "low": false,
+      "bikeZ": 185.64253868397344,
+      "crank": -3.961328469114977,
+      "wheels": [
+        -12.816062694195512,
+        -12.816062694195512
+      ],
+      "pedals": 2,
+      "calls": 6,
+      "triangles": 158452,
+      "saved": "1",
+      "goal": "Follow the river path to the stones",
+      "held": false,
+      "forward": true
+    },
+    "inputReleased": true,
+    "softwareRafMs": [
+      16.600000000002183,
+      66.70000000000073,
+      166.6999999999971
+    ],
+    "asset": {
+      "low": false,
+      "drawCalls": 34,
+      "triangles": 2638,
+      "revision": "170"
+    },
+    "errors": [],
+    "failedResponses": [],
+    "blockedExternal": []
+  },
+  {
+    "side": "candidate",
+    "mode": "touch",
+    "before": {
+      "chapter": 1,
+      "low": true,
+      "bikeZ": 190,
+      "crank": 0,
+      "wheels": [
+        0,
+        0
+      ],
+      "pedals": 2,
+      "calls": 124,
+      "triangles": 62182,
+      "saved": "1",
+      "goal": "Follow the river path to the stones",
+      "held": false,
+      "forward": false
+    },
+    "moved": {
+      "chapter": 1,
+      "low": true,
+      "bikeZ": 186.66020053294508,
+      "crank": -3.03618133368616,
+      "wheels": [
+        -9.822939608984635,
+        -9.822939608984635
+      ],
+      "pedals": 2,
+      "calls": 124,
+      "triangles": 62182,
+      "saved": "1",
+      "goal": "Follow the river path to the stones",
+      "held": false,
+      "forward": true
+    },
+    "inputReleased": true,
+    "softwareRafMs": [
+      16.600000000000364,
+      83.29999999999927,
+      216.60000000000036
+    ],
+    "asset": {
+      "low": true,
+      "drawCalls": 34,
+      "triangles": 2590,
+      "revision": "170"
+    },
+    "errors": [],
+    "failedResponses": [],
+    "blockedExternal": []
+  }
+]

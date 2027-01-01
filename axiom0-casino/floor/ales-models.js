@@ -121,9 +121,67 @@ export const pickup = (color = 0x7a4429, on = true) => poolCar('pickup', color, 
 export const sedan = (color = 0x2b2f3c) => poolCar('sedan', color, 2.44, false);
 
 export function bicycle(bone = false) {
-  const g = new THREE.Group(), f = bone ? M.bone : std(0x2f5148, 0.4, { metalness: 0.4 }), spoke = bone ? M.bone : M.chrome, w = [-0.52, 0.52].map((z) => { const q = new THREE.Group(); q.position.set(0, 0.34, z); put(q, new THREE.TorusGeometry(0.32, 0.02, 8, 30), bone ? M.bone : M.rubber, 0, 0, 0, 0, Math.PI / 2); for (let i = 0; i < 9; i++) { const a = i / 9 * Math.PI; rod(q, [0, Math.cos(a) * 0.31, Math.sin(a) * 0.31], [0, -Math.cos(a) * 0.31, -Math.sin(a) * 0.31], 0.004, spoke); } g.add(q); return q; });
-  const bb = [0, 0.3, 0.08], seat = [0, 0.78, 0.22], head = [0, 0.8, -0.36], R = bone ? 0.026 : 0.017; rod(g, bb, seat, R, f); rod(g, bb, [0, 0.66, -0.38], R, f); rod(g, seat, head, R, f); rod(g, bb, [0, 0.34, 0.52], R * 0.7, f); rod(g, seat, [0, 0.34, 0.52], R * 0.7, f); rod(g, head, [0, 0.34, -0.52], R, f); rod(g, head, [0, 0.98, -0.33], R, f); rod(g, [-0.28, 1.0, -0.26], [0.28, 1.0, -0.26], R * 0.85, f); put(g, box(0.13, 0.05, 0.25), bone ? M.bone : M.black, 0, 0.86, 0.24); rod(g, seat, [0, 0.85, 0.24], R, f);
-  const crank = new THREE.Group(); crank.position.set(0, 0.3, 0.08); put(crank, new THREE.TorusGeometry(0.09, 0.012, 6, 18), spoke, 0.04, 0, 0, 0, Math.PI / 2); rod(crank, [0.05, 0, 0], [0.09, 0.16, 0], 0.011, spoke); rod(crank, [-0.05, 0, 0], [-0.09, -0.16, 0], 0.011, spoke); g.add(crank); g.userData.roll = (d) => { for (const q of w) q.rotation.x -= d / 0.34; crank.rotation.x -= d / 1.1; }; g.userData.crank = crank; return g;
+  const g = new THREE.Group(), f = bone ? M.bone : std(0x2f5148, 0.4, { metalness: 0.4 }), spoke = bone ? M.bone : M.chrome;
+  const pedalMat = bone ? M.bone : M.rubber, R = bone ? 0.026 : 0.017, stayR = R * 0.7;
+  // Keep the original tyre radius, axle height, wheelbase and roll direction.
+  const hubGeo = cyl(0.027, 0.027, 0.14, LOW ? 8 : 12), tyreGeo = new THREE.TorusGeometry(0.32, 0.02, 8, 30);
+  // The two wheels have identical nine-spoke geometry. Batch once so added
+  // mechanical surfaces do not raise model draw-call count on touch devices.
+  const spokes = new THREE.Group(), ps = [], ns = [], us = [];
+  for (let j = 0; j < 9; j++) {
+    const a = j / 9 * Math.PI;
+    rod(spokes, [0, Math.cos(a) * 0.31, Math.sin(a) * 0.31], [0, -Math.cos(a) * 0.31, -Math.sin(a) * 0.31], 0.004, spoke);
+  }
+  for (const mesh of spokes.children) {
+    mesh.updateMatrix();
+    const q = mesh.geometry.toNonIndexed().applyMatrix4(mesh.matrix);
+    ps.push(...q.attributes.position.array); ns.push(...q.attributes.normal.array); us.push(...q.attributes.uv.array);
+    q.dispose(); mesh.geometry.dispose();
+  }
+  const spokeGeo = new THREE.BufferGeometry();
+  spokeGeo.setAttribute('position', new THREE.Float32BufferAttribute(ps, 3));
+  spokeGeo.setAttribute('normal', new THREE.Float32BufferAttribute(ns, 3));
+  spokeGeo.setAttribute('uv', new THREE.Float32BufferAttribute(us, 2));
+  const w = [-0.52, 0.52].map((z, i) => {
+    const q = new THREE.Group(); q.name = i ? 'rear-wheel' : 'front-wheel'; q.position.set(0, 0.34, z);
+    const tyre = put(q, tyreGeo, pedalMat, 0, 0, 0, 0, Math.PI / 2); tyre.name = 'tyre';
+    const hub = put(q, hubGeo, spoke, 0, 0, 0, 0, 0, Math.PI / 2); hub.name = 'hub';
+    put(q, spokeGeo, spoke).name = 'spokes';
+    g.add(q); return q;
+  });
+  const bb = [0, 0.3, 0.08], seat = [0, 0.78, 0.22], head = [0, 0.8, -0.36];
+  rod(g, bb, seat, R, f); rod(g, bb, [0, 0.66, -0.38], R, f); rod(g, seat, head, R, f);
+  // Two-sided fork and rear stays: neither the frame nor fork runs inside the spoke plane.
+  // Axle endpoints seat into the hub, while each tube clears the 40 mm tyre.
+  for (const s of [-1, 1]) {
+    const x = s * 0.058, rear = [x, 0.34, 0.52], front = [x, 0.34, -0.52];
+    const b = [x, bb[1], bb[2]], t = [x, seat[1], seat[2]], h = [x, head[1], head[2]];
+    for (const [name, a, e, radius] of [['chainstay', b, rear, stayR], ['seatstay', t, rear, stayR], ['fork-leg', h, front, R]]) {
+      const part = rod(g, a, e, radius, f); part.name = name + (s < 0 ? '-L' : '-R');
+    }
+    // Short bridges join each pair to the original central frame outside the tyre envelope.
+    rod(g, bb, b, stayR, f); rod(g, seat, t, stayR, f); rod(g, head, h, R, f);
+  }
+  rod(g, head, [0, 0.98, -0.33], R, f); rod(g, [-0.28, 1.0, -0.26], [0.28, 1.0, -0.26], R * 0.85, f);
+  put(g, box(0.13, 0.05, 0.25), bone ? M.bone : M.black, 0, 0.86, 0.24); rod(g, seat, [0, 0.85, 0.24], R, f);
+  const crank = new THREE.Group(); crank.name = 'crank'; crank.position.set(...bb);
+  put(crank, new THREE.TorusGeometry(0.09, 0.012, 6, 18), spoke, 0.04, 0, 0, 0, Math.PI / 2);
+  const spindle = put(crank, cyl(0.018, 0.018, 0.12, LOW ? 8 : 12), spoke, 0, 0, 0, 0, 0, Math.PI / 2); spindle.name = 'crank-spindle';
+  const pedals = [], pedalGeo = box(0.09, 0.018, 0.07);
+  for (const s of [-1, 1]) {
+    rod(crank, [s * 0.05, 0, 0], [s * 0.09, s * 0.16, 0], 0.011, spoke);
+    const pedal = new THREE.Group(); pedal.name = s < 0 ? 'pedal-L' : 'pedal-R'; pedal.position.set(s * 0.09, s * 0.16, 0);
+    rod(pedal, [0, 0, 0], [s * 0.09, 0, 0], 0.008, spoke);
+    put(pedal, pedalGeo, pedalMat, s * 0.045, 0, 0); crank.add(pedal); pedals.push(pedal);
+  }
+  g.add(crank);
+  g.userData.spinCrank = (delta) => {
+    crank.rotation.x += delta;
+    // Free pedal bearings: the platforms stay level in the bicycle frame.
+    for (const pedal of pedals) pedal.rotation.x = -crank.rotation.x;
+  };
+  g.userData.roll = (d) => { for (const q of w) q.rotation.x -= d / 0.34; g.userData.spinCrank(-d / 1.1); };
+  g.userData.crank = crank; return g;
 }
 /** Four legs, five joints each. That is two too many. */
 export function horse() {

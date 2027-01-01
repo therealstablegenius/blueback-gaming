@@ -1,0 +1,70 @@
+name: Ales Circle bicycle assembly reserve QA
+on:
+  pull_request:
+    branches: [main]
+    paths:
+      - 'axiom0-casino/floor/ales-circle.js'
+      - 'axiom0-casino/floor/ales-models.js'
+      - 'tests/ales-bicycle/**'
+      - '.github/workflows/ales-bicycle-reserve.yml'
+permissions:
+  contents: read
+jobs:
+  qa:
+    if: github.head_ref == 'realism/ales-bicycle-20261229-2147'
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: ${{ github.event.pull_request.head.sha }}
+          fetch-depth: 3
+          persist-credentials: false
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '24'
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: Stage exact source closure and pinned Three
+        run: |
+          git merge-base --is-ancestor 5e082b741d4a0e2f3735e3a602bd6059647fd22f HEAD
+          npm install --prefix "$RUNNER_TEMP/ales-deps" --ignore-scripts --no-audit --no-fund --no-save three@0.170.0
+          for phase in baseline candidate; do
+            floor="$RUNNER_TEMP/ales-fixture/$phase/axiom0-casino/floor"
+            mkdir -p "$floor"
+            for f in ales-models.js ales-circle.js ales-core.js ales-circle.html ales-circle.css walk-kit.css walk-kit.js motor-pool.js truth-ave-humans.js story-kit.js i70-fleet.js i70-bike.js i70-vehicle.js i70-car.js i70-light.js; do
+              if [ "$phase" = baseline ]; then git show "5e082b741d4a0e2f3735e3a602bd6059647fd22f:axiom0-casino/floor/$f" > "$floor/$f"; else cp "axiom0-casino/floor/$f" "$floor/"; fi
+            done
+            cp "$RUNNER_TEMP/ales-deps/node_modules/three/build/three.module.js" "$floor/"
+            printf '<!doctype html><meta name="viewport" content="width=device-width,initial-scale=1"><style>body{margin:0;overflow:hidden}</style>\n' > "$floor/preview.html"
+            git show 5e082b741d4a0e2f3735e3a602bd6059647fd22f:test-ales.mjs > "$RUNNER_TEMP/ales-fixture/$phase/test-ales.mjs"
+          done
+          python -m pip install playwright==1.62.0
+          python -m playwright install --with-deps chromium
+      - name: Scoped native geometry and original game rules
+        run: |
+          set -o pipefail
+          mkdir -p "$RUNNER_TEMP/ales-evidence"
+          for phase in baseline candidate; do
+            export BB_FLOOR="$RUNNER_TEMP/ales-fixture/$phase/axiom0-casino/floor"
+            export BB_BASELINE=0
+            if [ "$phase" = baseline ]; then export BB_BASELINE=1; fi
+            for tier in desktop low; do
+              BB_TIER="$tier" node --test tests/ales-bicycle/geometry.test.mjs | tee "$RUNNER_TEMP/ales-evidence/$phase-$tier-geometry.txt"
+            done
+            (cd "$RUNNER_TEMP/ales-fixture/$phase" && node --test test-ales.mjs) | tee "$RUNNER_TEMP/ales-evidence/$phase-rules.txt"
+          done
+      - name: Paired local game browser and identical-camera asset
+        run: |
+          python -m http.server 8773 --bind 127.0.0.1 --directory "$RUNNER_TEMP/ales-fixture" > "$RUNNER_TEMP/ales-evidence/server.txt" 2>&1 &
+          server=$!
+          trap 'kill "$server" || true' EXIT
+          sleep 1
+          chrome=$(python -c 'from playwright.sync_api import sync_playwright; p=sync_playwright().start(); print(p.chromium.executable_path); p.stop()')
+          python tests/ales-bicycle/paired_browser.py --chromium "$chrome" --out "$RUNNER_TEMP/ales-evidence"
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: ales-bicycle-reserve-evidence
+          path: ${{ runner.temp }}/ales-evidence/
