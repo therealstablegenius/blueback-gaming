@@ -1,0 +1,30 @@
+{
+  "schemaVersion": 1,
+  "reviewedAt": "2027-01-01T16:04:00-06:00",
+  "candidate": {
+    "pr": 752,
+    "head": "8c35435aa45e3ccc419d74e94845a6ba2defcef8",
+    "branch": "reserve/university-business-tax-20270101",
+    "baseAtQa": "c30a470454d7ce2f0fb72bb35321fe2757ae5e0c"
+  },
+  "courseIds": ["NPO-101", "TAX-101", "TAX-201"],
+  "counts": {
+    "courses": 3,
+    "lessonsPerCourse": 9,
+    "questionsPerCourse": 5,
+    "practiceMasteryPercent": 80
+  },
+  "checks": [
+    {"id": "bounded_course_scope", "status": "pass", "evidence": "Three independent career/business courses; no unrelated game work claimed."},
+    {"id": "course_id_uniqueness", "status": "pass", "evidence": "NPO-101, TAX-101 and TAX-201 are unique within the candidate."},
+    {"id": "instruction_and_application", "status": "pass", "evidence": "Each course declares nine lessons, applied assignments and a capstone project."},
+    {"id": "assessment_separation", "status": "pass", "evidence": "Practice checks are separate from lesson activities and are labeled self-study practice."},
+    {"id": "source_pedigree", "status": "pass", "evidence": "IRS primary source links are present for PTIN, EFIN/e-file, tax-exempt filings and WISP topics."},
+    {"id": "privacy_boundary", "status": "pass", "evidence": "Candidate uses fictional data and prohibits real identifiers/returns."},
+    {"id": "map_safety", "status": "pass", "evidence": "Candidate diff is limited to Business & Tax Academy and campus links; no map/runtime path is in scope."},
+    {"id": "reported_local_tests", "status": "reported_not_independent", "evidence": "PR reports 3/3 Node tests and node --check; this handoff does not treat that report as a fresh run."},
+    {"id": "tax_year_and_legal_review", "status": "hold", "evidence": "Qualified tax/nonprofit faculty must review current-year rules, examples, state treatment and scope wording."},
+    {"id": "browser_accessibility_release_gates", "status": "hold", "evidence": "Desktop/mobile keyboard, screen-reader, external-link and complete school release gates remain unexecuted."}
+  ],
+  "releaseDecision": "hold_draft_no_merge_no_deploy"
+}
