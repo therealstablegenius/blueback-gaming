@@ -3,6 +3,7 @@
 //  stays strict, no inline scripts anywhere. Howard's code and data
 //  are preserved verbatim inside; only import/export glue is new.]
 import * as THREE from 'https://esm.sh/three@0.170.0';
+import { setFleetDaylight } from './fleet-models.js';
 
 
 // =========================================================================
@@ -18,6 +19,10 @@ class EnvironmentWeatherSystem {
     this.timeOfDay = 16.5;
     this.autoAdvance = true;
     this.weather = 'CLEAR';
+    // The shadow used to cover 10 m, less than the plane's wingspan. Now it covers the whole craft.
+    Object.assign(sunLight.shadow.camera, { left: -14, right: 14, top: 14, bottom: -14 });
+    sunLight.shadow.camera.updateProjectionMatrix();
+    sunLight.shadow.normalBias = 0.03;
     this._initStarfield();
     this._initVehicleLights();
     this._initRain();
@@ -110,6 +115,7 @@ class EnvironmentWeatherSystem {
     this.sunLight.color.setHex(0xffe6b8).lerp(new THREE.Color(0xff7733), sunsetFactor);
     this.hemiLight.intensity = 0.22 + dayFactor * 0.75;
     const isNight = dayFactor < 0.28;
+    setFleetDaylight(dayFactor, this.weather === 'RAIN');
     this.starMat.opacity = isNight && this.weather === 'CLEAR' ? (0.28 - dayFactor) * 3.2 : 0;
     this.stars.position.copy(playerPos);
     const lightIntensity = isNight ? 22 : 0;

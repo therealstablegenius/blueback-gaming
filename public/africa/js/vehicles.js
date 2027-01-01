@@ -273,6 +273,7 @@ class GLBAssetSwapper {
 //  stay phone-sane (shared geometries, no per-part allocations in loops),
 //  and the SkeletonHelper / inspector path is untouched — the meshes are
 //  still plain Groups of named parts.]
+import { dressCraft } from './fleet-models.js'; // finished jeep, plane and helicopter (2027-01-01)
 import { RoundedBoxGeometry } from 'https://esm.sh/three@0.170.0/examples/jsm/geometries/RoundedBoxGeometry.js';
 
 function _wheel(r, w, tireMat, hubMat) {
@@ -422,10 +423,12 @@ function buildJeepAt(id, position) {
     rigidBody
   );
   scene.add(mesh);
-  return {
+  const craft = {
     id, category: 'JEEP', label: '4x4 Safari Jeep', mesh, rigidBody, wheels, wheelOffsets, throttle: 0,
     sockets: { socket_driver_seat: socketDriver, socket_passenger_seat: socketPassenger, socket_exit: socketExit }
   };
+  craft.dressed = dressCraft(craft); // the simple body above stands in until the finished one has loaded
+  return craft;
 }
 
 function buildPlaneAt(id, position) {
@@ -536,10 +539,12 @@ function buildPlaneAt(id, position) {
     rigidBody
   );
   scene.add(mesh);
-  return {
+  const craft = {
     id, category: 'PLANE', label: 'STOL Bush Plane', mesh, rigidBody, propeller, throttle: 0,
     sockets: { socket_cockpit: socketCockpit, socket_passenger_seat: socketPassenger, socket_exit: socketExit }
   };
+  craft.dressed = dressCraft(craft); // the simple body above stands in until the finished one has loaded
+  return craft;
 }
 
 function buildHeliAt(id, position) {
@@ -660,11 +665,13 @@ function buildHeliAt(id, position) {
     rigidBody
   );
   scene.add(mesh);
-  return {
+  const craft = {
     id, category: 'HELI', label: 'Safari Helicopter', mesh, rigidBody, mainRotor, tailRotor, rotorDisc,
     lights: [searchLight], throttle: 0.45,
     sockets: { socket_cockpit: socketCockpit, socket_passenger_seat: socketPassenger, socket_exit: socketExit }
   };
+  craft.dressed = dressCraft(craft); // the simple body above stands in until the finished one has loaded
+  return craft;
 }
 
 // [BUILD-COMPLETED — D1: createVehicles now delegates to the detailed
