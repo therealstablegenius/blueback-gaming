@@ -150,3 +150,7 @@ Full current 59-door inventory, inherited non-door/casino coverage and current e
 ## 2026-12-31 — Don wounded-player dialogue priority
 
 [Current rotating coverage](realism-evidence/2026-12-31-don-wounded-checkin/coverage.md) and [evidence](realism-evidence/2026-12-31-don-wounded-checkin/README.md) retain independent environment drafts including Dungeon #719 and build on original speech feedback #717. An injured player below the existing HP threshold can now receive the existing urgent fictional response after the normal conversation cooldown; healthy recorded turns remain protected. 157/157 scoped Node checks, 29/29 waveform checks, actual desktop and emulated touch 0/2 → 2/2 priority cases. No geographic, production or shared runtime changes. The 201 missing original recordings remain outstanding. Reserve only.
+
+## 2027-01-01 — THE DON original civilian scalp contour
+
+[Current portfolio inventory and evidence](realism-evidence/2027-01-01-don-civilian-scalp/coverage.md) preserves the dedicated storytelling stack and separately active Ales, Diesel, aerospace and other drafts. [Measured evidence](realism-evidence/2027-01-01-don-civilian-scalp/README.md) describes one civilian-only original hair mesh: 221 → 193 vertices, unchanged 352 triangles and one mesh, 192 actual scalp intersections, new tests 1/2 → 2/2, final 187/187 title tests and 29/29 original waveform checks. Local Chromium executable unavailable; paired playable/visual CI staged on reserve PR. No map expansion, shared engine, audio, production or account writes. HOLD.

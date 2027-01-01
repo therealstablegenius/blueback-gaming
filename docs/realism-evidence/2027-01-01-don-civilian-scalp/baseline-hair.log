@@ -1,0 +1,34 @@
+✖ civilian scalp hair has a bounded crown, embedded rim, and no additional draw/triangle cost (84.139083ms)
+ℹ {"name":"","vertices":221,"triangles":352,"crown":0.389,"roughness":0.68}
+✔ civilian hair moves rigidly with the existing head and leaves both heroes unchanged (170.485583ms)
+ℹ tests 2
+ℹ suites 0
+ℹ pass 1
+ℹ fail 1
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 749.956428
+
+✖ failing tests:
+
+test at the-don-tests/civilian-hair.test.mjs:7:1
+✖ civilian scalp hair has a bounded crown, embedded rim, and no additional draw/triangle cost (84.139083ms)
+  AssertionError [ERR_ASSERTION]: Expected values to be strictly equal:
+  + actual - expected
+  
+  + ''
+  - 'civilian-scalp-hair'
+  
+      at TestContext.<anonymous> (file:///workspace/scratch/200d18379d03/baseline/the-don-tests/civilian-hair.test.mjs:13:10)
+      at Test.runInAsyncScope (node:internal/test_runner/test:882:14)
+      at Test.run (node:internal/test_runner/test:1432:25)
+      at Test.start (node:internal/test_runner/test:1292:17)
+      at startSubtestAfterBootstrap (node:internal/test_runner/harness:358:17) {
+    generatedMessage: true,
+    code: 'ERR_ASSERTION',
+    actual: '',
+    expected: 'civilian-scalp-hair',
+    operator: 'strictEqual',
+    diff: 'simple'
+  }

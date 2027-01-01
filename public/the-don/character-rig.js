@@ -851,6 +851,42 @@ function buildCivilianShirt(chest,cloth){
   shirt.name='civilian-tailored-shirt';
   return shirt;
 }
+// Original close-cropped civilian hair, sampled against the civilian scalp.
+// Keep the forehead above the brows, follow the temples and lower nape, and
+// bury the final rim just inside the skin so it cannot float above the head.
+// No additional meshes/textures, animation work, or real-person reference.
+function buildCivilianHair(head,hair){
+  const segments=32,rings=6,positions=[0,.375,0],colors=[1,1,1],indices=[];
+  for(let row=1;row<=rings;row++){
+    const t=row/rings;
+    for(let i=0;i<segments;i++){
+      const phi=2*Math.PI*i/segments,front=Math.sin(phi);
+      const limit=1.39-.44*front; // .95 at forehead, 1.83 at nape
+      const theta=t*limit,y=Math.cos(theta),radial=Math.sin(theta);
+      const x=-Math.cos(phi)*radial,z=front*radial;
+      const jaw=1-.13*Math.max(0,-y-.25);
+      // Match sculptHead's civilian scalp (including the local +.02 Y).
+      const shell=row===rings?-.008:.015-.004*t;
+      positions.push(x*(.275*jaw+shell),.02+Math.max(-.94,y)*.34+y*shell,
+        z*(.247*(1+.045*Math.max(0,-y))+shell));
+      // Low-amplitude procedural cloth-free hair value variation; no scan.
+      const tone=.96+.04*Math.cos(phi*7+row*.85)*Math.sin(t*Math.PI/2);
+      colors.push(tone,tone,tone);
+    }
+  }
+  for(let i=0;i<segments;i++)indices.push(0,1+i,1+(i+1)%segments);
+  for(let row=0;row<rings-1;row++)for(let i=0;i<segments;i++){
+    const a=1+row*segments+i,b=1+row*segments+(i+1)%segments,c=a+segments,d=b+segments;
+    indices.push(a,c,b,b,c,d);
+  }
+  const g=new T.BufferGeometry();
+  g.setAttribute('position',new T.Float32BufferAttribute(positions,3));
+  g.setAttribute('color',new T.Float32BufferAttribute(colors,3));
+  g.setIndex(indices);g.computeVertexNormals();g.computeBoundingBox();g.computeBoundingSphere();
+  const material=hair.clone();material.vertexColors=true;material.roughness=.83;
+  const cap=mesh(head,g,material);cap.name='civilian-scalp-hair';
+  return cap;
+}
 export function buildCharacterRig(don=false,civilian=false,civilianSlot=0){
   // Only existing survivor markers opt into these authored pose phases.
   // No randomness, per-frame allocation, new geometry, or change to core motion.
@@ -910,7 +946,7 @@ export function buildCharacterRig(don=false,civilian=false,civilianSlot=0){
   const corners=donMouth?.corners??[-1,1].map(side=>ell(head,lip,side*.06,-.132,.225,.018,.009,.009));
   if(don)buildDonHair(head,hair,hairLight);
   else if(!civilian){ell(head,armor,0,.225,-.04,.295,.17,.253);ell(head,armor,0,.175,.127,.28,.042,.18)}
-  else ell(head,hair,0,.239,-.052,.281,.15,.23);
+  else buildCivilianHair(head,hair);
   const legs=[],arms=[],garments=[],hands=[];
   for(const side of [-1,1]){
     const hip=pivot(body,side*.205,1,0,!civilian);

@@ -1,0 +1,12 @@
+✔ civilian scalp hair has a bounded crown, embedded rim, and no additional draw/triangle cost (141.04002ms)
+ℹ {"name":"civilian-scalp-hair","vertices":193,"triangles":352,"crown":0.375,"roughness":0.83}
+ℹ {"scalpRayCount":192,"signedRadialGapsWorldUnits":[[0,0.00941973838256846,0.009905756831715351],[1,0.009109643132908657,0.009667948100755747],[2,0.008732124595052404,0.009296125203542893],[3,0.008440215034299203,0.008805597199088938],[4,0.008024123372935704,0.00840412055371198],[5,-0.005443958762050782,-0.005007085487097995]]}
+✔ civilian hair moves rigidly with the existing head and leaves both heroes unchanged (255.050139ms)
+ℹ tests 2
+ℹ suites 0
+ℹ pass 2
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 786.765871
