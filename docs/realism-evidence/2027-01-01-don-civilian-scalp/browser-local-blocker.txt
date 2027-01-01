@@ -1,0 +1,1 @@
+Local Chromium failed before page load: /usr/bin/chromium launcher exists, /usr/lib/chromium/chromium executable missing (exit 127). No screenshot or playable browser evidence obtained locally.
