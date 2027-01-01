@@ -10,6 +10,7 @@ import { AfricaAudioEngine } from './audio.js';
 import { CoopMultiplayerSystem } from './coop.js';
 import { EcosystemManager } from './ecosystem.js';
 import { EnvironmentWeatherSystem } from './environment.js';
+import { seatRanger } from './fleet-models.js';
 import { MissionWaypointManager } from './missions.js';
 import { TileHeightfieldStreamer, buildFallbackSavannaTerrain, terrainHeightAt, loadRealTerrainTiles, dropRealTerrain, groundLimit } from './terrain.js';
 import { createTruthPlayer } from './player.js';
@@ -1284,7 +1285,7 @@ function animate() {
         b.applyImpulseAtPoint(up.clone().multiplyScalar(spring * dt), wp, true);
         b.applyImpulseAtPoint(forward.clone().multiplyScalar(driveInput * 15000 * dt), wp, true);
       }
-      if (jc.wheels[idx]) jc.wheels[idx].rotation.x += driveInput * 12 * dt;
+      if (jc.wheels[idx]) jc.wheels[idx].rotation.x += (forward.x * lvNow.x + forward.y * lvNow.y + forward.z * lvNow.z) / 0.46 * dt; // wheels roll at road speed, coasting too
     });
     b.applyTorqueImpulse({ x: 0, y: -rightInput * 3400 * dt, z: 0 }, true);
     const lvDrag = b.linvel();
@@ -1400,7 +1401,9 @@ function animate() {
   if (USE_GTA_PLAYER) {
     const onFoot = mode === 'WALK';
     playerCtl.root.visible = onFoot;
-    ranger.root.visible = !onFoot && mode !== 'RIDE';
+    // In a finished craft the seated ranger drives. Your own dropped-in character still takes the seat himself.
+    const mounted = !onFoot && mode !== 'RIDE', seated = seatRanger(mounted && !ranger.isExternalGLB ? ranger.root.parent : null, !firstPerson);
+    ranger.root.visible = mounted && !seated;
     if (onFoot) playerCtl.root.visible = !firstPerson;
     drawRope();
     touchUI.setMode(mode);

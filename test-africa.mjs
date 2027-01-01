@@ -55,3 +55,8 @@ test('it uses the shared physics and garage, which ship with the site, and has n
 test('the Google key is used only when Stream is pressed, and its box is not one browsers fill with passwords', () => {
   const html = read(A + 'index.html'), main = read(A + 'js/main.js'); assert.ok(!/type="password"/.test(html)); assert.equal(main.split("getElementById('api-key-input')").length, 2); assert.match(main, /load-tiles-btn'\)\.addEventListener\('click', \(\) => \{\s+tilesKey = /);
 });
+test('the finished vehicles ship where every server can reach them, and the simple ones stay as the fallback', () => {
+  const kit = read(A + 'js/fleet-models.js'), v = read(A + 'js/vehicles.js'), main = read(A + 'js/main.js');
+  for (const f of ['jeep.glb', 'plane.glb', 'heli.glb', 'crew.glb']) { const b = readFileSync(`${A}js/fleet/${f}`); assert.equal(b.toString('ascii', 0, 4), 'glTF', f); assert.equal(b.readUInt32LE(8), b.length, f + ' is whole'); assert.ok(b.length < 2.5e6, f + ' stays light'); }
+  assert.ok(existsSync(A + 'js/fleet/fleet-marks.png')); assert.equal(v.split('craft.dressed = dressCraft(craft)').length, 4); assert.match(kit, /keeping the built-in one/); assert.match(main, /!ranger\.isExternalGLB \? ranger\.root\.parent : null/);
+});
