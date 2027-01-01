@@ -4,7 +4,7 @@ Shared graphics foundation for the Blueback games: compressed assets, adaptive q
 
 | Part | Where | State |
 |---|---|---|
-| WebGPU with WebGL2 fallback | `src/renderer.js` | WebGL2 path tested. WebGPU starts, but needs a check on a real GPU (see limits) |
+| WebGPU with WebGL2 fallback | `src/renderer.js` | Both backends draw and match in software Chromium. Not seen on a real GPU |
 | Blender models and rigs | `tools/build_rig.py` | One calibration human: 1.78 m, 21 bones, walk and idle. A test figure, not final character art |
 | GLB delivery | `tools/build-assets.mjs`, `assets.config.json` | 7 assets, 3 tiers each, named by checksum |
 | KTX2 textures | same | Colour: ETC1S (low, medium), UASTC (high). Normal and ORM maps: always UASTC |
@@ -15,7 +15,7 @@ Shared graphics foundation for the Blueback games: compressed assets, adaptive q
 | Asset streaming | `src/streaming.js`, `src/grid-streaming.js` | Loads by distance, looks ahead at speed, frees GPU memory. Grid variant swaps LODs |
 | Casino build | `src/casino.js`, `../../deploy/build-engine.mjs` | Ships WebGL and WebGPU bundles and a CSP-safe KTX2 worker |
 | Visual regression | `tools/visual.mjs`, `baselines/` | 9 lab views and 2 deliberate faults that must be caught |
-| Live game regression | `tools/visual-live.mjs`, `baselines-live/` | 4 game pages and a loader smoke scene, desktop and phone |
+| Live game regression | `tools/visual-live.mjs`, `baselines-live/` | 4 game pages, WebGL and WebGPU loader scenes and a backend parity check, desktop and phone |
 
 ## Run it
 
@@ -69,6 +69,6 @@ GPU texture memory is calculated from encoded size (1 byte per pixel plus mipmap
 - No frame rate has been measured on a real GPU or phone. The test machine renders in software.
 - The live gate covers I-70, Killa City, Ozark Deep and She Devil (WebGL canvas only). Neither gate blocks deploys.
 - Baselines come from Chromium's software renderer. They catch changes in the look, not driver-specific faults.
-- **WebGPU has not been seen drawing a frame.** The test machine drops any WebGPU device that draws to a canvas, even on a bare page. The lab recovers by restarting on WebGL2. Games should pass `onLost` to `createRenderer` and do the same.
+- **WebGPU has not been seen on a real GPU.** The live gate draws it on SwiftShader. That needs Vulkan for the compositor too (`--enable-features=Vulkan --use-vulkan=swiftshader`); without it the device is destroyed on the first canvas frame. The lab gate still runs without those flags and restarts on WebGL2. Games should pass `onLost` to `createRenderer` and do the same.
 - three 0.170 cannot upload BC7 under WebGPU, so desktop WebGPU gets BC1/BC3 instead.
 - three 0.170: do not toggle `castShadow` on one light under `WebGPURenderer`. Make a new light, as the lab does.

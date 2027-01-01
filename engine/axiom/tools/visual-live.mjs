@@ -29,6 +29,9 @@ const PAGES = [
   { name: 'ozark-dive', path: '/casino-floor/ozark-dive.html' },
   { name: 'she-devil', path: '/casino-floor/she-devil.html?sky=day&wx=cloudy', click: '#sd-go' },
   { name: 'engine-smoke', path: '/casino-floor/engine-smoke.html', smoke: true },
+  { name: 'engine-webgpu', path: '/casino-floor/engine-webgpu.html', smoke: true, webgpu: true },
+  // Same page forced onto WebGL2 and held to the WebGPU baselines: the two backends must look the same.
+  { name: 'engine-webgpu-parity', path: '/casino-floor/engine-webgpu.html?backend=webgl2', smoke: true, webgpu: true, backend: 'webgl2', baseline: 'engine-webgpu' },
 ];
 const VIEWPORTS = [{ name: 'desktop', width: 1280, height: 720 }, { name: 'mobile', width: 390, height: 844, mobile: true }];
 
@@ -47,7 +50,7 @@ function determinism() {
   };
   const getContext = HTMLCanvasElement.prototype.getContext;
   HTMLCanvasElement.prototype.getContext = function (type, ...rest) {
-    if (/^webgl/.test(type)) this.dataset.webgl = '1';
+    if (/^webg(l|pu)/.test(type)) this.dataset.webgl = '1';
     return getContext.call(this, type, ...rest);
   };
 }
@@ -55,10 +58,16 @@ function determinism() {
 const server = localServer(new MachineCore(openStore()), { assetsDir: resolve(repo, 'dist-casino') });
 await new Promise((r) => server.listen(0, '127.0.0.1', r));
 const origin = 'http://127.0.0.1:' + server.address().port;
-const browser = await chromium.launch({
+const launch = (args) => chromium.launch({
   executablePath: process.env.CHROMIUM_EXECUTABLE_PATH || undefined,
-  args: ['--use-angle=swiftshader', '--enable-unsafe-swiftshader', '--force-color-profile=srgb', '--font-render-hinting=none'],
+  args: [...args, '--use-angle=swiftshader', '--enable-unsafe-swiftshader', '--force-color-profile=srgb', '--font-render-hinting=none'],
 });
+const browser = await launch([]);
+// WebGPU runs in its own browser so these flags cannot shift the WebGL baselines. SwiftShader has to be the
+// Vulkan driver for the compositor too, otherwise the device is destroyed on the first frame drawn to a canvas.
+let webgpuBrowser;
+const browserFor = async (page) => !page.webgpu ? browser :
+  (webgpuBrowser ||= await launch(['--enable-unsafe-webgpu', '--enable-features=Vulkan', '--use-vulkan=swiftshader', '--use-webgpu-adapter=swiftshader']));
 
 // waitForFunction would use the (virtual) rAF or be blocked by the page CSP, so poll with evaluate.
 async function until(page, fn, timeout = 120000) {
@@ -68,7 +77,7 @@ async function until(page, fn, timeout = 120000) {
 }
 
 async function capture(page, viewport) {
-  const context = await browser.newContext({ viewport, deviceScaleFactor: 1, isMobile: !!viewport.mobile, hasTouch: !!viewport.mobile, reducedMotion: 'reduce', serviceWorkers: 'block', locale: 'en-US', timezoneId: 'America/Chicago' });
+  const context = await (await browserFor(page)).newContext({ viewport, deviceScaleFactor: 1, isMobile: !!viewport.mobile, hasTouch: !!viewport.mobile, reducedMotion: 'reduce', serviceWorkers: 'block', locale: 'en-US', timezoneId: 'America/Chicago' });
   try {
     const p = await context.newPage(), errors = [];
     p.on('pageerror', (e) => errors.push(e.message));
@@ -81,6 +90,8 @@ async function capture(page, viewport) {
       if (page.smoke) {
         const headers = { 'Content-Security-Policy': sitePagePolicy('/casino-floor/index.html') };
         if (url.pathname.endsWith('/engine-smoke.html')) return route.fulfill({ headers, contentType: 'text/html', body: '<!doctype html><meta charset="utf-8"><body><script type="module" src="engine-smoke.js"></script>' });
+        if (url.pathname.endsWith('/engine-webgpu.html')) return route.fulfill({ headers, contentType: 'text/html', body: '<!doctype html><meta charset="utf-8"><body><script type="module" src="engine-webgpu.js"></script>' });
+        if (url.pathname.endsWith('/engine-webgpu.js')) return route.fulfill({ contentType: 'text/javascript', body: await readFile(resolve(pkg, 'live/webgpu-page.js')) });
         if (url.pathname.endsWith('/engine-smoke.js')) return route.fulfill({ contentType: 'text/javascript', body: await readFile(resolve(pkg, 'live/smoke-page.js')) });
         if (url.pathname.endsWith('/fixture-ktx2.glb')) return route.fulfill({ contentType: 'model/gltf-binary', body: await readFile(resolve(pkg, 'live/fixture-ktx2.glb')) });
         if (url.pathname.endsWith('/fixture-manifest/manifest.json')) return route.fulfill({ contentType: 'application/json', body: JSON.stringify({ assets: { torus: { variants: { medium: { file: '../fixture-ktx2.glb', bytes: 1, textureGpuBytes: 1 } } } } }) });
@@ -94,8 +105,14 @@ async function capture(page, viewport) {
       smoke = await p.evaluate(() => window.__smoke);
       assert.equal(smoke.error, undefined, smoke.error);
       assert.deepEqual(smoke.violations, [], 'CSP violations');
-      assert.ok(smoke.triangles > 9000 && smoke.compressed && smoke.width === 64 && smoke.libraryCompressed, JSON.stringify(smoke));
-      assert.equal(smoke.fallback, 'webgl2');
+      assert.ok(smoke.triangles > 9000 && smoke.compressed && smoke.width === 64, JSON.stringify(smoke));
+      if (page.webgpu) {
+        assert.equal(smoke.backend, page.backend || 'webgpu', 'wrong backend: ' + smoke.reason);
+        assert.equal(smoke.lost, '', 'WebGPU device lost');
+      } else {
+        assert.ok(smoke.libraryCompressed, JSON.stringify(smoke));
+        assert.equal(smoke.fallback, 'webgl2');
+      }
     } else {
       // She Devil builds its world only once a mission is loaded.
       if (page.click) {
@@ -133,12 +150,13 @@ try {
     const started = Date.now();
     try {
       const { shot, smoke } = await capture(page, viewport);
-      const file = resolve(baselines, id + '.png'), actual = PNG.sync.read(shot);
+      const file = resolve(baselines, (page.baseline || page.name) + '-' + viewport.width + 'x' + viewport.height + '.png'), actual = PNG.sync.read(shot);
       // A blank frame must never become (or match) a baseline.
       const colors = new Set();
       for (let i = 0; i < actual.data.length; i += 4 * 97) colors.add((actual.data[i] >> 3) + ',' + (actual.data[i + 1] >> 3) + ',' + (actual.data[i + 2] >> 3));
       assert.ok(colors.size > 8, 'frame looks blank (' + colors.size + ' colours)');
-      if (update) { await writeFile(file, shot); console.log('updated', id, smoke ? JSON.stringify(smoke) : ''); continue; }
+      // A parity case owns no baseline, so an update must not overwrite the one it is judged against.
+      if (update && !page.baseline) { await writeFile(file, shot); console.log('updated', id, smoke ? JSON.stringify(smoke) : ''); continue; }
       assert.ok(existsSync(file), 'missing baseline; run npm run test:visual:update');
       const expected = PNG.sync.read(await readFile(file));
       assert.deepEqual([actual.width, actual.height], [expected.width, expected.height]);
@@ -154,5 +172,5 @@ try {
       failed++; console.error('FAIL', id, error.message);
     }
   }
-} finally { await browser.close(); server.closeAllConnections?.(); server.close(); }
+} finally { await browser.close(); await webgpuBrowser?.close(); server.closeAllConnections?.(); server.close(); }
 process.exit(failed ? 1 : 0);

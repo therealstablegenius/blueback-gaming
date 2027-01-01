@@ -10,7 +10,7 @@ game imports it yet, so game visuals and behaviour are unchanged.
 |---|---|---|---|---|
 | 1 | GLB build: meshopt, LODs, KTX2; shared loader | Done | `tools/build-assets.mjs`, `src/assets.js` | unit tests; real-browser KTX2 + meshopt load under the floor CSP |
 | 2 | Quality tiers + dynamic resolution | Done, not tuned on hardware | `src/quality.js` | unit tests, lab |
-| 3 | WebGPU with WebGL2 fallback, behind `?renderer=webgpu` | Partial | `src/renderer.js` | fallback path only; WebGPU has never been seen drawing a frame |
+| 3 | WebGPU with WebGL2 fallback, behind `?renderer=webgpu` | Done on software WebGPU; not seen on a real GPU | `src/renderer.js` | live gate: KTX2 + meshopt model drawn on WebGPU under the floor CSP, and matched by the WebGL2 backend |
 | 4 | Inverse kinematics | Done; no game rig wired | `src/ik.js` | unit tests, lab figure |
 | 5 | Spatial audio placement | Done; not heard in a game | `src/audio.js` | unit test with a mock context |
 | 6 | Streaming | Done; no world wired | `src/streaming.js` (listed cells), `src/grid-streaming.js` (generated grid with LOD swap) | unit tests |
@@ -47,7 +47,9 @@ the live gate first.
 
 WebGPU: `if (webgpuRequested()) { const api = await import('./axiom.webgpu.js'); ... }`, then create every
 object from `api.THREE` and pass `onLost` to `api.createRenderer`. `ShaderMaterial`, `onBeforeCompile` and
-`EffectComposer` code does not carry over.
+`EffectComposer` code does not carry over. `createRenderer` also turns on AgX tone mapping and soft shadows,
+which visibly changes a scene authored without them (darker, muted colours, on both backends). To keep a
+game's current look, set `renderer.toneMapping` and `renderer.shadowMap` back after creating it.
 
 ## Content Security Policy
 
@@ -68,8 +70,9 @@ npm run test:visual                 # live games, compare (Node 24)
 npm run test:visual:update          # accept an intended change, then review the PNGs
 ```
 
-The live gate covers I-70, Killa City, Ozark Deep, She Devil and an engine smoke scene at 1280x720 and
-390x844 (`VISUAL_CASE=i70` runs a subset). SwiftShader, seeded `Math.random`, fixed clock, virtual frames.
+The live gate covers I-70, Killa City, Ozark Deep, She Devil and engine smoke scenes (WebGL, WebGPU, and
+the WebGPU bundle's WebGL2 backend held to the WebGPU baselines) at 1280x720 and 390x844
+(`VISUAL_CASE=i70` runs a subset). SwiftShader, seeded `Math.random`, fixed clock, virtual frames.
 Only WebGL canvases are compared (the DOM HUD is hidden, so HUD regressions are not covered). A case fails
 when more than 1% of pixels differ. A PR that intentionally changes these scenes must update
 `engine/axiom/baselines-live/`. The gate runs on pull requests only, so commits pushed straight to main can
@@ -81,5 +84,5 @@ The lab gate is described in the package README. Neither blocks
 
 - No game uses the modules yet.
 - WebGPU on real hardware; frame-time and memory measurements on real devices.
-- KTX2 under the WebGPU renderer.
+- KTX2 under WebGPU on a BC-texture GPU: the software device picks ETC2.
 - Baked lighting, SSGI/SSR and other effects.
