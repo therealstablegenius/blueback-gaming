@@ -92,6 +92,61 @@ export function heistInteriorProbe(renderer, low = false) {
   finally { tex.dispose(); pm.dispose(); }
 }
 
+/** Original fictional display-book presentation only (not account, ledger or game state).
+ * Reuse the book's existing mesh, material and box geometry; BufferAttributes need
+ * no extra scene object, material or geometry UUIDs and do not advance game RNG.
+ */
+export const DISPLAY_BOOK = Object.freeze({
+  width: .9, height: .14, depth: .65, board: .018, spine: .057,
+  paperDepth: .606, foreEdge: .019,
+});
+
+/** The passed mesh is the original .9 x .14 x .65 m BoxGeometry.
+ * Keep the existing bounding volume, replace its one-block silhouette with the
+ * cover boards, inset text block and spine, using one indexed batch.
+ */
+export function bindDisplayBook(mesh) {
+  const { width:w, height:h, depth:d, board:b, spine:s, paperDepth:pd, foreEdge:f } = DISPLAY_BOOK;
+  const geometry = mesh.geometry;
+  const boxP = geometry.attributes.position, boxN = geometry.attributes.normal, boxUv = geometry.attributes.uv, boxI = geometry.index;
+  const n = boxP.count, ni = boxI.count;
+  const parts = [
+    // width, height, depth, x, y, z, color
+    [w, b, d, 0, -(h-b)/2, 0, 0x3b0a0a],
+    [w-s-f, h-2*b, pd, (s-f)/2, 0, 0, 0xd8c6a2],
+    [s, h-2*b, d, -(w-s)/2, 0, 0, 0x290909],
+    [w, b, d, 0, (h-b)/2, 0, 0x3b0a0a],
+  ];
+  const positions = new Float32Array(n*3*parts.length);
+  const normals = new Float32Array(positions.length), colors = new Float32Array(positions.length);
+  const uvs = new Float32Array(n*2*parts.length), indices = new Uint16Array(ni*parts.length);
+  const color = new THREE.Color();
+  for (const [part, [pw,ph,pd,px,py,pz,hex]] of parts.entries()) {
+    color.setHex(hex);
+    for (let i=0;i<n;i++) {
+      const a=(part*n+i)*3, uv=(part*n+i)*2;
+      positions.set([boxP.getX(i)*pw/w+px, boxP.getY(i)*ph/h+py, boxP.getZ(i)*pd/d+pz], a);
+      normals.set([boxN.getX(i),boxN.getY(i),boxN.getZ(i)], a);
+      colors.set([color.r,color.g,color.b],a);
+      uvs.set([boxUv.getX(i),boxUv.getY(i)],uv);
+    }
+    for (let i=0;i<ni;i++) indices[part*ni+i]=boxI.getX(i)+part*n;
+  }
+  geometry.clearGroups();
+  geometry.setAttribute('position', new THREE.BufferAttribute(positions,3));
+  geometry.setAttribute('normal', new THREE.BufferAttribute(normals,3));
+  geometry.setAttribute('uv', new THREE.BufferAttribute(uvs,2));
+  geometry.setAttribute('color', new THREE.BufferAttribute(colors,3));
+  geometry.setIndex(new THREE.BufferAttribute(indices,1));
+  geometry.computeBoundingBox(); geometry.computeBoundingSphere();
+  mesh.material.vertexColors=true;
+  mesh.material.color.setHex(0xffffff);
+  mesh.material.emissive.setHex(0x120603);
+  mesh.material.roughness=.78;
+  mesh.material.needsUpdate=true;
+  return mesh;
+}
+
 /** Lathed chamfered face within the original door radius and thickness. */
 export function heistDoorGeometry(radius) {
   const s = .065, d = .45;

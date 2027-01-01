@@ -1,0 +1,146 @@
+{
+  "baseline": "c03f56fcc8f6fb823c441367560754b3be5655e6",
+  "fixtures": [
+    {
+      "repoPath": "axiom0-casino/floor/heist.js",
+      "blob": "50aa9329f7b944c6e089e7b8062862da95144bb9",
+      "fixturePath": "heist-before/heist.js"
+    },
+    {
+      "repoPath": "axiom0-casino/floor/heist.html",
+      "blob": "b5128bb5c5781b70e8d78115ed6cbee4b5a4650b",
+      "fixturePath": "heist-before/heist.html"
+    },
+    {
+      "repoPath": "axiom0-casino/floor/heist.css",
+      "blob": "636d532d2a958dd1b457d62d38f38ca23fc564af",
+      "fixturePath": "heist-before/heist.css"
+    },
+    {
+      "repoPath": "axiom0-casino/floor/phone-hud.js",
+      "blob": "ebcf3b88fd16c19dee4d1c5c229316996f3d2b49",
+      "fixturePath": "heist-before/phone-hud.js"
+    },
+    {
+      "repoPath": "axiom0-casino/floor/phone-hud.css",
+      "blob": "94bbadbde8dde82586c8d7078424b48704e49ed6",
+      "fixturePath": "heist-before/phone-hud.css"
+    },
+    {
+      "repoPath": "axiom0-casino/floor/bb-campaign.js",
+      "blob": "df3cd9c2c0bd28ea2fdcaef8da3eae90da90c8d8",
+      "fixturePath": "heist-before/bb-campaign.js"
+    },
+    {
+      "repoPath": "public/the-holler/vendor/three.module.js",
+      "blob": "282d1087068fab752a7e59b65aaa61c8b0a4be8c",
+      "fixturePath": "heist-before/three.module.js"
+    },
+    {
+      "repoPath": "axiom0-casino/floor/heist-surfaces.js",
+      "blob": "323288a9580a125dc8ea1cf950c6553af1464fec",
+      "fixturePath": "heist-before/heist-surfaces.js"
+    },
+    {
+      "repoPath": "axiom0-casino/floor/heist-core.js",
+      "blob": "33460884ff7c8cd2468fb4d13ef1429a172b2eaa",
+      "fixturePath": "heist-before/heist-core.js"
+    },
+    {
+      "repoPath": "axiom0-casino/floor/truth-ave-combat.js",
+      "blob": "72d0b4537eff893b4c608a1d81b43e277974a3ac",
+      "fixturePath": "heist-before/truth-ave-combat.js"
+    },
+    {
+      "repoPath": "axiom0-casino/floor/truth-ave-humans.js",
+      "blob": "15fef2ee2b4e7b633adc85ffbe0aad881670bb3f",
+      "fixturePath": "heist-before/truth-ave-humans.js"
+    },
+    {
+      "repoPath": "axiom0-casino/floor/truth-ave-arsenal.js",
+      "blob": "ea93d927093019825eb95122518ec2461990e666",
+      "fixturePath": "heist-before/truth-ave-arsenal.js"
+    },
+    {
+      "repoPath": "axiom0-casino/floor/estate-raid.js",
+      "blob": "f7af1838a3337739c736904cf31900f347a05013",
+      "fixturePath": "heist-before/estate-raid.js"
+    },
+    {
+      "repoPath": "axiom0-casino/floor/estate-raid-core.js",
+      "blob": "c06ab0b84ea0e4aa0f1a3220282dfcf001afbdf6",
+      "fixturePath": "heist-before/estate-raid-core.js"
+    },
+    {
+      "repoPath": "axiom0-casino/floor/ez-copilot.js",
+      "blob": "648f5aedd9310a72377c3018447d402e200dbd0b",
+      "fixturePath": "heist-before/ez-copilot.js"
+    },
+    {
+      "repoPath": "axiom0-casino/floor/bb-music.js",
+      "blob": "72660437592583e95bbc7327dc7e5ade49f1abbe",
+      "fixturePath": "heist-before/bb-music.js"
+    },
+    {
+      "repoPath": "axiom0-casino/floor/heist-hook.js",
+      "blob": "7275bc45c317cc682cdffa985cf40daf09b1ec91",
+      "fixturePath": "heist-before/heist-hook.js"
+    },
+    {
+      "repoPath": "axiom0-casino/floor/run-record.js",
+      "blob": "ee8b552e8ea569af2b5f476ff61f3d7100df5aba",
+      "fixturePath": "heist-before/run-record.js"
+    },
+    {
+      "repoPath": "axiom0-casino/floor/kc3d/humans.js",
+      "blob": "666ca51e47e1da28195227c3203f1f3fcfa7fe01",
+      "fixturePath": "heist-before/kc3d/humans.js"
+    },
+    {
+      "repoPath": "axiom0-casino/floor/prospect-core.js",
+      "blob": "26656da5e46b1dea8e56529c5899044249bfa235",
+      "fixturePath": "heist-before/prospect-core.js"
+    },
+    {
+      "repoPath": "axiom0-casino/floor/truth-ave-armory.js",
+      "blob": "0fb5f7f852c4540c6b3702de73c17dbba151aa92",
+      "fixturePath": "heist-before/truth-ave-armory.js"
+    },
+    {
+      "repoPath": "axiom0-casino/floor/truth-ave-seal.js",
+      "blob": "6ec299427caa89bb7ddeb32b38063d5273d470e7",
+      "fixturePath": "heist-before/truth-ave-seal.js"
+    },
+    {
+      "repoPath": "axiom0-casino/floor/truth-ave-core.js",
+      "blob": "c52e411b6b4d8e39513a25843b6818e22511d643",
+      "fixturePath": "heist-before/truth-ave-core.js"
+    },
+    {
+      "repoPath": "axiom0-casino/floor/truth-ave-ballistics.js",
+      "blob": "4899b3d5ace9d5445e308a10f6fe2eff0cea854a",
+      "fixturePath": "heist-before/truth-ave-ballistics.js"
+    },
+    {
+      "repoPath": "axiom0-casino/floor/aerospace-core.js",
+      "blob": "d22d195d827cdd3dbfb04db40578fc743c3518d3",
+      "fixturePath": "heist-before/aerospace-core.js"
+    },
+    {
+      "repoPath": "axiom0-casino/floor/aero-models.js",
+      "blob": "d13f3ecadba455456ce02695c3a9553a8b9b284b",
+      "fixturePath": "heist-before/aero-models.js"
+    },
+    {
+      "repoPath": "axiom0-casino/floor/ez-copilot.css",
+      "blob": "e82f0d3915690215ae7d2bc2b431a2823ab5830d",
+      "fixturePath": "heist-before/ez-copilot.css"
+    }
+  ],
+  "generatedRuntime": "Three r170, checked-in vendor copy; source package build pins r170, not exact npm bundle",
+  "omitted": "Generated GLTF loader and human model files omitted: both browser profiles use quality=low, actual procedural fallback. Campaign empty, account stub; external requests blocked.",
+  "candidateSource": {
+    "axiom0-casino/floor/heist.js": "346acb4e7f1d20156159d8b4ab7456f88829f491",
+    "axiom0-casino/floor/heist-surfaces.js": "502a7da4526af1e5dbe0a53e03f34a7148d59c49"
+  }
+}

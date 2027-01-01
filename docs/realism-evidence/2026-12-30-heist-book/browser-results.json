@@ -1,0 +1,292 @@
+[
+  {
+    "label": "desktop-before",
+    "browser": "158.0.8127.0",
+    "initial": {
+      "phase": "job",
+      "practice": true,
+      "x": 0,
+      "z": 2.5,
+      "hp": 100,
+      "ammo": 8,
+      "loot": 0,
+      "door": false,
+      "guardCount": 8,
+      "draws": 18148,
+      "save": null,
+      "mx": 0,
+      "mz": 0
+    },
+    "moved": {
+      "phase": "job",
+      "practice": true,
+      "x": -1.3960973510279803e-16,
+      "z": 3.6399999999999952,
+      "hp": 100,
+      "ammo": 8,
+      "loot": 0,
+      "door": false,
+      "guardCount": 8,
+      "draws": 18148,
+      "save": null,
+      "mx": 0,
+      "mz": 0
+    },
+    "released": {
+      "phase": "job",
+      "practice": true,
+      "x": -1.3960973510279803e-16,
+      "z": 3.6399999999999952,
+      "hp": 100,
+      "ammo": 8,
+      "loot": 0,
+      "door": false,
+      "guardCount": 8,
+      "draws": 18148,
+      "save": null,
+      "mx": 0,
+      "mz": 0
+    },
+    "metrics": {
+      "calls": 8,
+      "triangles": 66,
+      "camera": [
+        1.45,
+        2.08,
+        75.4
+      ],
+      "quaternion": [
+        -0.07129205259917021,
+        0.9145110535786712,
+        0.184832379740184,
+        0.3527378169663785
+      ],
+      "bookTriangles": 12,
+      "bookMaterials": 1,
+      "colorAttribute": false,
+      "gl": "WebGL 2.0 (OpenGL ES 3.0 Chromium)"
+    },
+    "blocked": [
+      "https://www.youtube-nocookie.com/embed/TJAfLE39ZZ8"
+    ],
+    "console_errors": []
+  },
+  {
+    "label": "desktop-after",
+    "browser": "158.0.8127.0",
+    "initial": {
+      "phase": "job",
+      "practice": true,
+      "x": 0,
+      "z": 2.5,
+      "hp": 100,
+      "ammo": 8,
+      "loot": 0,
+      "door": false,
+      "guardCount": 8,
+      "draws": 18148,
+      "save": null,
+      "mx": 0,
+      "mz": 0
+    },
+    "moved": {
+      "phase": "job",
+      "practice": true,
+      "x": -1.3960973510279833e-16,
+      "z": 3.6399999999999997,
+      "hp": 100,
+      "ammo": 8,
+      "loot": 0,
+      "door": false,
+      "guardCount": 8,
+      "draws": 18148,
+      "save": null,
+      "mx": 0,
+      "mz": 0
+    },
+    "released": {
+      "phase": "job",
+      "practice": true,
+      "x": -1.3960973510279833e-16,
+      "z": 3.6399999999999997,
+      "hp": 100,
+      "ammo": 8,
+      "loot": 0,
+      "door": false,
+      "guardCount": 8,
+      "draws": 18148,
+      "save": null,
+      "mx": 0,
+      "mz": 0
+    },
+    "metrics": {
+      "calls": 8,
+      "triangles": 102,
+      "camera": [
+        1.45,
+        2.08,
+        75.4
+      ],
+      "quaternion": [
+        -0.07129205259917021,
+        0.9145110535786712,
+        0.184832379740184,
+        0.3527378169663785
+      ],
+      "bookTriangles": 48,
+      "bookMaterials": 1,
+      "colorAttribute": true,
+      "gl": "WebGL 2.0 (OpenGL ES 3.0 Chromium)"
+    },
+    "blocked": [
+      "https://www.youtube-nocookie.com/embed/TJAfLE39ZZ8"
+    ],
+    "console_errors": []
+  },
+  {
+    "label": "touch-before",
+    "browser": "158.0.8127.0",
+    "initial": {
+      "phase": "job",
+      "practice": true,
+      "x": 0,
+      "z": 2.5,
+      "hp": 100,
+      "ammo": 8,
+      "loot": 0,
+      "door": false,
+      "guardCount": 8,
+      "draws": 18148,
+      "save": null,
+      "mx": 0,
+      "mz": 0
+    },
+    "moved": {
+      "phase": "job",
+      "practice": true,
+      "x": -1.3960973510279818e-16,
+      "z": 3.639999999999998,
+      "hp": 100,
+      "ammo": 8,
+      "loot": 0,
+      "door": false,
+      "guardCount": 8,
+      "draws": 18148,
+      "save": null,
+      "mx": 0,
+      "mz": 1
+    },
+    "released": {
+      "phase": "job",
+      "practice": true,
+      "x": -1.3960973510279818e-16,
+      "z": 3.639999999999998,
+      "hp": 100,
+      "ammo": 8,
+      "loot": 0,
+      "door": false,
+      "guardCount": 8,
+      "draws": 18148,
+      "save": null,
+      "mx": 0,
+      "mz": 0
+    },
+    "metrics": {
+      "calls": 6,
+      "triangles": 52,
+      "camera": [
+        1.45,
+        2.08,
+        75.4
+      ],
+      "quaternion": [
+        -0.07129205259917021,
+        0.9145110535786712,
+        0.184832379740184,
+        0.3527378169663785
+      ],
+      "bookTriangles": 12,
+      "bookMaterials": 1,
+      "colorAttribute": false,
+      "gl": "WebGL 2.0 (OpenGL ES 3.0 Chromium)"
+    },
+    "blocked": [
+      "https://www.youtube-nocookie.com/embed/TJAfLE39ZZ8",
+      "https://www.youtube-nocookie.com/embed/TJAfLE39ZZ8"
+    ],
+    "console_errors": []
+  },
+  {
+    "label": "touch-after",
+    "browser": "158.0.8127.0",
+    "initial": {
+      "phase": "job",
+      "practice": true,
+      "x": 0,
+      "z": 2.5,
+      "hp": 100,
+      "ammo": 8,
+      "loot": 0,
+      "door": false,
+      "guardCount": 8,
+      "draws": 18148,
+      "save": null,
+      "mx": 0,
+      "mz": 0
+    },
+    "moved": {
+      "phase": "job",
+      "practice": true,
+      "x": -1.3960973510279793e-16,
+      "z": 3.6399999999999944,
+      "hp": 100,
+      "ammo": 8,
+      "loot": 0,
+      "door": false,
+      "guardCount": 8,
+      "draws": 18148,
+      "save": null,
+      "mx": 0,
+      "mz": 1
+    },
+    "released": {
+      "phase": "job",
+      "practice": true,
+      "x": -1.3960973510279793e-16,
+      "z": 3.6399999999999944,
+      "hp": 100,
+      "ammo": 8,
+      "loot": 0,
+      "door": false,
+      "guardCount": 8,
+      "draws": 18148,
+      "save": null,
+      "mx": 0,
+      "mz": 0
+    },
+    "metrics": {
+      "calls": 6,
+      "triangles": 88,
+      "camera": [
+        1.45,
+        2.08,
+        75.4
+      ],
+      "quaternion": [
+        -0.07129205259917021,
+        0.9145110535786712,
+        0.184832379740184,
+        0.3527378169663785
+      ],
+      "bookTriangles": 48,
+      "bookMaterials": 1,
+      "colorAttribute": true,
+      "gl": "WebGL 2.0 (OpenGL ES 3.0 Chromium)"
+    },
+    "blocked": [
+      "https://www.youtube-nocookie.com/embed/TJAfLE39ZZ8",
+      "https://www.youtube-nocookie.com/embed/TJAfLE39ZZ8"
+    ],
+    "console_errors": []
+  }
+]

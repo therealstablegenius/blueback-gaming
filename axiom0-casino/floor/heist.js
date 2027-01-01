@@ -11,6 +11,7 @@
 import { place } from './bb-campaign.js';
 import * as THREE from './three.module.js';
 import { heistDoorGeometry, heistIngotGeometry } from './heist-surfaces.js';
+import { bindDisplayBook } from './heist-surfaces.js';
 import { JOBS, NEED_JOBS, SAVE_KEY, newHeist, readiness, finaleSetup, share, crewCode, CREW_RE, DoorHack, GLYPHS, VAULT, walkable, GOLD_STACKS, GOLD_EACH, HOWARD_LINES } from './heist-core.js';
 import { StreetCombat, BOT_ARCHETYPES } from './truth-ave-combat.js';
 import { buildHoward, buildRunner, animateHuman } from './truth-ave-humans.js';
@@ -131,7 +132,7 @@ const goldM = M(0xffc94a, { metalness: .55, roughness: .36, emissive: 0x241400 }
   for (let z = 10; z < 46; z += 9) { const l = new THREE.PointLight(0xe8f0ff, 7, 18, 1.6); l.position.set(0, 4.8, z); scene.add(l); box(.36, .07, 3, new THREE.MeshBasicMaterial({ color: 0xffffff }), 0, 5.15, z); }
   for (const z of [58, 70]) { const l = new THREE.PointLight(0xffc35a, 10, 22, 1.5); l.position.set(0, 4.5, z); l.castShadow = z === 58; scene.add(l); const luminaire = box(.48, .08, 3.6, new THREE.MeshBasicMaterial({ color: 0xffe4bb }), 0, 5.14, z); luminaire.castShadow = luminaire.receiveShadow = false; }
   // the ledger: Howard's book on a pedestal at the back of the vault
-  box(1.2, 1.1, 0.9, brass, 0, 0.55, 77); const book = box(0.9, 0.14, 0.65, M(0x3b0a0a, { emissive: 0x2a0000 }), 0, 1.18, 77); book.rotation.y = 0.2;
+  box(1.2, 1.1, 0.9, brass, 0, 0.55, 77); const book = bindDisplayBook(box(0.9, 0.14, 0.65, M(0x3b0a0a, { emissive: 0x2a0000 }), 0, 1.17, 77)); book.rotation.y = 0.2;
 }
 place(scene, camera, [{ kind: 'poster', x: -13.66, y: 2.8, z: 22, yaw: Math.PI / 2, w: 3.4, k: 0 }, { kind: 'tv', x: 13.66, y: 2.8, z: 22, yaw: -Math.PI / 2, w: 3.4, reach: 40 }, { kind: 'poster', x: 13.66, y: 2.8, z: 34, yaw: -Math.PI / 2, w: 3.4, k: 3 }]); // campaign posters in the hall
 // the vault door: a round steel door on a hinge

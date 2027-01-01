@@ -1,0 +1,25 @@
+{
+  "originalGapMM": 9.999987781047714,
+  "candidateGapMM": -0.000012218952294418273,
+  "randomCalls": [
+    24,
+    24
+  ],
+  "oldTriangles": 12,
+  "newTriangles": 48,
+  "oldAttributeBytes": 840,
+  "candidateAttributeBytes": 4512
+}
+✔ actual original prop seats with unchanged envelope and shadow flags (3.174666ms)
+✔ 4 actual authored solids meet cover, spine and text-block contacts without positive gaps (2.051673ms)
+✔ one original mesh, geometry and material; exactly same random calls and no texture additions (8.048445ms)
+✔ complete game source differs only in exact authored asset import and allocation (3.166047ms)
+✔ unchanged local practice rules/saves and navigation behavior on paired inputs (33.641274ms)
+ℹ tests 5
+ℹ suites 0
+ℹ pass 5
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 337.805507
