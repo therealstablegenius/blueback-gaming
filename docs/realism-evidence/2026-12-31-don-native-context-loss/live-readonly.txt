@@ -1,0 +1,7 @@
+2027-01-01T02:50:34Z
+health 200 https://bluebackgaming.com/health
+kc-3d 200 https://bluebackgaming.com/casino-floor/kc-3d.html
+casino-floor/truthave.html 200 https://bluebackgaming.com/casino-floor/truthave.html
+the-don 200 https://bluebackgaming.com/the-don/index.html
+the-don/narration/manifest.json 200 https://bluebackgaming.com/the-don/narration/manifest.json
+manifest files: 0

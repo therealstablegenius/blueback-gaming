@@ -1,0 +1,77 @@
+✖ native non-bubbling graphics-loss signal pauses the actual session and recorded cue (4.330738ms)
+✖ loss is latched until reload; Escape/map-close equivalent cannot resume or trigger a second loss action (2.295901ms)
+✖ loss before deployment exposes recovery notice and stops frame updates without starting a campaign (2.942386ms)
+✔ no-loss control continues to step and render; deliberate pause/resume still works (1.012566ms)
+ℹ tests 4
+ℹ suites 0
+ℹ pass 1
+ℹ fail 3
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 187.772845
+
+✖ failing tests:
+
+test at the-don-tests/context-loss.test.mjs:40:1
+✖ native non-bubbling graphics-loss signal pauses the actual session and recorded cue (4.330738ms)
+  AssertionError [ERR_ASSERTION]: Expected values to be strictly equal:
+  
+  false !== true
+  
+      at TestContext.<anonymous> (file:///workspace/scratch/41ba7c9bad72/baseline/the-don-tests/context-loss.test.mjs:44:9)
+      at Test.runInAsyncScope (node:internal/test_runner/test:882:14)
+      at Test.run (node:internal/test_runner/test:1432:25)
+      at Test.start (node:internal/test_runner/test:1292:17)
+      at startSubtestAfterBootstrap (node:internal/test_runner/harness:358:17) {
+    generatedMessage: true,
+    code: 'ERR_ASSERTION',
+    actual: false,
+    expected: true,
+    operator: 'strictEqual',
+    diff: 'simple'
+  }
+
+test at the-don-tests/context-loss.test.mjs:52:1
+✖ loss is latched until reload; Escape/map-close equivalent cannot resume or trigger a second loss action (2.295901ms)
+  AssertionError [ERR_ASSERTION]: Expected values to be strictly equal:
+  + actual - expected
+  
+  + 'playing'
+  - 'paused'
+  
+      at TestContext.<anonymous> (file:///workspace/scratch/41ba7c9bad72/baseline/the-don-tests/context-loss.test.mjs:55:9)
+      at Test.runInAsyncScope (node:internal/test_runner/test:882:14)
+      at Test.run (node:internal/test_runner/test:1432:25)
+      at Test.processPendingSubtests (node:internal/test_runner/test:1004:18)
+      at Test.postRun (node:internal/test_runner/test:1572:19)
+      at Test.run (node:internal/test_runner/test:1497:12)
+      at async startSubtestAfterBootstrap (node:internal/test_runner/harness:358:3) {
+    generatedMessage: true,
+    code: 'ERR_ASSERTION',
+    actual: 'playing',
+    expected: 'paused',
+    operator: 'strictEqual',
+    diff: 'simple'
+  }
+
+test at the-don-tests/context-loss.test.mjs:59:1
+✖ loss before deployment exposes recovery notice and stops frame updates without starting a campaign (2.942386ms)
+  AssertionError [ERR_ASSERTION]: Expected values to be strictly equal:
+  
+  true !== false
+  
+      at TestContext.<anonymous> (file:///workspace/scratch/41ba7c9bad72/baseline/the-don-tests/context-loss.test.mjs:63:9)
+      at Test.runInAsyncScope (node:internal/test_runner/test:882:14)
+      at Test.run (node:internal/test_runner/test:1432:25)
+      at Test.processPendingSubtests (node:internal/test_runner/test:1004:18)
+      at Test.postRun (node:internal/test_runner/test:1572:19)
+      at Test.run (node:internal/test_runner/test:1497:12)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:1004:7) {
+    generatedMessage: true,
+    code: 'ERR_ASSERTION',
+    actual: true,
+    expected: false,
+    operator: 'strictEqual',
+    diff: 'simple'
+  }
