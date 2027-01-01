@@ -1,0 +1,30 @@
+{"states":780,"completions":12}
+✖ multi-rescue survivors settle into distinct stable trailing slots across headings, roles and timesteps (3.436149ms)
+✔ rescue stride never exceeds prior 8-unit/s cap; existing solid collision, movement and extraction remain valid (17.494407ms)
+✔ single escort keeps original stop radius; waiting and secured rescue participants do not drift (1.887224ms)
+ℹ tests 3
+ℹ suites 0
+ℹ pass 2
+ℹ fail 1
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 167.401952
+
+✖ failing tests:
+
+test at the-don-tests/survivor-formation.test.mjs:22:1
+✖ multi-rescue survivors settle into distinct stable trailing slots across headings, roles and timesteps (3.436149ms)
+  AssertionError [ERR_ASSERTION]: ep=1 gap=0
+      at TestContext.<anonymous> (file:///workspace/scratch/e1945215fd4a/before/the-don-tests/survivor-formation.test.mjs:27:42)
+      at Test.runInAsyncScope (node:internal/test_runner/test:882:14)
+      at Test.run (node:internal/test_runner/test:1432:25)
+      at Test.start (node:internal/test_runner/test:1292:17)
+      at startSubtestAfterBootstrap (node:internal/test_runner/harness:358:17) {
+    generatedMessage: false,
+    code: 'ERR_ASSERTION',
+    actual: false,
+    expected: true,
+    operator: '==',
+    diff: 'simple'
+  }
