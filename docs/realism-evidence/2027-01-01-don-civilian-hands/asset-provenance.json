@@ -1,0 +1,13 @@
+{
+  "title": "THE DON",
+  "scope": "fictional civilian survivor hand mesh",
+  "source": "Original procedural geometry in public/the-don/character-rig.js based on project's existing original hero hand proportions",
+  "externalAssets": [],
+  "geometry": {"verticesPerWrist": 240, "trianglesPerWrist": 456, "meshCountPerWrist": 1, "staticPose": true, "individuallyClosedShells": 6},
+  "material": {"type": "existing MeshStandardMaterial", "roughness": 0.73, "texturesAdded": 0},
+  "coordinates": "existing uncalibrated wrist-local game units; not measured real-world dimensions",
+  "lod": "same existing rig at all quality tiers, no new tier",
+  "collision": "no new collision, no mission or simulation state change",
+  "rights": "original project code and geometry; no external ingest",
+  "limitations": "no measured human reference, nail geometry, independent finger animation or union of intersecting shells; visual browser gate pending"
+}

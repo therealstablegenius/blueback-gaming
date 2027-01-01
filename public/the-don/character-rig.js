@@ -456,6 +456,50 @@ function buildHand(wrist,skin,side){
   wrist.add(hand);
   return {hand,bones,digits,curl:0,gesture:0};
 }
+// Original relaxed civilian hand: closed palm and five tapered, gently
+// flexed digit shells. Static local shape follows the existing animated wrist;
+// avoid additional bones or skinned actors for crowds. Mirrors the thumb
+// towards the body, as in the existing articulated hero hand.
+function buildCivilianHand(wrist,skin,side){
+  const positions=[],indices=[],N=8;
+  // y descends down the hand. Positive z curves the fingers toward the palm.
+  function shell(rings){
+    const base=positions.length/3;
+    for(const [x,y,z,rx,rz] of rings)for(let i=0;i<N;i++){
+      const a=2*Math.PI*i/N;
+      positions.push(side*x+rx*Math.cos(a),y,z+rz*Math.sin(a));
+    }
+    for(let row=0;row<rings.length-1;row++)for(let i=0;i<N;i++){
+      const a=base+row*N+i,b=base+row*N+(i+1)%N,c=a+N,d=b+N;
+      indices.push(a,b,c,b,d,c);
+    }
+    const end=base+(rings.length-1)*N;
+    for(let i=1;i<N-1;i++)indices.push(base,base+i+1,base+i,end,end+i,end+i+1);
+  }
+  shell([[0,.012,.009,.048,.043],[0,-.027,.009,.070,.053],
+    [0,-.074,.009,.078,.049],[0,-.119,.012,.069,.035],
+    [0,-.139,.017,.045,.020]]);
+  // Index, middle, ring, little; slightly stagger their knuckle lines
+  // and tip lengths. The inner thumb joins the palm before tapering.
+  for(const [x,y,length,r,spread] of [
+    [-.052,-.115,.102,.020,-.012],[-.016,-.123,.114,.020,-.002],
+    [.021,-.120,.105,.019,.004],[.054,-.111,.085,.017,.013]
+  ]){
+    shell([[x,y+.014,.011,r*.82,r*.76],[x,y,.014,r,r*.91],
+      [x+spread*.4,y-length*.48,.030,r*.9,r*.82],
+      [x+spread,y-length*.87,.051,r*.72,r*.69],
+      [x+spread,y-length,.056,r*.27,r*.27]]);
+  }
+  shell([[-.052,-.038,.028,.024,.022],[-.073,-.059,.043,.026,.023],
+    [-.090,-.083,.057,.023,.021],[-.094,-.109,.066,.018,.017],
+    [-.090,-.123,.073,.007,.007]]);
+  const geo=new T.BufferGeometry();
+  geo.setAttribute('position',new T.Float32BufferAttribute(positions,3));
+  geo.setIndex(indices);geo.computeVertexNormals();
+  const hand=mesh(wrist,geo,skin);
+  hand.name='civilian-relaxed-hand';
+  return hand;
+}
 // Local chest-space front of the jacket, including its existing chest volume.
 // All dress panels follow this surface rather than placing boxes on the torso.
 function jacketFront(x,y){
@@ -863,8 +907,7 @@ export function buildCharacterRig(don=false,civilian=false,civilianSlot=0){
     }else garments.push(weightedGarment(chest,shoulder,elbow,SLEEVE_RINGS,.36,.11,cloth,armor.color,'sleeve',don?side:0));
     const wrist=group(elbow,0,-.33,0);
     if(civilian){
-      ell(wrist,skin,0,-.073,.009,.095,.136,.075);
-      ell(wrist,skin,side*-.065,-.047,.047,.038,.072,.041);
+      buildCivilianHand(wrist,skin,side);
     }else hands.push(buildHand(wrist,skin,side));
     arms.push({shoulder,elbow,wrist});
   }
