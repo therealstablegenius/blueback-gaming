@@ -1,0 +1,20 @@
+{
+  "README.md": "076b89557c976776cc70d03725be36eb4e328b66673f9219b619d78cb19e5ddd",
+  "after/desktop-in-50.png": "1225e749936fb6167656efaca64569ab19377979334f0e65b5bb2ac1c08f37dd",
+  "after/desktop-out-50.png": "cf9c0a03a193f6b768748c0c8eda40ef029ef2885c97e2f6e3d9c2ebf091e3fb",
+  "after/desktop-same-50.png": "4cf119b6dc54418e9f5739dda118d269ebf1ea8ca38161ca2c9a7199276f2a45",
+  "after/touch-in-50.png": "3bb777d5cf2f6147ab07fbbd57067ec7546326f8f70cc9b2819003f972f8ec4b",
+  "after/touch-out-50.png": "3f05bd1ae68f4ca994cb872822dd3d964af1915faa4ce1eaebfeaa11984b3a5c",
+  "after/touch-same-50.png": "9fd0a2c05eae91c6d0579a684712149ffe868cb958fb3d3e7438bc1f9cc51f7b",
+  "baseline-negative.log": "de0c24d2e98010d55937e41896f2dce2e545d1c1652a4a8c96259f67b0fee8b6",
+  "before/desktop-in-50.png": "8027928ad7d0028868d0a157028bfb94d67146404d2c456fb46724b3116ef060",
+  "before/desktop-out-50.png": "105f977e3ee154e619266d45ee14212dfba433b384343e05b0fe5f30549c5016",
+  "before/desktop-same-50.png": "2943c61884901cba2290deb29ebcea8c62292b343dbf2b6d9c1d751c5587f3d4",
+  "before/touch-in-50.png": "bad06aff47a989e453dec4e59cfb8c88e67993424e83419c05d470ad517a54be",
+  "before/touch-out-50.png": "f0fff5f886a7a191ed8c2ca4376e07a907224821563796be9657c1124b45ca70",
+  "before/touch-same-50.png": "5e8df1293232094ed59c8d0b535ff2504b3d1693309cfc9a0f961fc3fd42db7a",
+  "browser-after.json": "d18f278596f72985aaef86eba757d9fa4f843ba81e271247a2ae7280e1eb1e62",
+  "browser-before.json": "8aac21b5a31a6ff5dcadf8b97fa3839041b5f67b9fdf7a12cb95ad0599e66683",
+  "candidate-unit.log": "fa81b493422e902f0d5f9517c93bbca548a251e3d3e528ef27a063c768b3d2ea",
+  "coverage-ledger.md": "a4eb936ba9ff68e3a51778300b87ecd1044188a504e9534bfa1b1290979bb3f1"
+}

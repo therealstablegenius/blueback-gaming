@@ -1,0 +1,2312 @@
+[
+  {
+    "swept": false,
+    "sweptFraction": 0,
+    "areaLabel": null,
+    "sectors": [
+      {
+        "quarter": "1",
+        "d": "M 200 162 L 271.500 162.000 A 107.250 101.116 0 0 0 214.869 72.855 Z",
+        "area": 4258.831771192956
+      },
+      {
+        "quarter": "2",
+        "d": "M 200 162 L 214.869 72.855 A 107.250 101.116 0 0 0 130.844 65.914 Z",
+        "area": 4258.664579587814
+      },
+      {
+        "quarter": "3",
+        "d": "M 200 162 L 130.844 65.914 A 107.250 101.116 0 0 0 75.599 105.090 Z",
+        "area": 4258.728826976672
+      },
+      {
+        "quarter": "4",
+        "d": "M 200 162 L 75.599 105.090 A 107.250 101.116 0 0 0 57.000 162.000 Z",
+        "area": 4258.678534980791
+      }
+    ],
+    "expectedArea": 4258.71155636252,
+    "legend": true,
+    "metrics": "Departure radius\n8000.00 km\nArrival radius\n16000.00 km\nTotal ideal speed change\n2011.42 m/s\nCoast duration\n108.83 min\nElapsed\n0.00 min\nCurrent radius\n8000.00 km\nCurrent speed\n8164.97 m/s\nGravity toward focus\n6.25 m/s\u00b2",
+    "viewBox": "0 0 400 332",
+    "orbits": [
+      71.5,
+      143
+    ],
+    "base": [
+      271.5,
+      162
+    ],
+    "expected": [
+      -9.2343591044757e-05,
+      -36.95041723042926
+    ],
+    "expectedLength": 36.95041722813605,
+    "speed": 8164.96580927726,
+    "gravity": [
+      -56,
+      0
+    ],
+    "gravityOrigin": [
+      271.5,
+      162
+    ],
+    "expectedGravity": [
+      -55.999999999999986,
+      0
+    ],
+    "gravityMetric": "6.25 m/s\u00b2",
+    "vector": [
+      0,
+      -36.95
+    ],
+    "origin": [
+      271.5,
+      162
+    ],
+    "svgElements": 22,
+    "frame": [
+      712,
+      420
+    ],
+    "overflow": false,
+    "arcSha256": "63bc87d5a9e01f5eb23ede6dc4adf23f810f07d9c74aa106a45037e9e132fd8e",
+    "mode": "desktop",
+    "scenario": "out",
+    "target": 0,
+    "actual": 0
+  },
+  {
+    "swept": false,
+    "sweptFraction": 0,
+    "areaLabel": null,
+    "sectors": [
+      {
+        "quarter": "1",
+        "d": "M 200 162 L 271.500 162.000 A 107.250 101.116 0 0 0 214.869 72.855 Z",
+        "area": 4258.831771192956
+      },
+      {
+        "quarter": "2",
+        "d": "M 200 162 L 214.869 72.855 A 107.250 101.116 0 0 0 130.844 65.914 Z",
+        "area": 4258.664579587814
+      },
+      {
+        "quarter": "3",
+        "d": "M 200 162 L 130.844 65.914 A 107.250 101.116 0 0 0 75.599 105.090 Z",
+        "area": 4258.728826976672
+      },
+      {
+        "quarter": "4",
+        "d": "M 200 162 L 75.599 105.090 A 107.250 101.116 0 0 0 57.000 162.000 Z",
+        "area": 4258.678534980791
+      }
+    ],
+    "expectedArea": 4258.71155636252,
+    "legend": true,
+    "metrics": "Departure radius\n8000.00 km\nArrival radius\n16000.00 km\nTotal ideal speed change\n2011.42 m/s\nCoast duration\n108.83 min\nElapsed\n21.77 min\nCurrent radius\n9471.91 km\nCurrent speed\n7150.31 m/s\nGravity toward focus\n4.46 m/s\u00b2",
+    "viewBox": "0 0 400 332",
+    "orbits": [
+      71.5,
+      143
+    ],
+    "base": [
+      232.035,
+      83.64
+    ],
+    "expected": [
+      -25.652016619106192,
+      -19.724455283698024
+    ],
+    "expectedLength": 32.358616979422976,
+    "speed": 7150.311717490045,
+    "gravity": [
+      -15.11699999999999,
+      36.977000000000004
+    ],
+    "gravityOrigin": [
+      232.035,
+      83.64
+    ],
+    "expectedGravity": [
+      -15.116723177532913,
+      36.977204601725816
+    ],
+    "gravityMetric": "4.46 m/s\u00b2",
+    "vector": [
+      -25.65299999999999,
+      -19.724000000000004
+    ],
+    "origin": [
+      232.035,
+      83.64
+    ],
+    "svgElements": 22,
+    "frame": [
+      712,
+      420
+    ],
+    "overflow": false,
+    "arcSha256": "63bc87d5a9e01f5eb23ede6dc4adf23f810f07d9c74aa106a45037e9e132fd8e",
+    "mode": "desktop",
+    "scenario": "out",
+    "target": 20,
+    "actual": 20
+  },
+  {
+    "swept": false,
+    "sweptFraction": 0,
+    "areaLabel": null,
+    "sectors": [
+      {
+        "quarter": "1",
+        "d": "M 200 162 L 271.500 162.000 A 107.250 101.116 0 0 0 214.869 72.855 Z",
+        "area": 4258.831771192956
+      },
+      {
+        "quarter": "2",
+        "d": "M 200 162 L 214.869 72.855 A 107.250 101.116 0 0 0 130.844 65.914 Z",
+        "area": 4258.664579587814
+      },
+      {
+        "quarter": "3",
+        "d": "M 200 162 L 130.844 65.914 A 107.250 101.116 0 0 0 75.599 105.090 Z",
+        "area": 4258.728826976672
+      },
+      {
+        "quarter": "4",
+        "d": "M 200 162 L 75.599 105.090 A 107.250 101.116 0 0 0 57.000 162.000 Z",
+        "area": 4258.678534980791
+      }
+    ],
+    "expectedArea": 4258.71155636252,
+    "legend": true,
+    "metrics": "Departure radius\n8000.00 km\nArrival radius\n16000.00 km\nTotal ideal speed change\n2011.42 m/s\nCoast duration\n108.83 min\nElapsed\n54.41 min\nCurrent radius\n13245.92 km\nCurrent speed\n5202.17 m/s\nGravity toward focus\n2.28 m/s\u00b2",
+    "viewBox": "0 0 400 332",
+    "orbits": [
+      71.5,
+      143
+    ],
+    "base": [
+      130.844,
+      65.914
+    ],
+    "expected": [
+      -22.49274153756819,
+      6.951175079268557
+    ],
+    "expectedLength": 23.542350285276914,
+    "speed": 5202.173603683862,
+    "gravity": [
+      11.932000000000016,
+      16.578999999999994
+    ],
+    "gravityOrigin": [
+      130.844,
+      65.914
+    ],
+    "expectedGravity": [
+      11.932654401351318,
+      16.579267955730316
+    ],
+    "gravityMetric": "2.28 m/s\u00b2",
+    "vector": [
+      -22.492999999999995,
+      6.950999999999993
+    ],
+    "origin": [
+      130.844,
+      65.914
+    ],
+    "svgElements": 22,
+    "frame": [
+      712,
+      420
+    ],
+    "overflow": false,
+    "arcSha256": "63bc87d5a9e01f5eb23ede6dc4adf23f810f07d9c74aa106a45037e9e132fd8e",
+    "mode": "desktop",
+    "scenario": "out",
+    "target": 50,
+    "actual": 50
+  },
+  {
+    "swept": false,
+    "sweptFraction": 0,
+    "areaLabel": null,
+    "sectors": [
+      {
+        "quarter": "1",
+        "d": "M 200 162 L 271.500 162.000 A 107.250 101.116 0 0 0 214.869 72.855 Z",
+        "area": 4258.831771192956
+      },
+      {
+        "quarter": "2",
+        "d": "M 200 162 L 214.869 72.855 A 107.250 101.116 0 0 0 130.844 65.914 Z",
+        "area": 4258.664579587814
+      },
+      {
+        "quarter": "3",
+        "d": "M 200 162 L 130.844 65.914 A 107.250 101.116 0 0 0 75.599 105.090 Z",
+        "area": 4258.728826976672
+      },
+      {
+        "quarter": "4",
+        "d": "M 200 162 L 75.599 105.090 A 107.250 101.116 0 0 0 57.000 162.000 Z",
+        "area": 4258.678534980791
+      }
+    ],
+    "expectedArea": 4258.71155636252,
+    "legend": true,
+    "metrics": "Departure radius\n8000.00 km\nArrival radius\n16000.00 km\nTotal ideal speed change\n2011.42 m/s\nCoast duration\n108.83 min\nElapsed\n87.06 min\nCurrent radius\n15555.94 km\nCurrent speed\n4253.70 m/s\nGravity toward focus\n1.65 m/s\u00b2",
+    "viewBox": "0 0 400 332",
+    "orbits": [
+      71.5,
+      143
+    ],
+    "base": [
+      68.906,
+      115.695
+    ],
+    "expected": [
+      -9.229855241375324,
+      16.893024699970145
+    ],
+    "expectedLength": 19.25005223971692,
+    "speed": 4253.700774030975,
+    "gravity": [
+      13.965999999999994,
+      4.933000000000007
+    ],
+    "gravityOrigin": [
+      68.906,
+      115.695
+    ],
+    "expectedGravity": [
+      13.965123790040133,
+      4.9327580657751735
+    ],
+    "gravityMetric": "1.65 m/s\u00b2",
+    "vector": [
+      -9.229000000000006,
+      16.893
+    ],
+    "origin": [
+      68.906,
+      115.695
+    ],
+    "svgElements": 22,
+    "frame": [
+      712,
+      420
+    ],
+    "overflow": false,
+    "arcSha256": "63bc87d5a9e01f5eb23ede6dc4adf23f810f07d9c74aa106a45037e9e132fd8e",
+    "mode": "desktop",
+    "scenario": "out",
+    "target": 80,
+    "actual": 80
+  },
+  {
+    "swept": false,
+    "sweptFraction": 0,
+    "areaLabel": null,
+    "sectors": [
+      {
+        "quarter": "1",
+        "d": "M 200 162 L 271.500 162.000 A 107.250 101.116 0 0 0 214.869 72.855 Z",
+        "area": 4258.831771192956
+      },
+      {
+        "quarter": "2",
+        "d": "M 200 162 L 214.869 72.855 A 107.250 101.116 0 0 0 130.844 65.914 Z",
+        "area": 4258.664579587814
+      },
+      {
+        "quarter": "3",
+        "d": "M 200 162 L 130.844 65.914 A 107.250 101.116 0 0 0 75.599 105.090 Z",
+        "area": 4258.728826976672
+      },
+      {
+        "quarter": "4",
+        "d": "M 200 162 L 75.599 105.090 A 107.250 101.116 0 0 0 57.000 162.000 Z",
+        "area": 4258.678534980791
+      }
+    ],
+    "expectedArea": 4258.71155636252,
+    "legend": true,
+    "metrics": "Departure radius\n8000.00 km\nArrival radius\n16000.00 km\nTotal ideal speed change\n2011.42 m/s\nCoast duration\n108.83 min\nElapsed\n108.83 min\nCurrent radius\n16000.00 km\nCurrent speed\n4082.48 m/s\nGravity toward focus\n1.56 m/s\u00b2",
+    "viewBox": "0 0 400 332",
+    "orbits": [
+      71.5,
+      143
+    ],
+    "base": [
+      57,
+      162
+    ],
+    "expected": [
+      -2.3085736394029326e-05,
+      18.475208616927542
+    ],
+    "expectedLength": 18.47520861406802,
+    "speed": 4082.4829046386294,
+    "gravity": [
+      14,
+      0
+    ],
+    "gravityOrigin": [
+      57,
+      162
+    ],
+    "expectedGravity": [
+      14,
+      1.2123384787296906e-15
+    ],
+    "gravityMetric": "1.56 m/s\u00b2",
+    "vector": [
+      0,
+      18.474999999999994
+    ],
+    "origin": [
+      57,
+      162
+    ],
+    "svgElements": 22,
+    "frame": [
+      712,
+      420
+    ],
+    "overflow": false,
+    "arcSha256": "63bc87d5a9e01f5eb23ede6dc4adf23f810f07d9c74aa106a45037e9e132fd8e",
+    "mode": "desktop",
+    "scenario": "out",
+    "target": 100,
+    "actual": 100
+  },
+  {
+    "swept": false,
+    "sweptFraction": 0,
+    "areaLabel": null,
+    "sectors": [
+      {
+        "quarter": "1",
+        "d": "M 200 162 L 343.000 162.000 A 107.250 101.116 0 0 0 324.401 105.090 Z",
+        "area": 4258.670111262472
+      },
+      {
+        "quarter": "2",
+        "d": "M 200 162 L 324.401 105.090 A 107.250 101.116 0 0 0 269.156 65.914 Z",
+        "area": 4258.715506047651
+      },
+      {
+        "quarter": "3",
+        "d": "M 200 162 L 269.156 65.914 A 107.250 101.116 0 0 0 185.131 72.855 Z",
+        "area": 4258.6663894713565
+      },
+      {
+        "quarter": "4",
+        "d": "M 200 162 L 185.131 72.855 A 107.250 101.116 0 0 0 128.500 162.000 Z",
+        "area": 4258.830185974075
+      }
+    ],
+    "expectedArea": 4258.71155636252,
+    "legend": true,
+    "metrics": "Departure radius\n16000.00 km\nArrival radius\n8000.00 km\nTotal ideal speed change\n2011.42 m/s\nCoast duration\n108.83 min\nElapsed\n0.00 min\nCurrent radius\n16000.00 km\nCurrent speed\n4082.48 m/s\nGravity toward focus\n1.56 m/s\u00b2",
+    "viewBox": "0 0 400 332",
+    "orbits": [
+      143,
+      71.5
+    ],
+    "base": [
+      343,
+      162
+    ],
+    "expected": [
+      -2.3085736394693172e-05,
+      -18.475208613898474
+    ],
+    "expectedLength": 18.47520861406802,
+    "speed": 4082.4829046386294,
+    "gravity": [
+      -14,
+      0
+    ],
+    "gravityOrigin": [
+      343,
+      162
+    ],
+    "expectedGravity": [
+      -14,
+      0
+    ],
+    "gravityMetric": "1.56 m/s\u00b2",
+    "vector": [
+      0,
+      -18.474999999999994
+    ],
+    "origin": [
+      343,
+      162
+    ],
+    "svgElements": 22,
+    "frame": [
+      712,
+      420
+    ],
+    "overflow": false,
+    "arcSha256": "f62543ec5fe12144e46d32edd10224d32af21e88904318e394de0c837cd4868d",
+    "mode": "desktop",
+    "scenario": "in",
+    "target": 0,
+    "actual": 0
+  },
+  {
+    "swept": false,
+    "sweptFraction": 0,
+    "areaLabel": null,
+    "sectors": [
+      {
+        "quarter": "1",
+        "d": "M 200 162 L 343.000 162.000 A 107.250 101.116 0 0 0 324.401 105.090 Z",
+        "area": 4258.670111262472
+      },
+      {
+        "quarter": "2",
+        "d": "M 200 162 L 324.401 105.090 A 107.250 101.116 0 0 0 269.156 65.914 Z",
+        "area": 4258.715506047651
+      },
+      {
+        "quarter": "3",
+        "d": "M 200 162 L 269.156 65.914 A 107.250 101.116 0 0 0 185.131 72.855 Z",
+        "area": 4258.6663894713565
+      },
+      {
+        "quarter": "4",
+        "d": "M 200 162 L 185.131 72.855 A 107.250 101.116 0 0 0 128.500 162.000 Z",
+        "area": 4258.830185974075
+      }
+    ],
+    "expectedArea": 4258.71155636252,
+    "legend": true,
+    "metrics": "Departure radius\n16000.00 km\nArrival radius\n8000.00 km\nTotal ideal speed change\n2011.42 m/s\nCoast duration\n108.83 min\nElapsed\n21.77 min\nCurrent radius\n15555.94 km\nCurrent speed\n4253.70 m/s\nGravity toward focus\n1.65 m/s\u00b2",
+    "viewBox": "0 0 400 332",
+    "orbits": [
+      143,
+      71.5
+    ],
+    "base": [
+      331.094,
+      115.695
+    ],
+    "expected": [
+      -9.229855240340571,
+      -16.893024698825354
+    ],
+    "expectedLength": 19.25005223971692,
+    "speed": 4253.700774030975,
+    "gravity": [
+      -13.966000000000008,
+      4.933000000000007
+    ],
+    "gravityOrigin": [
+      331.094,
+      115.695
+    ],
+    "expectedGravity": [
+      -13.965123790040131,
+      4.932758065775163
+    ],
+    "gravityMetric": "1.65 m/s\u00b2",
+    "vector": [
+      -9.230000000000018,
+      -16.892999999999986
+    ],
+    "origin": [
+      331.094,
+      115.695
+    ],
+    "svgElements": 22,
+    "frame": [
+      712,
+      420
+    ],
+    "overflow": false,
+    "arcSha256": "f62543ec5fe12144e46d32edd10224d32af21e88904318e394de0c837cd4868d",
+    "mode": "desktop",
+    "scenario": "in",
+    "target": 20,
+    "actual": 20
+  },
+  {
+    "swept": false,
+    "sweptFraction": 0,
+    "areaLabel": null,
+    "sectors": [
+      {
+        "quarter": "1",
+        "d": "M 200 162 L 343.000 162.000 A 107.250 101.116 0 0 0 324.401 105.090 Z",
+        "area": 4258.670111262472
+      },
+      {
+        "quarter": "2",
+        "d": "M 200 162 L 324.401 105.090 A 107.250 101.116 0 0 0 269.156 65.914 Z",
+        "area": 4258.715506047651
+      },
+      {
+        "quarter": "3",
+        "d": "M 200 162 L 269.156 65.914 A 107.250 101.116 0 0 0 185.131 72.855 Z",
+        "area": 4258.6663894713565
+      },
+      {
+        "quarter": "4",
+        "d": "M 200 162 L 185.131 72.855 A 107.250 101.116 0 0 0 128.500 162.000 Z",
+        "area": 4258.830185974075
+      }
+    ],
+    "expectedArea": 4258.71155636252,
+    "legend": true,
+    "metrics": "Departure radius\n16000.00 km\nArrival radius\n8000.00 km\nTotal ideal speed change\n2011.42 m/s\nCoast duration\n108.83 min\nElapsed\n54.41 min\nCurrent radius\n13245.92 km\nCurrent speed\n5202.17 m/s\nGravity toward focus\n2.28 m/s\u00b2",
+    "viewBox": "0 0 400 332",
+    "orbits": [
+      143,
+      71.5
+    ],
+    "base": [
+      269.156,
+      65.914
+    ],
+    "expected": [
+      -22.492741541440985,
+      -6.951175079914023
+    ],
+    "expectedLength": 23.542350285276914,
+    "speed": 5202.173603683862,
+    "gravity": [
+      -11.932000000000016,
+      16.578999999999994
+    ],
+    "gravityOrigin": [
+      269.156,
+      65.914
+    ],
+    "expectedGravity": [
+      -11.932654401351321,
+      16.579267955730312
+    ],
+    "gravityMetric": "2.28 m/s\u00b2",
+    "vector": [
+      -22.49200000000002,
+      -6.9510000000000005
+    ],
+    "origin": [
+      269.156,
+      65.914
+    ],
+    "svgElements": 22,
+    "frame": [
+      712,
+      420
+    ],
+    "overflow": false,
+    "arcSha256": "f62543ec5fe12144e46d32edd10224d32af21e88904318e394de0c837cd4868d",
+    "mode": "desktop",
+    "scenario": "in",
+    "target": 50,
+    "actual": 50
+  },
+  {
+    "swept": false,
+    "sweptFraction": 0,
+    "areaLabel": null,
+    "sectors": [
+      {
+        "quarter": "1",
+        "d": "M 200 162 L 343.000 162.000 A 107.250 101.116 0 0 0 324.401 105.090 Z",
+        "area": 4258.670111262472
+      },
+      {
+        "quarter": "2",
+        "d": "M 200 162 L 324.401 105.090 A 107.250 101.116 0 0 0 269.156 65.914 Z",
+        "area": 4258.715506047651
+      },
+      {
+        "quarter": "3",
+        "d": "M 200 162 L 269.156 65.914 A 107.250 101.116 0 0 0 185.131 72.855 Z",
+        "area": 4258.6663894713565
+      },
+      {
+        "quarter": "4",
+        "d": "M 200 162 L 185.131 72.855 A 107.250 101.116 0 0 0 128.500 162.000 Z",
+        "area": 4258.830185974075
+      }
+    ],
+    "expectedArea": 4258.71155636252,
+    "legend": true,
+    "metrics": "Departure radius\n16000.00 km\nArrival radius\n8000.00 km\nTotal ideal speed change\n2011.42 m/s\nCoast duration\n108.83 min\nElapsed\n87.06 min\nCurrent radius\n9471.91 km\nCurrent speed\n7150.31 m/s\nGravity toward focus\n4.46 m/s\u00b2",
+    "viewBox": "0 0 400 332",
+    "orbits": [
+      143,
+      71.5
+    ],
+    "base": [
+      167.965,
+      83.64
+    ],
+    "expected": [
+      -25.65201662162153,
+      19.724455285732425
+    ],
+    "expectedLength": 32.358616979422976,
+    "speed": 7150.311717490044,
+    "gravity": [
+      15.11699999999999,
+      36.977000000000004
+    ],
+    "gravityOrigin": [
+      167.965,
+      83.64
+    ],
+    "expectedGravity": [
+      15.116723177532895,
+      36.97720460172581
+    ],
+    "gravityMetric": "4.46 m/s\u00b2",
+    "vector": [
+      -25.652000000000015,
+      19.724000000000004
+    ],
+    "origin": [
+      167.965,
+      83.64
+    ],
+    "svgElements": 22,
+    "frame": [
+      712,
+      420
+    ],
+    "overflow": false,
+    "arcSha256": "f62543ec5fe12144e46d32edd10224d32af21e88904318e394de0c837cd4868d",
+    "mode": "desktop",
+    "scenario": "in",
+    "target": 80,
+    "actual": 80
+  },
+  {
+    "swept": false,
+    "sweptFraction": 0,
+    "areaLabel": null,
+    "sectors": [
+      {
+        "quarter": "1",
+        "d": "M 200 162 L 343.000 162.000 A 107.250 101.116 0 0 0 324.401 105.090 Z",
+        "area": 4258.670111262472
+      },
+      {
+        "quarter": "2",
+        "d": "M 200 162 L 324.401 105.090 A 107.250 101.116 0 0 0 269.156 65.914 Z",
+        "area": 4258.715506047651
+      },
+      {
+        "quarter": "3",
+        "d": "M 200 162 L 269.156 65.914 A 107.250 101.116 0 0 0 185.131 72.855 Z",
+        "area": 4258.6663894713565
+      },
+      {
+        "quarter": "4",
+        "d": "M 200 162 L 185.131 72.855 A 107.250 101.116 0 0 0 128.500 162.000 Z",
+        "area": 4258.830185974075
+      }
+    ],
+    "expectedArea": 4258.71155636252,
+    "legend": true,
+    "metrics": "Departure radius\n16000.00 km\nArrival radius\n8000.00 km\nTotal ideal speed change\n2011.42 m/s\nCoast duration\n108.83 min\nElapsed\n108.83 min\nCurrent radius\n8000.00 km\nCurrent speed\n8164.97 m/s\nGravity toward focus\n6.25 m/s\u00b2",
+    "viewBox": "0 0 400 332",
+    "orbits": [
+      143,
+      71.5
+    ],
+    "base": [
+      128.5,
+      162
+    ],
+    "expected": [
+      -9.234359104210159e-05,
+      36.95041723027036
+    ],
+    "expectedLength": 36.95041722813605,
+    "speed": 8164.96580927726,
+    "gravity": [
+      56,
+      0
+    ],
+    "gravityOrigin": [
+      128.5,
+      162
+    ],
+    "expectedGravity": [
+      55.999999999999986,
+      9.698707829837521e-15
+    ],
+    "gravityMetric": "6.25 m/s\u00b2",
+    "vector": [
+      0,
+      36.94999999999999
+    ],
+    "origin": [
+      128.5,
+      162
+    ],
+    "svgElements": 22,
+    "frame": [
+      712,
+      420
+    ],
+    "overflow": false,
+    "arcSha256": "f62543ec5fe12144e46d32edd10224d32af21e88904318e394de0c837cd4868d",
+    "mode": "desktop",
+    "scenario": "in",
+    "target": 100,
+    "actual": 100
+  },
+  {
+    "swept": false,
+    "sweptFraction": 0,
+    "areaLabel": null,
+    "sectors": [
+      {
+        "quarter": "1",
+        "d": "M 200 162 L 343.000 162.000 A 143.000 143.000 0 0 0 301.116 60.884 Z",
+        "area": 8030.259029054607
+      },
+      {
+        "quarter": "2",
+        "d": "M 200 162 L 301.116 60.884 A 143.000 143.000 0 0 0 200.000 19.000 Z",
+        "area": 8030.258733471361
+      },
+      {
+        "quarter": "3",
+        "d": "M 200 162 L 200.000 19.000 A 143.000 143.000 0 0 0 98.884 60.884 Z",
+        "area": 8030.258432482122
+      },
+      {
+        "quarter": "4",
+        "d": "M 200 162 L 98.884 60.884 A 143.000 143.000 0 0 0 57.000 162.000 Z",
+        "area": 8030.259099101066
+      }
+    ],
+    "expectedArea": 8030.30352165721,
+    "legend": true,
+    "metrics": "Departure radius\n8000.00 km\nArrival radius\n8000.00 km\nTotal ideal speed change\n0.00 m/s\nCoast duration\n59.24 min\nElapsed\n0.00 min\nCurrent radius\n8000.00 km\nCurrent speed\n7071.07 m/s\nGravity toward focus\n6.25 m/s\u00b2",
+    "viewBox": "0 0 400 332",
+    "orbits": [
+      143,
+      143
+    ],
+    "base": [
+      343,
+      162
+    ],
+    "expected": [
+      -5.02659234230626e-05,
+      -32.000000000867544
+    ],
+    "expectedLength": 32,
+    "speed": 7071.067811865475,
+    "gravity": [
+      -56,
+      0
+    ],
+    "gravityOrigin": [
+      343,
+      162
+    ],
+    "expectedGravity": [
+      -56,
+      0
+    ],
+    "gravityMetric": "6.25 m/s\u00b2",
+    "vector": [
+      0,
+      -32
+    ],
+    "origin": [
+      343,
+      162
+    ],
+    "svgElements": 22,
+    "frame": [
+      712,
+      420
+    ],
+    "overflow": false,
+    "arcSha256": "db857d491b76922dfdb916c4aa97449751f1675649847881202b65b0934eda07",
+    "mode": "desktop",
+    "scenario": "same",
+    "target": 0,
+    "actual": 0
+  },
+  {
+    "swept": false,
+    "sweptFraction": 0,
+    "areaLabel": null,
+    "sectors": [
+      {
+        "quarter": "1",
+        "d": "M 200 162 L 343.000 162.000 A 143.000 143.000 0 0 0 301.116 60.884 Z",
+        "area": 8030.259029054607
+      },
+      {
+        "quarter": "2",
+        "d": "M 200 162 L 301.116 60.884 A 143.000 143.000 0 0 0 200.000 19.000 Z",
+        "area": 8030.258733471361
+      },
+      {
+        "quarter": "3",
+        "d": "M 200 162 L 200.000 19.000 A 143.000 143.000 0 0 0 98.884 60.884 Z",
+        "area": 8030.258432482122
+      },
+      {
+        "quarter": "4",
+        "d": "M 200 162 L 98.884 60.884 A 143.000 143.000 0 0 0 57.000 162.000 Z",
+        "area": 8030.259099101066
+      }
+    ],
+    "expectedArea": 8030.30352165721,
+    "legend": true,
+    "metrics": "Departure radius\n8000.00 km\nArrival radius\n8000.00 km\nTotal ideal speed change\n0.00 m/s\nCoast duration\n59.24 min\nElapsed\n11.85 min\nCurrent radius\n8000.00 km\nCurrent speed\n7071.07 m/s\nGravity toward focus\n6.25 m/s\u00b2",
+    "viewBox": "0 0 400 332",
+    "orbits": [
+      143,
+      143
+    ],
+    "base": [
+      315.689,
+      77.947
+    ],
+    "expected": [
+      -18.809128074302425,
+      -25.888543820683328
+    ],
+    "expectedLength": 32.00000000000001,
+    "speed": 7071.067811865477,
+    "gravity": [
+      -45.30500000000001,
+      32.916
+    ],
+    "gravityOrigin": [
+      315.689,
+      77.947
+    ],
+    "expectedGravity": [
+      -45.3049516849971,
+      32.915974128378494
+    ],
+    "gravityMetric": "6.25 m/s\u00b2",
+    "vector": [
+      -18.809000000000026,
+      -25.889000000000003
+    ],
+    "origin": [
+      315.689,
+      77.947
+    ],
+    "svgElements": 22,
+    "frame": [
+      712,
+      420
+    ],
+    "overflow": false,
+    "arcSha256": "db857d491b76922dfdb916c4aa97449751f1675649847881202b65b0934eda07",
+    "mode": "desktop",
+    "scenario": "same",
+    "target": 20,
+    "actual": 20
+  },
+  {
+    "swept": false,
+    "sweptFraction": 0,
+    "areaLabel": null,
+    "sectors": [
+      {
+        "quarter": "1",
+        "d": "M 200 162 L 343.000 162.000 A 143.000 143.000 0 0 0 301.116 60.884 Z",
+        "area": 8030.259029054607
+      },
+      {
+        "quarter": "2",
+        "d": "M 200 162 L 301.116 60.884 A 143.000 143.000 0 0 0 200.000 19.000 Z",
+        "area": 8030.258733471361
+      },
+      {
+        "quarter": "3",
+        "d": "M 200 162 L 200.000 19.000 A 143.000 143.000 0 0 0 98.884 60.884 Z",
+        "area": 8030.258432482122
+      },
+      {
+        "quarter": "4",
+        "d": "M 200 162 L 98.884 60.884 A 143.000 143.000 0 0 0 57.000 162.000 Z",
+        "area": 8030.259099101066
+      }
+    ],
+    "expectedArea": 8030.30352165721,
+    "legend": true,
+    "metrics": "Departure radius\n8000.00 km\nArrival radius\n8000.00 km\nTotal ideal speed change\n0.00 m/s\nCoast duration\n59.24 min\nElapsed\n29.62 min\nCurrent radius\n8000.00 km\nCurrent speed\n7071.07 m/s\nGravity toward focus\n6.25 m/s\u00b2",
+    "viewBox": "0 0 400 332",
+    "orbits": [
+      143,
+      143
+    ],
+    "base": [
+      200,
+      19
+    ],
+    "expected": [
+      -31.999999999786713,
+      -0.0
+    ],
+    "expectedLength": 32,
+    "speed": 7071.067811865475,
+    "gravity": [
+      0,
+      56
+    ],
+    "gravityOrigin": [
+      200,
+      19
+    ],
+    "expectedGravity": [
+      -2.8298006789216097e-14,
+      56
+    ],
+    "gravityMetric": "6.25 m/s\u00b2",
+    "vector": [
+      -32,
+      0
+    ],
+    "origin": [
+      200,
+      19
+    ],
+    "svgElements": 22,
+    "frame": [
+      712,
+      420
+    ],
+    "overflow": false,
+    "arcSha256": "db857d491b76922dfdb916c4aa97449751f1675649847881202b65b0934eda07",
+    "mode": "desktop",
+    "scenario": "same",
+    "target": 50,
+    "actual": 50
+  },
+  {
+    "swept": false,
+    "sweptFraction": 0,
+    "areaLabel": null,
+    "sectors": [
+      {
+        "quarter": "1",
+        "d": "M 200 162 L 343.000 162.000 A 143.000 143.000 0 0 0 301.116 60.884 Z",
+        "area": 8030.259029054607
+      },
+      {
+        "quarter": "2",
+        "d": "M 200 162 L 301.116 60.884 A 143.000 143.000 0 0 0 200.000 19.000 Z",
+        "area": 8030.258733471361
+      },
+      {
+        "quarter": "3",
+        "d": "M 200 162 L 200.000 19.000 A 143.000 143.000 0 0 0 98.884 60.884 Z",
+        "area": 8030.258432482122
+      },
+      {
+        "quarter": "4",
+        "d": "M 200 162 L 98.884 60.884 A 143.000 143.000 0 0 0 57.000 162.000 Z",
+        "area": 8030.259099101066
+      }
+    ],
+    "expectedArea": 8030.30352165721,
+    "legend": true,
+    "metrics": "Departure radius\n8000.00 km\nArrival radius\n8000.00 km\nTotal ideal speed change\n0.00 m/s\nCoast duration\n59.24 min\nElapsed\n47.39 min\nCurrent radius\n8000.00 km\nCurrent speed\n7071.07 m/s\nGravity toward focus\n6.25 m/s\u00b2",
+    "viewBox": "0 0 400 332",
+    "orbits": [
+      143,
+      143
+    ],
+    "base": [
+      84.311,
+      77.947
+    ],
+    "expected": [
+      -18.80912807555906,
+      25.88854382233637
+    ],
+    "expectedLength": 32,
+    "speed": 7071.067811865475,
+    "gravity": [
+      45.30500000000001,
+      32.916
+    ],
+    "gravityOrigin": [
+      84.311,
+      77.947
+    ],
+    "expectedGravity": [
+      45.30495168499703,
+      32.91597412837851
+    ],
+    "gravityMetric": "6.25 m/s\u00b2",
+    "vector": [
+      -18.810000000000002,
+      25.88799999999999
+    ],
+    "origin": [
+      84.311,
+      77.947
+    ],
+    "svgElements": 22,
+    "frame": [
+      712,
+      420
+    ],
+    "overflow": false,
+    "arcSha256": "db857d491b76922dfdb916c4aa97449751f1675649847881202b65b0934eda07",
+    "mode": "desktop",
+    "scenario": "same",
+    "target": 80,
+    "actual": 80
+  },
+  {
+    "swept": false,
+    "sweptFraction": 0,
+    "areaLabel": null,
+    "sectors": [
+      {
+        "quarter": "1",
+        "d": "M 200 162 L 343.000 162.000 A 143.000 143.000 0 0 0 301.116 60.884 Z",
+        "area": 8030.259029054607
+      },
+      {
+        "quarter": "2",
+        "d": "M 200 162 L 301.116 60.884 A 143.000 143.000 0 0 0 200.000 19.000 Z",
+        "area": 8030.258733471361
+      },
+      {
+        "quarter": "3",
+        "d": "M 200 162 L 200.000 19.000 A 143.000 143.000 0 0 0 98.884 60.884 Z",
+        "area": 8030.258432482122
+      },
+      {
+        "quarter": "4",
+        "d": "M 200 162 L 98.884 60.884 A 143.000 143.000 0 0 0 57.000 162.000 Z",
+        "area": 8030.259099101066
+      }
+    ],
+    "expectedArea": 8030.30352165721,
+    "legend": true,
+    "metrics": "Departure radius\n8000.00 km\nArrival radius\n8000.00 km\nTotal ideal speed change\n0.00 m/s\nCoast duration\n59.24 min\nElapsed\n59.24 min\nCurrent radius\n8000.00 km\nCurrent speed\n7071.07 m/s\nGravity toward focus\n6.25 m/s\u00b2",
+    "viewBox": "0 0 400 332",
+    "orbits": [
+      143,
+      143
+    ],
+    "base": [
+      57,
+      162
+    ],
+    "expected": [
+      -5.0265923421617154e-05,
+      32.000000003421995
+    ],
+    "expectedLength": 32,
+    "speed": 7071.067811865475,
+    "gravity": [
+      56,
+      0
+    ],
+    "gravityOrigin": [
+      57,
+      162
+    ],
+    "expectedGravity": [
+      56,
+      6.858022075225178e-15
+    ],
+    "gravityMetric": "6.25 m/s\u00b2",
+    "vector": [
+      0,
+      32
+    ],
+    "origin": [
+      57,
+      162
+    ],
+    "svgElements": 22,
+    "frame": [
+      712,
+      420
+    ],
+    "overflow": false,
+    "arcSha256": "db857d491b76922dfdb916c4aa97449751f1675649847881202b65b0934eda07",
+    "mode": "desktop",
+    "scenario": "same",
+    "target": 100,
+    "actual": 100
+  },
+  {
+    "swept": false,
+    "sweptFraction": 0,
+    "areaLabel": null,
+    "sectors": [
+      {
+        "quarter": "1",
+        "d": "M 200 162 L 271.500 162.000 A 107.250 101.116 0 0 0 214.869 72.855 Z",
+        "area": 4258.831771192956
+      },
+      {
+        "quarter": "2",
+        "d": "M 200 162 L 214.869 72.855 A 107.250 101.116 0 0 0 130.844 65.914 Z",
+        "area": 4258.664579587814
+      },
+      {
+        "quarter": "3",
+        "d": "M 200 162 L 130.844 65.914 A 107.250 101.116 0 0 0 75.599 105.090 Z",
+        "area": 4258.728826976672
+      },
+      {
+        "quarter": "4",
+        "d": "M 200 162 L 75.599 105.090 A 107.250 101.116 0 0 0 57.000 162.000 Z",
+        "area": 4258.678534980791
+      }
+    ],
+    "expectedArea": 4258.71155636252,
+    "legend": true,
+    "metrics": "Departure radius\n8000.00 km\nArrival radius\n16000.00 km\nTotal ideal speed change\n2011.42 m/s\nCoast duration\n108.83 min\nElapsed\n0.00 min\nCurrent radius\n8000.00 km\nCurrent speed\n8164.97 m/s\nGravity toward focus\n6.25 m/s\u00b2",
+    "viewBox": "0 0 400 332",
+    "orbits": [
+      71.5,
+      143
+    ],
+    "base": [
+      271.5,
+      162
+    ],
+    "expected": [
+      -9.2343591044757e-05,
+      -36.95041723042926
+    ],
+    "expectedLength": 36.95041722813605,
+    "speed": 8164.96580927726,
+    "gravity": [
+      -56,
+      0
+    ],
+    "gravityOrigin": [
+      271.5,
+      162
+    ],
+    "expectedGravity": [
+      -55.999999999999986,
+      0
+    ],
+    "gravityMetric": "6.25 m/s\u00b2",
+    "vector": [
+      0,
+      -36.95
+    ],
+    "origin": [
+      271.5,
+      162
+    ],
+    "svgElements": 22,
+    "frame": [
+      362,
+      300.453125
+    ],
+    "overflow": false,
+    "arcSha256": "ef92136549315a983ec90eea124afe61b9a8394420f333d9bf0cc5d9b2d58563",
+    "mode": "touch",
+    "scenario": "out",
+    "target": 0,
+    "actual": 0
+  },
+  {
+    "swept": false,
+    "sweptFraction": 0,
+    "areaLabel": null,
+    "sectors": [
+      {
+        "quarter": "1",
+        "d": "M 200 162 L 271.500 162.000 A 107.250 101.116 0 0 0 214.869 72.855 Z",
+        "area": 4258.831771192956
+      },
+      {
+        "quarter": "2",
+        "d": "M 200 162 L 214.869 72.855 A 107.250 101.116 0 0 0 130.844 65.914 Z",
+        "area": 4258.664579587814
+      },
+      {
+        "quarter": "3",
+        "d": "M 200 162 L 130.844 65.914 A 107.250 101.116 0 0 0 75.599 105.090 Z",
+        "area": 4258.728826976672
+      },
+      {
+        "quarter": "4",
+        "d": "M 200 162 L 75.599 105.090 A 107.250 101.116 0 0 0 57.000 162.000 Z",
+        "area": 4258.678534980791
+      }
+    ],
+    "expectedArea": 4258.71155636252,
+    "legend": true,
+    "metrics": "Departure radius\n8000.00 km\nArrival radius\n16000.00 km\nTotal ideal speed change\n2011.42 m/s\nCoast duration\n108.83 min\nElapsed\n21.77 min\nCurrent radius\n9471.91 km\nCurrent speed\n7150.31 m/s\nGravity toward focus\n4.46 m/s\u00b2",
+    "viewBox": "0 0 400 332",
+    "orbits": [
+      71.5,
+      143
+    ],
+    "base": [
+      232.035,
+      83.64
+    ],
+    "expected": [
+      -25.652016619106192,
+      -19.724455283698024
+    ],
+    "expectedLength": 32.358616979422976,
+    "speed": 7150.311717490045,
+    "gravity": [
+      -15.11699999999999,
+      36.977000000000004
+    ],
+    "gravityOrigin": [
+      232.035,
+      83.64
+    ],
+    "expectedGravity": [
+      -15.116723177532913,
+      36.977204601725816
+    ],
+    "gravityMetric": "4.46 m/s\u00b2",
+    "vector": [
+      -25.65299999999999,
+      -19.724000000000004
+    ],
+    "origin": [
+      232.035,
+      83.64
+    ],
+    "svgElements": 22,
+    "frame": [
+      362,
+      300.453125
+    ],
+    "overflow": false,
+    "arcSha256": "ef92136549315a983ec90eea124afe61b9a8394420f333d9bf0cc5d9b2d58563",
+    "mode": "touch",
+    "scenario": "out",
+    "target": 20,
+    "actual": 20
+  },
+  {
+    "swept": false,
+    "sweptFraction": 0,
+    "areaLabel": null,
+    "sectors": [
+      {
+        "quarter": "1",
+        "d": "M 200 162 L 271.500 162.000 A 107.250 101.116 0 0 0 214.869 72.855 Z",
+        "area": 4258.831771192956
+      },
+      {
+        "quarter": "2",
+        "d": "M 200 162 L 214.869 72.855 A 107.250 101.116 0 0 0 130.844 65.914 Z",
+        "area": 4258.664579587814
+      },
+      {
+        "quarter": "3",
+        "d": "M 200 162 L 130.844 65.914 A 107.250 101.116 0 0 0 75.599 105.090 Z",
+        "area": 4258.728826976672
+      },
+      {
+        "quarter": "4",
+        "d": "M 200 162 L 75.599 105.090 A 107.250 101.116 0 0 0 57.000 162.000 Z",
+        "area": 4258.678534980791
+      }
+    ],
+    "expectedArea": 4258.71155636252,
+    "legend": true,
+    "metrics": "Departure radius\n8000.00 km\nArrival radius\n16000.00 km\nTotal ideal speed change\n2011.42 m/s\nCoast duration\n108.83 min\nElapsed\n54.41 min\nCurrent radius\n13245.92 km\nCurrent speed\n5202.17 m/s\nGravity toward focus\n2.28 m/s\u00b2",
+    "viewBox": "0 0 400 332",
+    "orbits": [
+      71.5,
+      143
+    ],
+    "base": [
+      130.844,
+      65.914
+    ],
+    "expected": [
+      -22.49274153756819,
+      6.951175079268557
+    ],
+    "expectedLength": 23.542350285276914,
+    "speed": 5202.173603683862,
+    "gravity": [
+      11.932000000000016,
+      16.578999999999994
+    ],
+    "gravityOrigin": [
+      130.844,
+      65.914
+    ],
+    "expectedGravity": [
+      11.932654401351318,
+      16.579267955730316
+    ],
+    "gravityMetric": "2.28 m/s\u00b2",
+    "vector": [
+      -22.492999999999995,
+      6.950999999999993
+    ],
+    "origin": [
+      130.844,
+      65.914
+    ],
+    "svgElements": 22,
+    "frame": [
+      362,
+      300.453125
+    ],
+    "overflow": false,
+    "arcSha256": "ef92136549315a983ec90eea124afe61b9a8394420f333d9bf0cc5d9b2d58563",
+    "mode": "touch",
+    "scenario": "out",
+    "target": 50,
+    "actual": 50
+  },
+  {
+    "swept": false,
+    "sweptFraction": 0,
+    "areaLabel": null,
+    "sectors": [
+      {
+        "quarter": "1",
+        "d": "M 200 162 L 271.500 162.000 A 107.250 101.116 0 0 0 214.869 72.855 Z",
+        "area": 4258.831771192956
+      },
+      {
+        "quarter": "2",
+        "d": "M 200 162 L 214.869 72.855 A 107.250 101.116 0 0 0 130.844 65.914 Z",
+        "area": 4258.664579587814
+      },
+      {
+        "quarter": "3",
+        "d": "M 200 162 L 130.844 65.914 A 107.250 101.116 0 0 0 75.599 105.090 Z",
+        "area": 4258.728826976672
+      },
+      {
+        "quarter": "4",
+        "d": "M 200 162 L 75.599 105.090 A 107.250 101.116 0 0 0 57.000 162.000 Z",
+        "area": 4258.678534980791
+      }
+    ],
+    "expectedArea": 4258.71155636252,
+    "legend": true,
+    "metrics": "Departure radius\n8000.00 km\nArrival radius\n16000.00 km\nTotal ideal speed change\n2011.42 m/s\nCoast duration\n108.83 min\nElapsed\n87.06 min\nCurrent radius\n15555.94 km\nCurrent speed\n4253.70 m/s\nGravity toward focus\n1.65 m/s\u00b2",
+    "viewBox": "0 0 400 332",
+    "orbits": [
+      71.5,
+      143
+    ],
+    "base": [
+      68.906,
+      115.695
+    ],
+    "expected": [
+      -9.229855241375324,
+      16.893024699970145
+    ],
+    "expectedLength": 19.25005223971692,
+    "speed": 4253.700774030975,
+    "gravity": [
+      13.965999999999994,
+      4.933000000000007
+    ],
+    "gravityOrigin": [
+      68.906,
+      115.695
+    ],
+    "expectedGravity": [
+      13.965123790040133,
+      4.9327580657751735
+    ],
+    "gravityMetric": "1.65 m/s\u00b2",
+    "vector": [
+      -9.229000000000006,
+      16.893
+    ],
+    "origin": [
+      68.906,
+      115.695
+    ],
+    "svgElements": 22,
+    "frame": [
+      362,
+      300.453125
+    ],
+    "overflow": false,
+    "arcSha256": "ef92136549315a983ec90eea124afe61b9a8394420f333d9bf0cc5d9b2d58563",
+    "mode": "touch",
+    "scenario": "out",
+    "target": 80,
+    "actual": 80
+  },
+  {
+    "swept": false,
+    "sweptFraction": 0,
+    "areaLabel": null,
+    "sectors": [
+      {
+        "quarter": "1",
+        "d": "M 200 162 L 271.500 162.000 A 107.250 101.116 0 0 0 214.869 72.855 Z",
+        "area": 4258.831771192956
+      },
+      {
+        "quarter": "2",
+        "d": "M 200 162 L 214.869 72.855 A 107.250 101.116 0 0 0 130.844 65.914 Z",
+        "area": 4258.664579587814
+      },
+      {
+        "quarter": "3",
+        "d": "M 200 162 L 130.844 65.914 A 107.250 101.116 0 0 0 75.599 105.090 Z",
+        "area": 4258.728826976672
+      },
+      {
+        "quarter": "4",
+        "d": "M 200 162 L 75.599 105.090 A 107.250 101.116 0 0 0 57.000 162.000 Z",
+        "area": 4258.678534980791
+      }
+    ],
+    "expectedArea": 4258.71155636252,
+    "legend": true,
+    "metrics": "Departure radius\n8000.00 km\nArrival radius\n16000.00 km\nTotal ideal speed change\n2011.42 m/s\nCoast duration\n108.83 min\nElapsed\n108.83 min\nCurrent radius\n16000.00 km\nCurrent speed\n4082.48 m/s\nGravity toward focus\n1.56 m/s\u00b2",
+    "viewBox": "0 0 400 332",
+    "orbits": [
+      71.5,
+      143
+    ],
+    "base": [
+      57,
+      162
+    ],
+    "expected": [
+      -2.3085736394029326e-05,
+      18.475208616927542
+    ],
+    "expectedLength": 18.47520861406802,
+    "speed": 4082.4829046386294,
+    "gravity": [
+      14,
+      0
+    ],
+    "gravityOrigin": [
+      57,
+      162
+    ],
+    "expectedGravity": [
+      14,
+      1.2123384787296906e-15
+    ],
+    "gravityMetric": "1.56 m/s\u00b2",
+    "vector": [
+      0,
+      18.474999999999994
+    ],
+    "origin": [
+      57,
+      162
+    ],
+    "svgElements": 22,
+    "frame": [
+      362,
+      300.453125
+    ],
+    "overflow": false,
+    "arcSha256": "ef92136549315a983ec90eea124afe61b9a8394420f333d9bf0cc5d9b2d58563",
+    "mode": "touch",
+    "scenario": "out",
+    "target": 100,
+    "actual": 100
+  },
+  {
+    "swept": false,
+    "sweptFraction": 0,
+    "areaLabel": null,
+    "sectors": [
+      {
+        "quarter": "1",
+        "d": "M 200 162 L 343.000 162.000 A 107.250 101.116 0 0 0 324.401 105.090 Z",
+        "area": 4258.670111262472
+      },
+      {
+        "quarter": "2",
+        "d": "M 200 162 L 324.401 105.090 A 107.250 101.116 0 0 0 269.156 65.914 Z",
+        "area": 4258.715506047651
+      },
+      {
+        "quarter": "3",
+        "d": "M 200 162 L 269.156 65.914 A 107.250 101.116 0 0 0 185.131 72.855 Z",
+        "area": 4258.6663894713565
+      },
+      {
+        "quarter": "4",
+        "d": "M 200 162 L 185.131 72.855 A 107.250 101.116 0 0 0 128.500 162.000 Z",
+        "area": 4258.830185974075
+      }
+    ],
+    "expectedArea": 4258.71155636252,
+    "legend": true,
+    "metrics": "Departure radius\n16000.00 km\nArrival radius\n8000.00 km\nTotal ideal speed change\n2011.42 m/s\nCoast duration\n108.83 min\nElapsed\n0.00 min\nCurrent radius\n16000.00 km\nCurrent speed\n4082.48 m/s\nGravity toward focus\n1.56 m/s\u00b2",
+    "viewBox": "0 0 400 332",
+    "orbits": [
+      143,
+      71.5
+    ],
+    "base": [
+      343,
+      162
+    ],
+    "expected": [
+      -2.3085736394693172e-05,
+      -18.475208613898474
+    ],
+    "expectedLength": 18.47520861406802,
+    "speed": 4082.4829046386294,
+    "gravity": [
+      -14,
+      0
+    ],
+    "gravityOrigin": [
+      343,
+      162
+    ],
+    "expectedGravity": [
+      -14,
+      0
+    ],
+    "gravityMetric": "1.56 m/s\u00b2",
+    "vector": [
+      0,
+      -18.474999999999994
+    ],
+    "origin": [
+      343,
+      162
+    ],
+    "svgElements": 22,
+    "frame": [
+      362,
+      300.453125
+    ],
+    "overflow": false,
+    "arcSha256": "75b8ddbad1206188293ee3a44771ec1d6c900216494028b93bdc934c7e3dd201",
+    "mode": "touch",
+    "scenario": "in",
+    "target": 0,
+    "actual": 0
+  },
+  {
+    "swept": false,
+    "sweptFraction": 0,
+    "areaLabel": null,
+    "sectors": [
+      {
+        "quarter": "1",
+        "d": "M 200 162 L 343.000 162.000 A 107.250 101.116 0 0 0 324.401 105.090 Z",
+        "area": 4258.670111262472
+      },
+      {
+        "quarter": "2",
+        "d": "M 200 162 L 324.401 105.090 A 107.250 101.116 0 0 0 269.156 65.914 Z",
+        "area": 4258.715506047651
+      },
+      {
+        "quarter": "3",
+        "d": "M 200 162 L 269.156 65.914 A 107.250 101.116 0 0 0 185.131 72.855 Z",
+        "area": 4258.6663894713565
+      },
+      {
+        "quarter": "4",
+        "d": "M 200 162 L 185.131 72.855 A 107.250 101.116 0 0 0 128.500 162.000 Z",
+        "area": 4258.830185974075
+      }
+    ],
+    "expectedArea": 4258.71155636252,
+    "legend": true,
+    "metrics": "Departure radius\n16000.00 km\nArrival radius\n8000.00 km\nTotal ideal speed change\n2011.42 m/s\nCoast duration\n108.83 min\nElapsed\n21.77 min\nCurrent radius\n15555.94 km\nCurrent speed\n4253.70 m/s\nGravity toward focus\n1.65 m/s\u00b2",
+    "viewBox": "0 0 400 332",
+    "orbits": [
+      143,
+      71.5
+    ],
+    "base": [
+      331.094,
+      115.695
+    ],
+    "expected": [
+      -9.229855240340571,
+      -16.893024698825354
+    ],
+    "expectedLength": 19.25005223971692,
+    "speed": 4253.700774030975,
+    "gravity": [
+      -13.966000000000008,
+      4.933000000000007
+    ],
+    "gravityOrigin": [
+      331.094,
+      115.695
+    ],
+    "expectedGravity": [
+      -13.965123790040131,
+      4.932758065775163
+    ],
+    "gravityMetric": "1.65 m/s\u00b2",
+    "vector": [
+      -9.230000000000018,
+      -16.892999999999986
+    ],
+    "origin": [
+      331.094,
+      115.695
+    ],
+    "svgElements": 22,
+    "frame": [
+      362,
+      300.453125
+    ],
+    "overflow": false,
+    "arcSha256": "75b8ddbad1206188293ee3a44771ec1d6c900216494028b93bdc934c7e3dd201",
+    "mode": "touch",
+    "scenario": "in",
+    "target": 20,
+    "actual": 20
+  },
+  {
+    "swept": false,
+    "sweptFraction": 0,
+    "areaLabel": null,
+    "sectors": [
+      {
+        "quarter": "1",
+        "d": "M 200 162 L 343.000 162.000 A 107.250 101.116 0 0 0 324.401 105.090 Z",
+        "area": 4258.670111262472
+      },
+      {
+        "quarter": "2",
+        "d": "M 200 162 L 324.401 105.090 A 107.250 101.116 0 0 0 269.156 65.914 Z",
+        "area": 4258.715506047651
+      },
+      {
+        "quarter": "3",
+        "d": "M 200 162 L 269.156 65.914 A 107.250 101.116 0 0 0 185.131 72.855 Z",
+        "area": 4258.6663894713565
+      },
+      {
+        "quarter": "4",
+        "d": "M 200 162 L 185.131 72.855 A 107.250 101.116 0 0 0 128.500 162.000 Z",
+        "area": 4258.830185974075
+      }
+    ],
+    "expectedArea": 4258.71155636252,
+    "legend": true,
+    "metrics": "Departure radius\n16000.00 km\nArrival radius\n8000.00 km\nTotal ideal speed change\n2011.42 m/s\nCoast duration\n108.83 min\nElapsed\n54.41 min\nCurrent radius\n13245.92 km\nCurrent speed\n5202.17 m/s\nGravity toward focus\n2.28 m/s\u00b2",
+    "viewBox": "0 0 400 332",
+    "orbits": [
+      143,
+      71.5
+    ],
+    "base": [
+      269.156,
+      65.914
+    ],
+    "expected": [
+      -22.492741541440985,
+      -6.951175079914023
+    ],
+    "expectedLength": 23.542350285276914,
+    "speed": 5202.173603683862,
+    "gravity": [
+      -11.932000000000016,
+      16.578999999999994
+    ],
+    "gravityOrigin": [
+      269.156,
+      65.914
+    ],
+    "expectedGravity": [
+      -11.932654401351321,
+      16.579267955730312
+    ],
+    "gravityMetric": "2.28 m/s\u00b2",
+    "vector": [
+      -22.49200000000002,
+      -6.9510000000000005
+    ],
+    "origin": [
+      269.156,
+      65.914
+    ],
+    "svgElements": 22,
+    "frame": [
+      362,
+      300.453125
+    ],
+    "overflow": false,
+    "arcSha256": "75b8ddbad1206188293ee3a44771ec1d6c900216494028b93bdc934c7e3dd201",
+    "mode": "touch",
+    "scenario": "in",
+    "target": 50,
+    "actual": 50
+  },
+  {
+    "swept": false,
+    "sweptFraction": 0,
+    "areaLabel": null,
+    "sectors": [
+      {
+        "quarter": "1",
+        "d": "M 200 162 L 343.000 162.000 A 107.250 101.116 0 0 0 324.401 105.090 Z",
+        "area": 4258.670111262472
+      },
+      {
+        "quarter": "2",
+        "d": "M 200 162 L 324.401 105.090 A 107.250 101.116 0 0 0 269.156 65.914 Z",
+        "area": 4258.715506047651
+      },
+      {
+        "quarter": "3",
+        "d": "M 200 162 L 269.156 65.914 A 107.250 101.116 0 0 0 185.131 72.855 Z",
+        "area": 4258.6663894713565
+      },
+      {
+        "quarter": "4",
+        "d": "M 200 162 L 185.131 72.855 A 107.250 101.116 0 0 0 128.500 162.000 Z",
+        "area": 4258.830185974075
+      }
+    ],
+    "expectedArea": 4258.71155636252,
+    "legend": true,
+    "metrics": "Departure radius\n16000.00 km\nArrival radius\n8000.00 km\nTotal ideal speed change\n2011.42 m/s\nCoast duration\n108.83 min\nElapsed\n87.06 min\nCurrent radius\n9471.91 km\nCurrent speed\n7150.31 m/s\nGravity toward focus\n4.46 m/s\u00b2",
+    "viewBox": "0 0 400 332",
+    "orbits": [
+      143,
+      71.5
+    ],
+    "base": [
+      167.965,
+      83.64
+    ],
+    "expected": [
+      -25.65201662162153,
+      19.724455285732425
+    ],
+    "expectedLength": 32.358616979422976,
+    "speed": 7150.311717490044,
+    "gravity": [
+      15.11699999999999,
+      36.977000000000004
+    ],
+    "gravityOrigin": [
+      167.965,
+      83.64
+    ],
+    "expectedGravity": [
+      15.116723177532895,
+      36.97720460172581
+    ],
+    "gravityMetric": "4.46 m/s\u00b2",
+    "vector": [
+      -25.652000000000015,
+      19.724000000000004
+    ],
+    "origin": [
+      167.965,
+      83.64
+    ],
+    "svgElements": 22,
+    "frame": [
+      362,
+      300.453125
+    ],
+    "overflow": false,
+    "arcSha256": "75b8ddbad1206188293ee3a44771ec1d6c900216494028b93bdc934c7e3dd201",
+    "mode": "touch",
+    "scenario": "in",
+    "target": 80,
+    "actual": 80
+  },
+  {
+    "swept": false,
+    "sweptFraction": 0,
+    "areaLabel": null,
+    "sectors": [
+      {
+        "quarter": "1",
+        "d": "M 200 162 L 343.000 162.000 A 107.250 101.116 0 0 0 324.401 105.090 Z",
+        "area": 4258.670111262472
+      },
+      {
+        "quarter": "2",
+        "d": "M 200 162 L 324.401 105.090 A 107.250 101.116 0 0 0 269.156 65.914 Z",
+        "area": 4258.715506047651
+      },
+      {
+        "quarter": "3",
+        "d": "M 200 162 L 269.156 65.914 A 107.250 101.116 0 0 0 185.131 72.855 Z",
+        "area": 4258.6663894713565
+      },
+      {
+        "quarter": "4",
+        "d": "M 200 162 L 185.131 72.855 A 107.250 101.116 0 0 0 128.500 162.000 Z",
+        "area": 4258.830185974075
+      }
+    ],
+    "expectedArea": 4258.71155636252,
+    "legend": true,
+    "metrics": "Departure radius\n16000.00 km\nArrival radius\n8000.00 km\nTotal ideal speed change\n2011.42 m/s\nCoast duration\n108.83 min\nElapsed\n108.83 min\nCurrent radius\n8000.00 km\nCurrent speed\n8164.97 m/s\nGravity toward focus\n6.25 m/s\u00b2",
+    "viewBox": "0 0 400 332",
+    "orbits": [
+      143,
+      71.5
+    ],
+    "base": [
+      128.5,
+      162
+    ],
+    "expected": [
+      -9.234359104210159e-05,
+      36.95041723027036
+    ],
+    "expectedLength": 36.95041722813605,
+    "speed": 8164.96580927726,
+    "gravity": [
+      56,
+      0
+    ],
+    "gravityOrigin": [
+      128.5,
+      162
+    ],
+    "expectedGravity": [
+      55.999999999999986,
+      9.698707829837521e-15
+    ],
+    "gravityMetric": "6.25 m/s\u00b2",
+    "vector": [
+      0,
+      36.94999999999999
+    ],
+    "origin": [
+      128.5,
+      162
+    ],
+    "svgElements": 22,
+    "frame": [
+      362,
+      300.453125
+    ],
+    "overflow": false,
+    "arcSha256": "75b8ddbad1206188293ee3a44771ec1d6c900216494028b93bdc934c7e3dd201",
+    "mode": "touch",
+    "scenario": "in",
+    "target": 100,
+    "actual": 100
+  },
+  {
+    "swept": false,
+    "sweptFraction": 0,
+    "areaLabel": null,
+    "sectors": [
+      {
+        "quarter": "1",
+        "d": "M 200 162 L 343.000 162.000 A 143.000 143.000 0 0 0 301.116 60.884 Z",
+        "area": 8030.259029054607
+      },
+      {
+        "quarter": "2",
+        "d": "M 200 162 L 301.116 60.884 A 143.000 143.000 0 0 0 200.000 19.000 Z",
+        "area": 8030.258733471361
+      },
+      {
+        "quarter": "3",
+        "d": "M 200 162 L 200.000 19.000 A 143.000 143.000 0 0 0 98.884 60.884 Z",
+        "area": 8030.258432482122
+      },
+      {
+        "quarter": "4",
+        "d": "M 200 162 L 98.884 60.884 A 143.000 143.000 0 0 0 57.000 162.000 Z",
+        "area": 8030.259099101066
+      }
+    ],
+    "expectedArea": 8030.30352165721,
+    "legend": true,
+    "metrics": "Departure radius\n8000.00 km\nArrival radius\n8000.00 km\nTotal ideal speed change\n0.00 m/s\nCoast duration\n59.24 min\nElapsed\n0.00 min\nCurrent radius\n8000.00 km\nCurrent speed\n7071.07 m/s\nGravity toward focus\n6.25 m/s\u00b2",
+    "viewBox": "0 0 400 332",
+    "orbits": [
+      143,
+      143
+    ],
+    "base": [
+      343,
+      162
+    ],
+    "expected": [
+      -5.02659234230626e-05,
+      -32.000000000867544
+    ],
+    "expectedLength": 32,
+    "speed": 7071.067811865475,
+    "gravity": [
+      -56,
+      0
+    ],
+    "gravityOrigin": [
+      343,
+      162
+    ],
+    "expectedGravity": [
+      -56,
+      0
+    ],
+    "gravityMetric": "6.25 m/s\u00b2",
+    "vector": [
+      0,
+      -32
+    ],
+    "origin": [
+      343,
+      162
+    ],
+    "svgElements": 22,
+    "frame": [
+      362,
+      300.453125
+    ],
+    "overflow": false,
+    "arcSha256": "bbd1beef4f992c7227269930af6a239c62c6972f5886990b2f8de6ccafe64401",
+    "mode": "touch",
+    "scenario": "same",
+    "target": 0,
+    "actual": 0
+  },
+  {
+    "swept": false,
+    "sweptFraction": 0,
+    "areaLabel": null,
+    "sectors": [
+      {
+        "quarter": "1",
+        "d": "M 200 162 L 343.000 162.000 A 143.000 143.000 0 0 0 301.116 60.884 Z",
+        "area": 8030.259029054607
+      },
+      {
+        "quarter": "2",
+        "d": "M 200 162 L 301.116 60.884 A 143.000 143.000 0 0 0 200.000 19.000 Z",
+        "area": 8030.258733471361
+      },
+      {
+        "quarter": "3",
+        "d": "M 200 162 L 200.000 19.000 A 143.000 143.000 0 0 0 98.884 60.884 Z",
+        "area": 8030.258432482122
+      },
+      {
+        "quarter": "4",
+        "d": "M 200 162 L 98.884 60.884 A 143.000 143.000 0 0 0 57.000 162.000 Z",
+        "area": 8030.259099101066
+      }
+    ],
+    "expectedArea": 8030.30352165721,
+    "legend": true,
+    "metrics": "Departure radius\n8000.00 km\nArrival radius\n8000.00 km\nTotal ideal speed change\n0.00 m/s\nCoast duration\n59.24 min\nElapsed\n11.85 min\nCurrent radius\n8000.00 km\nCurrent speed\n7071.07 m/s\nGravity toward focus\n6.25 m/s\u00b2",
+    "viewBox": "0 0 400 332",
+    "orbits": [
+      143,
+      143
+    ],
+    "base": [
+      315.689,
+      77.947
+    ],
+    "expected": [
+      -18.809128074302425,
+      -25.888543820683328
+    ],
+    "expectedLength": 32.00000000000001,
+    "speed": 7071.067811865477,
+    "gravity": [
+      -45.30500000000001,
+      32.916
+    ],
+    "gravityOrigin": [
+      315.689,
+      77.947
+    ],
+    "expectedGravity": [
+      -45.3049516849971,
+      32.915974128378494
+    ],
+    "gravityMetric": "6.25 m/s\u00b2",
+    "vector": [
+      -18.809000000000026,
+      -25.889000000000003
+    ],
+    "origin": [
+      315.689,
+      77.947
+    ],
+    "svgElements": 22,
+    "frame": [
+      362,
+      300.453125
+    ],
+    "overflow": false,
+    "arcSha256": "bbd1beef4f992c7227269930af6a239c62c6972f5886990b2f8de6ccafe64401",
+    "mode": "touch",
+    "scenario": "same",
+    "target": 20,
+    "actual": 20
+  },
+  {
+    "swept": false,
+    "sweptFraction": 0,
+    "areaLabel": null,
+    "sectors": [
+      {
+        "quarter": "1",
+        "d": "M 200 162 L 343.000 162.000 A 143.000 143.000 0 0 0 301.116 60.884 Z",
+        "area": 8030.259029054607
+      },
+      {
+        "quarter": "2",
+        "d": "M 200 162 L 301.116 60.884 A 143.000 143.000 0 0 0 200.000 19.000 Z",
+        "area": 8030.258733471361
+      },
+      {
+        "quarter": "3",
+        "d": "M 200 162 L 200.000 19.000 A 143.000 143.000 0 0 0 98.884 60.884 Z",
+        "area": 8030.258432482122
+      },
+      {
+        "quarter": "4",
+        "d": "M 200 162 L 98.884 60.884 A 143.000 143.000 0 0 0 57.000 162.000 Z",
+        "area": 8030.259099101066
+      }
+    ],
+    "expectedArea": 8030.30352165721,
+    "legend": true,
+    "metrics": "Departure radius\n8000.00 km\nArrival radius\n8000.00 km\nTotal ideal speed change\n0.00 m/s\nCoast duration\n59.24 min\nElapsed\n29.62 min\nCurrent radius\n8000.00 km\nCurrent speed\n7071.07 m/s\nGravity toward focus\n6.25 m/s\u00b2",
+    "viewBox": "0 0 400 332",
+    "orbits": [
+      143,
+      143
+    ],
+    "base": [
+      200,
+      19
+    ],
+    "expected": [
+      -31.999999999786713,
+      -0.0
+    ],
+    "expectedLength": 32,
+    "speed": 7071.067811865475,
+    "gravity": [
+      0,
+      56
+    ],
+    "gravityOrigin": [
+      200,
+      19
+    ],
+    "expectedGravity": [
+      -2.8298006789216097e-14,
+      56
+    ],
+    "gravityMetric": "6.25 m/s\u00b2",
+    "vector": [
+      -32,
+      0
+    ],
+    "origin": [
+      200,
+      19
+    ],
+    "svgElements": 22,
+    "frame": [
+      362,
+      300.453125
+    ],
+    "overflow": false,
+    "arcSha256": "bbd1beef4f992c7227269930af6a239c62c6972f5886990b2f8de6ccafe64401",
+    "mode": "touch",
+    "scenario": "same",
+    "target": 50,
+    "actual": 50
+  },
+  {
+    "swept": false,
+    "sweptFraction": 0,
+    "areaLabel": null,
+    "sectors": [
+      {
+        "quarter": "1",
+        "d": "M 200 162 L 343.000 162.000 A 143.000 143.000 0 0 0 301.116 60.884 Z",
+        "area": 8030.259029054607
+      },
+      {
+        "quarter": "2",
+        "d": "M 200 162 L 301.116 60.884 A 143.000 143.000 0 0 0 200.000 19.000 Z",
+        "area": 8030.258733471361
+      },
+      {
+        "quarter": "3",
+        "d": "M 200 162 L 200.000 19.000 A 143.000 143.000 0 0 0 98.884 60.884 Z",
+        "area": 8030.258432482122
+      },
+      {
+        "quarter": "4",
+        "d": "M 200 162 L 98.884 60.884 A 143.000 143.000 0 0 0 57.000 162.000 Z",
+        "area": 8030.259099101066
+      }
+    ],
+    "expectedArea": 8030.30352165721,
+    "legend": true,
+    "metrics": "Departure radius\n8000.00 km\nArrival radius\n8000.00 km\nTotal ideal speed change\n0.00 m/s\nCoast duration\n59.24 min\nElapsed\n47.39 min\nCurrent radius\n8000.00 km\nCurrent speed\n7071.07 m/s\nGravity toward focus\n6.25 m/s\u00b2",
+    "viewBox": "0 0 400 332",
+    "orbits": [
+      143,
+      143
+    ],
+    "base": [
+      84.311,
+      77.947
+    ],
+    "expected": [
+      -18.80912807555906,
+      25.88854382233637
+    ],
+    "expectedLength": 32,
+    "speed": 7071.067811865475,
+    "gravity": [
+      45.30500000000001,
+      32.916
+    ],
+    "gravityOrigin": [
+      84.311,
+      77.947
+    ],
+    "expectedGravity": [
+      45.30495168499703,
+      32.91597412837851
+    ],
+    "gravityMetric": "6.25 m/s\u00b2",
+    "vector": [
+      -18.810000000000002,
+      25.88799999999999
+    ],
+    "origin": [
+      84.311,
+      77.947
+    ],
+    "svgElements": 22,
+    "frame": [
+      362,
+      300.453125
+    ],
+    "overflow": false,
+    "arcSha256": "bbd1beef4f992c7227269930af6a239c62c6972f5886990b2f8de6ccafe64401",
+    "mode": "touch",
+    "scenario": "same",
+    "target": 80,
+    "actual": 80
+  },
+  {
+    "swept": false,
+    "sweptFraction": 0,
+    "areaLabel": null,
+    "sectors": [
+      {
+        "quarter": "1",
+        "d": "M 200 162 L 343.000 162.000 A 143.000 143.000 0 0 0 301.116 60.884 Z",
+        "area": 8030.259029054607
+      },
+      {
+        "quarter": "2",
+        "d": "M 200 162 L 301.116 60.884 A 143.000 143.000 0 0 0 200.000 19.000 Z",
+        "area": 8030.258733471361
+      },
+      {
+        "quarter": "3",
+        "d": "M 200 162 L 200.000 19.000 A 143.000 143.000 0 0 0 98.884 60.884 Z",
+        "area": 8030.258432482122
+      },
+      {
+        "quarter": "4",
+        "d": "M 200 162 L 98.884 60.884 A 143.000 143.000 0 0 0 57.000 162.000 Z",
+        "area": 8030.259099101066
+      }
+    ],
+    "expectedArea": 8030.30352165721,
+    "legend": true,
+    "metrics": "Departure radius\n8000.00 km\nArrival radius\n8000.00 km\nTotal ideal speed change\n0.00 m/s\nCoast duration\n59.24 min\nElapsed\n59.24 min\nCurrent radius\n8000.00 km\nCurrent speed\n7071.07 m/s\nGravity toward focus\n6.25 m/s\u00b2",
+    "viewBox": "0 0 400 332",
+    "orbits": [
+      143,
+      143
+    ],
+    "base": [
+      57,
+      162
+    ],
+    "expected": [
+      -5.0265923421617154e-05,
+      32.000000003421995
+    ],
+    "expectedLength": 32,
+    "speed": 7071.067811865475,
+    "gravity": [
+      56,
+      0
+    ],
+    "gravityOrigin": [
+      57,
+      162
+    ],
+    "expectedGravity": [
+      56,
+      6.858022075225178e-15
+    ],
+    "gravityMetric": "6.25 m/s\u00b2",
+    "vector": [
+      0,
+      32
+    ],
+    "origin": [
+      57,
+      162
+    ],
+    "svgElements": 22,
+    "frame": [
+      362,
+      300.453125
+    ],
+    "overflow": false,
+    "arcSha256": "bbd1beef4f992c7227269930af6a239c62c6972f5886990b2f8de6ccafe64401",
+    "mode": "touch",
+    "scenario": "same",
+    "target": 100,
+    "actual": 100
+  }
+]
