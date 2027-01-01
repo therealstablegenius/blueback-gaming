@@ -1,0 +1,12 @@
+{
+  "milestone": "Existing fictional rescue character follow formation",
+  "newAssets": [],
+  "newExternalCodeOrLibraries": [],
+  "source": "Original authored title-local logic derived from existing game-core, no import or external reference",
+  "parent": "86ff1b694747f6e951536fae4f5b97c96827f529",
+  "scale": {"units":"fictional arena units, not surveyed metres","existingSurvivorCollisionRadius":0.45,"formationRadius":2.45,"speedCap":8},
+  "unchanged": ["character mesh/material/PBR","geometry","textures","LOD","collision geometry","audio manifest","existing maps","save schema","shared engine"],
+  "existingBrowserDependency": {"three":"0.170.0","license":"MIT","blob":"6bc781491ae24ffd29ee22c8f019cdb67c2c61b7","sha256":"ce1fa418de16a19495a9f72495580e3015d7745c296d3ce0485897f902ddedfb","inputBlob":"4b86115c18a3ec456b8ac33fc3445f1d6ce1d881","source":"prior authorized title fixture; blobs match existing repository source"},
+  "qualityBudget":{"addedMeshes":0,"addedTextureBytes":0,"fixedCameraDrawsDesktop":247,"fixedCameraDrawsTouch":250,"fixedCameraTrianglesDesktop":83532,"fixedCameraTrianglesTouch":83544,"fullDeviceBenchmark":"not executed"},
+  "limitations":["co-located formation fixture tests stable near-player spacing only","no global navmesh or universal collision avoidance","some ring overlap/cropping and survivor/hero contact remain","no photorealism or real geographic accuracy claim"]
+}

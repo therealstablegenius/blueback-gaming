@@ -1,0 +1,13 @@
+{"cases":48,"minSpacing":1.9393369995093743,"maxRadius":2.4500000000000006}
+{"states":780,"completions":12}
+✔ multi-rescue survivors settle into distinct stable trailing slots across headings, roles and timesteps (50.19414ms)
+✔ rescue stride never exceeds prior 8-unit/s cap; existing solid collision, movement and extraction remain valid (27.453671ms)
+✔ single escort keeps original stop radius; waiting and secured rescue participants do not drift (0.764722ms)
+ℹ tests 3
+ℹ suites 0
+ℹ pass 3
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 364.776993

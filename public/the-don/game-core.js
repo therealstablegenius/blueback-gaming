@@ -16,6 +16,25 @@ export function createRun(ep,mode='ally',difficulty='runner'){
 export function addDrone(s,edge=true){const a=s.rng()*Math.PI*2,d=edge?SIZE-3:15+s.rng()*20;let x=Math.cos(a)*d,z=Math.sin(a)*d-7;x=clamp(x,-SIZE+3,SIZE-3);z=clamp(z,-SIZE+3,18);const hp=s.difficulty==='recruit'?34:s.difficulty==='killa'?58:43;const drone={id:'d'+s.serial++,x,z,hp,maxHp:hp,cool:1+s.rng()*2,kind:'drone',heading:0};s.drones.push(drone);return drone}
 export function isBlocked(s,x,z,r=.7){return s.obstacles.some(o=>Math.abs(x-o.x)<o.w/2+r&&Math.abs(z-o.z)<o.d/2+r)}
 function move(s,p,dx,dz,r=.7){const nx=clamp(p.x+dx,-SIZE+1,SIZE-1),nz=clamp(p.z+dz,-SIZE+1,SIZE-1);if(!isBlocked(s,nx,p.z,r))p.x=nx;if(!isBlocked(s,p.x,nz,r))p.z=nz;if(Math.hypot(dx,dz)>.001)p.heading=Math.atan2(dx,dz)}
+// Existing multi-survivor rescue objectives use individual trailing slots when
+// close to the player and at least two are following. Far-away followers,
+// constrained slots and evacuation
+// retain the original direct-follow behavior; the single escort is unchanged.
+function followSurvivor(s,o,dt){
+ const d=distance(o,s.player);
+ const index=s.objects.indexOf(o),count=s.objects.length;
+ if(s.episode.mode==='rescue'&&count>1&&s.objects.filter(p=>p.state==='following').length>1&&d<=4.2&&distance(s.player,EXIT)>=7){
+  const angle=s.player.heading+Math.PI+(-Math.PI*.39+Math.PI*.78*index/(count-1));
+  const target={x:s.player.x+2.45*Math.sin(angle),z:s.player.z+2.45*Math.cos(angle)};
+  // Never aim for a slot outside the arena or inside existing solid geometry.
+  if(Math.abs(target.x)<=SIZE-1&&Math.abs(target.z)<=SIZE-1&&!isBlocked(s,target.x,target.z,.45)){
+   const gap=distance(o,target);
+   if(gap>.02){const v=normalize(target.x-o.x,target.z-o.z),stride=Math.min(8*dt,gap);move(s,o,v.x*stride,v.z*stride,.45)}
+   return;
+  }
+ }
+ if(d>2.1){const v=normalize(s.player.x-o.x,s.player.z-o.z);move(s,o,v.x*8*dt,v.z*8*dt,.45)}
+}
 function nearEnemy(s,p){let best=null,d=Infinity;for(const e of [...s.drones,...(s.boss&&s.boss.hp>0?[s.boss]:[])]){if(e.hp<=0)continue;let z=distance(e,p);if(z<d){best=e;d=z}}return best}
 function shot(s,from,target,by='player'){if(!target)return false;const v=normalize(target.x-from.x,target.z-from.z);if(!v.x&&!v.z)return false;s.shots.push({x:from.x,z:from.z,vx:v.x*33,vz:v.z*33,life:1.6,by,damage:by==='ally'?15:27});return true}
 function enemyFire(s,e,target){const v=normalize(target.x-e.x,target.z-e.z);s.enemyShots.push({x:e.x,z:e.z,vx:v.x*14,vz:v.z*14,life:3,damage:e===s.boss?12:6,target:target===s.ally?'ally':target===s.beacon?'beacon':'player'});}
@@ -48,7 +67,7 @@ export function step(s,dt,input={}){
   s.ally.reviveProgress=Math.min(COMPANION_RECOVERY_TARGET,(s.ally.reviveProgress??0)+dt*11);
   if(s.ally.reviveProgress>=COMPANION_RECOVERY_TARGET){s.ally.hp=COMPANION_RECOVERY_TARGET;s.ally.reviveProgress=0;s.events.push('Companion recovered.')}
  }
- for(const o of s.objects){if(o.state==='following'){let d=distance(o,s.player);if(d>2.1){let v=normalize(s.player.x-o.x,s.player.z-o.z);move(s,o,v.x*8*dt,v.z*8*dt,.45)}if(distance(o,EXIT)<5){o.state='secured';s.progress++;s.score+=250;s.events.push('Survivor safe.')}}}
+ for(const o of s.objects){if(o.state==='following'){followSurvivor(s,o,dt);if(distance(o,EXIT)<5){o.state='secured';s.progress++;s.score+=250;s.events.push('Survivor safe.')}}}
  for(const d of s.drones){if(d.hp<=0)continue;let target=s.episode.mode==='defend'&&s.rng()<.7?s.beacon:s.ally.hp>0&&distance(d,s.ally)<distance(d,s.player)?s.ally:s.player;const v=normalize(target.x-d.x,target.z-d.z),dd=distance(d,target);if(dd>8)move(s,d,v.x*4.1*dt,v.z*4.1*dt,.5);d.heading=Math.atan2(v.x,v.z);d.cool-=dt;if(d.cool<=0&&dd<27){enemyFire(s,d,target);d.cool=2+s.rng()*1.5}}
  if(s.boss?.hp>0){const b=s.boss;b.phase=b.hp<135?2:1;b.cool-=dt;let v=normalize(s.player.x-b.x,s.player.z-b.z);if(distance(b,s.player)>12)move(s,b,v.x*2.4*dt,v.z*2.4*dt,1.7);if(b.cool<=0){enemyFire(s,b,s.player);b.cool=b.phase===2?1.25:2.15;if(b.phase===2&&s.drones.filter(x=>x.hp>0).length<5)addDrone(s,true)}}
  for(const p of s.shots){p.x+=p.vx*dt;p.z+=p.vz*dt;p.life-=dt;if(isBlocked(s,p.x,p.z,.1))p.life=0; if(p.life<=0)continue;const enemy=[...s.drones,...(s.boss&&s.boss.hp>0?[s.boss]:[])].find(e=>e.hp>0&&distance(p,e)<(e===s.boss?2.4:1.45));if(enemy){enemy.hp=Math.max(0,enemy.hp-p.damage);p.life=0;if(enemy.hp===0){s.kills++;s.score+=enemy===s.boss?1000:90;if(enemy===s.boss)s.events.push('The Dominion automaton is disabled. Reach extraction.')}}}
