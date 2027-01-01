@@ -1,0 +1,28 @@
+before desktop loaded
+before desktop KeyS
+before desktop KeyD
+before desktop Space
+before desktop KeyA
+before desktop KeyW
+{"revision": "before", "profile": "desktop", "gaps": [1.0952935588619648, 1.1031797688821086, 1.1031903712509634, 1.103190457909944, 1.1031904592232706, 1.103190459229066], "camera": [2.530741936415878, 10.529278275385536, -3.100876791667743], "renderCounts": {"frame": 25, "calls": 43, "triangles": 20504, "points": 0, "lines": 0}, "modes": ["MODE: ON FOOT", "MODE: CRAWLING (TIGHT SQUEEZE)", "MODE: SWIMMING (SUBMERGED)", "flex"]}
+before touch loaded
+before touch KeyS
+before touch KeyD
+before touch Space
+before touch KeyA
+before touch KeyW
+{"revision": "before", "profile": "touch", "gaps": [1.0952935588619648, 1.1031797688821086, 1.1031903712509634, 1.103190457909944, 1.1031904592232706, 1.103190459229066], "camera": [2.530741936415878, 10.529278275385536, -3.100876791667743], "renderCounts": {"frame": 10, "calls": 14, "triangles": 5032, "points": 0, "lines": 0}, "modes": ["MODE: ON FOOT", "MODE: CRAWLING (TIGHT SQUEEZE)", "MODE: SWIMMING (SUBMERGED)", "flex"]}
+after desktop loaded
+after desktop KeyS
+after desktop KeyD
+after desktop Space
+after desktop KeyA
+after desktop KeyW
+{"revision": "after", "profile": "desktop", "gaps": [1.3877787807814457e-17, 0, 6.206335383118183e-17, 2.482534153247273e-16, 1.1443916996305594e-16, 5.721958498152797e-17], "camera": [2.530741936415878, 10.529278275385536, -3.100876791667743], "renderCounts": {"frame": 25, "calls": 43, "triangles": 20504, "points": 0, "lines": 0}, "modes": ["MODE: ON FOOT", "MODE: CRAWLING (TIGHT SQUEEZE)", "MODE: SWIMMING (SUBMERGED)", "flex"]}
+after touch loaded
+after touch KeyS
+after touch KeyD
+after touch Space
+after touch KeyA
+after touch KeyW
+{"revision": "after", "profile": "touch", "gaps": [1.3877787807814457e-17, 0, 6.206335383118183e-17, 2.482534153247273e-16, 1.1443916996305594e-16, 5.721958498152797e-17], "camera": [2.530741936415878, 10.529278275385536, -3.100876791667743], "renderCounts": {"frame": 10, "calls": 14, "triangles": 5032, "points": 0, "lines": 0}, "modes": ["MODE: ON FOOT", "MODE: CRAWLING (TIGHT SQUEEZE)", "MODE: SWIMMING (SUBMERGED)", "flex"]}

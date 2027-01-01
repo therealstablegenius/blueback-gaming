@@ -1,0 +1,17 @@
+{
+  "title":"Cave Expedition",
+  "asset":"original existing explorer waist webbing and rope mesh, transform-only correction",
+  "source":"axiom0-casino/floor/cave-kit.js",
+  "parentBlob":"34894fb97ef7551514d4c8e211c24370099d90f4",
+  "candidateBlob":"ffa2bec5c6a088fa57d0eaf1498c73836841cbae",
+  "thirdPartyAssetsImported":0,
+  "newDependencies":0,
+  "units":"authored metric scene units; fictional course, not surveyed cave or actual equipment",
+  "attachmentLocalXYZ":[0,0.08,-0.21],
+  "ropeRadius":0.035,
+  "priorRopeGeometry":"8-side cylinder, nominal 1 unit",
+  "quality":"same high PBR and auto/low Lambert existing material; same existing geometry and all prior eel geometry",
+  "collision":"unchanged; presentation only, not real rigging or safety guidance",
+  "reference":"https://caves.org/wp-content/uploads/Publications/nylon-highway/NH23.pdf (cover illustration observed for broad waist-level equipment appearance only; not copied, imported, traced or redistributed)",
+  "license":"Blueback original project geometry; no third-party visual/code assets incorporated"
+}
