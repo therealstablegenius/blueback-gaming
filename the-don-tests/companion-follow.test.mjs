@@ -88,7 +88,7 @@ test('actual rig, close-camera projection and simulated heading preserve both ch
    assert.equal(snap.ally.don,mode==='ally');
    assert.ok(snap.ally.pace>.9);
    assert.ok(snap.ally.knees.every(Number.isFinite));
-   assert.deepEqual(r.ally.position.toArray(),[s.ally.x,0,s.ally.z]);
+   assert.deepEqual(r.ally.position.toArray(),[s.ally.x,-.06,s.ally.z]);
    assert.equal(camera.player.onScreen,true);
    assert.equal(camera.ally.onScreen,true,`companion outside ${width}x${height} close view`);
    assert.ok(camera.ally.height>50);

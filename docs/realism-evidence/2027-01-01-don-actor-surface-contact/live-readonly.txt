@@ -1,0 +1,7 @@
+2027-01-01 Central; anonymous HTTPS GET only:
+https://bluebackgaming.com/health 200 4.689154s
+https://bluebackgaming.com/kc-3d 200 1.744667s
+https://bluebackgaming.com/casino-floor/truthave.html 200 1.565505s
+https://bluebackgaming.com/the-don 200 2.067890s
+https://bluebackgaming.com/ 200 2.636312s
+Availability only; no map boot, functionality, traffic or release claim.

@@ -14,13 +14,14 @@ const {rigSnapshot}=await import('../public/the-don/character-rig.js');
 const {EPISODES}=await import('../public/the-don/campaign.js');
 const {createRun,step,interact,EXIT}=await import('../public/the-don/game-core.js');
 const adapter=WorldRenderer.prototype;
+const floorAt=(ep,x,z)=>['port','city','island','fortress','river'].includes(ep.theme)&&((Math.abs(x)<=4.5&&Math.abs(z)<=51)||(Math.abs(x)<=51&&Math.abs(z-8)<=3.5))?.045:-.06;
 const headingError=(a,b)=>Math.abs(Math.atan2(Math.sin(a-b),Math.cos(a-b)));
 
 test('rescue and escort rigs follow simulation heading, articulate, settle and preserve objective positions',()=>{
  for(const ep of EPISODES.filter(e=>['rescue','escort'].includes(e.mode)))for(const mode of ['ally','don']){
   const s=createRun(ep,mode),ob=s.objects[0],marker=adapter.marker('civilian');
   s.drones=[];s.spawnCd=1e9;
-  adapter.positionObjective(marker,ob,.02,true);
+  adapter.positionObjective.call({ep},marker,ob,.02,true);
   const ring=marker.children.find(o=>o.geometry?.type==='RingGeometry');
   assert.ok(ring,'selection ring belongs to non-animated root');
   assert.equal(ring.position.y,.03);
@@ -32,14 +33,14 @@ test('rescue and escort rigs follow simulation heading, articulate, settle and p
   for(let i=0;i<32;i++){
    step(s,.02);
    const before=JSON.stringify(ob);
-   adapter.positionObjective(marker,ob,.02);
+   adapter.positionObjective.call({ep},marker,ob,.02);
    assert.equal(JSON.stringify(ob),before);
-   assert.deepEqual(marker.position.toArray(),[ob.x,0,ob.z]);
+   assert.deepEqual(marker.position.toArray(),[ob.x,floorAt(ep,ob.x,ob.z),ob.z]);
    const pose=rigSnapshot(marker);maxKnee=Math.max(maxKnee,...pose.knees);maxPace=Math.max(maxPace,pose.pace);
   }
   assert.ok(maxKnee>.35&&maxPace>.9,{maxKnee,maxPace});
   assert.ok(headingError(marker.rotation.y,ob.heading)<.03);
-  for(let i=0;i<100;i++){step(s,.02);adapter.positionObjective(marker,ob,.02);}
+  for(let i=0;i<100;i++){step(s,.02);adapter.positionObjective.call({ep},marker,ob,.02);}
   assert.ok(rigSnapshot(marker).pace<.01);
   assert.ok(rigSnapshot(marker).knees.every(k=>Math.abs(k)<.01));
   assert.equal(ring.position.y,.03);

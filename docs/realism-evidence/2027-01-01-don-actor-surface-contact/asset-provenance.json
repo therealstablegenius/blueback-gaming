@@ -1,0 +1,17 @@
+{
+  "title": "THE DON",
+  "scene": "Existing fictional episode 7 arena; episode 1 and 7 tested",
+  "source": "Exact parent 8a0dc89de919e2eb95487ba86b141392b8509596, original title-owned renderer and rig",
+  "reference": "Existing authored floor and road top heights, not measured geography",
+  "scale": "fictional arena units; no physical meter claim",
+  "newGeometry": 0,
+  "newMaterials": 0,
+  "newTextures": 0,
+  "newAudio": 0,
+  "newDependencies": 0,
+  "newGeography": 0,
+  "surfaceHeights": {"sand": -0.06, "road": 0.045, "civilianRingClearance": 0.03},
+  "quality": "Existing desktop/shadow and low/touch tiers retained; paired actual draw and triangle counts unchanged",
+  "license": "Existing original repository work only; no external asset ingestion, no redistribution of third-party art",
+  "limit": "Root-centered contact only, no dual-foot terrain IK, stripe relief unchanged"
+}
