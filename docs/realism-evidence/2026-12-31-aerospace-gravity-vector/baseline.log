@@ -1,0 +1,112 @@
+✖ actual classroom entry handles both pointer quality profiles and retains all existing metrics (10.575389ms)
+✖ gravity points inward and agrees with independent time derivative of velocity (3.094934ms)
+✖ visible correctly scaled gravity arrow shares spacecraft origin across all three tiers (2.459176ms)
+✖ gravity arrow stays finite in original bounded domain including tiny relative lengths (1.669156ms)
+✔ pinned scalar expression parity across teaching interval (2.38164ms)
+✔ equal radius circular half-period, zero changes (3.010266ms)
+✔ direction, symmetry, independent apsis angular momentum (0.316307ms)
+✔ all samples satisfy focus ellipse, time equation and energy (35.735599ms)
+✔ equal time is not equal geometric angle for eccentric orbits (0.355536ms)
+✔ input domain checks (2.608607ms)
+✔ tier geometry and finite safe SVG (3.99042ms)
+✔ velocity tangent agrees with independent central position differentiation and existing speed (12.416013ms)
+✔ vector is drawn at the marker and points in the physically correct screen direction at all tiers (13.777124ms)
+ℹ tests 13
+ℹ suites 0
+ℹ pass 9
+ℹ fail 4
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 321.646668
+
+✖ failing tests:
+
+test at gravity-lab.test.mjs:5:1
+✖ actual classroom entry handles both pointer quality profiles and retains all existing metrics (10.575389ms)
+  AssertionError [ERR_ASSERTION]: Expected values to be strictly equal:
+  
+  14 !== 16
+  
+      at TestContext.<anonymous> (file://<local-test-root>/baseline/gravity-lab.test.mjs:23:18)
+      at async Test.run (node:internal/test_runner/test:1439:7)
+      at async startSubtestAfterBootstrap (node:internal/test_runner/harness:358:3) {
+    generatedMessage: true,
+    code: 'ERR_ASSERTION',
+    actual: 14,
+    expected: 16,
+    operator: 'strictEqual',
+    diff: 'simple'
+  }
+
+test at gravity.test.mjs:9:1
+✖ gravity points inward and agrees with independent time derivative of velocity (3.094934ms)
+  AssertionError [ERR_ASSERTION]: Expected values to be strictly equal:
+  + actual - expected
+  
+  + 'undefined'
+  - 'function'
+  
+      at TestContext.<anonymous> (file://<local-test-root>/baseline/gravity.test.mjs:10:10)
+      at Test.runInAsyncScope (node:internal/test_runner/test:882:14)
+      at Test.run (node:internal/test_runner/test:1432:25)
+      at Test.start (node:internal/test_runner/test:1292:17)
+      at startSubtestAfterBootstrap (node:internal/test_runner/harness:358:17) {
+    generatedMessage: true,
+    code: 'ERR_ASSERTION',
+    actual: 'undefined',
+    expected: 'function',
+    operator: 'strictEqual',
+    diff: 'simple'
+  }
+
+test at gravity.test.mjs:33:1
+✖ visible correctly scaled gravity arrow shares spacecraft origin across all three tiers (2.459176ms)
+  AssertionError [ERR_ASSERTION]: visible gravity line missing
+      at TestContext.<anonymous> (file://<local-test-root>/baseline/gravity.test.mjs:38:12)
+      at Test.runInAsyncScope (node:internal/test_runner/test:882:14)
+      at Test.run (node:internal/test_runner/test:1432:25)
+      at Test.processPendingSubtests (node:internal/test_runner/test:1004:18)
+      at Test.postRun (node:internal/test_runner/test:1572:19)
+      at Test.run (node:internal/test_runner/test:1497:12)
+      at async startSubtestAfterBootstrap (node:internal/test_runner/harness:358:3) {
+    generatedMessage: false,
+    code: 'ERR_ASSERTION',
+    actual: null,
+    expected: true,
+    operator: '==',
+    diff: 'simple'
+  }
+
+test at gravity.test.mjs:51:1
+✖ gravity arrow stays finite in original bounded domain including tiny relative lengths (1.669156ms)
+  AssertionError [ERR_ASSERTION]: The input did not match the regular expression /id="gravity-vector"/. Input:
+  
+  '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 332" font-family="system-ui, sans-serif" role="img" aria-label="Scaled circular departure and arrival orbits joined by a half-ellipse with a moving classroom spacecraft. Violet arrow shows its instantaneous velocity direction and relative speed.">\n' +
+    '  <rect width="400" height="332" rx="9" fill="#0c1524"/>\n' +
+    '  <circle cx="200" cy="162" r="1.430" fill="none" stroke="#73c6e4" stroke-width="1.6" stroke-dasharray="4 4"/>\n' +
+    '  <circle cx="200" cy="162" r="143.000" fill="none" stroke="#8cb882" stroke-width="1.6"/>\n' +
+    '  <polyline points="201.430,162.000 174.291,150.828 158.005,148.886 145.111,148.051 134.220,147.734 124.739,147.727 116.349,147.929 108.848,148.280 102.101,148.746 96.012,149.301 90.507,149.928 85.532,150.613 81.043,151.346 77.006,152.120 73.391,152.929 70.175,153.765 67.341,154.626 64.872,155.508 62.755,156.406 60.980,157.318 59.539,158.241 58.425,159.174 57.632,160.112 57.158,161.055 57.000,162.000" fill="none" stroke="#f6bd64" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/>\n' +
+    '  <circle cx="200" cy="162" r="6" fill="#b9c8d8"/><text x="200" y="183" fill="#e5edf5" text-anchor="middle" font-size="11">Focus (not to scale)</text>\n' +
+    '  <g role="img" aria-label="Instantaneous velocity 44.50 metres per second">\n' +
+    '    <line id="velocity-vector" x1="201.430" y1="162.000" x2="201.430" y2="116.970" stroke="#c4a9ff" stroke-width="2.5" stroke-linecap="round"/>\n' +
+    '    <polygon points="201.430,116.970 205.430,123.970 197.430,123.970" fill="#c4a9ff"/>\n' +
+    '  </g>\n' +
+    '  <circle cx="201.430" cy="162.000" r="4.5" fill="#ffffff" stroke="#f6bd64" stroke-width="2"/>\n' +
+    '  <text x="14" y="313" font-size="12" fill="#73c6e4">Departure</text><text x="133" y="313" font-size="12" fill="#8cb882">Arrival</text><text x="247" y="313" font-size="12" fill="#f6bd64">Transfer arc</text>\n' +
+    '  </svg>'
+  
+      at TestContext.<anonymous> (file://<local-test-root>/baseline/gravity.test.mjs:54:69)
+      at Test.runInAsyncScope (node:internal/test_runner/test:882:14)
+      at Test.run (node:internal/test_runner/test:1432:25)
+      at Test.processPendingSubtests (node:internal/test_runner/test:1004:18)
+      at Test.postRun (node:internal/test_runner/test:1572:19)
+      at Test.run (node:internal/test_runner/test:1497:12)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:1004:7) {
+    generatedMessage: true,
+    code: 'ERR_ASSERTION',
+    actual: '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 332" font-family="system-ui, sans-serif" role="img" aria-label="Scaled circular departure and arrival orbits joined by a half-ellipse with a moving classroom spacecraft. Violet arrow shows its instantaneous velocity direction and relative speed.">\n  <rect width="400" height="332" rx="9" fill="#0c1524"/>\n  <circle cx="200" cy="162" r="1.430" fill="none" stroke="#73c6e4" stroke-width="1.6" stroke-dasharray="4 4"/>\n  <circle cx="200" cy="162" r="143.000" fill="none" stroke="#8cb882" stroke-width="1.6"/>\n  <polyline points="201.430,162.000 174.291,150.828 158.005,148.886 145.111,148.051 134.220,147.734 124.739,147.727 116.349,147.929 108.848,148.280 102.101,148.746 96.012,149.301 90.507,149.928 85.532,150.613 81.043,151.346 77.006,152.120 73.391,152.929 70.175,153.765 67.341,154.626 64.872,155.508 62.755,156.406 60.980,157.318 59.539,158.241 58.425,159.174 57.632,160.112 57.158,161.055 57.000,162.000" fill="none" stroke="#f6bd64" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/>\n  <circle cx="200" cy="162" r="6" fill="#b9c8d8"/><text x="200" y="183" fill="#e5edf5" text-anchor="middle" font-size="11">Focus (not to scale)</text>\n  <g role="img" aria-label="Instantaneous velocity 44.50 metres per second">\n    <line id="velocity-vector" x1="201.430" y1="162.000" x2="201.430" y2="116.970" stroke="#c4a9ff" stroke-width="2.5" stroke-linecap="round"/>\n    <polygon points="201.430,116.970 205.430,123.970 197.430,123.970" fill="#c4a9ff"/>\n  </g>\n  <circle cx="201.430" cy="162.000" r="4.5" fill="#ffffff" stroke="#f6bd64" stroke-width="2"/>\n  <text x="14" y="313" font-size="12" fill="#73c6e4">Departure</text><text x="133" y="313" font-size="12" fill="#8cb882">Arrival</text><text x="247" y="313" font-size="12" fill="#f6bd64">Transfer arc</text>\n  </svg>',
+    expected: /id="gravity-vector"/,
+    operator: 'match',
+    diff: 'simple'
+  }

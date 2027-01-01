@@ -1,0 +1,14 @@
+{
+  "scope":"Original Blueback synthetic 2-D SVG and math only; no new external media, geographic data, code import, or actual vehicle.",
+  "parent":"329ba3f14a5550d97c11b121f45999943969d235",
+  "source":"NASA Basics of Space Flight chapter 3 gravity and mechanics, conceptual reference only; https://science.nasa.gov/learn/basics-of-space-flight/chapter3-2/",
+  "importedCodeThisPass":[],
+  "newRuntimeDependencies":[],
+  "inheritedLicense":"MIT scalar poliastro 0.17.0 adaptation; inherited vendor notices unmodified",
+  "unit":"m/s²; 56 SVG units per closer-radius gravity magnitude; separate from 32-unit speed scale",
+  "tierArcSegments":{"mobile":24,"medium":48,"high":96},
+  "addedSvgDescendants":3,
+  "newTextureBytes":0,
+  "newGeometryAssets":0,
+  "noRealWorldCoordinates":true
+}
