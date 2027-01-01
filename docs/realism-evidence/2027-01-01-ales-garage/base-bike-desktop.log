@@ -1,0 +1,12 @@
+{"baseline":false,"bone":false,"low":false,"meshes":33,"triangles":2636,"centerlineTubes":0,"hubs":2,"pedals":2,"minClearanceMm":20.99999907612801,"maxBearingError":0,"phases":144}
+{"baseline":false,"bone":true,"low":false,"meshes":33,"triangles":2636,"centerlineTubes":0,"hubs":2,"pedals":2,"minClearanceMm":11.999999463558199,"maxBearingError":0,"phases":144}
+✔ actual ordinary bicycle: supported wheels and free pedal bearings (desktop) (84.285186ms)
+✔ actual bone bicycle: supported wheels and free pedal bearings (desktop) (15.385665ms)
+ℹ tests 2
+ℹ suites 0
+ℹ pass 2
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 750.025685

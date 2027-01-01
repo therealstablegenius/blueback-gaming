@@ -1,0 +1,17 @@
+{
+  "title": "Ales Circle",
+  "scene": "Act III, Toby's fictional garage",
+  "asset": "Original garage storage rack",
+  "origin": "Title-local authored BoxGeometry and Three.js instancing. No third-party mesh, imagery, texture, code or sound imported.",
+  "reference": {
+    "url": "https://www.constructor-gmh.com/products/shelving/longspan-shelving/",
+    "usage": "Read-only comparison of generic modular shelving frame and published dimensional ranges: 450–1200 mm depth, 1200–2700 mm bay length and 1500–3000 mm frame height. No asset, proprietary design or product reproduction; game dimensions selected independently to fit existing wall and cargo."
+  },
+  "units": "title world units interpreted as metres; not a survey or structural engineering model",
+  "dimensions": {"overallLength":6.6,"depth":0.68,"postHeight":2,"bayPitch":1.3,"deckThickness":0.08,"tierTop":[0.18,1.10,2.02],"postCrossSection":0.06},
+  "materials": {"existingWood":{"roughness":0.85,"metalness":0},"steel":{"roughness":0.54,"metalness":0.55}},
+  "textures": "None added",
+  "collision": "Existing chapter's walk boundary |x| < 14 unchanged. Entire rack and inventory outside it. No new collision system.",
+  "lod": "Same lightweight instanced assembly desktop/mobile; 15 instances, two draw-budget increments, 180 additional triangles. No texture memory.",
+  "limitations": "Original simplified storage prop: no load certification, bracing, fastener detail, weathering, hinges or independent collision. Reference is for plausible scale only."
+}

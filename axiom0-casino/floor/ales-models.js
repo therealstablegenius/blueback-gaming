@@ -226,7 +226,30 @@ export function billboard(lines, wrong) {
   const g = new THREE.Group(), k = board(768, 384), c = k.g; if (wrong) { const s = c.createLinearGradient(0, 0, 0, 384); s.addColorStop(0, '#1b1330'); s.addColorStop(0.55, '#8a5a1a'); s.addColorStop(0.62, '#0a0c14'); c.fillStyle = s; c.fillRect(0, 0, 768, 384); c.fillStyle = '#f2d467'; for (const [x, y, r] of [[250, 150, 40], [470, 178, 27]]) { c.beginPath(); c.arc(x, y, r, 0, 7); c.fill(); } c.fillStyle = '#0a0912'; for (let i = 0; i < 9; i++) c.fillRect(300 + i * 26, 222 - (i * 37 % 60), 14, 60); } else { c.fillStyle = '#d9d2bd'; c.fillRect(0, 0, 768, 384); c.fillStyle = '#7c2d2a'; c.fillRect(0, 330, 768, 54); } c.textAlign = 'center'; c.textBaseline = 'middle'; c.fillStyle = wrong ? '#ffe9a8' : '#1c2a35'; lines.forEach((t, i) => { let q = wrong ? 50 : 76; do c.font = `700 ${q}px Georgia, serif`; while (c.measureText(t).width > 700 && --q > 20); c.fillText(t, 384, wrong ? 60 + (i > 0 ? 215 + (i - 1) * 62 : 0) : 120 + i * 100); }); k.t.needsUpdate = true;
   put(g, new THREE.PlaneGeometry(6.4, 3.2), new THREE.MeshBasicMaterial({ map: k.t, color: 0xc8c8c8 }), 0, 3.3, 0.06); put(g, box(6.6, 3.4, 0.08), M.black, 0, 3.3, 0); for (const x of [-2.4, 2.4]) put(g, box(0.2, 3.4, 0.2), M.wood, x, 1.0, -0.1); return g;
 }
-export function garage() { const g = new THREE.Group(), w = std(0x57534c, 0.95), f = std(0x26262a, 0.55); put(g, new THREE.PlaneGeometry(30, 22), f, 0, 0.02, -4, -Math.PI / 2); put(g, box(30, 6, 0.3), w, 0, 3, -15); for (const s of [-1, 1]) put(g, box(0.3, 6, 22), w, s * 15, 3, -4); put(g, box(30.4, 0.3, 22), std(0x2c2b2d, 0.95), 0, 6.1, -4); for (const s of [-1, 1]) put(g, box(10, 6, 0.3), w, s * 10, 3, 7); put(g, box(10, 1.6, 0.3), w, 0, 5.2, 7); for (let i = 0; i < 4; i++) { put(g, box(0.18, 0.06, 2.2), new THREE.MeshBasicMaterial({ color: 0xfff0cf }), -9 + i * 6, 5.9, -5); } for (let i = 0; i < 14; i++) put(g, box(0.5 + (i % 3) * 0.2, 0.3 + (i % 4) * 0.16, 0.45), [M.rust, M.black, M.wood][i % 3], -14.2 + (i % 2) * 0.3, 0.2 + Math.floor(i / 5) * 0.8, -12 + (i % 5) * 1.3); const s = sigil(); s.position.set(0, 3.1, -14.8); g.add(s); const l = new THREE.PointLight(0xffdcae, 60, 34, 1.4); l.position.set(0, 5.2, -5); g.add(l); return g; }
+/** Original garage storage: preserve the fourteen boxes and their five longitudinal
+ * positions. Reorient their long sides into the bays, outside the walkable
+ * |x| < 14 corridor. The floor is at y=.02. Shared geometry, two added draws. */
+function garageStorage(g) {
+  const cx = -14.46, cz = -9.4, shelfTop = [.18, 1.10, 2.02];
+  const support = std(0x50565a, .54, { metalness: .55 });
+  const deck = new THREE.InstancedMesh(box(.68, .08, 6.6), M.wood, shelfTop.length);
+  const posts = new THREE.InstancedMesh(box(.06, 2, .06), support, 12);
+  deck.name = 'garage-rack-decks'; posts.name = 'garage-rack-posts';
+  const matrix = new THREE.Matrix4();
+  shelfTop.forEach((y, i) => deck.setMatrixAt(i, matrix.makeTranslation(cx, y - .04, cz)));
+  for (let i = 0; i < 6; i++) for (const [j, x] of [-14.75, -14.17].entries()) {
+    posts.setMatrixAt(i * 2 + j, matrix.makeTranslation(x, 1.02, -12.65 + i * 1.3));
+  }
+  deck.instanceMatrix.needsUpdate = posts.instanceMatrix.needsUpdate = true;
+  g.add(posts, deck);
+  for (let i = 0; i < 14; i++) {
+    const height = .3 + (i % 4) * .16, width = .5 + (i % 3) * .2;
+    const item = put(g, box(.45, height, width), [M.rust, M.black, M.wood][i % 3],
+      cx, shelfTop[Math.floor(i / 5)] + height / 2, -12 + (i % 5) * 1.3);
+    item.name = 'garage-storage-' + i;
+  }
+}
+export function garage() { const g = new THREE.Group(), w = std(0x57534c, 0.95), f = std(0x26262a, 0.55); put(g, new THREE.PlaneGeometry(30, 22), f, 0, 0.02, -4, -Math.PI / 2); put(g, box(30, 6, 0.3), w, 0, 3, -15); for (const s of [-1, 1]) put(g, box(0.3, 6, 22), w, s * 15, 3, -4); put(g, box(30.4, 0.3, 22), std(0x2c2b2d, 0.95), 0, 6.1, -4); for (const s of [-1, 1]) put(g, box(10, 6, 0.3), w, s * 10, 3, 7); put(g, box(10, 1.6, 0.3), w, 0, 5.2, 7); for (let i = 0; i < 4; i++) { put(g, box(0.18, 0.06, 2.2), new THREE.MeshBasicMaterial({ color: 0xfff0cf }), -9 + i * 6, 5.9, -5); } garageStorage(g); const s = sigil(); s.position.set(0, 3.1, -14.8); g.add(s); const l = new THREE.PointLight(0xffdcae, 60, 34, 1.4); l.position.set(0, 5.2, -5); g.add(l); return g; }
 export function steeple() { const g = new THREE.Group(), w = std(0x8b8d88, 0.9); put(g, box(3.4, 9, 3.4), w, 0, 2.5, 0); put(g, box(3.8, 0.3, 3.8), w, 0, 7.1, 0); put(g, new THREE.ConeGeometry(2.6, 7, 4), std(0x30343a, 0.8), 0, 10.7, 0, 0, Math.PI / 4); for (const a of [0, 1, 2, 3]) { const q = put(g, box(1.2, 2, 0.1), M.black, Math.sin(a * Math.PI / 2) * 1.72, 5.1, Math.cos(a * Math.PI / 2) * 1.72); q.rotation.y = a * Math.PI / 2; } put(g, box(0.1, 1.5, 0.1), M.black, 0, 14.8, 0); put(g, box(0.8, 0.1, 0.1), M.black, 0, 15, 0); g.rotation.z = 0.07; put(g, new THREE.CircleGeometry(15, 40), std(0x10161c, 0.1, { metalness: 0.5 }), 0, 0.07, 0, -Math.PI / 2, 0, 0); return g; }
 export function marker() { const g = new THREE.Group(), k = board(128, 200); k.g.fillStyle = '#c9c4b4'; k.g.fillRect(0, 0, 128, 200); k.g.fillStyle = '#2a2925'; k.g.font = '700 34px Georgia, serif'; k.g.textAlign = 'center'; k.g.fillText('MILE', 64, 60); k.t.needsUpdate = true; put(g, box(0.7, 1.7, 0.22), std(0xc9c4b4, 0.95), 0, 0.8, 0); put(g, new THREE.PlaneGeometry(0.64, 1.0), new THREE.MeshStandardMaterial({ map: k.t, roughness: 0.95 }), 0, 1.05, 0.12); g.rotation.z = 0.24; return g; }
 export function landing() { const g = new THREE.Group(); put(g, box(3, 0.14, 13), M.wood, 0, 0.35, 0); for (let i = 0; i < 5; i++) for (const s of [-1, 1]) rod(g, [s * 1.4, -1.6, -6 + i * 3], [s * 1.4, 1.1, -6 + i * 3], 0.11, M.wood); const l = new THREE.PointLight(0xffc98a, 22, 26, 1.5); l.position.set(1.4, 2.7, -5.6); rod(g, [1.4, 1, -6], [1.4, 2.6, -6], 0.05, M.black); put(g, ball(0.12, 10), lampMat, 1.4, 2.6, -5.7); g.add(l); return g; }

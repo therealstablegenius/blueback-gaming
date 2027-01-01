@@ -1,0 +1,56 @@
+{"revision":"170","tier":"low","boxes":14,"supported":0,"maxUnsupportedMetres":1.629999994039533,"intersections":0,"boxCorridorClearanceMetres":-0.5499999880790725,"boxWallClearanceMetres":0.2000000119209293,"decks":0,"posts":0,"meshDrawBudget":27,"triangles":304}
+✔ unchanged title storage inventory and original scene envelope/light (15.467951ms)
+✖ all 14 storage items have contact, no intersections, and stay outside existing walk boundary (5.681525ms)
+✖ rack is grounded and joined, shared instance budgets across tiers (1.223283ms)
+ℹ tests 3
+ℹ suites 0
+ℹ pass 1
+ℹ fail 2
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 675.494685
+
+✖ failing tests:
+
+test at tests/ales-garage/contact.test.mjs:55:1
+✖ all 14 storage items have contact, no intersections, and stay outside existing walk boundary (5.681525ms)
+  AssertionError [ERR_ASSERTION]: Expected values to be strictly equal:
+  
+  0 !== 14
+  
+      at TestContext.<anonymous> (file:///workspace/scratch/223a2bf0c374/tests/ales-garage/contact.test.mjs:56:10)
+      at Test.runInAsyncScope (node:internal/test_runner/test:882:14)
+      at Test.run (node:internal/test_runner/test:1432:25)
+      at Test.processPendingSubtests (node:internal/test_runner/test:1004:18)
+      at Test.postRun (node:internal/test_runner/test:1572:19)
+      at Test.run (node:internal/test_runner/test:1497:12)
+      at async startSubtestAfterBootstrap (node:internal/test_runner/harness:358:3) {
+    generatedMessage: true,
+    code: 'ERR_ASSERTION',
+    actual: 0,
+    expected: 14,
+    operator: 'strictEqual',
+    diff: 'simple'
+  }
+
+test at tests/ales-garage/contact.test.mjs:66:1
+✖ rack is grounded and joined, shared instance budgets across tiers (1.223283ms)
+  AssertionError [ERR_ASSERTION]: Expected values to be strictly equal:
+  
+  0 !== 3
+  
+      at TestContext.<anonymous> (file:///workspace/scratch/223a2bf0c374/tests/ales-garage/contact.test.mjs:67:10)
+      at Test.runInAsyncScope (node:internal/test_runner/test:882:14)
+      at Test.run (node:internal/test_runner/test:1432:25)
+      at Test.processPendingSubtests (node:internal/test_runner/test:1004:18)
+      at Test.postRun (node:internal/test_runner/test:1572:19)
+      at Test.run (node:internal/test_runner/test:1497:12)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:1004:7) {
+    generatedMessage: true,
+    code: 'ERR_ASSERTION',
+    actual: 0,
+    expected: 3,
+    operator: 'strictEqual',
+    diff: 'simple'
+  }

@@ -1,0 +1,12 @@
+{"revision":"170","tier":"low","boxes":14,"supported":14,"maxUnsupportedMetres":0,"intersections":0,"boxCorridorClearanceMetres":0.23500000596046533,"boxWallClearanceMetres":0.16500000596046327,"decks":3,"posts":12,"meshDrawBudget":29,"triangles":484}
+✔ unchanged title storage inventory and original scene envelope/light (14.294893ms)
+✔ all 14 storage items have contact, no intersections, and stay outside existing walk boundary (3.79362ms)
+✔ rack is grounded and joined, shared instance budgets across tiers (0.4873ms)
+ℹ tests 3
+ℹ suites 0
+ℹ pass 3
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 623.477335
