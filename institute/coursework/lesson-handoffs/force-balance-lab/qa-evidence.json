@@ -1,0 +1,41 @@
+{
+  "lessonId": "BBU-STEM-017",
+  "title": "Force Balance: Push the Cart",
+  "date": "2027-01-01",
+  "status": "reserve-hold",
+  "implemented": [
+    "four measurable outcomes and prerequisites",
+    "NGSS MS-PS2-2 one-dimensional boundary",
+    "NASA source-backed worked examples",
+    "five-trial force-vector active lab",
+    "keyboard and nonvisual table alternative",
+    "narrated transcript with model limitations",
+    "six-item formative assessment with rationales",
+    "critical-item mastery and remediation",
+    "device-local/synthetic privacy boundary",
+    "simulator-room and formal-assessment separation"
+  ],
+  "tests": [
+    {
+      "command": "node verify.mjs",
+      "result": "passed",
+      "evidence": "BBU-STEM-017 verify passed: outcomes, sources, lab, narration, accessibility, assessment, and privacy boundary"
+    }
+  ],
+  "pending": [
+    "independent academic content review",
+    "learner-facing UI wiring",
+    "desktop/mobile/browser and screen-reader validation",
+    "audio rendering and caption timing validation",
+    "complete repository build",
+    "school-only publication gate"
+  ],
+  "notClaimed": [
+    "accreditation or endorsement",
+    "licensure or professional qualification",
+    "student outcomes or activity",
+    "production publication",
+    "real vehicle or robotics performance"
+  ],
+  "nextAction": "Independent academic and accessibility review before any publish decision."
+}
