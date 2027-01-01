@@ -1,0 +1,6 @@
+{
+  "parent": "212af8b0b04b3319a81f581142c48fdde3c0d936",
+  "main": "ebf488c9b438061f3b1434f9c0df81b0bfd8cd05",
+  "candidateBranch": "realism/don-civilian-hands-20270101-1047",
+  "summary": "Reviewed all workflow files on main and exact parent. The parent production workflow selects main only; Azure selects main and azure-**; voices selects voices; all non-deploy PR paths/branches are unrelated. Candidate adds only a read-only exact-head PR test, no deployment triggers. No workflows dispatched."
+}

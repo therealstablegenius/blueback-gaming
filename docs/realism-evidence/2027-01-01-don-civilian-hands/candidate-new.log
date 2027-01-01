@@ -1,0 +1,11 @@
+{"civilianHands":[{"tips":[[0.064,-0.217,0.056],[0.018,-0.237,0.056],[-0.025,-0.225,0.056],[-0.067,-0.196,0.056],[0.09,-0.123,0.073]],"bounds":[[-0.07924,-0.237,-0.044],[0.113,0.012,0.083]],"minArea":0.000004363347278761587},{"tips":[[-0.064,-0.217,0.056],[-0.018,-0.237,0.056],[0.025,-0.225,0.056],[0.067,-0.196,0.056],[-0.09,-0.123,0.073]],"bounds":[[-0.113,-0.237,-0.044],[0.07924,0.012,0.083]],"minArea":0.00000436334978286268}]}
+✔ civilian relaxed hands have mirrored five-digit anatomy with closed finite shells and wrist overlap (150.442645ms)
+✔ civilian hands follow the existing wrist through locomotion; both hero rigs retain articulated hands (516.348049ms)
+ℹ tests 2
+ℹ suites 0
+ℹ pass 2
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 1582.319206
