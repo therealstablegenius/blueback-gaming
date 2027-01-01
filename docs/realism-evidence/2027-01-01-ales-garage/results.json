@@ -1,0 +1,386 @@
+[
+  {
+    "phase": "baseline",
+    "mode": "desktop",
+    "chromium": "158.0.8127.0",
+    "start": {
+      "chapter": 4,
+      "saved": "4",
+      "x": 0,
+      "z": 5.2,
+      "yaw": 0,
+      "low": false,
+      "near": null,
+      "held": false,
+      "walk": true,
+      "spots": [],
+      "keys": [],
+      "rack": 0,
+      "calls": 31,
+      "triangles": 60096,
+      "dialogue": false
+    },
+    "forward": {
+      "chapter": 4,
+      "saved": "4",
+      "x": 0,
+      "z": 1.8400000000000007,
+      "yaw": 0,
+      "low": false,
+      "near": null,
+      "held": false,
+      "walk": true,
+      "spots": [
+        "talk to Toby"
+      ],
+      "keys": [],
+      "rack": 0,
+      "calls": 21,
+      "triangles": 59976,
+      "dialogue": false
+    },
+    "side": {
+      "chapter": 4,
+      "saved": "4",
+      "x": -2.94,
+      "z": 1.8400000000000007,
+      "yaw": 0,
+      "low": false,
+      "near": "talk to Toby",
+      "held": false,
+      "walk": true,
+      "spots": [
+        "talk to Toby"
+      ],
+      "keys": [],
+      "rack": 0,
+      "calls": 28,
+      "triangles": 60060,
+      "dialogue": false
+    },
+    "interaction": {
+      "speaker": "Toby",
+      "line": "\u201cThey started themselves at 3:17. Been idling ever since.\u201d",
+      "state": {
+        "chapter": 4,
+        "saved": "4",
+        "x": -2.94,
+        "z": 1.8400000000000007,
+        "yaw": 0,
+        "low": false,
+        "near": null,
+        "held": true,
+        "walk": true,
+        "spots": [],
+        "keys": [],
+        "rack": 0,
+        "calls": 28,
+        "triangles": 60060,
+        "dialogue": true
+      }
+    },
+    "asset": {
+      "revision": "170",
+      "low": false,
+      "calls": 18,
+      "triangles": 206,
+      "camera": [
+        -8.9,
+        1.75,
+        -8.1
+      ],
+      "rack": 0
+    },
+    "errors": [],
+    "failedResponses": [],
+    "blockedExternal": []
+  },
+  {
+    "phase": "baseline",
+    "mode": "touch",
+    "chromium": "158.0.8127.0",
+    "start": {
+      "chapter": 4,
+      "saved": "4",
+      "x": 0,
+      "z": 5.2,
+      "yaw": 0,
+      "low": true,
+      "near": null,
+      "held": false,
+      "walk": true,
+      "spots": [],
+      "keys": [],
+      "rack": 0,
+      "calls": 16,
+      "triangles": 21838,
+      "dialogue": false
+    },
+    "forward": {
+      "chapter": 4,
+      "saved": "4",
+      "x": 0,
+      "z": 1.0008399999999982,
+      "yaw": 0,
+      "low": true,
+      "near": null,
+      "held": false,
+      "walk": true,
+      "spots": [
+        "talk to Toby"
+      ],
+      "keys": [],
+      "rack": 0,
+      "calls": 12,
+      "triangles": 21800,
+      "dialogue": false
+    },
+    "side": {
+      "chapter": 4,
+      "saved": "4",
+      "x": -2.7988799999999956,
+      "z": 1.0008399999999982,
+      "yaw": 0,
+      "low": true,
+      "near": "talk to Toby",
+      "held": false,
+      "walk": true,
+      "spots": [
+        "talk to Toby"
+      ],
+      "keys": [],
+      "rack": 0,
+      "calls": 14,
+      "triangles": 23816,
+      "dialogue": false
+    },
+    "interaction": {
+      "speaker": "Toby",
+      "line": "\u201cThey started themselves at 3:17. Been idling ever since.\u201d",
+      "state": {
+        "chapter": 4,
+        "saved": "4",
+        "x": -2.7988799999999956,
+        "z": 1.0008399999999982,
+        "yaw": 0,
+        "low": true,
+        "near": null,
+        "held": true,
+        "walk": true,
+        "spots": [],
+        "keys": [],
+        "rack": 0,
+        "calls": 14,
+        "triangles": 23816,
+        "dialogue": true
+      }
+    },
+    "asset": {
+      "revision": "170",
+      "low": true,
+      "calls": 18,
+      "triangles": 206,
+      "camera": [
+        -3.5,
+        1.75,
+        -8.7
+      ],
+      "rack": 0
+    },
+    "errors": [],
+    "failedResponses": [],
+    "blockedExternal": []
+  },
+  {
+    "phase": "candidate",
+    "mode": "desktop",
+    "chromium": "158.0.8127.0",
+    "start": {
+      "chapter": 4,
+      "saved": "4",
+      "x": 0,
+      "z": 5.2,
+      "yaw": 0,
+      "low": false,
+      "near": null,
+      "held": false,
+      "walk": true,
+      "spots": [],
+      "keys": [],
+      "rack": 3,
+      "calls": 32,
+      "triangles": 60264,
+      "dialogue": false
+    },
+    "forward": {
+      "chapter": 4,
+      "saved": "4",
+      "x": 0,
+      "z": 0.5808400000000051,
+      "yaw": 0,
+      "low": false,
+      "near": null,
+      "held": false,
+      "walk": true,
+      "spots": [
+        "talk to Toby"
+      ],
+      "keys": [],
+      "rack": 3,
+      "calls": 20,
+      "triangles": 60120,
+      "dialogue": false
+    },
+    "side": {
+      "chapter": 4,
+      "saved": "4",
+      "x": -2.94,
+      "z": 0.5808400000000051,
+      "yaw": 0,
+      "low": false,
+      "near": "talk to Toby",
+      "held": false,
+      "walk": true,
+      "spots": [
+        "talk to Toby"
+      ],
+      "keys": [],
+      "rack": 3,
+      "calls": 27,
+      "triangles": 60204,
+      "dialogue": false
+    },
+    "interaction": {
+      "speaker": "Toby",
+      "line": "\u201cThey started themselves at 3:17. Been idling ever since.\u201d",
+      "state": {
+        "chapter": 4,
+        "saved": "4",
+        "x": -2.94,
+        "z": 0.5808400000000051,
+        "yaw": 0,
+        "low": false,
+        "near": null,
+        "held": true,
+        "walk": true,
+        "spots": [],
+        "keys": [],
+        "rack": 3,
+        "calls": 27,
+        "triangles": 60204,
+        "dialogue": true
+      }
+    },
+    "asset": {
+      "revision": "170",
+      "low": false,
+      "calls": 20,
+      "triangles": 386,
+      "camera": [
+        -8.9,
+        1.75,
+        -8.1
+      ],
+      "rack": 3
+    },
+    "errors": [],
+    "failedResponses": [],
+    "blockedExternal": []
+  },
+  {
+    "phase": "candidate",
+    "mode": "touch",
+    "chromium": "158.0.8127.0",
+    "start": {
+      "chapter": 4,
+      "saved": "4",
+      "x": 0,
+      "z": 5.2,
+      "yaw": 0,
+      "low": true,
+      "near": null,
+      "held": false,
+      "walk": true,
+      "spots": [],
+      "keys": [],
+      "rack": 3,
+      "calls": 16,
+      "triangles": 21838,
+      "dialogue": false
+    },
+    "forward": {
+      "chapter": 4,
+      "saved": "4",
+      "x": 0,
+      "z": 1.1402799999999982,
+      "yaw": 0,
+      "low": true,
+      "near": null,
+      "held": false,
+      "walk": true,
+      "spots": [
+        "talk to Toby"
+      ],
+      "keys": [],
+      "rack": 3,
+      "calls": 12,
+      "triangles": 21800,
+      "dialogue": false
+    },
+    "side": {
+      "chapter": 4,
+      "saved": "4",
+      "x": -4.059720000000001,
+      "z": 1.1402799999999982,
+      "yaw": 0,
+      "low": true,
+      "near": "talk to Toby",
+      "held": false,
+      "walk": true,
+      "spots": [
+        "talk to Toby"
+      ],
+      "keys": [],
+      "rack": 3,
+      "calls": 12,
+      "triangles": 21800,
+      "dialogue": false
+    },
+    "interaction": {
+      "speaker": "Toby",
+      "line": "\u201cThey started themselves at 3:17. Been idling ever since.\u201d",
+      "state": {
+        "chapter": 4,
+        "saved": "4",
+        "x": -4.059720000000001,
+        "z": 1.1402799999999982,
+        "yaw": 0,
+        "low": true,
+        "near": null,
+        "held": true,
+        "walk": true,
+        "spots": [],
+        "keys": [],
+        "rack": 3,
+        "calls": 12,
+        "triangles": 21800,
+        "dialogue": true
+      }
+    },
+    "asset": {
+      "revision": "170",
+      "low": true,
+      "calls": 20,
+      "triangles": 386,
+      "camera": [
+        -3.5,
+        1.75,
+        -8.7
+      ],
+      "rack": 3
+    },
+    "errors": [],
+    "failedResponses": [],
+    "blockedExternal": []
+  }
+]
