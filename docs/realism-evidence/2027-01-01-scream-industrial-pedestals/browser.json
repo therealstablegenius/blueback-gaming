@@ -1,0 +1,1098 @@
+[
+  {
+    "label": "baseline",
+    "viewport": "desktop",
+    "browser": "158.0.8127.0",
+    "initial": {
+      "chapter": 6,
+      "scenario": null,
+      "phase": "playing",
+      "paused": false,
+      "health": 100,
+      "player": {
+        "x": 0,
+        "y": 0,
+        "z": 15
+      },
+      "enemyMode": "patrol",
+      "objectives": [
+        false,
+        false
+      ],
+      "escapeTrial": false,
+      "escapeProgress": 0,
+      "simulation": null,
+      "rescue": {
+        "x": -5,
+        "y": 0,
+        "z": -7
+      },
+      "frameCalls": 107,
+      "triangles": 15744,
+      "surreal": {
+        "resources": 12,
+        "mixers": 1,
+        "objects": 3,
+        "elapsed": 0,
+        "disposed": false
+      },
+      "trackedSurrealResources": 12,
+      "gpuObjects": {
+        "geometries": 81,
+        "textures": 4,
+        "programs": 11
+      },
+      "contextLost": false
+    },
+    "moved": {
+      "chapter": 6,
+      "scenario": null,
+      "phase": "playing",
+      "paused": false,
+      "health": 100,
+      "player": {
+        "x": 2.1865300000000047,
+        "y": 0,
+        "z": 11.925000000000015
+      },
+      "enemyMode": "patrol",
+      "objectives": [
+        false,
+        false
+      ],
+      "escapeTrial": false,
+      "escapeProgress": 0,
+      "simulation": null,
+      "rescue": {
+        "x": -5,
+        "y": 0,
+        "z": -7
+      },
+      "frameCalls": 103,
+      "triangles": 15588,
+      "surreal": {
+        "resources": 12,
+        "mixers": 1,
+        "objects": 3,
+        "elapsed": 0,
+        "disposed": false
+      },
+      "trackedSurrealResources": 12,
+      "gpuObjects": {
+        "geometries": 81,
+        "textures": 4,
+        "programs": 11
+      },
+      "contextLost": false
+    },
+    "reentered": {
+      "chapter": 8,
+      "scenario": null,
+      "phase": "playing",
+      "paused": false,
+      "health": 100,
+      "player": {
+        "x": 2.1184699999999883,
+        "y": 0,
+        "z": 11.993060000000021
+      },
+      "enemyMode": "patrol",
+      "objectives": [
+        false,
+        false
+      ],
+      "escapeTrial": false,
+      "escapeProgress": 0,
+      "simulation": null,
+      "rescue": {
+        "x": -5,
+        "y": 0,
+        "z": -7
+      },
+      "frameCalls": 97,
+      "triangles": 15542,
+      "surreal": {
+        "resources": 18,
+        "mixers": 1,
+        "objects": 3,
+        "elapsed": 0,
+        "disposed": false
+      },
+      "trackedSurrealResources": 18,
+      "gpuObjects": {
+        "geometries": 84,
+        "textures": 5,
+        "programs": 11
+      },
+      "contextLost": false
+    },
+    "restored": {
+      "chapter": 8,
+      "scenario": null,
+      "phase": "playing",
+      "paused": false,
+      "health": 100,
+      "player": {
+        "x": 0,
+        "y": 0,
+        "z": 15
+      },
+      "enemyMode": "patrol",
+      "objectives": [
+        false,
+        false
+      ],
+      "escapeTrial": false,
+      "escapeProgress": 0,
+      "simulation": null,
+      "rescue": {
+        "x": -5,
+        "y": 0,
+        "z": -7
+      },
+      "frameCalls": 100,
+      "triangles": 15650,
+      "surreal": {
+        "resources": 18,
+        "mixers": 1,
+        "objects": 3,
+        "elapsed": 0.21670000000000122,
+        "disposed": false
+      },
+      "trackedSurrealResources": 18,
+      "gpuObjects": {
+        "geometries": 81,
+        "textures": 5,
+        "programs": 11
+      },
+      "contextLost": false
+    },
+    "fixture": {
+      "6": {
+        "calls": 60,
+        "triangles": 3096,
+        "geometries": 33,
+        "camera": [
+          0.9211462162939321,
+          3.469446951953614e-18,
+          -0.38921671111011213,
+          0,
+          -0.057923702016380835,
+          0.988864119768157,
+          -0.13708609477210135,
+          0,
+          0.3848824404309581,
+          0.14882121029997045,
+          0.9108884423532675,
+          0,
+          10.8,
+          1.48,
+          13.55,
+          1
+        ],
+        "projection": [
+          1.3668692277195307,
+          0,
+          0,
+          0,
+          0,
+          2.050303841579296,
+          0,
+          0,
+          0,
+          0,
+          -1.002002002002002,
+          -1,
+          0,
+          0,
+          -0.20020020020020018,
+          0
+        ],
+        "webgl": "WebGL 2.0 (OpenGL ES 3.0 Chromium)",
+        "lost": false
+      },
+      "8": {
+        "calls": 48,
+        "triangles": 2952,
+        "geometries": 30,
+        "camera": [
+          0.9211462162939321,
+          3.469446951953614e-18,
+          -0.38921671111011213,
+          0,
+          -0.057923702016380835,
+          0.988864119768157,
+          -0.13708609477210135,
+          0,
+          0.3848824404309581,
+          0.14882121029997045,
+          0.9108884423532675,
+          0,
+          10.8,
+          1.48,
+          13.55,
+          1
+        ],
+        "projection": [
+          1.3668692277195307,
+          0,
+          0,
+          0,
+          0,
+          2.050303841579296,
+          0,
+          0,
+          0,
+          0,
+          -1.002002002002002,
+          -1,
+          0,
+          0,
+          -0.20020020020020018,
+          0
+        ],
+        "webgl": "WebGL 2.0 (OpenGL ES 3.0 Chromium)",
+        "lost": false
+      }
+    },
+    "voiceRequests": [
+      [
+        200,
+        "6.mp3"
+      ],
+      [
+        200,
+        "8.mp3"
+      ],
+      [
+        200,
+        "8.mp3"
+      ]
+    ],
+    "errors": [],
+    "httpErrors": [],
+    "externalRequests": []
+  },
+  {
+    "label": "baseline",
+    "viewport": "touch",
+    "browser": "158.0.8127.0",
+    "initial": {
+      "chapter": 6,
+      "scenario": null,
+      "phase": "playing",
+      "paused": false,
+      "health": 100,
+      "player": {
+        "x": 0,
+        "y": 0,
+        "z": 15
+      },
+      "enemyMode": "patrol",
+      "objectives": [
+        false,
+        false
+      ],
+      "escapeTrial": false,
+      "escapeProgress": 0,
+      "simulation": null,
+      "rescue": {
+        "x": -5,
+        "y": 0,
+        "z": -7
+      },
+      "frameCalls": 93,
+      "triangles": 15324,
+      "surreal": {
+        "resources": 12,
+        "mixers": 1,
+        "objects": 3,
+        "elapsed": 0,
+        "disposed": false
+      },
+      "trackedSurrealResources": 12,
+      "gpuObjects": {
+        "geometries": 74,
+        "textures": 4,
+        "programs": 11
+      },
+      "contextLost": false
+    },
+    "moved": {
+      "chapter": 6,
+      "scenario": null,
+      "phase": "playing",
+      "paused": false,
+      "health": 100,
+      "player": {
+        "x": 2.460409999999994,
+        "y": 0,
+        "z": 11.583470000000002
+      },
+      "enemyMode": "patrol",
+      "objectives": [
+        false,
+        false
+      ],
+      "escapeTrial": false,
+      "escapeProgress": 0,
+      "simulation": null,
+      "rescue": {
+        "x": -5,
+        "y": 0,
+        "z": -7
+      },
+      "frameCalls": 92,
+      "triangles": 15240,
+      "surreal": {
+        "resources": 12,
+        "mixers": 1,
+        "objects": 3,
+        "elapsed": 0,
+        "disposed": false
+      },
+      "trackedSurrealResources": 12,
+      "gpuObjects": {
+        "geometries": 76,
+        "textures": 4,
+        "programs": 11
+      },
+      "contextLost": false
+    },
+    "reentered": {
+      "chapter": 8,
+      "scenario": null,
+      "phase": "playing",
+      "paused": false,
+      "health": 100,
+      "player": {
+        "x": 2.596939999999991,
+        "y": 0,
+        "z": 11.44653000000001
+      },
+      "enemyMode": "patrol",
+      "objectives": [
+        false,
+        false
+      ],
+      "escapeTrial": false,
+      "escapeProgress": 0,
+      "simulation": null,
+      "rescue": {
+        "x": -5,
+        "y": 0,
+        "z": -7
+      },
+      "frameCalls": 79,
+      "triangles": 14788,
+      "surreal": {
+        "resources": 18,
+        "mixers": 1,
+        "objects": 3,
+        "elapsed": 0,
+        "disposed": false
+      },
+      "trackedSurrealResources": 18,
+      "gpuObjects": {
+        "geometries": 79,
+        "textures": 5,
+        "programs": 11
+      },
+      "contextLost": false
+    },
+    "restored": {
+      "chapter": 8,
+      "scenario": null,
+      "phase": "playing",
+      "paused": false,
+      "health": 100,
+      "player": {
+        "x": 0,
+        "y": 0,
+        "z": 15
+      },
+      "enemyMode": "patrol",
+      "objectives": [
+        false,
+        false
+      ],
+      "escapeTrial": false,
+      "escapeProgress": 0,
+      "simulation": null,
+      "rescue": {
+        "x": -5,
+        "y": 0,
+        "z": -7
+      },
+      "frameCalls": 81,
+      "triangles": 15180,
+      "surreal": {
+        "resources": 18,
+        "mixers": 1,
+        "objects": 3,
+        "elapsed": 0.08340000000000054,
+        "disposed": false
+      },
+      "trackedSurrealResources": 18,
+      "gpuObjects": {
+        "geometries": 71,
+        "textures": 4,
+        "programs": 11
+      },
+      "contextLost": false
+    },
+    "fixture": {
+      "6": {
+        "calls": 48,
+        "triangles": 2772,
+        "geometries": 27,
+        "camera": [
+          0.9211462162939321,
+          3.469446951953614e-18,
+          -0.38921671111011213,
+          0,
+          -0.057923702016380835,
+          0.988864119768157,
+          -0.13708609477210135,
+          0,
+          0.3848824404309581,
+          0.14882121029997045,
+          0.9108884423532675,
+          0,
+          10.8,
+          1.48,
+          13.55,
+          1
+        ],
+        "projection": [
+          3.89032010966328,
+          0,
+          0,
+          0,
+          0,
+          2.050303841579296,
+          0,
+          0,
+          0,
+          0,
+          -1.002002002002002,
+          -1,
+          0,
+          0,
+          -0.20020020020020018,
+          0
+        ],
+        "webgl": "WebGL 2.0 (OpenGL ES 3.0 Chromium)",
+        "lost": false
+      },
+      "8": {
+        "calls": 36,
+        "triangles": 2628,
+        "geometries": 24,
+        "camera": [
+          0.9211462162939321,
+          3.469446951953614e-18,
+          -0.38921671111011213,
+          0,
+          -0.057923702016380835,
+          0.988864119768157,
+          -0.13708609477210135,
+          0,
+          0.3848824404309581,
+          0.14882121029997045,
+          0.9108884423532675,
+          0,
+          10.8,
+          1.48,
+          13.55,
+          1
+        ],
+        "projection": [
+          3.89032010966328,
+          0,
+          0,
+          0,
+          0,
+          2.050303841579296,
+          0,
+          0,
+          0,
+          0,
+          -1.002002002002002,
+          -1,
+          0,
+          0,
+          -0.20020020020020018,
+          0
+        ],
+        "webgl": "WebGL 2.0 (OpenGL ES 3.0 Chromium)",
+        "lost": false
+      }
+    },
+    "voiceRequests": [
+      [
+        200,
+        "6.mp3"
+      ],
+      [
+        200,
+        "8.mp3"
+      ],
+      [
+        200,
+        "8.mp3"
+      ]
+    ],
+    "errors": [],
+    "httpErrors": [],
+    "externalRequests": []
+  },
+  {
+    "label": "candidate",
+    "viewport": "desktop",
+    "browser": "158.0.8127.0",
+    "initial": {
+      "chapter": 6,
+      "scenario": null,
+      "phase": "playing",
+      "paused": false,
+      "health": 100,
+      "player": {
+        "x": 0,
+        "y": 0,
+        "z": 15
+      },
+      "enemyMode": "patrol",
+      "objectives": [
+        false,
+        false
+      ],
+      "escapeTrial": false,
+      "escapeProgress": 0,
+      "simulation": null,
+      "rescue": {
+        "x": -5,
+        "y": 0,
+        "z": -7
+      },
+      "frameCalls": 108,
+      "triangles": 16608,
+      "surreal": {
+        "resources": 12,
+        "mixers": 1,
+        "objects": 3,
+        "elapsed": 0,
+        "disposed": false
+      },
+      "trackedSurrealResources": 12,
+      "gpuObjects": {
+        "geometries": 82,
+        "textures": 4,
+        "programs": 12
+      },
+      "contextLost": false
+    },
+    "moved": {
+      "chapter": 6,
+      "scenario": null,
+      "phase": "playing",
+      "paused": false,
+      "health": 100,
+      "player": {
+        "x": 2.186529999999997,
+        "y": 0,
+        "z": 11.924999999999999
+      },
+      "enemyMode": "patrol",
+      "objectives": [
+        false,
+        false
+      ],
+      "escapeTrial": false,
+      "escapeProgress": 0,
+      "simulation": null,
+      "rescue": {
+        "x": -5,
+        "y": 0,
+        "z": -7
+      },
+      "frameCalls": 104,
+      "triangles": 16452,
+      "surreal": {
+        "resources": 12,
+        "mixers": 1,
+        "objects": 3,
+        "elapsed": 0,
+        "disposed": false
+      },
+      "trackedSurrealResources": 12,
+      "gpuObjects": {
+        "geometries": 82,
+        "textures": 4,
+        "programs": 12
+      },
+      "contextLost": false
+    },
+    "reentered": {
+      "chapter": 8,
+      "scenario": null,
+      "phase": "playing",
+      "paused": false,
+      "health": 100,
+      "player": {
+        "x": 2.0500000000000003,
+        "y": 0,
+        "z": 11.924999999999999
+      },
+      "enemyMode": "patrol",
+      "objectives": [
+        false,
+        false
+      ],
+      "escapeTrial": false,
+      "escapeProgress": 0,
+      "simulation": null,
+      "rescue": {
+        "x": -5,
+        "y": 0,
+        "z": -7
+      },
+      "frameCalls": 98,
+      "triangles": 16406,
+      "surreal": {
+        "resources": 18,
+        "mixers": 1,
+        "objects": 3,
+        "elapsed": 0,
+        "disposed": false
+      },
+      "trackedSurrealResources": 18,
+      "gpuObjects": {
+        "geometries": 85,
+        "textures": 5,
+        "programs": 12
+      },
+      "contextLost": false
+    },
+    "restored": {
+      "chapter": 8,
+      "scenario": null,
+      "phase": "playing",
+      "paused": false,
+      "health": 100,
+      "player": {
+        "x": 0,
+        "y": 0,
+        "z": 15
+      },
+      "enemyMode": "patrol",
+      "objectives": [
+        false,
+        false
+      ],
+      "escapeTrial": false,
+      "escapeProgress": 0,
+      "simulation": null,
+      "rescue": {
+        "x": -5,
+        "y": 0,
+        "z": -7
+      },
+      "frameCalls": 101,
+      "triangles": 16514,
+      "surreal": {
+        "resources": 18,
+        "mixers": 1,
+        "objects": 3,
+        "elapsed": 0.09989999999999964,
+        "disposed": false
+      },
+      "trackedSurrealResources": 18,
+      "gpuObjects": {
+        "geometries": 82,
+        "textures": 5,
+        "programs": 12
+      },
+      "contextLost": false
+    },
+    "fixture": {
+      "6": {
+        "calls": 61,
+        "triangles": 3960,
+        "geometries": 34,
+        "camera": [
+          0.9211462162939321,
+          3.469446951953614e-18,
+          -0.38921671111011213,
+          0,
+          -0.057923702016380835,
+          0.988864119768157,
+          -0.13708609477210135,
+          0,
+          0.3848824404309581,
+          0.14882121029997045,
+          0.9108884423532675,
+          0,
+          10.8,
+          1.48,
+          13.55,
+          1
+        ],
+        "projection": [
+          1.3668692277195307,
+          0,
+          0,
+          0,
+          0,
+          2.050303841579296,
+          0,
+          0,
+          0,
+          0,
+          -1.002002002002002,
+          -1,
+          0,
+          0,
+          -0.20020020020020018,
+          0
+        ],
+        "webgl": "WebGL 2.0 (OpenGL ES 3.0 Chromium)",
+        "lost": false
+      },
+      "8": {
+        "calls": 49,
+        "triangles": 3816,
+        "geometries": 31,
+        "camera": [
+          0.9211462162939321,
+          3.469446951953614e-18,
+          -0.38921671111011213,
+          0,
+          -0.057923702016380835,
+          0.988864119768157,
+          -0.13708609477210135,
+          0,
+          0.3848824404309581,
+          0.14882121029997045,
+          0.9108884423532675,
+          0,
+          10.8,
+          1.48,
+          13.55,
+          1
+        ],
+        "projection": [
+          1.3668692277195307,
+          0,
+          0,
+          0,
+          0,
+          2.050303841579296,
+          0,
+          0,
+          0,
+          0,
+          -1.002002002002002,
+          -1,
+          0,
+          0,
+          -0.20020020020020018,
+          0
+        ],
+        "webgl": "WebGL 2.0 (OpenGL ES 3.0 Chromium)",
+        "lost": false
+      }
+    },
+    "voiceRequests": [
+      [
+        200,
+        "6.mp3"
+      ],
+      [
+        200,
+        "8.mp3"
+      ],
+      [
+        200,
+        "8.mp3"
+      ]
+    ],
+    "errors": [],
+    "httpErrors": [],
+    "externalRequests": []
+  },
+  {
+    "label": "candidate",
+    "viewport": "touch",
+    "browser": "158.0.8127.0",
+    "initial": {
+      "chapter": 6,
+      "scenario": null,
+      "phase": "playing",
+      "paused": false,
+      "health": 100,
+      "player": {
+        "x": 0,
+        "y": 0,
+        "z": 15
+      },
+      "enemyMode": "patrol",
+      "objectives": [
+        false,
+        false
+      ],
+      "escapeTrial": false,
+      "escapeProgress": 0,
+      "simulation": null,
+      "rescue": {
+        "x": -5,
+        "y": 0,
+        "z": -7
+      },
+      "frameCalls": 94,
+      "triangles": 16188,
+      "surreal": {
+        "resources": 12,
+        "mixers": 1,
+        "objects": 3,
+        "elapsed": 0,
+        "disposed": false
+      },
+      "trackedSurrealResources": 12,
+      "gpuObjects": {
+        "geometries": 75,
+        "textures": 4,
+        "programs": 12
+      },
+      "contextLost": false
+    },
+    "moved": {
+      "chapter": 6,
+      "scenario": null,
+      "phase": "playing",
+      "paused": false,
+      "health": 100,
+      "player": {
+        "x": 2.4600000000000004,
+        "y": 0,
+        "z": 11.514999999999999
+      },
+      "enemyMode": "patrol",
+      "objectives": [
+        false,
+        false
+      ],
+      "escapeTrial": false,
+      "escapeProgress": 0,
+      "simulation": null,
+      "rescue": {
+        "x": -5,
+        "y": 0,
+        "z": -7
+      },
+      "frameCalls": 93,
+      "triangles": 16104,
+      "surreal": {
+        "resources": 12,
+        "mixers": 1,
+        "objects": 3,
+        "elapsed": 0,
+        "disposed": false
+      },
+      "trackedSurrealResources": 12,
+      "gpuObjects": {
+        "geometries": 77,
+        "textures": 4,
+        "programs": 12
+      },
+      "contextLost": false
+    },
+    "reentered": {
+      "chapter": 8,
+      "scenario": null,
+      "phase": "playing",
+      "paused": false,
+      "health": 100,
+      "player": {
+        "x": 2.596120000000003,
+        "y": 0,
+        "z": 11.583880000000011
+      },
+      "enemyMode": "patrol",
+      "objectives": [
+        false,
+        false
+      ],
+      "escapeTrial": false,
+      "escapeProgress": 0,
+      "simulation": null,
+      "rescue": {
+        "x": -5,
+        "y": 0,
+        "z": -7
+      },
+      "frameCalls": 81,
+      "triangles": 15700,
+      "surreal": {
+        "resources": 18,
+        "mixers": 1,
+        "objects": 3,
+        "elapsed": 0,
+        "disposed": false
+      },
+      "trackedSurrealResources": 18,
+      "gpuObjects": {
+        "geometries": 80,
+        "textures": 5,
+        "programs": 12
+      },
+      "contextLost": false
+    },
+    "restored": {
+      "chapter": 8,
+      "scenario": null,
+      "phase": "playing",
+      "paused": false,
+      "health": 100,
+      "player": {
+        "x": 0,
+        "y": 0,
+        "z": 15
+      },
+      "enemyMode": "patrol",
+      "objectives": [
+        false,
+        false
+      ],
+      "escapeTrial": false,
+      "escapeProgress": 0,
+      "simulation": null,
+      "rescue": {
+        "x": -5,
+        "y": 0,
+        "z": -7
+      },
+      "frameCalls": 82,
+      "triangles": 16044,
+      "surreal": {
+        "resources": 18,
+        "mixers": 1,
+        "objects": 3,
+        "elapsed": 0.1,
+        "disposed": false
+      },
+      "trackedSurrealResources": 18,
+      "gpuObjects": {
+        "geometries": 72,
+        "textures": 4,
+        "programs": 12
+      },
+      "contextLost": false
+    },
+    "fixture": {
+      "6": {
+        "calls": 49,
+        "triangles": 3636,
+        "geometries": 28,
+        "camera": [
+          0.9211462162939321,
+          3.469446951953614e-18,
+          -0.38921671111011213,
+          0,
+          -0.057923702016380835,
+          0.988864119768157,
+          -0.13708609477210135,
+          0,
+          0.3848824404309581,
+          0.14882121029997045,
+          0.9108884423532675,
+          0,
+          10.8,
+          1.48,
+          13.55,
+          1
+        ],
+        "projection": [
+          3.89032010966328,
+          0,
+          0,
+          0,
+          0,
+          2.050303841579296,
+          0,
+          0,
+          0,
+          0,
+          -1.002002002002002,
+          -1,
+          0,
+          0,
+          -0.20020020020020018,
+          0
+        ],
+        "webgl": "WebGL 2.0 (OpenGL ES 3.0 Chromium)",
+        "lost": false
+      },
+      "8": {
+        "calls": 37,
+        "triangles": 3492,
+        "geometries": 25,
+        "camera": [
+          0.9211462162939321,
+          3.469446951953614e-18,
+          -0.38921671111011213,
+          0,
+          -0.057923702016380835,
+          0.988864119768157,
+          -0.13708609477210135,
+          0,
+          0.3848824404309581,
+          0.14882121029997045,
+          0.9108884423532675,
+          0,
+          10.8,
+          1.48,
+          13.55,
+          1
+        ],
+        "projection": [
+          3.89032010966328,
+          0,
+          0,
+          0,
+          0,
+          2.050303841579296,
+          0,
+          0,
+          0,
+          0,
+          -1.002002002002002,
+          -1,
+          0,
+          0,
+          -0.20020020020020018,
+          0
+        ],
+        "webgl": "WebGL 2.0 (OpenGL ES 3.0 Chromium)",
+        "lost": false
+      }
+    },
+    "voiceRequests": [
+      [
+        200,
+        "6.mp3"
+      ],
+      [
+        200,
+        "8.mp3"
+      ],
+      [
+        200,
+        "8.mp3"
+      ]
+    ],
+    "errors": [],
+    "httpErrors": [],
+    "externalRequests": []
+  }
+]

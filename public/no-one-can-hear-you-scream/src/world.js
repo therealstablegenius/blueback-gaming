@@ -104,7 +104,25 @@ export function makeWorld(lvl,positions){
    }
    for(const batch of [jars,lids]){batch.instanceMatrix.needsUpdate=true;batch.computeBoundingSphere();group.add(batch);}
   }
-  if(theme==='boiler'||theme==='foundry'){for(const x of [-7.8,7.8])for(const z of [-13,-4,10]){C(1.35,3.7,x,1.85,z,m.iron);obstacles.push({x,z,w:2.7,d:2.7,h:3.7});const p=C(.56,1.2,x,4,z,m.brass);moving.push(p);C(.3,3,x+1.5,2,z,m.brass);}}
+  if(theme==='boiler'||theme==='foundry'){
+   // Original fictional side cylinders already terminate 0.50 m above the floor.
+   // Give each a grounded, generic flanged pedestal within its existing footprint.
+   // One unit-cylinder batch, the existing iron finish, and no new collision.
+   const supports=new THREE.InstancedMesh(new THREE.CylinderGeometry(1,1,1,12),m.iron,18);
+   supports.name='industrial-side-cylinder-pedestals';const matrix=new THREE.Matrix4();let supportIndex=0;
+   const supportPart=(radius,h,x,y,z)=>{
+    matrix.makeScale(radius,h,radius).setPosition(x,y,z);
+    supports.setMatrixAt(supportIndex++,matrix);
+   };
+   for(const x of [-7.8,7.8])for(const z of [-13,-4,10]){
+    C(1.35,3.7,x,1.85,z,m.iron);obstacles.push({x,z,w:2.7,d:2.7,h:3.7});
+    const p=C(.56,1.2,x,4,z,m.brass);moving.push(p);C(.3,3,x+1.5,2,z,m.brass);
+    supportPart(.29,.09,x+1.5,.045,z);
+    supportPart(.18,.33,x+1.5,.255,z);
+    supportPart(.27,.08,x+1.5,.46,z);
+   }
+   supports.instanceMatrix.needsUpdate=true;supports.computeBoundingBox();supports.computeBoundingSphere();group.add(supports);
+  }
   if(theme==='sanctum'){
    // Original fictional fixed equipment stands: contact the floor and existing
    // observation-monitor underside without moving screens, tables or colliders.
