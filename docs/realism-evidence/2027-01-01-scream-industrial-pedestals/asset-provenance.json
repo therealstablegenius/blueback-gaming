@@ -1,0 +1,44 @@
+{
+  "asset": "fictional existing boiler/foundry side-cylinder pedestals",
+  "license": "Original procedural implementation for Blueback; no third-party geometry, image, code, texture or audio ingestion.",
+  "reference": {
+    "url": "https://www.phd-mfg.com/products/pipe-hangers-devices/pipe-supports/pipe-flange-support/",
+    "usage": "Conceptual reference for base/upright/flange support; no manufacturer dimensions, images, CAD or source copied. Fictional device is not an engineering design or certified support."
+  },
+  "scale": "authored title metric units",
+  "parts": [
+    {
+      "name": "base",
+      "radius_m": 0.29,
+      "height_m": 0.09,
+      "center_y_m": 0.045
+    },
+    {
+      "name": "shaft",
+      "radius_m": 0.18,
+      "height_m": 0.33,
+      "center_y_m": 0.255
+    },
+    {
+      "name": "top collar",
+      "radius_m": 0.27,
+      "height_m": 0.08,
+      "center_y_m": 0.46
+    }
+  ],
+  "pbr": {
+    "material": "existing iron",
+    "roughness": 0.6,
+    "metalness": 0.55,
+    "textureResolution": null,
+    "newTextureBytes": 0
+  },
+  "geometry": {
+    "format": "procedural Three.js r170 CylinderGeometry(1,1,1,12)",
+    "instancesPerScene": 18,
+    "trianglesPerScene": 864,
+    "batchesPerScene": 1,
+    "collision": "no changes to existing collision; all pedestals remain within original decorative side-cylinder footprint; no real physics simulation",
+    "quality": "same small batch across existing low/high/cinematic/auto profiles; no new device tiers or LOD; high and low scoped browser tested."
+  }
+}

@@ -1,0 +1,6 @@
+/health 200 https://bluebackgaming.com/health 2.899382s
+/kc-3d 200 https://bluebackgaming.com/casino-floor/kc-3d.html 2.348957s
+/truth-ave 200 https://bluebackgaming.com/casino-floor/truth-ave.html 2.708836s
+/the-don 200 https://bluebackgaming.com/the-don/index.html 2.385353s
+/no-one-can-hear-you-scream 200 https://bluebackgaming.com/no-one-can-hear-you-scream/index.html 2.531663s
+/ 200 https://bluebackgaming.com/ 2.197940s

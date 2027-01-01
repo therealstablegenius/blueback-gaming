@@ -1,0 +1,262 @@
+[
+  {
+    "chapter": 6,
+    "profile": "desktop",
+    "initial": {
+      "chapter": 6,
+      "scenario": "Boiler catwalk",
+      "phase": "playing",
+      "paused": false,
+      "health": 100,
+      "player": {
+        "x": 0,
+        "y": 0,
+        "z": 15
+      },
+      "enemyMode": "patrol",
+      "objectives": [
+        false,
+        false
+      ],
+      "escapeTrial": false,
+      "escapeProgress": 0,
+      "simulation": null,
+      "rescue": {
+        "x": -5,
+        "y": 0,
+        "z": -7
+      },
+      "frameCalls": 110,
+      "triangles": 16612,
+      "surreal": {
+        "resources": 12,
+        "mixers": 1,
+        "objects": 3,
+        "elapsed": 0,
+        "disposed": false
+      },
+      "trackedSurrealResources": 12,
+      "gpuObjects": {
+        "geometries": 74,
+        "textures": 4,
+        "programs": 11
+      },
+      "contextLost": false
+    },
+    "moved": {
+      "chapter": 6,
+      "scenario": "Boiler catwalk",
+      "phase": "playing",
+      "paused": false,
+      "health": 100,
+      "player": {
+        "x": 1.1615300000000044,
+        "y": 0,
+        "z": 15
+      },
+      "enemyMode": "patrol",
+      "objectives": [
+        false,
+        false
+      ],
+      "escapeTrial": false,
+      "escapeProgress": 0,
+      "simulation": null,
+      "rescue": {
+        "x": -5,
+        "y": 0,
+        "z": -7
+      },
+      "frameCalls": 110,
+      "triangles": 16612,
+      "surreal": {
+        "resources": 12,
+        "mixers": 1,
+        "objects": 3,
+        "elapsed": 0,
+        "disposed": false
+      },
+      "trackedSurrealResources": 12,
+      "gpuObjects": {
+        "geometries": 74,
+        "textures": 4,
+        "programs": 11
+      },
+      "contextLost": false
+    },
+    "paused": {
+      "chapter": 6,
+      "scenario": "Boiler catwalk",
+      "phase": "playing",
+      "paused": true,
+      "health": 100,
+      "player": {
+        "x": 1.1615300000000044,
+        "y": 0,
+        "z": 15
+      },
+      "enemyMode": "patrol",
+      "objectives": [
+        false,
+        false
+      ],
+      "escapeTrial": false,
+      "escapeProgress": 0,
+      "simulation": null,
+      "rescue": {
+        "x": -5,
+        "y": 0,
+        "z": -7
+      },
+      "frameCalls": 110,
+      "triangles": 16612,
+      "surreal": {
+        "resources": 12,
+        "mixers": 1,
+        "objects": 3,
+        "elapsed": 0,
+        "disposed": false
+      },
+      "trackedSurrealResources": 12,
+      "gpuObjects": {
+        "geometries": 74,
+        "textures": 4,
+        "programs": 11
+      },
+      "contextLost": false
+    },
+    "errors": [],
+    "failures": [],
+    "external": []
+  },
+  {
+    "chapter": 8,
+    "profile": "touch",
+    "initial": {
+      "chapter": 8,
+      "scenario": "Iron foundry",
+      "phase": "playing",
+      "paused": false,
+      "health": 100,
+      "player": {
+        "x": 0,
+        "y": 0,
+        "z": 15
+      },
+      "enemyMode": "patrol",
+      "objectives": [
+        false,
+        false
+      ],
+      "escapeTrial": false,
+      "escapeProgress": 0,
+      "simulation": null,
+      "rescue": {
+        "x": -5,
+        "y": 0,
+        "z": -7
+      },
+      "frameCalls": 84,
+      "triangles": 16048,
+      "surreal": {
+        "resources": 18,
+        "mixers": 1,
+        "objects": 3,
+        "elapsed": 0,
+        "disposed": false
+      },
+      "trackedSurrealResources": 18,
+      "gpuObjects": {
+        "geometries": 64,
+        "textures": 4,
+        "programs": 11
+      },
+      "contextLost": false
+    },
+    "moved": {
+      "chapter": 8,
+      "scenario": "Iron foundry",
+      "phase": "playing",
+      "paused": false,
+      "health": 100,
+      "player": {
+        "x": 1.5034699999999954,
+        "y": 0,
+        "z": 15
+      },
+      "enemyMode": "patrol",
+      "objectives": [
+        false,
+        false
+      ],
+      "escapeTrial": false,
+      "escapeProgress": 0,
+      "simulation": null,
+      "rescue": {
+        "x": -5,
+        "y": 0,
+        "z": -7
+      },
+      "frameCalls": 86,
+      "triangles": 16072,
+      "surreal": {
+        "resources": 18,
+        "mixers": 1,
+        "objects": 3,
+        "elapsed": 0,
+        "disposed": false
+      },
+      "trackedSurrealResources": 18,
+      "gpuObjects": {
+        "geometries": 66,
+        "textures": 5,
+        "programs": 11
+      },
+      "contextLost": false
+    },
+    "paused": {
+      "chapter": 8,
+      "scenario": "Iron foundry",
+      "phase": "playing",
+      "paused": true,
+      "health": 100,
+      "player": {
+        "x": 1.5034699999999954,
+        "y": 0,
+        "z": 15
+      },
+      "enemyMode": "patrol",
+      "objectives": [
+        false,
+        false
+      ],
+      "escapeTrial": false,
+      "escapeProgress": 0,
+      "simulation": null,
+      "rescue": {
+        "x": -5,
+        "y": 0,
+        "z": -7
+      },
+      "frameCalls": 86,
+      "triangles": 16072,
+      "surreal": {
+        "resources": 18,
+        "mixers": 1,
+        "objects": 3,
+        "elapsed": 0,
+        "disposed": false
+      },
+      "trackedSurrealResources": 18,
+      "gpuObjects": {
+        "geometries": 66,
+        "textures": 5,
+        "programs": 11
+      },
+      "contextLost": false
+    },
+    "errors": [],
+    "failures": [],
+    "external": []
+  }
+]
