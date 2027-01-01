@@ -72,6 +72,17 @@
  *           before body-to-ENU transform. Optional thrustVecMomentArm produces body moments from offset thrust line.
  *           Defaults (all 0) preserve exact prior short-run/lockstep. Advances vectored-thrust GNC, high-alpha/low-speed
  *           control authority, STOVL edge-case robustness, zero-GC, determinism, model/controller separation.
+ *  - v6.26: Restored command inputs dropped in the v6.13–v6.25 rewrites (the design verified in the
+ *           Azure-validation restore, 2b258fd8): autopilotEngaged + a per-step GNC step, manual
+ *           command force/torque (this.force / this.torque) combined with externalForce, and the
+ *           ground datum clamp (groundHeight, default 0). this.force / this.torque are pure
+ *           inputs again — the kernel never overwrites them; step() snapshots the step's command
+ *           into preallocated scratch, and the total force / aero torque the solver computes are
+ *           published on the new totalForce / totalTorque arrays instead. (v6.25 wrote the totals
+ *           into the input arrays, which is why no consumer could safely command the kernel:
+ *           a stale total would feed back as next-step input.) Defaults (autopilot off, zero
+ *           command, datum 0) preserve exact prior lockstep for the externalForce consumers
+ *           (jet, paramotor, KC-3D, Truth Ave), which never set a command.
  * ============================================================================
  */
 
@@ -286,9 +297,15 @@ export class HyperAerospaceCore {
     this._k3 = new Float64Array(13);
     this._k4 = new Float64Array(13);
     this._tmp = new Float64Array(13);
-    this.force = new Float64Array(3);
+    this.force = new Float64Array(3); // manual command force (ENU, N): a pure input, set before step(); the kernel never overwrites it
+    this.autopilotEngaged = false; // v6.26 restored: when true, step() runs the GNC step and flies gnc.cmdForce/cmdTorque instead of the manual command
+    this.groundHeight = 0.0; // v6.26 restored: ground datum (state[1] units); step() clamps altitude to it and zeroes a downward vertical velocity there
+    this._cmdForce = new Float64Array(3); // per-step command snapshot (zero-GC scratch, never an input surface)
+    this._cmdTorque = new Float64Array(3);
+    this.totalForce = new Float64Array(3); // v6.26: the solver's total force (ENU, N), published here instead of overwriting the force input
+    this.totalTorque = new Float64Array(3); // v6.26: the solver's aero/CG torque (N·m), published here instead of overwriting the torque input
     this.telemetry = new Float64Array(6); // v5.x compatibility surface, updated at the end of step(): [0] altitude MSL, [1] speed, [2] Mach, [3] qBar, [4] vertical accel in g, [5] deterministic state hash. Paramotor, jet and KC-3D flight consumers read telemetry[5] — the v6 rewrite dropped this array and every one of them threw on its first airborne step.
-    this.torque = new Float64Array(3);
+    this.torque = new Float64Array(3); // manual command torque (N·m): a pure input, set before step(); the kernel never overwrites it
     this.externalForce = new Float64Array(3);
     this.externalForceBodyFrame = false;
     this.wind = new Float64Array(3);
@@ -392,6 +409,12 @@ export class HyperAerospaceCore {
       fy *= scale;
       fz *= scale;
     }
+    // v6.26 restored command force: the per-step snapshot (GNC when the autopilot is engaged,
+    // otherwise the manual this.force command) is world-space ENU and combines with the
+    // external force above. Zero command preserves exact prior lockstep.
+    fx += this._cmdForce[0];
+    fy += this._cmdForce[1];
+    fz += this._cmdForce[2];
     fy -= this.mass * g;
     const vx = s[3], vy = s[4], vz = s[5];
 
@@ -565,12 +588,12 @@ export class HyperAerospaceCore {
     fy += this.mass * corY;
     fz += this.mass * corZ;
 
-    this.force[0] = fx;
-    this.force[1] = fy;
-    this.force[2] = fz;
-    this.torque[0] = aeroTx;
-    this.torque[1] = aeroTy;
-    this.torque[2] = aeroTz;
+    this.totalForce[0] = fx;
+    this.totalForce[1] = fy;
+    this.totalForce[2] = fz;
+    this.totalTorque[0] = aeroTx;
+    this.totalTorque[1] = aeroTy;
+    this.totalTorque[2] = aeroTz;
 
     // Integrate rates (angular velocity from torque / inertia)
     outK[0] = vx;
@@ -586,12 +609,36 @@ export class HyperAerospaceCore {
     outK[7] = 0.5 * (qw * p + qy * r - qz * qq);
     outK[8] = 0.5 * (qw * qq + qz * p - qx * r);
     outK[9] = 0.5 * (qw * r + qx * qq - qy * p);
-    outK[10] = this.torque[0] * invIx;
-    outK[11] = this.torque[1] * invIy;
-    outK[12] = this.torque[2] * invIz;
+    // v6.26 restored command torque: the per-step snapshot (GNC when engaged, otherwise the
+    // manual this.torque command) adds to the aero/CG moments above. Zero command preserves
+    // exact prior lockstep.
+    outK[10] = (this._cmdTorque[0] + aeroTx) * invIx;
+    outK[11] = (this._cmdTorque[1] + aeroTy) * invIy;
+    outK[12] = (this._cmdTorque[2] + aeroTz) * invIz;
   }
 
   step() {
+    // v6.26 restored GNC step + command snapshot: hold one command across all four RK4 stages.
+    // With the autopilot engaged the guidance law runs once, from the current state, and its
+    // command flies the step; otherwise the manual this.force / this.torque command is used.
+    // The input arrays themselves are never written by the kernel, so a command a host sets
+    // once stays set until the host changes it.
+    if (this.autopilotEngaged) {
+      this.gnc.computeGuidance(this.state, this.mass, this.maxThrust);
+      this._cmdForce[0] = this.gnc.cmdForce[0];
+      this._cmdForce[1] = this.gnc.cmdForce[1];
+      this._cmdForce[2] = this.gnc.cmdForce[2];
+      this._cmdTorque[0] = this.gnc.cmdTorque[0];
+      this._cmdTorque[1] = this.gnc.cmdTorque[1];
+      this._cmdTorque[2] = this.gnc.cmdTorque[2];
+    } else {
+      this._cmdForce[0] = this.force[0];
+      this._cmdForce[1] = this.force[1];
+      this._cmdForce[2] = this.force[2];
+      this._cmdTorque[0] = this.torque[0];
+      this._cmdTorque[1] = this.torque[1];
+      this._cmdTorque[2] = this.torque[2];
+    }
     this.geodesy.computeLocalOmega(this._omega);
     this._evalDerivative(this.state, this._k1);
     for (let i = 0; i < 13; i++) this._tmp[i] = this.state[i] + 0.5 * this.dt * this._k1[i];
@@ -602,6 +649,18 @@ export class HyperAerospaceCore {
     this._evalDerivative(this._tmp, this._k4);
     for (let i = 0; i < 13; i++) {
       this.state[i] += (this.dt / 6.0) * (this._k1[i] + 2*this._k2[i] + 2*this._k3[i] + this._k4[i]);
+    }
+    // v6.26 restored ground contact: the datum stops a fall — altitude clamps to groundHeight
+    // and a downward vertical velocity zeroes there, before the fixed-point latch so the
+    // published state and hash are the grounded ones. Clear the residual carry on the
+    // constrained axes so the latch cannot drift off the datum.
+    if (this.state[1] <= this.groundHeight) {
+      this.state[1] = this.groundHeight;
+      this.residualFixed[1] = 0n;
+      if (this.state[4] < 0.0) {
+        this.state[4] = 0.0;
+        this.residualFixed[4] = 0n;
+      }
     }
     if (this.normalizeQuat) {
       const qw = this.state[6], qx = this.state[7], qy = this.state[8], qz = this.state[9];

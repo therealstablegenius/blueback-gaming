@@ -36,8 +36,8 @@ floorFiles.push(...[
   'truth-rental', 'truth-rig-visual', 'truth-trucks-memory', 'truth-world-paths',
 ].map(name => 'truth-logistics/' + name + '.js'));
 floorFiles.push('kc-precinct-hq.js'); // KCPD Headquarters in KC-3D (Howard, 2026-12-28): the precinct HQ set piece at Locust & E 12th — ON THE BEAT dispatch origin, the Chief's office over the door; its kc3d/precinct assets ride the kc3d recursive copy
-floorFiles.push('kc-visiphone-dock.js'); // Visiphone tab in KC-3D (Howard, 2026-12-31): kc-3d.js imports it, so the build needs it
 floorFiles.push('kc-bigblue-dock.js'); // Big Blue dock for KC-3D (Howard, 2026-12-31): the Fish button's framed panel for Big Blue, the map's fishing sim; the game itself ships from public/big-blue/
+floorFiles.push('kc-visiphone-dock.js'); // Visiphone dock for KC-3D (Howard, 2027-01-01): the Visiphone tab's framed panel for the Blueback Visiphone video phone, dynamically imported by kc-3d.js; without this entry the build refuses outright
 floorFiles.push('discovery-narration.js','simkit-core.js'); // R7: the Discovery Flight, fully narrated — its narration module, and the SimKit core it and chamber-sims.js import
 floorFiles.push('bb-credits.js','bb-cosmetic-shop.js','cosmetic-shop.html'); // the Vanity Shop (monetization layer): shared play-credit wallet + vanity-only cosmetic shop + its floor page
 // Existing /court-3d and /dump-sim redirects must land on complete pages.
