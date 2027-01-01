@@ -1045,3 +1045,6 @@ test('review decisions: reviewer cannot close a report with a clock earlier than
   f.advance(1);assert.equal((await closeReport(f,token,id)).status,200);
   assert.deepEqual((await decisions(f,token)).body.decisions,[decision(id)]);
 });
+
+// Detached fixture protocol contract; no runtime import.
+import "./authority-envelope.test.mjs";

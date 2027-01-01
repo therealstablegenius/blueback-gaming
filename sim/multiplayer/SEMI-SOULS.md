@@ -219,3 +219,72 @@ authorized aggregate sources only. Illustrative sensitivity, **not forecast or a
 times assumed $15 membership = $150 incremental gross/month; assumed $50 monthly marginal test
 operations leaves $100 before staff, fees, refunds and taxes. Actual volumes, adoption, operating
 cost and revenue unknown; no pricing, telemetry, purchases or payment activation authorized.
+
+## Increment 8 — detached synthetic authority / event-envelope review (Jan 1, 2027)
+
+**HOLD — development only.** Proposed contract to coordinate with #229 (life), #230
+(economy) and #234 (cognition); not an adopted canonical schema. This module is not
+imported by the sandbox server or any game. No mapped world, shared runtime, state
+migration, storage adapter, payment, actual actor identity, user data, media, provider,
+network or production change. Existing checkpoints, maps and assets remain intact.
+
+- A test-only independently supplied scope consists of fixture world, owner, actor and
+  producer labels plus a trusted-*in-the-fixture* logical tick. All four labels must
+  match independently on both the checkpoint and candidate. Fixture prefixes and
+  bounded strings are mandatory; real user IDs, arbitrary metadata, report IDs, free
+  text, coordinates, currencies and actual wage/authorization events are not part of
+  this format. It is not authentication; the caller is trusted test code, not a player.
+- One bounded synthetic stream, a strictly increasing sequence and nondecreasing
+  fixture tick. The only kind is nonpayable practice observation, with a fixed
+  activity allowlist. The event ID deterministically binds all four labels and sequence;
+  the SHA-256 envelope digest binds the full fixed payload and prior digest.
+  A versioned, replay-validated checkpoint starts at a scope-specific genesis.
+  Hashes are ordinary integrity checks, not signatures or protection against an
+  attacker who controls the whole log; do not infer tamper-proof identity.
+- Read-only review rejects foreign context/checkpoint/envelope, mismatched IDs or
+  payload, broken lineage, missing state, sequence gap/conflict, older/future clock,
+  and stale expected digest. Exact retries after JSON round trip and later entries are
+  no-ops. The 32-entry cap holds new observations without pruning existing entries.
+  Both same-parent forks can be individually eligible; neither is selected, and
+  reviewing one against a hypothetical projection of the other detects conflict.
+- A valid review returns detached proposed checkpoint and expected revision/digest
+  only. Every outcome explicitly denies write, delivery and payment authority.
+  It does not create a real receipt, choose a winner, mutate the original checkpoint
+  or apply a side effect. Actual identity/consent renewal, common world/clock/owner
+  mapping, multi-producer conflict rules, cancellation/reissue, an authenticated atomic
+  latest-checkpoint CAS and dedup/outbox/consumer permission remain joint gates.
+  Economy journal #250 remains sole prospective economy authority; detached life
+  review #244 chooses no winner; neither is consumed or imported here.
+
+### Evidence / release status
+Pinned parent 20ae59318bd77febd35f004978421656231823e0 (all 16 multiplayer input
+blobs matched), native Node 24.24.0: 60/60 existing focused cases. Candidate:
+71/71 via `node --test --test-timeout=15000 sim/multiplayer/sandbox.test.mjs`
+(11 new contract tests; 0 failed/skipped); both parent and candidate
+`node sim/multiplayer/demo.mjs` confirm identical snapshot and receipt after restart.
+The separate exact-main a68684a05f08a8ff2098f665b4ab09910fb6d934 reference passed
+3/3 selected existing KC grid/address/tile-edge fixture tests using five
+byte-verified source files. No new map acquisition or offline expansion: existing
+fixture only; not production playability. Main was 333 commits ahead of the draft
+merge base at intake. Latest observed Azure push failed; #347 at 10:37 CST reports
+22/34 services, 0/5 browser smokes, 31/200 sampled missing and no republish.
+An earlier independent observer reached ten public endpoints; scope retains
+read-only diagnosis and does not infer global outage or authorize a restore.
+Map worker disabled; current main monitor report-only, shared production Worker
+workflow manual reviewed-SHA only. Older draft's deploy/restore workflow definitions
+remain unchanged and do not match this branch push or focused PR event.
+Full current-main build, graphics, visual, audio, security/integration,
+desktop/mobile map boot/movement/navigation/assets/WebGL recovery and separate
+Howard approval remain HOLD. #225 historic failed full gate not waived; #227 dev-only.
+
+All six capability slices remain limited development tests, none production verified.
+Next: solicit compatible review status/identity/clock naming from #229/#230/#234;
+do not integrate transport or delivery without an agreed contract and safeguards.
+After approval, compare two-seat consented practice completion and disconnect recovery
+against the original single-seat baseline; report only aggregate authorized CCU,
+D7/D30, invites, creator retention and conversion. All actual values and operating
+costs remain unknown; no collection or spend. Illustrative, not revenue or forecast:
+if 500 eligible monthly paired visitors and an assumed 2 percentage-point incremental
+conversion at assumed $15/month, gross increment is $150/month; hypothetical
+$75 incremental ops leaves $75 before staff, fees, taxes and refunds.
+No price, purchase, checkout, deployment or charge authorized.
