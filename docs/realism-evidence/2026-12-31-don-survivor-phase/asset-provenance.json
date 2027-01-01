@@ -1,0 +1,13 @@
+{
+  "scope": "existing fictional civilian presentation only",
+  "asset": "Original authored civilian character rig, existing procedural PBR materials and existing ring",
+  "source": "public/the-don/character-rig.js and render.js at 772572bc9569976e3db29e7db19f1c24b12a1a00",
+  "newAssetImports": [],
+  "newTextureBytes": 0,
+  "newTriangles": 0,
+  "perCivilianMarker": {"meshes":52,"triangles":16144},
+  "scale": "Existing fictional arena units; no species, motion-capture or measured-human calibration claimed",
+  "motion": "Authored deterministic start phases only; no capture or external model",
+  "quality": "Existing desktop/mobile tier retained; same actual render counts in paired captures",
+  "audio": "29 previously approved source-matched Git blobs untouched; no music or synthesis used"
+}

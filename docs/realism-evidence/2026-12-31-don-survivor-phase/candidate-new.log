@@ -1,0 +1,19 @@
+✔ each existing survivor blinks independently without changing the shared rig budget (155.618496ms)
+ℹ {"episode":1,"civilians":3,"closed":[6,4,6],"sharedClosedFrames":0,"blinkPatterns":["2","1","0"],"cost":{"meshes":52,"triangles":16144}}
+ℹ {"episode":7,"civilians":4,"closed":[6,4,6,4],"sharedClosedFrames":0,"blinkPatterns":["3","2","1","0"],"cost":{"meshes":52,"triangles":16144}}
+✔ individual gait offsets are deterministic, distinct, preserve actual objective motion and grounded boots (407.477647ms)
+ℹ {"episode":1,"dt":0.016666666666666666,"distinct":209,"steady":209,"minimumBoot":0.008000021113579114,"maxLowerBoot":0.008824720442781861}
+ℹ {"episode":1,"dt":0.04,"distinct":87,"steady":87,"minimumBoot":0.00800020882429886,"maxLowerBoot":0.008822175436427215}
+ℹ {"episode":1,"dt":0.08,"distinct":43,"steady":43,"minimumBoot":0.008000312186754927,"maxLowerBoot":0.00882154812729398}
+ℹ {"episode":7,"dt":0.016666666666666666,"distinct":209,"steady":209,"minimumBoot":0.008000021113579114,"maxLowerBoot":0.008824720442781861}
+ℹ {"episode":7,"dt":0.04,"distinct":87,"steady":87,"minimumBoot":0.00800020882429886,"maxLowerBoot":0.008822175436427215}
+ℹ {"episode":7,"dt":0.08,"distinct":43,"steady":43,"minimumBoot":0.008000309556990257,"maxLowerBoot":0.00882154812729398}
+✔ hero and single-survivor authored phase, model budget and pose remain unchanged (459.680446ms)
+ℹ tests 3
+ℹ suites 0
+ℹ pass 3
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 1257.587738
