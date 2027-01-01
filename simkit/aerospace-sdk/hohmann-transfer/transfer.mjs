@@ -42,6 +42,12 @@ export function velocityAtFraction(t, fraction) {
   const rate=Math.sqrt(t.mu/t.a**3)/(1-t.e*Math.cos(E));
   return {vx:-t.a*Math.sin(E)*rate,vy:t.a*Math.sqrt(1-t.e*t.e)*Math.cos(E)*rate};
 }
+// Original ideal two-body gravity vector, in m/s²; no trajectory or guidance data.
+export function gravityAtFraction(t, fraction) {
+  const {x,y,radius}=atFraction(t,fraction);
+  const magnitude=t.mu/radius**2;
+  return {ax:-magnitude*x/radius,ay:-magnitude*y/radius};
+}
 export const TIERS=Object.freeze({mobile:24,medium:48,high:96});
 export function sampleArc(t,tier='medium'){
   const n=TIERS[tier];if(!Object.hasOwn(TIERS,tier))throw new RangeError('Unknown quality');

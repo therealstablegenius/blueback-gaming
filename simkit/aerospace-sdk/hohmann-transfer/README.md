@@ -16,3 +16,8 @@ The earlier browser blocker was cleared with an existing local Chromium executab
 `node --test transfer.test.mjs velocity.test.mjs` and
 `CHROMIUM=/path/to/chromium python velocity-browser.py --root . --out ./velocity-shots --expect-vector`.
 See the sibling reserve evidence, including the baseline negative tests. No host renderer, live gallery or simulation integration is enabled by this addition.
+
+## Original gravity presentation (isolated follow-up)
+`gravityAtFraction(record, fraction)` returns the ideal inward acceleration in the synthetic plane in m/s². It uses Newtonian inverse-square gravity, not another imported routine. The dashed coral arrow is 56 SVG units per gravity magnitude at the smaller radius, on a separate scale from the violet velocity arrow. For the fixed classroom's 8,000 and 16,000 km radii the ideal magnitudes are 6.25 and 1.5625 m/s². No real ephemeris, external imagery, new dependency or shared engine integration.
+Reference: [NASA, Basics of Space Flight, Chapter 3: Gravity & Mechanics](https://science.nasa.gov/learn/basics-of-space-flight/chapter3-2/) (conceptual reference only; no content copied).
+Run `node --test transfer.test.mjs velocity.test.mjs gravity.test.mjs gravity-lab.test.mjs`. The new browser harness is `python gravity-browser.py --root . --out ./gravity-shots --expect-gravity`; actual browser verification remains pending on a host with Chromium.

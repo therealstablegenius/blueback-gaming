@@ -1,4 +1,4 @@
-import {atFraction,sampleArc,velocityAtFraction} from './transfer.mjs';
+import {atFraction,sampleArc,velocityAtFraction,gravityAtFraction} from './transfer.mjs';
 // Original scale diagram; no geography or third-party visual assets.
 export function diagram(t, fraction=0, tier='medium'){
   const scale=143/Math.max(t.ri,t.rf), cx=200, cy=162;
@@ -12,8 +12,15 @@ export function diagram(t, fraction=0, tier='medium'){
   const dx=vx*velocityScale,dy=-vy*velocityScale,tipX=x+dx,tipY=y+dy;
   const ux=dx/Math.hypot(dx,dy),uy=dy/Math.hypot(dx,dy);
   const arrowHead=[[tipX,tipY],[tipX-7*ux-4*uy,tipY-7*uy+4*ux],[tipX-7*ux+4*uy,tipY-7*uy-4*ux]].map(p=>p.map(f).join(',')).join(' ');
+  // Separate unit scale: 56 SVG units per gravity magnitude at the smaller radius.
+  const {ax,ay}=gravityAtFraction(t,fraction), gravity=Math.hypot(ax,ay);
+  const gravityScale=56/(t.mu/Math.min(t.ri,t.rf)**2);
+  const gx=ax*gravityScale,gy=-ay*gravityScale, gLength=Math.hypot(gx,gy);
+  const gtipX=x+gx,gtipY=y+gy, gux=gx/gLength,guy=gy/gLength;
+  const head=Math.min(6,gLength*.6), halfWidth=head*.5;
+  const gravityHead=[[gtipX,gtipY],[gtipX-head*gux-halfWidth*guy,gtipY-head*guy+halfWidth*gux],[gtipX-head*gux+halfWidth*guy,gtipY-head*guy-halfWidth*gux]].map(p=>p.map(f).join(',')).join(' ');
   const r1=f(t.ri*scale),r2=f(t.rf*scale);
-  return `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 332" font-family="system-ui, sans-serif" role="img" aria-label="Scaled circular departure and arrival orbits joined by a half-ellipse with a moving classroom spacecraft. Violet arrow shows its instantaneous velocity direction and relative speed.">
+  return `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 332" font-family="system-ui, sans-serif" role="img" aria-label="Scaled circular departure and arrival orbits joined by a half-ellipse with a moving classroom spacecraft. Violet arrow shows its instantaneous velocity direction and relative speed. Dashed coral arrow shows gravitational acceleration toward the focus.">
   <rect width="400" height="332" rx="9" fill="#0c1524"/>
   <circle cx="200" cy="162" r="${r1}" fill="none" stroke="#73c6e4" stroke-width="1.6" stroke-dasharray="4 4"/>
   <circle cx="200" cy="162" r="${r2}" fill="none" stroke="#8cb882" stroke-width="1.6"/>
@@ -22,6 +29,10 @@ export function diagram(t, fraction=0, tier='medium'){
   <g role="img" aria-label="Instantaneous velocity ${speed.toFixed(2)} metres per second">
     <line id="velocity-vector" x1="${f(x)}" y1="${f(y)}" x2="${f(tipX)}" y2="${f(tipY)}" stroke="#c4a9ff" stroke-width="2.5" stroke-linecap="round"/>
     <polygon points="${arrowHead}" fill="#c4a9ff"/>
+  </g>
+  <g role="img" aria-label="Gravitational acceleration ${gravity.toFixed(2)} metres per second squared toward the focus">
+    <line id="gravity-vector" x1="${f(x)}" y1="${f(y)}" x2="${f(gtipX)}" y2="${f(gtipY)}" stroke="#ff9e9e" stroke-width="2.3" stroke-dasharray="3 2" stroke-linecap="butt"/>
+    <polygon points="${gravityHead}" fill="#ff9e9e"/>
   </g>
   <circle cx="${f(x)}" cy="${f(y)}" r="4.5" fill="#ffffff" stroke="#f6bd64" stroke-width="2"/>
   <text x="14" y="313" font-size="12" fill="#73c6e4">Departure</text><text x="133" y="313" font-size="12" fill="#8cb882">Arrival</text><text x="247" y="313" font-size="12" fill="#f6bd64">Transfer arc</text>

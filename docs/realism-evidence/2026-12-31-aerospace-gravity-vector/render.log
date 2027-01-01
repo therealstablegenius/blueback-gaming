@@ -1,0 +1,33 @@
+{
+  "pairedUnchangedStates": 45,
+  "budgets": [
+    {
+      "scenario": "out",
+      "tier": "mobile",
+      "svgBytesBefore": 1830,
+      "svgBytesAfter": 2259,
+      "addedDescendants": 3
+    },
+    {
+      "scenario": "out",
+      "tier": "medium",
+      "svgBytesBefore": 2191,
+      "svgBytesAfter": 2620,
+      "addedDescendants": 3
+    },
+    {
+      "scenario": "in",
+      "tier": "mobile",
+      "svgBytesBefore": 1840,
+      "svgBytesAfter": 2269,
+      "addedDescendants": 3
+    },
+    {
+      "scenario": "in",
+      "tier": "medium",
+      "svgBytesBefore": 2210,
+      "svgBytesAfter": 2639,
+      "addedDescendants": 3
+    }
+  ]
+}
