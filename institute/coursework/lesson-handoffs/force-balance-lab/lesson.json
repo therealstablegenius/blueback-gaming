@@ -1,0 +1,237 @@
+{
+  "schemaVersion": 1,
+  "id": "BBU-STEM-017",
+  "version": "0.1.0-reserve",
+  "status": "written-reserve",
+  "studentReady": false,
+  "publishReady": false,
+  "title": "Force Balance: Push the Cart",
+  "subtitle": "Use one-dimensional force vectors to predict when motion changes.",
+  "audience": {
+    "grades": "6–8",
+    "level": "introductory",
+    "durationMinutes": 45
+  },
+  "prerequisites": [
+    "Read positive and negative numbers on a number line.",
+    "Identify a force as a push or pull represented by an arrow.",
+    "Compare greater than, less than, and equal quantities."
+  ],
+  "safetyAndScope": [
+    "Use the virtual cart first. A physical cart, if used, must stay slow, clear of people, and supervised by an instructor.",
+    "This is a one-dimensional educational model, not a vehicle, robotics, or safety qualification.",
+    "Do not infer a learner's physical ability, health, or professional readiness from a practice result."
+  ],
+  "alignment": {
+    "standard": "NGSS MS-PS2-2",
+    "boundary": "Horizontal one-dimensional force and motion reasoning; change one variable at a time; no trigonometry.",
+    "practice": "Plan and carry out an investigation by identifying an independent variable, dependent variable, control, tools, and evidence."
+  },
+  "outcomes": [
+    {
+      "id": "O1",
+      "measurable": "Draw or identify the net-force arrow for a one-dimensional cart when left and right forces are given."
+    },
+    {
+      "id": "O2",
+      "measurable": "Predict whether the cart's motion changes when the net force is zero or nonzero in at least four of five trials."
+    },
+    {
+      "id": "O3",
+      "measurable": "Use a labeled evidence table to distinguish force, mass, and observed change in motion."
+    },
+    {
+      "id": "O4",
+      "measurable": "State one limitation of the simplified model and one variable held constant."
+    }
+  ],
+  "sources": [
+    {
+      "title": "MS-PS2 Motion and Stability: Forces and Interactions",
+      "publisher": "Next Generation Science Standards",
+      "url": "https://www.nextgenscience.org/dci-arrangement/ms-ps2-motion-and-stability-forces-and-interactions",
+      "accessed": "2027-01-01",
+      "use": "One-dimensional force/motion boundary, balanced versus unbalanced forces, mass, reference frame, and investigation planning."
+    },
+    {
+      "title": "Classroom Combo: Rolling With Newton's Laws",
+      "publisher": "NASA STEM Engagement",
+      "url": "https://www.nasa.gov/stem-content/classroom-combo-rolling-with-newtons-laws/",
+      "accessed": "2027-01-01",
+      "use": "Age-appropriate context for mass, acceleration, force, and the limits of classroom models."
+    }
+  ],
+  "lesson": [
+    {
+      "heading": "1. Choose a reference direction",
+      "instruction": "Set right as positive and left as negative. Every force arrow needs a direction and a unit label. The cart's motion is described relative to this chosen track, not from an undefined viewpoint.",
+      "workedExample": "A 6 N push to the right is +6 N. A 4 N push to the left is -4 N.",
+      "check": "What sign represents a 3 N force to the left?",
+      "answer": "-3 N."
+    },
+    {
+      "heading": "2. Find the net force",
+      "instruction": "Add the signed forces along the track. Net force is the combined effect of the forces in the model: Fnet = Fright + Fleft. Equal opposite forces make zero net force; unequal forces make a nonzero net force.",
+      "workedExample": "For +8 N and -8 N, Fnet = 0 N. For +8 N and -3 N, Fnet = +5 N.",
+      "check": "A cart has +10 N and -6 N. What is Fnet?",
+      "answer": "+4 N, toward the right."
+    },
+    {
+      "heading": "3. Predict a change in motion",
+      "instruction": "In this lesson, a zero net force means the model does not change the cart's velocity. A nonzero net force means the model changes velocity toward the net-force direction. Do not say that a nonzero force instantly tells the final speed; the time step and mass also matter.",
+      "workedExample": "A cart moving right with Fnet = 0 N keeps the same modeled velocity. A cart with Fnet = -5 N has a modeled velocity change toward the left.",
+      "check": "If a stationary cart has Fnet = 0 N, what does this model predict?",
+      "answer": "It remains stationary in the model."
+    },
+    {
+      "heading": "4. Change one variable",
+      "instruction": "Run paired trials. Hold the cart mass and time step constant while changing only the right-hand push. Then hold the push constant while changing mass. Record input forces, mass, predicted net force, observed velocity change, and the variable held constant.",
+      "check": "Why change one variable at a time?",
+      "answer": "It makes the evidence easier to connect to the variable being tested."
+    },
+    {
+      "heading": "5. Explain the evidence",
+      "instruction": "A scientific claim must name the net force, the observed change, and the model limitation. For example: “With +6 N and -2 N, the net force was +4 N, and the cart's modeled velocity changed rightward; the model does not include every real friction or measurement effect.”",
+      "check": "What three parts should a trial explanation contain?",
+      "answer": "The net force, the observed change, and a limitation or condition."
+    }
+  ],
+  "workedExamples": [
+    {
+      "prompt": "A 2 kg cart receives +12 N and -12 N for one time step. Predict the net force and motion change.",
+      "reasoning": "The forces cancel: +12 + (-12) = 0 N. The model keeps the cart's velocity unchanged.",
+      "answer": "Net force 0 N; no modeled change in velocity."
+    },
+    {
+      "prompt": "A 2 kg cart receives +12 N and -4 N. Predict the net-force direction.",
+      "reasoning": "Fnet = +12 + (-4) = +8 N.",
+      "answer": "The net force points right; the model changes velocity rightward."
+    },
+    {
+      "prompt": "Two carts receive the same +6 N net force. Cart A is 1 kg and Cart B is 3 kg. What is a safe qualitative conclusion?",
+      "reasoning": "The standard says greater mass needs greater force for the same change; the model therefore predicts a smaller change for the heavier cart when other conditions are held constant.",
+      "answer": "Cart A should show the larger modeled change in velocity; exact values require the model's declared time step and units."
+    }
+  ],
+  "activeLab": {
+    "task": "Complete five virtual trials: two balanced, two unbalanced with opposite directions, and one mass comparison.",
+    "controls": [
+      "right-force slider: 0–12 N",
+      "left-force slider: 0–12 N",
+      "cart-mass selector: 1, 2, or 3 kg",
+      "run-one-time-step button",
+      "reset-trial button",
+      "show-net-force toggle"
+    ],
+    "evidenceFields": [
+      "trial",
+      "right force",
+      "left force",
+      "mass",
+      "predicted net force",
+      "observed velocity change",
+      "variable held constant",
+      "limitation"
+    ],
+    "keyboardAlternative": "Tab reaches each control; arrow keys change sliders; Enter runs a step; the evidence table is editable without the canvas.",
+    "nonVisualAlternative": "A text table lists the current forces, mass, net force, and observed change. The same trial can be completed without relying on color, animation, or canvas position.",
+    "successCondition": "All five rows contain labels, at least four predictions match the model, and each explanation names one controlled variable."
+  },
+  "remediation": {
+    "trigger": "If fewer than 5 of 6 practice items are correct or either critical item is missed.",
+    "steps": [
+      "Rewrite rightward forces as positive and leftward forces as negative.",
+      "Solve two signed-force examples with the net-force line visible.",
+      "Repeat one balanced and one unbalanced trial with mass held constant.",
+      "Use the sentence frame: “The net force was __, so the modeled velocity __; I held __ constant.”"
+    ],
+    "retryRule": "Retry with a fresh force set after targeted feedback; retain only the current device-local attempt."
+  },
+  "assessment": {
+    "formId": "BBU-STEM-017-FORM-A",
+    "type": "formative",
+    "items": [
+      {
+        "id": 1,
+        "prompt": "A cart has +7 N and -7 N. What is the net force?",
+        "choices": ["0 N", "+14 N", "-14 N", "+7 N"],
+        "answer": "0 N",
+        "rationale": "Equal opposite forces sum to zero.",
+        "critical": true
+      },
+      {
+        "id": 2,
+        "prompt": "A cart has +9 N and -3 N. Which direction is the net force?",
+        "choices": ["Left", "Right", "Neither because the cart is moving", "Up"],
+        "answer": "Right",
+        "rationale": "The signed sum is +6 N, so the net force is rightward.",
+        "critical": true
+      },
+      {
+        "id": 3,
+        "prompt": "Which variable is a control in a paired mass comparison?",
+        "choices": ["The cart mass", "The net force", "The table color", "The learner name"],
+        "answer": "The net force",
+        "rationale": "To compare mass, hold the net force and other conditions constant.",
+        "critical": false
+      },
+      {
+        "id": 4,
+        "prompt": "What does this model predict for a stationary cart with zero net force?",
+        "choices": ["It remains stationary", "It instantly moves right", "It changes color", "It gains mass"],
+        "answer": "It remains stationary",
+        "rationale": "With zero net force, the model does not change velocity.",
+        "critical": false
+      },
+      {
+        "id": 5,
+        "prompt": "Which evidence claim is appropriately limited?",
+        "choices": ["The trial proves every real cart behaves identically", "The model showed a rightward velocity change for the configured forces", "The score certifies driving ability", "The result diagnoses a learner"],
+        "answer": "The model showed a rightward velocity change for the configured forces",
+        "rationale": "The evidence supports the configured model transition only.",
+        "critical": false
+      },
+      {
+        "id": 6,
+        "prompt": "Why record the variable held constant?",
+        "choices": ["To hide an error", "To connect the outcome to the variable being tested", "To collect a name", "To replace a measurement"],
+        "answer": "To connect the outcome to the variable being tested",
+        "rationale": "Controls make a comparison interpretable.",
+        "critical": false
+      }
+    ],
+    "mastery": "At least 5/6 on one complete attempt, including items 1 and 2; otherwise assign remediation. This is formative practice, not accreditation or professional qualification."
+  },
+  "narration": {
+    "transcriptPath": "narration.txt",
+    "cues": [
+      "Pause after each direction word.",
+      "Say the sign before the number.",
+      "Read the evidence-table headers in order."
+    ],
+    "durationTargetMinutes": 4,
+    "generatedAudio": false
+  },
+  "accessibility": {
+    "transcriptIncluded": true,
+    "keyboardPath": true,
+    "nonVisualTableAlternative": true,
+    "colorOnlyInformation": false,
+    "focusAndStatusRequirements": [
+      "visible focus",
+      "text status for each trial",
+      "no canvas-only control",
+      "error message tied to the relevant field"
+    ]
+  },
+  "privacy": {
+    "learnerData": "device-local practice only",
+    "namesEmailsTelemetry": false,
+    "syntheticTestingOnly": true
+  },
+  "integration": {
+    "courseIdBasis": "BBU-STEM-017 is assigned for this reserve handoff after checking the currently open STEM inventory; it is not a claim that the full catalog is complete.",
+    "simulatorRoom": "Keep the force-vector lab action-only. Link to the formal assessment outside the room.",
+    "status": "reserve for independent content, browser, mobile, keyboard, transcript, and privacy QA"
+  }
+}
