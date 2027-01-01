@@ -1,0 +1,11 @@
+✔ survivors wear one continuous original cloth shirt instead of an overlapping armor plate; both forearms use the same cloth (76.178009ms)
+ℹ {"meshes":1,"vertices":429,"triangles":704,"forearm":[["b08e65",0.88],["b08e65",0.88]],"chest":["b08e65"]}
+✔ civilian shirt and cuffs follow the existing torso and arm articulation; both hero torso constructions stay distinct (218.85224ms)
+ℹ tests 2
+ℹ suites 0
+ℹ pass 2
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 796.452607

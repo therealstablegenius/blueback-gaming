@@ -827,6 +827,30 @@ function buildProfileShoe(ankle,boot,side,rings,segments,name,roughness){
 function buildDonShoe(ankle,boot,side){
   return buildProfileShoe(ankle,boot,side,DON_SHOE_RINGS,32,'don-shoe',.66);
 }
+// Original civilian shirt: keep the prior arena-scale chest silhouette, but
+// sculpt its forward volume into one cloth surface rather than layering an
+// armored oval over an ordinary shirt. Local extra samples resolve a subtle
+// center placket without a texture, additional mesh or per-frame work.
+function buildCivilianShirt(chest,cloth){
+  const width=32,height=12,geo=new T.SphereGeometry(1,width,height);
+  const p=geo.attributes.position,colors=new Float32Array(p.count*3);
+  for(let i=0;i<p.count;i++){
+    const y=p.getY(i),radial=Math.sqrt(Math.max(0,1-y*y));
+    const phi=2*Math.PI*remapSpan((i%(width+1))/width,6/32,10/32,.235,.265);
+    const x=-Math.cos(phi)*radial,z=Math.sin(phi)*radial;
+    const front=Math.max(0,z),volume=.245*z+.020*front*front*(1-y*y);
+    p.setXYZ(i,.39*x,.51*y,volume);
+    const placket=front>.1 ? .15*Math.exp(-((x/.042)**2))*Math.max(0,1-y*y) : 0;
+    const tone=1-placket;
+    colors.set([tone,tone,tone],i*3);
+  }
+  geo.setAttribute('color',new T.BufferAttribute(colors,3));
+  geo.computeVertexNormals();geo.computeBoundingBox();geo.computeBoundingSphere();
+  const fabric=cloth.clone();fabric.vertexColors=true;
+  const shirt=mesh(chest,geo,fabric,0,.39,0);
+  shirt.name='civilian-tailored-shirt';
+  return shirt;
+}
 export function buildCharacterRig(don=false,civilian=false,civilianSlot=0){
   // Only existing survivor markers opt into these authored pose phases.
   // No randomness, per-frame allocation, new geometry, or change to core motion.
@@ -838,8 +862,11 @@ export function buildCharacterRig(don=false,civilian=false,civilianSlot=0){
   // the oversized prototype head. Root position and arena-unit gameplay are unchanged.
   body.scale.setScalar(1.125);
   const cloth=mat(civilian?0xb08e65:don?0x273343:0x4d5549,.88),armor=mat(don?0x354552:0x41483d,.73),pants=mat(don?0x253442:0x383c35,.88),boot=mat(0x1b2226,.62),skin=mat(don?0xe1b18d:0xb98b70,.73),skinShadow=mat(don?0xd19c80:0xaa8068,.82),hair=mat(don?0xc7a16b:0x332d27,.68),hairLight=mat(don?0xe4c58b:0x4a3e35,.72),white=mat(0xe8e7dd,.64),dark=mat(0x212b2d,.44),tie=mat(0x9d2933,.76),lip=mat(don?0xb97668:0x935d54,.72);
-  const torso=ell(chest,cloth,0,.39,0,.39,.51,.224,20);torso.scale.z=.245;
-  ell(chest,don?cloth:armor,0,.39,.075,.338,.35,.19);
+  if(civilian)buildCivilianShirt(chest,cloth);
+  else{
+    const torso=ell(chest,cloth,0,.39,0,.39,.51,.224,20);torso.scale.z=.245;
+    ell(chest,don?cloth:armor,0,.39,.075,.338,.35,.19);
+  }
   block(chest,boot,0,.0,.01,.61,.15,.43);
   if(!don)taper(chest,skin,0,.92,0,.105,.132,.15);
   if(don)buildSuitFront(chest,cloth,white,tie);
@@ -903,7 +930,7 @@ export function buildCharacterRig(don=false,civilian=false,civilianSlot=0){
       ell(shoulder,cloth,0,-.045,0,.132,.143,.134);
       taper(shoulder,cloth,0,-.18,0,.118,.105,.36);
       ell(elbow,cloth,0,0,0,.104,.105,.105);
-      taper(elbow,armor,0,-.165,0,.092,.087,.33);
+      taper(elbow,cloth,0,-.165,0,.092,.087,.33);
     }else garments.push(weightedGarment(chest,shoulder,elbow,SLEEVE_RINGS,.36,.11,cloth,armor.color,'sleeve',don?side:0));
     const wrist=group(elbow,0,-.33,0);
     if(civilian){
