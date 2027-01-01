@@ -1,0 +1,33 @@
+{
+  "parent": "9b1df93bd28203290ca0a6f54c12188f15dc5ed8",
+  "main": "ebf488c9b438061f3b1434f9c0df81b0bfd8cd05",
+  "checked": [
+    ".github/workflows/anatomy-build.yml",
+    ".github/workflows/badly-book-props-reserve.yml",
+    ".github/workflows/court-audit-gate.yml",
+    ".github/workflows/deploy-azure.yml",
+    ".github/workflows/deploy-casino.yml",
+    ".github/workflows/graphics-aerospace-npc.yml",
+    ".github/workflows/graphics-bullet-cab.yml",
+    ".github/workflows/graphics-domino-inspect.yml",
+    ".github/workflows/graphics-doobe-classroom.yml",
+    ".github/workflows/graphics-floor-domino.yml",
+    ".github/workflows/graphics-gate.yml",
+    ".github/workflows/graphics-i70-focus.yml",
+    ".github/workflows/graphics-i70-road-wear.yml",
+    ".github/workflows/graphics-live.yml",
+    ".github/workflows/graphics-truth-modal.yml",
+    ".github/workflows/homes-worker.yml",
+    ".github/workflows/in-the-margin.yml",
+    ".github/workflows/kc-municipal-release.yml",
+    ".github/workflows/london-gauge.yml",
+    ".github/workflows/map-worker.yml",
+    ".github/workflows/misfits-two-preview-gate.yml",
+    ".github/workflows/monitor.yml",
+    ".github/workflows/reserve-voices.yml",
+    ".github/workflows/scream-release-gate.yml",
+    ".github/workflows/the-don-release-gate.yml",
+    ".github/workflows/voice-worker.yml"
+  ],
+  "summary": "No push trigger matches realism/badly-pendant-20270101-1147. Scheduled/dispatch workflows not triggered; deploy-casino and reserve voices main only; Azure main/azure-**, voice worker voices; production map/casino not changed. Draft PR against parent reserve rather than main, new scoped read-only QA uses standard ubuntu runner; no production credentials/deploy. graphics-live PR check may run and remains independent."
+}

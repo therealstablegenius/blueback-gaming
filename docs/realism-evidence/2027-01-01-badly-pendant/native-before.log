@@ -1,0 +1,20 @@
+✔ a thousand cues, a hundred for each module, no two the same (21.530189ms)
+✔ the cook: minding it is clean, ignoring it is not, and the fly stops the clock (81.102896ms)
+✔ the light: stopping or cover hides you, running in the open does not (8.874045ms)
+✔ roadblocks always leave a way through (1.207831ms)
+✔ all four endings can be reached, by the choices they describe (11.292964ms)
+✔ the words teach nothing and borrow nothing (3.538974ms)
+✔ every written line has a voice, a recording, and nobody else's voice (59.206945ms)
+✔ voices take turns: a card waits for a warning, a warning never talks over a card, and Go on cuts the line (27.736694ms)
+metrics {"count":160,"intersect":0,"tableGap":1.449137920772614e-8,"layerGap":3.5390257835388184e-8,"supportDrift":0,"offTable":0,"bookOverlap":0,"triangles":1920,"instances":1}
+✔ same layer blocks have no solid intersections; stay on tabletop and clear the open book (6.632215ms)
+✔ all base and upper blocks maintain physical contact plus aligned support (2.445706ms)
+✔ same 160-instance budget, original PBR material and geometry, stable refill and shrink (45.178867ms)
+ℹ tests 11
+ℹ suites 0
+ℹ pass 11
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 543.378107

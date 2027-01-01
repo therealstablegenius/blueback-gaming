@@ -1,0 +1,48 @@
+{
+  "asset": "original chapter 4 hanging pendant support",
+  "type": "procedural mesh in title-local existing chapter",
+  "license": "original code in user's repository; no third-party asset ingested",
+  "references": [
+    {
+      "url": "https://solais.com/wp-content/uploads/productdownloads/Solais-NDR-InstallInstructions.pdf#page=2",
+      "use": "public component-order reference only; no design or imagery imported"
+    },
+    {
+      "url": "https://www.barnlight.com/var/attachments/product/61455/INS-0006_-_Stem_Mount_Pendant_Heavy_Duty_Canopy_-_Rev_C.pdf#page=1",
+      "use": "public mounting arrangement reference only"
+    }
+  ],
+  "nominal_units": "existing room game meters; synthetic",
+  "dimensions": {
+    "beam": [
+      8.9,
+      0.32,
+      0.22
+    ],
+    "canopy": {
+      "diameter": 0.22,
+      "height": 0.06
+    },
+    "stem": {
+      "diameter": 0.024,
+      "height": 0.78
+    },
+    "socket": {
+      "diameter": 0.1,
+      "height": 0.1
+    }
+  },
+  "triangles": 156,
+  "meshes": 4,
+  "materials": 1,
+  "pbr": {
+    "color": "0x4b4540",
+    "roughness": 0.66,
+    "metalness": 0.45
+  },
+  "textures": null,
+  "lod": "same low-poly budget across tiers",
+  "collision": "decorative overhead only; no existing player collision change",
+  "source": "axiom0-casino/floor/badly-broken.js",
+  "spend": "no paid asset or service acquired"
+}
