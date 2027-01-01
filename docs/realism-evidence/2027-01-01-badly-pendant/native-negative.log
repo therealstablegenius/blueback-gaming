@@ -1,0 +1,53 @@
+pendant metrics {"parts":0,"unsupportedBulbToWallTop":0.9100000441074374,"beamWallGap":null,"beamCanopyGap":null,"canopyStemGap":null,"stemSocketGap":null,"socketBulbGap":null,"mountTriangles":0}
+✖ original room lamp mount connects both existing walls to the bulb (1.800543ms)
+✖ bulb, source lighting, table, material and draw budget stay consistent (1.412408ms)
+ℹ tests 2
+ℹ suites 0
+ℹ pass 0
+ℹ fail 2
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 399.094554
+
+✖ failing tests:
+
+test at tests/badly-pendant/contact.test.mjs:40:1
+✖ original room lamp mount connects both existing walls to the bulb (1.800543ms)
+  AssertionError [ERR_ASSERTION]: Expected values to be strictly equal:
+  
+  0 !== 4
+  
+      at TestContext.<anonymous> (file:///workspace/scratch/03a965307762/work/tests/badly-pendant/contact.test.mjs:42:10)
+      at Test.runInAsyncScope (node:internal/test_runner/test:882:14)
+      at Test.run (node:internal/test_runner/test:1432:25)
+      at Test.start (node:internal/test_runner/test:1292:17)
+      at startSubtestAfterBootstrap (node:internal/test_runner/harness:358:17) {
+    generatedMessage: true,
+    code: 'ERR_ASSERTION',
+    actual: 0,
+    expected: 4,
+    operator: 'strictEqual',
+    diff: 'simple'
+  }
+
+test at tests/badly-pendant/contact.test.mjs:53:1
+✖ bulb, source lighting, table, material and draw budget stay consistent (1.412408ms)
+  AssertionError [ERR_ASSERTION]: Expected values to be strictly equal:
+  
+  0 !== 4
+  
+      at TestContext.<anonymous> (file:///workspace/scratch/03a965307762/work/tests/badly-pendant/contact.test.mjs:58:10)
+      at Test.runInAsyncScope (node:internal/test_runner/test:882:14)
+      at Test.run (node:internal/test_runner/test:1432:25)
+      at Test.processPendingSubtests (node:internal/test_runner/test:1004:18)
+      at Test.postRun (node:internal/test_runner/test:1572:19)
+      at Test.run (node:internal/test_runner/test:1497:12)
+      at async startSubtestAfterBootstrap (node:internal/test_runner/harness:358:3) {
+    generatedMessage: true,
+    code: 'ERR_ASSERTION',
+    actual: 0,
+    expected: 4,
+    operator: 'strictEqual',
+    diff: 'simple'
+  }

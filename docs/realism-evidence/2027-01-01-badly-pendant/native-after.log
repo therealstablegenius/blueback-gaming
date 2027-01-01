@@ -1,0 +1,23 @@
+✔ a thousand cues, a hundred for each module, no two the same (16.711115ms)
+✔ the cook: minding it is clean, ignoring it is not, and the fly stops the clock (65.444483ms)
+✔ the light: stopping or cover hides you, running in the open does not (11.028902ms)
+✔ roadblocks always leave a way through (2.16328ms)
+✔ all four endings can be reached, by the choices they describe (2.482492ms)
+✔ the words teach nothing and borrow nothing (2.590764ms)
+✔ every written line has a voice, a recording, and nobody else's voice (50.042861ms)
+✔ voices take turns: a card waits for a warning, a warning never talks over a card, and Go on cuts the line (19.60031ms)
+metrics {"count":160,"intersect":0,"tableGap":1.449137920772614e-8,"layerGap":3.5390257835388184e-8,"supportDrift":0,"offTable":0,"bookOverlap":0,"triangles":1920,"instances":1}
+✔ same layer blocks have no solid intersections; stay on tabletop and clear the open book (1.416354ms)
+✔ all base and upper blocks maintain physical contact plus aligned support (0.213882ms)
+✔ same 160-instance budget, original PBR material and geometry, stable refill and shrink (23.65445ms)
+pendant metrics {"parts":4,"unsupportedBulbToWallTop":0.9100000441074374,"beamWallGap":-4.410743725813404e-8,"beamCanopyGap":4.246830886955877e-9,"canopyStemGap":-0.009999985024332858,"stemSocketGap":-0.009999986439943154,"socketBulbGap":-0.010000004321336853,"mountTriangles":156}
+✔ original room lamp mount connects both existing walls to the bulb (2.66735ms)
+✔ bulb, source lighting, table, material and draw budget stay consistent (1.285167ms)
+ℹ tests 13
+ℹ suites 0
+ℹ pass 13
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 478.248169
