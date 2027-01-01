@@ -3,6 +3,8 @@
  *  Range ~±2^31, precision 2^-32 (~0.23 nm). Use for position, velocity, attitude integration.
  *  All operations pure functions or in-place on provided buffers to avoid allocation in hot ticks.
  *  Model/controller separation: pure model step + external controller inputs.
+ *  v1.4: zero-GC ground-plane contact (clamp y=0, vertical damping, simple friction) for edge-case robustness;
+ *        tighter ISA density series/clamps for improved low-altitude troposphere fidelity.
  *  v1.3: zero-GC ISA troposphere density ratio + altitude-scaled quadratic drag for higher-fidelity aero;
  *        retains Newton sqrtApprox, 7th-order sinApprox, residual velocity carry, tighter validation.
  */
@@ -88,7 +90,7 @@ export function sqrtApprox(x) {
 
 /**
  * Approximate ISA troposphere density ratio (ρ/ρ0) for altitude (Q32.32 meters).
- * Exponential approximation exp(-h / 8500) via 4th-order series; clamps for edge cases.
+ * Exponential approximation exp(-h / 8500) via 5th-order series for tighter low-altitude fidelity; clamps for edge cases.
  * Zero allocation, deterministic. Sea-level = 1.0; useful for density-scaled drag/lift.
  */
 export function isaDensityRatio(altitude) {
@@ -99,11 +101,13 @@ export function isaDensityRatio(altitude) {
   const x2 = mul(x, x);
   const x3 = mul(x2, x);
   const x4 = mul(x2, x2);
+  const x5 = mul(x4, x);
   let ratio = add(FIXED_ONE, x);
   ratio = add(ratio, mul(x2, toFixed(0.5)));
   ratio = add(ratio, mul(x3, toFixed(1 / 6)));
   ratio = add(ratio, mul(x4, toFixed(1 / 24)));
-  return clamp(ratio, toFixed(0.15), FIXED_ONE);
+  ratio = add(ratio, mul(x5, toFixed(1 / 120)));
+  return clamp(ratio, toFixed(0.12), FIXED_ONE);
 }
 
 /**
@@ -163,9 +167,10 @@ export function cosApprox(x) {
  * dt: Q32.32
  * Mutates state in place. No GC — accelerations computed inline, no temporary arrays.
  * Optional residualVel: length-3 BigInt array for fractional carry (long-run frame-rate independence).
- * v1.3: density-scaled quadratic drag via ISA ratio for altitude-dependent aero fidelity (still zero-GC).
+ * Optional groundContact: if true, applies zero-GC y=0 plane (clamp, vertical damp, simple friction).
+ * v1.4: ground contact + tighter density for edge-case robustness and low-altitude fidelity (still zero-GC).
  */
-export function vehicleTick(state, inputs, dt, residualVel = null) {
+export function vehicleTick(state, inputs, dt, residualVel = null, groundContact = false) {
   const { pos, vel, yaw, pitch } = state;
   const thrust = inputs.thrust || 0n;
   const turn = inputs.turn || 0n;
@@ -217,6 +222,17 @@ export function vehicleTick(state, inputs, dt, residualVel = null) {
   integrateAxis(0, ax);
   integrateAxis(1, ay);
   integrateAxis(2, az);
+
+  // Zero-GC ground contact (optional, deterministic edge-case robustness)
+  if (groundContact && asSigned(pos[1]) < 0n) {
+    pos[1] = 0n;
+    // Damp vertical velocity (simple inelastic)
+    if (asSigned(vel[1]) < 0n) vel[1] = mul(vel[1], toFixed(0.3));
+    // Simple friction on horizontal components when in contact
+    const friction = toFixed(0.85);
+    vel[0] = mul(vel[0], friction);
+    vel[2] = mul(vel[2], friction);
+  }
 }
 
 /**
