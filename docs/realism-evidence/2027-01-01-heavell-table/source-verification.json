@@ -1,0 +1,307 @@
+{
+  "baseline": "bb1c1df87d79f72141491c16ed6ff343a4e42ee1",
+  "candidate": "ba6e07803eb3d2fb720499d48b2a7c9ddb439480",
+  "verified": [
+    {
+      "p": "dark_brick_basecolor.webp",
+      "sha": "1d330517aa5aa7af64ddb6ae5e1130988eed2680",
+      "expected": "1d330517aa5aa7af64ddb6ae5e1130988eed2680"
+    },
+    {
+      "p": "dark_brick_normal.webp",
+      "sha": "0862f1b5b1436d8d864f538e28e8cf62a6e26329",
+      "expected": "0862f1b5b1436d8d864f538e28e8cf62a6e26329"
+    },
+    {
+      "p": "dark_brick_orm.webp",
+      "sha": "dc5422b9ad1b62b2cff77933ac28abeeaa48f165",
+      "expected": "dc5422b9ad1b62b2cff77933ac28abeeaa48f165"
+    },
+    {
+      "p": "limestone_basecolor.webp",
+      "sha": "1d4233a4ea08574f8f4701741b6d6841a7dffb35",
+      "expected": "1d4233a4ea08574f8f4701741b6d6841a7dffb35"
+    },
+    {
+      "p": "limestone_normal.webp",
+      "sha": "8489bd9806523f7f5af373c21bfd71e30cc1a84d",
+      "expected": "8489bd9806523f7f5af373c21bfd71e30cc1a84d"
+    },
+    {
+      "p": "limestone_orm.webp",
+      "sha": "fcf08eb1968b820b93289152ed0f7356de84a4ec",
+      "expected": "fcf08eb1968b820b93289152ed0f7356de84a4ec"
+    },
+    {
+      "p": "axiom0-casino/floor/bb-store.js",
+      "sha": "da2369de90617c624c6edbda79607064a383dd2c",
+      "expected": "da2369de90617c624c6edbda79607064a383dd2c"
+    },
+    {
+      "p": "axiom0-casino/floor/blueback-capstone.js",
+      "sha": "879431af08d4d3814a3168c477c7ce5ceb99d3ac",
+      "expected": "879431af08d4d3814a3168c477c7ce5ceb99d3ac"
+    },
+    {
+      "p": "axiom0-casino/floor/blueback-sigils.js",
+      "sha": "824746a14b0c354dc5fa459f57510d4a0a5c65c2",
+      "expected": "824746a14b0c354dc5fa459f57510d4a0a5c65c2"
+    },
+    {
+      "p": "axiom0-casino/floor/estate-equine.js",
+      "sha": "c0c162abee8bd13468de725ccfa265805a70c79d",
+      "expected": "c0c162abee8bd13468de725ccfa265805a70c79d"
+    },
+    {
+      "p": "axiom0-casino/floor/estate-horses.js",
+      "sha": "ba1d7fde8c9b1714234aed7b1d7f8040b154a304",
+      "expected": "ba1d7fde8c9b1714234aed7b1d7f8040b154a304"
+    },
+    {
+      "p": "axiom0-casino/floor/heavell-core.js",
+      "sha": "81f2c9a2b6ec0075a1d2e35375b35e731faaeddb",
+      "expected": "81f2c9a2b6ec0075a1d2e35375b35e731faaeddb"
+    },
+    {
+      "p": "axiom0-casino/floor/heavell-dread.js",
+      "sha": "41e6b4035a72f5adde11565fa462a922f5340f5a",
+      "expected": "41e6b4035a72f5adde11565fa462a922f5340f5a"
+    },
+    {
+      "p": "axiom0-casino/floor/heavell-ending.js",
+      "sha": "54b0de48616ee835b1bb96dda31d72a69b0142a4",
+      "expected": "54b0de48616ee835b1bb96dda31d72a69b0142a4"
+    },
+    {
+      "p": "axiom0-casino/floor/heavell-kit.js",
+      "sha": "ba6e07803eb3d2fb720499d48b2a7c9ddb439480",
+      "expected": "ba6e07803eb3d2fb720499d48b2a7c9ddb439480"
+    },
+    {
+      "p": "axiom0-casino/floor/heavell-lines.js",
+      "sha": "004d34842701b1cb3740310ae6ae067a92c1aa29",
+      "expected": "004d34842701b1cb3740310ae6ae067a92c1aa29"
+    },
+    {
+      "p": "axiom0-casino/floor/heavell-weigh.js",
+      "sha": "41bf35ea8387c4a6ff270618f0264a6484e405e2",
+      "expected": "41bf35ea8387c4a6ff270618f0264a6484e405e2"
+    },
+    {
+      "p": "axiom0-casino/floor/heavell.js",
+      "sha": "371dcf6c8802c1eb7b84a128affd2861f839023b",
+      "expected": "371dcf6c8802c1eb7b84a128affd2861f839023b"
+    },
+    {
+      "p": "axiom0-casino/floor/hell-sim.js",
+      "sha": "6ac3662ca072130c088104f43aa2e9effc098740",
+      "expected": "6ac3662ca072130c088104f43aa2e9effc098740"
+    },
+    {
+      "p": "axiom0-casino/floor/i70-bike.js",
+      "sha": "b6a32046591ab5168ff3f509421875ac6ea974fa",
+      "expected": "b6a32046591ab5168ff3f509421875ac6ea974fa"
+    },
+    {
+      "p": "axiom0-casino/floor/i70-car.js",
+      "sha": "b74a8ee7c1451fe4ce5c48f9906b49171db9fff1",
+      "expected": "b74a8ee7c1451fe4ce5c48f9906b49171db9fff1"
+    },
+    {
+      "p": "axiom0-casino/floor/i70-fleet.js",
+      "sha": "085372ec0f841055499e7d022f4af438afc6b60a",
+      "expected": "085372ec0f841055499e7d022f4af438afc6b60a"
+    },
+    {
+      "p": "axiom0-casino/floor/i70-light.js",
+      "sha": "106176cbae4e43fd6f0f5ef58e958403e82189d6",
+      "expected": "106176cbae4e43fd6f0f5ef58e958403e82189d6"
+    },
+    {
+      "p": "axiom0-casino/floor/i70-vehicle.js",
+      "sha": "10b978d0328bde035ce31d9b6c713b7b755920d0",
+      "expected": "10b978d0328bde035ce31d9b6c713b7b755920d0"
+    },
+    {
+      "p": "axiom0-casino/floor/kc-kit.js",
+      "sha": "db98f7eeffa4c7ded06996f5cab2088a977ae04d",
+      "expected": "db98f7eeffa4c7ded06996f5cab2088a977ae04d"
+    },
+    {
+      "p": "axiom0-casino/floor/kc-tour-lines.js",
+      "sha": "a80d7eee4f6a820749ca0189e04b092fd506f5d9",
+      "expected": "a80d7eee4f6a820749ca0189e04b092fd506f5d9"
+    },
+    {
+      "p": "axiom0-casino/floor/london-landmarks.js",
+      "sha": "0e4934d4c634fc8d0998beebd47bbbd267798525",
+      "expected": "0e4934d4c634fc8d0998beebd47bbbd267798525"
+    },
+    {
+      "p": "axiom0-casino/floor/motor-pool.js",
+      "sha": "1ccf52151d3c2ad0f9b59886e985e42b3989e116",
+      "expected": "1ccf52151d3c2ad0f9b59886e985e42b3989e116"
+    },
+    {
+      "p": "axiom0-casino/floor/queen-ballistics.js",
+      "sha": "c8bedfdb13562eeb72de02dd604eda6659346bfe",
+      "expected": "c8bedfdb13562eeb72de02dd604eda6659346bfe"
+    },
+    {
+      "p": "axiom0-casino/floor/queen-core.js",
+      "sha": "468e1683081344338b32b77a346dca29444e443f",
+      "expected": "468e1683081344338b32b77a346dca29444e443f"
+    },
+    {
+      "p": "axiom0-casino/floor/queen-kit.js",
+      "sha": "fff18ea4860ab0294ca7bb8dab72f21ba4b2536a",
+      "expected": "fff18ea4860ab0294ca7bb8dab72f21ba4b2536a"
+    },
+    {
+      "p": "axiom0-casino/floor/queen-sound.js",
+      "sha": "6a8d107b8cd1d24566930e6f216f268f7a67e918",
+      "expected": "6a8d107b8cd1d24566930e6f216f268f7a67e918"
+    },
+    {
+      "p": "axiom0-casino/floor/satan-ledger.js",
+      "sha": "18c3f37a1bba0c41b7b674fcaf5985e6f479b97b",
+      "expected": "18c3f37a1bba0c41b7b674fcaf5985e6f479b97b"
+    },
+    {
+      "p": "axiom0-casino/floor/stl-core.js",
+      "sha": "06b6b2da00c1456ddd13b5813aeca4ef0cbbf318",
+      "expected": "06b6b2da00c1456ddd13b5813aeca4ef0cbbf318"
+    },
+    {
+      "p": "axiom0-casino/floor/stl-kit.js",
+      "sha": "1bfd6fbb1880c63df009133479bbdb7df8053d25",
+      "expected": "1bfd6fbb1880c63df009133479bbdb7df8053d25"
+    },
+    {
+      "p": "axiom0-casino/floor/stl-landmarks.js",
+      "sha": "59f024fbc09304feeb65cf0dd064f58be1007ae4",
+      "expected": "59f024fbc09304feeb65cf0dd064f58be1007ae4"
+    },
+    {
+      "p": "axiom0-casino/floor/stl-nights.js",
+      "sha": "8781fe94192be2178f9f3fa935adbd90fe5c51f0",
+      "expected": "8781fe94192be2178f9f3fa935adbd90fe5c51f0"
+    },
+    {
+      "p": "axiom0-casino/floor/story-voice.js",
+      "sha": "43cfbf1e4c3178b6c608041e9c6aa78bcc8f3980",
+      "expected": "43cfbf1e4c3178b6c608041e9c6aa78bcc8f3980"
+    },
+    {
+      "p": "axiom0-casino/floor/three.module.js",
+      "sha": "6bc781491ae24ffd29ee22c8f019cdb67c2c61b7",
+      "expected": "6bc781491ae24ffd29ee22c8f019cdb67c2c61b7"
+    },
+    {
+      "p": "axiom0-casino/floor/truth-ave-humans.js",
+      "sha": "15fef2ee2b4e7b633adc85ffbe0aad881670bb3f",
+      "expected": "15fef2ee2b4e7b633adc85ffbe0aad881670bb3f"
+    },
+    {
+      "p": "axiom0-casino/floor/truth-ave-musclecar.js",
+      "sha": "714f7dce10db46a5022fa92ba24627ae71fc0d90",
+      "expected": "714f7dce10db46a5022fa92ba24627ae71fc0d90"
+    },
+    {
+      "p": "axiom0-casino/floor/validate-hell-pack.js",
+      "sha": "e92c545cf51656afbba0508b76488b8ed16c2154",
+      "expected": "e92c545cf51656afbba0508b76488b8ed16c2154"
+    },
+    {
+      "p": "axiom0-casino/floor/walk-kit.js",
+      "sha": "dc9bf3332161244efafc8c4e6ee6f47f38d87518",
+      "expected": "dc9bf3332161244efafc8c4e6ee6f47f38d87518"
+    },
+    {
+      "p": "axiom0-casino/floor/wicked-book.js",
+      "sha": "39b0cee45676c942c0ae0144bd698e3d300454cf",
+      "expected": "39b0cee45676c942c0ae0144bd698e3d300454cf"
+    },
+    {
+      "p": "axiom0-casino/floor/wicked-core.js",
+      "sha": "4670447dde21abac0cdeac48433d373ca6dab22f",
+      "expected": "4670447dde21abac0cdeac48433d373ca6dab22f"
+    },
+    {
+      "p": "axiom0-casino/floor/wicked-dread.js",
+      "sha": "a16c82fe64693244765e212e5d0e4892ea3498a1",
+      "expected": "a16c82fe64693244765e212e5d0e4892ea3498a1"
+    },
+    {
+      "p": "axiom0-casino/floor/wicked-hell.js",
+      "sha": "d0583ef8c0d78007153ebbb6f9db53e2662e7c0b",
+      "expected": "d0583ef8c0d78007153ebbb6f9db53e2662e7c0b"
+    },
+    {
+      "p": "axiom0-casino/floor/wicked-kit.js",
+      "sha": "1985bee52ee0657188ab299f71c9fe54473ab114",
+      "expected": "1985bee52ee0657188ab299f71c9fe54473ab114"
+    },
+    {
+      "p": "axiom0-casino/floor/wicked-levels.js",
+      "sha": "c8dd675a3761d47c9fa3f38d36e9a3205427b6c5",
+      "expected": "c8dd675a3761d47c9fa3f38d36e9a3205427b6c5"
+    },
+    {
+      "p": "axiom0-casino/floor/wicked-pack.js",
+      "sha": "e74c433157cb60ad14850b3b02200759d86c2152",
+      "expected": "e74c433157cb60ad14850b3b02200759d86c2152"
+    },
+    {
+      "p": "axiom0-casino/floor/wicked-page.js",
+      "sha": "b77801ccddfea54ae4da0371c04889f80c897f87",
+      "expected": "b77801ccddfea54ae4da0371c04889f80c897f87"
+    },
+    {
+      "p": "axiom0-casino/floor/wicked-streets.js",
+      "sha": "1fb5dd708b4bf409fcd9c41859bf3e27b36d7760",
+      "expected": "1fb5dd708b4bf409fcd9c41859bf3e27b36d7760"
+    },
+    {
+      "p": "axiom0-casino/floor/wicked.js",
+      "sha": "d44ac4e4873a9c030df7ef008b25038904760c44",
+      "expected": "d44ac4e4873a9c030df7ef008b25038904760c44"
+    },
+    {
+      "p": "axiom0-casino/floor/heavell.html",
+      "sha": "4f68f4c60a0cc1c4f183291aaa2e33a62a4b0f58",
+      "expected": "4f68f4c60a0cc1c4f183291aaa2e33a62a4b0f58"
+    },
+    {
+      "p": "axiom0-casino/floor/heavell.css",
+      "sha": "51b893ded302f95f0df4f0aa3dfaeb73c8c6d5db",
+      "expected": "51b893ded302f95f0df4f0aa3dfaeb73c8c6d5db"
+    },
+    {
+      "p": "axiom0-casino/floor/walk-kit.css",
+      "sha": "3365852edb51e930a5fe57ddba7ab3871c70f809",
+      "expected": "3365852edb51e930a5fe57ddba7ab3871c70f809"
+    },
+    {
+      "p": "deploy/heavell-lines.mjs",
+      "sha": "892872e7d8fa53f1ee6fa4a95fe21b5bbf8c0b9c",
+      "expected": "892872e7d8fa53f1ee6fa4a95fe21b5bbf8c0b9c"
+    },
+    {
+      "p": "package.json",
+      "sha": "445d0517385aa1b07dd3e85e70d49d2a86aa146b",
+      "expected": "445d0517385aa1b07dd3e85e70d49d2a86aa146b"
+    }
+  ],
+  "generatedBundles": [
+    "postfx.js (preexisting generated cache, no tracked blob)",
+    "gltf.js (preexisting generated cache, unused in home)"
+  ],
+  "catalog": {
+    "expected": 183,
+    "listed": 183,
+    "missing": 0,
+    "extra": 0,
+    "playback": "not tested"
+  }
+}
