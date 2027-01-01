@@ -30,6 +30,16 @@ Staged assets do not change any game until the upgrade worker integrates them. P
 | derived/i70/guardrail-lod1.glb | models/i70-guardrail-mgs LOD1, geometry only | 5,432 |
 | derived/i70/night-env.webp | hdri/moonless-golf-night, 256×128, log2-encoded | 30,310 |
 
+## Derived files shipped with Start Yo Diesel
+
+`tools/photoreal/derive_diesel.py` makes these from the assets above (original Blueback Gaming work). `deploy/build-casino.mjs` (`dieselKit`) copies them next to the game.
+
+| File | From | Size |
+|---|---|---:|
+| derived/diesel/asphalt.webp | materials/i70-asphalt-worn | 242,692 |
+| derived/diesel/asphalt-normal.webp | materials/i70-asphalt-worn | 573,754 |
+| derived/diesel/concrete.webp | materials/highway-concrete-weathered | 3,782 |
+
 ## Needs Howard's OK (paid / not taken)
 
 None this run. All created assets are original; the one sourced item is CC0.
@@ -40,3 +50,4 @@ None this run. All created assets are original; the one sourced item is CC0.
 - 2026-12-22: road kit wired into I-70 (high tier on capable desktops). Vehicles, tree cards and buildings remain the biggest gaps.
 - 2026-12-22 (run 2): created median barrier (+ weathered concrete material), LED light pole, D10-2 mile marker and a 53 ft Blueback Freight dry-van trailer; fixed extrude winding and regenerated the guardrail. Next: tractor cab (Peterbilt/Freightliner-class proportions, original), passenger cars, Midwest tree cards, overhead sign bridge; then Killa City / Truth Ave.
 - 2026-12-24: Kansas City street kit created and wired into She Devil's four street missions. Next gaps there: lamp posts, upper walls (still one brick block), a night and day sky, snow on the fronts and tree pits.
+- 2027-01-01: Start Yo Diesel graphics pass 1: worn asphalt, weathered concrete and roadside grass wired in with a new sky, light, depots and city blocks. Next gaps there: artist-grade tractor and cab interior, traffic, people, scanned buildings.
