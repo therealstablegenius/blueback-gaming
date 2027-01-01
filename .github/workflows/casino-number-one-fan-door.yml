@@ -1,0 +1,49 @@
+name: Casino Number One Fan lobby door reserve verification
+on:
+  pull_request:
+    branches: [main]
+    paths:
+      - 'public/index.html'
+      - 'tests/misfits-preview/release.test.mjs'
+      - '.github/workflows/casino-number-one-fan-door.yml'
+permissions:
+  contents: read
+jobs:
+  verify:
+    if: github.head_ref == 'reserve/casino-number-one-fan-lobby-door-20261229'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 35
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: ${{ github.event.pull_request.head.sha }}
+          fetch-depth: 2
+          persist-credentials: false
+      - name: Exact parent, scoped diff and red-green regression
+        run: |
+          test "$(git rev-parse HEAD^)" = 2d167919707197df80b547dc2fb7d3bb19e955af
+          git diff --name-only HEAD^ HEAD | tee /tmp/paths
+          test -z "$(grep -Ev '^(public/index\.html|tests/misfits-preview/release\.test\.mjs|docs/engineering/casino-number-one-fan-door-20261229\.md|\.github/workflows/casino-number-one-fan-door\.yml)$' /tmp/paths)"
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 24
+      - run: npm install --no-audit --no-fund
+      - name: Focused regression (source link resolves to exact published asset)
+        run: node --test --test-name-pattern='Number One Fan lobby door' tests/misfits-preview/release.test.mjs
+      - run: npm test
+      - run: npm run test:release
+        if: success() || failure()
+      - run: npm run test:saas
+        if: success() || failure()
+      - run: npm run build:casino
+        if: success() || failure()
+        id: build
+      - name: Verify assembled release after build
+        if: (success() || failure()) && steps.build.outcome == 'success'
+        run: npm run test:release
+      - name: Local disposable browser audio diagnostic
+        if: (success() || failure()) && steps.build.outcome == 'success'
+        run: |
+          python -m pip install playwright
+          python -m playwright install --with-deps chromium
+          python deploy/check-audio.py

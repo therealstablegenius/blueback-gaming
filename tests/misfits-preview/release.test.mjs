@@ -50,3 +50,14 @@ test('versioned 3D previews preserve legacy routes and use manifest-verified loc
  }
  assert.ok(Object.keys(manifest.assets).length>=60);
 });
+
+test('Number One Fan lobby door uses the existing explicit nested game page',()=>{
+ const lobby=readFileSync('public/index.html','utf8');
+ const section=lobby.slice(lobby.indexOf('<section id="misfits-theatre"'),lobby.indexOf('<section id="university"'));
+ const cards=[...section.matchAll(/<a\b[^>]*href="([^"]+)"[^>]*>\s*<b>NEW<\/b><strong>Number One Fan<\/strong>/g)];
+ assert.equal(cards.length,1,'one existing Number One Fan door');
+ const href=cards[0][1];
+ const resolved=siteRedirect(href)||href;
+ assert.equal(resolved,'/misfits/number-one-fan/index.html','door must resolve to an explicit published page');
+ assert.ok(existsSync('public'+resolved),'target HTML exists in source');
+});
