@@ -1,0 +1,10 @@
+{
+  "title": "THE DON: Warrior in the Garden",
+  "milestone": "Existing interaction/recovery indicator clearance",
+  "sources": [
+    {"type":"original existing project geometry","file":"public/the-don/render.js","parentBlob":"517c90e9ac81c65b807452e362f61161a1b5f1cf","license":"Existing Blueback original asset; no third-party import","geometry":"Gold RingGeometry inner/outer 1.20/1.35, 30 segments; coral RingGeometry inner/outer 2.85/3.00, 48 segments","scale":"Fictional authored arena units, not surveyed metres","textures":"None; unlit original gold and coral MeshBasicMaterial retained","quality":"Both existing desktop and low tiers share marker geometry; no added vertices, triangles, draw calls, textures, collision, LOD or data","change":"Only vertical placement of existing rings relative to unchanged arena floor and road"}
+  ],
+  "references":"Exact authored arena plane at -0.06 and existing road top at 0.045; no external map or real-world reference acquired.",
+  "audio":"29 already reconciled project-owned source MP3s, unchanged. No new recording or generated substitute.",
+  "thirdPartyAcquisitions":0,"spending":0,"mapExpansion":false
+}
