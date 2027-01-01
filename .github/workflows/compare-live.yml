@@ -1,0 +1,23 @@
+name: Compare live with release (read only)
+on:
+  push:
+    branches: ['check/live-compare-20270101']
+permissions:
+  contents: read
+jobs:
+  compare:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with: { node-version: 24 }
+      - run: npm install --no-audit --no-fund
+      - run: npm run build:casino
+      - run: node deploy/compare-live.mjs
+      - uses: actions/upload-artifact@v4
+        with:
+          name: live-compare
+          path: |
+            live-files
+            build-files
