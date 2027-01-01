@@ -1,0 +1,16 @@
+{
+  "asset":"River Gauntlet existing turtle billboard",
+  "authoring":"Original Canvas2D path primitives in public/hells-half-acre/game.js",
+  "reference_use":"Morphology only; no imagery, source text, code, coordinates or datasets copied.",
+  "references":[
+    "https://mdc.mo.gov/discover-nature/field-guide/northern-map-turtle",
+    "https://mdc.mo.gov/discover-nature/field-guide/western-painted-turtle"
+  ],
+  "format":"Procedural cached 144x144 Canvas2D RGBA",
+  "metric_scale":"Not asserted; existing fictional sprite projection and scene placement preserved. Geometry metrics are pixels, not real-world meters.",
+  "quality_tiers":"Existing device-adaptive raycast resolution; identical 144px artwork cache each tier. No new runtime texture.",
+  "collision":"None added; existing gameplay and colliders unchanged.",
+  "materials":"Stylized olive/dark painted opacity and shading; no PBR or 3D mesh.",
+  "license":"Original repo-authored drawing; no third-party content imported.",
+  "scope":"One existing decorative creature; no map/release/asset-library expansion."
+}

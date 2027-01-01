@@ -1,0 +1,62 @@
+✔ original analog dial contains 60 interval marks and three coaxial hands on same-sized canvas (13.027374ms)
+✔ hands follow physically proportional clockwise periods, including hour and 12-hour wrap (10.022846ms)
+✔ only one clock canvas; no repaint during same whole second, reduced motion freezes at midnight (11.460463ms)
+✔ unrelated static table sprite still uses its original single cache entry (3.396029ms)
+✔ Hell’s Half Acre route, CSP and isolated Misfits release card (5.540531ms)
+✔ 23 sequences, 46 objectives, same-world lore and all 15 web guide assets (3.151039ms)
+✔ the ring is a compact foreshortened original band seated against the existing tabletop (7.47071ms)
+✔ stoneware mug has a hollow handle attached to body, interior rim, foot and contact shadow (3.500616ms)
+✔ static art caches once, table and ledger keep their existing tabletop and 144px canvas (3.744694ms)
+✖ four separately drawn limb silhouettes overlap original body footprint, near feet meet ground band (5.953893ms)
+✖ neck, tail, eye and shell seam endpoints remain inside original sprite and contact their neighbors (13.994882ms)
+✔ turtle canvas allocation and cache stay unchanged (15.116573ms)
+ℹ tests 12
+ℹ suites 0
+ℹ pass 10
+ℹ fail 2
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 459.695068
+
+✖ failing tests:
+
+test at tests/hells-half-acre/turtle-contact.test.mjs:18:1
+✖ four separately drawn limb silhouettes overlap original body footprint, near feet meet ground band (5.953893ms)
+  AssertionError [ERR_ASSERTION]: Expected values to be strictly equal:
+  
+  0 !== 2
+  
+      at TestContext.<anonymous> (file:///workspace/scratch/0f14eecd2559/tests/hells-half-acre/turtle-contact.test.mjs:22:9)
+      at Test.runInAsyncScope (node:internal/test_runner/test:882:14)
+      at Test.run (node:internal/test_runner/test:1432:25)
+      at Test.start (node:internal/test_runner/test:1292:17)
+      at startSubtestAfterBootstrap (node:internal/test_runner/harness:358:17) {
+    generatedMessage: true,
+    code: 'ERR_ASSERTION',
+    actual: 0,
+    expected: 2,
+    operator: 'strictEqual',
+    diff: 'simple'
+  }
+
+test at tests/hells-half-acre/turtle-contact.test.mjs:28:1
+✖ neck, tail, eye and shell seam endpoints remain inside original sprite and contact their neighbors (13.994882ms)
+  AssertionError [ERR_ASSERTION]: The expression evaluated to a falsy value:
+  
+    assert.ok(neck&&tail&&head&&eye&&shell)
+  
+      at TestContext.<anonymous> (file:///workspace/scratch/0f14eecd2559/tests/hells-half-acre/turtle-contact.test.mjs:34:9)
+      at Test.runInAsyncScope (node:internal/test_runner/test:882:14)
+      at Test.run (node:internal/test_runner/test:1432:25)
+      at Test.processPendingSubtests (node:internal/test_runner/test:1004:18)
+      at Test.postRun (node:internal/test_runner/test:1572:19)
+      at Test.run (node:internal/test_runner/test:1497:12)
+      at async startSubtestAfterBootstrap (node:internal/test_runner/harness:358:3) {
+    generatedMessage: true,
+    code: 'ERR_ASSERTION',
+    actual: undefined,
+    expected: true,
+    operator: '==',
+    diff: 'simple'
+  }

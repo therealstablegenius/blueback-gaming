@@ -1,0 +1,3 @@
+Fresh GET only: /health 200; / 200; /kc-3d 200; /casino-floor/truthave.html 200; /hells-half-acre 200; /the-don 200.
+Map-worker state: disabled_manually. Main Cloudflare release workflow manual only, reviewed expected SHA. Main latest source monitor reports previous Worker success, recent Azure failures.
+Actual browser launch unavailable in local environment; no full live map gate.

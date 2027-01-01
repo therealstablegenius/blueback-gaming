@@ -87,7 +87,26 @@ function sprite(type){
  else if(type==='rope'||type==='shaft'){rect(3,104,138,31,'#161e19');oval(72,111,56,19,'#050a09');if(type==='rope'){for(let i=17;i<125;i+=4){line(72,i,72+Math.sin(i*.2)*2,i+5,i%8?'#ac8850':'#5c4831',5)}line(48,17,92,17,'#7c4b39',6)}}
  else if(type==='rock'||type==='roots'||type==='bones'){for(let i=0;i<9;i++){let x=15+hash(i+3)*112,y=100+hash(i+1)*30;oval(x,y,11+hash(i+15)*24,7+hash(i+14)*12,i%2?'#414c40':'#303d35')}if(type==='roots')for(let i=0;i<13;i++){let x=hash(i+41)*144;line(x,4,x+Math.sin(i)*18,110,'#4b4c30',3)}if(type==='bones'){for(let i=0;i<5;i++)line(25+i*16,110,40+i*16,128,'#a79c7b',4);oval(82,106,13,10,'#9c9076');oval(78,105,2,2,'#1a1d18');oval(86,105,2,2,'#1a1d18')}}
  else if(type==='reeds'||type==='web'){for(let i=0;i<18;i++){let x=hash(i+9)*144,y=60+hash(i+19)*65;line(x,135,x+Math.sin(i)*12,y,'#6a7451',1.6)}if(type==='web'){let x=72,y=35;for(let i=0;i<9;i++){let a=i*TAU/9;line(x,y,x+Math.cos(a)*68,y+Math.sin(a)*47,'#b1baab88',1)}for(let r=1;r<=5;r++){g.beginPath();for(let i=0;i<=9;i++){let a=i*TAU/9;let p=x+Math.cos(a)*r*12,q=y+Math.sin(a)*r*8;i?g.lineTo(p,q):g.moveTo(p,q)}g.strokeStyle='#ccd2c099';g.lineWidth=1;g.stroke()}}}
- else if(type==='dog'||type==='figure'||type==='snake'||type==='turtle'){if(type==='figure'){oval(72,28,13,16,'#111814');rect(50,44,44,52,'#252c27');rect(56,94,13,41,'#101613');rect(76,94,13,41,'#131a15');line(50,51,39,96,'#222823',11);line(94,51,107,95,'#222823',11);oval(67,27,2,2,'#deba7f');oval(77,27,2,2,'#deba7f')}else if(type==='dog'){oval(69,104,33,14,'#293126');oval(101,92,15,12,'#252d24');line(50,111,45,136,'#232c24',6);line(85,111,90,136,'#232c24',6);line(37,101,15,89,'#232c24',4);oval(106,90,2,2,'#e1a454')}else if(type==='snake'){g.strokeStyle='#68754b';g.lineWidth=7;g.beginPath();g.moveTo(12,126);g.bezierCurveTo(40,101,52,143,77,120);g.bezierCurveTo(90,106,121,136,131,117);g.stroke();}else{oval(72,121,30,11,'#49593e');oval(105,120,9,5,'#7d8a55');}}
+ else if(type==='dog'||type==='figure'||type==='snake'||type==='turtle'){if(type==='figure'){oval(72,28,13,16,'#111814');rect(50,44,44,52,'#252c27');rect(56,94,13,41,'#101613');rect(76,94,13,41,'#131a15');line(50,51,39,96,'#222823',11);line(94,51,107,95,'#222823',11);oval(67,27,2,2,'#deba7f');oval(77,27,2,2,'#deba7f')}else if(type==='dog'){oval(69,104,33,14,'#293126');oval(101,92,15,12,'#252d24');line(50,111,45,136,'#232c24',6);line(85,111,90,136,'#232c24',6);line(37,101,15,89,'#232c24',4);oval(106,90,2,2,'#e1a454')}else if(type==='snake'){g.strokeStyle='#68754b';g.lineWidth=7;g.beginPath();g.moveTo(12,126);g.bezierCurveTo(40,101,52,143,77,120);g.bezierCurveTo(90,106,121,136,131,117);g.stroke();}else{
+  // Original side/three-quarter turtle silhouette, not a species replica.
+  // Four partly occluded feet, short tail and neck all overlap the shell/body.
+  // Original sprite size and projection are retained; feet reach the bottom band.
+  oval(77,134,38,2.5,'#14201988');
+  line(49,120,34,126,'#354439',4); // short tail
+  oval(52,123,11,4,'#303f36');oval(96,122,11,4,'#303f36'); // far hind/front
+  line(93,120,105,118,'#414f39',9); // neck seated beneath shell
+  oval(108,117,10,6,'#52624b');
+  oval(50,130,11,4.5,'#46533b');oval(94,130,11,4.5,'#46533b'); // near feet
+  // Three distinct webbed-toe seams on each near foot, muted by shallow light.
+  for(const x of [50,94])for(let i=0;i<3;i++)line(x-6+i*4,131,x-7+i*4,134,'#758060',.8);
+  oval(72,121,30,11,'#364034'); // original silhouette footprint
+  oval(72,119,29,12,'#67583b'); // lower rim
+  oval(72,117,28,12,'#3e503c');oval(69,114,22,7.5,'#526349');
+  // Original stylized scute boundaries follow the low domed carapace.
+  for(const [a,b,c,d] of [[47,119,56,113],[56,113,68,111],[68,111,81,111],[81,111,91,115],[91,115,97,120],[56,113,58,125],[68,111,68,127],[81,111,82,126],[91,115,89,124]])line(a,b,c,d,'#89906a',.85);
+  line(47,124,58,126,'#8e7550',.9);line(70,128,82,127,'#8e7550',.9);line(93,124,99,121,'#8e7550',.9);
+  line(104,119,114,118,'#a2a27a',1);oval(112,114.7,1.6,1.5,'#161e18');oval(112.5,114.3,.55,.55,'#d2c49a');
+ }}
  else if(type==='rail'){line(28,137,57,54,'#aca99a',5);line(116,137,87,54,'#aca99a',5);for(let i=64;i<140;i+=10)line(42-(i-64)*.2,i,102+(i-64)*.2,i,'#614d35',5);}
  else if(type==='holler'||type==='sign'){rect(67,55,10,82,'#574b34');rect(10,24,124,48,'#282a22');g.strokeStyle='#a08a60';g.strokeRect(10,24,124,48);g.fillStyle='#ddc494';g.textAlign='center';g.font='bold 11px monospace';g.fillText(type==='holler'?'THE HOLLER':'RIVER / TUNNELS',72,43);g.font='8px monospace';g.fillText(type==='holler'?'DO NOT ENTER':'←  JUNCTION  →',72,57)}
  else{oval(72,126,15,7,'#867048');line(72,125,72,62,'#9b8d62',2);oval(72,59,5,5,'#e4b569')}
