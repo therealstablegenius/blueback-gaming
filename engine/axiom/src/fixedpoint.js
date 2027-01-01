@@ -3,6 +3,8 @@
  *  Range ~±2^31, precision 2^-32 (~0.23 nm). Use for position, velocity, attitude integration.
  *  All operations pure functions or in-place on provided buffers to avoid allocation in hot ticks.
  *  Model/controller separation: pure model step + external controller inputs.
+ *  v1.7: zero-GC deterministic optional altitude wind shear (inputs.windShearX/Y/Z, default 0) added to base wind for relative-airspeed drag/lift;
+ *        advances environmental coupling (Grade 3+ aero), edge-case robustness (boundary layer, altitude winds); defaults preserve exact prior lockstep.
  *  v1.6: zero-GC deterministic optional wind (inputs.windX/Y/Z, default 0) for relative-airspeed drag/lift;
  *        advances environmental coupling, edge-case wind robustness; defaults preserve exact prior lockstep.
  *  v1.5: zero-GC deterministic simple lift (optional liftCoeff, pitch*speed^2*dens) for aero fidelity;
@@ -167,12 +169,13 @@ export function cosApprox(x) {
  * Zero-allocation vehicle model tick (aerospace protocol).
  * Separates model (this) from controller (external inputs).
  * state: { pos: [3], vel: [3], yaw: BigInt, pitch: BigInt } all Q32.32
- * inputs: { thrust: Q32.32, turn: Q32.32, pitchRate: Q32.32, windX?: Q32.32, windY?: Q32.32, windZ?: Q32.32 }  // controller outputs + optional env
+ * inputs: { thrust: Q32.32, turn: Q32.32, pitchRate: Q32.32, windX?: Q32.32, windY?: Q32.32, windZ?: Q32.32, windShearX?: Q32.32, windShearY?: Q32.32, windShearZ?: Q32.32 }  // controller outputs + optional env
  * dt: Q32.32
  * Mutates state in place. No GC — accelerations computed inline, no temporary arrays.
  * Optional residualVel: length-3 BigInt array for fractional carry (long-run frame-rate independence).
  * Optional groundContact: if true, applies zero-GC y=0 plane (clamp, vertical damp, simple friction).
  * Optional liftCoeff: Q32.32 (default 0) for simple lift ~ coeff * dens * relSpeed^2 * sin(pitch) (AoA proxy).
+ * v1.7: zero-GC optional altitude wind shear for relative airspeed (environmental coupling; defaults 0 preserve lockstep).
  * v1.6: zero-GC optional wind for relative airspeed in drag/lift (environmental coupling; defaults 0 preserve lockstep).
  * v1.5: zero-GC deterministic simple lift for aero fidelity (defaults 0 preserve exact prior lockstep).
  * v1.4: ground contact + tighter density for edge-case robustness and low-altitude fidelity (still zero-GC).
@@ -185,6 +188,9 @@ export function vehicleTick(state, inputs, dt, residualVel = null, groundContact
   const windX = inputs.windX || 0n;
   const windY = inputs.windY || 0n;
   const windZ = inputs.windZ || 0n;
+  const shearX = inputs.windShearX || 0n;
+  const shearY = inputs.windShearY || 0n;
+  const shearZ = inputs.windShearZ || 0n;
 
   // Attitude update (simple rates) — higher-fidelity trig
   state.yaw = add(yaw, mul(turn, dt));
@@ -200,11 +206,17 @@ export function vehicleTick(state, inputs, dt, residualVel = null, groundContact
   let ay = sub(mul(thrust, sp), FIXED_G);
   let az = mul(mul(thrust, cy), cp);
 
-  // Quadratic drag approx for aero realism using relative airspeed (v - wind): -k * |v_rel| * v_rel * dens
-  // Defaults (wind=0) preserve exact prior short-run/lockstep numerical behavior.
-  const relVx = sub(vel[0], windX);
-  const relVy = sub(vel[1], windY);
-  const relVz = sub(vel[2], windZ);
+  // Quadratic drag approx for aero realism using relative airspeed (v - wind_eff): -k * |v_rel| * v_rel * dens
+  // Effective wind = base wind + shear * max(0, altitude) for altitude-dependent boundary-layer / wind-shear fidelity.
+  // Defaults (wind=0, shear=0) preserve exact prior short-run/lockstep numerical behavior.
+  const altClamped = asSigned(pos[1]) > 0n ? pos[1] : 0n;
+  const shearScale = mul(altClamped, toFixed(0.001)); // 0.001 (1/s) shear rate scale, tunable zero-GC
+  const effWindX = add(windX, mul(shearX, shearScale));
+  const effWindY = add(windY, mul(shearY, shearScale));
+  const effWindZ = add(windZ, mul(shearZ, shearScale));
+  const relVx = sub(vel[0], effWindX);
+  const relVy = sub(vel[1], effWindY);
+  const relVz = sub(vel[2], effWindZ);
   const rvx2 = mul(relVx, relVx);
   const rvy2 = mul(relVy, relVy);
   const rvz2 = mul(relVz, relVz);
@@ -217,7 +229,7 @@ export function vehicleTick(state, inputs, dt, residualVel = null, groundContact
   ay = sub(ay, mul(dragScale, relVy));
   az = sub(az, mul(dragScale, relVz));
 
-  // v1.5/v1.6 zero-GC deterministic simple lift (optional). Uses relative speed for qBar.
+  // v1.5/v1.6/v1.7 zero-GC deterministic simple lift (optional). Uses relative speed for qBar.
   // Defaults (liftCoeff=0) preserve exact prior lockstep.
   // Lift ~ coeff * dens * relSpeed^2 * sin(pitch) as AoA proxy; applied primarily vertical, small induced drag.
   if (liftCoeff !== 0n) {
