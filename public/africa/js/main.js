@@ -422,6 +422,7 @@ const world = new RAPIER.World(new RAPIER.Vector3(0, -9.81, 0));
 bindVehicleStage(scene, world);
 
 let tilesRenderer = null;
+let tilesKey = ''; // only ever set by pressing Stream; whatever sits in the box is never used on its own
 function attachGoogle3DTiles(apiKey, { lat, lon, height }) {
   if (!apiKey) return;
   if (tilesRenderer) {
@@ -493,7 +494,8 @@ const ecosystem = new EcosystemManager({
   scene,
   terrainGroup: activeTerrainRoot,
   originLat: LANDMARKS[0].lat,
-  originLon: LANDMARKS[0].lon
+  originLon: LANDMARKS[0].lon,
+  heightAt: (x, z) => (tilesRenderer ? null : terrainHeightAt(x, z)) // instant; only Google's tiles need a ray
 });
 if (window.__bootMark) window.__bootMark('ecosystem constructed'); // [BUILD-COMPLETED: boot diagnostic breadcrumb]
 // [BUILD-COMPLETED: LOCAL-FIRST POPULATE — herds, village and crowd are
@@ -698,8 +700,8 @@ diagToggleBtn.addEventListener('click', () => {
 const latInput = document.getElementById('lat-input');
 const lonInput = document.getElementById('lon-input');
 document.getElementById('load-tiles-btn').addEventListener('click', () => {
-  const key = document.getElementById('api-key-input').value.trim();
-  attachGoogle3DTiles(key, { lat: parseFloat(latInput.value), lon: parseFloat(lonInput.value), height: here.height || 50 });
+  tilesKey = document.getElementById('api-key-input').value.trim();
+  attachGoogle3DTiles(tilesKey, { lat: parseFloat(latInput.value), lon: parseFloat(lonInput.value), height: here.height || 50 });
 });
 document.getElementById('teleport-btn').addEventListener('click', () => {
   const lat = parseFloat(latInput.value), lon = parseFloat(lonInput.value);
@@ -825,8 +827,7 @@ async function travelTo(place, first = false) {
   here = place; latInput.value = place.lat; lonInput.value = place.lon;
   setGround(ground); setCity(streets ? buildCity(streets, terrainHeightAt) : null);
   ecosystem.populateLocal(place.lat, place.lon); refreshBoxes();
-  const key = document.getElementById('api-key-input').value.trim();
-  if (key) attachGoogle3DTiles(key, { lat: place.lat, lon: place.lon, height: place.height || 50 });
+  if (tilesKey) attachGoogle3DTiles(tilesKey, { lat: place.lat, lon: place.lon, height: place.height || 50 });
   const start = city && city.points.length ? city.points.reduce((a, b) => (Math.hypot(b.x, b.z) < Math.hypot(a.x, a.z) ? b : a)) : openSpot(0, 0);
   while (spawnedFleet.length) removeSpawnedCraft(spawnedFleet[0]);
   updateFleetBadge(); parkCraft(start.x, start.z);
@@ -1483,7 +1484,7 @@ refreshBoxes();
 travelTo(here, true).catch((err) => console.warn('[Africa] The opening place did not finish loading.', err));
 // The boot log steps aside once the game is running; Diag in the menu brings it back. If something failed, it stays up.
 const bootDiag = document.getElementById('boot-diag');
-if (bootDiag && !/\[ERR\]/.test(bootDiag.textContent)) { bootDiag.style.display = 'none'; diagToggleBtn.classList.remove('active'); diagToggleBtn.textContent = 'Diag: OFF'; }
+if (bootDiag && !(window.__bootTrail || []).some((l) => l.startsWith('[ERR]'))) { bootDiag.style.display = 'none'; diagToggleBtn.classList.remove('active'); diagToggleBtn.textContent = 'Diag: OFF'; }
 window.__africa = { travelTo, takeRide, player: playerCtl, get garage() { return garage; }, get mode() { return mode; }, get here() { return here; }, get city() { return city; }, touchState, keys }; // for tests
 }
 startSimulation().catch((err) => {

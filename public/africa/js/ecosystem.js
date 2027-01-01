@@ -9,7 +9,8 @@ import * as THREE from 'https://esm.sh/three@0.170.0';
 // 6. WILDLIFE HERDS + VILLAGES & CROWDS
 // =========================================================================
 class EcosystemManager {
-  constructor({ scene, terrainGroup, originLat, originLon }) {
+  constructor({ scene, terrainGroup, originLat, originLon, heightAt = () => null }) {
+    this.heightAt = heightAt;
     this.scene = scene;
     this.terrainGroup = terrainGroup;
     this.originLat = originLat;
@@ -37,6 +38,7 @@ class EcosystemManager {
   }
 
   sampleY(x, z, fallback = 0) {
+    const h = this.heightAt(x, z); if (h !== null) return h;
     this._ray.set(new THREE.Vector3(x, 4000, z), this._down);
     const hits = this._ray.intersectObject(this.terrainGroup, true);
     return hits.length ? hits[0].point.y : fallback;

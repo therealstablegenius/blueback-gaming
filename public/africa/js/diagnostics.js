@@ -36,6 +36,7 @@
   };
   window.addEventListener('error', function (e) {
     if (e && e.target && e.target !== window && e.target.tagName === 'SCRIPT') {
+      if (/^https:\/\/static\.cloudflareinsights\.com\//.test(e.target.src)) return; // visitor counting, not the game
       window.__bootError('script failed to load: ' + (e.target.src || '(inline module)'));
       return;
     }

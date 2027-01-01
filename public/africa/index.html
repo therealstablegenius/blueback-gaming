@@ -237,7 +237,7 @@
       <button id="collapse-left-btn" class="secondary" style="padding:2px 6px; font-size:10px;">Hide</button>
     </div>
     <div class="hud-row">
-      <input id="api-key-input" type="password" placeholder="Google 3D Tiles API Key (Optional)" style="flex:1;" />
+      <!-- Not a password box: browsers fill saved passwords into those. --><input id="api-key-input" name="google-3d-tiles-key" type="text" autocomplete="off" autocapitalize="off" spellcheck="false" data-1p-ignore data-lpignore="true" placeholder="Google 3D Tiles API Key (Optional)" style="flex:1; min-width:0; -webkit-text-security:disc;" />
       <button id="load-tiles-btn" class="secondary">Stream</button>
     </div>
     <div class="hud-row"><button id="choose-country-btn" style="flex:1;">Choose a country</button></div>
