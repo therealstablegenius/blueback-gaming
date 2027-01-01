@@ -1,9 +1,16 @@
 name: Deploy casino (bluebackgaming worker)
 
 on:
-  push:
-    branches: [main]
+  # Production is a single deliberate release lane. Monitoring and main pushes cannot publish.
   workflow_dispatch:
+    inputs:
+      expected_sha:
+        description: 'Full 40-character reviewed main commit SHA to deploy'
+        required: true
+        type: string
+
+permissions:
+  contents: read
 
 concurrency:
   group: deploy-bluebackgaming
@@ -15,6 +22,21 @@ jobs:
     timeout-minutes: 20
     steps:
       - uses: actions/checkout@v4
+
+      - name: Verify reviewed production target
+        env:
+          EXPECTED_SHA: ${{ inputs.expected_sha }}
+        run: |
+          set -euo pipefail
+          if [[ "$GITHUB_REF" != 'refs/heads/main' || ! "$EXPECTED_SHA" =~ ^[0-9a-f]{40}$ || "$GITHUB_SHA" != "$EXPECTED_SHA" ]]; then
+            echo '::error::Production requires an explicit reviewed main SHA matching this run.'
+            exit 1
+          fi
+          current=$(git ls-remote origin refs/heads/main | cut -f1)
+          if [[ "$current" != "$EXPECTED_SHA" ]]; then
+            echo '::error::Main changed since this release was requested; review the new head first.'
+            exit 1
+          fi
 
       - uses: actions/setup-node@v4
         with:
