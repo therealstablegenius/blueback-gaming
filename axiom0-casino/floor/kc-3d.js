@@ -1166,6 +1166,15 @@ $('npcv-btn').addEventListener('click', () => { const on = vision.toggle(); $('n
 // missing dock module can never kill the city; bb-fishing.js itself stays in the build and
 // on window.KC3D below - only this entry point moved.
 safeFeature('Big Blue fishing dock', () => { $('fish-btn').addEventListener('click', async () => { try { const bb = await import('./kc-bigblue-dock.js'); bb.openBigBlue({ say }); } catch (err) { say('The Big Blue dock could not open just now.'); } }); });
+// VISIPHONE (2026-12-31, Howard: "We will add visiphone to games" / "Add a
+// tab for it in map" / "Go live"): a Visiphone tab in the actions bar opens
+// the Blueback Visiphone dock - the house video phone framed over the city.
+// The button is built here because the page ships at live bytes with only
+// its build token moved (new chrome rides in this file, like the render
+// quality control). Guarded dynamic load behind safeFeature, so a missing
+// dock module can never kill the city; the city waits while you talk - the
+// two suspend checks read the dock dialog's .open, as they do for Big Blue.
+safeFeature('Visiphone tab', () => { const bar = document.querySelector('.kc-actions'); if (!bar) return; const btn = document.createElement('button'); btn.id = 'visiphone-btn'; btn.type = 'button'; btn.textContent = 'Visiphone'; btn.setAttribute('aria-haspopup', 'dialog'); btn.title = 'Blueback Visiphone - the video phone'; const membersBtn = $('members-btn'); if (membersBtn && membersBtn.parentElement === bar) membersBtn.insertAdjacentElement('afterend', btn); else bar.append(btn); btn.addEventListener('click', async () => { if ($('visiphone-dock')?.open) return; clearInput(); try { const vp = await import('./kc-visiphone-dock.js'); vp.openVisiphone({ say }); } catch (err) { say('The Visiphone could not open just now.'); } }); });
 $('in-btn').addEventListener('click', () => (cam.mode === 'orbit' ? say('Walk or drive up to a building first, or tap a building and press Go inside.') : enterNear()));
 $('photo').addEventListener('click', () => { if(nasaMode){setNasa(false);civic.terrain.setAttribute('aria-pressed','false');photos=true;}else photos = !photos; $('photo').setAttribute('aria-pressed', photos); scene.traverse((o) => { if (o.userData.ground) shade(o); }); if (!photos) looks('drawn'); });
 const workZones = workZoneLayer(THREE, scene, { geo, ground });
@@ -1199,7 +1208,7 @@ $('church-read').addEventListener('click', openCharter);
 $('howidian-charter').addEventListener('close', () => clearInput());
 $('card-x').addEventListener('click', () => { $('card').hidden = true; });
 $('credit').textContent = KC_CREDIT + ' · Hills and photos: USGS. Roofs, porches, colors and street widths are ours.';
-addEventListener('keydown', (e) => { if ($('howidian-charter').open || $('living-city').open || $('public-safety').open || $('city-news').open || $('companies').open || $('trip').open || $('officer-panel')?.open || $('member-record-drawer')?.open || $('members').open || Inside.active || $('civic-map').open || Dock.active || $('bigblue-dock')?.open || /^(INPUT|TEXTAREA)$/.test(e.target.tagName) || e.ctrlKey || e.metaKey || e.altKey) return; if (e.target.closest?.('.kc-actions') && /^(ArrowLeft|ArrowRight)$/.test(e.code)) return; if (e.code === 'Space' && e.target.tagName === 'BUTTON') return; if (e.code === 'KeyE' && cam.mode !== 'orbit') { if (churchNear) openCharter(); else enterNear(); return; } keys.add(e.code); if (e.code === 'KeyF') setMode(cam.mode === 'fly' ? 'orbit' : 'fly'); if (e.code === 'KeyT') setTime(time + 1); const n = /^Digit([1-9])$/.exec(e.code); if (n) { const d = DISTRICTS[n[1] - 1]; go(d.lat, d.lon, d.name); } if (e.code === 'Space' && e.target.tagName !== 'BUTTON') e.preventDefault(); });
+addEventListener('keydown', (e) => { if ($('howidian-charter').open || $('living-city').open || $('public-safety').open || $('city-news').open || $('companies').open || $('trip').open || $('officer-panel')?.open || $('member-record-drawer')?.open || $('members').open || Inside.active || $('civic-map').open || Dock.active || $('bigblue-dock')?.open || $('visiphone-dock')?.open || /^(INPUT|TEXTAREA)$/.test(e.target.tagName) || e.ctrlKey || e.metaKey || e.altKey) return; if (e.target.closest?.('.kc-actions') && /^(ArrowLeft|ArrowRight)$/.test(e.code)) return; if (e.code === 'Space' && e.target.tagName === 'BUTTON') return; if (e.code === 'KeyE' && cam.mode !== 'orbit') { if (churchNear) openCharter(); else enterNear(); return; } keys.add(e.code); if (e.code === 'KeyF') setMode(cam.mode === 'fly' ? 'orbit' : 'fly'); if (e.code === 'KeyT') setTime(time + 1); const n = /^Digit([1-9])$/.exec(e.code); if (n) { const d = DISTRICTS[n[1] - 1]; go(d.lat, d.lon, d.name); } if (e.code === 'Space' && e.target.tagName !== 'BUTTON') e.preventDefault(); });
 addEventListener('keyup', (e) => keys.delete(e.code));
 const clearInput = () => { keys.clear(); touchKeys.clear(); };
 addEventListener('blur', clearInput); document.addEventListener('visibilitychange', () => { if (document.hidden) {clearInput();transportAudio.stopAll();} });
@@ -1317,7 +1326,7 @@ function drawRadar(x, z, yaw) {
 }
 let last = performance.now(), hud = 0, ambDt = 0, ambFlip = false;
 function frame(now) {
-  if ($('howidian-charter').open || $('officer-panel')?.open || $('member-record-drawer')?.open || $('public-safety').open || $('city-news').open || Inside.active || $('civic-map').open || Dock.active || $('bigblue-dock')?.open) { hall.suspend(); worldMap.suspend(); aeroHud(true); last = now; clearInput(); requestAnimationFrame(frame); return; } // inside a building: the city waits
+  if ($('howidian-charter').open || $('officer-panel')?.open || $('member-record-drawer')?.open || $('public-safety').open || $('city-news').open || Inside.active || $('civic-map').open || Dock.active || $('bigblue-dock')?.open || $('visiphone-dock')?.open) { hall.suspend(); worldMap.suspend(); aeroHud(true); last = now; clearInput(); requestAnimationFrame(frame); return; } // inside a building: the city waits
   const dt = Math.min(0.05, (now - last) / 1000); last = now;
   let ridden = null; const f = (pressed('KeyW') || pressed('ArrowUp') ? 1 : 0) - (pressed('KeyS') || pressed('ArrowDown') ? 1 : 0), s = (pressed('KeyD') || pressed('ArrowRight') ? 1 : 0) - (pressed('KeyA') || pressed('ArrowLeft') ? 1 : 0), fast = pressed('ShiftLeft') || pressed('ShiftRight'), sn = Math.sin(cam.yaw), cs = Math.cos(cam.yaw);
   if (cam.mode === 'orbit') {
