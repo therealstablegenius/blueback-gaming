@@ -1,0 +1,8 @@
+2026-12-31 Central, approximately 18:49: read-only GETs, redirects followed.
+200 https://bluebackgaming.com/health (ok:true, DEMO_ONLY)
+200 https://bluebackgaming.com/kc-3d -> /casino-floor/kc-3d.html
+200 https://bluebackgaming.com/casino-floor/truthave.html
+200 https://bluebackgaming.com/the-don -> /the-don/index.html
+200 https://bluebackgaming.com/the-don/narration/manifest.json (0 installed files)
+HTTP availability only, not a production play/boot test. Map worker workflow disabled_manually.
+Latest visible main Worker deployment succeeded; latest visible Azure deployment failed. No active deployment on the inspected recent runs.

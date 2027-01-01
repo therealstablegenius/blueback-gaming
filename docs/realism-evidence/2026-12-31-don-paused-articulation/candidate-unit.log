@@ -1,0 +1,14 @@
+✔ paused recorded articulation releases the mouth seam without updating any other pose or scene state (505.637185ms)
+ℹ {"level":0.25,"before":0.0065,"after":0.004,"renders":1}
+ℹ {"level":0.75,"before":0.0115,"after":0.004,"renders":1}
+ℹ {"level":1,"before":0.014,"after":0.004,"renders":1}
+✔ muting an already silent or hurt presentation never changes expression or forces a render (170.872726ms)
+✔ real pause handler silences the rendered recording after pausing media, without changing the caption or stepping gameplay (1.954105ms)
+ℹ tests 3
+ℹ suites 0
+ℹ pass 3
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 960.480017

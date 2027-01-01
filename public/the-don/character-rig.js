@@ -1038,6 +1038,17 @@ export function updateCharacterRig(root,p,dt,instant=false,checkIn=null,dialogue
   if(u.donNeck)updateDonNeck(u.donNeck,u.head);
   return root;
 }
+// Freeze only the transient recorded-energy contribution when playback pauses.
+// Keep the existing silent expression, pose, injury response and skin morphs.
+export function clearRecordedArticulation(root){
+  const u=root?.userData;
+  if(!u?.donMouth)return false;
+  const silent=.004*(1+.8*u.hurt);
+  if(Math.abs(u.mouth.scale.y-silent)<1e-6)return false;
+  u.mouth.scale.y=silent;
+  updateDonMouth(u.donMouth,u.headSkin);
+  return true;
+}
 export function rigSnapshot(root){
   const u=root.userData;
   return {don:u.don,hands:u.hands.map(h=>({digits:h.digits.length,vertices:h.hand.geometry.attributes.position.count,curl:+h.curl.toFixed(4),gesture:+h.gesture.toFixed(4),tipFlex:h.digits.map(d=>+d.middle.rotation.x.toFixed(4))})),garmentMeshes:u.garments.length,garmentVertices:u.garments.reduce((sum,g)=>sum+g.geometry.attributes.position.count,0),pace:+u.pace.toFixed(3),heading:+root.rotation.y.toFixed(3),hips:u.legs.map(l=>+l.hip.rotation.x.toFixed(3)),knees:u.legs.map(l=>+l.knee.rotation.x.toFixed(3)),elbows:u.arms.map(a=>+a.elbow.rotation.x.toFixed(3)),blink:+u.eyes[0].opening.scale.y.toFixed(3),gazeX:+u.gazeX.toFixed(4),hurt:+u.hurt.toFixed(3),recoveryBlend:+u.recoveryBlend.toFixed(4),bodyY:+u.body.position.y.toFixed(4),checkIn:!!u.checkIn,mood:u.mood,skinPose:u.headSkin.morphTargetInfluences?Object.fromEntries(SKIN_POSES.map((name,i)=>[name,+u.headSkin.morphTargetInfluences[i].toFixed(4)])):null,expression:{browY:+u.brows[0].position.y.toFixed(4),browTilt:+u.brows[0].rotation.z.toFixed(4),mouthWidth:+u.upperLip.scale.x.toFixed(4),mouthAperture:+u.mouth.scale.y.toFixed(4),cornerY:+u.corners[0].position.y.toFixed(4)},headPitch:+u.head.rotation.x.toFixed(3)};
