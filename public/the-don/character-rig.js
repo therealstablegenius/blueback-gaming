@@ -758,7 +758,12 @@ function buildDonShoe(ankle,boot,side){
   const support=shoeSupportHull(p.array);
   return {shoe,support};
 }
-export function buildCharacterRig(don=false,civilian=false){
+export function buildCharacterRig(don=false,civilian=false,civilianSlot=0){
+  // Only existing survivor markers opt into these authored pose phases.
+  // No randomness, per-frame allocation, new geometry, or change to core motion.
+  const slot=civilian&&Number.isSafeInteger(civilianSlot)&&civilianSlot>=0?civilianSlot:0;
+  const stridePhase=(slot*2.399963229728653)%(2*Math.PI);
+  const blinkOffset=(slot*1.05)%4.2;
   const root=new T.Group(),body=group(root),chest=group(body,0,1.0,0);
   // Normalize the visual silhouette to the prior standing height while reducing
   // the oversized prototype head. Root position and arena-unit gameplay are unchanged.
@@ -848,7 +853,7 @@ export function buildCharacterRig(don=false,civilian=false){
   root.updateMatrixWorld(true);
   for(const {garment,bones} of garments)garment.bind(new T.Skeleton(bones));
   for(const {hand,bones} of hands)hand.bind(new T.Skeleton(bones));
-  root.userData={don,civilian,hands,body,chest,head,headSkin,donNeck,garments:garments.map(g=>g.garment),eyes,brows,jaw,mouth,upperLip,lowerLip,corners,donMouth,expression:{...MOODS.neutral},mood:'neutral',legs,arms,phase:0,clock:0,gazeX:0,pace:0,hurt:0,recoveryBlend:0,placed:false,lastX:0,lastZ:0};
+  root.userData={don,civilian,hands,body,chest,head,headSkin,donNeck,garments:garments.map(g=>g.garment),eyes,brows,jaw,mouth,upperLip,lowerLip,corners,donMouth,expression:{...MOODS.neutral},mood:'neutral',legs,arms,phase:stridePhase,clock:0,blinkOffset,gazeX:0,pace:0,hurt:0,recoveryBlend:0,placed:false,lastX:0,lastZ:0};
   return root;
 }
 // Authored silent expressions for fictional dialogue, not voice imitation or measured lip-sync.
@@ -964,8 +969,9 @@ export function updateCharacterRig(root,p,dt,instant=false,checkIn=null,dialogue
     ? .022*Math.max(-1,Math.min(1,gazeAngle/.50))*(1-step):0;
   u.gazeX=instant?0:smooth(u.gazeX,gazeTarget,dt,22);
   // Offset the partner's blink phase so the two heroes no longer blink in
-  // lockstep. Identical inputs remain deterministic, and civilian timing is unchanged.
-  const cycle=(u.clock+(u.don||u.civilian?0:1.37))%4.2,blink=Math.max(0,1-Math.abs(cycle-3.92)/.11);
+  // lockstep. The existing survivor IDs also stagger their own blinks.
+  // The hero timing and the first (or only) survivor's timing are unchanged.
+  const cycle=(u.clock+(u.civilian?u.blinkOffset:u.don?0:1.37))%4.2,blink=Math.max(0,1-Math.abs(cycle-3.92)/.11);
   for(let i=0;i<2;i++){
     const wave=Math.sin(u.phase+i*Math.PI),leg=u.legs[i],arm=u.arms[i];
     leg.hip.rotation.x=wave*.54*step;

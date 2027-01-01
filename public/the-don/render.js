@@ -51,10 +51,13 @@ export class WorldRenderer{
  this.shieldMesh=mesh(new T.SphereGeometry(1.95,20,16),new T.MeshBasicMaterial({color:0x79d7f2,transparent:true,opacity:.2,wireframe:true,depthWrite:false}));this.shieldMesh.visible=false;this.world.add(this.shieldMesh);
  this.update(s,.016,true);
  }
- marker(kind){
+ marker(kind,id){
   // A civilian's rig is its world-space root; the interaction ring shares that
   // root, not the animated body, so it stays on the ground during the gait.
-  const g=kind==='data'?new T.Group():buildCharacterRig(false,true);
+  // Stable game-core objective IDs are o0, o1, ...; only their presentation
+  // phases differ. Unknown IDs keep the original default animation.
+  const slot=/^o[0-9]+$/.test(id??'')?Number(id.slice(1)):0;
+  const g=kind==='data'?new T.Group():buildCharacterRig(false,true,slot);
   if(kind==='data')g.add(box(.95,.65,.75,mat(0x485651),0,.325,0),box(.62,.18,.6,new T.MeshStandardMaterial({color:0xf0ce75,emissive:0xbf8c30,emissiveIntensity:1}),0,.715,0));
   const ring=new T.Mesh(new T.RingGeometry(1.2,1.35,30),new T.MeshBasicMaterial({color:0xf4d17d,side:T.DoubleSide}));ring.rotation.x=-Math.PI/2;ring.position.y=.03;g.add(ring);return g;
  }
@@ -149,7 +152,7 @@ export class WorldRenderer{
  renderGameplay(){this.endInspection();this.renderer.render(this.scene,this.camera)}
  // No simulation step or camera update: only the paused recorded mouth pose.
  freezeNarrationPose(){if(clearRecordedArticulation(this.ally)&&!this.contextLost)this.renderGameplay()}
- entity(id,kind){let o=this.objects.get(id);if(!o){o=kind==='drone'||kind==='boss'?drone(kind==='boss'):this.marker(kind);this.objects.set(id,o);this.world.add(o)}return o}
+ entity(id,kind){let o=this.objects.get(id);if(!o){o=kind==='drone'||kind==='boss'?drone(kind==='boss'):this.marker(kind,id);this.objects.set(id,o);this.world.add(o)}return o}
  update(s,dt,instant=false,speechLevel=0){
  this.lastGameplayState=s;
  this.position(this.player,s.player,dt,instant);
