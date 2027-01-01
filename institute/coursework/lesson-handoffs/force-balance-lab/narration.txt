@@ -1,0 +1,35 @@
+BBU-STEM-017 NARRATION TRANSCRIPT
+Force Balance: Push the Cart
+
+[Pause]
+Welcome to Force Balance: Push the Cart.
+
+[Pause]
+Choose a reference direction. In this lab, right is positive and left is negative.
+
+[Pause]
+A force is a push or pull. Write its direction and its number. A push of six newtons to the right is positive six newtons. A push of four newtons to the left is negative four newtons.
+
+[Pause]
+Now find net force. Add the signed forces. Positive eight plus negative three equals positive five newtons. The net force points right.
+
+[Pause]
+If opposite forces are equal, the net force is zero. In this model, zero net force means the cart's velocity does not change during the time step. A nonzero net force means the model changes velocity toward the net-force direction.
+
+[Pause]
+Run a balanced trial. Set the right force and left force to the same value. Predict zero newtons before you run the step. Record what the cart did.
+
+[Pause]
+Run an unbalanced trial. Change only one push. Keep the mass and time step the same. Predict the signed net force, then compare it with the observed velocity change.
+
+[Pause]
+For a mass comparison, keep net force constant and change only mass. Do not promise an exact number unless the time step and units are declared. The heavier cart should show a smaller modeled change under the same conditions.
+
+[Pause]
+Read your evidence table aloud or use the text fallback. Name the forces, the mass, the net force, the observed change, the variable held constant, and one limitation.
+
+[Pause]
+This is a simplified one-dimensional model. It does not represent every friction effect, surface detail, or real vehicle behavior. It supports claims about the configured trial only.
+
+[Pause]
+When you are ready, complete five trials and then take the separate practice assessment.
