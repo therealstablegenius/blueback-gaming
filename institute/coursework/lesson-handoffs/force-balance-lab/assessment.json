@@ -1,0 +1,76 @@
+{
+  "assessmentId": "BBU-STEM-017-FORM-A",
+  "courseId": "BBU-STEM-017",
+  "assessmentType": "formative-practice",
+  "roomSeparation": "Formal assessment remains outside the interactive force-vector room.",
+  "privacy": "Synthetic or device-local attempts only; no names, contact information, or telemetry.",
+  "mastery": {
+    "requiredCorrect": 5,
+    "itemCount": 6,
+    "criticalItems": [1, 2],
+    "retryPolicy": "Targeted remediation followed by a fresh local retry; retain only the current device-local attempt.",
+    "failClosed": true
+  },
+  "questions": [
+    {
+      "id": 1,
+      "prompt": "A cart has +7 N and -7 N. What is the net force?",
+      "choices": ["0 N", "+14 N", "-14 N", "+7 N"],
+      "answerIndex": 0,
+      "rationale": "Equal opposite forces sum to zero.",
+      "remediation": "Rewrite the two signed forces and add them on the net-force line.",
+      "critical": true
+    },
+    {
+      "id": 2,
+      "prompt": "A cart has +9 N and -3 N. Which direction is the net force?",
+      "choices": ["Left", "Right", "Neither because the cart is moving", "Up"],
+      "answerIndex": 1,
+      "rationale": "The signed sum is +6 N, so the net force is rightward.",
+      "remediation": "Treat right as positive, then add +9 and -3.",
+      "critical": true
+    },
+    {
+      "id": 3,
+      "prompt": "Which variable is a control in a paired mass comparison?",
+      "choices": ["The cart mass", "The net force", "The table color", "The learner name"],
+      "answerIndex": 1,
+      "rationale": "To compare mass, hold net force and other conditions constant.",
+      "remediation": "Name the variable being tested and list one condition that stays fixed.",
+      "critical": false
+    },
+    {
+      "id": 4,
+      "prompt": "What does this model predict for a stationary cart with zero net force?",
+      "choices": ["It remains stationary", "It instantly moves right", "It changes color", "It gains mass"],
+      "answerIndex": 0,
+      "rationale": "With zero net force, the model does not change velocity.",
+      "remediation": "Replay the balanced trial and observe the unchanged velocity state.",
+      "critical": false
+    },
+    {
+      "id": 5,
+      "prompt": "Which evidence claim is appropriately limited?",
+      "choices": ["The trial proves every real cart behaves identically", "The model showed a rightward velocity change for the configured forces", "The score certifies driving ability", "The result diagnoses a learner"],
+      "answerIndex": 1,
+      "rationale": "The evidence supports the configured model transition only.",
+      "remediation": "Replace an overclaim with an observation tied to the configured trial.",
+      "critical": false
+    },
+    {
+      "id": 6,
+      "prompt": "Why record the variable held constant?",
+      "choices": ["To hide an error", "To connect the outcome to the variable being tested", "To collect a name", "To replace a measurement"],
+      "answerIndex": 1,
+      "rationale": "Controls make a comparison interpretable.",
+      "remediation": "Complete one paired trial and circle the condition that did not change.",
+      "critical": false
+    }
+  ],
+  "notClaimed": [
+    "accreditation",
+    "licensure eligibility",
+    "clinical or driving proficiency",
+    "student outcomes or activity"
+  ]
+}
