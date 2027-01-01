@@ -5,11 +5,11 @@ import {buildPalm} from './environment-palm.js';
 import {createCrateFactory} from './environment-crate.js';
 const TAU=Math.PI*2;
 // The existing fictional arena surfaces are unchanged. Share their heights
-// and footprint bounds with the pickup presentation so the case and ring sit
-// on the visible surface rather than hover over sand or sink into the road.
+// and footprint bounds with pickup and character presentation so cases,
+// feet and civilian markers sit on the visible surface. Only presentation Y changes.
 const FLOOR_Y=-.06,ROAD_Y=.005,ROAD_THICKNESS=.08;
 const cityTheme=theme=>['port','city','island','fortress','river'].includes(theme);
-const dataGroundY=(ep,x,z)=>cityTheme(ep.theme)&&
+const arenaGroundY=(ep,x,z)=>cityTheme(ep.theme)&&
  ((Math.abs(x)<=4.5&&Math.abs(z)<=51)||(Math.abs(x)<=51&&Math.abs(z-8)<=3.5))
  ?ROAD_Y+ROAD_THICKNESS/2:FLOOR_Y;
 const materials={};
@@ -62,11 +62,12 @@ export class WorldRenderer{
   const ring=new T.Mesh(new T.RingGeometry(1.2,1.35,30),new T.MeshBasicMaterial({color:0xf4d17d,side:T.DoubleSide}));ring.rotation.x=-Math.PI/2;ring.position.y=.03;g.add(ring);return g;
  }
  positionObjective(o,ob,dt,instant=false){
-  if(ob.kind==='data'){o.position.set(ob.x,dataGroundY(this.ep,ob.x,ob.z),ob.z);return}
+  if(ob.kind==='data'){o.position.set(ob.x,arenaGroundY(this.ep,ob.x,ob.z),ob.z);return}
   // Movement is still owned by game-core. Use its measured displacement
   // and heading to animate rescue/escort participants, without inventing a
   // second navigation system or changing objective positions.
   updateCharacterRig(o,{x:ob.x,z:ob.z,heading:ob.heading??o.rotation.y,hp:100},dt,instant);
+  o.position.y=arenaGroundY(this.ep,ob.x,ob.z);
  }
  objectiveSnapshot(){
   return this.lastGameplayState?.objects.map(ob=>{
@@ -76,7 +77,7 @@ export class WorldRenderer{
    return result;
   })??[];
  }
- position(o,p,dt,instant=false){updateCharacterRig(o,p,dt,instant)}
+ position(o,p,dt,instant=false){updateCharacterRig(o,p,dt,instant);o.position.y=arenaGroundY(this.ep,p.x,p.z)}
  setDialogueContext(context){this.dialogueContext=context||null}
  beginCheckIn(s){
   this.checkIn={time:s.time,player:{x:s.player.x,z:s.player.z}};
@@ -157,6 +158,7 @@ export class WorldRenderer{
  this.lastGameplayState=s;
  this.position(this.player,s.player,dt,instant);
  updateCharacterRig(this.ally,s.ally,dt,instant,this.checkInPose(s),this.dialogueContext,true,this.speechHeading(s),speechLevel);
+ this.ally.position.y=arenaGroundY(this.ep,s.ally.x,s.ally.z);
  // Downed companions remain visible at their actual game-core position;
  // the recovery ring disappears only when they return to positive HP.
  this.ally.visible=true;

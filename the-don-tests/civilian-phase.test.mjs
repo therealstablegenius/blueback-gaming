@@ -16,6 +16,7 @@ const {WorldRenderer}=await import('../public/the-don/render.js');
 const {EPISODES}=await import('../public/the-don/campaign.js');
 const {createRun,step,interact}=await import('../public/the-don/game-core.js');
 const adapter=WorldRenderer.prototype;
+const floorAt=(ep,x,z)=>['port','city','island','fortress','river'].includes(ep.theme)&&((Math.abs(x)<=4.5&&Math.abs(z)<=51)||(Math.abs(x)<=51&&Math.abs(z-8)<=3.5))?.045:-.06;
 const geometryCost=rig=>{
  let meshes=0,triangles=0;
  rig.traverse(o=>{if(o.isMesh){meshes++;triangles+=(o.geometry.index?.count??o.geometry.attributes.position.count)/3}});
@@ -31,10 +32,10 @@ test('each existing survivor blinks independently without changing the shared ri
  const failures=[];
  for(const ep of EPISODES.filter(e=>e.mode==='rescue')){
   const {s,markers}=makeMarkers(ep),closed=markers.map(()=>0),seen=new Set(),simultaneous=[];
-  s.objects.forEach((o,i)=>adapter.positionObjective(markers[i],o,.02,true));
+  s.objects.forEach((o,i)=>adapter.positionObjective.call({ep},markers[i],o,.02,true));
   const original=JSON.stringify(s.objects);
   for(let i=0;i<420;i++){
-   s.objects.forEach((o,j)=>adapter.positionObjective(markers[j],o,.02));
+   s.objects.forEach((o,j)=>adapter.positionObjective.call({ep},markers[j],o,.02));
    const blinking=markers.map((r,j)=>rigSnapshot(r).blink<.25?j:-1).filter(j=>j>=0);
    blinking.forEach(j=>closed[j]++);
    if(blinking.length){seen.add(blinking.join(','));if(blinking.length>1)simultaneous.push(i);}
@@ -74,7 +75,7 @@ test('individual gait offsets are deterministic, distinct, preserve actual objec
   for(let i=0;i<45;i++){
    step(s,dt,{z:-1});
    const before=JSON.stringify(s);
-   s.objects.forEach((o,j)=>{adapter.positionObjective(markers[j],o,dt);assert.deepEqual(markers[j].position.toArray(),[o.x,0,o.z]);});
+   s.objects.forEach((o,j)=>{adapter.positionObjective.call({ep},markers[j],o,dt);assert.deepEqual(markers[j].position.toArray(),[o.x,floorAt(ep,o.x,o.z),o.z]);});
    assert.equal(JSON.stringify(s),before);
   }
  }

@@ -1,0 +1,616 @@
+✖ actual arena actor roots use existing floor/road surface instead of y=0, without moving core coordinates (2043.572361ms)
+ℹ {"checks":48,"gaps":{"sand":{"min":0.06799999999999992,"max":0.078861862594472},"road":{"min":-0.03329646061483883,"max":-0.026138137405527992}},"ringClearances":{"sand":{"min":0.08999999999999969,"max":0.08999999999999969},"road":{"min":-0.015000000000000298,"max":-0.015000000000000298}},"failures":64}
+✖ road edge crossings retain gait and return exactly to the original arena floor; downed companion stays on surface (273.391411ms)
+ℹ tests 2
+ℹ suites 0
+ℹ pass 0
+ℹ fail 2
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 2610.745269
+
+✖ failing tests:
+
+test at baseline/the-don-tests/actor-surface-contact.test.mjs:22:1
+✖ actual arena actor roots use existing floor/road surface instead of y=0, without moving core coordinates (2043.572361ms)
+  AssertionError [ERR_ASSERTION]: every settled actor stands on its existing surface
+  + actual - expected
+  
+  + [
+  +   {
+  +     actor: 'player',
+  +     episode: 1,
+  +     floor: -0.06,
+  +     gap: 0.078861862594472,
+  +     mode: 'ally',
+  +     rootY: 0,
+  +     x: 2,
+  +     z: 20
+  +   },
+  +   {
+  +     actor: 'ally',
+  +     episode: 1,
+  +     floor: -0.06,
+  +     gap: 0.07886186192391975,
+  +     mode: 'ally',
+  +     rootY: 0,
+  +     x: 2.8,
+  +     z: 21
+  +   },
+  +   {
+  +     actor: 'civilian ring',
+  +     clearance: 0.08999999999999969,
+  +     episode: 1
+  +   },
+  +   {
+  +     actor: 'civilian',
+  +     episode: 1,
+  +     floor: -0.06,
+  +     gap: 0.078861862594472,
+  +     mode: 'ally',
+  +     rootY: 0,
+  +     x: 2.4,
+  +     z: 22
+  +   },
+  +   {
+  +     actor: 'player',
+  +     episode: 1,
+  +     floor: -0.06,
+  +     gap: 0.06799999999999992,
+  +     mode: 'ally',
+  +     rootY: 0,
+  +     x: 12,
+  +     z: 20
+  +   },
+  +   {
+  +     actor: 'ally',
+  +     episode: 1,
+  +     floor: -0.06,
+  +     gap: 0.06799999999999995,
+  +     mode: 'ally',
+  +     rootY: 0,
+  +     x: 12.8,
+  +     z: 21
+  +   },
+  +   {
+  +     actor: 'civilian ring',
+  +     clearance: 0.08999999999999969,
+  +     episode: 1
+  +   },
+  +   {
+  +     actor: 'civilian',
+  +     episode: 1,
+  +     floor: -0.06,
+  +     gap: 0.06799999999999992,
+  +     mode: 'ally',
+  +     rootY: 0,
+  +     x: 12.4,
+  +     z: 22
+  +   },
+  +   {
+  +     actor: 'player',
+  +     episode: 1,
+  +     floor: -0.06,
+  +     gap: 0.07170354005571342,
+  +     mode: 'ally',
+  +     rootY: 0,
+  +     x: 12,
+  +     z: 8
+  +   },
+  +   {
+  +     actor: 'ally',
+  +     episode: 1,
+  +     floor: -0.06,
+  +     gap: 0.07170353938516116,
+  +     mode: 'ally',
+  +     rootY: 0,
+  +     x: 12.8,
+  +     z: 9
+  +   },
+  +   {
+  +     actor: 'civilian ring',
+  +     clearance: 0.08999999999999969,
+  +     episode: 1
+  +   },
+  +   {
+  +     actor: 'civilian',
+  +     episode: 1,
+  +     floor: -0.06,
+  +     gap: 0.07170354005571342,
+  +     mode: 'ally',
+  +     rootY: 0,
+  +     x: 12.4,
+  +     z: 10
+  +   },
+  +   {
+  +     actor: 'player',
+  +     episode: 1,
+  +     floor: -0.06,
+  +     gap: 0.07878004560195104,
+  +     mode: 'ally',
+  +     rootY: 0,
+  +     x: 2,
+  +     z: 24
+  +   },
+  +   {
+  +     actor: 'ally',
+  +     episode: 1,
+  +     floor: -0.06,
+  +     gap: 0.07878004493139878,
+  +     mode: 'ally',
+  +     rootY: 0,
+  +     x: 2.8,
+  +     z: 25
+  +   },
+  +   {
+  +     actor: 'civilian ring',
+  +     clearance: 0.08999999999999969,
+  +     episode: 1
+  +   },
+  +   {
+  +     actor: 'civilian',
+  +     episode: 1,
+  +     floor: -0.06,
+  +     gap: 0.07878004560195104,
+  +     mode: 'ally',
+  +     rootY: 0,
+  +     x: 2.4,
+  +     z: 26
+  +   },
+  +   {
+  +     actor: 'player',
+  +     episode: 1,
+  +     floor: -0.06,
+  +     gap: 0.07886186192391975,
+  +     mode: 'don',
+  +     rootY: 0,
+  +     x: 2,
+  +     z: 20
+  +   },
+  +   {
+  +     actor: 'ally',
+  +     episode: 1,
+  +     floor: -0.06,
+  +     gap: 0.078861862594472,
+  +     mode: 'don',
+  +     rootY: 0,
+  +     x: 2.8,
+  +     z: 21
+  +   },
+  +   {
+  +     actor: 'civilian ring',
+  +     clearance: 0.08999999999999969,
+  +     episode: 1
+  +   },
+  +   {
+  +     actor: 'civilian',
+  +     episode: 1,
+  +     floor: -0.06,
+  +     gap: 0.078861862594472,
+  +     mode: 'don',
+  +     rootY: 0,
+  +     x: 2.4,
+  +     z: 22
+  +   },
+  +   {
+  +     actor: 'player',
+  +     episode: 1,
+  +     floor: -0.06,
+  +     gap: 0.06799999999999995,
+  +     mode: 'don',
+  +     rootY: 0,
+  +     x: 12,
+  +     z: 20
+  +   },
+  +   {
+  +     actor: 'ally',
+  +     episode: 1,
+  +     floor: -0.06,
+  +     gap: 0.06799999999999992,
+  +     mode: 'don',
+  +     rootY: 0,
+  +     x: 12.8,
+  +     z: 21
+  +   },
+  +   {
+  +     actor: 'civilian ring',
+  +     clearance: 0.08999999999999969,
+  +     episode: 1
+  +   },
+  +   {
+  +     actor: 'civilian',
+  +     episode: 1,
+  +     floor: -0.06,
+  +     gap: 0.06799999999999992,
+  +     mode: 'don',
+  +     rootY: 0,
+  +     x: 12.4,
+  +     z: 22
+  +   },
+  +   {
+  +     actor: 'player',
+  +     episode: 1,
+  +     floor: -0.06,
+  +     gap: 0.07170353938516116,
+  +     mode: 'don',
+  +     rootY: 0,
+  +     x: 12,
+  +     z: 8
+  +   },
+  +   {
+  +     actor: 'ally',
+  +     episode: 1,
+  +     floor: -0.06,
+  +     gap: 0.07170354005571342,
+  +     mode: 'don',
+  +     rootY: 0,
+  +     x: 12.8,
+  +     z: 9
+  +   },
+  +   {
+  +     actor: 'civilian ring',
+  +     clearance: 0.08999999999999969,
+  +     episode: 1
+  +   },
+  +   {
+  +     actor: 'civilian',
+  +     episode: 1,
+  +     floor: -0.06,
+  +     gap: 0.07170354005571342,
+  +     mode: 'don',
+  +     rootY: 0,
+  +     x: 12.4,
+  +     z: 10
+  +   },
+  +   {
+  +     actor: 'player',
+  +     episode: 1,
+  +     floor: -0.06,
+  +     gap: 0.07878004493139878,
+  +     mode: 'don',
+  +     rootY: 0,
+  +     x: 2,
+  +     z: 24
+  +   },
+  +   {
+  +     actor: 'ally',
+  +     episode: 1,
+  +     floor: -0.06,
+  +     gap: 0.07878004560195104,
+  +     mode: 'don',
+  +     rootY: 0,
+  +     x: 2.8,
+  +     z: 25
+  +   },
+  +   {
+  +     actor: 'civilian ring',
+  +     clearance: 0.08999999999999969,
+  +     episode: 1
+  +   },
+  +   {
+  +     actor: 'civilian',
+  +     episode: 1,
+  +     floor: -0.06,
+  +     gap: 0.07878004560195104,
+  +     mode: 'don',
+  +     rootY: 0,
+  +     x: 2.4,
+  +     z: 26
+  +   },
+  +   {
+  +     actor: 'player',
+  +     episode: 7,
+  +     floor: 0.045,
+  +     gap: -0.026138137405527992,
+  +     mode: 'ally',
+  +     rootY: 0,
+  +     x: 2,
+  +     z: 20
+  +   },
+  +   {
+  +     actor: 'ally',
+  +     episode: 7,
+  +     floor: 0.045,
+  +     gap: -0.026138138076080245,
+  +     mode: 'ally',
+  +     rootY: 0,
+  +     x: 2.8,
+  +     z: 21
+  +   },
+  +   {
+  +     actor: 'civilian ring',
+  +     clearance: -0.015000000000000298,
+  +     episode: 7
+  +   },
+  +   {
+  +     actor: 'civilian',
+  +     episode: 7,
+  +     floor: 0.045,
+  +     gap: -0.026138137405527992,
+  +     mode: 'ally',
+  +     rootY: 0,
+  +     x: 2.4,
+  +     z: 22
+  +   },
+  +   {
+  +     actor: 'player',
+  +     episode: 7,
+  +     floor: -0.06,
+  +     gap: 0.06799999999999992,
+  +     mode: 'ally',
+  +     rootY: 0,
+  +     x: 12,
+  +     z: 20
+  +   },
+  +   {
+  +     actor: 'ally',
+  +     episode: 7,
+  +     floor: -0.06,
+  +     gap: 0.06799999999999995,
+  +     mode: 'ally',
+  +     rootY: 0,
+  +     x: 12.8,
+  +     z: 21
+  +   },
+  +   {
+  +     actor: 'civilian ring',
+  +     clearance: 0.08999999999999969,
+  +     episode: 7
+  +   },
+  +   {
+  +     actor: 'civilian',
+  +     episode: 7,
+  +     floor: -0.06,
+  +     gap: 0.06799999999999992,
+  +     mode: 'ally',
+  +     rootY: 0,
+  +     x: 12.4,
+  +     z: 22
+  +   },
+  +   {
+  +     actor: 'player',
+  +     episode: 7,
+  +     floor: 0.045,
+  +     gap: -0.03329645994428658,
+  +     mode: 'ally',
+  +     rootY: 0,
+  +     x: 12,
+  +     z: 8
+  +   },
+  +   {
+  +     actor: 'ally',
+  +     episode: 7,
+  +     floor: 0.045,
+  +     gap: -0.03329646061483883,
+  +     mode: 'ally',
+  +     rootY: 0,
+  +     x: 12.8,
+  +     z: 9
+  +   },
+  +   {
+  +     actor: 'civilian ring',
+  +     clearance: -0.015000000000000298,
+  +     episode: 7
+  +   },
+  +   {
+  +     actor: 'civilian',
+  +     episode: 7,
+  +     floor: 0.045,
+  +     gap: -0.03329645994428658,
+  +     mode: 'ally',
+  +     rootY: 0,
+  +     x: 12.4,
+  +     z: 10
+  +   },
+  +   {
+  +     actor: 'player',
+  +     episode: 7,
+  +     floor: 0.045,
+  +     gap: -0.02621995439804896,
+  +     mode: 'ally',
+  +     rootY: 0,
+  +     x: 2,
+  +     z: 24
+  +   },
+  +   {
+  +     actor: 'ally',
+  +     episode: 7,
+  +     floor: 0.045,
+  +     gap: -0.02621995506860121,
+  +     mode: 'ally',
+  +     rootY: 0,
+  +     x: 2.8,
+  +     z: 25
+  +   },
+  +   {
+  +     actor: 'civilian ring',
+  +     clearance: -0.015000000000000298,
+  +     episode: 7
+  +   },
+  +   {
+  +     actor: 'civilian',
+  +     episode: 7,
+  +     floor: 0.045,
+  +     gap: -0.02621995439804896,
+  +     mode: 'ally',
+  +     rootY: 0,
+  +     x: 2.4,
+  +     z: 26
+  +   },
+  +   {
+  +     actor: 'player',
+  +     episode: 7,
+  +     floor: 0.045,
+  +     gap: -0.026138138076080245,
+  +     mode: 'don',
+  +     rootY: 0,
+  +     x: 2,
+  +     z: 20
+  +   },
+  +   {
+  +     actor: 'ally',
+  +     episode: 7,
+  +     floor: 0.045,
+  +     gap: -0.026138137405527992,
+  +     mode: 'don',
+  +     rootY: 0,
+  +     x: 2.8,
+  +     z: 21
+  +   },
+  +   {
+  +     actor: 'civilian ring',
+  +     clearance: -0.015000000000000298,
+  +     episode: 7
+  +   },
+  +   {
+  +     actor: 'civilian',
+  +     episode: 7,
+  +     floor: 0.045,
+  +     gap: -0.026138137405527992,
+  +     mode: 'don',
+  +     rootY: 0,
+  +     x: 2.4,
+  +     z: 22
+  +   },
+  +   {
+  +     actor: 'player',
+  +     episode: 7,
+  +     floor: -0.06,
+  +     gap: 0.06799999999999995,
+  +     mode: 'don',
+  +     rootY: 0,
+  +     x: 12,
+  +     z: 20
+  +   },
+  +   {
+  +     actor: 'ally',
+  +     episode: 7,
+  +     floor: -0.06,
+  +     gap: 0.06799999999999992,
+  +     mode: 'don',
+  +     rootY: 0,
+  +     x: 12.8,
+  +     z: 21
+  +   },
+  +   {
+  +     actor: 'civilian ring',
+  +     clearance: 0.08999999999999969,
+  +     episode: 7
+  +   },
+  +   {
+  +     actor: 'civilian',
+  +     episode: 7,
+  +     floor: -0.06,
+  +     gap: 0.06799999999999992,
+  +     mode: 'don',
+  +     rootY: 0,
+  +     x: 12.4,
+  +     z: 22
+  +   },
+  +   {
+  +     actor: 'player',
+  +     episode: 7,
+  +     floor: 0.045,
+  +     gap: -0.03329646061483883,
+  +     mode: 'don',
+  +     rootY: 0,
+  +     x: 12,
+  +     z: 8
+  +   },
+  +   {
+  +     actor: 'ally',
+  +     episode: 7,
+  +     floor: 0.045,
+  +     gap: -0.03329645994428658,
+  +     mode: 'don',
+  +     rootY: 0,
+  +     x: 12.8,
+  +     z: 9
+  +   },
+  +   {
+  +     actor: 'civilian ring',
+  +     clearance: -0.015000000000000298,
+  +     episode: 7
+  +   },
+  +   {
+  +     actor: 'civilian',
+  +     episode: 7,
+  +     floor: 0.045,
+  +     gap: -0.03329645994428658,
+  +     mode: 'don',
+  +     rootY: 0,
+  +     x: 12.4,
+  +     z: 10
+  +   },
+  +   {
+  +     actor: 'player',
+  +     episode: 7,
+  +     floor: 0.045,
+  +     gap: -0.02621995506860121,
+  +     mode: 'don',
+  +     rootY: 0,
+  +     x: 2,
+  +     z: 24
+  +   },
+  +   {
+  +     actor: 'ally',
+  +     episode: 7,
+  +     floor: 0.045,
+  +     gap: -0.02621995439804896,
+  +     mode: 'don',
+  +     rootY: 0,
+  +     x: 2.8,
+  +     z: 25
+  +   },
+  +   {
+  +     actor: 'civilian ring',
+  +     clearance: -0.015000000000000298,
+  +     episode: 7
+  +   },
+  +   {
+  +     actor: 'civilian',
+  +     episode: 7,
+  +     floor: 0.045,
+  +     gap: -0.02621995439804896,
+  +     mode: 'don',
+  +     rootY: 0,
+  +     x: 2.4,
+  +     z: 26
+  +   }
+  + ]
+  - []
+  
+      at TestContext.<anonymous> (file:///workspace/scratch/4f3d172fac87/baseline/the-don-tests/actor-surface-contact.test.mjs:54:9)
+      at Test.runInAsyncScope (node:internal/test_runner/test:882:14)
+      at Test.run (node:internal/test_runner/test:1432:25)
+      at Test.start (node:internal/test_runner/test:1292:17)
+      at startSubtestAfterBootstrap (node:internal/test_runner/harness:358:17) {
+    generatedMessage: false,
+    code: 'ERR_ASSERTION',
+    actual: [ { episode: 1, mode: 'ally', actor: 'player', x: 2, z: 20, floor: -0.06, rootY: 0, gap: 0.078861862594472 }, { episode: 1, mode: 'ally', actor: 'ally', x: 2.8, z: 21, floor: -0.06, rootY: 0, gap: 0.07886186192391975 }, { episode: 1, actor: 'civilian ring', clearance: 0.08999999999999969 }, { episode: 1, mode: 'ally', actor: 'civilian', x: 2.4, z: 22, floor: -0.06, rootY: 0, gap: 0.078861862594472 }, { episode: 1, mode: 'ally', actor: 'player', x: 12, z: 20, floor: -0.06, rootY: 0, gap: 0.06799999999999992 }, { episode: 1, mode: 'ally', actor: 'ally', x: 12.8, z: 21, floor: -0.06, rootY: 0, gap: 0.06799999999999995 }, { episode: 1, actor: 'civilian ring', clearance: 0.08999999999999969 }, { episode: 1, mode: 'ally', actor: 'civilian', x: 12.4, z: 22, floor: -0.06, rootY: 0, gap: 0.06799999999999992 }, { episode: 1, mode: 'ally', actor: 'player', x: 12, z: 8, floor: -0.06, rootY: 0, gap: 0.07170354005571342 }, { episode: 1, mode: 'ally', actor: 'ally', x: 12.8, z: 9, floor: -0.06, rootY: 0, gap: 0.07170353938516116 }, { episode: 1, actor: 'civilian ring', clearance: 0.08999999999999969 }, { episode: 1, mode: 'ally', actor: 'civilian', x: 12.4, z: 10, floor: -0.06, rootY: 0, gap: 0.07170354005571342 }, { episode: 1, mode: 'ally', actor: 'player', x: 2, z: 24, floor: -0.06, rootY: 0, gap: 0.07878004560195104 }, { episode: 1, mode: 'ally', actor: 'ally', x: 2.8, z: 25, floor: -0.06, rootY: 0, gap: 0.07878004493139878 }, { episode: 1, actor: 'civilian ring', clearance: 0.08999999999999969 }, { episode: 1, mode: 'ally', actor: 'civilian', x: 2.4, z: 26, floor: -0.06, rootY: 0, gap: 0.07878004560195104 }, { episode: 1, mode: 'don', actor: 'player', x: 2, z: 20, floor: -0.06, rootY: 0, gap: 0.07886186192391975 }, { episode: 1, mode: 'don', actor: 'ally', x: 2.8, z: 21, floor: -0.06, rootY: 0, gap: 0.078861862594472 }, { episode: 1, actor: 'civilian ring', clearance: 0.08999999999999969 }, { episode: 1, mode: 'don', actor: 'civilian', x: 2.4, z: 22, floor: -0.06, rootY: 0, gap: 0.078861862594472 }, { episode: 1, mode: 'don', actor: 'player', x: 12, z: 20, floor: -0.06, rootY: 0, gap: 0.06799999999999995 }, { episode: 1, mode: 'don', actor: 'ally', x: 12.8, z: 21, floor: -0.06, rootY: 0, gap: 0.06799999999999992 }, { episode: 1, actor: 'civilian ring', clearance: 0.08999999999999969 }, { episode: 1, mode: 'don', actor: 'civilian', x: 12.4, z: 22, floor: -0.06, rootY: 0, gap: 0.06799999999999992 }, { episode: 1, mode: 'don', actor: 'player', x: 12, z: 8, floor: -0.06, rootY: 0, gap: 0.07170353938516116 }, { episode: 1, mode: 'don', actor: 'ally', x: 12.8, z: 9, floor: -0.06, rootY: 0, gap: 0.07170354005571342 }, { episode: 1, actor: 'civilian ring', clearance: 0.08999999999999969 }, { episode: 1, mode: 'don', actor: 'civilian', x: 12.4, z: 10, floor: -0.06, rootY: 0, gap: 0.07170354005571342 }, { episode: 1, mode: 'don', actor: 'player', x: 2, z: 24, floor: -0.06, rootY: 0, gap: 0.07878004493139878 }, { episode: 1, mode: 'don', actor: 'ally', x: 2.8, z: 25, floor: -0.06, rootY: 0, gap: 0.07878004560195104 }, { episode: 1, actor: 'civilian ring', clearance: 0.08999999999999969 }, { episode: 1, mode: 'don', actor: 'civilian', x: 2.4, z: 26, floor: -0.06, rootY: 0, gap: 0.07878004560195104 }, { episode: 7, mode: 'ally', actor: 'player', x: 2, z: 20, floor: 0.045, rootY: 0, gap: -0.026138137405527992 }, { episode: 7, mode: 'ally', actor: 'ally', x: 2.8, z: 21, floor: 0.045, rootY: 0, gap: -0.026138138076080245 }, { episode: 7, actor: 'civilian ring', clearance: -0.015000000000000298 }, { episode: 7, mode: 'ally', actor: 'civilian', x: 2.4, z: 22, floor: 0.045, rootY: 0, gap: -0.026138137405527992 }, { episode: 7, mode: 'ally', actor: 'player', x: 12, z: 20, floor: -0.06, rootY: 0, gap: 0.06799999999999992 }, { episode: 7, mode: 'ally', actor: 'ally', x: 12.8, z: 21, floor: -0.06, rootY: 0, gap: 0.06799999999999995 }, { episode: 7, actor: 'civilian ring', clearance: 0.08999999999999969 }, { episode: 7, mode: 'ally', actor: 'civilian', x: 12.4, z: 22, floor: -0.06, rootY: 0, gap: 0.06799999999999992 }, { episode: 7, mode: 'ally', actor: 'player', x: 12, z: 8, floor: 0.045, rootY: 0, gap: -0.03329645994428658 }, { episode: 7, mode: 'ally', actor: 'ally', x: 12.8, z: 9, floor: 0.045, rootY: 0, gap: -0.03329646061483883 }, { episode: 7, actor: 'civilian ring', clearance: -0.015000000000000298 }, { episode: 7, mode: 'ally', actor: 'civilian', x: 12.4, z: 10, floor: 0.045, rootY: 0, gap: -0.03329645994428658 }, { episode: 7, mode: 'ally', actor: 'player', x: 2, z: 24, floor: 0.045, rootY: 0, gap: -0.02621995439804896 }, { episode: 7, mode: 'ally', actor: 'ally', x: 2.8, z: 25, floor: 0.045, rootY: 0, gap: -0.02621995506860121 }, { episode: 7, actor: 'civilian ring', clearance: -0.015000000000000298 }, { episode: 7, mode: 'ally', actor: 'civilian', x: 2.4, z: 26, floor: 0.045, rootY: 0, gap: -0.02621995439804896 }, { episode: 7, mode: 'don', actor: 'player', x: 2, z: 20, floor: 0.045, rootY: 0, gap: -0.026138138076080245 }, { episode: 7, mode: 'don', actor: 'ally', x: 2.8, z: 21, floor: 0.045, rootY: 0, gap: -0.026138137405527992 }, { episode: 7, actor: 'civilian ring', clearance: -0.015000000000000298 }, { episode: 7, mode: 'don', actor: 'civilian', x: 2.4, z: 22, floor: 0.045, rootY: 0, gap: -0.026138137405527992 }, { episode: 7, mode: 'don', actor: 'player', x: 12, z: 20, floor: -0.06, rootY: 0, gap: 0.06799999999999995 }, { episode: 7, mode: 'don', actor: 'ally', x: 12.8, z: 21, floor: -0.06, rootY: 0, gap: 0.06799999999999992 }, { episode: 7, actor: 'civilian ring', clearance: 0.08999999999999969 }, { episode: 7, mode: 'don', actor: 'civilian', x: 12.4, z: 22, floor: -0.06, rootY: 0, gap: 0.06799999999999992 }, { episode: 7, mode: 'don', actor: 'player', x: 12, z: 8, floor: 0.045, rootY: 0, gap: -0.03329646061483883 }, { episode: 7, mode: 'don', actor: 'ally', x: 12.8, z: 9, floor: 0.045, rootY: 0, gap: -0.03329645994428658 }, { episode: 7, actor: 'civilian ring', clearance: -0.015000000000000298 }, { episode: 7, mode: 'don', actor: 'civilian', x: 12.4, z: 10, floor: 0.045, rootY: 0, gap: -0.03329645994428658 }, { episode: 7, mode: 'don', actor: 'player', x: 2, z: 24, floor: 0.045, rootY: 0, gap: -0.02621995506860121 }, { episode: 7, mode: 'don', actor: 'ally', x: 2.8, z: 25, floor: 0.045, rootY: 0, gap: -0.02621995439804896 }, { episode: 7, actor: 'civilian ring', clearance: -0.015000000000000298 }, { episode: 7, mode: 'don', actor: 'civilian', x: 2.4, z: 26, floor: 0.045, rootY: 0, gap: -0.02621995439804896 } ],
+    expected: [],
+    operator: 'deepStrictEqual',
+    diff: 'simple'
+  }
+
+test at baseline/the-don-tests/actor-surface-contact.test.mjs:56:1
+✖ road edge crossings retain gait and return exactly to the original arena floor; downed companion stays on surface (273.391411ms)
+  AssertionError [ERR_ASSERTION]: Expected values to be strictly equal:
+  
+  0 !== 0.045
+  
+      at TestContext.<anonymous> (file:///workspace/scratch/4f3d172fac87/baseline/the-don-tests/actor-surface-contact.test.mjs:70:13)
+      at Test.runInAsyncScope (node:internal/test_runner/test:882:14)
+      at Test.run (node:internal/test_runner/test:1432:25)
+      at Test.processPendingSubtests (node:internal/test_runner/test:1004:18)
+      at Test.postRun (node:internal/test_runner/test:1572:19)
+      at Test.run (node:internal/test_runner/test:1497:12)
+      at async startSubtestAfterBootstrap (node:internal/test_runner/harness:358:3) {
+    generatedMessage: true,
+    code: 'ERR_ASSERTION',
+    actual: 0,
+    expected: 0.045,
+    operator: 'strictEqual',
+    diff: 'simple'
+  }
