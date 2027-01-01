@@ -1,0 +1,61 @@
+# This non-deploying gate is deliberately isolated from main, production and
+# scheduled map/voice workers. Only this exact new reserve branch can trigger it.
+name: HHA turtle reserve browser verification
+on:
+  push:
+    branches: ['realism/hha-turtle-contact-20270101-0347']
+permissions:
+  contents: read
+jobs:
+  paired:
+    if: github.ref == 'refs/heads/realism/hha-turtle-contact-20270101-0347'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: ${{ github.sha }}
+          persist-credentials: false
+          sparse-checkout: |
+            public/hells-half-acre
+            public/index.html
+            src/site-assets.ts
+            docs/hells-half-acre
+            docs/realism-evidence/2027-01-01-hha-turtle-contact
+            tests/hells-half-acre
+          sparse-checkout-cone-mode: false
+      - uses: actions/checkout@v4
+        with:
+          ref: 77b66a3f401f4a3bbaf434b4bb781c8adc368ba7
+          path: _parent
+          persist-credentials: false
+          sparse-checkout: |
+            public/hells-half-acre
+          sparse-checkout-cone-mode: false
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '24'
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: node --test tests/hells-half-acre/*.test.mjs
+      - name: Prepare local browser fixtures
+        run: |
+          mkdir -p /tmp/hha-pair/{before,after}/public
+          cp -a _parent/public/hells-half-acre /tmp/hha-pair/before/public/
+          cp -a public/hells-half-acre /tmp/hha-pair/after/public/
+          test "$(git -C _parent rev-parse HEAD)" = 77b66a3f401f4a3bbaf434b4bb781c8adc368ba7
+          test "$(git rev-parse HEAD)" = "$GITHUB_SHA"
+      - run: |
+          python -m pip install playwright==1.62.0
+          python -m playwright install --with-deps chromium
+      - name: Desktop and emulated touch (loopback only)
+        run: |
+          cd /tmp/hha-pair
+          python "$GITHUB_WORKSPACE/docs/realism-evidence/2027-01-01-hha-turtle-contact/turtle-browser.py"
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: hha-turtle-paired-browser
+          path: /tmp/hha-pair/evidence
+          if-no-files-found: warn

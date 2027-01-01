@@ -1,0 +1,20 @@
+✔ original analog dial contains 60 interval marks and three coaxial hands on same-sized canvas (11.817971ms)
+✔ hands follow physically proportional clockwise periods, including hour and 12-hour wrap (12.212487ms)
+✔ only one clock canvas; no repaint during same whole second, reduced motion freezes at midnight (11.59848ms)
+✔ unrelated static table sprite still uses its original single cache entry (3.351291ms)
+✔ Hell’s Half Acre route, CSP and isolated Misfits release card (7.380475ms)
+✔ 23 sequences, 46 objectives, same-world lore and all 15 web guide assets (4.468946ms)
+✔ the ring is a compact foreshortened original band seated against the existing tabletop (6.886019ms)
+✔ stoneware mug has a hollow handle attached to body, interior rim, foot and contact shadow (2.557956ms)
+✔ static art caches once, table and ledger keep their existing tabletop and 144px canvas (9.624165ms)
+✔ four separately drawn limb silhouettes overlap original body footprint, near feet meet ground band (19.153087ms)
+✔ neck, tail, eye and shell seam endpoints remain inside original sprite and contact their neighbors (3.367135ms)
+✔ turtle canvas allocation and cache stay unchanged (1.995107ms)
+ℹ tests 12
+ℹ suites 0
+ℹ pass 12
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 526.567084
