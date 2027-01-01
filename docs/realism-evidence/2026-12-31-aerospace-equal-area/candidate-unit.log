@@ -1,0 +1,28 @@
+{"sectors":180,"maxCoordinateErrorSvgUnits":0.0004307699830974343,"maxAreaRelativeError":6.458550139143426e-8,"independentAreaIntegrationSamples":24576}
+✔ draw four equal-time sectors with original focus and ellipse radii, independently check area (74.632034ms)
+✔ sector geometry is stable while the marker moves and when switching render tiers (20.14482ms)
+✔ equal-time sector label shows the actual quarter duration and bounded edge cases stay finite (2.822664ms)
+18 actual-entry fixture states; no real DOM/browser/input
+✔ actual classroom entry handles both pointer quality profiles and retains all existing metrics (26.840607ms)
+{"derivativeSamples":297,"maxDerivativeError":6.982009733672895e-9,"maxDirectionError":4.440892098500626e-16}
+{"svgStates":45,"maxVectorError":0.0007071360562158898}
+✔ gravity points inward and agrees with independent time derivative of velocity (20.980219ms)
+✔ visible correctly scaled gravity arrow shares spacecraft origin across all three tiers (11.383706ms)
+✔ gravity arrow stays finite in original bounded domain including tiny relative lengths (3.613836ms)
+✔ pinned scalar expression parity across teaching interval (5.603295ms)
+✔ equal radius circular half-period, zero changes (3.758314ms)
+✔ direction, symmetry, independent apsis angular momentum (2.55476ms)
+✔ all samples satisfy focus ellipse, time equation and energy (35.9305ms)
+✔ equal time is not equal geometric angle for eccentric orbits (0.268745ms)
+✔ input domain checks (0.799425ms)
+✔ tier geometry and finite safe SVG (2.340297ms)
+✔ velocity tangent agrees with independent central position differentiation and existing speed (9.562502ms)
+✔ vector is drawn at the marker and points in the physically correct screen direction at all tiers (22.317554ms)
+ℹ tests 16
+ℹ suites 0
+ℹ pass 16
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 325.551567

@@ -1,0 +1,18 @@
+{
+  "scope": "original equal-time SVG sectors, synthetic civilian classroom",
+  "source": "original Blueback implementation; Kepler law conceptual reference only",
+  "reference": "https://science.nasa.gov/solar-system/orbits-and-keplers-laws/",
+  "imported_external_code_this_pass": [],
+  "imported_assets_this_pass": [],
+  "existing_code": "poliastro 0.17.0 MIT scalar adapter; exact pinned vendor provenance and LICENSE retained, not altered",
+  "units": "existing SI solver, metric radii scaled to SVG; duration minutes; paths rounded to 0.001 SVG units",
+  "format": "inline SVG",
+  "texture_resolution": null,
+  "collision": null,
+  "pbr": null,
+  "lod": "unchanged existing high/medium/mobile arc sampling; 4 constant sector paths per frame",
+  "runtime_dependency_change": false,
+  "map_or_geographic_data": false,
+  "license": "original project code; no new third-party material",
+  "release": "HOLD"
+}

@@ -1,0 +1,24 @@
+18 actual-entry fixture states; no real DOM/browser/input
+✔ actual classroom entry handles both pointer quality profiles and retains all existing metrics (24.997053ms)
+{"derivativeSamples":297,"maxDerivativeError":6.982009733672895e-9,"maxDirectionError":4.440892098500626e-16}
+{"svgStates":45,"maxVectorError":0.0007071360562158898}
+✔ gravity points inward and agrees with independent time derivative of velocity (14.742378ms)
+✔ visible correctly scaled gravity arrow shares spacecraft origin across all three tiers (15.7594ms)
+✔ gravity arrow stays finite in original bounded domain including tiny relative lengths (4.255794ms)
+✔ pinned scalar expression parity across teaching interval (2.494219ms)
+✔ equal radius circular half-period, zero changes (4.015251ms)
+✔ direction, symmetry, independent apsis angular momentum (0.352942ms)
+✔ all samples satisfy focus ellipse, time equation and energy (34.24435ms)
+✔ equal time is not equal geometric angle for eccentric orbits (0.207232ms)
+✔ input domain checks (1.477517ms)
+✔ tier geometry and finite safe SVG (3.193112ms)
+✔ velocity tangent agrees with independent central position differentiation and existing speed (18.789317ms)
+✔ vector is drawn at the marker and points in the physically correct screen direction at all tiers (20.81544ms)
+ℹ tests 13
+ℹ suites 0
+ℹ pass 13
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 208.675573
