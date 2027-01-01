@@ -1,0 +1,179 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover,user-scalable=no" />
+    <title>Big Blue: a Missouri River catfish simulator</title>
+    <meta
+      name="description"
+      content="Live as a blue catfish in the Missouri River at Kansas City. Grow from half a pound to the 130 lb state record."
+    />
+    <link rel="preconnect" href="https://api.fontshare.com" />
+    <link
+      href="https://api.fontshare.com/v2/css?f[]=clash-grotesk@500,600&f[]=general-sans@400,500,600&display=swap"
+      rel="stylesheet"
+    />
+    <link rel="icon" href="data:," />
+    <link rel="stylesheet" href="./style.css" />
+  </head>
+  <body class="menu">
+    <canvas id="c" aria-label="Underwater view of the Missouri River"></canvas>
+    <div id="load"><p>Filling the river</p></div>
+    <main id="title" class="screen">
+      <h1>Big Blue</h1>
+      <p class="lead">
+        You are a half-pound blue catfish in the Missouri River at Kansas City. The state record is 130
+        pounds. Go get it.
+      </p>
+      <div class="row">
+        <button id="play" class="go">Start small</button><button id="cont" class="alt">Load a fish</button
+        ><button id="free" class="alt">Swim as any fish</button
+        ><button class="alt" data-open="guide">Field guide</button>
+      </div>
+      <p class="fine" id="how"></p>
+    </main>
+    <section id="pick" class="screen sheet" hidden>
+      <header>
+        <h2>Swim as any fish</h2>
+        <button data-close aria-label="Close">Close</button>
+      </header>
+      <p>No hunger and no hooks. Pick a Missouri fish and learn the river.</p>
+      <div id="picks" class="list"></div>
+    </section>
+    <section id="guide" class="screen sheet" hidden>
+      <header>
+        <h2>Field guide</h2>
+        <button data-close aria-label="Close">Close</button>
+      </header>
+      <p>
+        Fish you have been close to are marked Seen. Records are Missouri state records from the
+        <a
+          href="https://mdc.mo.gov/fishing/trophies-certificates/state-record-fish"
+          target="_blank"
+          rel="noopener"
+          >Missouri Department of Conservation</a
+        >.
+      </p>
+      <div id="guides" class="list"></div>
+    </section>
+    <section id="pause" class="screen sheet small" hidden>
+      <header><h2>Paused</h2></header>
+      <div class="col">
+        <p class="note">
+          The water level, flow and weather can be live. The riverbed, fish, steamboat and anglers are
+          simulated.
+        </p>
+        <button id="resume" class="go">Resume</button
+        ><label
+          >Guidance
+          <select id="guid">
+            <option value="full">Arrows and voice</option>
+            <option value="arrows">Arrows only</option>
+            <option value="pro">Professional (none)</option>
+          </select></label
+        ><label
+          >Narration
+          <select id="narr">
+            <option value="1">On</option>
+            <option value="0">Captions only</option>
+          </select></label
+        ><label
+          >Conditions
+          <select id="cond">
+            <option value="live">Live Kansas City</option>
+            <option value="sim">Simulated typical day</option>
+          </select></label
+        >
+        <p class="note" id="livet"></p>
+        <label
+          >Water clarity
+          <select id="clar">
+            <option value="0.085">Clear (easy to see)</option>
+            <option value="0.17">Stained</option>
+            <option value="0.5">Muddy (hunt by sense)</option>
+          </select></label
+        ><label
+          >Time of day
+          <select id="tod">
+            <option value="auto">Moves on its own</option>
+            <option value="live">Kansas City right now</option>
+            <option value="0.5">Midday</option>
+            <option value="0.755">Dusk</option>
+            <option value="0">Night</option>
+          </select></label
+        ><label
+          >Graphics
+          <select id="qual">
+            <option value="auto">Automatic</option>
+            <option value="2">High</option>
+            <option value="1">Medium</option>
+            <option value="0">Low</option>
+          </select></label
+        >
+        <dl id="skills"></dl>
+        <label for="code">Save code</label>
+        <div class="code">
+          <input id="code" spellcheck="false" autocomplete="off" aria-label="Save code" /><button id="copy">
+            Copy</button
+          ><button id="loadc">Load</button>
+        </div>
+        <p class="note" id="codem">Copy this to keep your fish. Paste one and press Load to bring it back.</p>
+        <button class="alt" data-open="guide">Field guide</button
+        ><button id="quit" class="alt">Back to title</button>
+      </div>
+    </section>
+    <section id="end" class="screen sheet small" hidden>
+      <header><h2 id="eh"></h2></header>
+      <p id="ep"></p>
+      <div class="row"><button id="eb" class="go"></button></div>
+    </section>
+    <div id="hud" hidden>
+      <div id="goal">
+        <svg id="arrow" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2 20 21 12 16.5 4 21Z" /></svg>
+        <div><b id="gt"></b><span id="gd"></span></div>
+      </div>
+      <div id="top">
+        <button id="bSonar" aria-pressed="false">Sonar</button
+        ><button id="bPro" aria-pressed="false">Data</button
+        ><button id="bSnd" aria-pressed="true">Sound</button
+        ><button id="bView" aria-pressed="false">Fish eye</button><button id="bPause">Pause</button>
+      </div>
+      <div id="nav">
+        <canvas id="tape" width="680" height="76" aria-hidden="true"></canvas>
+        <p id="pos"></p>
+      </div>
+      <div id="toast"></div>
+      <div id="msg" role="status" aria-live="polite"></div>
+      <div id="fight" hidden>
+        <b>Hooked</b><span>Line strength</span><i><u id="lineb"></u></i
+        ><span id="fhint">Burst away from the boat. Rock and timber fray the line faster.</span>
+      </div>
+      <div id="stat">
+        <div id="wt"><strong id="lb">0.5</strong><span>lb</span></div>
+        <div id="ln"></div>
+        <div class="bar">
+          <span>Energy</span><i><u id="en"></u></i>
+        </div>
+        <div class="bar">
+          <span>Food</span><i><u id="fo"></u></i>
+        </div>
+        <div class="bar">
+          <span>Health</span><i><u id="hp"></u></i>
+        </div>
+      </div>
+      <div id="pro" hidden>
+        <canvas id="map" width="520" height="180" hidden></canvas>
+        <dl id="tel" hidden></dl>
+      </div>
+      <div id="touch">
+        <div id="stick"><i></i></div>
+        <div id="btns">
+          <button data-k="KeyR">Up</button><button data-k="Space" class="big">Bite</button
+          ><button data-k="KeyF">Down</button><button data-k="ShiftLeft">Burst</button
+          ><button data-k="KeyQ">Sense</button>
+        </div>
+      </div>
+    </div>
+    <script src="./game.js" defer></script>
+  </body>
+</html>

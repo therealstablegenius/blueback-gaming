@@ -7,6 +7,7 @@ import { workZoneLayer } from './mo-work-zones.js';
 import { CivicMap } from './kc-civic.js';
 import { cropRect, loadRelief } from './nasa-regional.js';
 import { fetchToday, todayCard } from './kc-today.js';
+import { createKCSky, skyLook, WX_LABEL } from './kc-sky.js'; // live KC weather instrument (Open-Meteo via kc-sky.js) — wired by the weather block below
 import { makeGeodesic } from './truth-ave-core.js';
 import { TERRAIN_URL, decodeTerrarium } from './geo-terrain.js';
 import { IMAGERY_URL } from './geo-tiles.js';
@@ -176,9 +177,44 @@ function skyTexture(i, horizon) {
   return skies[i] = t;
 }
 let time = 0;
-function setTime(i) { time = i % TIMES.length; const [name, sky, light, power, fill, at, n] = TIMES[time]; $('time').textContent = name; $('time').setAttribute('aria-label', 'Time of day: ' + name + '. Change time'); if (LOW) scene.background.set(sky); else scene.background = skyTexture(time, sky); scene.fog.color.set(sky); sun.color.set(light); sun.intensity = power; hemi.color.set([0xe4efff, 0xd8dff0, 0x99adc8, 0x7e96bf][time]); hemi.intensity = fill; sun.userData.at = at; night.value = n; }
+let kcWxFog = 1, kcWxReapply = () => {}; // live-weather hooks: fog-reach factor + light re-apply, assigned by the weather block below (defaults = no weather effect)
+function setTime(i) { time = i % TIMES.length; const [name, sky, light, power, fill, at, n] = TIMES[time]; $('time').textContent = name; $('time').setAttribute('aria-label', 'Time of day: ' + name + '. Change time'); if (LOW) scene.background.set(sky); else scene.background = skyTexture(time, sky); scene.fog.color.set(sky); sun.color.set(light); sun.intensity = power; hemi.color.set([0xe4efff, 0xd8dff0, 0x99adc8, 0x7e96bf][time]); hemi.intensity = fill; sun.userData.at = at; night.value = n; kcWxReapply(); }
 setTime(0);
 $('radar').hidden = LOW;
+
+/* ---------------- live Kansas City weather (Howard's order, 2026-12-31: "fix the weather") ----------------
+   Instrument: Open-Meteo current conditions for downtown KCMO (39.0997, -94.5786), keyless,
+   through the house module kc-sky.js — the same instrument Truth Ave and the I-70 games already
+   run on (it tries the site's own /api/kc-today reading first, then Open-Meteo direct; readings
+   are cached 10 minutes and refreshed on that cadence). Before this block the living city had
+   NO weather at all: a fixed fog and the four hand-picked time-of-day presets above.
+   What the feed drives: the condition (WMO weather code -> clear / partly / cloudy / fog / rain /
+   snow / storm, the game's own states in kc-sky's weatherKind), the precipitation and storm
+   lightning (kc-sky in 'weather' mode — the city keeps its own sky and sun), the gloom on the
+   sun and fill lights, the fog reach (kcWxFog, multiplied into the frame loop's ring-based fog),
+   and the weather line in the #where status panel. What it never drives: the time of day — the
+   feed's is_day is read by the instrument but deliberately not applied here; the Day / Golden
+   hour / Dusk / Night selector stays in charge of the clock. Failure honesty: any fetch or
+   payload failure leaves every factor at its default (the city's prior behavior, exactly) and
+   the panel says "weather unavailable" — weather is never made up. The whole block sits behind
+   safeFeature: it can fail without the city noticing. */
+let kcSky = null;
+safeFeature('Live KC weather', () => {
+  const wxEl = document.createElement('span');
+  wxEl.id = 'wx'; wxEl.style.color = '#b8c2d1'; wxEl.textContent = 'KCMO · weather pending';
+  $('where').appendChild(wxEl);
+  const applyWx = (state) => {
+    const w = state && state.weather;
+    if (!w || !w.ok) { kcWxFog = 1; wxEl.textContent = 'KCMO · weather unavailable'; return; }
+    const L = skyLook(1, state.kind); // daylight fixed at 1: only the weather gloom and fog reach are borrowed, never the clock
+    const gloom = (1 - L.sun) / 0.85;
+    kcWxFog = Math.max(0.08, Math.min(1, L.fogFar / 900));
+    const preset = TIMES[time]; sun.intensity = preset[3] * L.sun; hemi.intensity = preset[4] * (1 - gloom * 0.4);
+    wxEl.textContent = `KCMO · ${w.tempF}°F · ${WX_LABEL[state.kind] || state.kind}`;
+  };
+  kcWxReapply = () => { if (kcSky) applyWx(kcSky.state); };
+  kcSky = createKCSky(THREE, { scene, sun, hemi, mode: 'weather', chip: false, ground: false, onChange: applyWx });
+});
 
 /* ---------------- hills and aerial photos ---------------- */
 const merc = (lat, lon, z) => { const n = 2 ** z, r = lat * Math.PI / 180; return { x: (lon + 180) / 360 * n, y: (1 - Math.log(Math.tan(r) + 1 / Math.cos(r)) / Math.PI) / 2 * n }; };
@@ -1125,7 +1161,11 @@ const vision = npcVision({ say, nearest: () => souls.near.map((e) => e.s.id), lo
   if (r.line) { say(`${name} ${FEEL[r.state]}: \u201c${r.line}\u201d (NPC Vision)`); if (souls.sel === id && souls.open) { souls.chat.push({ from: 'them', text: r.line + ' (NPC Vision)', scripted: true }); souls.render(); } }
 } });
 $('npcv-btn').addEventListener('click', () => { const on = vision.toggle(); $('npcv-btn').setAttribute('aria-pressed', on); if (!on) souls.gaze?.clear(); });
-$('fish-btn').addEventListener('click', () => openDock({ title: 'Kansas City', say, onExit: (s) => say(`Back from the dock. ${s.caught} caught so far, best ${s.best.toFixed(2)} kg.`) }));
+// BIG BLUE (2026-12-31, Howard: "Big blue will replace the map fishing sim"): the Fish button
+// now opens Big Blue, the map's fishing sim. Guarded dynamic load behind safeFeature, so a
+// missing dock module can never kill the city; bb-fishing.js itself stays in the build and
+// on window.KC3D below - only this entry point moved.
+safeFeature('Big Blue fishing dock', () => { $('fish-btn').addEventListener('click', async () => { try { const bb = await import('./kc-bigblue-dock.js'); bb.openBigBlue({ say }); } catch (err) { say('The Big Blue dock could not open just now.'); } }); });
 $('in-btn').addEventListener('click', () => (cam.mode === 'orbit' ? say('Walk or drive up to a building first, or tap a building and press Go inside.') : enterNear()));
 $('photo').addEventListener('click', () => { if(nasaMode){setNasa(false);civic.terrain.setAttribute('aria-pressed','false');photos=true;}else photos = !photos; $('photo').setAttribute('aria-pressed', photos); scene.traverse((o) => { if (o.userData.ground) shade(o); }); if (!photos) looks('drawn'); });
 const workZones = workZoneLayer(THREE, scene, { geo, ground });
@@ -1159,7 +1199,7 @@ $('church-read').addEventListener('click', openCharter);
 $('howidian-charter').addEventListener('close', () => clearInput());
 $('card-x').addEventListener('click', () => { $('card').hidden = true; });
 $('credit').textContent = KC_CREDIT + ' · Hills and photos: USGS. Roofs, porches, colors and street widths are ours.';
-addEventListener('keydown', (e) => { if ($('howidian-charter').open || $('living-city').open || $('public-safety').open || $('city-news').open || $('companies').open || $('trip').open || $('officer-panel')?.open || $('member-record-drawer')?.open || $('members').open || Inside.active || $('civic-map').open || Dock.active || /^(INPUT|TEXTAREA)$/.test(e.target.tagName) || e.ctrlKey || e.metaKey || e.altKey) return; if (e.target.closest?.('.kc-actions') && /^(ArrowLeft|ArrowRight)$/.test(e.code)) return; if (e.code === 'Space' && e.target.tagName === 'BUTTON') return; if (e.code === 'KeyE' && cam.mode !== 'orbit') { if (churchNear) openCharter(); else enterNear(); return; } keys.add(e.code); if (e.code === 'KeyF') setMode(cam.mode === 'fly' ? 'orbit' : 'fly'); if (e.code === 'KeyT') setTime(time + 1); const n = /^Digit([1-9])$/.exec(e.code); if (n) { const d = DISTRICTS[n[1] - 1]; go(d.lat, d.lon, d.name); } if (e.code === 'Space' && e.target.tagName !== 'BUTTON') e.preventDefault(); });
+addEventListener('keydown', (e) => { if ($('howidian-charter').open || $('living-city').open || $('public-safety').open || $('city-news').open || $('companies').open || $('trip').open || $('officer-panel')?.open || $('member-record-drawer')?.open || $('members').open || Inside.active || $('civic-map').open || Dock.active || $('bigblue-dock')?.open || /^(INPUT|TEXTAREA)$/.test(e.target.tagName) || e.ctrlKey || e.metaKey || e.altKey) return; if (e.target.closest?.('.kc-actions') && /^(ArrowLeft|ArrowRight)$/.test(e.code)) return; if (e.code === 'Space' && e.target.tagName === 'BUTTON') return; if (e.code === 'KeyE' && cam.mode !== 'orbit') { if (churchNear) openCharter(); else enterNear(); return; } keys.add(e.code); if (e.code === 'KeyF') setMode(cam.mode === 'fly' ? 'orbit' : 'fly'); if (e.code === 'KeyT') setTime(time + 1); const n = /^Digit([1-9])$/.exec(e.code); if (n) { const d = DISTRICTS[n[1] - 1]; go(d.lat, d.lon, d.name); } if (e.code === 'Space' && e.target.tagName !== 'BUTTON') e.preventDefault(); });
 addEventListener('keyup', (e) => keys.delete(e.code));
 const clearInput = () => { keys.clear(); touchKeys.clear(); };
 addEventListener('blur', clearInput); document.addEventListener('visibilitychange', () => { if (document.hidden) {clearInput();transportAudio.stopAll();} });
@@ -1277,7 +1317,7 @@ function drawRadar(x, z, yaw) {
 }
 let last = performance.now(), hud = 0, ambDt = 0, ambFlip = false;
 function frame(now) {
-  if ($('howidian-charter').open || $('officer-panel')?.open || $('member-record-drawer')?.open || $('public-safety').open || $('city-news').open || Inside.active || $('civic-map').open || Dock.active) { hall.suspend(); worldMap.suspend(); aeroHud(true); last = now; clearInput(); requestAnimationFrame(frame); return; } // inside a building: the city waits
+  if ($('howidian-charter').open || $('officer-panel')?.open || $('member-record-drawer')?.open || $('public-safety').open || $('city-news').open || Inside.active || $('civic-map').open || Dock.active || $('bigblue-dock')?.open) { hall.suspend(); worldMap.suspend(); aeroHud(true); last = now; clearInput(); requestAnimationFrame(frame); return; } // inside a building: the city waits
   const dt = Math.min(0.05, (now - last) / 1000); last = now;
   let ridden = null; const f = (pressed('KeyW') || pressed('ArrowUp') ? 1 : 0) - (pressed('KeyS') || pressed('ArrowDown') ? 1 : 0), s = (pressed('KeyD') || pressed('ArrowRight') ? 1 : 0) - (pressed('KeyA') || pressed('ArrowLeft') ? 1 : 0), fast = pressed('ShiftLeft') || pressed('ShiftRight'), sn = Math.sin(cam.yaw), cs = Math.cos(cam.yaw);
   if (cam.mode === 'orbit') {
@@ -1384,11 +1424,12 @@ function frame(now) {
   police.update(dt, { driving: cam.mode === 'drive', player: drive.state, streetName: hudStreet });
   truthLogistics.update(dt, { x: cam.x, z: cam.z, mode: cam.mode, player: drive.state });
   if (onTheBeat) onTheBeat.tick(dt); // ON THE BEAT shift loop (self-guarding: a tick error stands the game down, never the city)
+  if (kcSky) kcSky.update(dt, camera); // live KC weather: precipitation + lightning follow the camera (guarded block above; null if it failed)
   homes.update(dt, x, z, cam.mode === 'orbit' || cam.mode === 'fly', cam.mode === 'orbit' ? Math.max(260, cam.dist * 0.8) : 260); homePhotos.update(dt, x, z);
   if (homeView) { const s = homePhotos.slots.find((q) => q.home === homeView && q.pose); if (cam.mode !== 'orbit' || fingers.size || Math.hypot(homeView.x - x, homeView.z - z) > 60) homeView = null; else if (s) { cam.yaw = s.pose.yaw; cam.pitch = 0.3; cam.dist = Math.max(34, s.pose.w * 2.6); homeView = null; } }
   people.mesh.visible = cam.mode !== 'orbit' || cam.dist < 320; if (people.mesh.visible) people.update(dt, x, z);
   tour.update(dt, { x: me.x, z: me.z, y: cam.mode === 'orbit' ? cam.y : cam.py }, ridden ? ridden.yaw : cam.yaw);   signs.group.visible = cam.mode !== 'orbit' || cam.dist < 900; if (signs.group.visible) signs.update(dt, x, z); worldMap.update(dt, x, z); honk.update(dt, x, z); third.update(dt);
-  const reach = (city.ring + 0.5) * 435; scene.fog.near = reach * 0.62 + (cam.mode === 'orbit' ? cam.dist * 0.7 : 0); scene.fog.far = reach * 1.02 + (cam.mode === 'orbit' ? cam.dist * 0.7 : 0);
+  const reach = (city.ring + 0.5) * 435; scene.fog.near = reach * 0.62 * kcWxFog + (cam.mode === 'orbit' ? cam.dist * 0.7 : 0); scene.fog.far = reach * 1.02 * kcWxFog + (cam.mode === 'orbit' ? cam.dist * 0.7 : 0); // kcWxFog: live-weather fog reach (1 = the city's own clear-day reach)
   const y = ground(x, z) ?? cam.y, [ax, ay, az] = sun.userData.at, gx = Math.round(x / 8) * 8, gz = Math.round(z / 8) * 8; sun.target.position.set(gx, y, gz); sun.position.set(gx + ax, y + ay, gz + az);
   if (now - hud > 220) { hud = now;
     worldSets.seat((sx, sz) => ground(sx, sz)); expansionSets.seat((sx, sz) => ground(sx, sz)); us66Sets.seat((sx, sz) => ground(sx, sz)); howidianChurch.seat((sx, sz) => ground(sx, sz)); precinctHQ.seat((sx, sz) => ground(sx, sz)); // set pieces settle onto the real ground as their tiles stream in

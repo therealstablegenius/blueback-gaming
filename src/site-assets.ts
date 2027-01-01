@@ -13,6 +13,7 @@ export const SITE_REDIRECTS: Record<string,string> = {
   '/level-zero':'/casino-floor/level-zero.html','/level-zero/':'/casino-floor/level-zero.html',
   '/mystery-reels':'/casino-floor/mystery-reels.html','/mystery-reels/':'/casino-floor/mystery-reels.html',
   '/genine':'/genine/index.html','/genine/':'/genine/index.html',
+  '/big-blue':'/big-blue/index.html','/big-blue/':'/big-blue/index.html',
   '/no-one-can-hear-you-scream':'/no-one-can-hear-you-scream/index.html','/no-one-can-hear-you-scream/':'/no-one-can-hear-you-scream/index.html','/no-one-can-hear-you-screaming':'/no-one-can-hear-you-scream/index.html',
   '/the-don':'/the-don/index.html','/the-don/':'/the-don/index.html',
   '/slaughterhouse9':'/slaughterhouse9/index.html','/slaughterhouse9/':'/slaughterhouse9/index.html',
@@ -61,6 +62,7 @@ const ESTATES = FLOOR.replace("img-src 'self' data: blob:", "img-src 'self' data
 const KC3D = ESTATES
   .replace("script-src 'self' 'wasm-unsafe-eval'", "script-src 'self' 'wasm-unsafe-eval' 'sha256-qffHnDlHw2GHizDr0Tpm5VQHpkkYD9Wmx6Ytv0Zaqfk='")
   .replace("style-src 'self'", "style-src 'self' 'sha256-6NUMnVytM29hwON6F4ijaSpYltNC8eOm/kE7b/iSsoU='")
+  .replace("frame-src https://www.youtube-nocookie.com", "frame-src 'self' https://www.youtube-nocookie.com") // Big Blue dock: the map frames its own /big-blue/ page (Howard, 2026-12-31)
   .replace('https://basemap.nationalmap.gov https://s3.amazonaws.com','https://basemap.nationalmap.gov https://s3.amazonaws.com https://mapservices.weather.noaa.gov').replace("connect-src 'self' https: blob:", "connect-src 'self' https: blob: ws://localhost:8765 ws://127.0.0.1:8765")+"; worker-src 'self' blob:"; // blob: the photo city's mesh decoder starts its worker that way
 // Black Salt can use the player's camera, so the page and its camera worker may talk to this site and nowhere else.
 const SEEN = "default-src 'none'; script-src 'self'; worker-src 'self'; style-src 'self'; img-src 'self' data: blob:; media-src 'self' blob:; connect-src 'self'; base-uri 'none'; form-action 'none'; object-src 'none'; frame-ancestors 'none'";
@@ -88,6 +90,7 @@ export function sitePagePolicy(path: string): string | undefined {
   if(path==='/university-directory.html')return "default-src 'none'; script-src 'self'; style-src 'self'; img-src 'self' data:; connect-src 'self'; frame-src https://www.youtube-nocookie.com https://kansascity.granicus.com; media-src 'self'; base-uri 'none'; form-action 'none'; object-src 'none'; frame-ancestors 'none'";
   if(path==='/no-one-can-hear-you-scream/index.html'||path==='/no-one-can-hear-you-scream/city.html')return "default-src 'self'; script-src 'self'; style-src 'self'; img-src 'self' data: blob:; media-src 'self' blob:; connect-src 'self'; object-src 'none'; frame-src 'none'; frame-ancestors 'none'; base-uri 'none'; form-action 'none'";
   if(path==='/genine/index.html')return "default-src 'self'; script-src 'self'; style-src 'self'; img-src 'self' data: blob:; media-src 'self' blob:; connect-src 'self'; object-src 'none'; frame-src 'none'; frame-ancestors 'none'; base-uri 'none'; form-action 'none'";
+  if(path==='/big-blue/index.html')return "default-src 'self'; script-src 'self'; style-src 'self' https://api.fontshare.com; font-src 'self' data: https://api.fontshare.com https://cdn.fontshare.com; img-src 'self' data: blob:; media-src 'self' blob:; connect-src 'self' https:; object-src 'none'; frame-src 'none'; frame-ancestors 'self'; base-uri 'none'; form-action 'none'"; // Big Blue (Howard, 2026-12-31): fontshare type, live USGS/NWS fetches, frame-ancestors 'self' so the KC-3D dock may frame it
   if(path==='/the-don/index.html')return DON.replace("frame-src 'none'","frame-src 'self'");
   if(path==='/the-don/mobility.html')return DON.replace("frame-ancestors 'none'","frame-ancestors 'self'");
   if(path==='/the-don/garden.html')return DON.replace("frame-src 'none'","frame-src https://www.youtube-nocookie.com");
