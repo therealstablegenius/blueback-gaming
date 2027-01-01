@@ -1,0 +1,39 @@
+{
+  "evidence": "synthetic decoded receipt, no real provider",
+  "faithful": {
+    "normalizerTrackCount": 1,
+    "oracle": {
+      "diagnosticPass": false,
+      "productionEligible": false,
+      "evidenceClass": "SYNTHETIC_GTFS_RT",
+      "sourceCount": 2,
+      "freshCount": 1,
+      "bridgeCount": 1,
+      "deliveredCount": 1,
+      "reasons": [
+        "DELIVERY_HEADER_RESTAMPED"
+      ]
+    }
+  },
+  "restamped": {
+    "normalizerTrackCount": 2,
+    "oracle": {
+      "diagnosticPass": false,
+      "productionEligible": false,
+      "evidenceClass": "SYNTHETIC_GTFS_RT",
+      "sourceCount": 2,
+      "freshCount": 1,
+      "bridgeCount": 2,
+      "deliveredCount": 2,
+      "reasons": [
+        "BRIDGE_UNQUALIFIED_POSITION",
+        "DELIVERY_HEADER_RESTAMPED",
+        "DELIVERY_UNQUALIFIED_POSITION"
+      ]
+    }
+  },
+  "preservesOriginalHeader": false,
+  "aloneRejectsRestampedStale": false,
+  "offlineOracleRejectsRestamped": true,
+  "actualProviderGate": "BLOCKED"
+}

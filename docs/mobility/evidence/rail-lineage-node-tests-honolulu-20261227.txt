@@ -1,0 +1,29 @@
+✔ faithful bridge drops old record and preserves header/vehicle clocks (4.671574ms)
+✔ restamped stale source position fails despite valid new timestamp (0.312912ms)
+✔ fresh source position cannot be restamped either (0.159731ms)
+✔ original feed header may not be replaced by poll time (0.167562ms)
+✔ separate delivery check catches main-style re-stamp (0.211849ms)
+✔ delivery timestamp may not be refreshed independently (0.186901ms)
+✔ delivery cannot invent a track absent from bridge (0.180582ms)
+✔ a live class cannot be laundered from GTFS_SIM (0.154253ms)
+✔ per-record class and affirmative flag required (0.417319ms)
+✔ delivery source class stays LIVE (0.37097ms)
+✔ missing vehicle original observation time fails when presented (0.169565ms)
+✔ feed-header time alone never qualifies a position (0.239341ms)
+✔ 30s boundary is exclusive, old samples never promoted (0.133271ms)
+✔ unknown version, stale/missing/future header, milliseconds and differential blocked (0.189736ms)
+✔ position after feed header beyond tolerated skew is not qualified (0.121093ms)
+✔ explicit future position tolerance remains bounded (0.137216ms)
+✔ fixture route mismatch, scheduled entity, missing position fail (0.226361ms)
+✔ ambiguous IDs checked at each phase (0.162675ms)
+✔ array bounds and nonfixture inputs fail closed (0.157438ms)
+✔ empty snapshot has no claimed positions; stale fallback never emits tracks (0.138519ms)
+✔ clock and output privacy: only counts, fixed reason codes, no IDs/coordinates (0.150607ms)
+ℹ tests 21
+ℹ suites 0
+ℹ pass 21
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 133.768256
