@@ -1,4 +1,4 @@
-import {readFileSync,writeFileSync,copyFileSync} from 'node:fs';
+import {existsSync,readFileSync,writeFileSync,copyFileSync} from 'node:fs';
 import {join} from 'node:path';
 import {directory,tracks} from './catalog.mjs';
 import {publicPractice} from './public-practice.mjs';
@@ -22,6 +22,17 @@ export function buildCampus(out,host=process.env.AZURE_HOST){
   const listing=directory.map(({id,title,track,topics,order,project})=>({id,title,track,topics,order,project}));
   writeFileSync(join(out,'bu-course-list.js'),
     'export const classes = '+JSON.stringify(listing)+';\nexport const tracks = '+JSON.stringify(tracks)+';\n');
+  // Keep the entry page functional even on hosts that omit the root list asset.
+  const entry=join(out,'casino-floor','institute.js');
+  if(existsSync(entry)){
+    const code=readFileSync(entry,'utf8');
+    const start='// BEGIN generated public listing', end='// END generated public listing';
+    const pattern=/^import \{ classes, tracks \} from ['"]\.\.\/bu-course-list\.js['"];|^\/\/ BEGIN generated public listing[\s\S]*?^\/\/ END generated public listing/m;
+    if(!pattern.test(code)) throw Error('University course list import changed');
+    writeFileSync(entry,code.replace(pattern,()=>[start,
+      'const classes = '+JSON.stringify(listing)+';',
+      'const tracks = '+JSON.stringify(tracks)+';',end].join('\n')));
+  }
   const practice=join(out,'casino-floor','practice.html');
   const old=readFileSync(practice,'utf8');
   if(!old.includes('/university-directory.html#practice')){
