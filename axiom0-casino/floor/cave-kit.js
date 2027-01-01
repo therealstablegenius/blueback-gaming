@@ -248,6 +248,18 @@ function stoneMaps(seed, size) {
     );
     ropeMesh.position.copy(anchorPos);
     scene.add(ropeMesh);
+    // Render-only attachment on the existing explorer waist webbing (torso-local).
+    const ropeWaist=new THREE.Vector3(0,.08,-.21),ropeTarget=new THREE.Vector3();
+    const ropeDirection=new THREE.Vector3(),ropeDown=new THREE.Vector3(0,-1,0);
+    function updateRopeVisual(attached){
+      if(!attached){ropeMesh.scale.set(1,3,1);ropeMesh.quaternion.identity();return;}
+      // Resolve after the animated pose; the game root and rappel physics stay unchanged.
+      torso.localToWorld(ropeTarget.copy(ropeWaist));
+      ropeDirection.subVectors(ropeTarget,anchorPos);
+      const length=ropeDirection.length();
+      ropeMesh.scale.set(1,length,1);
+      ropeMesh.quaternion.setFromUnitVectors(ropeDown,ropeDirection.normalize());
+    }
 
     const rappel = {
       active: false,
@@ -473,17 +485,11 @@ anchorPos.y - Math.cos(rappel.swingAngle) * rappel.length,
 anchorPos.z - rappel.wallOffset
 );
 // Animation rig handles stance; simulation root scale stays 1.
-// Stretch rope to player
-const ropeVec = new THREE.Vector3().subVectors(playerGroup.position, anchorPos);
-ropeMesh.scale.set(1, ropeVec.length(), 1);
-ropeMesh.quaternion.setFromUnitVectors(new THREE.Vector3(0, -1, 0), ropeVec.normalize());
 if (rappel.length >= rappel.maxLength) rappel.active = false;
 }
 // --- MODE 2: UNDERWATER SWIMMING ---
 else if (inWaterPocket && playerGroup.position.y < waterLevelY + 0.3) {
 modeBadge.textContent = isUnderwater ? 'MODE: SWIMMING (SUBMERGED)' : 'MODE: SURFACE SWIM';
-ropeMesh.scale.set(1, 3, 1);
-ropeMesh.quaternion.identity();
 if (state.stunTimer > 0) state.stunTimer -= dt;
 const speed = state.stunTimer > 0 ? 1.0 : (sprint ? 8.5 : 5.2);
 // Current pushback between Z = -48 and -58
@@ -506,8 +512,6 @@ centerPt.y + waterRadius - 1.1
 }
 // --- MODE 3: ON FOOT & TIGHT CRAWLSPACE ---
 else {
-ropeMesh.scale.set(1, 3, 1);
-ropeMesh.quaternion.identity();
 const isCrawling = inCrawlZone;
 modeBadge.textContent = isCrawling ? 'MODE: CRAWLING (TIGHT SQUEEZE)' : 'MODE: ON FOOT';
 const moveSpeed = isCrawling ? 2.8 : (sprint ? 8.5 : 5.5);
@@ -592,6 +596,7 @@ if (playerGroup.position.z < -76) document.getElementById('done').style.display 
 // ==========================================
 const swimming=inWaterPocket&&playerGroup.position.y<waterLevelY+.3;
 poseExplorer(dt,rappel.active?'rappel':swimming?'swim':inCrawlZone?'crawl':'walk',forward,right,sprint);
+updateRopeVisual(rappel.active);
 headLight.position.set(0,swimming?.85:inCrawlZone?.85:1.65,-.85);
 updateRigBatches();
 let camSwayX=0,camBobY=0;

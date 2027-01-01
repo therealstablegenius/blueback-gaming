@@ -1,0 +1,15 @@
+{"tier":"high","steps":161,"active":133,"oldMin":1.0504783053535693,"oldMax":1.10319045922923,"newMax":1.7772239894833397e-15,"anchorMax":0}
+{"tier":"auto","steps":161,"active":133,"oldMin":1.0504783053535693,"oldMax":1.10319045922923,"newMax":1.7772239894833397e-15,"anchorMax":0}
+{"tier":"low","steps":161,"active":133,"oldMin":1.0504783053535693,"oldMax":1.10319045922923,"newMax":1.7772239894833397e-15,"anchorMax":0}
+✔ original eel geometry, map/course, materials, animation and control source remain exact outside render-only rope hunks (4.158879ms)
+✔ high actual source transforms retain gameplay and seat rope on animated waist (1269.360704ms)
+✔ auto actual source transforms retain gameplay and seat rope on animated waist (571.599915ms)
+✔ low actual source transforms retain gameplay and seat rope on animated waist (254.258467ms)
+ℹ tests 4
+ℹ suites 0
+ℹ pass 4
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 2617.501918

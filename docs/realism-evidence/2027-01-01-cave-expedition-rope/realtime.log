@@ -1,0 +1,4 @@
+{"revision": "before", "profile": "desktop", "browser": "158.0.8127.0", "entered": true, "attached": true, "descendedInput": true, "detached": true, "errors": [], "failures": [], "external": []}
+{"revision": "before", "profile": "touch", "browser": "158.0.8127.0", "entered": true, "attached": true, "descendedInput": true, "detached": true, "errors": [], "failures": [], "external": []}
+{"revision": "after", "profile": "desktop", "browser": "158.0.8127.0", "entered": true, "attached": true, "descendedInput": true, "detached": true, "errors": [], "failures": [], "external": []}
+{"revision": "after", "profile": "touch", "browser": "158.0.8127.0", "entered": true, "attached": true, "descendedInput": true, "detached": true, "errors": [], "failures": [], "external": []}

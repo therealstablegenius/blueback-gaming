@@ -1,0 +1,12 @@
+✔ scope fence: exact non-eel source parity; source modules parse and no new imports (1.10817ms)
+✔ high original body geometry preserved, closed skin, contact, seam and scoped playable handler parity (1177.130052ms)
+✔ low original body geometry preserved, closed skin, contact, seam and scoped playable handler parity (480.686045ms)
+✔ auto original body geometry preserved, closed skin, contact, seam and scoped playable handler parity (1216.362539ms)
+ℹ tests 4
+ℹ suites 0
+ℹ pass 4
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 3416.534741
