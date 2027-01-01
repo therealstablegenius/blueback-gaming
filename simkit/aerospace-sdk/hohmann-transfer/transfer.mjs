@@ -42,6 +42,17 @@ export function velocityAtFraction(t, fraction) {
   const rate=Math.sqrt(t.mu/t.a**3)/(1-t.e*Math.cos(E));
   return {vx:-t.a*Math.sin(E)*rate,vy:t.a*Math.sqrt(1-t.e*t.e)*Math.cos(E)*rate};
 }
+// Original classroom extension: resolve velocity into the outward radial and
+// prograde local tangent directions (m/s), and their signed flight-path angle.
+// This is a readout for the existing fictional coast, not a guidance control.
+export function localVelocityAtFraction(t, fraction) {
+  const {x,y,radius}=atFraction(t,fraction);
+  const {vx,vy}=velocityAtFraction(t,fraction);
+  const radial=(fraction===0 || fraction===1 || t.e===0) ? 0 : (x*vx+y*vy)/radius;
+  const transverse=(x*vy-y*vx)/radius;
+  const angleDegrees=Math.atan2(radial,transverse)*180/Math.PI;
+  return {radial,transverse,angleDegrees,tangentX:-y/radius,tangentY:x/radius};
+}
 // Original ideal two-body gravity vector, in m/s²; no trajectory or guidance data.
 export function gravityAtFraction(t, fraction) {
   const {x,y,radius}=atFraction(t,fraction);

@@ -1,0 +1,98 @@
+{ inspected: 72, maxCoordinateError: 0.000496469501683805 }
+{ inspected: 21, maxError: 1.16992322163334e-7 }
+✔ elapsed area has accurate endpoints and static underlying sector geometry (182.53224ms)
+✔ independent signed shoelace integral equals time fraction, including eccentric and circular coasts (237.682664ms)
+{"sectors":180,"maxCoordinateErrorSvgUnits":0.0004307699830974343,"maxAreaRelativeError":6.458550139143426e-8,"independentAreaIntegrationSamples":24576}
+✔ draw four equal-time sectors with original focus and ellipse radii, independently check area (317.138807ms)
+✔ sector geometry is stable while the marker moves and when switching render tiers (64.182897ms)
+✔ equal-time sector label shows the actual quarter duration and bounded edge cases stay finite (15.581125ms)
+✖ classroom local velocity components match independent finite differences and angular momentum (2.863742ms)
+✖ all three diagram quality tiers show direction and signed angle without altering original vectors or sectors (2.981839ms)
+18 actual-entry fixture states; no real DOM/browser/input
+✔ actual classroom entry handles both pointer quality profiles and retains all existing metrics (37.278017ms)
+{"derivativeSamples":297,"maxDerivativeError":6.982009733672895e-9,"maxDirectionError":4.440892098500626e-16}
+{"svgStates":45,"maxVectorError":0.0007071360562158898}
+✔ gravity points inward and agrees with independent time derivative of velocity (112.607412ms)
+✔ visible correctly scaled gravity arrow shares spacecraft origin across all three tiers (137.869234ms)
+✔ gravity arrow stays finite in original bounded domain including tiny relative lengths (14.56473ms)
+✔ pinned scalar expression parity across teaching interval (1.740411ms)
+✔ equal radius circular half-period, zero changes (2.701878ms)
+✔ direction, symmetry, independent apsis angular momentum (0.258509ms)
+✔ all samples satisfy focus ellipse, time equation and energy (33.016891ms)
+✔ equal time is not equal geometric angle for eccentric orbits (0.249216ms)
+✔ input domain checks (1.005063ms)
+✔ tier geometry and finite safe SVG (5.948332ms)
+✔ velocity tangent agrees with independent central position differentiation and existing speed (13.831395ms)
+✔ vector is drawn at the marker and points in the physically correct screen direction at all tiers (26.720056ms)
+ℹ tests 20
+ℹ suites 0
+ℹ pass 18
+ℹ fail 2
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 1197.642758
+
+✖ failing tests:
+
+test at flight-path.test.mjs:7:1
+✖ classroom local velocity components match independent finite differences and angular momentum (2.863742ms)
+  AssertionError [ERR_ASSERTION]: Expected values to be strictly equal:
+  + actual - expected
+  
+  + 'undefined'
+  - 'function'
+  
+      at TestContext.<anonymous> (file:///workspace/scratch/47a784832a26/before/flight-path.test.mjs:8:10)
+      at Test.runInAsyncScope (node:internal/test_runner/test:882:14)
+      at Test.run (node:internal/test_runner/test:1432:25)
+      at Test.start (node:internal/test_runner/test:1292:17)
+      at startSubtestAfterBootstrap (node:internal/test_runner/harness:358:17) {
+    generatedMessage: true,
+    code: 'ERR_ASSERTION',
+    actual: 'undefined',
+    expected: 'function',
+    operator: 'strictEqual',
+    diff: 'simple'
+  }
+
+test at flight-path.test.mjs:33:1
+✖ all three diagram quality tiers show direction and signed angle without altering original vectors or sectors (2.981839ms)
+  AssertionError [ERR_ASSERTION]: The input did not match the regular expression /id="flight-path-angle"/. Input:
+  
+  '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 332" font-family="system-ui, sans-serif" role="img" aria-label="Scaled circular departure and arrival orbits joined by a half-ellipse with a moving classroom spacecraft. Violet arrow shows its instantaneous velocity direction and relative speed. Dashed coral arrow shows gravitational acceleration toward the focus. Four shaded sectors cover equal areas in equal coast-time intervals. Amber shading shows the area already swept since departure.">\n' +
+    '  <rect width="400" height="332" rx="9" fill="#0c1524"/>\n' +
+    '  <g id="equal-time-sectors" aria-hidden="true"><path data-quarter="1" d="M 200 162 L 271.500 162.000 A 107.250 101.116 0 0 0 214.869 72.855 Z" fill="#314f62" stroke="#7593a8" stroke-width=".65"/><path data-quarter="2" d="M 200 162 L 214.869 72.855 A 107.250 101.116 0 0 0 130.844 65.914 Z" fill="#224159" stroke="#7593a8" stroke-width=".65"/><path data-quarter="3" d="M 200 162 L 130.844 65.914 A 107.250 101.116 0 0 0 75.599 105.090 Z" fill="#314f62" stroke="#7593a8" stroke-width=".65"/><path data-quarter="4" d="M 200 162 L 75.599 105.090 A 107.250 101.116 0 0 0 57.000 162.000 Z" fill="#224159" stroke="#7593a8" stroke-width=".65"/></g>\n' +
+    '  <g id="elapsed-area" role="img" aria-label="Swept area since departure: 0.0 percent of the half orbit"></g>\n' +
+    '  <circle cx="200" cy="162" r="71.500" fill="none" stroke="#73c6e4" stroke-width="1.6" stroke-dasharray="4 4"/>\n' +
+    '  <circle cx="200" cy="162" r="143.000" fill="none" stroke="#8cb882" stroke-width="1.6"/>\n' +
+    '  <polyline points="271.500,162.000 269.452,142.335 263.533,123.756 254.336,107.130 242.645,92.996 229.256,81.575 214.869,72.855 200.045,66.682 185.210,62.833 170.677,61.065 156.674,61.136 143.358,62.821 130.844,65.914 119.208,70.233 108.506,75.615 98.773,81.915 90.035,89.003 82.307,96.763 75.599,105.090 69.919,113.887 65.269,123.066 61.652,132.544 59.067,142.242 57.517,152.085 57.000,162.000" fill="none" stroke="#f6bd64" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/>\n' +
+    '  <circle cx="200" cy="162" r="6" fill="#b9c8d8"/><text x="200" y="183" fill="#e5edf5" text-anchor="middle" font-size="11">Focus (not to scale)</text>\n' +
+    '  <g role="img" aria-label="Instantaneous velocity 8164.97 metres per second">\n' +
+    '    <line id="velocity-vector" x1="271.500" y1="162.000" x2="271.500" y2="125.050" stroke="#c4a9ff" stroke-width="2.5" stroke-linecap="round"/>\n' +
+    '    <polygon points="271.500,125.050 275.500,132.050 267.500,132.050" fill="#c4a9ff"/>\n' +
+    '  </g>\n' +
+    '  <g role="img" aria-label="Gravitational acceleration 6.25 metres per second squared toward the focus">\n' +
+    '    <line id="gravity-vector" x1="271.500" y1="162.000" x2="215.500" y2="162.000" stroke="#ff9e9e" stroke-width="2.3" stroke-dasharray="3 2" stroke-linecap="butt"/>\n' +
+    '    <polygon points="215.500,162.000 221.500,159.000 221.500,165.000" fill="#ff9e9e"/>\n' +
+    '  </g>\n' +
+    '  <circle cx="271.500" cy="162.000" r="4.5" fill="#ffffff" stroke="#f6bd64" stroke-width="2"/>\n' +
+    '  <text x="200" y="244" text-anchor="middle" font-size="12" fill="#b6cbdc">4 equal-time sectors · 27.2 min each</text>\n' +
+    '  <text id="elapsed-area-label" x="200" y="263" text-anchor="middle" font-size="12" fill="#f6bd64">Area swept: 0.0%</text>\n' +
+    '  <text x="14" y="313" font-size="12" fill="#73c6e4">Departure</text><text x="133" y="313" font-size="12" fill="#8cb882">Arrival</text><text x="247" y="313" font-size="12" fill="#f6bd64">Transfer arc</text>\n' +
+    '  </svg>'
+  
+      at TestContext.<anonymous> (file:///workspace/scratch/47a784832a26/before/flight-path.test.mjs:39:14)
+      at Test.runInAsyncScope (node:internal/test_runner/test:882:14)
+      at Test.run (node:internal/test_runner/test:1432:25)
+      at Test.processPendingSubtests (node:internal/test_runner/test:1004:18)
+      at Test.postRun (node:internal/test_runner/test:1572:19)
+      at Test.run (node:internal/test_runner/test:1497:12)
+      at async startSubtestAfterBootstrap (node:internal/test_runner/harness:358:3) {
+    generatedMessage: true,
+    code: 'ERR_ASSERTION',
+    actual: '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 332" font-family="system-ui, sans-serif" role="img" aria-label="Scaled circular departure and arrival orbits joined by a half-ellipse with a moving classroom spacecraft. Violet arrow shows its instantaneous velocity direction and relative speed. Dashed coral arrow shows gravitational acceleration toward the focus. Four shaded sectors cover equal areas in equal coast-time intervals. Amber shading shows the area already swept since departure.">\n  <rect width="400" height="332" rx="9" fill="#0c1524"/>\n  <g id="equal-time-sectors" aria-hidden="true"><path data-quarter="1" d="M 200 162 L 271.500 162.000 A 107.250 101.116 0 0 0 214.869 72.855 Z" fill="#314f62" stroke="#7593a8" stroke-width=".65"/><path data-quarter="2" d="M 200 162 L 214.869 72.855 A 107.250 101.116 0 0 0 130.844 65.914 Z" fill="#224159" stroke="#7593a8" stroke-width=".65"/><path data-quarter="3" d="M 200 162 L 130.844 65.914 A 107.250 101.116 0 0 0 75.599 105.090 Z" fill="#314f62" stroke="#7593a8" stroke-width=".65"/><path data-quarter="4" d="M 200 162 L 75.599 105.090 A 107.250 101.116 0 0 0 57.000 162.000 Z" fill="#224159" stroke="#7593a8" stroke-width=".65"/></g>\n  <g id="elapsed-area" role="img" aria-label="Swept area since departure: 0.0 percent of the half orbit"></g>\n  <circle cx="200" cy="162" r="71.500" fill="none" stroke="#73c6e4" stroke-width="1.6" stroke-dasharray="4 4"/>\n  <circle cx="200" cy="162" r="143.000" fill="none" stroke="#8cb882" stroke-width="1.6"/>\n  <polyline points="271.500,162.000 269.452,142.335 263.533,123.756 254.336,107.130 242.645,92.996 229.256,81.575 214.869,72.855 200.045,66.682 185.210,62.833 170.677,61.065 156.674,61.136 143.358,62.821 130.844,65.914 119.208,70.233 108.506,75.615 98.773,81.915 90.035,89.003 82.307,96.763 75.599,105.090 69.919,113.887 65.269,123.066 61.652,132.544 59.067,142.242 57.517,152.085 57.000,162.000" fill="none" stroke="#f6bd64" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/>\n  <circle cx="200" cy="162" r="6" fill="#b9c8d8"/><text x="200" y="183" fill="#e5edf5" text-anchor="middle" font-size="11">Focus (not to scale)</text>\n  <g role="img" aria-label="Instantaneous velocity 8164.97 metres per second">\n    <line id="velocity-vector" x1="271.500" y1="162.000" x2="271.500" y2="125.050" stroke="#c4a9ff" stroke-width="2.5" stroke-linecap="round"/>\n    <polygon points="271.500,125.050 275.500,132.050 267.500,132.050" fill="#c4a9ff"/>\n  </g>\n  <g role="img" aria-label="Gravitational acceleration 6.25 metres per second squared toward the focus">\n    <line id="gravity-vector" x1="271.500" y1="162.000" x2="215.500" y2="162.000" stroke="#ff9e9e" stroke-width="2.3" stroke-dasharray="3 2" stroke-linecap="butt"/>\n    <polygon points="215.500,162.000 221.500,159.000 221.500,165.000" fill="#ff9e9e"/>\n  </g>\n  <circle cx="271.500" cy="162.000" r="4.5" fill="#ffffff" stroke="#f6bd64" stroke-width="2"/>\n  <text x="200" y="244" text-anchor="middle" font-size="12" fill="#b6cbdc">4 equal-time sectors · 27.2 min each</text>\n  <text id="elapsed-area-label" x="200" y="263" text-anchor="middle" font-size="12" fill="#f6bd64">Area swept: 0.0%</text>\n  <text x="14" y="313" font-size="12" fill="#73c6e4">Departure</text><text x="133" y="313" font-size="12" fill="#8cb882">Arrival</text><text x="247" y="313" font-size="12" fill="#f6bd64">Transfer arc</text>\n  </svg>',
+    expected: /id="flight-path-angle"/,
+    operator: 'match',
+    diff: 'simple'
+  }

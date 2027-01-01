@@ -1,0 +1,294 @@
+9350493d867c952d64fbceba074987a4f5e40e63  b3ffc63391301558af70483e7c0d6ddb8cac3bc8  anatomy-build.yml
+
+on:
+  workflow_dispatch:
+    inputs:
+      mode: {description: 'probe (list the data) or build', default: 'probe'}
+
+9350493d867c952d64fbceba074987a4f5e40e63  11b43dd95d5930a7e26d24828931344681c924b2  court-audit-gate.yml
+
+on:
+  pull_request:
+    paths:
+      - "sim/court/**"
+      - ".github/workflows/court-audit-gate.yml"
+      - "package-lock.json"
+      - "package.json"
+  push:
+    branches: [main]
+    paths:
+      - "sim/court/**"
+      - ".github/workflows/court-audit-gate.yml"
+      - "package-lock.json"
+      - "package.json"
+
+9350493d867c952d64fbceba074987a4f5e40e63  8f89adea795d554b68d193a7144aa66c1ebd32d0  deploy-azure.yml
+
+on:
+  push:
+    branches: [main, 'azure-**']
+  workflow_dispatch:
+
+
+9350493d867c952d64fbceba074987a4f5e40e63  13b0b8aec1fb606b8a7c4757243d94d3ed641f12  deploy-casino.yml
+
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+
+
+9350493d867c952d64fbceba074987a4f5e40e63  83c849a92297af9c509fb0c543ed4dc392fdd6f2  deploy-school-simulators.yml
+
+on:
+  push:
+    branches: ['school/reconcile-main-20261230']
+    paths:
+      - 'school-simulators/**'
+      - 'institute/**'
+      - 'axiom0-casino/floor/*-school.*'
+      - 'wrangler.school-simulators*.jsonc'
+      - '.github/workflows/deploy-school-simulators.yml'
+  workflow_dispatch:
+
+9350493d867c952d64fbceba074987a4f5e40e63  b12ed6ed86a1d6f95edc9d1e88e63fe1ceef1363  graphics-aerospace-npc.yml
+
+on:
+  pull_request:
+    paths:
+      - 'axiom0-casino/floor/npc-aerospace-core.js'
+      - 'axiom0-casino/floor/kc-air-npcs.js'
+      - 'axiom0-casino/floor/kc-3d.js'
+      - 'axiom0-casino/floor/kc-3d.html'
+      - 'deploy/check-kc-air-npcs.mjs'
+      - '.github/workflows/graphics-aerospace-npc.yml'
+
+9350493d867c952d64fbceba074987a4f5e40e63  9d4060084b9c85c66b54759131eee8ccc0f1d47c  graphics-bullet-cab.yml
+
+on:
+  pull_request:
+    paths:
+      - 'axiom0-casino/floor/bullet-cab.js'
+      - 'deploy/bullet-cab-paired.mjs'
+      - '.github/workflows/graphics-bullet-cab.yml'
+
+9350493d867c952d64fbceba074987a4f5e40e63  aa402b827251de76e7f66a8a88dd323211a6db27  graphics-domino-inspect.yml
+
+on:
+  pull_request:
+    paths:
+      - 'public/room.js'
+      - 'public/room.css'
+      - 'deploy/domino-inspect-pair.mjs'
+      - '.github/workflows/graphics-domino-inspect.yml'
+
+9350493d867c952d64fbceba074987a4f5e40e63  b23b6e14a8df923534b71fe0dc5e7163d7223843  graphics-doobe-classroom.yml
+
+on:
+  pull_request:
+    paths:
+      - 'axiom0-casino/floor/story-engine.js'
+      - 'axiom0-casino/floor/doobeflunkin.html'
+      - 'axiom0-casino/floor/misfits.css'
+      - 'deploy/check-doobe-classroom.mjs'
+      - '.github/workflows/graphics-doobe-classroom.yml'
+
+9350493d867c952d64fbceba074987a4f5e40e63  90b368982dc91363e562cad2076cf7e3a426afcf  graphics-floor-domino.yml
+
+on:
+  pull_request:
+    paths:
+      - 'axiom0-casino/floor/dominoes.js'
+      - 'axiom0-casino/floor/floor.css'
+      - 'deploy/check-floor-domino-*.mjs'
+      - '.github/workflows/graphics-floor-domino.yml'
+
+9350493d867c952d64fbceba074987a4f5e40e63  afa7e9edd0c9dcd845a972ec73f5eb068baaf02d  graphics-gate.yml
+
+on:
+  pull_request:
+    paths:
+      - 'engine/axiom/**'
+      - 'assets/photoreal/**'
+      - 'axiom0-casino/floor/kc3d/*.glb'
+      - '.github/workflows/graphics-gate.yml'
+  workflow_dispatch:
+
+
+9350493d867c952d64fbceba074987a4f5e40e63  9d4edad576834d0174773690b7c9385691b56de6  graphics-i70-focus.yml
+
+on:
+  pull_request:
+    paths:
+      - 'axiom0-casino/floor/i70.js'
+      - 'deploy/test-i70-focus.mjs'
+      - 'deploy/i70-focus-pair.mjs'
+      - '.github/workflows/graphics-i70-focus.yml'
+
+9350493d867c952d64fbceba074987a4f5e40e63  a620e38030de9ee5afc628d57fdcceb09b11d00c  graphics-i70-road-wear.yml
+
+on:
+  pull_request:
+    paths:
+      - 'axiom0-casino/floor/i70.js'
+      - 'deploy/check-i70-road-wear.mjs'
+      - '.github/workflows/graphics-i70-road-wear.yml'
+
+9350493d867c952d64fbceba074987a4f5e40e63  7368d73599b081af0e7db90e55d18ea04b60a140  graphics-live.yml
+
+on:
+  pull_request:
+    paths:
+      - 'axiom0-casino/floor/**'
+      - 'engine/axiom/**'
+      - 'deploy/build-*.mjs'
+      - 'deploy/basis-csp.mjs'
+      - 'src/site-assets.ts'
+      - 'local.mjs'
+      - 'package.json'
+      - '.github/workflows/graphics-live.yml'
+  workflow_dispatch:
+
+
+9350493d867c952d64fbceba074987a4f5e40e63  79309a307b72a4bfe2f2fb69eb84157d7c5556f2  graphics-truth-modal.yml
+
+on:
+  pull_request:
+    paths:
+      - 'axiom0-casino/floor/truth-ave.*'
+      - 'axiom0-casino/floor/sexchun8.js'
+      - 'deploy/check-truth-modal-priority.mjs'
+      - '.github/workflows/graphics-truth-modal.yml'
+
+9350493d867c952d64fbceba074987a4f5e40e63  0378bad464f202c505f68e24993bf690616f1ef3  homes-worker.yml
+
+on:
+  schedule:
+    - cron: '17 * * * *'   # every hour, all day, every day
+  workflow_dispatch:
+    inputs:
+      force: { description: 'Load the drop even if it is unchanged or much smaller', type: boolean, default: false }
+
+9350493d867c952d64fbceba074987a4f5e40e63  ad9f3ffa8037b94481afdf2cd391468e7bbc87bd  in-the-margin.yml
+
+on:
+  push:
+    branches: [main]
+    paths: ['in-the-margin/**', '.github/workflows/in-the-margin.yml']
+  schedule:
+    - cron: '17 11 * * *'   # 5:17 AM Central (6:17 in summer)
+  workflow_dispatch:
+
+9350493d867c952d64fbceba074987a4f5e40e63  0c88bcf067af0cabcf0b2632590ea341eaf32d46  kc-municipal-release.yml
+
+on:
+  pull_request:
+    paths:
+      - 'axiom0-casino/floor/kc-*.js'
+      - 'axiom0-casino/floor/kc-*.html'
+      - 'axiom0-casino/floor/kc-*.css'
+      - 'axiom0-casino/floor/public-safety-manager.js'
+      - 'axiom0-casino/floor/courtroom.js'
+      - 'axiom0-casino/floor/underground-store.js'
+      - 'axiom0-casino/floor/prison-sim.js'
+      - 'test-kc-map.mjs'
+      - 'test-public-safety-manager.mjs'
+      - 'deploy/build-casino.mjs'
+      - '.github/workflows/kc-municipal-release.yml'
+
+9350493d867c952d64fbceba074987a4f5e40e63  60e468263b51494354a56257ab5864f7ecf59d15  london-gauge.yml
+
+on:
+  pull_request:
+    paths:
+      - 'axiom0-casino/floor/live-feeds.js'
+      - 'deploy/test-london-gauge.mjs'
+      - 'deploy/check-london-gauge.mjs'
+      - 'deploy/check-anchorage-gauge.mjs'
+      - 'deploy/check-stl-gauge.mjs'
+      - '.github/workflows/london-gauge.yml'
+
+9350493d867c952d64fbceba074987a4f5e40e63  9d29c694fd84960affbc27a524c3b67b81aa7daf  map-worker.yml
+
+on:
+  schedule:
+    - cron: '41 4 * * *'   # 10:41 PM Central (11:41 PM in summer), before the night's episodes are made
+  workflow_dispatch:
+    inputs:
+      count: { description: 'How many places', default: '8' }
+      only: { description: 'Or just these ids, with commas', default: '' }
+
+9350493d867c952d64fbceba074987a4f5e40e63  4b98ccb92a69f8317a8720513dd77cfc14f74d81  misfits-two-preview-gate.yml
+
+on:
+  push:
+    branches: ['release/misfits-two-preview-games-20261229']
+  workflow_dispatch:
+
+9350493d867c952d64fbceba074987a4f5e40e63  cba2aa988240025d6a5998c5a45479cda78239a1  monitor.yml
+
+on:
+  schedule:
+    - cron: '*/10 * * * *'
+    - cron: '7 * * * *'   # hourly: real-browser game boot test
+  workflow_run:
+    workflows: ['Deploy casino (bluebackgaming worker)']
+    types: [completed]
+  workflow_dispatch:
+
+
+9350493d867c952d64fbceba074987a4f5e40e63  6569ba03851a0ffcc8c3866dcbc92c8ab866fcae  reserve-voices.yml
+
+on:
+  push:
+    branches: [main]
+    paths: ['reserve/**', '.github/workflows/reserve-voices.yml']
+  workflow_dispatch:
+
+9350493d867c952d64fbceba074987a4f5e40e63  351c73f4fb08966c709e56db1b0a2cd1450455eb  scream-release-gate.yml
+
+on:
+  pull_request:
+    paths:
+      - 'public/no-one-can-hear-you-scream/**'
+      - 'tests/no-one-can-hear-you-scream/**'
+      - '.github/workflows/scream-release-gate.yml'
+
+9350493d867c952d64fbceba074987a4f5e40e63  c6595d8d89a6e383b2e1029f70438503de25ab36  the-don-release-gate.yml
+
+on:
+  push:
+    branches: [the-don-release]
+
+9350493d867c952d64fbceba074987a4f5e40e63  d6973fbcb17abd0307ced6890545eca5500da073  voice-worker.yml
+
+on:
+  schedule:
+    - cron: '23 9 * * *'   # 3:23 AM Central
+  workflow_dispatch:
+  push:
+    branches: [voices]     # record there first, so nothing goes live half voiced
+
+main  a24656f95d521730528980c52326a62c5711876b  deploy-casino.yml
+
+on:
+  # Production is a single deliberate release lane. Monitoring and main pushes cannot publish.
+  workflow_dispatch:
+    inputs:
+      expected_sha:
+        description: 'Full 40-character reviewed main commit SHA to deploy'
+        required: true
+        type: string
+
+
+main  34ae8e50ad45394912fa274ff1e36b9f839ae7e2  monitor.yml
+
+on:
+  schedule:
+    - cron: '*/10 * * * *'
+    - cron: '7 * * * *'   # hourly: real-browser game boot test
+  workflow_run:
+    workflows: ['Deploy casino (bluebackgaming worker)']
+    types: [completed]
+  workflow_dispatch:
+

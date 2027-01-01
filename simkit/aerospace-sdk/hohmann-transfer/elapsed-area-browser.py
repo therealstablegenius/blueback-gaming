@@ -7,6 +7,7 @@ parser.add_argument('--root', type=pathlib.Path, required=True)
 parser.add_argument('--out',type=pathlib.Path,required=True)
 parser.add_argument('--expect-sectors', action='store_true')
 parser.add_argument('--expect-elapsed', action='store_true')
+parser.add_argument('--expect-flight-path', action='store_true')
 args=parser.parse_args()
 args.out.mkdir(parents=True,exist_ok=True)
 class Handler(http.server.SimpleHTTPRequestHandler):
@@ -82,7 +83,14 @@ async def main():
                           if(swept){const L=swept.getTotalLength(),N=4096;let prev=swept.getPointAtLength(0);
                             for(let i=1;i<=N;i++){const next=swept.getPointAtLength(L*i/N);sweptArea+=prev.x*next.y-prev.y*next.x;prev=next;}
                             sweptArea=Math.abs(sweptArea/2);}
-                          return {swept:!!swept,sweptFraction:sweptArea/(4*expectedArea),areaLabel:label?.textContent??null,sectors,expectedArea,legend:svg.textContent.includes('4 equal-time sectors'),
+                          const tangent=svg.querySelector('#local-tangent-guide'),angleLabel=svg.querySelector('#flight-path-angle');
+                          const tx=-p.y/p.radius,ty=-p.x/p.radius;
+                          const rad=actual===0||actual===100||ri===rf?0:(r1.radius-r0.radius)/d;
+                          const trans=Math.sqrt(t.mu*t.a*(1-t.e*t.e))/p.radius;
+                          const angle=Math.atan2(rad,trans)*180/Math.PI;
+                          return {angle,angleLabel:angleLabel?.getAttribute('aria-label')??null,tangent:tangent?[n(tangent,'x2')-n(tangent,'x1'),n(tangent,'y2')-n(tangent,'y1')]:null,
+                            tangentOrigin:tangent?[n(tangent,'x1'),n(tangent,'y1')]:null,expectedTangent:[34*tx,34*ty],
+                            swept:!!swept,sweptFraction:sweptArea/(4*expectedArea),areaLabel:label?.textContent??null,sectors,expectedArea,legend:svg.textContent.includes('4 equal-time sectors'),
                             metrics:document.querySelector('#metrics').innerText,viewBox:svg.getAttribute('viewBox'),arc,orbits,base,expected,
                             expectedLength:p.speed*k,speed:p.speed,
                             gravity:g?[n(g,'x2')-n(g,'x1'),n(g,'y2')-n(g,'y1')]:null,
@@ -110,6 +118,18 @@ async def main():
                             assert info['swept']==(actual>0)
                             assert abs(info['sweptFraction']-actual/100)<.002,(mode,scenario,actual,info['sweptFraction'])
                         else: assert not info['swept'] and info['areaLabel'] is None
+                        if args.expect_flight_path:
+                            angle=info['angle']
+                            if abs(angle)<.05:
+                                assert info['angleLabel']=='Flight-path angle: 0.0° (tangential)' and info['tangent'] is None
+                            else:
+                                sign='+' if angle>0 else '−'
+                                direction='outward' if angle>0 else 'inward'
+                                assert info['angleLabel']==f'Flight-path angle: {sign}{abs(angle):.1f}° ({direction})'
+                                assert info['tangentOrigin']==info['base']
+                                assert math.dist(info['tangent'],info['expectedTangent'])<.0015
+                        else:
+                            assert info['angleLabel'] is None and info['tangent'] is None
                         info['arcSha256']=hashlib.sha256(info.pop('arc').encode()).hexdigest()
                         info.update(mode=mode,scenario=scenario,target=percent,actual=actual)
                         rows.append(info)
