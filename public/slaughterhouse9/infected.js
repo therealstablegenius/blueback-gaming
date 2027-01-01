@@ -141,6 +141,13 @@ export function infected(kit,kind,index,entity){
     box(body,0xf9a43e,0,1.44,.243,.054,.36,.04,true).rotation.z=.61;
   } else if(crow){
     lump(body,0x242535,0,0,0,.238,.272,.53);
+    // Original short rounded tail fan: the feather roots overlap the torso.
+    // Fixed to the moving body and merged by its existing vertex-colour batch.
+    for(let feather=-2;feather<=2;feather++){
+      const outer=Math.abs(feather);
+      lump(body,outer%2?0x303141:0x292a39,feather*.061,-.025,-.632+outer*.017,
+        .082,.032,.363-outer*.018).rotation.y=-feather*.145;
+    }
     lump(skull,fur,0,0,0,.23,.211,.225);
     rod(skull,0xd59a4e,[0,-.02,.12],[0,-.089,.52],.12,false,true);
     for(const side of [-1,1]){
