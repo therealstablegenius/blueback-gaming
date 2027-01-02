@@ -1,0 +1,950 @@
+{
+  "browser": "Chromium 151.0.7922.34 / Playwright 1.62.1",
+  "softwareOnly": true,
+  "beforeSourceBlob": "a06d5ee0a13e99c3e24118830129d37109dbadb8",
+  "afterSourceBlob": "9f6c3bb7b7d3fa17bc745ea58ad83f6c949acbaf",
+  "rows": [
+    {
+      "profile": "desktop",
+      "variant": "before",
+      "normal": "rappel input verified",
+      "initial": {
+        "p": [
+          0,
+          12,
+          3
+        ],
+        "oxygen": 100,
+        "stun": 0,
+        "time": 0,
+        "rappel": false,
+        "length": 1.5,
+        "mode": "MODE: ON FOOT",
+        "oxygenHUD": "100%",
+        "done": "none",
+        "keys": {}
+      },
+      "ledge": {
+        "p": [
+          0,
+          12,
+          1.3500000000000005
+        ],
+        "oxygen": 100,
+        "stun": 0,
+        "time": 0.3,
+        "rappel": false,
+        "length": 1.5,
+        "mode": "MODE: ON FOOT",
+        "oxygenHUD": "100%",
+        "done": "none",
+        "keys": {}
+      },
+      "attached": {
+        "p": [
+          0,
+          10.6,
+          -0.65
+        ],
+        "oxygen": 100,
+        "stun": 0,
+        "time": 0.35,
+        "rappel": true,
+        "length": 1.5,
+        "mode": "MODE: RAPPELLING",
+        "oxygenHUD": "100%",
+        "done": "none",
+        "keys": {}
+      },
+      "descent": {
+        "p": [
+          0,
+          8.280226732569998,
+          -0.65
+        ],
+        "oxygen": 100,
+        "stun": 0,
+        "time": 0.8500000000000002,
+        "rappel": true,
+        "length": 3.819773267430001,
+        "mode": "MODE: RAPPELLING",
+        "oxygenHUD": "100%",
+        "done": "none",
+        "keys": {}
+      },
+      "swim": {
+        "p": [
+          0,
+          -2.33926258176,
+          -48.70999999999997
+        ],
+        "oxygen": 94.50000000000003,
+        "stun": 0,
+        "time": 0.49999999999999994,
+        "rappel": false,
+        "length": 3.819773267430001,
+        "mode": "MODE: SWIMMING (SUBMERGED)",
+        "oxygenHUD": "95%",
+        "done": "none",
+        "keys": {}
+      },
+      "shock": {
+        "p": [
+          0,
+          -2.5,
+          -52
+        ],
+        "oxygen": 85,
+        "stun": 1,
+        "time": 0,
+        "rappel": false,
+        "length": 3.819773267430001,
+        "mode": "MODE: SWIMMING (SUBMERGED)",
+        "oxygenHUD": "100%",
+        "done": "none",
+        "keys": {}
+      },
+      "noRepeat": {
+        "p": [
+          0,
+          -2.5,
+          -52
+        ],
+        "oxygen": 85,
+        "stun": 1,
+        "time": 0,
+        "rappel": false,
+        "length": 3.819773267430001,
+        "mode": "MODE: SWIMMING (SUBMERGED)",
+        "oxygenHUD": "85%",
+        "done": "none",
+        "keys": {}
+      },
+      "respawn": {
+        "p": [
+          0,
+          1.5,
+          -35
+        ],
+        "oxygen": 100,
+        "stun": 0,
+        "time": 0.05,
+        "rappel": false,
+        "length": 3.819773267430001,
+        "mode": "MODE: SWIMMING (SUBMERGED)",
+        "oxygenHUD": "100%",
+        "done": "none",
+        "keys": {}
+      },
+      "goal": {
+        "p": [
+          0,
+          0,
+          -77
+        ],
+        "oxygen": 100,
+        "stun": 0,
+        "time": 0.05,
+        "rappel": false,
+        "length": 3.819773267430001,
+        "mode": "MODE: ON FOOT",
+        "oxygenHUD": "100%",
+        "done": "flex",
+        "keys": {}
+      },
+      "image": {
+        "calls": 32,
+        "tris": 11642
+      },
+      "errors": [],
+      "httpErrors": [],
+      "poseCount": 12,
+      "dotMin": -1,
+      "dotMax": -0.9999999999999999,
+      "renderedPoses": [
+        {
+          "calls": 17,
+          "tris": 10742,
+          "eyesRendered": 2,
+          "eyeTris": 140
+        },
+        {
+          "calls": 17,
+          "tris": 10742,
+          "eyesRendered": 2,
+          "eyeTris": 140
+        },
+        {
+          "calls": 18,
+          "tris": 10802,
+          "eyesRendered": 2,
+          "eyeTris": 140
+        },
+        {
+          "calls": 19,
+          "tris": 10862,
+          "eyesRendered": 2,
+          "eyeTris": 140
+        },
+        {
+          "calls": 19,
+          "tris": 10862,
+          "eyesRendered": 2,
+          "eyeTris": 140
+        },
+        {
+          "calls": 19,
+          "tris": 10862,
+          "eyesRendered": 2,
+          "eyeTris": 140
+        },
+        {
+          "calls": 19,
+          "tris": 10862,
+          "eyesRendered": 2,
+          "eyeTris": 140
+        },
+        {
+          "calls": 19,
+          "tris": 10862,
+          "eyesRendered": 2,
+          "eyeTris": 140
+        },
+        {
+          "calls": 20,
+          "tris": 10922,
+          "eyesRendered": 2,
+          "eyeTris": 140
+        },
+        {
+          "calls": 20,
+          "tris": 10922,
+          "eyesRendered": 2,
+          "eyeTris": 140
+        },
+        {
+          "calls": 20,
+          "tris": 10922,
+          "eyesRendered": 2,
+          "eyeTris": 140
+        },
+        {
+          "calls": 20,
+          "tris": 10922,
+          "eyesRendered": 2,
+          "eyeTris": 140
+        }
+      ],
+      "geometrySHA256": "2360443b0cf8f85f08e2b7f381bbc5114f55a145e0e1c39532491b0c933acba4",
+      "gpu": "ANGLE (Google, Vulkan 1.3.0 (SwiftShader Device (Subzero) (0x0000C0DE)), SwiftShader driver)"
+    },
+    {
+      "profile": "desktop",
+      "variant": "after",
+      "normal": "rappel input verified",
+      "initial": {
+        "p": [
+          0,
+          12,
+          3
+        ],
+        "oxygen": 100,
+        "stun": 0,
+        "time": 0,
+        "rappel": false,
+        "length": 1.5,
+        "mode": "MODE: ON FOOT",
+        "oxygenHUD": "100%",
+        "done": "none",
+        "keys": {}
+      },
+      "ledge": {
+        "p": [
+          0,
+          12,
+          1.3500000000000005
+        ],
+        "oxygen": 100,
+        "stun": 0,
+        "time": 0.3,
+        "rappel": false,
+        "length": 1.5,
+        "mode": "MODE: ON FOOT",
+        "oxygenHUD": "100%",
+        "done": "none",
+        "keys": {}
+      },
+      "attached": {
+        "p": [
+          0,
+          10.6,
+          -0.65
+        ],
+        "oxygen": 100,
+        "stun": 0,
+        "time": 0.35,
+        "rappel": true,
+        "length": 1.5,
+        "mode": "MODE: RAPPELLING",
+        "oxygenHUD": "100%",
+        "done": "none",
+        "keys": {}
+      },
+      "descent": {
+        "p": [
+          0,
+          8.280226732569998,
+          -0.65
+        ],
+        "oxygen": 100,
+        "stun": 0,
+        "time": 0.8500000000000002,
+        "rappel": true,
+        "length": 3.819773267430001,
+        "mode": "MODE: RAPPELLING",
+        "oxygenHUD": "100%",
+        "done": "none",
+        "keys": {}
+      },
+      "swim": {
+        "p": [
+          0,
+          -2.33926258176,
+          -48.70999999999997
+        ],
+        "oxygen": 94.50000000000003,
+        "stun": 0,
+        "time": 0.49999999999999994,
+        "rappel": false,
+        "length": 3.819773267430001,
+        "mode": "MODE: SWIMMING (SUBMERGED)",
+        "oxygenHUD": "95%",
+        "done": "none",
+        "keys": {}
+      },
+      "shock": {
+        "p": [
+          0,
+          -2.5,
+          -52
+        ],
+        "oxygen": 85,
+        "stun": 1,
+        "time": 0,
+        "rappel": false,
+        "length": 3.819773267430001,
+        "mode": "MODE: SWIMMING (SUBMERGED)",
+        "oxygenHUD": "100%",
+        "done": "none",
+        "keys": {}
+      },
+      "noRepeat": {
+        "p": [
+          0,
+          -2.5,
+          -52
+        ],
+        "oxygen": 85,
+        "stun": 1,
+        "time": 0,
+        "rappel": false,
+        "length": 3.819773267430001,
+        "mode": "MODE: SWIMMING (SUBMERGED)",
+        "oxygenHUD": "85%",
+        "done": "none",
+        "keys": {}
+      },
+      "respawn": {
+        "p": [
+          0,
+          1.5,
+          -35
+        ],
+        "oxygen": 100,
+        "stun": 0,
+        "time": 0.05,
+        "rappel": false,
+        "length": 3.819773267430001,
+        "mode": "MODE: SWIMMING (SUBMERGED)",
+        "oxygenHUD": "100%",
+        "done": "none",
+        "keys": {}
+      },
+      "goal": {
+        "p": [
+          0,
+          0,
+          -77
+        ],
+        "oxygen": 100,
+        "stun": 0,
+        "time": 0.05,
+        "rappel": false,
+        "length": 3.819773267430001,
+        "mode": "MODE: ON FOOT",
+        "oxygenHUD": "100%",
+        "done": "flex",
+        "keys": {}
+      },
+      "image": {
+        "calls": 32,
+        "tris": 11642
+      },
+      "errors": [],
+      "httpErrors": [],
+      "poseCount": 12,
+      "dotMin": 0.9999999999999999,
+      "dotMax": 1.0000000000000002,
+      "renderedPoses": [
+        {
+          "calls": 17,
+          "tris": 10742,
+          "eyesRendered": 2,
+          "eyeTris": 140
+        },
+        {
+          "calls": 17,
+          "tris": 10742,
+          "eyesRendered": 2,
+          "eyeTris": 140
+        },
+        {
+          "calls": 18,
+          "tris": 10802,
+          "eyesRendered": 2,
+          "eyeTris": 140
+        },
+        {
+          "calls": 19,
+          "tris": 10862,
+          "eyesRendered": 2,
+          "eyeTris": 140
+        },
+        {
+          "calls": 19,
+          "tris": 10862,
+          "eyesRendered": 2,
+          "eyeTris": 140
+        },
+        {
+          "calls": 19,
+          "tris": 10862,
+          "eyesRendered": 2,
+          "eyeTris": 140
+        },
+        {
+          "calls": 19,
+          "tris": 10862,
+          "eyesRendered": 2,
+          "eyeTris": 140
+        },
+        {
+          "calls": 19,
+          "tris": 10862,
+          "eyesRendered": 2,
+          "eyeTris": 140
+        },
+        {
+          "calls": 20,
+          "tris": 10922,
+          "eyesRendered": 2,
+          "eyeTris": 140
+        },
+        {
+          "calls": 20,
+          "tris": 10922,
+          "eyesRendered": 2,
+          "eyeTris": 140
+        },
+        {
+          "calls": 20,
+          "tris": 10922,
+          "eyesRendered": 2,
+          "eyeTris": 140
+        },
+        {
+          "calls": 20,
+          "tris": 10922,
+          "eyesRendered": 2,
+          "eyeTris": 140
+        }
+      ],
+      "geometrySHA256": "2360443b0cf8f85f08e2b7f381bbc5114f55a145e0e1c39532491b0c933acba4",
+      "gpu": "ANGLE (Google, Vulkan 1.3.0 (SwiftShader Device (Subzero) (0x0000C0DE)), SwiftShader driver)"
+    },
+    {
+      "profile": "touch",
+      "variant": "before",
+      "normal": "rappel input verified",
+      "initial": {
+        "p": [
+          0,
+          12,
+          3
+        ],
+        "oxygen": 100,
+        "stun": 0,
+        "time": 0,
+        "rappel": false,
+        "length": 1.5,
+        "mode": "MODE: ON FOOT",
+        "oxygenHUD": "100%",
+        "done": "none",
+        "keys": {}
+      },
+      "ledge": {
+        "p": [
+          0,
+          12,
+          1.3500000000000005
+        ],
+        "oxygen": 100,
+        "stun": 0,
+        "time": 0.3,
+        "rappel": false,
+        "length": 1.5,
+        "mode": "MODE: ON FOOT",
+        "oxygenHUD": "100%",
+        "done": "none",
+        "keys": {}
+      },
+      "attached": {
+        "p": [
+          0,
+          10.6,
+          -0.65
+        ],
+        "oxygen": 100,
+        "stun": 0,
+        "time": 0.35,
+        "rappel": true,
+        "length": 1.5,
+        "mode": "MODE: RAPPELLING",
+        "oxygenHUD": "100%",
+        "done": "none",
+        "keys": {}
+      },
+      "descent": {
+        "p": [
+          0,
+          8.280226732569998,
+          -0.65
+        ],
+        "oxygen": 100,
+        "stun": 0,
+        "time": 0.8500000000000002,
+        "rappel": true,
+        "length": 3.819773267430001,
+        "mode": "MODE: RAPPELLING",
+        "oxygenHUD": "100%",
+        "done": "none",
+        "keys": {}
+      },
+      "swim": {
+        "p": [
+          0,
+          -2.33926258176,
+          -48.70999999999997
+        ],
+        "oxygen": 94.50000000000003,
+        "stun": 0,
+        "time": 0.49999999999999994,
+        "rappel": false,
+        "length": 3.819773267430001,
+        "mode": "MODE: SWIMMING (SUBMERGED)",
+        "oxygenHUD": "95%",
+        "done": "none",
+        "keys": {}
+      },
+      "shock": {
+        "p": [
+          0,
+          -2.5,
+          -52
+        ],
+        "oxygen": 85,
+        "stun": 1,
+        "time": 0,
+        "rappel": false,
+        "length": 3.819773267430001,
+        "mode": "MODE: SWIMMING (SUBMERGED)",
+        "oxygenHUD": "100%",
+        "done": "none",
+        "keys": {}
+      },
+      "noRepeat": {
+        "p": [
+          0,
+          -2.5,
+          -52
+        ],
+        "oxygen": 85,
+        "stun": 1,
+        "time": 0,
+        "rappel": false,
+        "length": 3.819773267430001,
+        "mode": "MODE: SWIMMING (SUBMERGED)",
+        "oxygenHUD": "85%",
+        "done": "none",
+        "keys": {}
+      },
+      "respawn": {
+        "p": [
+          0,
+          1.5,
+          -35
+        ],
+        "oxygen": 100,
+        "stun": 0,
+        "time": 0.05,
+        "rappel": false,
+        "length": 3.819773267430001,
+        "mode": "MODE: SWIMMING (SUBMERGED)",
+        "oxygenHUD": "100%",
+        "done": "none",
+        "keys": {}
+      },
+      "goal": {
+        "p": [
+          0,
+          0,
+          -77
+        ],
+        "oxygen": 100,
+        "stun": 0,
+        "time": 0.05,
+        "rappel": false,
+        "length": 3.819773267430001,
+        "mode": "MODE: ON FOOT",
+        "oxygenHUD": "100%",
+        "done": "flex",
+        "keys": {}
+      },
+      "image": {
+        "calls": 11,
+        "tris": 5294
+      },
+      "errors": [],
+      "httpErrors": [],
+      "poseCount": 12,
+      "dotMin": -1,
+      "dotMax": -0.9999999999999999,
+      "renderedPoses": [
+        {
+          "calls": 13,
+          "tris": 5502,
+          "eyesRendered": 0,
+          "eyeTris": 80
+        },
+        {
+          "calls": 13,
+          "tris": 5502,
+          "eyesRendered": 0,
+          "eyeTris": 80
+        },
+        {
+          "calls": 14,
+          "tris": 5562,
+          "eyesRendered": 0,
+          "eyeTris": 80
+        },
+        {
+          "calls": 15,
+          "tris": 5622,
+          "eyesRendered": 0,
+          "eyeTris": 80
+        },
+        {
+          "calls": 15,
+          "tris": 5622,
+          "eyesRendered": 0,
+          "eyeTris": 80
+        },
+        {
+          "calls": 15,
+          "tris": 5622,
+          "eyesRendered": 0,
+          "eyeTris": 80
+        },
+        {
+          "calls": 17,
+          "tris": 5782,
+          "eyesRendered": 2,
+          "eyeTris": 80
+        },
+        {
+          "calls": 17,
+          "tris": 5782,
+          "eyesRendered": 2,
+          "eyeTris": 80
+        },
+        {
+          "calls": 18,
+          "tris": 5842,
+          "eyesRendered": 2,
+          "eyeTris": 80
+        },
+        {
+          "calls": 18,
+          "tris": 5842,
+          "eyesRendered": 2,
+          "eyeTris": 80
+        },
+        {
+          "calls": 18,
+          "tris": 5842,
+          "eyesRendered": 2,
+          "eyeTris": 80
+        },
+        {
+          "calls": 18,
+          "tris": 5842,
+          "eyesRendered": 2,
+          "eyeTris": 80
+        }
+      ],
+      "geometrySHA256": "2826a920df36e16c97ca9d0a26c19798da4378a4e3c6db6d44e23ccd18f6fcd9",
+      "gpu": "ANGLE (Google, Vulkan 1.3.0 (SwiftShader Device (Subzero) (0x0000C0DE)), SwiftShader driver)"
+    },
+    {
+      "profile": "touch",
+      "variant": "after",
+      "normal": "rappel input verified",
+      "initial": {
+        "p": [
+          0,
+          12,
+          3
+        ],
+        "oxygen": 100,
+        "stun": 0,
+        "time": 0,
+        "rappel": false,
+        "length": 1.5,
+        "mode": "MODE: ON FOOT",
+        "oxygenHUD": "100%",
+        "done": "none",
+        "keys": {}
+      },
+      "ledge": {
+        "p": [
+          0,
+          12,
+          1.3500000000000005
+        ],
+        "oxygen": 100,
+        "stun": 0,
+        "time": 0.3,
+        "rappel": false,
+        "length": 1.5,
+        "mode": "MODE: ON FOOT",
+        "oxygenHUD": "100%",
+        "done": "none",
+        "keys": {}
+      },
+      "attached": {
+        "p": [
+          0,
+          10.6,
+          -0.65
+        ],
+        "oxygen": 100,
+        "stun": 0,
+        "time": 0.35,
+        "rappel": true,
+        "length": 1.5,
+        "mode": "MODE: RAPPELLING",
+        "oxygenHUD": "100%",
+        "done": "none",
+        "keys": {}
+      },
+      "descent": {
+        "p": [
+          0,
+          8.280226732569998,
+          -0.65
+        ],
+        "oxygen": 100,
+        "stun": 0,
+        "time": 0.8500000000000002,
+        "rappel": true,
+        "length": 3.819773267430001,
+        "mode": "MODE: RAPPELLING",
+        "oxygenHUD": "100%",
+        "done": "none",
+        "keys": {}
+      },
+      "swim": {
+        "p": [
+          0,
+          -2.33926258176,
+          -48.70999999999997
+        ],
+        "oxygen": 94.50000000000003,
+        "stun": 0,
+        "time": 0.49999999999999994,
+        "rappel": false,
+        "length": 3.819773267430001,
+        "mode": "MODE: SWIMMING (SUBMERGED)",
+        "oxygenHUD": "95%",
+        "done": "none",
+        "keys": {}
+      },
+      "shock": {
+        "p": [
+          0,
+          -2.5,
+          -52
+        ],
+        "oxygen": 85,
+        "stun": 1,
+        "time": 0,
+        "rappel": false,
+        "length": 3.819773267430001,
+        "mode": "MODE: SWIMMING (SUBMERGED)",
+        "oxygenHUD": "100%",
+        "done": "none",
+        "keys": {}
+      },
+      "noRepeat": {
+        "p": [
+          0,
+          -2.5,
+          -52
+        ],
+        "oxygen": 85,
+        "stun": 1,
+        "time": 0,
+        "rappel": false,
+        "length": 3.819773267430001,
+        "mode": "MODE: SWIMMING (SUBMERGED)",
+        "oxygenHUD": "85%",
+        "done": "none",
+        "keys": {}
+      },
+      "respawn": {
+        "p": [
+          0,
+          1.5,
+          -35
+        ],
+        "oxygen": 100,
+        "stun": 0,
+        "time": 0.05,
+        "rappel": false,
+        "length": 3.819773267430001,
+        "mode": "MODE: SWIMMING (SUBMERGED)",
+        "oxygenHUD": "100%",
+        "done": "none",
+        "keys": {}
+      },
+      "goal": {
+        "p": [
+          0,
+          0,
+          -77
+        ],
+        "oxygen": 100,
+        "stun": 0,
+        "time": 0.05,
+        "rappel": false,
+        "length": 3.819773267430001,
+        "mode": "MODE: ON FOOT",
+        "oxygenHUD": "100%",
+        "done": "flex",
+        "keys": {}
+      },
+      "image": {
+        "calls": 11,
+        "tris": 5294
+      },
+      "errors": [],
+      "httpErrors": [],
+      "poseCount": 12,
+      "dotMin": 0.9999999999999999,
+      "dotMax": 1.0000000000000002,
+      "renderedPoses": [
+        {
+          "calls": 13,
+          "tris": 5502,
+          "eyesRendered": 0,
+          "eyeTris": 80
+        },
+        {
+          "calls": 13,
+          "tris": 5502,
+          "eyesRendered": 0,
+          "eyeTris": 80
+        },
+        {
+          "calls": 14,
+          "tris": 5562,
+          "eyesRendered": 0,
+          "eyeTris": 80
+        },
+        {
+          "calls": 15,
+          "tris": 5622,
+          "eyesRendered": 0,
+          "eyeTris": 80
+        },
+        {
+          "calls": 15,
+          "tris": 5622,
+          "eyesRendered": 0,
+          "eyeTris": 80
+        },
+        {
+          "calls": 16,
+          "tris": 5702,
+          "eyesRendered": 1,
+          "eyeTris": 80
+        },
+        {
+          "calls": 17,
+          "tris": 5782,
+          "eyesRendered": 2,
+          "eyeTris": 80
+        },
+        {
+          "calls": 17,
+          "tris": 5782,
+          "eyesRendered": 2,
+          "eyeTris": 80
+        },
+        {
+          "calls": 18,
+          "tris": 5842,
+          "eyesRendered": 2,
+          "eyeTris": 80
+        },
+        {
+          "calls": 18,
+          "tris": 5842,
+          "eyesRendered": 2,
+          "eyeTris": 80
+        },
+        {
+          "calls": 18,
+          "tris": 5842,
+          "eyesRendered": 2,
+          "eyeTris": 80
+        },
+        {
+          "calls": 18,
+          "tris": 5842,
+          "eyesRendered": 2,
+          "eyeTris": 80
+        }
+      ],
+      "geometrySHA256": "2826a920df36e16c97ca9d0a26c19798da4378a4e3c6db6d44e23ccd18f6fcd9",
+      "gpu": "ANGLE (Google, Vulkan 1.3.0 (SwiftShader Device (Subzero) (0x0000C0DE)), SwiftShader driver)"
+    }
+  ],
+  "imageSHA256": {
+    "desktop-after-eel.jpg": "10c5be4e3104faae17f483a6a2b0db462ba9c82345cb0fe03f61b596860034d2",
+    "touch-after-eel.jpg": "4d6b4d255a50e59cfc19decb88053b75766c5694e42dee3d2d223ab3dd3a2dc7",
+    "desktop-before-eel.jpg": "5ce5579541758780a25d4c0eb98b348d7d7fd5faacae41578d58f4dd9ae7f1df",
+    "touch-before-eel.jpg": "8c3ec8d41a5fedbbf57d155c0e156f606c502d8e46fbeade04e3df289174da15"
+  }
+}

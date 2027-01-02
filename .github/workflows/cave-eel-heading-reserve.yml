@@ -1,0 +1,56 @@
+name: Cave Expedition eel heading paired reserve evidence
+on:
+  pull_request:
+    branches: [main]
+    paths:
+      - 'axiom0-casino/floor/cave-kit.js'
+      - '.github/workflows/cave-eel-heading-reserve.yml'
+      - 'docs/realism-evidence/2027-01-02-five-pass-03-cave-eel/**'
+permissions:
+  contents: read
+jobs:
+  paired:
+    if: github.head_ref == 'realism/cave-expedition-eel-forward-20270102-pass3'
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: ${{ github.event.pull_request.head.sha }}
+          fetch-depth: 5
+          persist-credentials: false
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '24'
+      - name: Exact source pair, native Three r170 regression
+        run: |
+          set -euo pipefail
+          BASE=91d66196a60b5dd54e3a9ae93069614c59848455
+          F=axiom0-casino/floor
+          D=docs/realism-evidence/2027-01-02-five-pass-03-cave-eel
+          export CAVE_PAIR="$RUNNER_TEMP/cave-pair"
+          E="$RUNNER_TEMP/cave-evidence"
+          mkdir -p "$CAVE_PAIR/before" "$CAVE_PAIR/after" "$E"
+          git merge-base --is-ancestor "$BASE" HEAD
+          git rev-parse HEAD | tee "$E/head.txt"
+          git diff --name-only "$BASE" HEAD | tee "$E/changed-files.txt"
+          git diff --quiet "$BASE" HEAD -- "$F/cave-kit.html" "$F/cave-kit.css" "$F/three.module.js" package.json package-lock.json
+          for f in cave-kit.js cave-kit.html cave-kit.css three.module.js; do
+            git show "$BASE:$F/$f" > "$CAVE_PAIR/before/$f"
+            cp "$F/$f" "$CAVE_PAIR/after/$f"
+          done
+          for v in before after; do printf '{"type":"module"}\n' > "$CAVE_PAIR/$v/package.json"; done
+          node --test "$D/native.mjs" | tee "$E/native.txt"
+          if EXPECT_VARIANT=before node --test "$D/native.mjs" > "$E/negative.txt" 2>&1; then echo 'Original must fail head-first requirement'; exit 1; fi
+          npm install --prefix "$RUNNER_TEMP/cave-playwright" --ignore-scripts --no-audit --no-fund playwright@1.62.1
+          "$RUNNER_TEMP/cave-playwright/node_modules/.bin/playwright" install --with-deps chromium
+      - name: Paired actual Cave Expedition and deterministic gameplay states
+        timeout-minutes: 10
+        run: |
+          export PLAYWRIGHT_MODULE="$RUNNER_TEMP/cave-playwright/node_modules/playwright/index.mjs"
+          node docs/realism-evidence/2027-01-02-five-pass-03-cave-eel/browser.mjs "$RUNNER_TEMP/cave-pair" "$RUNNER_TEMP/cave-evidence"
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: cave-eel-heading-paired-reserve-evidence
+          path: ${{ runner.temp }}/cave-evidence/

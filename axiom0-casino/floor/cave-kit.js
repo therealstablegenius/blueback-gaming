@@ -549,7 +549,8 @@ o2Fill.style.background = state.oxygen < 25 ? '#ff3344' : '#00e5ff';
 // Animate Cave Eel Patrol & Shock Check
 const eelAngle = state.time * 1.5;
 eelGroup.position.set(Math.sin(eelAngle) * 2.0, -2.5, -54 + Math.cos(eelAngle) * 2.0);
-eelGroup.rotation.y = eelAngle + Math.PI / 2;
+// Original eyes face local -Z; tangent of (sin(a), cos(a)) is (cos(a), -sin(a)).
+eelGroup.rotation.y = eelAngle - Math.PI / 2;
 eelSegs.forEach((s, i) => { s.position.x = Math.sin(state.time * 8 - i * 0.7) * 0.14; });
 if(Math.abs(playerGroup.position.z+54)<24)updateEelVisual();
 if (playerGroup.position.distanceTo(eelGroup.position) < 1.6 && state.stunTimer <= 0) {
