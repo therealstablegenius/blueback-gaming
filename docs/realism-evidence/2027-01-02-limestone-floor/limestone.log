@@ -1,0 +1,27 @@
+mobile limestone-north gap 0.1676 relief 0.0140–0.2324
+mobile limestone-south gap 0.1606 relief 0.0140–0.2394
+mobile limestone-west gap 0.1736 relief 0.0140–0.2264
+mobile limestone-east gap 0.1620 relief 0.0140–0.2380
+mobile triangles 4416
+medium limestone-north gap 0.1589 relief 0.0140–0.2411
+medium limestone-south gap 0.1598 relief 0.0140–0.2402
+medium limestone-west gap 0.1722 relief 0.0140–0.2278
+medium limestone-east gap 0.1656 relief 0.0140–0.2344
+medium triangles 10272
+high limestone-north gap 0.1589 relief 0.0140–0.2411
+high limestone-south gap 0.1580 relief 0.0140–0.2420
+high limestone-west gap 0.1643 relief 0.0140–0.2357
+high limestone-east gap 0.1570 relief 0.0140–0.2430
+high triangles 21000
+original tile base bytes: 196608
+✔ quality resolves existing touch/low override, adult desktop medium and opt-in high (1.088005ms)
+✔ four inward-facing walls preserve the original playable envelope, grounded floor and ceiling (192.521982ms)
+✔ tight deterministic tiers and shared PBR material; no external map dependency (101.024696ms)
+ℹ tests 3
+ℹ suites 0
+ℹ pass 3
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 817.630316

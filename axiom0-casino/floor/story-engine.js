@@ -12,7 +12,7 @@ import { LiveCity, kcMaterials, KC_CREDIT } from './kc-live.js';
 import { Wheels } from './ales-core.js';
 import { sedan, horse, helicopter } from './ales-models.js';
 import { KCLife, todayAir } from './misfits-world.js';
-import { buildLimestoneLining, limestoneTier } from './slaughterhaus-8-cave.js';
+import { buildLimestoneLining, limestoneTier, styleLimestoneFloor } from './slaughterhaus-8-cave.js';
 
 /* ---------------- the saga: what each game leaves for the next ---------------- */
 export const SAGA = 'misfits.saga';
@@ -129,7 +129,7 @@ function classroomDetails(to, back) {
 }
 
 function buildSet(s) {
-  const h = s.h || 3.4, g0 = new THREE.Group(); box(s.w, 0.1, s.d, std(s.floor, 0.7), 0, -0.05, 0, g0); box(s.w, 0.1, s.d, std(0x18161a, 0.9), 0, h, 0, g0);
+  const h = s.h || 3.4, g0 = new THREE.Group(); const floor = box(s.w, 0.1, s.d, std(s.floor, 0.7), 0, -0.05, 0, g0); if (s.props === 'cave' && config.id === 'slaughterhaus-8') { const unused = floor.material; styleLimestoneFloor(floor); unused.dispose(); } box(s.w, 0.1, s.d, std(0x18161a, 0.9), 0, h, 0, g0);
   for (const [x, z, sw, sd] of [[0, -s.d / 2, s.w, 0.2], [0, s.d / 2, s.w, 0.2], [-s.w / 2, 0, 0.2, s.d], [s.w / 2, 0, 0.2, s.d]]) box(sw, h, sd, std(s.wall, 0.9), x, h / 2, z, g0);
   const L = new THREE.PointLight(s.light, 14, Math.max(s.w, s.d) * 1.4, 1.2); L.position.set(0, h - 0.3, 0); g0.add(L, new THREE.AmbientLight(s.light, 0.35));
   const wood = std(0x4a3020, 0.7), dark = std(0x1c1a1e, 0.5), P = s.props, back = -s.d / 2 + 0.6;

@@ -1,0 +1,22 @@
+{
+  "assetId": "blueback-original-slaughterhaus8-limestone-floor",
+  "scope": "existing fictional chamber; title-local reserve only",
+  "source": "original authored deterministic JS; no imported photographs or models",
+  "references": ["https://www.nps.gov/subjects/caves/solution-caves.htm", "https://dnr.mo.gov/land-geology/geology/karst-missouri/caves"],
+  "referencesReviewed": "2027-01-02",
+  "units": "m",
+  "metricTile": 2.4,
+  "textureResolution": [128, 128],
+  "textureFormats": ["RGBA8 sRGB albedo", "RGBA8 linear normal", "RGBA8 linear roughness"],
+  "baseBytes": 196608,
+  "mipmapBytesApprox": 262144,
+  "textureCompression": "not added; generated at runtime",
+  "metalness": 0,
+  "roughnessRangeApprox": [0.702, 0.969],
+  "tiers": {"mobile": {"floorTriangles": 12}, "medium": {"floorTriangles": 12}, "high": {"floorTriangles": 12}},
+  "collision": "original floor transform and existing walkable predicate unchanged",
+  "dependencies": {"three": "0.170.0 (existing pinned MIT dependency)"},
+  "newLicenseObligations": "none; original project code; no third-party image or code ingestion",
+  "crossGameQualification": "not approved; only title-dispatch and unchanged other set checks",
+  "spend": 0
+}

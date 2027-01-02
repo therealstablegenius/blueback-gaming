@@ -1,0 +1,35 @@
+✔ slaughterhaus-8: the game holds every line of the script, in order (28.520897ms)
+✔ alone: the game holds every line of the script, in order (13.628893ms)
+✔ magic-girl-black: the game holds every line of the script, in order (10.987583ms)
+✔ doobeflunkin: the game holds every line of the script, in order (2.9374ms)
+✔ the-gay-area: the game holds every line of the script, in order (25.625905ms)
+✔ the four games ship, each with a route, a door, a page and the engine (1.415145ms)
+✔ the saga: Slaughterhaus 8 reads the Crossroads choice and plays the branch that is true (1.042686ms)
+✔ every objective in every live game becomes something to do (1.844299ms)
+mobile limestone-north gap 0.1676 relief 0.0140–0.2324
+mobile limestone-south gap 0.1606 relief 0.0140–0.2394
+mobile limestone-west gap 0.1736 relief 0.0140–0.2264
+mobile limestone-east gap 0.1620 relief 0.0140–0.2380
+mobile triangles 4416
+medium limestone-north gap 0.1589 relief 0.0140–0.2411
+medium limestone-south gap 0.1598 relief 0.0140–0.2402
+medium limestone-west gap 0.1722 relief 0.0140–0.2278
+medium limestone-east gap 0.1656 relief 0.0140–0.2344
+medium triangles 10272
+high limestone-north gap 0.1589 relief 0.0140–0.2411
+high limestone-south gap 0.1580 relief 0.0140–0.2420
+high limestone-west gap 0.1643 relief 0.0140–0.2357
+high limestone-east gap 0.1570 relief 0.0140–0.2430
+high triangles 21000
+original tile base bytes: 196608
+✔ quality resolves existing touch/low override, adult desktop medium and opt-in high (1.414944ms)
+✔ four inward-facing walls preserve the original playable envelope, grounded floor and ceiling (128.797721ms)
+✔ tight deterministic tiers and shared PBR material; no external map dependency (46.972581ms)
+ℹ tests 11
+ℹ suites 0
+ℹ pass 11
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 593.18156
