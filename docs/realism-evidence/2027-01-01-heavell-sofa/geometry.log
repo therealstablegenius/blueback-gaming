@@ -1,0 +1,5 @@
+parent-normal 36 {"feet":0,"footDeck":0,"seatDeck":0,"backFrame":0,"armsDeck":0}
+parent-low 36 {"feet":0,"footDeck":0,"seatDeck":0,"backFrame":0,"armsDeck":0}
+candidate-normal 3060 {"feet":5,"footDeck":5,"seatDeck":3,"backFrame":3,"armsDeck":2}
+candidate-low 1140 {"feet":5,"footDeck":5,"seatDeck":3,"backFrame":3,"armsDeck":2}
+PASS: four native scene builds, original proxy/goal/ledger/solids/unaffected child invariants, fallback, positive contact, topology and disposal.

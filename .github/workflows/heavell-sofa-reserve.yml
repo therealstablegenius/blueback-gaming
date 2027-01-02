@@ -1,0 +1,60 @@
+name: HEAVELL sofa paired reserve QA
+on:
+  pull_request:
+    branches: ['realism/heavell-table-frame-20270101-0047']
+    paths:
+      - 'axiom0-casino/floor/heavell-kit.js'
+      - 'docs/realism-evidence/2027-01-01-heavell-sofa/**'
+      - '.github/workflows/heavell-sofa-reserve.yml'
+permissions:
+  contents: read
+jobs:
+  paired:
+    if: github.head_ref == 'realism/heavell-sofa-20270101-2047'
+    runs-on: ubuntu-latest
+    timeout-minutes: 25
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: ${{ github.event.pull_request.head.sha }}
+          fetch-depth: 3
+          persist-credentials: false
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '24'
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: Exact parent and isolated source fixture
+        run: |
+          set -euo pipefail
+          PARENT=72921d64a6fc266d6a1a256da3fa64dae1efb06f
+          E="$RUNNER_TEMP/heavell-sofa"; F=axiom0-casino/floor
+          mkdir -p "$E"
+          test "$(git rev-parse HEAD^)" = "$PARENT"
+          git diff --quiet "$PARENT" HEAD -- "$F" ":(exclude)$F/heavell-kit.js"
+          git show "$PARENT:$F/heavell-kit.js" > "$E/parent.js"
+          cp "$F/heavell-kit.js" "$E/candidate.js"
+          npm install --prefix "$RUNNER_TEMP/heavell-deps" --no-audit --no-fund --no-save three@0.170.0 esbuild@0.25.12
+          DEPS="$RUNNER_TEMP/heavell-deps/node_modules"
+          cp "$DEPS/three/build/three.module.js" "$F/three.module.js"
+          test "$(git hash-object "$F/three.module.js")" = 6bc781491ae24ffd29ee22c8f019cdb67c2c61b7
+          for bundle in postfx gltf; do
+            NODE_PATH="$DEPS" "$DEPS/.bin/esbuild" "$F/$bundle-src.js" --bundle --minify --format=esm --target=es2022 --external:three --outfile="$F/$bundle.js"
+            sed -i 's/from"three"/from".\/three.module.js"/g' "$F/$bundle.js"
+          done
+          python -m pip install playwright==1.62.0
+          python -m playwright install --with-deps chromium
+      - name: Native logic and geometry, actual paired loopback play
+        run: |
+          set -euo pipefail
+          E="$RUNNER_TEMP/heavell-sofa"; P=docs/realism-evidence/2027-01-01-heavell-sofa
+          node --test test-heavell.mjs | tee "$E/native.log"
+          node "$P/sofa-native.mjs" . "$E/parent.js" "$E/candidate.js" "$E" | tee "$E/geometry.log"
+          CHROMIUM=$(python -c 'from playwright.sync_api import sync_playwright; p=sync_playwright().start(); print(p.chromium.executable_path); p.stop()') \
+            python "$P/browser-pair.py" . "$E/parent.js" "$E/candidate.js" "$E/browser" | tee "$E/browser.log"
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: heavell-sofa-paired-evidence
+          path: ${{ runner.temp }}/heavell-sofa/

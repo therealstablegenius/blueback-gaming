@@ -96,7 +96,58 @@ export class VeilZone {
       table.t.visible = false;
     }
     this.box = this.mesh(B3(0.34, 0.2, 0.26), M(0x9a7044, 0.9), 0, 0.9, -0.6, 0.2); this.lid = this.mesh(B3(0.36, 0.03, 0.28), M(0xa87c4c, 0.9), 0, 1.01, -0.6, 0.2); this.fig = new THREE.Group(); const fw = M(0x3a2015, 0.7, 0.05, { emissive: 0xff3a10, emissiveIntensity: 0.6 }); const body = new THREE.Mesh(new THREE.CapsuleGeometry(0.018, 0.06, 6, 10), fw); body.position.y = 0.05; this.fig.add(body); for (const a of [-0.9, 0, 0.9]) { const arm = new THREE.Mesh(new THREE.CapsuleGeometry(0.006, 0.06, 4, 6), fw); arm.position.set(Math.sin(a) * 0.04, 0.09 + Math.cos(a) * 0.03, 0); arm.rotation.z = -a; this.fig.add(arm); } this.fig.position.set(0, 0.98, -0.6); g.add(this.fig); this.fig.visible = false; for (const [x, z] of [[-1, 0.35], [1, 0.35], [-1, -1.5], [1, -1.5]]) { this.mesh(B3(0.44, 0.06, 0.44), wood, x * 1.25, 0.46, z); this.mesh(B3(0.44, 0.5, 0.05), wood, x * 1.25, 0.74, z + (z > 0 ? 0.2 : -0.2)); }
-    this.mesh(B3(0.9, 0.36, 2.5), M(0x3b2a3f, 0.95), -3.9, 0.55, 1.6); this.mesh(B3(0.25, 0.6, 2.5), M(0x463149, 0.95), -4.3, 0.95, 1.6); this.mesh(new THREE.PlaneGeometry(4.6, 3.4).rotateX(-Math.PI / 2), M(0x5a1c1c, 1), 0, 0.012, -0.4); const photo = canvas(256, 200, (c) => { c.fillStyle = '#c9b48c'; c.fillRect(0, 0, 256, 200); c.fillStyle = '#7a6a4c'; c.fillRect(0, 130, 256, 70); for (const [x, h] of [[96, 84], [156, 92]]) { c.fillStyle = '#2c2119'; c.beginPath(); c.arc(x, 180 - h, 17, 0, 7); c.fill(); c.fillRect(x - 20, 196 - h, 40, h); } }); this.mesh(new THREE.PlaneGeometry(0.62, 0.48), new THREE.MeshStandardMaterial({ map: photo, roughness: 0.4 }), 4.46, 1.6, 0.4, -Math.PI / 2); this.mesh(B3(0.04, 0.58, 0.72), wood, 4.49, 1.6, 0.4); this.mesh(new THREE.PlaneGeometry(1, 2.1), lit(0xff4a22, 1.1), 2.9, 1.05, 3.965, Math.PI); for (const [w, h, x, y] of [[0.1, 2.2, 2.35, 1.1], [0.1, 2.2, 3.45, 1.1], [1.2, 0.1, 2.9, 2.15]]) this.mesh(B3(w, h, 0.12), wood, x, y, 3.95); const leaf = this.leaf = new THREE.Group(), slab = new THREE.Mesh(B3(1, 2.08, 0.06).translate(0.5, 1.05, 0), M(0x5a3a26, 0.6)), knob = new THREE.Mesh(new THREE.SphereGeometry(0.035, 12, 10), M(0xc98a3a, 0.35, 0.8)); knob.position.set(0.9, 1, -0.06); leaf.add(slab, knob); leaf.position.set(2.4, 0, 3.9); g.add(leaf); const out = this.out = new THREE.PointLight(0xff3a18, 0, 7, 1.6); out.position.set(2.9, 1.3, 3.4); g.add(out);
+    // The settee occupies the existing home-only 'bar' collider. Hide only its
+    // matching visual batch; conservative collision, story and other sets stay intact.
+    const sofa = tiles?.sets.find(({ ids }) => ids.length === 1 && tiles.solids[ids[0]]?.look === 'bar');
+    const sb = sofa && tiles.solids[sofa.ids[0]];
+    if (sb && [-4.45, -3.35, 0, 0.75, 0.3, 2.9].every((v, i) =>
+        Math.abs(v - [sb.x0, sb.x1, sb.y0, sb.y1, sb.z0, sb.z1][i]) < 1e-6)) {
+      const shell = M(0x3b2a3f, 0.94, 0), cushion = M(0x48334b, 0.97, 0), feet = M(0x39281e, 0.68, 0);
+      // Original rounded upholstery: an analytic rounded cuboid with a smaller
+      // edge grid on low. All vertices stay in the authored metric envelope.
+      const padded = (w, h, d, radius) => {
+        const n = this.low ? 3 : 5, geo = new THREE.BoxGeometry(2, 2, 2, n, n, n);
+        const half = [w / 2, h / 2, d / 2], p = geo.attributes.position, normals = geo.attributes.normal;
+        const coord = (v, a) => {
+          const i = Math.round((v + 1) * n / 2);
+          const steps = this.low ? [-a, -a + radius, a - radius, a] :
+            [-a, -a + radius * 0.5, -a + radius, a - radius, a - radius * 0.5, a];
+          return steps[i];
+        };
+        const inner = new THREE.Vector3(), point = new THREE.Vector3(), normal = new THREE.Vector3();
+        for (let i = 0; i < p.count; i++) {
+          point.set(coord(p.getX(i), half[0]), coord(p.getY(i), half[1]), coord(p.getZ(i), half[2]));
+          inner.set(...half.map((a, j) => THREE.MathUtils.clamp(point.getComponent(j), -a + radius, a - radius)));
+          normal.copy(point).sub(inner).normalize();
+          point.copy(inner).addScaledVector(normal, radius);
+          p.setXYZ(i, point.x, point.y, point.z); normals.setXYZ(i, normal.x, normal.y, normal.z);
+        }
+        geo.computeBoundingBox(); geo.computeBoundingSphere(); return geo;
+      };
+      const part = (name, geo, mat, x, y, z) => {
+        const mesh = this.mesh(geo, mat, x, y, z);
+        mesh.name = 'home-sofa-' + name;
+        mesh.castShadow = mesh.receiveShadow = true; return mesh;
+      };
+      // Five solid feet meet the floor and attach directly to the seat frame.
+      for (const [i, x, z] of [[0, -4.26, 0.49], [1, -3.54, 0.49], [2, -4.26, 2.71],
+          [3, -3.54, 2.71], [4, -3.90, 1.60]])
+        part('foot-' + i, B3(0.09, 0.08, 0.09), feet, x, 0.04, z);
+      part('deck', padded(1.08, 0.36, 2.58, 0.025), shell, -3.9, 0.26, 1.6);
+      part('back-frame', padded(0.30, 0.81, 2.58, 0.035), shell, -4.285, 0.845, 1.6);
+      for (const [i, z] of [0.85, 1.6, 2.35].entries()) {
+        part('seat-' + i, padded(0.90, 0.29, 0.73, 0.035), cushion, -3.81, 0.585, z);
+        part('back-' + i, padded(0.20, 0.67, 0.73, 0.035), cushion, -4.10, 0.91, z);
+      }
+      for (const [i, z] of [0.40, 2.80].entries())
+        part('arm-' + i, padded(1.08, 0.31, 0.18, 0.035), shell, -3.9, 0.595, z);
+      sofa.t.visible = false;
+    } else {
+      // Unknown future shape: retain both original meshes and proxy.
+      this.mesh(B3(0.9, 0.36, 2.5), M(0x3b2a3f, 0.95), -3.9, 0.55, 1.6);
+      this.mesh(B3(0.25, 0.6, 2.5), M(0x463149, 0.95), -4.3, 0.95, 1.6);
+    }
+     this.mesh(new THREE.PlaneGeometry(4.6, 3.4).rotateX(-Math.PI / 2), M(0x5a1c1c, 1), 0, 0.012, -0.4); const photo = canvas(256, 200, (c) => { c.fillStyle = '#c9b48c'; c.fillRect(0, 0, 256, 200); c.fillStyle = '#7a6a4c'; c.fillRect(0, 130, 256, 70); for (const [x, h] of [[96, 84], [156, 92]]) { c.fillStyle = '#2c2119'; c.beginPath(); c.arc(x, 180 - h, 17, 0, 7); c.fill(); c.fillRect(x - 20, 196 - h, 40, h); } }); this.mesh(new THREE.PlaneGeometry(0.62, 0.48), new THREE.MeshStandardMaterial({ map: photo, roughness: 0.4 }), 4.46, 1.6, 0.4, -Math.PI / 2); this.mesh(B3(0.04, 0.58, 0.72), wood, 4.49, 1.6, 0.4); this.mesh(new THREE.PlaneGeometry(1, 2.1), lit(0xff4a22, 1.1), 2.9, 1.05, 3.965, Math.PI); for (const [w, h, x, y] of [[0.1, 2.2, 2.35, 1.1], [0.1, 2.2, 3.45, 1.1], [1.2, 0.1, 2.9, 2.15]]) this.mesh(B3(w, h, 0.12), wood, x, y, 3.95); const leaf = this.leaf = new THREE.Group(), slab = new THREE.Mesh(B3(1, 2.08, 0.06).translate(0.5, 1.05, 0), M(0x5a3a26, 0.6)), knob = new THREE.Mesh(new THREE.SphereGeometry(0.035, 12, 10), M(0xc98a3a, 0.35, 0.8)); knob.position.set(0.9, 1, -0.06); leaf.add(slab, knob); leaf.position.set(2.4, 0, 3.9); g.add(leaf); const out = this.out = new THREE.PointLight(0xff3a18, 0, 7, 1.6); out.position.set(2.9, 1.3, 3.4); g.add(out);
     const lampL = new THREE.PointLight(0xffc48a, 14, 9, 1.6); lampL.position.set(0, 2.35, -0.6); g.add(lampL); // Original suspended pendant; the rose touches the visible 2.985 m ceiling.
     // Keep the authored shade footprint, light position, falloff and flicker.
     const n = this.low ? 12 : 20, pendantZ = -0.6;
