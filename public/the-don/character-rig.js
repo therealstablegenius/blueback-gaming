@@ -369,25 +369,26 @@ function mouthRibbon(head,material,rows,descending,name){
   const ribbon=mesh(head,g,material);ribbon.name=name;ribbon.frustumCulled=false;
   return ribbon;
 }
-function buildDonMouth(head,skin,lip,dark){
+function buildDonMouth(head,skin,lip,dark,civilian=false){
   const upper=lip.clone(),lower=lip.clone(),seam=dark.clone();
   upper.color.lerp(skin.material.color,.30);
   lower.color.lerp(skin.material.color,.40);
-  seam.color.setHex(0x694b43);seam.roughness=.9;
-  const upperLip=mouthRibbon(head,upper,LIP_ROWS,true,'don-upper-lip');
-  const lowerLip=mouthRibbon(head,lower,LIP_ROWS,false,'don-lower-lip');
-  const mouth=mouthRibbon(head,seam,SEAM_ROWS,false,'don-mouth-seam');
+  seam.color.setHex(civilian?0x624139:0x694b43);seam.roughness=.9;
+  const prefix=civilian?'civilian':'don';
+  const upperLip=mouthRibbon(head,upper,LIP_ROWS,true,`${prefix}-upper-lip`);
+  const lowerLip=mouthRibbon(head,lower,LIP_ROWS,false,`${prefix}-lower-lip`);
+  const mouth=mouthRibbon(head,seam,SEAM_ROWS,false,`${prefix}-mouth-seam`);
   upperLip.scale.x=lowerLip.scale.x=.073;mouth.scale.set(.068,.004,1);
   // Keep the existing corner positions as expression controls, without
   // independent visible geometry at either end of the seam.
   const corners=[-1,1].map(side=>group(head,side*.06,-.132,.225));
-  const state={upperLip,lowerLip,mouth,corners,
+  const state={upperLip,lowerLip,mouth,corners,civilian,
     sampler:frontSampler(skin,1,-.13,.13,-.22,-.085,MOUTH_COLUMNS*(2*LIP_ROWS+SEAM_ROWS)),last:null};
   updateDonMouth(state,skin);return state;
 }
 function updateDonMouth(d,skin){
   const {upperLip,lowerLip,mouth,corners,sampler}=d;
-  const state=[upperLip.scale.x,lowerLip.scale.x,mouth.scale.x,mouth.scale.y,corners[0].position.y,...skin.morphTargetInfluences];
+  const state=[upperLip.scale.x,lowerLip.scale.x,mouth.scale.x,mouth.scale.y,corners[0].position.y,...(skin.morphTargetInfluences??[])];
   if(d.last&&state.every((v,i)=>Math.abs(v-d.last[i])<1e-6))return;
   d.last=state;sampler.blend();
   const corner=corners[0].position.y;
@@ -400,12 +401,12 @@ function updateDonMouth(d,skin){
       const yCenter=midline(t*part.scale.x/upperLip.scale.x);
       let y,lift;
       if(sign){
-        const thickness=(sign>0?.015:.018)*taper;
+        const thickness=(sign>0?(d.civilian?.013:.015):(d.civilian?.016:.018))*taper;
         // A subtle paired peak in the upper contour, fuller lower lip.
         const cup=sign>0?.0035*Math.exp(-(((Math.abs(t)-.27)/.18)**2))*arc:0;
         const inner=(mouth.scale.y*.67)*arc;
         y=yCenter+sign*(inner+(1-v)*(thickness+cup));
-        lift=(-.0018*(1-v)+.0014*v)+.0076*Math.sin(v*Math.PI)*taper;
+        lift=(-.0018*(1-v)+.0014*v)+(d.civilian?.0064:.0076)*Math.sin(v*Math.PI)*taper;
       }else{
         y=yCenter+(2*v-1)*mouth.scale.y*arc;
         lift=.003*arc-.0007;
@@ -1011,10 +1012,13 @@ export function buildCharacterRig(don=false,civilian=false,civilianSlot=0){
   }
   const jaw=group(head,0,-.145,.209);
   const donMouth=don?buildDonMouth(head,headSkin,lip,dark):null;
-  const upperLip=donMouth?.upperLip??ell(head,lip,0,-.131,.229,.073,.014,.018);
-  const mouth=donMouth?.mouth??ell(jaw,dark,0,-.003,.021,.068,.004,.011);
-  const lowerLip=donMouth?.lowerLip??ell(jaw,lip,0,-.013,.023,.073,.013,.017);
-  const corners=donMouth?.corners??[-1,1].map(side=>ell(head,lip,side*.06,-.132,.225,.018,.009,.009));
+  // Civilian mouths follow their own static skin, with no recorded-energy input.
+  const civilianMouth=civilian&&!don?buildDonMouth(head,headSkin,lip,dark,true):null;
+  const mouthRig=donMouth??civilianMouth;
+  const upperLip=mouthRig?.upperLip??ell(head,lip,0,-.131,.229,.073,.014,.018);
+  const mouth=mouthRig?.mouth??ell(jaw,dark,0,-.003,.021,.068,.004,.011);
+  const lowerLip=mouthRig?.lowerLip??ell(jaw,lip,0,-.013,.023,.073,.013,.017);
+  const corners=mouthRig?.corners??[-1,1].map(side=>ell(head,lip,side*.06,-.132,.225,.018,.009,.009));
   if(don)buildDonHair(head,hair,hairLight);
   else if(!civilian){ell(head,armor,0,.225,-.04,.295,.17,.253);ell(head,armor,0,.175,.127,.28,.042,.18)}
   else buildCivilianHair(head,hair);
@@ -1055,7 +1059,7 @@ export function buildCharacterRig(don=false,civilian=false,civilianSlot=0){
   root.updateMatrixWorld(true);
   for(const {garment,bones} of garments)garment.bind(new T.Skeleton(bones));
   for(const {hand,bones} of hands)hand.bind(new T.Skeleton(bones));
-  root.userData={don,civilian,hands,body,chest,head,headSkin,donNeck,garments:garments.map(g=>g.garment),eyes,brows,jaw,mouth,upperLip,lowerLip,corners,donMouth,expression:{...MOODS.neutral},mood:'neutral',legs,arms,phase:stridePhase,clock:0,blinkOffset,gazeX:0,pace:0,hurt:0,recoveryBlend:0,placed:false,lastX:0,lastZ:0};
+  root.userData={don,civilian,hands,body,chest,head,headSkin,donNeck,garments:garments.map(g=>g.garment),eyes,brows,jaw,mouth,upperLip,lowerLip,corners,donMouth,civilianMouth,expression:{...MOODS.neutral},mood:'neutral',legs,arms,phase:stridePhase,clock:0,blinkOffset,gazeX:0,pace:0,hurt:0,recoveryBlend:0,placed:false,lastX:0,lastZ:0};
   return root;
 }
 // Authored silent expressions for fictional dialogue, not voice imitation or measured lip-sync.
@@ -1232,6 +1236,7 @@ export function updateCharacterRig(root,p,dt,instant=false,checkIn=null,dialogue
   u.upperLip.scale.x=.073*(1+face.lip);u.lowerLip.scale.x=.073*(1+face.lip);
   u.mouth.scale.x=.068*(1+face.lip);
   if(u.donMouth)updateDonMouth(u.donMouth,u.headSkin);
+  else if(u.civilianMouth)updateDonMouth(u.civilianMouth,u.headSkin);
   // The leg swing previously lifted both boot soles while the body bobbed
   // upward, producing a floating stride. Reuse the existing analytical boot
   // projection to keep the lower boot near the flat floor while moving.

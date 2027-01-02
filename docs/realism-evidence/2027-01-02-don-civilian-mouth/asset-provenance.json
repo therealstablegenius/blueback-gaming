@@ -1,0 +1,14 @@
+{
+  "asset": "fictional original civilian lip relief",
+  "title": "THE DON: Warrior in the Garden",
+  "source": "original procedural geometry authored for this project; reuse of existing title-local sampler and material palette",
+  "reference": "https://www.ncbi.nlm.nih.gov/books/NBK507900/ (anatomical concepts only; no source text/media/geometry imported)",
+  "thirdPartyImports": [],
+  "units": "head-local game units; original head scale x=.60 y=.58 z=.60",
+  "geometry": {"meshes":3,"vertices":325,"indexedTriangles":480,"topology":"two tapered lip ribbons and a dark seam","qualityTiers":"same compact asset in all existing quality tiers"},
+  "material": {"type":"MeshStandardMaterial","metalness":0,"lipRoughness":0.72,"seamRoughness":0.9,"textureBytesAdded":0},
+  "collision":"none; existing actor collision unchanged",
+  "lod":"no separate import or tier; 1280 fewer triangles per civilian mouth",
+  "distribution":"reserve title-local source only; no assets redistributed or released",
+  "limitations":"stylized surface accent, not detailed oral anatomy, medical model, scan or viseme rig"
+}

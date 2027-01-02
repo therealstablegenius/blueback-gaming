@@ -38,7 +38,7 @@ test('Don mouth retains a visible seam and continuous shallow lip relief against
  assert.ok(m.peak>.003&&m.peak<.012);
  assert.equal(features(u).length,3,'only two lips and seam, no separate corner blobs');
 });
-test('Don lip surface follows actual facial morphs through both roles, blends and injury; others unchanged',t=>{
+test('Don lip surface follows actual facial morphs through both roles, blends and injury; partner unchanged',t=>{
  let poses=0,edges=0,centers=0,minEdge=Infinity,maxEdge=-Infinity,minCenter=Infinity,maxCenter=-Infinity;
  function verify(root){
   root.updateMatrixWorld(true);const u=root.userData;
@@ -74,7 +74,7 @@ test('Don lip surface follows actual facial morphs through both roles, blends an
   }
   assert.equal(rigSnapshot(root).mood,'neutral');
  }
- for(const r of [buildCharacterRig(false),buildCharacterRig(false,true)]){
+ for(const r of [buildCharacterRig(false)]){
   assert.equal(features(r.userData).length,5);
   assert.ok(features(r.userData).every(o=>o.geometry.type==='SphereGeometry'));
  }

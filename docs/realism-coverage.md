@@ -168,3 +168,7 @@ Full current 59-door inventory, inherited non-door/casino coverage and current e
 ## 2027-01-01 — THE DON civilian attached brows
 
 [Current rotating coverage](realism-evidence/2027-01-01-don-civilian-brow/coverage.md) and [measured evidence](realism-evidence/2027-01-01-don-civilian-brow/README.md): 2,175 excessive scalp-relief samples → 0, 442→170 vertices, 704→256 triangles, 194/194 title tests, 29/29 original waveform checks. Exact child of #797; #799 and independent portfolio work preserved. Paired native-browser CI requested after local executable blocker. All map expansion and production writes remain frozen. HOLD.
+
+## 2027-01-02 — THE DON original civilian attached lips
+
+[Current rotating coverage](realism-evidence/2027-01-02-don-civilian-mouth/coverage.md) and [measured evidence](realism-evidence/2027-01-02-don-civilian-mouth/README.md) retain independent #805 Slaughterhaus 8 work and #800 civilian brow. 2,292 excessive relief samples → 0, 1,760→480 triangles, 197/197 title tests, 29/29 original waveform checks. Paired native browser CI requested after local executable failure. No map expansion, production write or release authorization. HOLD.
