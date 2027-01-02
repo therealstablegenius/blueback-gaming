@@ -9,6 +9,7 @@ parser.add_argument('--expect-sectors', action='store_true')
 parser.add_argument('--expect-elapsed', action='store_true')
 parser.add_argument('--expect-flight-path', action='store_true')
 parser.add_argument('--expect-components', action='store_true')
+parser.add_argument('--expect-energy', action='store_true')
 args=parser.parse_args()
 args.out.mkdir(parents=True,exist_ok=True)
 class Handler(http.server.SimpleHTTPRequestHandler):
@@ -151,12 +152,36 @@ async def main():
                             assert comp['frame']>0 and 'Local velocity components' in comp['label']
                             info['componentPanel']=comp
                         else: assert await panel.count()==0
+                        energy=page.locator('#coast-energy svg')
+                        if args.expect_energy:
+                            assert await energy.count()==1
+                            e=await energy.evaluate("""async (svg, {scenario,actual})=>{
+                              const {circularTransfer,atFraction}=await import('./transfer.mjs');
+                              const ri=scenario==='in'?16e6:8e6,rf=scenario==='out'?16e6:8e6,mu=4e14;
+                              const t=circularTransfer(mu,ri,rf),p=atFraction(t,actual/100);
+                              const total=-mu/(ri+rf),potential=-mu/p.radius;
+                              const rows=['kinetic','potential','total'].map(id=>{
+                                const r=svg.querySelector('#energy-'+id+'-bar'),label=svg.querySelector('#energy-'+id+'-value');
+                                return {id,x:Number(r.getAttribute('x')),width:Number(r.getAttribute('width')),text:label.textContent};
+                              });
+                              return {rows,expected:[total-potential,potential,total],scale:155/(mu/Math.min(ri,rf)),label:svg.getAttribute('aria-label'),frame:svg.getBoundingClientRect().width};
+                            }""",{'scenario':scenario,'actual':actual})
+                            assert e['frame']>0 and 'Coast energy per kilogram' in e['label']
+                            for row,expected in zip(e['rows'],e['expected']):
+                                delta=expected*e['scale']
+                                assert abs(row['x']-min(200,200+delta))<.000501
+                                assert abs(row['width']-abs(delta))<.000501
+                                assert abs(float(row['text'].replace('−','-').split()[0])*1e6-expected)<5000.001
+                            info['energyPanel']=e
+                        else: assert await energy.count()==0
                         info['arcSha256']=hashlib.sha256(info.pop('arc').encode()).hexdigest()
                         info.update(mode=mode,scenario=scenario,target=percent,actual=actual)
                         rows.append(info)
                         if percent==50:
                             await page.locator('#diagram svg').screenshot(path=str(args.out/f'{mode}-{scenario}-50.png'))
                             if args.expect_components: await panel.screenshot(path=str(args.out/f'{mode}-{scenario}-50-components.png'))
+                            if args.expect_energy: await energy.screenshot(path=str(args.out/f'{mode}-{scenario}-50-energy.png'))
+                            await page.screenshot(path=str(args.out/f'{mode}-{scenario}-50-page.png'),full_page=True)
                 assert not (errors or failed or external),(errors,failed,external)
                 await page.close()
             await browser.close()

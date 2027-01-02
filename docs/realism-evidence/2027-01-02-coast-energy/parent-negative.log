@@ -1,0 +1,48 @@
+{"states":505,"maxRelativeError":3.3110380172729493e-14,"maxBarError":0.0004971896021572775,"maxLabelErrorJPerKg":4977.345776602626}
+✔ signed energy bars and values reproduce conservation independently across direction and ratio limits (36.752312ms)
+✖ actual entry uses the energy panel for all desktop/coarse scenarios without replacing existing metrics or diagrams (7.087048ms)
+ℹ tests 2
+ℹ suites 0
+ℹ pass 1
+ℹ fail 1
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 305.079143
+
+✖ failing tests:
+
+test at coast-energy.test.mjs:46:1
+✖ actual entry uses the energy panel for all desktop/coarse scenarios without replacing existing metrics or diagrams (7.087048ms)
+  AssertionError [ERR_ASSERTION]: Expected values to be strictly equal:
+  + actual - expected
+  
+  + undefined
+  - '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 236" role="img" aria-label="Coast energy per kilogram. Kinetic 33.33, gravitational potential −50.00, total mechanical −16.67, all in megajoules per kilogram.">\n' +
+  -   '    <rect width="400" height="236" rx="9" fill="#0c1524"/>\n' +
+  -   '    <g font-family="system-ui, sans-serif">\n' +
+  -   '      <text x="15" y="21" font-size="15" fill="#eef2f8" font-weight="600">Energy during coast</text>\n' +
+  -   '      <g font-size="11" fill="#b6cbdc"><text x="45" y="43">−50.00</text><text x="200" y="43" text-anchor="middle">0</text><text x="355" y="43" text-anchor="end">+50.00 MJ/kg</text></g>\n' +
+  -   '      <path d="M45 49 H355 M200 49 V207" fill="none" stroke="#8599af" stroke-width="1" stroke-dasharray="2 4"/>\n' +
+  -   '      <text x="15" y="73" fill="#8bc8e9" font-size="13">Kinetic</text>\n' +
+  -   '      <text id="energy-kinetic-value" x="385" y="73" text-anchor="end" fill="#eef2f8" font-size="13">33.33 MJ/kg</text>\n' +
+  -   '      <rect id="energy-kinetic-bar" x="200.000" y="83" width="103.333" height="12" rx="2" fill="#8bc8e9"/>\n' +
+  -   '<text x="15" y="126" fill="#f6bd64" font-size="13">Gravitational potential</text>\n' +
+  -   '      <text id="energy-potential-value" x="385" y="126" text-anchor="end" fill="#eef2f8" font-size="13">−50.00 MJ/kg</text>\n' +
+  -   '      <rect id="energy-potential-bar" x="45.000" y="136" width="155.000" height="12" rx="2" fill="#f6bd64"/>\n' +
+  -   '<text x="15" y="179" fill="#c4a9ff" font-size="13">Total mechanical</text>\n' +
+  -   '      <text id="energy-total-value" x="385" y="179" text-anchor="end" fill="#eef2f8" font-size="13">−16.67 MJ/kg</text>\n' +
+  -   '      <rect id="energy-total-bar" x="148.333" y="189" width="51.667" height="12" rx="2" fill="#c4a9ff"/>\n' +
+  -   '      <text x="15" y="223" font-size="11" fill="#b6cbdc">Same signed energy scale for every bar.</text>\n' +
+  -   '    </g></svg>'
+  
+      at TestContext.<anonymous> (file:///workspace/scratch/9291accbec40/negative/coast-energy.test.mjs:58:16)
+      at async Test.run (node:internal/test_runner/test:1439:7)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:1004:7) {
+    generatedMessage: true,
+    code: 'ERR_ASSERTION',
+    actual: undefined,
+    expected: '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 236" role="img" aria-label="Coast energy per kilogram. Kinetic 33.33, gravitational potential −50.00, total mechanical −16.67, all in megajoules per kilogram.">\n    <rect width="400" height="236" rx="9" fill="#0c1524"/>\n    <g font-family="system-ui, sans-serif">\n      <text x="15" y="21" font-size="15" fill="#eef2f8" font-weight="600">Energy during coast</text>\n      <g font-size="11" fill="#b6cbdc"><text x="45" y="43">−50.00</text><text x="200" y="43" text-anchor="middle">0</text><text x="355" y="43" text-anchor="end">+50.00 MJ/kg</text></g>\n      <path d="M45 49 H355 M200 49 V207" fill="none" stroke="#8599af" stroke-width="1" stroke-dasharray="2 4"/>\n      <text x="15" y="73" fill="#8bc8e9" font-size="13">Kinetic</text>\n      <text id="energy-kinetic-value" x="385" y="73" text-anchor="end" fill="#eef2f8" font-size="13">33.33 MJ/kg</text>\n      <rect id="energy-kinetic-bar" x="200.000" y="83" width="103.333" height="12" rx="2" fill="#8bc8e9"/>\n<text x="15" y="126" fill="#f6bd64" font-size="13">Gravitational potential</text>\n      <text id="energy-potential-value" x="385" y="126" text-anchor="end" fill="#eef2f8" font-size="13">−50.00 MJ/kg</text>\n      <rect id="energy-potential-bar" x="45.000" y="136" width="155.000" height="12" rx="2" fill="#f6bd64"/>\n<text x="15" y="179" fill="#c4a9ff" font-size="13">Total mechanical</text>\n      <text id="energy-total-value" x="385" y="179" text-anchor="end" fill="#eef2f8" font-size="13">−16.67 MJ/kg</text>\n      <rect id="energy-total-bar" x="148.333" y="189" width="51.667" height="12" rx="2" fill="#c4a9ff"/>\n      <text x="15" y="223" font-size="11" fill="#b6cbdc">Same signed energy scale for every bar.</text>\n    </g></svg>',
+    operator: 'strictEqual',
+    diff: 'simple'
+  }

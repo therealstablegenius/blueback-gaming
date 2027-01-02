@@ -1,0 +1,23 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 332" font-family="system-ui, sans-serif" role="img" aria-label="Scaled circular departure and arrival orbits joined by a half-ellipse with a moving classroom spacecraft. Violet arrow shows its instantaneous velocity direction and relative speed. Dashed coral arrow shows gravitational acceleration toward the focus. Four shaded sectors cover equal areas in equal coast-time intervals. Amber shading shows the area already swept since departure. The pale dotted guide shows the prograde local tangent when it differs from the violet velocity direction. The signed flight-path angle is positive outward and negative inward.">
+  <rect width="400" height="332" rx="9" fill="#0c1524"/>
+  <g id="equal-time-sectors" aria-hidden="true"><path data-quarter="1" d="M 200 162 L 343.000 162.000 A 143.000 143.000 0 0 0 301.116 60.884 Z" fill="#314f62" stroke="#7593a8" stroke-width=".65"/><path data-quarter="2" d="M 200 162 L 301.116 60.884 A 143.000 143.000 0 0 0 200.000 19.000 Z" fill="#224159" stroke="#7593a8" stroke-width=".65"/><path data-quarter="3" d="M 200 162 L 200.000 19.000 A 143.000 143.000 0 0 0 98.884 60.884 Z" fill="#314f62" stroke="#7593a8" stroke-width=".65"/><path data-quarter="4" d="M 200 162 L 98.884 60.884 A 143.000 143.000 0 0 0 57.000 162.000 Z" fill="#224159" stroke="#7593a8" stroke-width=".65"/></g>
+  <g id="elapsed-area" role="img" aria-label="Swept area since departure: 50.0 percent of the half orbit"><path id="elapsed-swept-area" d="M 200 162 L 343.000 162.000 A 143.000 143.000 0 0 0 200.000 19.000 Z" fill="#f6bd64" fill-opacity=".32" stroke="#f6bd64" stroke-opacity=".8" stroke-width=".85"/></g>
+  <circle cx="200" cy="162" r="143.000" fill="none" stroke="#73c6e4" stroke-width="1.6" stroke-dasharray="4 4"/>
+  <circle cx="200" cy="162" r="143.000" fill="none" stroke="#8cb882" stroke-width="1.6"/>
+  <polyline points="343.000,162.000 342.694,152.647 341.777,143.335 340.252,134.102 338.127,124.989 335.411,116.034 332.115,107.276 328.253,98.753 323.842,90.500 318.900,82.553 313.450,74.947 307.513,67.714 301.116,60.884 294.286,54.487 287.053,48.550 279.447,43.100 271.500,38.158 263.247,33.747 254.724,29.885 245.966,26.589 237.011,23.873 227.898,21.748 218.665,20.223 209.353,19.306 200.000,19.000 190.647,19.306 181.335,20.223 172.102,21.748 162.989,23.873 154.034,26.589 145.276,29.885 136.753,33.747 128.500,38.158 120.553,43.100 112.947,48.550 105.714,54.487 98.884,60.884 92.487,67.714 86.550,74.947 81.100,82.553 76.158,90.500 71.747,98.753 67.885,107.276 64.589,116.034 61.873,124.989 59.748,134.102 58.223,143.335 57.306,152.647 57.000,162.000" fill="none" stroke="#f6bd64" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/>
+  <circle cx="200" cy="162" r="6" fill="#b9c8d8"/><text x="200" y="183" fill="#e5edf5" text-anchor="middle" font-size="11">Focus (not to scale)</text>
+  
+  <g role="img" aria-label="Instantaneous velocity 7071.07 metres per second">
+    <line id="velocity-vector" x1="200.000" y1="19.000" x2="168.000" y2="19.000" stroke="#c4a9ff" stroke-width="2.5" stroke-linecap="round"/>
+    <polygon points="168.000,19.000 175.000,15.000 175.000,23.000" fill="#c4a9ff"/>
+  </g>
+  <g role="img" aria-label="Gravitational acceleration 6.25 metres per second squared toward the focus">
+    <line id="gravity-vector" x1="200.000" y1="19.000" x2="200.000" y2="75.000" stroke="#ff9e9e" stroke-width="2.3" stroke-dasharray="3 2" stroke-linecap="butt"/>
+    <polygon points="200.000,75.000 197.000,69.000 203.000,69.000" fill="#ff9e9e"/>
+  </g>
+  <circle cx="200.000" cy="19.000" r="4.5" fill="#ffffff" stroke="#f6bd64" stroke-width="2"/>
+  <text x="200" y="244" text-anchor="middle" font-size="12" fill="#b6cbdc">4 equal-time sectors · 14.8 min each</text>
+  <text id="elapsed-area-label" x="200" y="263" text-anchor="middle" font-size="12" fill="#f6bd64">Area swept: 50.0%</text>
+  <text id="flight-path-angle" aria-label="Flight-path angle: 0.0° (tangential)" x="200" y="282" text-anchor="middle" font-size="12" fill="#e0f2ef">Path angle: 0.0°</text>
+  <text x="14" y="313" font-size="12" fill="#73c6e4">Departure</text><text x="133" y="313" font-size="12" fill="#8cb882">Arrival</text><text x="247" y="313" font-size="12" fill="#f6bd64">Transfer arc</text>
+  </svg>
