@@ -1,0 +1,1 @@
+Local Playwright attempted /usr/bin/chromium; wrapper exited 127: exec: /usr/lib/chromium/chromium: not found. No actual browser session or captures locally. Exact-head read-only PR CI prepared.

@@ -177,9 +177,36 @@ export function infected(kit,kind,index,entity){
       lump(skull,dark,side*.295,.27,-.03,.14,.156,.1);
       rod(skull,bone,[side*.128,-.159,.449],[side*.139,-.31,.475],.051,false,true);
       if(goat){
-        rod(skull,bone,[side*.19,.18,-.03],[side*.492,.591,-.22],.102);
-        rod(skull,bone,[side*.492,.591,-.22],[side*.778,.287,-.34],.079);
-        rod(skull,bone,[side*.778,.287,-.34],[side*.65,-.064,-.05],.069,false,true);
+        // Original curved horn, smoothly tapered from its embedded root to
+        // a single tip. Preserve the existing silhouette anchors and skull
+        // pivot; the skull's vertex-colour batch owns the final draw.
+        const curve=new T.CatmullRomCurve3([
+          [side*.19,.18,-.03],[side*.492,.591,-.22],
+          [side*.778,.287,-.34],[side*.65,-.064,-.05]
+        ].map(p=>new T.Vector3(...p)));
+        const segments=10,sides=8;
+        const tube=new T.TubeGeometry(curve,segments,1,sides,false);
+        const positions=[],normals=[],center=new T.Vector3(),radial=new T.Vector3();
+        for(let row=0;row<segments;row++){
+          const u=row/segments,radius=.102*Math.pow(1-u,.74);
+          curve.getPointAt(u,center);
+          for(let col=0;col<=sides;col++){
+            radial.fromBufferAttribute(tube.attributes.normal,row*(sides+1)+col);
+            normals.push(...radial.toArray());
+            positions.push(...radial.multiplyScalar(radius).add(center).toArray());
+          }
+        }
+        const indices=Array.from(tube.index.array.slice(0,(segments-1)*sides*6));
+        const rootCap=positions.length/3,tipIndex=rootCap+1,ring=(segments-1)*(sides+1);
+        positions.push(...curve.getPointAt(0).toArray(),...curve.getPointAt(1).toArray());
+        normals.push(...curve.getTangentAt(0).negate().toArray(),...curve.getTangentAt(1).toArray());
+        for(let j=0;j<sides;j++)indices.push(rootCap,j,j+1,tipIndex,ring+j+1,ring+j);
+        const horn=new T.BufferGeometry();
+        horn.setAttribute('position',new T.Float32BufferAttribute(positions,3));
+        horn.setAttribute('normal',new T.Float32BufferAttribute(normals,3));
+        horn.setIndex(indices);
+        kit.mesh(skull,horn,bone,0,0,0);
+        tube.dispose();
         lump(skull,0x4a3a33,0,-.39,.305,.084,.174,.1);
       }else{
         for(let i=0;i<4;i++){
