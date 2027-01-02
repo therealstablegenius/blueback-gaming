@@ -1,0 +1,25 @@
+Blueback University narration transcript — MED-130 Alveolar Gas Exchange Lab
+
+Welcome to the Alveolar Gas Exchange Lab. You will move through a simplified three-dimensional model of an alveolus and a pulmonary capillary.
+
+The alveolus is a small air sac. In the respiratory zone, alveoli are surrounded by capillaries. The respiratory membrane is the thin boundary where gases cross.
+
+Select the alveolar air space, the pulmonary capillary, the respiratory membrane, and the diaphragm. Use the table mode if you prefer text or a tactile diagram.
+
+Press Inhale. In this model, the diaphragm moves down and the chest space increases, so an air packet travels toward the alveolus. Press Exhale to reverse the motion. This is an educational animation, not a breathing measurement.
+
+Turn on capillary flow. The blue and red colors are teaching symbols for blood moving through the scene. They are not oxygen saturation readings.
+
+Press Step O2. An oxygen token moves from alveolar air through the respiratory membrane into the capillary. Press Step CO2. A carbon-dioxide token moves from the capillary into the alveolar air space.
+
+Turn on Gradient View. The arrow represents a simplified partial-pressure gradient. Gas movement in this model follows the arrow from the higher displayed value toward the lower displayed value. The values are fictional classroom units, not patient measurements.
+
+Ventilation means air movement into and out of the lungs. Perfusion means blood flow through pulmonary capillaries. The lab lets you toggle them separately so you can see that air movement and blood flow are related but not identical.
+
+Use two observations to explain the process. Name the structure, name the gas, state the direction, and cite the table or arrow as evidence.
+
+The model has limits. It leaves out disease, individual variation, measured oxygen saturation, treatment, and clinical decision-making. It cannot diagnose a person or qualify anyone for clinical work.
+
+If the three-dimensional scene is difficult to use, open table mode. The same structure names, actions, gas directions, and captions are available there. You may also draw the arrows on paper or use a tactile diagram.
+
+Before you leave, write one sentence about oxygen, one sentence about carbon dioxide, and one question you would investigate next.
