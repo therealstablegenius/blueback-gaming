@@ -3,6 +3,9 @@
  *  Range ~±2^31, precision 2^-32 (~0.23 nm). Use for position, velocity, attitude integration.
  *  All operations pure functions or in-place on provided buffers to avoid allocation in hot ticks.
  *  Model/controller separation: pure model step + external controller inputs.
+ *  v1.10: zero-GC deterministic optional Mach wave-drag scale (machDragScale default 0) on relative-airspeed drag;
+ *         simple piecewise rise for M>0.8 using fixed a~340 m/s; advances transonic fidelity & edge-case robustness.
+ *         Defaults preserve exact prior lockstep.
  *  v1.9: zero-GC deterministic optional residual attitude carry (residualAtt, default null) for rate*dt fractional accumulation on yaw/pitch;
  *        advances long-run frame-rate independence, determinism, edge-case robustness; defaults preserve exact prior lockstep.
  *  v1.8: zero-GC deterministic optional residual position carry (residualPos, default null) for v*dt fractional accumulation;
@@ -181,6 +184,8 @@ export function cosApprox(x) {
  * Optional residualAtt: length-2 BigInt array for fractional carry on yaw/pitch rates (rate*dt); default null preserves prior behavior.
  * Optional groundContact: if true, applies zero-GC y=0 plane (clamp, vertical damp, simple friction).
  * Optional liftCoeff: Q32.32 (default 0) for simple lift ~ coeff * dens * relSpeed^2 * sin(pitch) (AoA proxy).
+ * Optional machDragScale: Q32.32 (default 0) scales quadratic drag by a Mach-dependent factor (1 + scale * excess above M=0.8). Zero preserves prior.
+ * v1.10: zero-GC optional Mach wave-drag for transonic/supersonic edge-case fidelity (defaults 0 preserve lockstep).
  * v1.9: zero-GC optional residual attitude carry for improved long-run yaw/pitch determinism (defaults null preserve lockstep).
  * v1.8: zero-GC optional residual position carry for improved long-run determinism (defaults null preserve lockstep).
  * v1.7: zero-GC optional altitude wind shear for relative airspeed (environmental coupling; defaults 0 preserve lockstep).
@@ -188,7 +193,7 @@ export function cosApprox(x) {
  * v1.5: zero-GC deterministic simple lift for aero fidelity (defaults 0 preserve exact prior lockstep).
  * v1.4: ground contact + tighter density for edge-case robustness and low-altitude fidelity (still zero-GC).
  */
-export function vehicleTick(state, inputs, dt, residualVel = null, groundContact = false, liftCoeff = 0n, residualPos = null, residualAtt = null) {
+export function vehicleTick(state, inputs, dt, residualVel = null, groundContact = false, liftCoeff = 0n, residualPos = null, residualAtt = null, machDragScale = 0n) {
   const { pos, vel, yaw, pitch } = state;
   const thrust = inputs.thrust || 0n;
   const turn = inputs.turn || 0n;
@@ -244,7 +249,22 @@ export function vehicleTick(state, inputs, dt, residualVel = null, groundContact
   const relSpeed = sqrtApprox(relSpeed2);
   const kDrag = toFixed(0.002); // tunable quadratic coefficient (zero-GC)
   const dens = isaDensityRatio(pos[1]);
-  const dragScale = mul(mul(kDrag, relSpeed), dens);
+  let dragScale = mul(mul(kDrag, relSpeed), dens);
+
+  // v1.10 zero-GC deterministic optional Mach wave-drag scale.
+  // Simple piecewise: for M > 0.8 (a ≈ 340 m/s sea-level), multiply drag by (1 + machDragScale * (M - 0.8)).
+  // Defaults (machDragScale=0) preserve exact prior lockstep. Advances transonic edge-case fidelity.
+  if (machDragScale !== 0n && relSpeed > 0n) {
+    const aSound = toFixed(340); // fixed sea-level approximation (zero-GC)
+    const mach = div(relSpeed, aSound);
+    const mCrit = toFixed(0.8);
+    if (asSigned(mach) > asSigned(mCrit)) {
+      const excess = sub(mach, mCrit);
+      const factor = add(FIXED_ONE, mul(machDragScale, excess));
+      dragScale = mul(dragScale, clamp(factor, FIXED_ONE, toFixed(4.0))); // bound for robustness
+    }
+  }
+
   ax = sub(ax, mul(dragScale, relVx));
   ay = sub(ay, mul(dragScale, relVy));
   az = sub(az, mul(dragScale, relVz));
@@ -317,7 +337,7 @@ export function telemetry3(pos, vel, buffer) {
     const vx2 = mul(vel[0], vel[0]);
     const vy2 = mul(vel[1], vel[1]);
     const vz2 = mul(vel[2], vel[2]);
-    buffer[6] = fromFixed(sqrtApprox(add(add(vx2, vy2), vz2)));
+    buffer[6] = fromFixed(sqrtApprox(add(add(vxx2, vy2), vz2)));
   }
 }
 
