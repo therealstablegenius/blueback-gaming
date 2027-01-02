@@ -1,0 +1,21 @@
+{
+  "touch": false,
+  "n": 1,
+  "room": "The kitchen",
+  "dimensions": [
+    0.7999999999999972,
+    1.8,
+    0.7
+  ],
+  "beforeMeshes": 1,
+  "afterMeshes": 14,
+  "beforeTriangles": 12,
+  "afterTriangles": 168,
+  "feetGround": true,
+  "stableFloor": true,
+  "doorSeam": 0.01200000000000001,
+  "doorAttached": true,
+  "gripsAttached": true,
+  "unchanged": 46,
+  "measuredRearClearance": 0.04999999999999982
+}

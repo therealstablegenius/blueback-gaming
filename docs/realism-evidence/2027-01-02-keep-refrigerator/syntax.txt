@@ -1,0 +1,1 @@
+PASS: renderer ESM syntax, native test syntax, Python browser harness syntax.

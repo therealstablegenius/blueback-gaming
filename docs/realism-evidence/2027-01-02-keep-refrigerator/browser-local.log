@@ -1,0 +1,4 @@
+Local Playwright Chromium launch attempted with existing /usr/bin/chromium wrapper and software SwiftShader.
+Observed process error: /usr/bin/chromium: 153: exec: /usr/lib/chromium/chromium: not found
+Process exitCode=127; browser closed before navigation.
+No local Chromium, rendered gameplay, touch, audio or browser throughput result.

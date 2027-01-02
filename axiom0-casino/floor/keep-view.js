@@ -163,7 +163,28 @@ export class View {
       case 'sofa': { add(box, std(0x5a2e2e, 0.95), at(0.3), 0.3, -1.6, 2.2, 0.6, 0.9); add(box, std(0x4a2424, 0.95), at(0.3), 0.75, -2.0, 2.2, 0.8, 0.25); break; }
       case 'lamp': { add(rod, metal, at(0.6), 0.7, -1.9, 0.02, 1.4, 0.02); const s = add(cone, std(0xe8d8b0, 0.8, 0, { emissive: 0x6a4a20, side: THREE.DoubleSide }), at(0.6), 1.5, -1.9, 0.25, 0.3, 0.25); s.rotation.x = Math.PI; break; }
       case 'stove': case 'stove-hot': case 'stove-roast': { add(box, white, at(0.3), 0.45, -1.9, 0.9, 0.9, 0.7); add(box, std(0x1a1a1a, 0.4), at(0.3), 0.92, -1.9, 0.86, 0.04, 0.66); if (k !== 'stove') { for (let i = 0; i < 2; i++) { const s = glow(0xff6a20, 0.5, 0.6); s.position.set(at(0.3) - 0.2 + 0.4 * i, 0.95, -1.8); this.set.add(s); } this.steam(at(0.3), 1.1, -1.8); } break; }
-      case 'fridge': add(box, white, at(0.55), 0.9, -2.0, 0.8, 1.8, 0.7); break;
+      case 'fridge': {
+        // Original closed, two-door domestic refrigerator inside the authored 0.8 × 1.8 × 0.7 m envelope.
+        // Only the decorative prop changes: preserve its center, rear clearance, room and collision.
+        const x = at(0.55), cabinetZ = -2.06, footH = 0.04;
+        const rubber = std(0x343330, 0.9, 0), enamel = std(0xd8d4c8, 0.32, 0.02);
+        const grip = std(0x858886, 0.42, 0.6);
+        for (const dx of [-0.30, 0.30]) for (const dz of [-0.21, 0.21]) {
+          add(box, rubber, x + dx, footH / 2, cabinetZ + dz, 0.08, footH, 0.08);
+        }
+        add(box, white, x, (1.8 + footH) / 2, cabinetZ, 0.8, 1.8 - footH, 0.58);
+        // Dark continuous seal backing creates a visible real gap instead of a painted stripe.
+        add(box, rubber, x, (0.06 + 1.786) / 2, -1.764, 0.784, 1.786 - 0.06, 0.012);
+        for (const [lo, hi, handleY, handleH] of [[0.06, 1.314, 1.12, 0.27], [1.326, 1.786, 1.48, 0.18]]) {
+          add(box, enamel, x, (lo + hi) / 2, -1.724, 0.784, hi - lo, 0.068);
+          // Two actual mounting pads bridge the face and each separate grip.
+          for (const dy of [-handleH / 2 + 0.022, handleH / 2 - 0.022]) {
+            add(box, grip, x - 0.28, handleY + dy, -1.6825, 0.038, 0.044, 0.015);
+          }
+          add(box, grip, x - 0.28, handleY, -1.6625, 0.032, handleH, 0.025);
+        }
+        break;
+      }
       case 'table': case 'table-full': case 'table-six': {
         // Decorative furniture only: all authored horizontal positions and the separate climbable platforms remain unchanged.
         const x = at(0.25), z = -1.7, top = 0.76, thickness = 0.06, underside = top - thickness, plateHeight = 0.02;

@@ -1,0 +1,72 @@
+name: Things We Keep refrigerator paired reserve evidence
+on:
+  pull_request:
+    branches: ['realism/keep-table-contact-20261230-1947']
+    paths:
+      - 'axiom0-casino/floor/keep-view.js'
+      - 'docs/realism-evidence/2027-01-02-keep-refrigerator/**'
+      - '.github/workflows/keep-refrigerator-reserve.yml'
+permissions:
+  contents: read
+jobs:
+  paired:
+    if: github.head_ref == 'realism/keep-refrigerator-20270102-0547'
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: ${{ github.event.pull_request.head.sha }}
+          fetch-depth: 2
+          persist-credentials: false
+          sparse-checkout-cone-mode: false
+          sparse-checkout: |
+            /axiom0-casino/package.json
+            /axiom0-casino/floor/keep-*.js
+            /axiom0-casino/floor/keeper-sound.js
+            /axiom0-casino/floor/the-things-we-keep.*
+            /axiom0-casino/floor/truth-ave-humans.js
+            /axiom0-casino/floor/narrator.js
+            /axiom0-casino/floor/said.json
+            /package.json
+            /test-keep.mjs
+            /keep-tapes.json
+            /tools/keep-solve.mjs
+            /deploy/build-casino.mjs
+            /docs/realism-evidence/2027-01-02-keep-refrigerator/
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '24'
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: Prepare exact-parent and pinned Three 0.170.0 scratch dependency
+        run: |
+          set -euo pipefail
+          PARENT=0b5ebb5871780ee3cea7781ba5f4b7a6bef4da5d
+          git merge-base --is-ancestor "$PARENT" HEAD
+          git diff --quiet "$PARENT" HEAD -- axiom0-casino ':!axiom0-casino/floor/keep-view.js'
+          mkdir -p "$RUNNER_TEMP/keep-fridge-evidence" "$RUNNER_TEMP/keep-deps"
+          git show "$PARENT":axiom0-casino/floor/keep-view.js > "$RUNNER_TEMP/keep-parent.js"
+          npm install --prefix "$RUNNER_TEMP/keep-deps" --no-audit --no-fund --ignore-scripts --no-package-lock three@0.170.0
+          cp "$RUNNER_TEMP/keep-deps/node_modules/three/build/three.module.js" axiom0-casino/floor/
+          python -m pip install playwright==1.62.0
+          python -m playwright install --with-deps chromium
+      - name: Verify paired native geometry and entire title story tapes
+        run: |
+          set -euo pipefail
+          E="$RUNNER_TEMP/keep-fridge-evidence"
+          D=docs/realism-evidence/2027-01-02-keep-refrigerator
+          node "$D/geometry.mjs" . "$RUNNER_TEMP/keep-parent.js" axiom0-casino/floor/keep-view.js axiom0-casino/floor/three.module.js "$E/geometry.json" | tee "$E/geometry.txt"
+          KEEP_TOUCH=1 node "$D/geometry.mjs" . "$RUNNER_TEMP/keep-parent.js" axiom0-casino/floor/keep-view.js axiom0-casino/floor/three.module.js "$E/geometry-touch.json" | tee "$E/geometry-touch.txt"
+          node --test test-keep.mjs | tee "$E/title.txt"
+      - name: Actual isolated WebGL desktop and emulated-touch play
+        run: |
+          set -euo pipefail
+          CHROMIUM=$(python -c 'from playwright.sync_api import sync_playwright; p=sync_playwright().start(); print(p.chromium.executable_path); p.stop()')
+          CHROMIUM="$CHROMIUM" python docs/realism-evidence/2027-01-02-keep-refrigerator/browser-pair.py . "$RUNNER_TEMP/keep-parent.js" axiom0-casino/floor/keep-view.js "$RUNNER_TEMP/keep-fridge-evidence/browser"
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: keep-refrigerator-reserve-evidence
+          path: ${{ runner.temp }}/keep-fridge-evidence/
