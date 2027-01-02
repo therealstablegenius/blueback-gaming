@@ -1,13 +1,13 @@
 ## 🟢 bluebackgaming.com — all checks passed
 
-2027-01-02T05:07Z · Independent live re-verification (current run)
+2027-01-02T08:12Z · Independent live re-verification (current run)
 
 ### Status
 All systems operational. Independent live checks confirm:
 - /health → 200 (JSON {ok:true, mode:DEMO_ONLY, ts:...}; fully independent of Durable Object/SQLite; ~fast)
 - / → 200 (Grand Lobby loads fully)
-- /truth-ave → 308 (canonical redirect; content loads)
-- /killa-city → 308 (canonical redirect; content loads)
+- /truth-ave → 308 (canonical redirect; content loads at casino-floor/truth-ave.html)
+- /killa-city → 308 (canonical redirect; content loads at casino-floor/killa-city.html)
 - /africa, /kc-3d, /i70 → 308 (canonical redirects; fast)
 - /casino-floor/ → 200
 - WebSocket hubs (/world/ws, /truth-ave/ws, /arena/ws) return expected 426 on plain HTTP (Upgrade Required)
@@ -19,10 +19,10 @@ Confirmed all live endpoints responsive (308/200/426). Source reviewed: TruthAve
 
 ### Root-cause context (already mitigated)
 Dec 23 Cloudflare Durable Objects / Downstream Service Errors (Western North America) + production SQLite state fully mitigated in code (in-memory polls, early /health + /game-rules returns, clean 503+Retry-After via outage.ts, outer try/catch preventing 1101).
-Historical 401s on protected or misrouted paths superseded by current 308/200/426 behavior.
+Historical 401s on protected or misrouted paths superseded by current 308/200/426 behavior. No residual 401s observed on monitored endpoints.
 
 ### Verification performed this run
-- Live endpoints: /health (200), / (200), /truth-ave (308), /killa-city (308), WS hubs (426)
+- Live endpoints: /health (200), / (200), /truth-ave (308→200), /killa-city (308→200), WS hubs (426)
 - Recent commits: residualPos carry (zero-GC, lockstep-preserving), Africa fleet models, GNC/autopilot restore (v6.26)
 - .github/workflows/deploy-casino.yml: node-version 24, concurrency group, explicit reviewed SHA gate
 - Open issues: QA/polish only (no active performance or availability blockers)
