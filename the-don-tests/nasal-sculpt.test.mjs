@@ -70,8 +70,8 @@ test('integrated nasal relief remains present through all five moods in both rol
   }
  }
  const partner=buildCharacterRig(false),civilian=buildCharacterRig(false,true);
- assert.equal(noseParts(partner.userData).length,4);assert.equal(noseParts(civilian.userData).length,4);
+ assert.equal(noseParts(partner.userData).length,4);assert.equal(noseParts(civilian.userData).length,0);
  assert.equal(partner.userData.headSkin.geometry.attributes.position.count,1617);
- assert.equal(civilian.userData.headSkin.geometry.attributes.position.count,825);
+ assert.equal(civilian.userData.headSkin.geometry.attributes.position.count,1373);
  t.diagnostic(JSON.stringify({poses,minTip,maxTip,minWing,maxWing,partner:countRig(partner),civilian:countRig(civilian)}));
 });

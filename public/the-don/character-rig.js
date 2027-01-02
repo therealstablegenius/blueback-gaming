@@ -25,6 +25,70 @@ function nasalRelief(x,y){
     +.029*bump(Math.abs(x),y,.043,-.050,.023,.025)
     -.016*bump(Math.abs(x),y,.034,-.073,.015,.011);
 }
+// Original civilian profile: a softer bridge, broad rounded tip and lateral
+// alae with underside depressions. Integrated into the existing skin; no
+// separate spheres or pigmented floating nostril geometry.
+function civilianNasalRelief(x,y){
+  return .029*bump(x,y,0,.054,.036,.094)
+    +.063*bump(x,y,0,-.032,.046,.037)
+    +.034*bump(Math.abs(x),y,.047,-.049,.026,.026)
+    -.015*bump(Math.abs(x),y,.037,-.076,.018,.013);
+}
+// Refine only triangles that intersect the small anterior nasal patch.
+// Shared midpoint indices and conforming edge splits keep the existing
+// scalp outside the patch exactly in place (including hair and ear roots).
+// No new draw, skin material, morph target or per-frame computation.
+function refineCivilianNose(geo){
+  const positions=Array.from(geo.attributes.position.array),uv=Array.from(geo.attributes.uv.array);
+  let triangles=Array.from(geo.index.array);
+  const key=(a,b)=>Math.min(a,b)+':'+Math.max(a,b);
+  const axis=(v,j)=>positions[v*3+j];
+  for(let pass=0;pass<2;pass++){
+    const mids=new Map();
+    function split(a,b){
+      const k=key(a,b);if(mids.has(k))return;
+      const v=positions.length/3;
+      for(let j=0;j<3;j++)positions.push((axis(a,j)+axis(b,j))*.5);
+      for(let j=0;j<2;j++)uv.push((uv[a*2+j]+uv[b*2+j])*.5);
+      mids.set(k,v);
+    }
+    for(let i=0;i<triangles.length;i+=3){
+      const [a,b,c]=triangles.slice(i,i+3),vs=[a,b,c];
+      const xs=vs.map(v=>axis(v,0)),ys=vs.map(v=>axis(v,1)+.02);
+      if(vs.every(v=>axis(v,2)>.14)&&Math.min(...xs)<.105&&Math.max(...xs)>-.105&&
+        Math.min(...ys)<.13&&Math.max(...ys)>-.12){split(a,b);split(b,c);split(c,a);}
+    }
+    const next=[];
+    for(let i=0;i<triangles.length;i+=3){
+      let [a,b,c]=triangles.slice(i,i+3);
+      let ab=mids.get(key(a,b)),bc=mids.get(key(b,c)),ca=mids.get(key(c,a));
+      const count=[ab,bc,ca].filter(v=>v!==undefined).length;
+      if(!count){next.push(a,b,c);continue;}
+      if(count===3){next.push(a,ab,ca,ab,b,bc,ca,bc,c,ab,bc,ca);continue;}
+      // Rotate the triangle so the one-edge case starts at AB, or the
+      // two-edge case has consecutive splits AB and BC; preserve winding.
+      while(ab===undefined||(count===2&&bc===undefined)){
+        [a,b,c]=[b,c,a];[ab,bc,ca]=[bc,ca,ab];
+      }
+      if(count===1)next.push(a,ab,c,ab,b,c);
+      else next.push(a,ab,c,ab,bc,c,ab,b,bc);
+    }
+    triangles=next;
+  }
+  const smooth=(a,b,v)=>{const t=Math.max(0,Math.min(1,(v-a)/(b-a)));return t*t*(3-2*t);};
+  for(let i=0;i<positions.length;i+=3){
+    const x=positions[i],y=positions[i+1]+.02,z=positions[i+2];
+    if(z<=.14)continue;
+    // Local taper pins the unmodified perimeter and surrounding features.
+    const edge=(1-smooth(.085,.12,Math.abs(x)))*smooth(-.135,-.105,y)*(1-smooth(.115,.16,y));
+    positions[i+2]+=edge*civilianNasalRelief(x,y);
+  }
+  const result=new T.BufferGeometry();
+  result.setAttribute('position',new T.Float32BufferAttribute(positions,3));
+  result.setAttribute('uv',new T.Float32BufferAttribute(uv,2));
+  result.setIndex(triangles);result.computeVertexNormals();
+  return result;
+}
 // Subtle nasolabial relief, following the cheek from the outer nose toward
 // the mouth corner. The trough and adjacent cheek volume are sculpted into
 // the same indexed skin, not drawn as a raised dark capsule.
@@ -36,9 +100,9 @@ function cheekRelief(x,y,depth=.009){
   return arc*(.005*Math.exp(-(((dx-.030)/.031)**2))-depth*Math.exp(-((dx/.019)**2)));
 }
 function sculptHead(parent,skin,don,civilian){
-  // Keep the partner and all civilian heads on their existing mesh budget.
+  // Keep the partner and civilian scalp base tessellation unchanged.
   const width=don?64:civilian?32:48,height=don?44:civilian?24:32;
-  const geo=new T.SphereGeometry(1,width,height),p=geo.attributes.position;
+  let geo=new T.SphereGeometry(1,width,height),p=geo.attributes.position;
   for(let i=0;i<p.count;i++){
     let x=p.getX(i),y=p.getY(i),z=p.getZ(i);
     if(don){
@@ -54,7 +118,8 @@ function sculptHead(parent,skin,don,civilian){
     const relief=don&&z>0?(nasalRelief(sx,sy+.02)+cheekRelief(sx,sy+.02))*Math.min(1,z/.6)**2:0;
     p.setXYZ(i,sx,sy,sz+relief);
   }
-  geo.computeVertexNormals();
+  if(civilian){const base=geo;geo=refineCivilianNose(base);base.dispose();}
+  else geo.computeVertexNormals();
   if(!civilian){
     geo.morphAttributes.position=[];geo.morphAttributes.normal=[];
     for(const name of SKIN_POSES){
@@ -913,9 +978,9 @@ export function buildCharacterRig(don=false,civilian=false,civilianSlot=0){
   const headSkin=sculptHead(head,skin,don,civilian);
   const donNeck=don?buildDonNeck(chest,head,skin):null;
   for(const side of [-1,1]){if(don)buildDonEar(head,skin,side);else if(civilian)buildDonEar(head,skin,side,true);else{ell(head,skin,side*.266,-.004,-.015,.064,.093,.046);ell(head,skinShadow,side*.281,-.004,.015,.026,.052,.018);}}
-  // The Don's nose is part of his indexed skin, so every expression deforms
-  // it along with the cheeks and forehead. Keep other rigs' original noses.
-  if(!don){
+  // Both the Don and civilian have original continuous skin profiles.
+  // Preserve the coalition partner's existing nose geometry.
+  if(!don&&!civilian){
     const bridge=ell(head,skin,0,.047,.239,.055,.112,.057);bridge.rotation.x=-.15;
     ell(head,skin,0,-.028,.267,.058,.042,.058);
     for(const side of [-1,1])ell(head,skinShadow,side*.036,-.056,.273,.018,.009,.012);

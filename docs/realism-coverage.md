@@ -159,3 +159,8 @@ Full current 59-door inventory, inherited non-door/casino coverage and current e
 ## 2027-01-01 — Don civilian auricle
 
 [Current rotating inventory](realism-evidence/2027-01-01-don-civilian-ear/coverage.md) carries forward the Howard Mall terminal reserve #791 and the civilian scalp hair #788. [Measured title-local character evidence](realism-evidence/2027-01-01-don-civilian-ear/README.md): four primitive ear shells replaced by two original closed cartilage surfaces, 1408→960 ear triangles, 190/190 scoped tests, 29/29 original MP3 waveforms. Local Chromium missing; head-specific paired native desktop/touch CI attached. No map, production, or release authorization.
+
+
+## 2027-01-01 — THE DON civilian nasal profile
+
+[Current rotating coverage](realism-evidence/2027-01-01-don-civilian-nose/coverage.md) and [measured evidence](realism-evidence/2027-01-01-don-civilian-nose/README.md) carry the independent HEAVELL, aerospace and prison reserves forward. Four primitive nose shells replaced by local conforming refinement of existing civilian skin; combined 2880→2568 triangles, 192/192 title tests, 29 original waveform checks. Local browser missing; paired PR-only native browser CI requested. No production/map expansion/release authorization. HOLD.

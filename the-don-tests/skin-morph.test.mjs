@@ -14,7 +14,7 @@ const allVertices=mesh=>Array.from({length:mesh.geometry.attributes.position.cou
 const maxDistance=(a,b)=>Math.max(...a.map((v,i)=>v.distanceTo(b[i])));
 const poseNames=['warm','concern','resolve','attention'];
 
-test('both hero heads have bounded, localized position AND normal morphs; civilian budget stays unchanged',()=>{
+test('both hero heads have bounded, localized position AND normal morphs; civilian remains without hero morphs',()=>{
  for(const don of [false,true]){
   const rig=buildCharacterRig(don),skin=rig.userData.headSkin,g=skin.geometry;
   const base=allVertices(skin);
@@ -42,7 +42,7 @@ test('both hero heads have bounded, localized position AND normal morphs; civili
   assert.ok(maxDistance(base,allVertices(skin))<1e-8);
  }
  const civilian=buildCharacterRig(false,true).userData.headSkin;
- assert.equal(civilian.geometry.attributes.position.count,825);
+ assert.equal(civilian.geometry.attributes.position.count,1373);
  assert.equal(civilian.morphTargetInfluences,undefined);
 });
 
