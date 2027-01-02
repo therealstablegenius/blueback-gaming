@@ -23,7 +23,13 @@ window.addEventListener("unhandledrejection", function (e) { if (!window.__kcErr
       var m = document.getElementById("say");
       if (m) {
         var err = window.__kcErr || window.__kcFeatureErr;
-        m.textContent = "⚠ The city did not start on this device. " + (err ? "Error: " + err + " — " : "") + "Screenshot this for Ziggy.";
+        m.textContent = "The city is taking longer than expected. " + (err ? "Error: " + err + " " : "");
+        var retry = document.createElement("a"), url = new URL(location.href);
+        url.searchParams.set("quality","low");
+        retry.href = url.href;
+        retry.textContent = "Retry with reduced graphics";
+        retry.style.cssText = "color:white;text-decoration:underline;pointer-events:auto";
+        m.appendChild(retry);
         m.style.cssText = "font-size:16px;line-height:1.5;color:#ffd98a;background:rgba(20,8,8,.94);padding:14px;border:1px solid #c9962e;border-radius:10px;max-width:92vw;position:relative;z-index:99;";
       }
     }
@@ -97,7 +103,7 @@ window.addEventListener("unhandledrejection", function (e) { if (!window.__kcErr
 <script src="./kc-exchange.js"></script>
 <script src="./kc-gameplay-capture.js"></script>
 <script src="./kc-bodycam.js"></script>
-<script type="module" src="./kc-3d.js?build=20261231"></script>
+<script type="module" src="./kc-3d.js?build=97997910"></script>
 <script src="./kc-premium-members.js"></script>
 <script src="./kc-premium-offerings.js"></script>
 </body>
