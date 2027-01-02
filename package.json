@@ -13,7 +13,7 @@
     "deploy": "wrangler deploy",
     "build:casino": "node deploy/build-casino.mjs",
     "test:release": "node --test --test-concurrency=1 test-full-casino.mjs test-radio-queue.mjs test-radio-mixer.mjs test-oracle-world.mjs test-chess.mjs test-truth-ave.mjs test-character-motion.mjs test-level-zero.mjs tests/hells-half-acre/release.test.mjs tests/misfits-preview/release.test.mjs",
-    "deploy:casino": "npm run build:casino && npm run test:genine && npm run test:release && npm run test:saas && node --test deploy/test-lab-audio.mjs deploy/test-retain-media.mjs && node deploy/retain-existing-media.mjs && wrangler deploy --config wrangler.production.jsonc",
+    "deploy:casino": "npm run build:casino && npm run test:genine && npm run test:release && npm run test:saas && node --test deploy/test-lab-audio.mjs deploy/test-retain-media.mjs && node deploy/retain-existing-media.mjs && node deploy/map-release-pin.mjs && wrangler deploy --config wrangler.production.jsonc && node deploy/map-release-pin.mjs --live",
     "test:saas": "node --test test-saas.mjs",
     "test:azure": "node --test azure/test-azure.mjs institute/coursework/test/*.test.mjs",
     "verify:saas": "npm test && npm --prefix axiom0-casino test && node axiom0-casino/src/demo.js && npm run test:release && npm run test:saas",

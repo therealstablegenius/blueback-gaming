@@ -8,6 +8,14 @@ on:
         description: 'Full 40-character reviewed main commit SHA to deploy'
         required: true
         type: string
+      expected_map_js_sha256:
+        description: 'Reviewed dist-casino/casino-floor/kc-3d.js SHA-256'
+        required: true
+        type: string
+      expected_map_html_sha256:
+        description: 'Reviewed dist-casino/casino-floor/kc-3d.html SHA-256'
+        required: true
+        type: string
 
 permissions:
   contents: read
@@ -66,8 +74,37 @@ jobs:
           cargo build --release --target wasm32-unknown-unknown --lib
           ls -l target/wasm32-unknown-unknown/release/sovereign.wasm
 
-      - name: Build, test and deploy
+      - name: Build and test the complete candidate (no upload)
+        run: |
+          npm run build:casino
+          npm run test:genine
+          npm run test:release
+          npm run test:saas
+          node --test deploy/test-lab-audio.mjs deploy/test-retain-media.mjs deploy/test-map-release-pin.mjs test-live-files.mjs
+          node deploy/retain-existing-media.mjs
+
+      - name: Verify exact reviewed map artifacts
         env:
+          EXPECTED_MAP_JS_SHA256: ${{ inputs.expected_map_js_sha256 }}
+          EXPECTED_MAP_HTML_SHA256: ${{ inputs.expected_map_html_sha256 }}
+        run: node deploy/map-release-pin.mjs
+
+      - name: Publish once, only if the reviewed main head is still current
+        env:
+          EXPECTED_SHA: ${{ inputs.expected_sha }}
           CLOUDFLARE_API_TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN }}
           WRANGLER_SEND_METRICS: "false"
-        run: npm run deploy:casino
+        run: |
+          set -euo pipefail
+          current=$(git ls-remote origin refs/heads/main | cut -f1)
+          if [[ "$current" != "$EXPECTED_SHA" ]]; then
+            echo '::error::Main changed during build; no deployment performed.'
+            exit 1
+          fi
+          npx --no-install wrangler deploy --config wrangler.production.jsonc
+
+      - name: Verify production bytes (read-only; no automatic restore)
+        env:
+          EXPECTED_MAP_JS_SHA256: ${{ inputs.expected_map_js_sha256 }}
+          EXPECTED_MAP_HTML_SHA256: ${{ inputs.expected_map_html_sha256 }}
+        run: node deploy/map-release-pin.mjs --live
