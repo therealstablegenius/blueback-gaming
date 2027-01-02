@@ -1,0 +1,43 @@
+{
+  "lessonId": "MED-110-DA02",
+  "handoffDate": "2026-12-31",
+  "lane": "doctor-academy",
+  "status": "reserve-hold",
+  "implemented": [
+    "complete written instruction",
+    "measurable outcomes and prerequisite",
+    "source links to OpenStax and NCBI Bookshelf",
+    "action-only 3D room specification",
+    "keyboard and nonvisual table fallback",
+    "narration transcript",
+    "six original formative questions with rationales",
+    "5-of-6 mastery gate with critical items 1 and 4",
+    "device-local/synthetic privacy boundary",
+    "clinical and credentialing disclaimer"
+  ],
+  "tests": [
+    {
+      "name": "node verify.mjs",
+      "result": "passed",
+      "evidence": "Lesson tokens, assessment schema, rationales, transcript, and boundary language validated."
+    }
+  ],
+  "pending": [
+    "qualified medical-educator content review",
+    "desktop browser interaction",
+    "mobile touch and keyboard interaction",
+    "WebGL context-loss and fallback transition",
+    "screen-reader announcement audit",
+    "audio playback and transcript synchronization",
+    "full repository build and school-only release gate",
+    "mapping into the private University Site"
+  ],
+  "not_claimed": [
+    "medical diagnosis or treatment",
+    "patient-specific imaging interpretation",
+    "accreditation, licensure eligibility, or clinical credit",
+    "student outcomes or activity",
+    "production publication"
+  ],
+  "nextAction": "Independent medical and accessibility review before any publish decision."
+}
