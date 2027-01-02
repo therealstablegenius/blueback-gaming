@@ -1,0 +1,377 @@
+[
+ {
+  "case": "normal",
+  "version": "before",
+  "frames": 612,
+  "darkFrames": 4,
+  "film": 608,
+  "clips": [
+   "howard-welcome-01.mp4",
+   "howard-final-cut-01.mp4",
+   "video-01.mp4",
+   "video-02.mp4"
+  ],
+  "first": "picture",
+  "last": "film",
+  "errors": []
+ },
+ {
+  "case": "normal",
+  "version": "after",
+  "frames": 616,
+  "darkFrames": 0,
+  "film": 611,
+  "clips": [
+   "howard-welcome-01.mp4",
+   "howard-final-cut-01.mp4",
+   "video-01.mp4",
+   "video-02.mp4"
+  ],
+  "first": "picture",
+  "last": "film",
+  "errors": []
+ },
+ {
+  "case": "slow",
+  "version": "before",
+  "frames": 634,
+  "darkFrames": 2,
+  "film": 489,
+  "clips": [
+   "howard-welcome-01.mp4",
+   "howard-final-cut-01.mp4",
+   "video-01.mp4"
+  ],
+  "first": "picture",
+  "last": "film",
+  "errors": []
+ },
+ {
+  "case": "slow",
+  "version": "after",
+  "frames": 516,
+  "darkFrames": 0,
+  "film": 381,
+  "clips": [
+   "howard-final-cut-01.mp4",
+   "video-01.mp4"
+  ],
+  "first": "picture",
+  "last": "film",
+  "errors": []
+ },
+ {
+  "case": "opens-black",
+  "version": "before",
+  "frames": 360,
+  "darkFrames": 3,
+  "film": 358,
+  "clips": [
+   "video-01.mp4",
+   "howard-final-cut-01.mp4"
+  ],
+  "first": "picture",
+  "last": "film",
+  "errors": []
+ },
+ {
+  "case": "opens-black",
+  "version": "after",
+  "frames": 435,
+  "darkFrames": 0,
+  "film": 434,
+  "clips": [
+   "video-01.mp4",
+   "howard-final-cut-01.mp4"
+  ],
+  "first": "picture",
+  "last": "film",
+  "errors": []
+ },
+ {
+  "case": "all-fail",
+  "version": "before",
+  "frames": 593,
+  "darkFrames": 0,
+  "film": 0,
+  "clips": [],
+  "first": "picture",
+  "last": "picture",
+  "errors": []
+ },
+ {
+  "case": "all-fail",
+  "version": "after",
+  "frames": 622,
+  "darkFrames": 0,
+  "film": 0,
+  "clips": [],
+  "first": "picture",
+  "last": "picture",
+  "errors": []
+ },
+ {
+  "case": "some-fail",
+  "version": "before",
+  "frames": 455,
+  "darkFrames": 2,
+  "film": 452,
+  "clips": [
+   "video-02.mp4",
+   "fix-it-01.mp4",
+   "howard-clip-01.mp4",
+   "howard-welcome-01.mp4",
+   "howard-final-cut-01.mp4",
+   "video-01.mp4"
+  ],
+  "first": "picture",
+  "last": "film",
+  "errors": []
+ },
+ {
+  "case": "some-fail",
+  "version": "after",
+  "frames": 564,
+  "darkFrames": 0,
+  "film": 562,
+  "clips": [
+   "video-02.mp4",
+   "fix-it-01.mp4",
+   "howard-clip-01.mp4",
+   "howard-welcome-01.mp4",
+   "howard-final-cut-01.mp4",
+   "video-01.mp4"
+  ],
+  "first": "picture",
+  "last": "film",
+  "errors": []
+ },
+ {
+  "case": "never-answers",
+  "version": "before",
+  "frames": 644,
+  "darkFrames": 0,
+  "film": 0,
+  "clips": [],
+  "first": "picture",
+  "last": "picture",
+  "errors": []
+ },
+ {
+  "case": "never-answers",
+  "version": "after",
+  "frames": 648,
+  "darkFrames": 0,
+  "film": 0,
+  "clips": [],
+  "first": "picture",
+  "last": "picture",
+  "errors": []
+ },
+ {
+  "case": "half-a-file",
+  "version": "before",
+  "frames": 609,
+  "darkFrames": 5,
+  "film": 607,
+  "clips": [
+   "video-02.mp4",
+   "fix-it-01.mp4",
+   "howard-clip-01.mp4",
+   "howard-welcome-01.mp4",
+   "howard-final-cut-01.mp4",
+   "video-01.mp4"
+  ],
+  "first": "picture",
+  "last": "film",
+  "errors": []
+ },
+ {
+  "case": "half-a-file",
+  "version": "after",
+  "frames": 529,
+  "darkFrames": 0,
+  "film": 523,
+  "clips": [
+   "video-02.mp4",
+   "fix-it-01.mp4",
+   "howard-clip-01.mp4",
+   "howard-welcome-01.mp4",
+   "howard-final-cut-01.mp4",
+   "video-01.mp4"
+  ],
+  "first": "picture",
+  "last": "film",
+  "errors": []
+ },
+ {
+  "case": "looks-away",
+  "version": "before",
+  "frames": 251,
+  "darkFrames": 1,
+  "film": 249,
+  "clips": [
+   "video-02.mp4",
+   "fix-it-01.mp4",
+   "howard-clip-01.mp4",
+   "howard-welcome-01.mp4",
+   "howard-final-cut-01.mp4"
+  ],
+  "first": "picture",
+  "last": "film",
+  "errors": []
+ },
+ {
+  "case": "looks-away",
+  "version": "after",
+  "frames": 245,
+  "darkFrames": 0,
+  "film": 241,
+  "clips": [
+   "fix-it-01.mp4",
+   "howard-clip-01.mp4",
+   "howard-welcome-01.mp4",
+   "howard-final-cut-01.mp4",
+   "video-01.mp4"
+  ],
+  "first": "picture",
+  "last": "film",
+  "errors": []
+ },
+ {
+  "case": "no-frame-callbacks",
+  "version": "before",
+  "frames": 647,
+  "darkFrames": 2,
+  "film": 644,
+  "clips": [
+   "howard-final-cut-01.mp4",
+   "video-01.mp4",
+   "video-02.mp4",
+   "fix-it-01.mp4"
+  ],
+  "first": "picture",
+  "last": "film",
+  "errors": [],
+  "run": 1
+ },
+ {
+  "case": "no-frame-callbacks",
+  "version": "after",
+  "frames": 611,
+  "darkFrames": 0,
+  "film": 595,
+  "clips": [
+   "howard-final-cut-01.mp4",
+   "video-01.mp4",
+   "video-02.mp4",
+   "fix-it-01.mp4"
+  ],
+  "first": "picture",
+  "last": "film",
+  "errors": [],
+  "run": 1
+ },
+ {
+  "case": "no-frame-callbacks",
+  "version": "before",
+  "frames": 641,
+  "darkFrames": 0,
+  "film": 638,
+  "clips": [
+   "video-01.mp4",
+   "video-02.mp4",
+   "fix-it-01.mp4",
+   "howard-clip-01.mp4"
+  ],
+  "first": "picture",
+  "last": "film",
+  "errors": [],
+  "run": 2
+ },
+ {
+  "case": "no-frame-callbacks",
+  "version": "after",
+  "frames": 613,
+  "darkFrames": 0,
+  "film": 595,
+  "clips": [
+   "video-01.mp4",
+   "video-02.mp4",
+   "fix-it-01.mp4",
+   "howard-clip-01.mp4"
+  ],
+  "first": "picture",
+  "last": "film",
+  "errors": [],
+  "run": 2
+ },
+ {
+  "case": "no-frame-callbacks",
+  "version": "before",
+  "frames": 311,
+  "darkFrames": 0,
+  "film": 308,
+  "clips": [
+   "video-01.mp4",
+   "video-02.mp4",
+   "fix-it-01.mp4",
+   "howard-clip-01.mp4"
+  ],
+  "first": "picture",
+  "last": "film",
+  "errors": [],
+  "run": 3
+ },
+ {
+  "case": "no-frame-callbacks",
+  "version": "after",
+  "frames": 413,
+  "darkFrames": 0,
+  "film": 398,
+  "clips": [
+   "video-01.mp4",
+   "video-02.mp4",
+   "fix-it-01.mp4",
+   "howard-clip-01.mp4"
+  ],
+  "first": "picture",
+  "last": "film",
+  "errors": [],
+  "run": 3
+ },
+ {
+  "case": "no-frame-callbacks",
+  "version": "before",
+  "frames": 400,
+  "darkFrames": 0,
+  "film": 396,
+  "clips": [
+   "video-02.mp4",
+   "fix-it-01.mp4",
+   "howard-clip-01.mp4",
+   "howard-welcome-01.mp4"
+  ],
+  "first": "picture",
+  "last": "film",
+  "errors": [],
+  "run": 4
+ },
+ {
+  "case": "no-frame-callbacks",
+  "version": "after",
+  "frames": 586,
+  "darkFrames": 0,
+  "film": 555,
+  "clips": [
+   "video-02.mp4",
+   "fix-it-01.mp4",
+   "howard-clip-01.mp4",
+   "howard-welcome-01.mp4"
+  ],
+  "first": "picture",
+  "last": "film",
+  "errors": [],
+  "run": 4
+ }
+]

@@ -297,3 +297,43 @@ test('She Devil dusk and dawn: lamps fade with the light, nothing jumps, and the
   }
   assert.match(readFileSync('axiom0-casino/floor/she-devil-sky.js', 'utf8'), /mix\(\.0045, \.011, uSnow\)/, 'a flake is at most about 8 px across on a 720-line screen');
 });
+
+/* She Devil's resolution on a slow device (bb-pace.js driving the AXIOM governor): looks only. */
+import { createPace, PACE } from './dist-casino/casino-floor/bb-pace.js';
+import { QualityGovernor, requestedTier } from './dist-casino/casino-floor/axiom-quality.js';
+/** Plays `seconds` on a made-up device. cost(share, t): ms for one frame when `share` of the full resolution is drawn. */
+function device(full, cost, seconds, playing = () => true) {
+  const changes = [], pace = createPace({ QualityGovernor, full, apply: (r) => changes.push({ t: Math.round(t), share: +(r / full).toFixed(3) }) }); let t = 0;
+  while (t < seconds * 1000) { const ms = cost(pace.ratio / full, t); t += ms; pace.frame(ms, playing(t)); }
+  return { changes, pace, share: pace.ratio / full, turns: changes.filter((c, i) => i > 1 && Math.sign(c.share - changes[i - 1].share) !== Math.sign(changes[i - 1].share - changes[i - 2].share)).length };
+}
+const paced = (fixed, pixels, hz = 60) => (share) => Math.ceil((fixed + pixels * share * share) * hz / 1000 - 1e-9) * 1000 / hz; // a screen shows a frame only on its own beat
+test('She Devil pace: a device that keeps up is never changed', () => {
+  for (const hz of [120, 60, 48, 30]) assert.deepEqual(device(1.5, () => 1000 / hz, 300).changes, [], hz + ' frames a second');
+  let n = 0; assert.deepEqual(device(1.5, () => (++n % 150 ? 16.7 : 220), 300).changes, [], 'a hitch now and then');
+  assert.deepEqual(device(1.5, () => (++n % 4 ? 16.7 : 33.4), 300).changes, [], 'uneven frames');
+});
+test('She Devil pace: menus, loading and tab switches are not slowness', () => {
+  assert.deepEqual(device(1.5, () => 90, 120, () => false).changes, [], 'cards and menus');
+  assert.deepEqual(device(1.5, (s, t) => (t % 20000 < 1500 ? 120 : 16.7), 200, (t) => t % 20000 > 400).changes, [], 'a slow start to every mission');
+  assert.deepEqual(device(1.5, (s, t) => (t % 9000 < 40 ? 60000 : 16.7), 2000).changes, [], 'tab switches');
+  assert.deepEqual(device(1.5, (s, t) => (t % 9000 < 200 ? 480 : 16.7), 200).changes, [], 'half-second stalls');
+});
+test('She Devil pace: a slow device steps down gently, gets faster and stays put', () => {
+  const r = device(1.5, (s) => 8 + 42 * s * s, 600), shares = r.changes.map((c) => c.share);
+  assert.ok(shares.length >= 2 && shares.length <= 4, JSON.stringify(r.changes)); assert.ok(r.changes[0].t > 2500, 'not at once'); assert.ok(r.share >= PACE.floor && r.share < 1); assert.ok(8 + 42 * r.share ** 2 < 36.8);
+  for (let i = 1; i < shares.length; i++) assert.ok(shares[i - 1] - shares[i] < 0.13, 'small steps'); assert.equal(r.pace.stopped, null);
+  for (const [fixed, pixels] of [[8, 42], [12, 26], [5, 35], [15, 40], [20, 25], [10, 60]]) for (const cost of [paced(fixed, pixels), paced(fixed, pixels, 90), (s) => fixed + pixels * s * s]) {
+    const d = device(1.5, cost, 1800); assert.ok(d.turns <= 2, `pumps: ${fixed}+${pixels} ${JSON.stringify(d.changes)}`); assert.ok(d.changes.every((c) => c.share >= PACE.floor - 1e-3)); assert.ok(d.changes.every((c) => c.t < 120000), 'settled within two minutes'); }
+});
+test('She Devil pace: full resolution returns when there is room, and when fewer pixels do not help', () => {
+  const back = device(1.5, (s, t) => (t < 20000 ? 8 + 42 * s * s : 4 + 14 * s * s), 90); assert.ok(back.changes.length > 3); assert.equal(back.share, 1); assert.equal(back.turns, 1, 'down once, up once');
+  const stuck = device(1.5, () => 55, 300); assert.equal(stuck.pace.stopped, 'no gain'); assert.equal(stuck.share, 1); assert.ok(stuck.changes.at(-1).t < 20000);
+});
+test('She Devil pace: high and ultra choices are kept, and the wiring only reads the game', () => {
+  const kept = (v) => ({ getItem: (k) => (k === 'bb-quality' ? v : null) });
+  assert.equal(requestedTier('?quality=high', kept('low')), 'high'); assert.equal(requestedTier('', kept('ultra')), 'ultra'); assert.equal(requestedTier('?quality=low', kept('high')), 'low'); assert.equal(requestedTier('', kept(null)), undefined);
+  const game = readFileSync('dist-casino/casino-floor/she-devil.js', 'utf8'), src = readFileSync('dist-casino/casino-floor/bb-pace.js', 'utf8');
+  assert.match(game, /if \(\['high', 'ultra'\]\.includes\(requestedTier\(\)\)\) return;/); assert.match(game, /pace\?\.frame\(raw \* 1000, run\.phase === 'play' \|\| run\.phase === 'fight'\);[^\n]*\n  renderer\.render\(scene, camera\);\n\}/, 'right before the frame is drawn'); assert.equal(game.match(/(?<![\w-])pace(\?\.| = )/g).length, 3, 'used nowhere else');
+  assert.doesNotMatch(src, /Math\.random\(|performance\.|Date\.|setTimeout|document|window/); assert.ok(readFileSync('dist-casino/casino-floor/axiom-quality.js', 'utf8').length < 9000);
+});
