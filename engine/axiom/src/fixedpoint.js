@@ -3,6 +3,8 @@
  *  Range ~±2^31, precision 2^-32 (~0.23 nm). Use for position, velocity, attitude integration.
  *  All operations pure functions or in-place on provided buffers to avoid allocation in hot ticks.
  *  Model/controller separation: pure model step + external controller inputs.
+ *  v1.11: zero-GC deterministic optional altitude-dependent speed-of-sound for Mach wave-drag (useIsaSound default false);
+ *         simple ISA troposphere T-based a ≈ 340*sqrt(T/288.15) approx for high-altitude fidelity; defaults preserve exact prior lockstep.
  *  v1.10: zero-GC deterministic optional Mach wave-drag scale (machDragScale default 0) on relative-airspeed drag;
  *         simple piecewise rise for M>0.8 using fixed a~340 m/s; advances transonic fidelity & edge-case robustness.
  *         Defaults preserve exact prior lockstep.
@@ -124,6 +126,24 @@ export function isaDensityRatio(altitude) {
 }
 
 /**
+ * Approximate ISA troposphere speed of sound (m/s, Q32.32) from altitude.
+ * T = 288.15 - 0.0065*h, a ≈ 340.3 * sqrt(T/288.15). Simple series/sqrt for zero-GC.
+ * Clamps for edge cases (stratosphere transition approx). Sea-level ~340.
+ */
+export function isaSpeedOfSound(altitude) {
+  const hSigned = asSigned(altitude);
+  if (hSigned <= 0n) return toFixed(340.3);
+  const lapse = toFixed(0.0065);
+  const T0 = toFixed(288.15);
+  const deltaT = mul(lapse, altitude);
+  const T = sub(T0, deltaT);
+  const TClamped = clamp(T, toFixed(216.65), T0); // tropopause floor
+  const ratio = div(TClamped, T0);
+  const sqrtRatio = sqrtApprox(ratio);
+  return mul(toFixed(340.3), sqrtRatio);
+}
+
+/**
  * Fixed-point Euler integration step for 3D position/velocity.
  * pos and vel are length-3 arrays of BigInt (Q32.32).
  * accel is length-3 array of Q32.32 accelerations (m/s^2).
@@ -185,6 +205,8 @@ export function cosApprox(x) {
  * Optional groundContact: if true, applies zero-GC y=0 plane (clamp, vertical damp, simple friction).
  * Optional liftCoeff: Q32.32 (default 0) for simple lift ~ coeff * dens * relSpeed^2 * sin(pitch) (AoA proxy).
  * Optional machDragScale: Q32.32 (default 0) scales quadratic drag by a Mach-dependent factor (1 + scale * excess above M=0.8). Zero preserves prior.
+ * Optional useIsaSound: boolean (default false) to use altitude-dependent ISA speed-of-sound for Mach; false uses fixed 340 for exact prior.
+ * v1.11: zero-GC optional ISA altitude-dependent speed of sound for improved high-altitude Mach fidelity (defaults false preserve lockstep).
  * v1.10: zero-GC optional Mach wave-drag for transonic/supersonic edge-case fidelity (defaults 0 preserve lockstep).
  * v1.9: zero-GC optional residual attitude carry for improved long-run yaw/pitch determinism (defaults null preserve lockstep).
  * v1.8: zero-GC optional residual position carry for improved long-run determinism (defaults null preserve lockstep).
@@ -193,7 +215,7 @@ export function cosApprox(x) {
  * v1.5: zero-GC deterministic simple lift for aero fidelity (defaults 0 preserve exact prior lockstep).
  * v1.4: ground contact + tighter density for edge-case robustness and low-altitude fidelity (still zero-GC).
  */
-export function vehicleTick(state, inputs, dt, residualVel = null, groundContact = false, liftCoeff = 0n, residualPos = null, residualAtt = null, machDragScale = 0n) {
+export function vehicleTick(state, inputs, dt, residualVel = null, groundContact = false, liftCoeff = 0n, residualPos = null, residualAtt = null, machDragScale = 0n, useIsaSound = false) {
   const { pos, vel, yaw, pitch } = state;
   const thrust = inputs.thrust || 0n;
   const turn = inputs.turn || 0n;
@@ -251,11 +273,12 @@ export function vehicleTick(state, inputs, dt, residualVel = null, groundContact
   const dens = isaDensityRatio(pos[1]);
   let dragScale = mul(mul(kDrag, relSpeed), dens);
 
-  // v1.10 zero-GC deterministic optional Mach wave-drag scale.
-  // Simple piecewise: for M > 0.8 (a ≈ 340 m/s sea-level), multiply drag by (1 + machDragScale * (M - 0.8)).
-  // Defaults (machDragScale=0) preserve exact prior lockstep. Advances transonic edge-case fidelity.
+  // v1.10/v1.11 zero-GC deterministic optional Mach wave-drag scale.
+  // Simple piecewise: for M > 0.8, multiply drag by (1 + machDragScale * (M - 0.8)).
+  // useIsaSound=false uses fixed a=340 for exact prior lockstep; true uses altitude ISA a for high-alt fidelity.
+  // Defaults (machDragScale=0, useIsaSound=false) preserve exact prior lockstep. Advances transonic/high-alt edge-case fidelity.
   if (machDragScale !== 0n && relSpeed > 0n) {
-    const aSound = toFixed(340); // fixed sea-level approximation (zero-GC)
+    const aSound = useIsaSound ? isaSpeedOfSound(pos[1]) : toFixed(340);
     const mach = div(relSpeed, aSound);
     const mCrit = toFixed(0.8);
     if (asSigned(mach) > asSigned(mCrit)) {
