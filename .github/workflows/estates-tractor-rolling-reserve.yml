@@ -6,6 +6,7 @@ on:
       - 'axiom0-casino/floor/estate-farm-world.js'
       - 'axiom0-casino/floor/estates.js'
       - '.github/workflows/estates-tractor-rolling-reserve.yml'
+      - 'docs/realism-evidence/2027-01-02-five-pass-02-tractor/browser.mjs'
 permissions:
   contents: read
 jobs:
@@ -22,9 +23,6 @@ jobs:
       - uses: actions/setup-node@v4
         with:
           node-version: '24'
-      - uses: actions/setup-python@v5
-        with:
-          python-version: '3.12'
       - name: Source-paired offline fixture, pinned renderer and loaders
         run: |
           set -euo pipefail
@@ -35,6 +33,7 @@ jobs:
           E="$RUNNER_TEMP/estates-evidence"
           D=docs/realism-evidence/2027-01-02-five-pass-02-tractor
           mkdir -p "$ROOT" "$E"
+          git rev-parse HEAD | tee "$E/head.txt"
           git diff --name-only "$PARENT" HEAD | tee "$E/changed-files.txt"
           git diff --quiet "$PARENT" HEAD -- "$F/estate-farm.js" "$F/estates.html" "$F/estates.css" package.json package-lock.json
           npm install --ignore-scripts --no-audit --no-fund
@@ -64,13 +63,16 @@ jobs:
           grep -E '^(asset |contact |trajectory |field-work )' "$E/before-native.txt" > "$E/before-invariants.txt"
           grep -E '^(asset |contact |trajectory |field-work )' "$E/after-native.txt" > "$E/after-invariants.txt"
           diff -u "$E/before-invariants.txt" "$E/after-invariants.txt"
-          python -m pip install playwright==1.62.0
-          python -m playwright install --with-deps chromium
-      - name: Paired real Chromium actual game keyboard and touch
+          npm install --prefix "$RUNNER_TEMP/estates-playwright" --ignore-scripts --no-audit --no-fund playwright@1.62.1
+          "$RUNNER_TEMP/estates-playwright/node_modules/.bin/playwright" install --with-deps chromium
+      - name: Paired real Chromium actual game keyboard and touch (low tier, offline)
+        timeout-minutes: 12
         run: |
-          python docs/realism-evidence/2027-01-02-five-pass-02-tractor/browser.py "$RUNNER_TEMP/estates-pair" "$RUNNER_TEMP/estates-evidence"
+          export PLAYWRIGHT_MODULE="$RUNNER_TEMP/estates-playwright/node_modules/playwright/index.mjs"
+          node docs/realism-evidence/2027-01-02-five-pass-02-tractor/browser.mjs "$RUNNER_TEMP/estates-pair" "$RUNNER_TEMP/estates-evidence"
       - uses: actions/upload-artifact@v4
         if: always()
         with:
           name: estates-tractor-rolling-reserve-evidence
           path: ${{ runner.temp }}/estates-evidence/
+
