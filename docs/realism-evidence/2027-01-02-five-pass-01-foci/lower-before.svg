@@ -1,0 +1,24 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="400" height="621" viewBox="0 0 400 621"><rect width="400" height="621" fill="#0c1524"/><svg x="0" y="0" width="400" height="253" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 253" role="img" aria-label="Specific angular momentum during coast. Departure 65.32 and current 65.32 billion square metres per second. Width is radius, height is transverse speed; their product is represented by the equal rectangle areas.">
+    <rect width="400" height="253" rx="9" fill="#0c1524"/>
+    <g font-family="system-ui, sans-serif">
+      <text x="16" y="18" font-size="15" font-weight="600" fill="#eef2f8">Angular momentum during coast</text>
+      <g>
+      <text x="16" y="36" font-weight="600" fill="#eef2f8" font-size="13">Departure</text>
+      <rect x="16" y="48" width="164" height="90" fill="none" stroke="#62798e" stroke-dasharray="3 3"/>
+      <rect id="momentum-departure-rect" x="16" y="93.0000" width="164.0000" height="45.0000" fill="#8bc8e9" fill-opacity=".65" stroke="#b7e5fc"/>
+      <path d="M16 144 H180" stroke="#8599af"/><text x="16" y="157" font-size="11" fill="#b6cbdc">Radius →</text>
+      <text id="momentum-departure-radius" x="16" y="178" font-size="12" fill="#eef2f8">16000.00 km</text>
+      <text id="momentum-departure-speed" x="16" y="195" font-size="12" fill="#eef2f8">4082.48 m/s</text>
+      <text id="momentum-departure-value" x="16" y="213" font-size="12" fill="#f6bd64">65.32 × 10⁹ m²/s</text>
+    </g><g>
+      <text x="216" y="36" font-weight="600" fill="#eef2f8" font-size="13">Current</text>
+      <rect x="216" y="48" width="164" height="90" fill="none" stroke="#62798e" stroke-dasharray="3 3"/>
+      <rect id="momentum-current-rect" x="216" y="83.6437" width="135.7707" height="54.3563" fill="#8bc8e9" fill-opacity=".65" stroke="#b7e5fc"/>
+      <path d="M216 144 H380" stroke="#8599af"/><text x="216" y="157" font-size="11" fill="#b6cbdc">Radius →</text>
+      <text id="momentum-current-radius" x="216" y="178" font-size="12" fill="#eef2f8">13245.92 km</text>
+      <text id="momentum-current-speed" x="216" y="195" font-size="12" fill="#eef2f8">4931.31 m/s</text>
+      <text id="momentum-current-value" x="216" y="213" font-size="12" fill="#f6bd64">65.32 × 10⁹ m²/s</text>
+    </g>
+      <text x="16" y="237" fill="#b6cbdc" font-size="11">Height = transverse speed; width = radius.</text>
+      <text x="16" y="249" fill="#b6cbdc" font-size="10">Area represents their product, per unit mass.</text>
+    </g></svg></svg>

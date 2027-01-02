@@ -1,0 +1,50 @@
+{"states":505,"maxRelativeError":3.3110380172729493e-14,"maxBarError":0.0004971896021572775,"maxLabelErrorJPerKg":4977.345776602626}
+30 actual-entry desktop/coarse fixture states (not actual browser)
+✔ signed energy bars and values reproduce conservation independently across direction and ratio limits (57.38135ms)
+✔ actual entry uses the energy panel for all desktop/coarse scenarios without replacing existing metrics or diagrams (29.955664ms)
+{"states":505,"maxRel":2.220446049250313e-15,"maxCartesian":2.220446049250313e-15,"maxAreaSvgSquareUnits":0.008954999999332358}
+✔ rectangle area shows conservative coast momentum independently of radius and direction (49.087628ms)
+✔ entry renders momentum at all 30 desktop and touch-model states without modifying existing panels (27.72719ms)
+{ inspected: 72, maxCoordinateError: 0.000496469501683805 }
+{ inspected: 21, maxError: 1.16992322163334e-7 }
+✔ elapsed area has accurate endpoints and static underlying sector geometry (132.070898ms)
+✔ independent signed shoelace integral equals time fraction, including eccentric and circular coasts (153.30045ms)
+{"states":505,"maxRelativeError":3.3306690738754696e-16,"maxSvgError":0.00012032839748599145}
+✔ two-focus distances reproduce the major axis and true ellipse at 505 independent phase states (67.250823ms)
+✔ actual classroom entry adds focus panel while preserving all prior panels and eight metrics (129.120929ms)
+{"sectors":180,"maxCoordinateErrorSvgUnits":0.0004307699830974343,"maxAreaRelativeError":6.458550139143426e-8,"independentAreaIntegrationSamples":24576}
+✔ draw four equal-time sectors with original focus and ellipse radii, independently check area (64.755839ms)
+✔ sector geometry is stable while the marker moves and when switching render tiers (17.950395ms)
+✔ equal-time sector label shows the actual quarter duration and bounded edge cases stay finite (14.048503ms)
+{"checked":303,"maxRadialError":5.141771453054389e-7,"maxAngleError":6.682222775111768e-9,"peak":19.46986586428509}
+{"checked":63,"guideCount":30,"maxGuideError":0.0008578573860796745}
+✔ classroom local velocity components match independent finite differences and angular momentum (18.393132ms)
+✔ all three diagram quality tiers show direction and signed angle without altering original vectors or sectors (13.053636ms)
+18 actual-entry fixture states; no real DOM/browser/input
+✔ actual classroom entry handles both pointer quality profiles and retains all existing metrics (52.699213ms)
+{"derivativeSamples":297,"maxDerivativeError":6.982009733672895e-9,"maxDirectionError":4.440892098500626e-16}
+{"svgStates":45,"maxVectorError":0.0007071360562158898}
+✔ gravity points inward and agrees with independent time derivative of velocity (12.326721ms)
+✔ visible correctly scaled gravity arrow shares spacecraft origin across all three tiers (47.124774ms)
+✔ gravity arrow stays finite in original bounded domain including tiny relative lengths (28.160778ms)
+✔ pinned scalar expression parity across teaching interval (5.750774ms)
+✔ equal radius circular half-period, zero changes (1.697614ms)
+✔ direction, symmetry, independent apsis angular momentum (0.772172ms)
+✔ all samples satisfy focus ellipse, time equation and energy (25.662572ms)
+✔ equal time is not equal geometric angle for eccentric orbits (0.324097ms)
+✔ input domain checks (0.920906ms)
+✔ tier geometry and finite safe SVG (4.775378ms)
+{"states":505,"maxVectorError":0.0006750020943983453,"maxLabelError":0.004991666260139027}
+30 actual-entry desktop/coarse fixture states (not actual browser)
+✔ orthogonal component vectors independently reproduce the original speed and signed radial change (68.539262ms)
+✔ actual entry updates panel with existing 8 metric rows and unchanged orbit tier (45.132975ms)
+✔ velocity tangent agrees with independent central position differentiation and existing speed (21.892899ms)
+✔ vector is drawn at the marker and points in the physically correct screen direction at all tiers (9.923805ms)
+ℹ tests 28
+ℹ suites 0
+ℹ pass 28
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 907.99431

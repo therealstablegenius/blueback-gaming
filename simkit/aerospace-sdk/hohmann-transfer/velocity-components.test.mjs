@@ -38,7 +38,7 @@ test('orthogonal component vectors independently reproduce the original speed an
 });
 test('actual entry updates panel with existing 8 metric rows and unchanged orbit tier',async()=>{
   for(const coarse of [false,true]){
-    const events={}, elements={direction:{value:'out'},time:{value:'0'},percent:{},diagram:{},'velocity-components':{},'coast-energy':{},'coast-momentum':{},metrics:{replaceChildren(...items){this.items=items}}};
+    const events={}, elements={direction:{value:'out'},time:{value:'0'},percent:{},diagram:{},'velocity-components':{},'coast-energy':{},'coast-momentum':{},'ellipse-foci':{},metrics:{replaceChildren(...items){this.items=items}}};
     for(const id of ['direction','time'])elements[id].addEventListener=(name,fn)=>events[id+':'+name]=fn;
     globalThis.document={getElementById:id=>elements[id],createElement:tag=>({tag,textContent:''})};
     globalThis.matchMedia=q=>({matches:coarse&&q==='(pointer:coarse)'});

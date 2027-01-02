@@ -1,0 +1,14 @@
+{
+  "asset":"ellipse-foci.mjs",
+  "kind":"original vector classroom geometry",
+  "source":"Blueback original mathematical derivation",
+  "reference":"https://science.nasa.gov/solar-system/orbits-and-keplers-laws/",
+  "referenceUse":"conceptual geometry only; no copying or ingestion",
+  "units":"m (model), km (display), SVG coordinate units (diagram)",
+  "scope":"fictional two-body educational simulation; no real objects, operational guidance, geography or external requests",
+  "newImportedDependencies":[],
+  "newTextures":0,
+  "newTriangles":0,
+  "priorSolverAndVendorUnchanged":true,
+  "qualityTier":"same responsive SVG in existing mobile and desktop modes"
+}

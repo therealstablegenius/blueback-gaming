@@ -1,0 +1,57 @@
+name: Aerospace ellipse foci paired reserve evidence
+on:
+  pull_request:
+    branches: ['realism/aerospace-coast-angular-momentum-20270102-0647']
+    paths:
+      - 'simkit/aerospace-sdk/hohmann-transfer/**'
+      - '.github/workflows/aerospace-ellipse-foci-reserve.yml'
+permissions:
+  contents: read
+jobs:
+  paired:
+    if: github.head_ref == 'realism/aerospace-ellipse-foci-20270102-pass1'
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: ${{ github.event.pull_request.head.sha }}
+          fetch-depth: 3
+          persist-credentials: false
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '24'
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: Exact parent and head classroom regression
+        run: |
+          set -euo pipefail
+          PARENT=00b3ac0455768fb7d041f014947d69f13689fc3b
+          LAB=simkit/aerospace-sdk/hohmann-transfer
+          E="$RUNNER_TEMP/foci-evidence"
+          mkdir -p "$E" "$RUNNER_TEMP/foci-before" "$RUNNER_TEMP/foci-after"
+          git merge-base --is-ancestor "$PARENT" HEAD
+          git diff --quiet "$PARENT" HEAD -- "$LAB/transfer.mjs" "$LAB/diagram.mjs" "$LAB/velocity-components.mjs" "$LAB/vendor" "$LAB/coast-energy.mjs" "$LAB/coast-momentum.mjs"
+          git archive "$PARENT" "$LAB" | tar -x -C "$RUNNER_TEMP/foci-before"
+          git archive HEAD "$LAB" | tar -x -C "$RUNNER_TEMP/foci-after"
+          (cd "$RUNNER_TEMP/foci-before/$LAB" && node --test *.test.mjs) | tee "$E/before-native.txt"
+          (cd "$RUNNER_TEMP/foci-after/$LAB" && node --test *.test.mjs) | tee "$E/after-native.txt"
+          python -m pip install playwright==1.62.0
+          python -m playwright install --with-deps chromium
+      - name: Real Chromium desktop and emulated touch before/after
+        run: |
+          set -euo pipefail
+          LAB=simkit/aerospace-sdk/hohmann-transfer
+          E="$RUNNER_TEMP/foci-evidence"
+          B="$RUNNER_TEMP/foci-before/$LAB"
+          A="$RUNNER_TEMP/foci-after/$LAB"
+          FLAGS="--expect-sectors --expect-elapsed --expect-flight-path --expect-components --expect-energy --expect-momentum"
+          python "$A/elapsed-area-browser.py" --root "$B" --out "$E/before" $FLAGS > "$E/before.json"
+          python "$A/elapsed-area-browser.py" --root "$A" --out "$E/after" $FLAGS --expect-foci > "$E/after.json"
+          python docs/realism-evidence/2027-01-02-five-pass-01-foci/compare-browser.py "$E/before.json" "$E/after.json" | tee "$E/paired.txt"
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: aerospace-ellipse-foci-reserve-evidence
+          path: ${{ runner.temp }}/foci-evidence/
