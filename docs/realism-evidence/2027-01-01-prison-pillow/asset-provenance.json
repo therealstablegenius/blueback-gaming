@@ -1,0 +1,16 @@
+{
+  "asset": "original-fictional-prison-block-soft-pillow",
+  "authoring": "new procedural geometry from normalized rounded-rectangle loft, no external asset import",
+  "source": "existing Blueback fictional prop envelope; general pliable filling description, IKEA VILDKORN, https://www.ikea.com/us/en/p/vildkorn-pillow-side-back-sleeper-80460583/",
+  "referenceUse": "public factual reference only; no source content, photographs, logos, proprietary design, textures, or models copied or redistributed",
+  "worldUnits": "metres",
+  "extentM": [1.02, 0.17, 0.46],
+  "instances": 6,
+  "tiers": {"low": 160, "medium": 200, "high": 240},
+  "texture": "existing original procedural cloth texture, 256px low / 512px medium and high; retained high-tier roughness and bump maps",
+  "material": "existing fabric material; high PBR roughness data, metalness 0; fallback baked diffuse approximation",
+  "collision": "no changes; decoration only",
+  "lod": "quality selection at scene startup, no new streaming or cross-game resource",
+  "redistribution": "new original geometry within Howard's authorized repository; existing project terms unaffected",
+  "limitations": ["not scanned", "no true fabric deformation", "no independent physical contact solver", "not a new asset acquisition"]
+}

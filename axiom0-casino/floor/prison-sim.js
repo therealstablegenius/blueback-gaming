@@ -92,6 +92,35 @@ const concreteMat=textureMat('wall',.58),floorMat=textureMat('floor',4.0),enamel
 const dark=solid(0x343e41,.72,.2),trim=solid(0x899292,.56,.4),paint=solid(0xb8b6a2),blue=solid(0x3c5759),bedding=solid(0x536763),seat=solid(0x465c60),black=solid(0x252d30),yellow=solid(0xb5a271,.8);
 const lampMat=new THREE.MeshBasicMaterial({color:0xfff2d5,toneMapped:false});
 const boxGeo=new THREE.BoxGeometry(1,1,1),cylGeo=new THREE.CylinderGeometry(1,1,1,high?16:8),sphereGeo=new THREE.SphereGeometry(1,high?16:low?8:10,high?12:low?5:7);
+// Original soft pillow: a closed, rounded-rectangle cloth loft, not a hard box.
+// Local coordinates are normalized to the old prop envelope; the bedding
+// material and room batch are unchanged. A flat underside seats on the mattress.
+function pillowLoft(segments){
+  const rings=[[-.5,.68],[-.34,.90],[-.02,1],[.28,.86],[.46,.45]];
+  const pos=[],indices=[];
+  const curve=v=>Math.sign(v)*Math.pow(Math.abs(v),.55);
+  for(const [y,r] of rings)for(let j=0;j<segments;j++){
+    const a=j*Math.PI*2/segments;
+    pos.push(.5*r*curve(Math.cos(a)),y,.5*r*curve(Math.sin(a)));
+  }
+  const bottom=pos.length/3;pos.push(0,-.5,0);
+  const top=pos.length/3;pos.push(0,.5,0);
+  for(let j=0;j<segments;j++){
+    const k=(j+1)%segments;
+    indices.push(bottom,j,k);
+    for(let i=0;i<rings.length-1;i++){
+      const a=i*segments+j,b=a+segments,c=i*segments+k,d=c+segments;
+      indices.push(a,b,c,c,b,d);
+    }
+    const last=(rings.length-1)*segments;
+    indices.push(top,last+k,last+j);
+  }
+  const g=new THREE.BufferGeometry();
+  g.setAttribute('position',new THREE.Float32BufferAttribute(pos,3));
+  g.setIndex(indices);g.computeVertexNormals();
+  return g;
+}
+const pillowGeo=pillowLoft(high?24:low?16:20);
 // Static batching by material and zone, with continuous world UVs and a cheap
 // authored diffuse approximation on fallback. This is not solved indirect illumination.
 const batches=new Map(),dummy=new THREE.Object3D(),normalMatrix=new THREE.Matrix3(),p=new THREE.Vector3(),n=new THREE.Vector3();
@@ -207,7 +236,7 @@ function buildPrisonCell(id,side,zCenter){
   // Original bunk footprint; raised steel frame, mattress, blanket and pillow.
   for(const x of [bx-.60,bx+.60])for(const z of [bz-1.15,bz+1.15])box(dark,x,.26,z,.11,.52,.11,zone);
   box(steel,bx,.52,bz,1.4,.15,2.6,zone);box(fabric,bx,.65,bz,1.30,.18,2.46,zone);
-  box(bedding,bx,.758,bz+.46,1.32,.055,1.43,zone);box(fabric,bx,.80,bz-.91,1.02,.17,.46,zone);
+  box(bedding,bx,.758,bz+.46,1.32,.055,1.43,zone);batch(pillowGeo,fabric,bx,.80,bz-.91,1.02,.17,.46,0,0,0,zone);
   box(dark,bx,.91,bz-1.26,1.42,.58,.08,zone);
   contact(bx,bz,2.15,3.25);
   // Small wall wash basin and book shelf, no collision/gameplay changes.
@@ -240,7 +269,7 @@ function buildPrisonCell(id,side,zCenter){
 }
 let cellCounter=1;
 cellRowsZ.forEach(z=>{buildPrisonCell(cellCounter++,'left',z);buildPrisonCell(cellCounter++,'right',z);});
-flush();
+flush();pillowGeo.dispose();
 function setCellLock(cell,shouldLock){cell.locked=shouldLock;cell.statusMat.color.setHex(shouldLock?0xff2244:0x22c55e);}
 
 // Original articulated human silhouettes. Instanced components share geometry and

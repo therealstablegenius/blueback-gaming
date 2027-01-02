@@ -1,0 +1,73 @@
+{
+  "pass": true,
+  "tests": [
+    {
+      "tier": "low",
+      "segments": 16,
+      "oldTrianglesEach": 12,
+      "newTrianglesEach": 160,
+      "pillows": 6,
+      "addedTriangles": 888,
+      "faceCount": 160,
+      "edgeCount": 240,
+      "vertices": 82,
+      "minNormalizedTriangleArea": 0.007789634336967385,
+      "normalizedVolume": 0.654062958625493,
+      "boxCornersRemoved": 8,
+      "oldAndNewDimensionsM": [
+        1.02,
+        0.17,
+        0.46
+      ],
+      "contactOverlapM": 0.025,
+      "newMaterials": 0,
+      "newTextures": 0
+    },
+    {
+      "tier": "medium",
+      "segments": 20,
+      "oldTrianglesEach": 12,
+      "newTrianglesEach": 200,
+      "pillows": 6,
+      "addedTriangles": 1128,
+      "faceCount": 200,
+      "edgeCount": 300,
+      "vertices": 102,
+      "minNormalizedTriangleArea": 0.006010163671613123,
+      "normalizedVolume": 0.659701885413038,
+      "boxCornersRemoved": 8,
+      "oldAndNewDimensionsM": [
+        1.02,
+        0.17,
+        0.46
+      ],
+      "contactOverlapM": 0.025,
+      "newMaterials": 0,
+      "newTextures": 0
+    },
+    {
+      "tier": "high",
+      "segments": 24,
+      "oldTrianglesEach": 12,
+      "newTrianglesEach": 240,
+      "pillows": 6,
+      "addedTriangles": 1368,
+      "faceCount": 240,
+      "edgeCount": 360,
+      "vertices": 122,
+      "minNormalizedTriangleArea": 0.0050999065134609365,
+      "normalizedVolume": 0.662724281875428,
+      "boxCornersRemoved": 8,
+      "oldAndNewDimensionsM": [
+        1.02,
+        0.17,
+        0.46
+      ],
+      "contactOverlapM": 0.025,
+      "newMaterials": 0,
+      "newTextures": 0
+    }
+  ],
+  "isolation": "Exact source equality outside pillow model, existing prop call and post-batch disposal.",
+  "baselineBoxTriangles": 12
+}

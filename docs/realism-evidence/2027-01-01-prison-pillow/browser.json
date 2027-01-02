@@ -1,0 +1,326 @@
+[
+  {
+    "name": "base",
+    "profile": "desktop",
+    "initial": {
+      "pos": [
+        0,
+        0,
+        10
+      ],
+      "mode": "YARD_TIME",
+      "crouch": false,
+      "locked": [
+        true,
+        true,
+        true,
+        true,
+        true,
+        true
+      ],
+      "roster": ""
+    },
+    "after": {
+      "pos": [
+        0,
+        0,
+        9.28
+      ],
+      "mode": "LOCKDOWN",
+      "crouch": true,
+      "locked": [
+        true,
+        true,
+        true,
+        true,
+        true,
+        true
+      ],
+      "roster": ""
+    },
+    "game": {
+      "calls": 67,
+      "triangles": 32032
+    },
+    "detail": {
+      "calls": 27,
+      "triangles": 28270,
+      "geometries": 44,
+      "materials": 26,
+      "textureCount": 16,
+      "gl": "WebGL 2.0 (OpenGL ES 3.0 Chromium)"
+    },
+    "errors": [],
+    "bad": []
+  },
+  {
+    "name": "base",
+    "profile": "touch",
+    "initial": {
+      "pos": [
+        0,
+        0,
+        10
+      ],
+      "mode": "YARD_TIME",
+      "crouch": false,
+      "locked": [
+        true,
+        true,
+        true,
+        true,
+        true,
+        true
+      ],
+      "roster": ""
+    },
+    "after": {
+      "pos": [
+        0,
+        0,
+        9.28
+      ],
+      "mode": "LOCKDOWN",
+      "crouch": true,
+      "locked": [
+        true,
+        true,
+        true,
+        true,
+        true,
+        true
+      ],
+      "roster": ""
+    },
+    "game": {
+      "calls": 65,
+      "triangles": 18276
+    },
+    "detail": {
+      "calls": 25,
+      "triangles": 14630,
+      "geometries": 44,
+      "materials": 26,
+      "textureCount": 16,
+      "gl": "WebGL 2.0 (OpenGL ES 3.0 Chromium)"
+    },
+    "errors": [],
+    "bad": []
+  },
+  {
+    "name": "base",
+    "profile": "high",
+    "initial": {
+      "pos": [
+        0,
+        0,
+        10
+      ],
+      "mode": "YARD_TIME",
+      "crouch": false,
+      "locked": [
+        true,
+        true,
+        true,
+        true,
+        true,
+        true
+      ],
+      "roster": ""
+    },
+    "after": {
+      "pos": [
+        0,
+        0,
+        9.28
+      ],
+      "mode": "LOCKDOWN",
+      "crouch": true,
+      "locked": [
+        true,
+        true,
+        true,
+        true,
+        true,
+        true
+      ],
+      "roster": ""
+    },
+    "game": {
+      "calls": 67,
+      "triangles": 75632
+    },
+    "detail": {
+      "calls": 27,
+      "triangles": 69134,
+      "geometries": 52,
+      "materials": 26,
+      "textureCount": 25,
+      "gl": "WebGL 2.0 (OpenGL ES 3.0 Chromium)"
+    },
+    "errors": [],
+    "bad": []
+  },
+  {
+    "name": "candidate",
+    "profile": "desktop",
+    "initial": {
+      "pos": [
+        0,
+        0,
+        10
+      ],
+      "mode": "YARD_TIME",
+      "crouch": false,
+      "locked": [
+        true,
+        true,
+        true,
+        true,
+        true,
+        true
+      ],
+      "roster": ""
+    },
+    "after": {
+      "pos": [
+        0,
+        0,
+        9.28
+      ],
+      "mode": "LOCKDOWN",
+      "crouch": true,
+      "locked": [
+        true,
+        true,
+        true,
+        true,
+        true,
+        true
+      ],
+      "roster": ""
+    },
+    "game": {
+      "calls": 67,
+      "triangles": 33160
+    },
+    "detail": {
+      "calls": 27,
+      "triangles": 28834,
+      "geometries": 44,
+      "materials": 26,
+      "textureCount": 16,
+      "gl": "WebGL 2.0 (OpenGL ES 3.0 Chromium)"
+    },
+    "errors": [],
+    "bad": []
+  },
+  {
+    "name": "candidate",
+    "profile": "touch",
+    "initial": {
+      "pos": [
+        0,
+        0,
+        10
+      ],
+      "mode": "YARD_TIME",
+      "crouch": false,
+      "locked": [
+        true,
+        true,
+        true,
+        true,
+        true,
+        true
+      ],
+      "roster": ""
+    },
+    "after": {
+      "pos": [
+        0,
+        0,
+        9.28
+      ],
+      "mode": "LOCKDOWN",
+      "crouch": true,
+      "locked": [
+        true,
+        true,
+        true,
+        true,
+        true,
+        true
+      ],
+      "roster": ""
+    },
+    "game": {
+      "calls": 65,
+      "triangles": 19164
+    },
+    "detail": {
+      "calls": 25,
+      "triangles": 15074,
+      "geometries": 44,
+      "materials": 26,
+      "textureCount": 16,
+      "gl": "WebGL 2.0 (OpenGL ES 3.0 Chromium)"
+    },
+    "errors": [],
+    "bad": []
+  },
+  {
+    "name": "candidate",
+    "profile": "high",
+    "initial": {
+      "pos": [
+        0,
+        0,
+        10
+      ],
+      "mode": "YARD_TIME",
+      "crouch": false,
+      "locked": [
+        true,
+        true,
+        true,
+        true,
+        true,
+        true
+      ],
+      "roster": ""
+    },
+    "after": {
+      "pos": [
+        0,
+        0,
+        9.28
+      ],
+      "mode": "LOCKDOWN",
+      "crouch": true,
+      "locked": [
+        true,
+        true,
+        true,
+        true,
+        true,
+        true
+      ],
+      "roster": ""
+    },
+    "game": {
+      "calls": 67,
+      "triangles": 77000
+    },
+    "detail": {
+      "calls": 27,
+      "triangles": 69818,
+      "geometries": 52,
+      "materials": 26,
+      "textureCount": 25,
+      "gl": "WebGL 2.0 (OpenGL ES 3.0 Chromium)"
+    },
+    "errors": [],
+    "bad": []
+  }
+]
