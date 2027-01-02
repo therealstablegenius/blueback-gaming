@@ -26,6 +26,7 @@ import { ObservedAirView, AirportTrafficView } from './kmkc-air-view.js';
 import { KmkcScenarioLayer } from './kmkc-scenarios.js'; // SimKit fictional ATC + walkaround scenario layer
 import { KC3DSimKit, mountStandingPanel } from './kc3d-simkit.js'; // SimKit labs in the city: standing, citizenry, tunnels
 import { KCRailView } from './kc-rail-view.js';
+import { Railroad } from './kc-railroad.js'; // drivable trains on the real FRA track, with a live rail map
 import { TransportAudio } from './transport-audio.js';
 import { connectPublicSafetyPanel } from './public-safety-manager.js';
 import { KMKC, airportScenery } from './kmkc-airport.js';
@@ -737,10 +738,33 @@ function streetNames() {
   names.forEach((p, i) => { const n = list[i]; p.s.visible = !!n; if (!n) return; p.s.position.set(n.x, (ground(n.x, n.z) ?? cam.y) + 9, n.z); if (p.text === n.text) return; p.text = n.text; const c = p.c.getContext('2d'); c.clearRect(0, 0, 512, 72); c.font = '650 40px system-ui, sans-serif'; c.textAlign = 'center'; c.textBaseline = 'middle'; c.lineWidth = 9; c.lineJoin = 'round'; c.strokeStyle = 'rgba(11,15,24,.92)'; c.strokeText(n.text, 256, 38, 490); c.fillStyle = '#fff'; c.fillText(n.text, 256, 38, 490); p.t.needsUpdate = true; });
 }
 
+/* ---------------- the Railroad (kc-railroad.js) ----------------
+   Loads nothing until someone opens it. Track settles on the same terrain tiles the ground uses. */
+async function railHeights(arc) {
+  const spots = Array.from({ length: arc.n + 1 }, (_, i) => { const g = geo.toLatLon(arc.X[i], arc.Z[i]), m = merc(g.lat, g.lon, Z); return { k: Math.floor(m.x) + ',' + Math.floor(m.y), i: (Math.floor(m.y * 256) & 255) * 256 + (Math.floor(m.x * 256) & 255) }; }), got = new Map();
+  await Promise.all([...new Set(spots.map((s) => s.k))].map(async (k) => got.set(k, await demTile(...k.split(',').map(Number))))); let last = null;
+  return Float64Array.from(spots, (s) => { const h = got.get(s.k); if (h) last = h[s.i] - BASE; return h ? last : last ?? 45; });
+}
+let railroad = null;
+safeFeature('Railroad', () => {
+  railroad = new Railroad(scene, { geo, camera, low: LOW, ground: (x, z) => ground(x, z), heights: railHeights, say: (t) => say(t), weather: () => (kcSky?.state?.weather?.ok && kcSky.state.kind) || 'clear', dusk: () => TIMES[time][6],
+    goTo: (s) => { if (cam.mode !== 'orbit') setMode('orbit'); return go(s.lat, s.lon, s.name); },
+    enter: () => { setMode('rail'); cam.yaw = 0; cam.pitch = 0; },
+    leave: (p) => { if (cam.mode !== 'rail') return; if (p) { cam.px = cam.x = p.x; cam.pz = cam.z = p.z; } setMode('orbit'); } });
+  railroad.where = () => ({ x: cam.x, z: cam.z }); railroad.onLook = () => { cam.yaw = 0; cam.pitch = 0; };
+  railroad.onOpen = (on) => { $('railroad-btn').setAttribute('aria-pressed', String(on)); if (on) { clearInput(); $('card').hidden = true; } };
+  $('railroad-btn').addEventListener('click', () => railroad.open());
+  // Train keys come first while driving, so E brakes instead of opening a door and digits never jump across the city.
+  addEventListener('keydown', (e) => { if (cam.mode !== 'rail' || /^(INPUT|TEXTAREA|SELECT)$/.test(e.target.tagName) || document.querySelector('dialog[open]') || e.ctrlKey || e.metaKey || e.altKey || e.code === 'Tab' || e.code === 'Enter') return; if (e.code === 'Space' && e.target.tagName === 'BUTTON') return; e.stopImmediatePropagation(); if (e.repeat ? /^(Key[WSE]|Arrow(Up|Down))$/.test(e.code) && railroad.key(e.code) : railroad.key(e.code)) e.preventDefault(); }, true);
+  addEventListener('keyup', (e) => { if (e.code === 'Space') railroad?.horn(false); if (/^Arrow(Up|Down)$/.test(e.code) && railroad) railroad.stride = 0; }); addEventListener('blur', () => { if (railroad) { railroad.horn(false); railroad.stride = 0; } }); document.addEventListener('visibilitychange', () => { if (!railroad) return; if (document.hidden) railroad.sound.stop(); else if (railroad.riding) railroad.sound.start(); });
+});
+/** The train's turn in the frame. A fault puts the railroad away; the city carries on. */
+function railStep(dt, x, z) { if (!railroad?.active) return; try { railroad.update(dt, x, z, cam.mode); } catch (e) { const r = railroad; railroad = null; kcFeatureErrors.push('Railroad frame: ' + (e?.message || e)); console.error('[kc-3d] railroad stopped, city continues', e); r.group.visible = false; r.hud.hidden = r.more.hidden = r.map.hidden = r.panel.hidden = true; if (r.cab) r.cab.visible = false; r.sound.stop(); document.body.classList.remove('rr-on', 'rr-map'); if (cam.mode === 'rail') setMode('orbit'); say('The railroad had a problem and closed. The city is fine.'); } }
+
 /* ---------------- getting around ---------------- */
 const V3 = new THREE.Vector3(), keys = new Set(), touchKeys = new Map(), pressed = k => { if (keys.has(k)) return true; for (const code of touchKeys.values()) if (code === k) return true; return false; }, say = (t) => { $('say').textContent = t; };
 function setMode(m) {
-  if (m === cam.mode && m !== 'ride') return; const from = cam.mode; cam.mode = m; if (m !== 'ride') { tour.leave(true); if (from === 'ride') cam.pitch = 0; } touchKeys.clear();
+  if (m === cam.mode && m !== 'ride') return; const from = cam.mode; cam.mode = m; if (from === 'rail' && railroad?.riding) railroad.exit(); if (m !== 'ride') { tour.leave(true); if (from === 'ride') cam.pitch = 0; } touchKeys.clear();
   for (const b of document.querySelectorAll('[data-mode]')) b.setAttribute('aria-pressed', b.dataset.mode === m);
   city.setRing(m === 'fly' ? (LOW ? 3 : 4) : (LOW ? 2 : 3)); // Perf pass 2026-12-28 (ported to flight build in the 2026-12-28 boot repair): Fly streams a wider window than the ground modes, so its look-ahead fits inside it.
   if (m === 'orbit') { drive.leave(); cam.x = cam.px; cam.z = cam.pz; cam.dist = 260; cam.pitch = 0.75; }
@@ -1324,7 +1348,7 @@ function drawRadar(x, z, yaw) {
   c.restore(); c.fillStyle = '#fff'; c.beginPath(); c.moveTo(R, R - 13); c.lineTo(R + 9, R + 10); c.lineTo(R, R + 5); c.lineTo(R - 9, R + 10); c.fill();
   c.fillStyle = '#fff'; c.font = '700 22px system-ui'; c.textAlign = 'center'; c.textBaseline = 'middle'; c.fillText('N', R + Math.sin(yaw) * (R - 18), R - Math.cos(yaw) * (R - 18));
 }
-let last = performance.now(), hud = 0, ambDt = 0, ambFlip = false;
+let last = performance.now(), hud = 0, ambDt = 0, ambFlip = false, railAt = null;
 function frame(now) {
   if ($('howidian-charter').open || $('officer-panel')?.open || $('member-record-drawer')?.open || $('public-safety').open || $('city-news').open || Inside.active || $('civic-map').open || Dock.active || $('bigblue-dock')?.open || $('visiphone-dock')?.open) { hall.suspend(); worldMap.suspend(); aeroHud(true); last = now; clearInput(); requestAnimationFrame(frame); return; } // inside a building: the city waits
   const dt = Math.min(0.05, (now - last) / 1000); last = now;
@@ -1399,6 +1423,7 @@ function frame(now) {
       for (const t of city.near(x, z, 30)) for (const c of t.colliders || []) { const qx = Math.max(c.minX, Math.min(x, c.maxX)), qz = Math.max(c.minZ, Math.min(z, c.maxZ)), ex = x - qx, ez = z - qz, d = Math.hypot(ex, ez); if (d < R) { if (d > 1e-4) { x += ex / d * (R - d); z += ez / d * (R - d); } else { x = cam.px; z = cam.pz; } } }
       cam.px = x; cam.pz = z; const g = (ground(x, z) ?? cam.py - 1.75) + 1.75; if (pressed('Space') && cam.py <= g + 0.02) cam.vy = 4.6; cam.vy -= 14 * dt; cam.py += cam.vy * dt; if (cam.py <= g || (cam.vy <= 0 && cam.py - g < 0.35)) { cam.py = g; cam.vy = 0; }
     }
+    if (cam.mode === 'rail') { railStep(dt, cam.x, cam.z); const r = cam.mode === 'rail' && railroad?.aim(dt, { yaw: cam.yaw, pitch: cam.pitch }); if (r) { cam.px = cam.x = r.x; cam.pz = cam.z = r.z; cam.y = r.y; cam.py = r.y + 1.75; railAt = r; ridden = { yaw: r.yaw + Math.PI }; } else if (cam.mode === 'rail') { const g = ground(cam.x, cam.z) ?? cam.y; camera.position.set(cam.x, g + 90, cam.z + 140); camera.lookAt(cam.x, g, cam.z); } }
     if (cam.mode === 'walk') { camera.position.set(cam.px, cam.py, cam.pz); camera.rotation.set(cam.pitch, cam.yaw, 0); cam.x = cam.px; cam.z = cam.pz; }
   }
   const x = cam.x, z = cam.z;
@@ -1409,6 +1434,8 @@ function frame(now) {
   else if (cam.mode === 'boat' && boat) { const L = Math.max(-220, Math.min(220, boat.v * 6)); lx = x + Math.sin(boat.yaw) * L; lz = z + Math.cos(boat.yaw) * L; }
   else if (cam.mode === 'hover' && hover) { const L = Math.max(-260, Math.min(260, hover.v * 6)); lx = x + Math.sin(hover.yaw) * L; lz = z + Math.cos(hover.yaw) * L; }
   else if (cam.mode === 'balloon' && balloon) { const vx = balloon.vx || 0, vz = balloon.vz || 0, sp = Math.hypot(vx, vz); if (sp > 0.5) { const L = Math.min(250, sp * 8); lx = x + vx / sp * L; lz = z + vz / sp * L; } }
+  else if (cam.mode === 'rail' && railAt) { const L = Math.max(-450, Math.min(450, railAt.v * 9)); lx = x + Math.sin(railAt.yaw) * L; lz = z + Math.cos(railAt.yaw) * L; }
+  if (cam.mode !== 'rail') railStep(dt, x, z);
   city.update(lx, lz); updateSurfaceLOD(); roofs.update(dt, x, z, cam.mode === 'orbit' && cam.dist > 900);
   hall.update(dt,x,z);
   howidianChurch.update(now / 1000, churchIn ? 0.85 : 0.25);
@@ -1465,7 +1492,7 @@ function aeroHud(off) {
   if (!telemetry.hud) { telemetry.hud = new AerospaceTelemetryHUD(document.body); telemetry.hud.canvas.style.zIndex = 'auto'; V.after(telemetry.hud.canvas); } // right over the 3D view, under every panel, button and toast
   telemetry.hud.canvas.style.display = ''; telemetry.hud.render(track.snapshot(telemetry.snap));
 }
-window.KC3D = { real, roofs, looks, get look() { return look3; }, homes, homePhotos, showHomes, hall, worldMap, honk, tour, signs, third, player, vision, cam2, openDock, Dock, shops, enter, enterNear, Inside, dash, traffic, airNPC, airportTraffic, observedAir, observedRail, airport, transportAudio, callManager, livingCity, souls, drive, people, craft, ship, city, cam, camera, go, setMode, setTime, scene, renderer, ground, pick, kmkcScenarios, simkit, citizens: simkit.citizens, tunnels: simkit.tunnels, goTunnel: (id) => simkit.goTunnel(id), kmkcAmbience: simkit.ambience, worldSets, get balloon() { return balloon; }, get boat() { return boat; }, waterSurfaceAt, get trip() { return tripTarget; }, trips: TRIPS, kcHome: KC_HOME, get hover() { return hover; }, get tripRoute() { return tripRoute; }, get tripVehicle() { return tripVehicle; }, tripVehicles: TRIP_VEHICLES, tripRoutes: ROUTES, startRoute: (key) => startRoute(routeByKey(key)), switchVehicle, endTrip: () => endRoute(), us66Sets, us66Routes: US66_ROUTES, us66KansasSegment: US66_KS_ROUTE, startUs66: (key) => startRoute(us66RouteByKey(key)), hold: false };
+window.KC3D = { get railroad() { return railroad; }, real, roofs, looks, get look() { return look3; }, homes, homePhotos, showHomes, hall, worldMap, honk, tour, signs, third, player, vision, cam2, openDock, Dock, shops, enter, enterNear, Inside, dash, traffic, airNPC, airportTraffic, observedAir, observedRail, airport, transportAudio, callManager, livingCity, souls, drive, people, craft, ship, city, cam, camera, go, setMode, setTime, scene, renderer, ground, pick, kmkcScenarios, simkit, citizens: simkit.citizens, tunnels: simkit.tunnels, goTunnel: (id) => simkit.goTunnel(id), kmkcAmbience: simkit.ambience, worldSets, get balloon() { return balloon; }, get boat() { return boat; }, waterSurfaceAt, get trip() { return tripTarget; }, trips: TRIPS, kcHome: KC_HOME, get hover() { return hover; }, get tripRoute() { return tripRoute; }, get tripVehicle() { return tripVehicle; }, tripVehicles: TRIP_VEHICLES, tripRoutes: ROUTES, startRoute: (key) => startRoute(routeByKey(key)), switchVehicle, endTrip: () => endRoute(), us66Sets, us66Routes: US66_ROUTES, us66KansasSegment: US66_KS_ROUTE, startUs66: (key) => startRoute(us66RouteByKey(key)), hold: false };
 const m = /^(-?\d+\.\d+),(-?\d+\.\d+)$/.exec(params.get('at') || '');
 if(hall.enabled&&params.get('tab')==='city-hall-video')hallNav.click(); else if(worldMap.enabled&&params.get('tab')==='world-map')mapNav.click(); else if (m && onGrid(tileAt(+m[1], +m[2]).c, tileAt(+m[1], +m[2]).r)) go(+m[1], +m[2], 'Your spot'); else go(DISTRICTS[0].lat, DISTRICTS[0].lon, DISTRICTS[0].name);
 if(params.get('tab')==='civic')$('civic-btn').click(); if (params.get('tab') === '3rd-district') $('third-btn').click(); if (params.get('tab') === 'tour') $('tour-btn').click();

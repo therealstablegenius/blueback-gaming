@@ -47,7 +47,7 @@ async function ask(f: Fetch, url: string, params: Record<string, string>, ms = 2
   } finally { clearTimeout(t); }
 }
 /** Every feature touching a box. No resultRecordCount: paging makes these nationwide layers sort and time out. */
-async function features(f: Fetch, url: string, box: Box, fields: string, depth = 0): Promise<any[]> {
+export async function features(f: Fetch, url: string, box: Box, fields: string, depth = 0): Promise<any[]> {
   const d = await ask(f, url, {where: '1=1', geometry: box.map((n) => n.toFixed(6)).join(','), geometryType: 'esriGeometryEnvelope', inSR: '4326',
     spatialRel: 'esriSpatialRelIntersects', outSR: '4326', outFields: fields, geometryPrecision: '6', f: 'json'});
   if (!Array.isArray(d.features)) throw Error('source sent no features');
