@@ -10,6 +10,7 @@ parser.add_argument('--expect-elapsed', action='store_true')
 parser.add_argument('--expect-flight-path', action='store_true')
 parser.add_argument('--expect-components', action='store_true')
 parser.add_argument('--expect-energy', action='store_true')
+parser.add_argument('--expect-momentum', action='store_true')
 args=parser.parse_args()
 args.out.mkdir(parents=True,exist_ok=True)
 class Handler(http.server.SimpleHTTPRequestHandler):
@@ -174,6 +175,23 @@ async def main():
                                 assert abs(float(row['text'].replace('−','-').split()[0])*1e6-expected)<5000.001
                             info['energyPanel']=e
                         else: assert await energy.count()==0
+                        mom=page.locator('#coast-momentum svg')
+                        if args.expect_momentum:
+                            assert await mom.count()==1
+                            mm=await mom.evaluate("""(svg)=>{
+                              const read=id=>{const r=svg.querySelector('#momentum-'+id+'-rect');return ['width','height'].map(a=>Number(r.getAttribute(a)))};
+                              const text=id=>svg.querySelector('#momentum-'+id+'-value').textContent;
+                              return {departure:read('departure'),current:read('current'),departureText:text('departure'),currentText:text('current'),label:svg.getAttribute('aria-label'),frame:svg.getBoundingClientRect().width};
+                            }""")
+                            ri=16e6 if scenario=='in' else 8e6
+                            rf=16e6 if scenario=='out' else 8e6
+                            expected=math.sqrt(4e14*2*ri*rf/(ri+rf))
+                            assert abs(mm['departure'][0]*mm['departure'][1]-mm['current'][0]*mm['current'][1])<.026
+                            for label in [mm['departureText'],mm['currentText']]:
+                                assert abs(float(label.split()[0])*1e9-expected)<5.001e6
+                            assert mm['frame']>0 and 'Specific angular momentum during coast' in mm['label']
+                            info['momentumPanel']=mm
+                        else: assert await mom.count()==0
                         info['arcSha256']=hashlib.sha256(info.pop('arc').encode()).hexdigest()
                         info.update(mode=mode,scenario=scenario,target=percent,actual=actual)
                         rows.append(info)
@@ -181,6 +199,7 @@ async def main():
                             await page.locator('#diagram svg').screenshot(path=str(args.out/f'{mode}-{scenario}-50.png'))
                             if args.expect_components: await panel.screenshot(path=str(args.out/f'{mode}-{scenario}-50-components.png'))
                             if args.expect_energy: await energy.screenshot(path=str(args.out/f'{mode}-{scenario}-50-energy.png'))
+                            if args.expect_momentum: await mom.screenshot(path=str(args.out/f'{mode}-{scenario}-50-momentum.png'))
                             await page.screenshot(path=str(args.out/f'{mode}-{scenario}-50-page.png'),full_page=True)
                 assert not (errors or failed or external),(errors,failed,external)
                 await page.close()

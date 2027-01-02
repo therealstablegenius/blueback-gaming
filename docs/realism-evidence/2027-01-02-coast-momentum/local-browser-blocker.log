@@ -1,0 +1,3 @@
+[pid=24][err] /usr/bin/chromium: 153: exec: /usr/lib/chromium/chromium: not found
+  - [pid=24][err] /usr/bin/chromium: 153: exec: /usr/lib/chromium/chromium: not found
+  - [pid=24] <process did exit: exitCode=127, signal=null>

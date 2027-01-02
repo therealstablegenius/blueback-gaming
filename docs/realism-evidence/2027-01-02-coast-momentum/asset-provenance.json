@@ -1,0 +1,16 @@
+{
+  "asset": "fictional-coast-momentum-schematic",
+  "source": "original Blueback classroom SVG and mathematical implementation",
+  "thirdPartyAssets": [],
+  "priorDependency": {"name":"poliastro", "version":"0.17.0", "license":"MIT", "notice":"unchanged vendor/LICENSE and vendor/provenance.json"},
+  "physicalUnits": ["m", "m/s", "m²/s"],
+  "scale": "Common normalized radius and transverse-speed axes for both rectangles within each scenario; not real-world scene geometry",
+  "tiers": {"mobile":"same lightweight SVG","medium":"same lightweight SVG","high":"same lightweight SVG"},
+  "addedTextureBytes": 0,
+  "addedMeshTriangles": 0,
+  "addedDependencies": 0,
+  "collision": "not applicable; noninteractive schematic",
+  "geographicData": false,
+  "operationalUse": false,
+  "status":"RESERVE HOLD"
+}

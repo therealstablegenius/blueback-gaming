@@ -46,7 +46,7 @@ test('signed energy bars and values reproduce conservation independently across 
 test('actual entry uses the energy panel for all desktop/coarse scenarios without replacing existing metrics or diagrams',async()=>{
   let states=0;
   for(const coarse of [false,true]){
-    const events={}, elements={direction:{value:'out'},time:{value:'0'},percent:{},diagram:{},'velocity-components':{},'coast-energy':{},metrics:{replaceChildren(...items){this.items=items}}};
+    const events={}, elements={direction:{value:'out'},time:{value:'0'},percent:{},diagram:{},'velocity-components':{},'coast-energy':{},'coast-momentum':{},metrics:{replaceChildren(...items){this.items=items}}};
     for(const id of ['direction','time'])elements[id].addEventListener=(name,fn)=>events[id+':'+name]=fn;
     globalThis.document={getElementById:id=>elements[id],createElement:tag=>({tag,textContent:''})};
     globalThis.matchMedia=q=>({matches:coarse&&q==='(pointer:coarse)'});
