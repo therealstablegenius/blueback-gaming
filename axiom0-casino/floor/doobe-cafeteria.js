@@ -56,12 +56,47 @@ function labelMaterials() {
   });
 }
 
+// Rounded rectangular tabletop in normalized instance space. The edge and
+// laminate use concentric corners: 35 mm and 25 mm respectively, maintaining
+// a 10 mm perimeter reveal and the original overall dimensions and thickness.
+// Closed caps and outward side faces have independent normals for crisp edges.
+export function tabletopGeometry(kind, low=false) {
+  const edge=kind==='edge';
+  if (!edge && kind!=='laminate') throw new RangeError('tabletop material required');
+  const w=edge?TABLE.length:TABLE.length-.02, d=edge?TABLE.width:TABLE.width-.02;
+  const radius=edge ? .035 : .025, segments=low ? 2 : 4, outline=[];
+  for(let c=0;c<4;c++){
+    const angle=c*Math.PI/2;
+    const cx=(c===0||c===3?1:-1)*(w/2-radius);
+    const cz=(c===0||c===1?1:-1)*(d/2-radius);
+    for(let i=0;i<=segments;i++){
+      const a=angle+i*Math.PI/(2*segments);
+      outline.push([(cx+radius*Math.cos(a))/w,(cz+radius*Math.sin(a))/d]);
+    }
+  }
+  const vertices=[];
+  const at=(p,y)=>[p[0],y,p[1]];
+  const tri=(a,b,c)=>vertices.push(...a,...b,...c);
+  for(let i=0;i<outline.length;i++){
+    const a=outline[i],b=outline[(i+1)%outline.length];
+    tri([0,.5,0],at(b,.5),at(a,.5));
+    tri([0,-.5,0],at(a,-.5),at(b,-.5));
+    tri(at(a,-.5),at(a,.5),at(b,.5));
+    tri(at(a,-.5),at(b,.5),at(b,-.5));
+  }
+  const geometry=new THREE.BufferGeometry();
+  geometry.setAttribute('position',new THREE.Float32BufferAttribute(vertices,3));
+  geometry.computeVertexNormals();geometry.computeBoundingBox();geometry.computeBoundingSphere();
+  return geometry;
+}
+
 export function makeDoobeCafeteria({low=false}={}) {
   const group=new THREE.Group();group.name='Doobe fictional cafeteria';
   const parts=cafeteriaPlan(low), mats=furnitureMaterials(), dummy=new THREE.Object3D();
   for(const [kind,mat] of Object.entries(mats)){
     const rows=parts.filter(p=>p.kind===kind);
-    const batch=new THREE.InstancedMesh(new THREE.BoxGeometry(1,1,1),mat,rows.length);
+    const geometry=kind==='edge'||kind==='laminate'?tabletopGeometry(kind,low):new THREE.BoxGeometry(1,1,1);
+    const batch=new THREE.InstancedMesh(geometry,mat,rows.length);
     batch.name='doobe-cafeteria-'+kind;
     rows.forEach((p,i)=>{dummy.position.set(p.x,p.y,p.z);dummy.scale.set(p.w,p.h,p.d);dummy.updateMatrix();batch.setMatrixAt(i,dummy.matrix);});
     batch.instanceMatrix.needsUpdate=true;batch.computeBoundingSphere();group.add(batch);

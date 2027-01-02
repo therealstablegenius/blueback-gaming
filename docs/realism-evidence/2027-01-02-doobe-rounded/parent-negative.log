@@ -1,0 +1,54 @@
+✖ closed rounded tabletop: standard (3.142741ms)
+✖ closed rounded tabletop: mobile (10.924105ms)
+✖ actual instanced scene retains original placement, support and draws; tiered triangle cost (91.635341ms)
+ℹ tests 3
+ℹ suites 0
+ℹ pass 0
+ℹ fail 3
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 585.619869
+
+✖ failing tests:
+
+test at tests/realism/doobe-rounded-tabletop.test.mjs:10:32
+✖ closed rounded tabletop: standard (3.142741ms)
+  TypeError [Error]: cafeteria.tabletopGeometry is not a function
+      at TestContext.<anonymous> (baseline/tests/realism/doobe-rounded-tabletop.test.mjs:12:23)
+      at Test.runInAsyncScope (node:internal/test_runner/test:882:14)
+      at Test.run (node:internal/test_runner/test:1432:25)
+      at Test.start (node:internal/test_runner/test:1292:17)
+      at startSubtestAfterBootstrap (node:internal/test_runner/harness:358:17)
+
+test at tests/realism/doobe-rounded-tabletop.test.mjs:10:32
+✖ closed rounded tabletop: mobile (10.924105ms)
+  TypeError [Error]: cafeteria.tabletopGeometry is not a function
+      at TestContext.<anonymous> (baseline/tests/realism/doobe-rounded-tabletop.test.mjs:12:23)
+      at Test.runInAsyncScope (node:internal/test_runner/test:882:14)
+      at Test.run (node:internal/test_runner/test:1432:25)
+      at Test.processPendingSubtests (node:internal/test_runner/test:1004:18)
+      at Test.postRun (node:internal/test_runner/test:1572:19)
+      at Test.run (node:internal/test_runner/test:1497:12)
+      at async startSubtestAfterBootstrap (node:internal/test_runner/harness:358:3)
+
+test at tests/realism/doobe-rounded-tabletop.test.mjs:45:1
+✖ actual instanced scene retains original placement, support and draws; tiered triangle cost (91.635341ms)
+  AssertionError [ERR_ASSERTION]: Expected values to be strictly equal:
+  
+  12 !== 80
+  
+      at TestContext.<anonymous> (baseline/tests/realism/doobe-rounded-tabletop.test.mjs:62:19)
+      at Test.runInAsyncScope (node:internal/test_runner/test:882:14)
+      at Test.run (node:internal/test_runner/test:1432:25)
+      at Test.processPendingSubtests (node:internal/test_runner/test:1004:18)
+      at Test.postRun (node:internal/test_runner/test:1572:19)
+      at Test.run (node:internal/test_runner/test:1497:12)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:1004:7) {
+    generatedMessage: true,
+    code: 'ERR_ASSERTION',
+    actual: 12,
+    expected: 80,
+    operator: 'strictEqual',
+    diff: 'simple'
+  }
