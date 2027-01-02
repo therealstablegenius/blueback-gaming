@@ -1,0 +1,18 @@
+{
+  "asset": "civilian-ear-left/right",
+  "source": "Original Blueback authored parametric topology adapted from existing project buildDonEar",
+  "reference": "Existing fictional civilian scalp and original pinna algorithm; no third-party imported geometry or imagery",
+  "license": "Existing project-owned original asset; no new external license",
+  "scope": "THE DON existing civilian character, not real geographic assets",
+  "units": "head-local stylized arena units; not calibrated metric anatomy",
+  "vertices": {"before": 884, "after": 484},
+  "triangles": {"before": 1408, "after": 960},
+  "meshes": {"before": 4, "after": 2},
+  "qualityTiers": {"high": 960, "medium": 960, "mobile": 960},
+  "material": {"existing": "MeshStandardMaterial", "roughness": 0.73, "metalness": 0},
+  "textures": "none added",
+  "collision": "none added; existing gameplay collision unchanged",
+  "engine": "existing Three.js r170 renderer, no new engine dependency",
+  "redistribution": "no imported third-party assets",
+  "status": "reserve only; browser evidence from separate CI pending"
+}

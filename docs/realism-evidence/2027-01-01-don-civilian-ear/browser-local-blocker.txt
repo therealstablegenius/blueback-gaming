@@ -1,0 +1,4 @@
+Actual browser attempt: python the-don-tests/civilian_ear_browser.py --before baseline --after candidate --out local-browser --chromium /usr/bin/chromium
+BrowserType.launch: Target page, context or browser has been closed
+/usr/bin/chromium: 153: exec: /usr/lib/chromium/chromium: not found (exit 127)
+No browser case started; no screenshots, audible signal, FPS or release-readiness claim.

@@ -1,0 +1,15 @@
+✔ civilian ears use one closed, mirrored skin surface per side with a reduced geometry budget (56.570022ms)
+ℹ {"draws":2,"vertices":484,"triangles":960,"bounds":[[[-0.32295316457748413,-0.09200000017881393,-0.06153320521116257],[-0.21059809625148773,0.08399999886751175,0.052963513880968094]],[[0.21059809625148773,-0.09200000017881393,-0.06153320521116257],[0.32295316457748413,0.08399999886751175,0.052963513880968094]]]}
+ℹ {"ear":"civilian-ear-left","volume":0.000782694673751343,"minArea":0.000014402847462409122,"edges":720}
+ℹ {"ear":"civilian-ear-right","volume":0.000782694673751343,"minArea":0.000014402847462409122,"edges":720}
+✔ civilian cartilage has physical relief and intersects the actual scalp at the medial rim throughout motion (34.416613ms)
+ℹ [{"side":-1,"helixDepth":0.03403998567013722,"ridgeDepth":0.01380007169355638,"buried":-0.053871821724778224,"exposed":0.048447422734547885,"checks":9},{"side":1,"helixDepth":0.03403998567013722,"ridgeDepth":0.01380007169355638,"buried":-0.053858392361052276,"exposed":0.048447838554126044,"checks":9}]
+✔ new civilian pinnae are only present on the survivor role, keeping both hero profiles intact (142.070187ms)
+ℹ tests 3
+ℹ suites 0
+ℹ pass 3
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 502.878092
