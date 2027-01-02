@@ -1,0 +1,11 @@
+{
+ "asset":"Original local-velocity component schematic",
+ "type":"2D SVG classroom visualization",
+ "source":"Blueback original code on authorized isolated branch; existing original localVelocityAtFraction",
+ "newExternalAssets":[],
+ "newExternalCode":[],
+ "existingVendor":{"name":"poliastro","version":"0.17.0","license":"MIT","pin":"c7d12e9b715d3fd60f2be233af707d5b97617d39","licenseBlob":"b27c9562a643906503fde92f6a219ec9b3801270","scope":"unchanged scalar ideal two-body transfer expressions"},
+ "scale":"120 SVG units per smaller-radius circular speed; m/s; no geographic coordinates",
+ "fixedGeometry":{"componentSegments":3,"endpointMarkers":2,"axisPaths":1,"textures":0,"collision":null,"meshLODs":null},
+ "deployment":"reserved; standalone, no production integration"
+}

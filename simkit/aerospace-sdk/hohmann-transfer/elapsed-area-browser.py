@@ -8,6 +8,7 @@ parser.add_argument('--out',type=pathlib.Path,required=True)
 parser.add_argument('--expect-sectors', action='store_true')
 parser.add_argument('--expect-elapsed', action='store_true')
 parser.add_argument('--expect-flight-path', action='store_true')
+parser.add_argument('--expect-components', action='store_true')
 args=parser.parse_args()
 args.out.mkdir(parents=True,exist_ok=True)
 class Handler(http.server.SimpleHTTPRequestHandler):
@@ -130,11 +131,32 @@ async def main():
                                 assert math.dist(info['tangent'],info['expectedTangent'])<.0015
                         else:
                             assert info['angleLabel'] is None and info['tangent'] is None
+                        panel=page.locator('#velocity-components svg')
+                        if args.expect_components:
+                            assert await panel.count()==1
+                            comp=await panel.evaluate("""svg=>{
+                              const point=(id)=>{const l=svg.querySelector('#'+id);return ['x1','y1','x2','y2'].map(a=>Number(l.getAttribute(a)))};
+                              const text=id=>svg.querySelector('#'+id).textContent;
+                              return {tr:point('component-transverse'),ra:point('component-radial'),ve:point('component-resultant'),radial:text('radial-value'),transverse:text('transverse-value'),resultant:text('resultant-value'),label:svg.getAttribute('aria-label'),frame:svg.getBoundingClientRect().width};
+                            }""")
+                            assert comp['tr'][2:]==comp['ra'][:2] and comp['ve'][:2]==comp['tr'][:2] and comp['ve'][2:]==comp['ra'][2:]
+                            assert comp['tr'][1]==comp['tr'][3] and comp['ra'][0]==comp['ra'][2]
+                            k=120/math.sqrt(4e14/8e6)
+                            assert abs(math.dist(comp['ve'][:2],comp['ve'][2:])-info['speed']*k)<.002
+                            expected_radial=info['speed']*math.sin(math.radians(info['angle']))
+                            expected_transverse=info['speed']*math.cos(math.radians(info['angle']))
+                            assert abs(float(comp['radial'].replace('−','-').split()[0])-expected_radial)<.015
+                            assert abs(float(comp['transverse'].split()[0])-expected_transverse)<.015
+                            assert abs(float(comp['resultant'].split()[0])-info['speed'])<.015
+                            assert comp['frame']>0 and 'Local velocity components' in comp['label']
+                            info['componentPanel']=comp
+                        else: assert await panel.count()==0
                         info['arcSha256']=hashlib.sha256(info.pop('arc').encode()).hexdigest()
                         info.update(mode=mode,scenario=scenario,target=percent,actual=actual)
                         rows.append(info)
                         if percent==50:
                             await page.locator('#diagram svg').screenshot(path=str(args.out/f'{mode}-{scenario}-50.png'))
+                            if args.expect_components: await panel.screenshot(path=str(args.out/f'{mode}-{scenario}-50-components.png'))
                 assert not (errors or failed or external),(errors,failed,external)
                 await page.close()
             await browser.close()
