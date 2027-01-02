@@ -1,0 +1,117 @@
+{
+  "courseId": "MED-130",
+  "title": "Alveolar Gas Exchange Lab",
+  "version": "2027-01-02.1",
+  "status": "complete_lesson_reserve",
+  "level": "introductory anatomy and physiology",
+  "gradeBand": "9-12_or_adult_self_study",
+  "durationMinutes": {
+    "min": 45,
+    "max": 60
+  },
+  "prerequisites": [
+    "basic respiratory anatomy",
+    "oxygen and carbon dioxide vocabulary",
+    "reading directional arrows"
+  ],
+  "outcomes": [
+    "Locate alveolus, pulmonary capillary, respiratory membrane, and diaphragm.",
+    "Trace oxygen from alveolar air into capillary blood and carbon dioxide in the opposite direction.",
+    "Explain diffusion as movement down a displayed partial-pressure gradient in a simplified model.",
+    "Distinguish ventilation from perfusion at a basic level.",
+    "Use observations to explain why a thin, large-surface-area membrane supports gas exchange.",
+    "State model limits and why the room cannot guide patient decisions."
+  ],
+  "sources": [
+    {
+      "title": "OpenStax Anatomy and Physiology 22.1",
+      "url": "https://openstax.org/books/anatomy-and-physiology/pages/22-1-organs-and-structures-of-the-respiratory-system",
+      "use": "respiratory structures, alveoli, respiratory membrane"
+    },
+    {
+      "title": "OpenStax Anatomy and Physiology 2e 22.4",
+      "url": "https://openstax.org/books/anatomy-and-physiology-2e/pages/22-4-gas-exchange",
+      "use": "gas exchange, diffusion, ventilation and perfusion"
+    },
+    {
+      "title": "NHLBI How the Lungs Work",
+      "url": "https://www.nhlbi.nih.gov/health/lungs/respiratory-system",
+      "use": "airway path and alveolar gas exchange"
+    },
+    {
+      "title": "NHLBI What Breathing Does for the Body",
+      "url": "https://www.nhlbi.nih.gov/health/lungs/breathing-benefits",
+      "use": "diaphragm, inhalation, oxygen and carbon dioxide exchange"
+    }
+  ],
+  "model": {
+    "intendedUse": "educational anatomy and physiology only",
+    "assumptions": [
+      "synthetic particles",
+      "fictional classroom gradients",
+      "qualitative diffusion arrows",
+      "no patient data",
+      "no clinical measurement"
+    ],
+    "limits": [
+      "does not model disease",
+      "does not calculate oxygen saturation",
+      "does not support diagnosis or treatment",
+      "does not represent a validated clinical simulator"
+    ]
+  },
+  "room": {
+    "mode": "action_based_3d",
+    "controls": [
+      "rotate model",
+      "select structure",
+      "inhale",
+      "exhale",
+      "toggle capillary flow",
+      "step O2",
+      "step CO2",
+      "gradient view",
+      "reset",
+      "table mode"
+    ],
+    "components": [
+      "alveolar air space",
+      "pulmonary capillary",
+      "respiratory membrane",
+      "diaphragm"
+    ],
+    "actions": [
+      {
+        "action": "inhale",
+        "observation": "diaphragm moves down and air packet approaches alveolus"
+      },
+      {
+        "action": "step_o2",
+        "observation": "oxygen token crosses alveolar air to capillary"
+      },
+      {
+        "action": "step_co2",
+        "observation": "carbon-dioxide token crosses capillary to alveolar air"
+      },
+      {
+        "action": "exhale",
+        "observation": "air packet leaves alveolar region"
+      }
+    ],
+    "accessibleFallback": "text table, keyboard focus order, transcript captions, tactile/paper flow arrows, no color-only dependency",
+    "privacy": "device-local notes only; no names, contact information, patient data, or telemetry"
+  },
+  "workedExample": "With fictional alveolar O2 100 units and capillary O2 40 units, the O2 arrow points alveolus to capillary. With fictional capillary CO2 45 units and alveolar CO2 40 units, the CO2 arrow points capillary to alveolus.",
+  "narration": {
+    "transcriptFile": "narration.txt",
+    "captionsRequired": true,
+    "browserSpeechRequired": false
+  },
+  "assessment": {
+    "externalToSimulator": true,
+    "file": "assessment.json",
+    "mastery": "5 of 6 correct",
+    "retry": "targeted rationale and remediation"
+  },
+  "disclaimer": "Educational simulation only; not diagnosis, treatment, patient-specific interpretation, clinical proficiency, licensure, accreditation, or medical advice."
+}
