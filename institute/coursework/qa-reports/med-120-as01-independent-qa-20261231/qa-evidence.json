@@ -1,0 +1,43 @@
+{
+  "qaId": "BBU-QA-MED-120-AS01-INDEPENDENT-20261231",
+  "date": "2026-12-31",
+  "lane": "independent-academic-qa",
+  "candidatePr": 731,
+  "candidateBranch": "school/assessment-med120-circulation-20261231-1558",
+  "status": "static-pass-reserve-hold",
+  "checks": {
+    "ids_and_count": "pass",
+    "answer_indices": "pass",
+    "rationales_remediation": "pass",
+    "critical_alignment": "pass",
+    "mastery_bounds": "pass",
+    "capstone_scoring": "pass",
+    "room_separation": "pass",
+    "privacy_boundary": "pass",
+    "clinical_boundary": "pass",
+    "candidate_evidence_state": "pass"
+  },
+  "evidence": {
+    "questionCount": 8,
+    "criticalItems": [1, 5],
+    "requiredCorrect": 6,
+    "capstoneCriteria": 5,
+    "test": "Exact branch content parsed and audited in a separate QA run."
+  },
+  "pending": [
+    "independent answer-key review by a second reviewer",
+    "learner-facing UI wiring",
+    "keyboard/mobile and screen-reader validation",
+    "audio/transcript behavior if narrated",
+    "complete repository build",
+    "qualified content review where appropriate",
+    "school-only release gate"
+  ],
+  "notClaimed": [
+    "student outcomes or activity",
+    "clinical proficiency",
+    "accreditation or licensure eligibility",
+    "production publication"
+  ],
+  "mapSafety": "No map files, map data, runtime, boundaries, or production deployment changed."
+}
