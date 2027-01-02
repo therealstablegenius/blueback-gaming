@@ -1,0 +1,246 @@
+Exact parent 492c0556571562023ec1522378ca3bf1b1715f2e workflow triggers reviewed before creating a branch. Existing production deployment triggers match main, azure-**, or the school reconciliation branch; the chosen realism/aerospace-components-20270101-1947 branch matches none. Existing unrelated PR path filters do not match the standalone classroom and this evidence path. No dispatch, scheduled workflow change, credentials or deployment. New PR-only workflow is limited by exact target and head, contents: read, loopback browser tests, public Actions runner; no production dependencies or deployment steps.
+
+anatomy-build.yml
+on:
+  workflow_dispatch:
+    inputs:
+      mode: {description: 'probe (list the data) or build', default: 'probe'}
+
+court-audit-gate.yml
+on:
+  pull_request:
+    paths:
+      - "sim/court/**"
+      - ".github/workflows/court-audit-gate.yml"
+      - "package-lock.json"
+      - "package.json"
+  push:
+    branches: [main]
+    paths:
+      - "sim/court/**"
+      - ".github/workflows/court-audit-gate.yml"
+      - "package-lock.json"
+      - "package.json"
+
+deploy-azure.yml
+on:
+  push:
+    branches: [main, 'azure-**']
+  workflow_dispatch:
+
+
+deploy-casino.yml
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+
+
+deploy-school-simulators.yml
+on:
+  push:
+    branches: ['school/reconcile-main-20261230']
+    paths:
+      - 'school-simulators/**'
+      - 'institute/**'
+      - 'axiom0-casino/floor/*-school.*'
+      - 'wrangler.school-simulators*.jsonc'
+      - '.github/workflows/deploy-school-simulators.yml'
+  workflow_dispatch:
+
+graphics-aerospace-npc.yml
+on:
+  pull_request:
+    paths:
+      - 'axiom0-casino/floor/npc-aerospace-core.js'
+      - 'axiom0-casino/floor/kc-air-npcs.js'
+      - 'axiom0-casino/floor/kc-3d.js'
+      - 'axiom0-casino/floor/kc-3d.html'
+      - 'deploy/check-kc-air-npcs.mjs'
+      - '.github/workflows/graphics-aerospace-npc.yml'
+
+graphics-bullet-cab.yml
+on:
+  pull_request:
+    paths:
+      - 'axiom0-casino/floor/bullet-cab.js'
+      - 'deploy/bullet-cab-paired.mjs'
+      - '.github/workflows/graphics-bullet-cab.yml'
+
+graphics-domino-inspect.yml
+on:
+  pull_request:
+    paths:
+      - 'public/room.js'
+      - 'public/room.css'
+      - 'deploy/domino-inspect-pair.mjs'
+      - '.github/workflows/graphics-domino-inspect.yml'
+
+graphics-doobe-classroom.yml
+on:
+  pull_request:
+    paths:
+      - 'axiom0-casino/floor/story-engine.js'
+      - 'axiom0-casino/floor/doobeflunkin.html'
+      - 'axiom0-casino/floor/misfits.css'
+      - 'deploy/check-doobe-classroom.mjs'
+      - '.github/workflows/graphics-doobe-classroom.yml'
+
+graphics-floor-domino.yml
+on:
+  pull_request:
+    paths:
+      - 'axiom0-casino/floor/dominoes.js'
+      - 'axiom0-casino/floor/floor.css'
+      - 'deploy/check-floor-domino-*.mjs'
+      - '.github/workflows/graphics-floor-domino.yml'
+
+graphics-gate.yml
+on:
+  pull_request:
+    paths:
+      - 'engine/axiom/**'
+      - 'assets/photoreal/**'
+      - 'axiom0-casino/floor/kc3d/*.glb'
+      - '.github/workflows/graphics-gate.yml'
+  workflow_dispatch:
+
+
+graphics-i70-focus.yml
+on:
+  pull_request:
+    paths:
+      - 'axiom0-casino/floor/i70.js'
+      - 'deploy/test-i70-focus.mjs'
+      - 'deploy/i70-focus-pair.mjs'
+      - '.github/workflows/graphics-i70-focus.yml'
+
+graphics-i70-road-wear.yml
+on:
+  pull_request:
+    paths:
+      - 'axiom0-casino/floor/i70.js'
+      - 'deploy/check-i70-road-wear.mjs'
+      - '.github/workflows/graphics-i70-road-wear.yml'
+
+graphics-live.yml
+on:
+  pull_request:
+    paths:
+      - 'axiom0-casino/floor/**'
+      - 'engine/axiom/**'
+      - 'deploy/build-*.mjs'
+      - 'deploy/basis-csp.mjs'
+      - 'src/site-assets.ts'
+      - 'local.mjs'
+      - 'package.json'
+      - '.github/workflows/graphics-live.yml'
+  workflow_dispatch:
+
+
+graphics-truth-modal.yml
+on:
+  pull_request:
+    paths:
+      - 'axiom0-casino/floor/truth-ave.*'
+      - 'axiom0-casino/floor/sexchun8.js'
+      - 'deploy/check-truth-modal-priority.mjs'
+      - '.github/workflows/graphics-truth-modal.yml'
+
+homes-worker.yml
+on:
+  schedule:
+    - cron: '17 * * * *'   # every hour, all day, every day
+  workflow_dispatch:
+    inputs:
+      force: { description: 'Load the drop even if it is unchanged or much smaller', type: boolean, default: false }
+
+in-the-margin.yml
+on:
+  push:
+    branches: [main]
+    paths: ['in-the-margin/**', '.github/workflows/in-the-margin.yml']
+  schedule:
+    - cron: '17 11 * * *'   # 5:17 AM Central (6:17 in summer)
+  workflow_dispatch:
+
+kc-municipal-release.yml
+on:
+  pull_request:
+    paths:
+      - 'axiom0-casino/floor/kc-*.js'
+      - 'axiom0-casino/floor/kc-*.html'
+      - 'axiom0-casino/floor/kc-*.css'
+      - 'axiom0-casino/floor/public-safety-manager.js'
+      - 'axiom0-casino/floor/courtroom.js'
+      - 'axiom0-casino/floor/underground-store.js'
+      - 'axiom0-casino/floor/prison-sim.js'
+      - 'test-kc-map.mjs'
+      - 'test-public-safety-manager.mjs'
+      - 'deploy/build-casino.mjs'
+      - '.github/workflows/kc-municipal-release.yml'
+
+london-gauge.yml
+on:
+  pull_request:
+    paths:
+      - 'axiom0-casino/floor/live-feeds.js'
+      - 'deploy/test-london-gauge.mjs'
+      - 'deploy/check-london-gauge.mjs'
+      - 'deploy/check-anchorage-gauge.mjs'
+      - 'deploy/check-stl-gauge.mjs'
+      - '.github/workflows/london-gauge.yml'
+
+map-worker.yml
+on:
+  schedule:
+    - cron: '41 4 * * *'   # 10:41 PM Central (11:41 PM in summer), before the night's episodes are made
+  workflow_dispatch:
+    inputs:
+      count: { description: 'How many places', default: '8' }
+      only: { description: 'Or just these ids, with commas', default: '' }
+
+misfits-two-preview-gate.yml
+on:
+  push:
+    branches: ['release/misfits-two-preview-games-20261229']
+  workflow_dispatch:
+
+monitor.yml
+on:
+  schedule:
+    - cron: '*/10 * * * *'
+    - cron: '7 * * * *'   # hourly: real-browser game boot test
+  workflow_run:
+    workflows: ['Deploy casino (bluebackgaming worker)']
+    types: [completed]
+  workflow_dispatch:
+
+
+reserve-voices.yml
+on:
+  push:
+    branches: [main]
+    paths: ['reserve/**', '.github/workflows/reserve-voices.yml']
+  workflow_dispatch:
+
+scream-release-gate.yml
+on:
+  pull_request:
+    paths:
+      - 'public/no-one-can-hear-you-scream/**'
+      - 'tests/no-one-can-hear-you-scream/**'
+      - '.github/workflows/scream-release-gate.yml'
+
+the-don-release-gate.yml
+on:
+  push:
+    branches: [the-don-release]
+
+voice-worker.yml
+on:
+  schedule:
+    - cron: '23 9 * * *'   # 3:23 AM Central
+  workflow_dispatch:
+  push:
+    branches: [voices]     # record there first, so nothing goes live half voiced

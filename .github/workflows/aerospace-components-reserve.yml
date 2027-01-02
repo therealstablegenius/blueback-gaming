@@ -1,0 +1,56 @@
+name: Aerospace component schematic paired reserve evidence
+on:
+  pull_request:
+    branches: ['realism/aerospace-flight-path-20270101-1247']
+    paths:
+      - 'simkit/aerospace-sdk/hohmann-transfer/**'
+      - '.github/workflows/aerospace-components-reserve.yml'
+permissions:
+  contents: read
+jobs:
+  paired:
+    if: github.head_ref == 'realism/aerospace-components-20270101-1947'
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: ${{ github.event.pull_request.head.sha }}
+          fetch-depth: 3
+          persist-credentials: false
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '24'
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: Isolated classroom fixtures and exact parent native regressions
+        run: |
+          set -euo pipefail
+          PARENT=492c0556571562023ec1522378ca3bf1b1715f2e
+          LAB=simkit/aerospace-sdk/hohmann-transfer
+          E="$RUNNER_TEMP/component-evidence"
+          mkdir -p "$E" "$RUNNER_TEMP/component-before" "$RUNNER_TEMP/component-after"
+          git merge-base --is-ancestor "$PARENT" HEAD
+          git diff --quiet "$PARENT" HEAD -- "$LAB/transfer.mjs" "$LAB/diagram.mjs" "$LAB/vendor"
+          git archive "$PARENT" "$LAB" | tar -x -C "$RUNNER_TEMP/component-before"
+          git archive HEAD "$LAB" | tar -x -C "$RUNNER_TEMP/component-after"
+          (cd "$RUNNER_TEMP/component-before/$LAB" && node --test *.test.mjs) | tee "$E/before-native.txt"
+          (cd "$RUNNER_TEMP/component-after/$LAB" && node --test *.test.mjs) | tee "$E/after-native.txt"
+          python -m pip install playwright==1.62.0
+          python -m playwright install --with-deps chromium
+      - name: Real Chromium desktop and emulated-touch exact-parent/candidate runs
+        run: |
+          set -euo pipefail
+          LAB=simkit/aerospace-sdk/hohmann-transfer
+          E="$RUNNER_TEMP/component-evidence"
+          B="$RUNNER_TEMP/component-before/$LAB"
+          A="$RUNNER_TEMP/component-after/$LAB"
+          python "$A/elapsed-area-browser.py" --root "$B" --out "$E/before" --expect-sectors --expect-elapsed --expect-flight-path > "$E/before.json"
+          python "$A/elapsed-area-browser.py" --root "$A" --out "$E/after" --expect-sectors --expect-elapsed --expect-flight-path --expect-components > "$E/after.json"
+          python docs/realism-evidence/2027-01-01-velocity-components/compare-browser.py "$E/before.json" "$E/after.json" | tee "$E/paired.txt"
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: aerospace-components-reserve-evidence
+          path: ${{ runner.temp }}/component-evidence/

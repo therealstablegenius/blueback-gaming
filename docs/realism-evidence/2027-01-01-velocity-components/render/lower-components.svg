@@ -1,0 +1,16 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 220" role="img" aria-label="Local velocity components. Radial −1656.75 metres per second, prograde 4931.31 metres per second, total speed 5202.17 metres per second."><rect width="400" height="220" rx="9" fill="#0c1524"/>
+  <g font-family="system-ui, sans-serif">
+    <text x="14" y="19" font-size="14" fill="#eef2f8" font-weight="600">Velocity in local axes</text>
+    <path d="M 30 31 V 185 M 30 108 H 210" stroke="#8599af" stroke-width="1" stroke-dasharray="2 4" fill="none"/>
+    <text x="36" y="40" fill="#b6cbdc" font-size="10">Outward</text><text x="36" y="181" fill="#b6cbdc" font-size="10">Inward</text><text x="156" y="101" fill="#b6cbdc" font-size="10">Prograde</text>
+    <line id="component-transverse" x1="30.000" y1="108.000" x2="113.687" y2="108.000" stroke="#8bc8e9" stroke-width="5" stroke-linecap="round"/>
+    <line id="component-radial" x1="113.687" y1="108.000" x2="113.687" y2="136.116" stroke="#f6bd64" stroke-width="4" stroke-linecap="round"/>
+    <line id="component-resultant" x1="30.000" y1="108.000" x2="113.687" y2="136.116" stroke="#c4a9ff" stroke-width="2" stroke-dasharray="5 3" stroke-linecap="round"/>
+    <circle cx="30.000" cy="108.000" r="3" fill="#eef2f8"/><circle cx="113.687" cy="136.116" r="3.5" fill="#c4a9ff"/>
+    <g font-size="12" fill="#b6cbdc">
+      <text x="230" y="46" fill="#8bc8e9">Prograde component</text><text id="transverse-value" x="230" y="64" fill="#eef2f8" font-size="14">4931.31 m/s</text>
+      <text x="230" y="90" fill="#f6bd64">Radial component</text><text id="radial-value" x="230" y="108" fill="#eef2f8" font-size="14">−1656.75 m/s</text>
+      <text x="230" y="134" fill="#c4a9ff">Resultant speed</text><text id="resultant-value" x="230" y="152" fill="#eef2f8" font-size="14">5202.17 m/s</text>
+    </g>
+    <text x="14" y="207" fill="#b6cbdc" font-size="11">Same scale for both components and the resultant.</text>
+  </g></svg>
