@@ -337,7 +337,7 @@ export function telemetry3(pos, vel, buffer) {
     const vx2 = mul(vel[0], vel[0]);
     const vy2 = mul(vel[1], vel[1]);
     const vz2 = mul(vel[2], vel[2]);
-    buffer[6] = fromFixed(sqrtApprox(add(add(vxx2, vy2), vz2)));
+    buffer[6] = fromFixed(sqrtApprox(add(add(vx2, vy2), vz2)));
   }
 }
 
