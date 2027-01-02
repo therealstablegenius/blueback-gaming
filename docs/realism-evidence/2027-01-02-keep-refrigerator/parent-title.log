@@ -1,0 +1,13 @@
+✔ every house is won on its recorded tape, from both starts (420.618402ms)
+✔ standing still, or holding steady forever, never wins a house (153.260235ms)
+✔ the tales are Howard’s, word for word (0.637112ms)
+✔ every house has three truths, a thing, and its tale read as beats (1.600613ms)
+✔ the page ships every file it loads (0.982549ms)
+ℹ tests 5
+ℹ suites 0
+ℹ pass 5
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 914.948907

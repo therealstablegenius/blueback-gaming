@@ -1,0 +1,8 @@
+2027-01-02 read-only GET and redirect follow, before any branch write:
+200 https://bluebackgaming.com/
+200 https://bluebackgaming.com/casino-floor/kc-3d.html
+200 https://bluebackgaming.com/casino-floor/truth-ave.html
+200 https://bluebackgaming.com/africa/index.html
+200 https://bluebackgaming.com/big-blue/index.html
+200 https://bluebackgaming.com/casino-floor/the-things-we-keep.html
+HTTP reachability only; no map playability or WebGL recovery claim. Map worker observed disabled_manually.

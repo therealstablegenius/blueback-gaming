@@ -1,0 +1,22 @@
+{
+  "id": "keep-tale01-original-closed-refrigerator",
+  "scope": "existing fictional interior; decorative only, no geographic or map data",
+  "engine": "existing Three.js 0.170.0 MeshStandardMaterial + shared BoxGeometry",
+  "provenance": "Original procedural arrangement; no borrowed mesh, texture, vendor design, art or source code",
+  "referenceUse": "public manufacturer dimensions only; no imagery copied or redistributed",
+  "reference": "https://www.whirlpool.com/kitchen/refrigeration/refrigerators/top-freezer/p.whirlpool-29.5-inch-wide-top-freezer-refrigerator-with-total-coverage-cooling-19.3-cu.-ft.wrtx3119sw.html",
+  "dimensionMetres": [0.8, 1.8, 0.7],
+  "doorSeamMetres": 0.012,
+  "floorContactFeet": 4,
+  "rearClearanceMetres": 0.05,
+  "collision": "unchanged decorative-only; original climbable/nondecorative platforms untouched",
+  "assets": {"newFileGeometry": 0, "newTextureBytes": 0, "lodFiles": 0, "meshes": 14, "triangles": 168},
+  "materials": [
+    {"part": "cabinet", "color": "d8d4c8", "roughness": 0.5, "metalness": 0.02},
+    {"part": "doors", "color": "d8d4c8", "roughness": 0.32, "metalness": 0.02},
+    {"part": "seal and feet", "color": "343330", "roughness": 0.9, "metalness": 0},
+    {"part": "grips and mounts", "color": "858886", "roughness": 0.42, "metalness": 0.6}
+  ],
+  "quality": "same shared geometry each existing tier; existing phone shadow policy; no throughput claim",
+  "license": "original Blueback project code, no new third-party asset/license"
+}
