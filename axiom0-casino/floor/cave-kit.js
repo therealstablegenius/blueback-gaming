@@ -131,7 +131,32 @@ function stoneMaps(seed, size) {
     part(hip,sphereGeo,darkFur,0,.02,0,.29,.23,.22);
     part(torso,sphereGeo,fur,0,.35,0,.34,.44,.26);
     part(torso,sphereGeo,lightFur,0,.32,-.17,.23,.33,.15);
-    part(torso,boxGeo,harness,0,.32,.22,.49,.54,.26); // compact expedition pack
+    // Original expedition pack: padded shell, shallow outer compartment and compression webbing.
+    // Keep the entire visual kit inside the previous pack envelope (no collision/rig changes).
+    const pack=pivot(torso,0,.32,.22);
+    pack.name='expedition-pack';
+    const outline=new THREE.Shape();
+    outline.moveTo(-.36,-.42);outline.lineTo(.36,-.42);outline.quadraticCurveTo(.42,-.42,.42,-.36);
+    outline.lineTo(.42,.36);outline.quadraticCurveTo(.42,.42,.36,.42);
+    outline.lineTo(-.36,.42);outline.quadraticCurveTo(-.42,.42,-.42,.36);
+    outline.lineTo(-.42,-.36);outline.quadraticCurveTo(-.42,-.42,-.36,-.42);
+    const packGeo=new THREE.ExtrudeGeometry(outline,{depth:.84,bevelEnabled:true,bevelThickness:.08,
+      bevelSize:.08,bevelSegments:high?2:1,curveSegments:high?3:1,steps:1});
+    packGeo.center();packGeo.computeBoundingBox();
+    const packSize=packGeo.boundingBox.getSize(new THREE.Vector3());
+    packGeo.scale(1/packSize.x,1/packSize.y,1/packSize.z);
+    const packFabric=mat(0x50615a,.93),packEdge=mat(0x283c39,.94),packStrap=mat(0x796749,.92);
+    part(pack,packGeo,harness,0,0,-.025,.49,.54,.21);
+    part(pack,packGeo,packEdge,0,-.074,.068,.405,.30,.114);
+    part(pack,packGeo,packFabric,0,-.078,.086,.355,.25,.086);
+    part(pack,packGeo,packFabric,0,.182,.037,.426,.142,.165);
+    // Low/auto use the existing box batch; high preserves the same authored surface colours.
+    for(const side of [-1,1]){
+      part(pack,boxGeo,packStrap,side*.179,.035,.106,.035,.43,.026);
+      part(pack,boxGeo,metal,side*.179,.09,.121,.053,.043,.018);
+    }
+    part(pack,boxGeo,packEdge,0,.075,.117,.286,.020,.018); // recessed zipper tape
+    part(pack,boxGeo,metal,.105,.063,.126,.023,.04,.008); // pull tab
     part(torso,boxGeo,webbing,0,.08,0,.59,.07,.42);
     for(const side of [-1,1]){
       part(torso,boxGeo,webbing,side*.19,.32,-.23,.07,.58,.04);

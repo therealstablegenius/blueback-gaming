@@ -38,6 +38,36 @@ jobs:
         working-directory: engine/axiom
       - run: npm run test:engine
       - run: npm run test:visual
+      - name: Paired Cave Kit pack diagnostic (draft only)
+        if: github.head_ref == 'graphics/2026-12-25-cave-kit-pack'
+        run: |
+          set -o pipefail
+          lscpu | grep -E 'Architecture|Model name|^CPU\(s\):'
+          node -v
+          git fetch --no-tags --depth=1 origin 56f23f1203ba3a6fc240ee14dbca3e47d7718a13
+          git show FETCH_HEAD:axiom0-casino/floor/cave-kit.js > "$RUNNER_TEMP/kit-baseline.js"
+          test "$(git hash-object "$RUNNER_TEMP/kit-baseline.js")" = a06d5ee0a13e99c3e24118830129d37109dbadb8
+          test "$(git hash-object dist-casino/casino-floor/cave-kit.js)" = fae99a6bdb4076f4f8d772de44e7c430d885a3ac
+          export KIT_BASELINE_FILE="$RUNNER_TEMP/kit-baseline.js"
+          node --test deploy/test-cave-kit-pack.mjs
+          for spec in "desktop auto normal" "desktop high normal" "mobile low reduce"; do
+            read -r PROFILE QUALITY MOTION <<< "$spec"
+            export PROFILE QUALITY MOTION
+            export EVIDENCE_DIR="engine/axiom/visual-output/cave-kit-pack/$PROFILE-$QUALITY"
+            mkdir -p "$EVIDENCE_DIR"
+            node deploy/cave-kit-pack-pair.mjs | tee "$EVIDENCE_DIR/results.jsonl"
+          done
+      - name: Draft release and SaaS regression
+        if: github.head_ref == 'graphics/2026-12-25-cave-kit-pack'
+        run: |
+          npm run test:release
+          npm run test:saas
+      - uses: actions/upload-artifact@v4
+        if: always() && github.head_ref == 'graphics/2026-12-25-cave-kit-pack'
+        with:
+          name: cave-kit-pack-paired
+          path: engine/axiom/visual-output/cave-kit-pack
+          if-no-files-found: ignore
       - uses: actions/upload-artifact@v4
         if: failure()
         with:
