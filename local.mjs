@@ -9,6 +9,7 @@ import {DatabaseSync} from 'node:sqlite';
 import {MachineCore,SECURITY} from './src/machine.ts';
 import {kcToday} from './src/kc-today.ts';
 import {kcMap} from './src/kc-tiles.ts';
+import {kcRailroad} from './src/kc-railroad.ts';
 import {homesFeed} from './src/homes.ts';
 import {siteAssetPath,sitePagePolicy,assetCacheControl,siteRedirect,siteFrameOptions} from './src/site-assets.ts';
 const here=path.dirname(fileURLToPath(import.meta.url));
@@ -104,7 +105,7 @@ export function localServer(core,options={}){
    }
    const chunks=[];let n=0;for await(const c of req){n+=c.length;if(n>8192){res.writeHead(413);res.end();return;}chunks.push(c);}
    const body=chunks.length?Buffer.concat(chunks):undefined;
-   const r=((p==='/api/homes'||p.startsWith('/api/homes/'))&&await homesFeed(new Request(url,{method:req.method}),options.homes))||(p==='/api/kc-today'&&await kcToday(new Request(url,{method:req.method}),{fetch:options.todayFetch}))||(p.startsWith('/api/kc/')&&await kcMap(new Request(url,{method:req.method,headers,body}),{fetch:options.kcFetch,cache:options.kcCache,realKey:options.realKey||process.env.GOOGLE_TILES_KEY}))||await (tenant?.core||core).fetch(new Request(url,{method:req.method,headers,body}));res.writeHead(r.status,Object.fromEntries(r.headers));res.end(Buffer.from(await r.arrayBuffer()));
+   const r=((p==='/api/homes'||p.startsWith('/api/homes/'))&&await homesFeed(new Request(url,{method:req.method}),options.homes))||(p==='/api/kc-today'&&await kcToday(new Request(url,{method:req.method}),{fetch:options.todayFetch}))||(p.startsWith('/api/kc-railroad/')&&await kcRailroad(new Request(url,{method:req.method}),{fetch:options.railFetch||options.kcFetch,cache:options.kcCache}))||(p.startsWith('/api/kc/')&&await kcMap(new Request(url,{method:req.method,headers,body}),{fetch:options.kcFetch,cache:options.kcCache,realKey:options.realKey||process.env.GOOGLE_TILES_KEY}))||await (tenant?.core||core).fetch(new Request(url,{method:req.method,headers,body}));res.writeHead(r.status,Object.fromEntries(r.headers));res.end(Buffer.from(await r.arrayBuffer()));
   }catch(e){console.error(e);if(!res.headersSent)res.writeHead(500);res.end();}
  });
 }

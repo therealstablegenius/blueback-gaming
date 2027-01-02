@@ -14,6 +14,7 @@ import {outage} from './outage.ts';
 import {kcToday} from './kc-today.ts';
 import {kmkcAir} from './kmkc-air.mjs';
 import {kcRail} from './kc-rail.mjs';
+import {kcRailroad} from './kc-railroad.ts';
 import {ArenaHub} from './arena-hub.ts';
 import {Sh9Hub} from './sh9-hub.ts';
 import {DragHub} from './drag-hub.ts';
@@ -111,6 +112,7 @@ export default {
   }
   if(path==='/api/kmkc-air')return kmkcAir(request,env);
   if(path==='/api/kc-rail')return kcRail(request,env);
+  if(path.startsWith('/api/kc-railroad/'))return kcRailroad(request,{cache:(caches as any).default,waitUntil:ctx&&((p)=>ctx.waitUntil(p))});
   if(path==='/api/kc-today')return kcToday(request,{cache:(caches as any).default,waitUntil:ctx&&((p)=>ctx.waitUntil(p))});
   if(path==='/api/homes'||path.startsWith('/api/homes/'))return homesFeed(request,env.HOMES,{cache:(caches as any).default,waitUntil:ctx&&((p)=>ctx.waitUntil(p))});
   if(path.startsWith('/api/kc/'))return (await kcMap(request,{realKey:env.GOOGLE_TILES_KEY,cache:(caches as any).default,waitUntil:ctx&&((p)=>ctx.waitUntil(p))}))!;

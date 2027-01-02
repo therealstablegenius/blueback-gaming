@@ -478,3 +478,185 @@
     else if (tries2 > 150) clearInterval(timer2);
   }, 200);
 })();
+
+/* kc-premium-members.js — part 3: HRM Railroad member booking (Howard,
+ * 2027-01-01). A third guarded IIFE in the same pattern: a member books a
+ * passenger ride between main stations, a sleeper room on sleeper runs,
+ * or the party car for a leg — from the MEMBERS tab. Booking only: no
+ * money, no pricing, no tickets sold.
+ *
+ * CAPACITY RULE (Howard, 2027-01-01: "Up to 100 members at a time — in
+ * booking."): the cap lives in this booking layer. A train run takes up
+ * to 100 members booked in total, counted across all its passenger cars
+ * (coach, sleeper, cafe, lounge, party car combined). At 100 the run
+ * shows FULL and closed to further bookings — never a silent overbook.
+ * The KC Streetcar is fare-free and hop-on: no booking, and it never
+ * counts against the cap.
+ *
+ * Persistence is the member state this codebase actually has: local
+ * device storage, the same localStorage discipline as Parts 1–2 (the
+ * identity section syncs when signed in; bookings have no server store
+ * yet, so they live on this device — stated plainly in the section).
+ * The pure rules are canonical in kc-rail-core.js (addBooking /
+ * bookedMembers / MEMBER_CAPACITY, unit-tested); this tab applies the
+ * same rules to the same store (key kc-railroad-bookings-v1), which the
+ * railroad panel reads back for its bookings line. */
+(function () {
+  'use strict';
+  var KEY = 'kc-railroad-bookings-v1', CAP = 100;
+  var TRAINS_RR = [
+    { id: 'passenger', name: 'Blueback Limited', cars: ['coach', 'cafe', 'suite'] },
+    { id: 'grand', name: 'The Blueback Grand', cars: ['parlor', 'suite', 'diner', 'cafe', 'party', 'lounge', 'wellness'] }
+  ];
+  var STATIONS_RR = [
+    ['kc', 'Kansas City Union Station'], ['ind', 'Independence'], ['lees', 'Lee’s Summit'], ['jc', 'Jefferson City'],
+    ['hermann', 'Hermann'], ['wash', 'Washington'], ['kirk', 'Kirkwood'], ['stl', 'St. Louis Gateway'],
+    ['chi', 'Chicago Union Station'], ['okc', 'Oklahoma City Santa Fe Depot'], ['tulsa', 'Tulsa Union Station']
+  ];
+  var STYLE3 = [
+    '.premium-rail{border:1px solid rgba(201,162,39,.55);border-radius:14px;padding:18px;margin:0 0 16px;background:linear-gradient(165deg,rgba(201,162,39,.09),rgba(20,18,13,.6) 55%);box-shadow:inset 0 1px 0 rgba(232,199,102,.35)}',
+    '.premium-rail h3{margin:0 0 12px;font-size:11.5px;font-weight:700;letter-spacing:.16em;text-transform:uppercase;color:#e8c766}',
+    '.premium-rail .pr-note{font-size:13px;line-height:1.6;color:#ddd2b8;margin:0 0 14px}',
+    '.premium-rail label{display:block;font-size:12px;font-weight:700;letter-spacing:.08em;text-transform:uppercase;color:#a99e86;margin:10px 0 5px}',
+    '.premium-rail select{width:100%;box-sizing:border-box;background:#171410;border:1px solid rgba(201,162,39,.4);border-radius:10px;color:#f3ead8;font-size:14.5px;padding:11px 12px}',
+    '.premium-rail .pr-book{margin-top:14px;width:100%;background:rgba(201,162,39,.14);color:#f3ead8;border:1px solid #c9a227;border-radius:12px;padding:13px 16px;font-size:14.5px;font-weight:600;cursor:pointer}',
+    '.premium-rail .pr-book:hover{background:rgba(201,162,39,.22)}',
+    '.premium-rail .pr-book:disabled{opacity:.55;cursor:default}',
+    '.premium-rail .pr-status{font-size:12.5px;line-height:1.55;color:#e8c766;margin:12px 0 0;min-height:1.2em}',
+    '.premium-rail .pr-count{font-size:13px;line-height:1.55;color:#f3ead8;margin:10px 0 0}',
+    '.premium-rail .pr-full{color:#ffb3aa;font-weight:700}',
+    '.premium-rail h4{margin:18px 0 8px;font-size:11px;font-weight:700;letter-spacing:.14em;text-transform:uppercase;color:#a99e86}',
+    '.premium-rail .pr-row{border-top:1px solid rgba(243,234,216,.1);padding:9px 0;font-size:13px;line-height:1.5;color:#ddd2b8;display:flex;justify-content:space-between;gap:10px;align-items:center}',
+    '.premium-rail .pr-row .pr-cancel{background:none;border:1px solid rgba(201,162,39,.5);color:#e8c766;border-radius:8px;padding:5px 10px;cursor:pointer;font-size:12px}',
+    '.premium-rail .pr-empty{font-size:13px;line-height:1.55;color:#a99e86;margin:4px 0 0}'
+  ].join('\n');
+
+  function el(tag, cls, text) {
+    var n = document.createElement(tag);
+    if (cls) n.className = cls;
+    if (text !== undefined) n.textContent = text;
+    return n;
+  }
+  function load() {
+    try { var raw = window.localStorage.getItem(KEY); var v = raw ? JSON.parse(raw) : []; return Array.isArray(v) ? v : []; }
+    catch (e) { return []; }
+  }
+  function save(list) { try { window.localStorage.setItem(KEY, JSON.stringify(list)); } catch (e) {} }
+  function trainOf(id) { for (var i = 0; i < TRAINS_RR.length; i++) if (TRAINS_RR[i].id === id) return TRAINS_RR[i]; return null; }
+  function stationName(id) { for (var i = 0; i < STATIONS_RR.length; i++) if (STATIONS_RR[i][0] === id) return STATIONS_RR[i][1]; return id; }
+  function bookedMembers(list, train) {
+    return list.filter(function (b) { return b && b.train === train; })
+      .reduce(function (n, b) { return n + Math.max(1, b.members || 1); }, 0);
+  }
+  /* The same rules as kc-rail-core.js addBooking. Returns a reason string, or null when the booking is good. */
+  function refusal(list, b) {
+    var t = trainOf(b.train);
+    if (!t) return 'That train does not take bookings.';
+    if (b.from === b.to) return 'Pick two different stations — a ride needs a start and a finish.';
+    if (b.kind === 'sleeper' && t.cars.indexOf('suite') < 0) return 'That train carries no sleeper car on this run.';
+    if (b.kind === 'party' && t.cars.indexOf('party') < 0) return 'The party car rides on The Blueback Grand only.';
+    if (bookedMembers(list, b.train) + b.members > CAP) return 'full';
+    return null;
+  }
+
+  function bootRail() {
+    try {
+      var body = document.querySelector('#members [data-members-body]');
+      if (!body || document.getElementById('premium-rail')) return;
+
+      var style = el('style'); style.textContent = STYLE3; document.head.appendChild(style);
+      var section = el('section', 'premium-rail'); section.id = 'premium-rail';
+      section.appendChild(el('h3', null, 'HRM Railroad — book your ride'));
+      section.appendChild(el('p', 'pr-note',
+        'Members ride the railroad. Book a seat between main stations, a sleeper room on a sleeper run, ' +
+        'or the party car for a leg (its screens play Blueback TV). Every passenger run carries a cafe car — ' +
+        'its screens play Mandingo Wave videos. Up to 100 members ride a train at a time, counted across all ' +
+        'its cars; at 100 the run is full and bookings close. Booking only — no fares, nothing is charged. ' +
+        'The KC Streetcar is fare-free and hop-on: no booking, and it never counts against the 100. ' +
+        'Bookings live on this device, like the rest of your member state here.'));
+
+      function select(id, options) {
+        var s = el('select'); s.id = id;
+        options.forEach(function (o) { var op = el('option', null, o[1]); op.value = o[0]; s.appendChild(op); });
+        return s;
+      }
+      section.appendChild(el('label', null, 'Train'));
+      var trainSel = select('premium-rail-train', TRAINS_RR.map(function (t) { return [t.id, t.name]; }));
+      section.appendChild(trainSel);
+      section.appendChild(el('label', null, 'From'));
+      var fromSel = select('premium-rail-from', STATIONS_RR);
+      section.appendChild(fromSel);
+      section.appendChild(el('label', null, 'To'));
+      var toSel = select('premium-rail-to', STATIONS_RR); toSel.value = 'stl';
+      section.appendChild(toSel);
+      section.appendChild(el('label', null, 'What are you booking?'));
+      var kindSel = select('premium-rail-kind', [['ride', 'A passenger ride (seat)'], ['sleeper', 'A sleeper room'], ['party', 'The party car — for this leg']]);
+      section.appendChild(kindSel);
+      section.appendChild(el('label', null, 'Members in your party'));
+      var sizeSel = select('premium-rail-size', [1, 2, 3, 4, 5, 6].map(function (n) { return [String(n), String(n)]; }));
+      section.appendChild(sizeSel);
+
+      var count = el('p', 'pr-count'); section.appendChild(count);
+      var bookBtn = el('button', 'pr-book', 'Book it'); bookBtn.type = 'button'; section.appendChild(bookBtn);
+      var status = el('p', 'pr-status'); status.id = 'premium-rail-status'; section.appendChild(status);
+      section.appendChild(el('h4', null, 'Your bookings'));
+      var mine = el('div'); mine.id = 'premium-rail-mine'; section.appendChild(mine);
+
+      var anchor = document.getElementById('premium-exchange') || document.getElementById('premium-identity');
+      if (anchor && anchor.parentNode === body) body.insertBefore(section, anchor.nextSibling);
+      else body.insertBefore(section, body.firstChild);
+
+      function render() {
+        var list = load(), n = bookedMembers(list, trainSel.value), full = n >= CAP;
+        count.textContent = '';
+        count.appendChild(document.createTextNode(trainOf(trainSel.value).name + ': ' + n + ' / ' + CAP + ' members booked'));
+        if (full) { var f = el('span', 'pr-full', ' — FULL. Bookings are closed for this run; try the other train.'); count.appendChild(f); }
+        bookBtn.disabled = full;
+        bookBtn.textContent = full ? 'This run is full' : 'Book it';
+        mine.textContent = '';
+        if (!list.length) { mine.appendChild(el('p', 'pr-empty', 'No bookings yet. Your rides, sleeper rooms and party car legs will wait here.')); return; }
+        list.slice().reverse().forEach(function (b) {
+          var row = el('div', 'pr-row');
+          var kindLabel = b.kind === 'sleeper' ? 'Sleeper room' : b.kind === 'party' ? 'Party car' : 'Ride';
+          var txt = el('span', null, kindLabel + ' · ' + (trainOf(b.train) ? trainOf(b.train).name : b.train) + ' · ' +
+            stationName(b.from) + ' → ' + stationName(b.to) + ' · ' + Math.max(1, b.members || 1) + ' member' + ((b.members || 1) > 1 ? 's' : ''));
+          row.appendChild(txt);
+          var cancel = el('button', 'pr-cancel', 'Cancel'); cancel.type = 'button';
+          cancel.addEventListener('click', function () {
+            save(load().filter(function (x) { return x.id !== b.id; }));
+            status.textContent = 'Booking cancelled — those seats are open again.';
+            render();
+          });
+          row.appendChild(cancel);
+          mine.appendChild(row);
+        });
+      }
+      trainSel.addEventListener('change', render);
+      bookBtn.addEventListener('click', function () {
+        var b = {
+          train: trainSel.value, kind: kindSel.value, from: fromSel.value, to: toSel.value,
+          members: parseInt(sizeSel.value, 10) || 1,
+          id: 'bk' + Date.now().toString(36) + Math.floor(Math.random() * 1e4).toString(36),
+          at: new Date().toISOString()
+        };
+        var list = load(), why = refusal(list, b);
+        if (why === 'full') { status.textContent = 'That run is full — 100 members are booked. Bookings are closed for it; try the other train.'; render(); return; }
+        if (why) { status.textContent = why; return; }
+        list.push(b); save(list);
+        status.textContent = 'Booked. ' + bookedMembers(list, b.train) + ' of ' + CAP + ' member places taken on ' + trainOf(b.train).name + '.';
+        render();
+      });
+      render();
+    } catch (e) {
+      if (window.console && console.warn) console.warn('premium railroad booking skipped:', e);
+    }
+  }
+
+  var tries3 = 0;
+  var timer3 = setInterval(function () {
+    tries3++;
+    var body = document.querySelector('#members [data-members-body]');
+    if (body && (body.children.length || tries3 > 40)) { clearInterval(timer3); bootRail(); }
+    else if (tries3 > 150) clearInterval(timer3);
+  }, 200);
+})();
