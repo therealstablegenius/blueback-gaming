@@ -1,0 +1,32 @@
+# ALONE · original folded medical-room cover — reserve only
+
+**HOLD — no merge, deploy, rollback, production write, map or offline geographic expansion.** Exact child of [#302](https://github.com/therealstablegenius/blueback-gaming/pull/302) at `1efe5a0ae8c35a799a70cfcc0a86533f12c8cac7`. Active scope: only the static cover in the already authored Level 3 fictional medical room. Current main is not the baseline: the earlier grounded-bed revision is intentionally preserved. This is not a medical device, clinical training, assistive interface, or cloth dynamics simulation.
+
+The previous cover was a flat 26 mm rounded slab. Original geometry now has two irregular raised ridges with tapered edges and continuous, transformed normals. The bottom remains at the mattress height, without adding a new mesh, texture, draw batch, shader, or per-frame work. The 1.08 × 0.82 m nominal footprint and original steel, rubber, enamel, mattress, pillow, blanket weave, wheel placement, four floor contacts and bed pose are retained. No collision, narrative, camera, input, save, dialogue, audio, shared story engine or geographic data edited. Prior blanket surface stays below pillow/endboard height. Existing mattress tessellation still leaves small edge gaps; this pass reduces, not eliminates, them.
+
+| Native geometry measure (m converted to mm where noted) | Parent | Candidate |
+|---|---:|---:|
+| Maximum cross-section relief, mobile / medium / high | 2.39 / 1.62 / 0.44 mm (bevel) | 29.92 / 29.94 / 30.23 mm |
+| Difference between central valley and both crests, medium | 0 / 0 mm | 22.67 / 22.36 mm |
+| Maximum underside gap, 25 rays per quality tier, mobile | 15.34 mm | 11.82 mm |
+| Medium maximum gap | 11.41 mm | 8.95 mm |
+| High maximum gap | 4.74 mm | 3.81 mm |
+| Renderable bed triangles, mobile / medium / high | 912 / 1,616 / 3,276 | 1,788 / 3,364 / 6,236 |
+| Mesh batches | 8 | 8 |
+| New textures, external assets or runtime dependencies | 0 | 0 |
+
+75 paired contact samples do not worsen; 21 non-cover mesh and material fingerprints (7 per tier) identical, including geometry/index, instance transform, materials and texture data. Original cover material, pose, roughness .93, metalness 0 and its two cloth texture maps unchanged. All tested normals unit length and triangle areas nonzero. Existing material texture base bytes remain 8192/32768/131072 (mobile/medium/high). Three CPU mesh geometry is exact r170, Git blob 6bc781491ae24ffd29ee22c8f019cdb67c2c61b7, fetched from official r170 source only for tests; no vendored code in the commit. Asset triangulation is original, not a third-party model.
+
+## Reference and limits
+
+Viewed the public-domain [NCI photograph, Diane A. Reid, ID 3860, 2004-11-15](https://commons.wikimedia.org/wiki/File:Patient_room_with_hospital_bed.jpg), via Commons record and thumbnail; Commons gives no reuse restrictions and asks source credit. Actual imagery shows irregular soft folds and side drape, not a hard planar slab. This fictional compact cover approximates the former in a restrained arrangement; it intentionally does not hang over the sides, to preserve the bed envelope. No photograph, branding, hardware design, other model, texture, or protected music copied or redistributed. The source NCI detail page was inaccessible; Commons licensing and attribution were examined. Earlier dimensional mattress references remain in #302 provenance; fold height is creative geometry, not measured from the photo. No clinical or physical validation.
+
+## Evidence and reproduction
+
+- Exact parent file blob `6ade4d7b8018e1ddfe4cb558842d207913b1656f`. Native Node 24: inherited bed checks 3/3 both, anthology script/route/saga checks 8/8 both, new tier checks parent 3/6 (intentional red: missing folds), candidate 6/6. Combined 14/17 → 17/17. Actual mesh checks and contact comparison `node tests/realism/alone-folds-pair.mjs <parent> <candidate>`. Syntax and Python compile passed; temporary harness-only `floor/package.json` set module type for Node; not tracked. Full production build and full game not run locally.
+- Paired identical-camera Blender 4.3.2 geometry diagnostic, native Three vertex/index/normal export, original linear material colors and roughness/metalness only, neutral identical lighting. [Full bed before](render/bed-before.jpg) / [after](render/bed-after.jpg); [cover close before](render/fold-before.jpg) / [after](render/fold-after.jpg). Both pairs reviewed: two folds are visible close up, subtle at full-bed distance. No gameplay or runtime renderer claim; diagnostic lacks existing original texture and uses its own lights and floor. CPU rendering is not a hardware FPS measurement.
+- Local Chromium launch failed before navigation (underlying executable missing, exit 127). Added strictly exact-branch push-only read-only paired gate for desktop 960×540 and emulated touch 390×844: actual offline ALONE resume into medical room, matching viewport/camera, movement/USE, saga and save, no external requests, simulated offline missing APIs, paired DooBeFlunkin scope; inherited fixture accelerates dialogue, uses synthetic save and scripted camera/marker placement, muted audio. CI also requested existing anthology and sandbox-only casino core/demo as regression. No medical assistive interface, actual audible playback, physical touchscreen, GPU or release readiness claim. No new gameplay or map test fixture imported.
+- Read-only route GETs 200 (redirects followed) for KC-3D, Truth Ave, Africa, Big Blue and THE DON. HTTP status does not establish full live map boot. Current main e4ca6ac7f8a6984d970151294a93c9fdd2d7e9bf; 26 current main / 23 parent workflow definitions inspected; candidate branch matches none of the deploy/voice/map triggers; map worker disabled_manually; no in-progress or queued runs at inspection. The only new push workflow reads content, creates local test fixtures/artifacts, and never deploys. Prior #803 Crossroads paired CI succeeded, not independently rerun here.
+- Dedicated THE DON branch 1c87fde006311308057cfebc6186f38cb372e8e6 and #800 reserve have identical 32/32 narration entries, 29 original recorded files and prior 201-cue backlog; no newly approved recording supplied. No narration editing or playback this run. No aerospace import or map asset acquisition. Reserve only.
+
+[Coverage ledger](coverage.md) · [Provenance](asset-provenance.json) · [Candidate tests](candidate-tests.log) · [Parent negative control](parent-tests.log) · [Paired identity/contact](pair.log).

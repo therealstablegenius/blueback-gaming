@@ -1,0 +1,101 @@
+name: ALONE folded cover paired reserve QA
+on:
+  push:
+    branches: ['realism/alone-folds-20270102-0247']
+permissions:
+  contents: read
+concurrency:
+  group: alone-folds-reserve-${{ github.ref }}
+  cancel-in-progress: true
+jobs:
+  paired:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 25
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: ${{ github.sha }}
+          filter: blob:none
+          persist-credentials: false
+          sparse-checkout-cone-mode: false
+          sparse-checkout: |
+            /axiom0-casino/floor/*.js
+            /axiom0-casino/floor/*.html
+            /axiom0-casino/floor/*.css
+            /axiom0-casino/floor/*.json
+            /axiom0-casino/package.json
+            /axiom0-casino/deploy-bluebackgaming.py
+            /axiom0-casino/specs/reference/RackSignalEdge.tsx
+            /axiom0-casino/floor/hrm-opening.mp4
+            /axiom0-casino/src/
+            /axiom0-casino/test/
+            /docs/scripts/alone/
+            /docs/scripts/slaughterhaus-8/
+            /docs/scripts/magic-girl-black/
+            /docs/scripts/doobeflunkin/
+            /docs/scripts/the-gay-area/
+            /test-misfits.mjs
+            /tools/script-book.mjs
+            /tests/realism/alone-bed.test.mjs
+            /tests/realism/alone-blanket.test.mjs
+            /tests/realism/alone-folds-browser.py
+            /tests/realism/alone-folds-pair.mjs
+            /deploy/build-casino.mjs
+            /src/site-assets.ts
+            /public/index.html
+            /public/casino-audio.js
+            /public/media/blueback-opening.mp4
+            /package.json
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '24'
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: Scoped test dependencies
+        run: |
+          npm install --prefix "$RUNNER_TEMP/alone-deps" --ignore-scripts --no-audit --no-fund three@0.170.0
+          python -m pip install playwright==1.62.0
+          python -m playwright install --with-deps chromium
+      - name: Verify exact parent and candidate scope
+        env:
+          BASE: '1efe5a0ae8c35a799a70cfcc0a86533f12c8cac7'
+        run: |
+          set -euo pipefail
+          test "$(git rev-parse HEAD)" = "$GITHUB_SHA"
+          git fetch --no-tags --depth=1 origin "$BASE"
+          test "$(git rev-parse "$BASE")" = "$BASE"
+          test "$(git diff --name-only "$BASE" HEAD -- axiom0-casino)" = axiom0-casino/floor/alone-medical-bed.js
+          mkdir -p "$RUNNER_TEMP/parent" "$RUNNER_TEMP/evidence" before
+          cp -a axiom0-casino docs deploy src tests public tools test-misfits.mjs package.json "$RUNNER_TEMP/parent/"
+          git show "$BASE:axiom0-casino/floor/alone-medical-bed.js" > "$RUNNER_TEMP/parent/axiom0-casino/floor/alone-medical-bed.js"
+          test "$(git hash-object "$RUNNER_TEMP/parent/axiom0-casino/floor/alone-medical-bed.js")" = 6ade4d7b8018e1ddfe4cb558842d207913b1656f
+          for root in "$RUNNER_TEMP/parent" "$GITHUB_WORKSPACE"; do
+            cp "$RUNNER_TEMP/alone-deps/node_modules/three/build/three.module.js" "$root/axiom0-casino/floor/three.module.js"
+            test "$(git hash-object "$root/axiom0-casino/floor/three.module.js")" = 6bc781491ae24ffd29ee22c8f019cdb67c2c61b7
+            printf '{"type":"module"}\n' > "$root/axiom0-casino/floor/package.json"
+          done
+          cp -a "$RUNNER_TEMP/parent/axiom0-casino/floor" before/floor
+      - name: Paired native, anthology and sandbox-core regressions
+        run: |
+          set -euo pipefail
+          (cd "$RUNNER_TEMP/parent" && node --test test-misfits.mjs tests/realism/alone-bed.test.mjs) | tee "$RUNNER_TEMP/evidence/parent-existing.log"
+          set +e
+          (cd "$RUNNER_TEMP/parent" && node --test tests/realism/alone-blanket.test.mjs) > "$RUNNER_TEMP/evidence/parent-negative.log" 2>&1
+          rc=$?
+          set -e
+          test "$rc" = 1
+          grep -F 'both folds have visible relief' "$RUNNER_TEMP/evidence/parent-negative.log"
+          node --test test-misfits.mjs tests/realism/alone-bed.test.mjs tests/realism/alone-blanket.test.mjs | tee "$RUNNER_TEMP/evidence/candidate-tests.log"
+          node tests/realism/alone-folds-pair.mjs "$RUNNER_TEMP/parent" . | tee "$RUNNER_TEMP/evidence/pair.log"
+          rm axiom0-casino/floor/package.json
+          (cd axiom0-casino && npm test && node src/demo.js) > "$RUNNER_TEMP/evidence/sandbox-core.log"
+      - name: Paired actual ALONE medical room and unaffected classroom
+        env:
+          ALONE_EVIDENCE: ${{ runner.temp }}/evidence
+        run: python tests/realism/alone-folds-browser.py
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: alone-folds-${{ github.sha }}
+          path: ${{ runner.temp }}/evidence

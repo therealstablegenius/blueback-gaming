@@ -1,0 +1,78 @@
+tier triangles: 912, 1616, 3276
+✔ all tiers stay inside prior footprint and have four genuinely grounded wheels (45.221367ms)
+✔ tiered geometry and procedural PBR textures have bounded cost and stage-safe material reuse (25.75148ms)
+✔ only ALONE clinic dispatch opts into the new module; original placeholder remains for other games (0.910812ms)
+mobile {"peakA":0.8260000002682208,"peakB":0.8260000002682208,"valley":0.8260000002682208,"relief":0.0023881407212038575,"bounds":[[-0.19956222534179685,0.799999999731779,-0.40956220030784607],[0.879562225341797,0.8260000002682208,0.40956220030784607]]}
+mobile 108 blanket triangles, 912 total bed triangles
+medium {"peakA":0.8260000002682208,"peakB":0.8260000002682208,"valley":0.8260000002682208,"relief":0.001620641186806493,"bounds":[[-0.19989475965499875,0.799999999731779,-0.409894734621048],[0.8798947596549989,0.8260000002682208,0.409894734621048]]}
+medium 300 blanket triangles, 1616 total bed triangles
+high {"peakA":0.8260000002682208,"peakB":0.8260000002682208,"valley":0.8260000002682208,"relief":0.00044384324493762506,"bounds":[[-0.2000000214576721,0.799999999731779,-0.4099999964237213],[0.8800000214576722,0.8260000002682208,0.4099999964237213]]}
+high 768 blanket triangles, 3276 total bed triangles
+✖ mobile: cloth relief has two distinct raised folds, continuous support and stable footprint (30.852802ms)
+✔ mobile: finite unit normals, nondegenerate triangles and stable material budget (8.16874ms)
+✖ medium: cloth relief has two distinct raised folds, continuous support and stable footprint (12.86289ms)
+✔ medium: finite unit normals, nondegenerate triangles and stable material budget (8.690649ms)
+✖ high: cloth relief has two distinct raised folds, continuous support and stable footprint (11.632582ms)
+✔ high: finite unit normals, nondegenerate triangles and stable material budget (3.556997ms)
+ℹ tests 9
+ℹ suites 0
+ℹ pass 6
+ℹ fail 3
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 298.577766
+
+✖ failing tests:
+
+test at tests/realism/alone-blanket.test.mjs:22:3
+✖ mobile: cloth relief has two distinct raised folds, continuous support and stable footprint (30.852802ms)
+  AssertionError [ERR_ASSERTION]: both folds have visible relief
+      at TestContext.<anonymous> (file:///workspace/scratch/57127fb96e00/parent/tests/realism/alone-blanket.test.mjs:35:12)
+      at Test.runInAsyncScope (node:internal/test_runner/test:882:14)
+      at Test.run (node:internal/test_runner/test:1432:25)
+      at Test.start (node:internal/test_runner/test:1292:17)
+      at startSubtestAfterBootstrap (node:internal/test_runner/harness:358:17) {
+    generatedMessage: false,
+    code: 'ERR_ASSERTION',
+    actual: false,
+    expected: true,
+    operator: '==',
+    diff: 'simple'
+  }
+
+test at tests/realism/alone-blanket.test.mjs:22:3
+✖ medium: cloth relief has two distinct raised folds, continuous support and stable footprint (12.86289ms)
+  AssertionError [ERR_ASSERTION]: both folds have visible relief
+      at TestContext.<anonymous> (file:///workspace/scratch/57127fb96e00/parent/tests/realism/alone-blanket.test.mjs:35:12)
+      at Test.runInAsyncScope (node:internal/test_runner/test:882:14)
+      at Test.run (node:internal/test_runner/test:1432:25)
+      at Test.processPendingSubtests (node:internal/test_runner/test:1004:18)
+      at Test.postRun (node:internal/test_runner/test:1572:19)
+      at Test.run (node:internal/test_runner/test:1497:12)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:1004:7) {
+    generatedMessage: false,
+    code: 'ERR_ASSERTION',
+    actual: false,
+    expected: true,
+    operator: '==',
+    diff: 'simple'
+  }
+
+test at tests/realism/alone-blanket.test.mjs:22:3
+✖ high: cloth relief has two distinct raised folds, continuous support and stable footprint (11.632582ms)
+  AssertionError [ERR_ASSERTION]: both folds have visible relief
+      at TestContext.<anonymous> (file:///workspace/scratch/57127fb96e00/parent/tests/realism/alone-blanket.test.mjs:35:12)
+      at Test.runInAsyncScope (node:internal/test_runner/test:882:14)
+      at Test.run (node:internal/test_runner/test:1432:25)
+      at Test.processPendingSubtests (node:internal/test_runner/test:1004:18)
+      at Test.postRun (node:internal/test_runner/test:1572:19)
+      at Test.run (node:internal/test_runner/test:1497:12)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:1004:7) {
+    generatedMessage: false,
+    code: 'ERR_ASSERTION',
+    actual: false,
+    expected: true,
+    operator: '==',
+    diff: 'simple'
+  }

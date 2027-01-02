@@ -7,9 +7,9 @@
 import * as THREE from './three.module.js';
 
 const TIERS = Object.freeze({
-  mobile: { subdivisions: 3, wheelSides: 10, texture: 32 },
-  medium: { subdivisions: 5, wheelSides: 16, texture: 64 },
-  high: { subdivisions: 8, wheelSides: 24, texture: 128 },
+  mobile: { subdivisions: 3, wheelSides: 10, texture: 32, blanket: [14, 3, 12] },
+  medium: { subdivisions: 5, wheelSides: 16, texture: 64, blanket: [20, 4, 18] },
+  high: { subdivisions: 8, wheelSides: 24, texture: 128, blanket: [28, 5, 24] },
 });
 export const BED_SIZE = Object.freeze({ length: 2, width: .9, mattressTop: .80, wheelRadius: .0625 });
 const materialsByTier = new Map();
@@ -59,7 +59,8 @@ function materials(tier, spec) {
 // from another game's asset pipeline. Geometries are per room because the
 // story-kit stage teardown disposes geometries; materials are cached per tier.
 function rounded(w,h,d,r,n) {
-  const geo = new THREE.BoxGeometry(w,h,d,n,n,n);
+  const segments = Array.isArray(n) ? n : [n,n,n];
+  const geo = new THREE.BoxGeometry(w,h,d,...segments);
   const pos = geo.attributes.position, norm = geo.attributes.normal;
   const hx=w/2-r, hy=h/2-r, hz=d/2-r;
   const clamp=(a,b)=>Math.max(-b,Math.min(b,a));
@@ -90,6 +91,37 @@ function batch(group,name,geo,mat,instances) {
 function soft(group,name,mat,w,h,d,r,x,y,z,n) {
   const mesh=new THREE.Mesh(rounded(w,h,d,r,n),mat);
   mesh.name='alone-bed-'+name;mesh.position.set(x,y,z);group.add(mesh);
+}
+// Original folded cover, not a patient-contact or medical-device model.
+// Positive relief fades to zero at the perimeter, leaving the underside on
+// the mattress. Transform normals by the deformation Jacobian so the light
+// follows the cloth folds rather than the previous flat capsule shading.
+function blanketGeometry(segments) {
+  const w=1.08,h=.026,d=.82,geo=rounded(w,h,d,.012,segments);
+  const pos=geo.attributes.position,norm=geo.attributes.normal;
+  const lift=(x,z)=>{
+    const u=x/(w/2),v=z/(d/2);
+    const envelope=Math.pow(Math.max(0,Math.cos(Math.PI*u/2)),2)*
+      Math.pow(Math.max(0,Math.cos(Math.PI*v/2)),2);
+    const a=(z+.155-.055*Math.sin(Math.PI*u))/ .070;
+    const b=(z-.125+.04*Math.cos(Math.PI*u))/ .085;
+    return envelope*(.043*Math.exp(-a*a)+.034*Math.exp(-b*b));
+  };
+  const e=.0001;
+  for(let i=0;i<pos.count;i++){
+    const x=pos.getX(i),y=pos.getY(i),z=pos.getZ(i);
+    const t=THREE.MathUtils.clamp((y+h/2)/h,0,1), k=t*t*(3-2*t);
+    const f=lift(x,z), dx=k*(lift(x+e,z)-lift(x-e,z))/(2*e);
+    const dz=k*(lift(x,z+e)-lift(x,z-e))/(2*e);
+    const dy=1+6*t*(1-t)*f/h;
+    const ny=norm.getY(i)/dy, nx=norm.getX(i)-dx*ny,nz=norm.getZ(i)-dz*ny;
+    const len=Math.hypot(nx,ny,nz);
+    pos.setY(i,y+k*f);
+    norm.setXYZ(i,nx/len,ny/len,nz/len);
+  }
+  pos.needsUpdate=true;norm.needsUpdate=true;
+  geo.computeBoundingBox();geo.computeBoundingSphere();
+  return geo;
 }
 export function buildMedicalBed(tier='medium') {
   const spec=TIERS[tier];
@@ -128,6 +160,7 @@ export function buildMedicalBed(tier='medium') {
   batch(g,'hubs',new THREE.CylinderGeometry(.027,.027,.05,sides),m.steel,hubs);
   soft(g,'mattress',m.mattress,1.86,.15,.86,.035,0,.725,0,spec.subdivisions);
   soft(g,'pillow',m.pillow,.43,.105,.62,.048,-.64,.8525,0,spec.subdivisions);
-  soft(g,'blanket',m.blanket,1.08,.026,.82,.012,.34,.813,0,spec.subdivisions);
+  const cover=new THREE.Mesh(blanketGeometry(spec.blanket),m.blanket);
+  cover.name='alone-bed-blanket';cover.position.set(.34,.813,0);g.add(cover);
   return g;
 }

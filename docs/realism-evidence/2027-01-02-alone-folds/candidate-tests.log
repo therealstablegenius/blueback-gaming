@@ -1,0 +1,27 @@
+tier triangles: 1788, 3364, 6236
+✔ all tiers stay inside prior footprint and have four genuinely grounded wheels (57.315244ms)
+✔ tiered geometry and procedural PBR textures have bounded cost and stage-safe material reuse (25.486899ms)
+✔ only ALONE clinic dispatch opts into the new module; original placeholder remains for other games (0.699725ms)
+mobile {"peakA":0.8559427891375613,"peakB":0.8558350418473033,"valley":0.8367620567246707,"relief":0.02992273397002676,"bounds":[[-0.19956222534179685,0.799999999731779,-0.40956220030784607],[0.879562225341797,0.8565274764895439,0.40956220030784607]]}
+mobile { maxGap: 0.011821922173256394, centerGap: 0.004618433727947013 }
+mobile 984 blanket triangles, 1788 total bed triangles
+medium {"peakA":0.8559468705461064,"peakB":0.8556447882221581,"valley":0.8332811112014746,"relief":0.029944871749913782,"bounds":[[-0.2000000214576721,0.799999999731779,-0.4099999964237213],[0.8800000214576722,0.8574738417863845,0.4099999964237213]]}
+medium { maxGap: 0.008952918230856421, centerGap: 0.00034005308928597433 }
+medium 2048 blanket triangles, 3364 total bed triangles
+high {"peakA":0.855964689662106,"peakB":0.856236537040336,"valley":0.8332096057472185,"relief":0.030233107414693094,"bounds":[[-0.19989475965499875,0.799999999731779,-0.409894734621048],[0.8798947596549989,0.8576315594017505,0.409894734621048]]}
+high { maxGap: 0.00380532674195988, centerGap: 0 }
+high 3728 blanket triangles, 6236 total bed triangles
+✔ mobile: cloth relief has two distinct raised folds, continuous support and stable footprint (53.107624ms)
+✔ mobile: finite unit normals, nondegenerate triangles and stable material budget (7.554667ms)
+✔ medium: cloth relief has two distinct raised folds, continuous support and stable footprint (21.866264ms)
+✔ medium: finite unit normals, nondegenerate triangles and stable material budget (5.856944ms)
+✔ high: cloth relief has two distinct raised folds, continuous support and stable footprint (91.998913ms)
+✔ high: finite unit normals, nondegenerate triangles and stable material budget (12.205085ms)
+ℹ tests 9
+ℹ suites 0
+ℹ pass 9
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 430.187208

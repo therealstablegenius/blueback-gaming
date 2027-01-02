@@ -1,0 +1,19 @@
+{
+  "asset": "ALONE original fictional folded bed cover",
+  "source": "Blueback original procedural geometry derived from prior original ALONE bed, parent 1efe5a0ae8c35a799a70cfcc0a86533f12c8cac7",
+  "rights": "new original Blueback code and geometry; no reference image or proprietary material redistributed",
+  "reference": {
+    "title": "Patient room with hospital bed, National Cancer Institute ID 3860",
+    "author": "Diane A. Reid",
+    "date": "2004-11-15",
+    "url": "https://commons.wikimedia.org/wiki/File:Patient_room_with_hospital_bed.jpg",
+    "rights": "Commons record public domain, no reuse restrictions, credit source; qualitative visual reference only, source NCI detail unavailable",
+    "comparison": "Actual bedside fabric has soft folds and side drape; original fictional asset has two shallow ridges, constrained to existing bed envelope, no reproduction of equipment or trademarks."
+  },
+  "units": "metres",
+  "geometry": {"nominalCoverLength":1.08,"nominalCoverWidth":0.82,"baseThickness":0.026,"bottomY":0.8,"centralReliefMm":[29.92,29.94,30.23],"qualityTiers":["mobile","medium","high"],"coverTriangles":[984,2048,3728],"bedTriangles":[1788,3364,6236],"bedDrawBatches":8},
+  "materials": {"existingRoughness":0.93,"metalness":0,"textureResolutionPerExistingMap":[32,64,128],"newTextureBytes":0,"normal":"jacobian transformed analytic original rounded normals"},
+  "collision": "unchanged original room perimeter and game interaction; no new collision or clinical use",
+  "tested": "native Three r170 geometry, 75 paired contact rays, 21 preserved other mesh fingerprints, 4 paired Blender diagnostics; exact-head browser gate requested",
+  "restrictions": "no merge, deploy, map expansion, shared gameplay change, audio change or production writes"
+}
