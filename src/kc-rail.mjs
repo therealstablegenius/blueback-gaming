@@ -11,24 +11,36 @@ export function normalizeRail(raw,now,attribution,mode){
     seen.add(p.id);tracks.push({id:p.id,kind:'streetcar',lat:p.lat,lon:p.lon,heading_deg:p.heading_deg,ts_ms:p.ts_ms,speed_mps:number(p.speed_mps,0,55)?p.speed_mps:null,source:mode});
     if(tracks.length>=LIMIT)break;
   }
-  return {...frame('AVAILABLE',now,mode,attribution),tracks};
+  return {...frame('AVAILABLE',now,mode,attribution),at:raw.at,tracks};
+}
+// Preserve the original snapshot and per-vehicle timestamps. Re-check both
+// on each response, including waiting callers and older cached observations.
+function freshAtDelivery(body,now){
+  if(body.state!=='AVAILABLE')return body;
+  if(!number(body.at,now-MAX_AGE,now+2000))return frame('STALE',now,body.source,body.attribution);
+  const tracks=body.tracks.filter(t=>number(t.ts_ms,now-MAX_AGE,now+2000));
+  if(!tracks.length&&body.tracks.length)return frame('STALE',now,body.source,body.attribution);
+  return {...body,tracks};
 }
 let held=null,pending=null;
 const reply=(v,head=false,code=200)=>new Response(head?null:JSON.stringify(v),{status:code,headers:{'Content-Type':'application/json; charset=utf-8','Cache-Control':'no-store','X-Content-Type-Options':'nosniff'}});
 export async function kcRail(req,env={},opt={}){
- const now=opt.now??Date.now(),head=req.method==='HEAD',mode=env.KC_RAIL_MODE;
+ const clock=opt.clock??(opt.now!==undefined?()=>opt.now:Date.now);
+ const now=clock(),head=req.method==='HEAD',mode=env.KC_RAIL_MODE;
  if(req.method!=='GET'&&!head)return reply({error:'method'},false,405);
  if(!['LIVE','GTFS_SIM'].includes(mode)||!env.KC_RAIL_URL||!env.KC_RAIL_ATTRIBUTION)return reply(frame('NOT_CONFIGURED',now),head);
  let url;try{url=new URL(env.KC_RAIL_URL);if(url.protocol!=='https:'||url.username||url.password)throw Error();}catch{return reply(frame('NOT_CONFIGURED',now),head);}
  const attribution=String(env.KC_RAIL_ATTRIBUTION).slice(0,250),key=url.href+'|'+mode+'|'+attribution;
- if(held?.key===key&&now-held.at<POLL&&now>=held.at)return reply(held.body,head);
- if(!pending||pending.key!==key){const promise=(async()=>{
+ const token=env.KC_RAIL_TOKEN;
+ if(held?.key===key&&held.token===token&&now-held.at<POLL&&now>=held.at)return reply(freshAtDelivery(held.body,clock()),head);
+ if(!pending||pending.key!==key||pending.token!==token){const promise=(async()=>{
   let body;
   try{const headers={Accept:'application/json'};if(env.KC_RAIL_TOKEN)headers.Authorization='Bearer '+env.KC_RAIL_TOKEN;
    const res=await (opt.fetch??fetch)(url.href,{headers,redirect:'error',signal:AbortSignal.timeout(5000)});if(!res.ok)throw Error();
-   const raw=await res.text();if(raw.length>500000)throw Error();body=normalizeRail(JSON.parse(raw),now,attribution,mode);
+   const raw=await res.text();if(raw.length>500000)throw Error();body=normalizeRail(JSON.parse(raw),clock(),attribution,mode);
   }catch{body=frame('UNAVAILABLE',now,mode,attribution);}
-  held={key,at:now,body};return body;
- })();pending={key,promise};promise.finally(()=>{if(pending?.promise===promise)pending=null;});}
- return reply(await pending.promise,head);
+  held={key,token,at:clock(),body};return body;
+ })();pending={key,token,promise};promise.finally(()=>{if(pending?.promise===promise)pending=null;});}
+ return reply(freshAtDelivery(await pending.promise,clock()),head);
 }
+
