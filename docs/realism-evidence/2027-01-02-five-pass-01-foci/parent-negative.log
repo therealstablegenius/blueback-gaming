@@ -1,0 +1,49 @@
+{"states":505,"maxRelativeError":3.3306690738754696e-16,"maxSvgError":0.00012032839748599145}
+✔ two-focus distances reproduce the major axis and true ellipse at 505 independent phase states (22.863888ms)
+✖ actual classroom entry adds focus panel while preserving all prior panels and eight metrics (6.659512ms)
+ℹ tests 2
+ℹ suites 0
+ℹ pass 1
+ℹ fail 1
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 201.559763
+
+✖ failing tests:
+
+test at ellipse-foci.test.mjs:35:1
+✖ actual classroom entry adds focus panel while preserving all prior panels and eight metrics (6.659512ms)
+  AssertionError [ERR_ASSERTION]: Expected values to be strictly equal:
+  + actual - expected
+  
+  + undefined
+  - '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 368" role="img" aria-label="Ellipse geometry. Eccentricity 0.333. Distances to the gravitational and geometric foci are 8000.00 and 16000.00 kilometres, with constant sum 24000.00 kilometres. The hollow focus is geometric, not a second body.">\n' +
+  -   '    <rect width="400" height="368" rx="9" fill="#0c1524"/>\n' +
+  -   '    <g font-family="system-ui, sans-serif">\n' +
+  -   '      <text x="16" y="20" fill="#eef2f8" font-size="15" font-weight="600">Kepler’s first law: two foci</text>\n' +
+  -   '      <ellipse id="foci-ellipse" cx="200" cy="167" rx="136" ry="128.2220" fill="#172739" stroke="#98abc1" stroke-width="1.4"/>\n' +
+  -   '      <line x1="64" y1="167" x2="336" y2="167" stroke="#849caf" stroke-dasharray="4 4"/>\n' +
+  -   '      <line id="foci-distance-1" x1="245.3333" y1="167.0000" x2="336.0000" y2="167.0000" stroke="#f6bd64" stroke-width="2.5"/>\n' +
+  -   '      <line id="foci-distance-2" x1="154.6667" y1="167.0000" x2="336.0000" y2="167.0000" stroke="#8bc8e9" stroke-width="2" stroke-dasharray="5 3"/>\n' +
+  -   '      <circle id="gravitational-focus" cx="245.3333" cy="167.0000" r="4.5" fill="#f6bd64"/>\n' +
+  -   '      <circle id="geometric-focus" cx="154.6667" cy="167.0000" r="4.5" fill="none" stroke="#8bc8e9" stroke-width="1.6"/>\n' +
+  -   '      <circle id="foci-current" cx="336.0000" cy="167.0000" r="5" fill="#eef2f8" stroke="#0c1524" stroke-width="1.5"/>\n' +
+  -   '      <text x="16" y="319" fill="#f6bd64" font-size="12">Gravity focus: 8000.00 km</text>\n' +
+  -   '      <text x="216" y="319" fill="#8bc8e9" font-size="12">Other: 16000.00 km</text>\n' +
+  -   '      <text id="foci-sum" x="16" y="338" fill="#eef2f8" font-size="12" font-weight="600">Sum: 24000.00 km</text>\n' +
+  -   '      <text id="foci-eccentricity" x="216" y="338" fill="#eef2f8" font-size="12">Eccentricity: 0.333</text>\n' +
+  -   '      <text x="16" y="357" fill="#b6cbdc" font-size="11">The hollow focus is geometric, not a second body.</text>\n' +
+  -   '    </g>\n' +
+  -   '  </svg>'
+  
+      at TestContext.<anonymous> (file:///workspace/scratch/9b129db0d969/five-pass-20270102/before/ellipse-foci.test.mjs:47:12)
+      at async Test.run (node:internal/test_runner/test:1439:7)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:1004:7) {
+    generatedMessage: true,
+    code: 'ERR_ASSERTION',
+    actual: undefined,
+    expected: '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 368" role="img" aria-label="Ellipse geometry. Eccentricity 0.333. Distances to the gravitational and geometric foci are 8000.00 and 16000.00 kilometres, with constant sum 24000.00 kilometres. The hollow focus is geometric, not a second body.">\n    <rect width="400" height="368" rx="9" fill="#0c1524"/>\n    <g font-family="system-ui, sans-serif">\n      <text x="16" y="20" fill="#eef2f8" font-size="15" font-weight="600">Kepler’s first law: two foci</text>\n      <ellipse id="foci-ellipse" cx="200" cy="167" rx="136" ry="128.2220" fill="#172739" stroke="#98abc1" stroke-width="1.4"/>\n      <line x1="64" y1="167" x2="336" y2="167" stroke="#849caf" stroke-dasharray="4 4"/>\n      <line id="foci-distance-1" x1="245.3333" y1="167.0000" x2="336.0000" y2="167.0000" stroke="#f6bd64" stroke-width="2.5"/>\n      <line id="foci-distance-2" x1="154.6667" y1="167.0000" x2="336.0000" y2="167.0000" stroke="#8bc8e9" stroke-width="2" stroke-dasharray="5 3"/>\n      <circle id="gravitational-focus" cx="245.3333" cy="167.0000" r="4.5" fill="#f6bd64"/>\n      <circle id="geometric-focus" cx="154.6667" cy="167.0000" r="4.5" fill="none" stroke="#8bc8e9" stroke-width="1.6"/>\n      <circle id="foci-current" cx="336.0000" cy="167.0000" r="5" fill="#eef2f8" stroke="#0c1524" stroke-width="1.5"/>\n      <text x="16" y="319" fill="#f6bd64" font-size="12">Gravity focus: 8000.00 km</text>\n      <text x="216" y="319" fill="#8bc8e9" font-size="12">Other: 16000.00 km</text>\n      <text id="foci-sum" x="16" y="338" fill="#eef2f8" font-size="12" font-weight="600">Sum: 24000.00 km</text>\n      <text id="foci-eccentricity" x="216" y="338" fill="#eef2f8" font-size="12">Eccentricity: 0.333</text>\n      <text x="16" y="357" fill="#b6cbdc" font-size="11">The hollow focus is geometric, not a second body.</text>\n    </g>\n  </svg>',
+    operator: 'strictEqual',
+    diff: 'simple'
+  }

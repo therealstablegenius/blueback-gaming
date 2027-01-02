@@ -57,3 +57,6 @@ Their areas are equal (up to SVG coordinate rounding) throughout coast;
 endpoint burns are outside this visualization. The analytic invariant and
 Cartesian cross product are compared across five scenarios in
 `coast-momentum.test.mjs`. No new trajectory, ephemeris or guidance data.
+
+## Original two-focus geometry (isolated follow-up)
+`ellipseFoci(t,fraction)` and `ellipseFociDiagram(t,fraction)` show the full ellipse, both focus distances and eccentricity, using the current fictional phase from the unchanged classroom solver. The geometric focus is not a second source of gravity. The circle's foci coincide. The sum of the two distances is the major-axis length. Reference: [NASA Science — Orbits and Kepler's Laws](https://science.nasa.gov/solar-system/orbits-and-keplers-laws/), conceptual only; original code and SVG. Existing physics and prior panels preserved, no new imports. See the five-pass evidence folder for native and paired browser status.

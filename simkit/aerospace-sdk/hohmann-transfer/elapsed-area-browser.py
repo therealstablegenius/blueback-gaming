@@ -11,6 +11,7 @@ parser.add_argument('--expect-flight-path', action='store_true')
 parser.add_argument('--expect-components', action='store_true')
 parser.add_argument('--expect-energy', action='store_true')
 parser.add_argument('--expect-momentum', action='store_true')
+parser.add_argument('--expect-foci', action='store_true')
 args=parser.parse_args()
 args.out.mkdir(parents=True,exist_ok=True)
 class Handler(http.server.SimpleHTTPRequestHandler):
@@ -192,6 +193,31 @@ async def main():
                             assert mm['frame']>0 and 'Specific angular momentum during coast' in mm['label']
                             info['momentumPanel']=mm
                         else: assert await mom.count()==0
+                        focus=page.locator('#ellipse-foci svg')
+                        if args.expect_foci:
+                            assert await focus.count()==1
+                            fg=await focus.evaluate("""svg=>{
+                              const get=id=>svg.querySelector('#'+id), n=(id,a)=>Number(get(id).getAttribute(a)),
+                                p=id=>[n(id,'cx'),n(id,'cy')],line=id=>['x1','y1','x2','y2'].map(a=>n(id,a));
+                              return {a:p('gravitational-focus'),b:p('geometric-focus'),q:p('foci-current'),
+                                d1:line('foci-distance-1'),d2:line('foci-distance-2'),rx:n('foci-ellipse','rx'),ry:n('foci-ellipse','ry'),
+                                label:svg.getAttribute('aria-label'),sum:get('foci-sum').textContent,
+                                eccentricity:get('foci-eccentricity').textContent,frame:svg.getBoundingClientRect().width};
+                            }""")
+                            ri=16e6 if scenario=='in' else 8e6
+                            rf=16e6 if scenario=='out' else 8e6
+                            major=ri+rf
+                            eccentricity=abs(ri-rf)/major
+                            assert fg['d1']==fg['a']+fg['q'] and fg['d2']==fg['b']+fg['q']
+                            assert abs(math.dist(fg['a'],fg['q'])+math.dist(fg['b'],fg['q'])-272)<.00025
+                            assert abs(math.dist(fg['a'],fg['b'])-272*eccentricity)<.00012
+                            assert fg['sum']==f'Sum: {major/1000:.2f} km'
+                            assert fg['eccentricity']==f'Eccentricity: {eccentricity:.3f}'
+                            assert fg['rx']==136 and abs(fg['ry']-136*math.sqrt(1-eccentricity**2))<.00006
+                            assert fg['frame']>0 and 'Ellipse geometry' in fg['label']
+                            assert ('Both foci coincide' in fg['label'])==(scenario=='same')
+                            info['fociPanel']=fg
+                        else: assert await focus.count()==0
                         info['arcSha256']=hashlib.sha256(info.pop('arc').encode()).hexdigest()
                         info.update(mode=mode,scenario=scenario,target=percent,actual=actual)
                         rows.append(info)
@@ -200,6 +226,7 @@ async def main():
                             if args.expect_components: await panel.screenshot(path=str(args.out/f'{mode}-{scenario}-50-components.png'))
                             if args.expect_energy: await energy.screenshot(path=str(args.out/f'{mode}-{scenario}-50-energy.png'))
                             if args.expect_momentum: await mom.screenshot(path=str(args.out/f'{mode}-{scenario}-50-momentum.png'))
+                            if args.expect_foci: await focus.screenshot(path=str(args.out/f'{mode}-{scenario}-50-foci.png'))
                             await page.screenshot(path=str(args.out/f'{mode}-{scenario}-50-page.png'),full_page=True)
                 assert not (errors or failed or external),(errors,failed,external)
                 await page.close()

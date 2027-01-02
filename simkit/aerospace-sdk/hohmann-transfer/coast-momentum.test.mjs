@@ -28,7 +28,7 @@ test('rectangle area shows conservative coast momentum independently of radius a
 });
 test('entry renders momentum at all 30 desktop and touch-model states without modifying existing panels',async()=>{
  for(const coarse of [false,true]){
-  const events={},elements={direction:{value:'out'},time:{value:'0'},percent:{},diagram:{},'velocity-components':{},'coast-energy':{},'coast-momentum':{},metrics:{replaceChildren(...items){this.items=items}}};
+  const events={},elements={direction:{value:'out'},time:{value:'0'},percent:{},diagram:{},'velocity-components':{},'coast-energy':{},'coast-momentum':{},'ellipse-foci':{},metrics:{replaceChildren(...items){this.items=items}}};
   for(const id of ['direction','time'])elements[id].addEventListener=(name,fn)=>events[id+':'+name]=fn;
   globalThis.document={getElementById:id=>elements[id],createElement:tag=>({tag,textContent:''})};
   globalThis.matchMedia=q=>({matches:coarse&&q==='(pointer:coarse)'});
