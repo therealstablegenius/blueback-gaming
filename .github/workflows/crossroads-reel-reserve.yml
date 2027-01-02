@@ -1,0 +1,107 @@
+name: Crossroads reel paired reserve QA
+on:
+  push:
+    branches: ['realism/crossroads-reel-20270102-0147']
+permissions:
+  contents: read
+concurrency:
+  group: crossroads-reel-reserve-${{ github.ref }}
+  cancel-in-progress: true
+jobs:
+  paired:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 25
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: ${{ github.sha }}
+          filter: blob:none
+          sparse-checkout-cone-mode: false
+          sparse-checkout: |
+            /axiom0-casino/floor/crossroads.js
+            /axiom0-casino/floor/story-kit.js
+            /axiom0-casino/floor/truth-ave-humans.js
+            /axiom0-casino/floor/truth-ave-core.js
+            /axiom0-casino/floor/kc-live.js
+            /axiom0-casino/floor/ales-core.js
+            /axiom0-casino/floor/ales-models.js
+            /axiom0-casino/floor/crossroads-book.js
+            /axiom0-casino/floor/crossroads-core.js
+            /axiom0-casino/floor/crossroads-console.js
+            /axiom0-casino/floor/misfits-world.js
+            /axiom0-casino/floor/kc-grid.js
+            /axiom0-casino/floor/kc-people.js
+            /axiom0-casino/floor/kc-traffic.js
+            /axiom0-casino/floor/kc-shops.js
+            /axiom0-casino/floor/kc-signs.js
+            /axiom0-casino/floor/kc-today.js
+            /axiom0-casino/floor/walk-kit.js
+            /axiom0-casino/floor/motor-pool.js
+            /axiom0-casino/floor/bb-campaign.js
+            /axiom0-casino/floor/i70-fleet.js
+            /axiom0-casino/floor/i70-bike.js
+            /axiom0-casino/floor/i70-vehicle.js
+            /axiom0-casino/floor/i70-car.js
+            /axiom0-casino/floor/i70-light.js
+            /axiom0-casino/floor/crossroads.html
+            /axiom0-casino/floor/crossroads.css
+            /axiom0-casino/floor/walk-kit.css
+            /axiom0-casino/floor/universe.js
+            /docs/scripts/crossroads/CROSSROADS-The-Ninth-Frequency.md
+            /test-crossroads.mjs
+            /tests/realism/crossroads-console.test.mjs
+            /tests/realism/crossroads-reel.test.mjs
+            /tests/realism/crossroads-reel-browser.py
+            /deploy/build-casino.mjs
+            /src/site-assets.ts
+            /package.json
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '24'
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: Install exact scoped test dependencies only
+        run: |
+          npm install --prefix "$RUNNER_TEMP/reel-deps" --ignore-scripts --no-audit --no-fund three@0.170.0
+          ln -s "$RUNNER_TEMP/reel-deps/node_modules" node_modules
+          python -m pip install playwright==1.62.0
+          python -m playwright install --with-deps chromium
+      - name: Pin parent and create source-only loopback fixtures
+        env:
+          BASE: '73fdec42d33be2cb934dacba5c2e4df90bb2b08c'
+        run: |
+          set -euo pipefail
+          test "$(git rev-parse HEAD)" = "$GITHUB_SHA"
+          git fetch --no-tags --depth=1 origin "$BASE"
+          test "$(git rev-parse "$BASE")" = "$BASE"
+          mkdir -p "$RUNNER_TEMP/parent" "$RUNNER_TEMP/evidence"
+          cp -a axiom0-casino docs deploy src tests test-crossroads.mjs package.json "$RUNNER_TEMP/parent/"
+          ln -s "$RUNNER_TEMP/reel-deps/node_modules" "$RUNNER_TEMP/parent/node_modules"
+          for f in crossroads.js crossroads-console.js; do
+            git show "$BASE:axiom0-casino/floor/$f" > "$RUNNER_TEMP/parent/axiom0-casino/floor/$f"
+          done
+          test "$(git hash-object "$RUNNER_TEMP/parent/axiom0-casino/floor/crossroads.js")" = e66243d94e189e9ff32a3da234fc3705bc14c1dd
+          test "$(git hash-object "$RUNNER_TEMP/parent/axiom0-casino/floor/crossroads-console.js")" = d44cf93abb5c7de3a8006a1af743cce845fecf96
+          for f in axiom0-casino/floor/story-kit.js axiom0-casino/floor/truth-ave-humans.js axiom0-casino/floor/truth-ave-core.js axiom0-casino/floor/kc-live.js axiom0-casino/floor/ales-core.js axiom0-casino/floor/ales-models.js axiom0-casino/floor/crossroads-book.js axiom0-casino/floor/crossroads-core.js axiom0-casino/floor/misfits-world.js axiom0-casino/floor/kc-grid.js axiom0-casino/floor/kc-people.js axiom0-casino/floor/kc-traffic.js axiom0-casino/floor/kc-shops.js axiom0-casino/floor/kc-signs.js axiom0-casino/floor/kc-today.js axiom0-casino/floor/walk-kit.js axiom0-casino/floor/motor-pool.js axiom0-casino/floor/bb-campaign.js axiom0-casino/floor/i70-fleet.js axiom0-casino/floor/i70-bike.js axiom0-casino/floor/i70-vehicle.js axiom0-casino/floor/i70-car.js axiom0-casino/floor/i70-light.js axiom0-casino/floor/crossroads.html axiom0-casino/floor/crossroads.css axiom0-casino/floor/walk-kit.css axiom0-casino/floor/universe.js docs/scripts/crossroads/CROSSROADS-The-Ninth-Frequency.md test-crossroads.mjs tests/realism/crossroads-console.test.mjs deploy/build-casino.mjs src/site-assets.ts package.json; do
+            test "$(git hash-object "$f")" = "$(git rev-parse "$BASE:$f")"
+          done
+          for root in "$RUNNER_TEMP/parent" "$GITHUB_WORKSPACE"; do
+            cp node_modules/three/build/three.module.js "$root/axiom0-casino/floor/three.module.js"
+          done
+      - name: Paired native regressions and actual desktop/touch Act I
+        run: |
+          set -euo pipefail
+          (cd "$RUNNER_TEMP/parent" && node --test test-crossroads.mjs tests/realism/crossroads-console.test.mjs) | tee "$RUNNER_TEMP/evidence/parent-existing.log"
+          set +e
+          (cd "$RUNNER_TEMP/parent" && node --test tests/realism/crossroads-reel.test.mjs) > "$RUNNER_TEMP/evidence/parent-negative.log" 2>&1
+          rc=$?
+          set -e
+          test "$rc" = 1
+          node --test test-crossroads.mjs tests/realism/crossroads-console.test.mjs tests/realism/crossroads-reel.test.mjs | tee "$RUNNER_TEMP/evidence/candidate-tests.log"
+          python tests/realism/crossroads-reel-browser.py "$RUNNER_TEMP/parent/axiom0-casino/floor" axiom0-casino/floor "$RUNNER_TEMP/evidence"
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: crossroads-reel-${{ github.sha }}
+          path: ${{ runner.temp }}/evidence

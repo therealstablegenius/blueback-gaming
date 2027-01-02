@@ -9,7 +9,7 @@ import { Wheels } from './ales-core.js';
 import { sedan, horse, helicopter } from './ales-models.js';
 import { BOOK, ACTS } from './crossroads-book.js';
 import * as C from './crossroads-core.js';
-import { buildStudioConsole, consoleTier } from './crossroads-console.js';
+import { buildStudioConsole, buildStudioReel, consoleTier } from './crossroads-console.js';
 import { KCLife, todayAir } from './misfits-world.js';
 
 /* ---------------- the voice: every card and every narrated line is spoken (narrator.js plays the recordings it has) ---------------- */
@@ -110,7 +110,7 @@ function studioSet(late = false) {
   box(0.05, 0.4, 0.05, std(0x111111, 0.3, 0.8), -0.4, 1.2, -1.4, g0); box(0.12, 0.18, 0.12, std(0x222222, 0.3, 0.7), -0.4, 1.45, -1.35, g0); // the microphone
   const onair = label('ON AIR', 0.4, '#6a0a0a', '#ffdada'); onair.position.set(0, 2.6, -3.85); g0.add(onair);
   const clock = new THREE.Group(); clock.position.set(2.6, 2.3, -3.88); g0.add(clock); clock.add(new THREE.Mesh(new THREE.CircleGeometry(0.35, 32), std(0xe8e4d8, 0.5))); const hand = box(0.02, 0.3, 0.01, std(0x111111), 0, 0.15, 0.01); const hp = new THREE.Group(); hp.add(hand); hp.position.z = 0.01; clock.add(hp);
-  const phone = box(0.25, 0.08, 0.18, std(0x7a1414, 0.5), 1.2, 0.95, -1.0, g0); const reel = box(0.5, 0.35, 0.3, std(0x2a2a2a, 0.5, 0.3), -3.6, 1.0, -2.6, g0); box(1.2, 1.8, 0.4, std(0x3a2a1e, 0.8), -3.6, 0.9, -3.4, g0); // tape shelf
+  const phone = box(0.25, 0.08, 0.18, std(0x7a1414, 0.5), 1.2, 0.95, -1.0, g0); const { reel, support } = buildStudioReel(THREE, consoleTier(LOW, new URLSearchParams(location.search).get('quality'))); g0.add(support, reel); box(1.2, 1.8, 0.4, std(0x3a2a1e, 0.8), -3.6, 0.9, -3.4, g0); // tape shelf
   box(0.9, 0.1, 0.6, std(0x2a1d14), 3.6, 0.8, 1.8, g0); const door = box(1.1, 2.2, 0.1, std(0x3a2416, 0.6), 4.9, 1.1, 2.6, g0); door.rotation.y = Math.PI / 2;
   const lamp = new THREE.PointLight(0xffc890, 16, 16, 1.2); lamp.position.set(0, 2.9, 0.5); g0.add(lamp); g0.add(new THREE.AmbientLight(0x6a5a70, 0.8)); const red = new THREE.PointLight(0xff3a3a, 1.2, 6); red.position.set(0, 2.6, -3.4); g0.add(red);
   const malcolm = person('malcolm'), imani = person('imani'); at(malcolm, -0.4, 0, -0.5, Math.PI); at(imani, 0.9, 0, -0.5, Math.PI); crowd.push(malcolm, imani); g0.add(malcolm, imani);

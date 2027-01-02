@@ -1,0 +1,26 @@
+{
+  "asset": "Crossroads fictional 7-inch open-reel tape and supporting stand",
+  "source": "Original Blueback procedural geometry; no imported external media",
+  "location": "Existing fictional Crossroads studio, exact parent #311; Act I and reused Act IX",
+  "reference_use": [
+    {"url":"https://www.loc.gov/programs/national-recording-preservation-plan/tools-and-resources/vintage-audio-formats-and-equiment-information/guide-to-vintage-audio-formats/","scope":"Factual physical dimensions only; no image or recording copied", "redistribution":"No third-party material ingested"},
+    {"url":"https://www.si.edu/object/panasonic-reel-reel-tape-recorder%3Aacm_2003.0032.0393","scope":"CC0 collection metadata, contextual reference only; no product likeness","redistribution":"No third-party material ingested"}
+  ],
+  "units": "metres",
+  "diameter_m": 0.1778,
+  "tape_width_m": 0.00635,
+  "materials": [
+    {"name":"polymer","roughness":0.48,"metalness":0},
+    {"name":"magnetic tape oxide","roughness":0.74,"metalness":0},
+    {"name":"finished wood","roughness":0.68,"metalness":0},
+    {"name":"painted steel","roughness":0.47,"metalness":0.62}
+  ],
+  "triangles": {"mobile":540,"medium":796,"high":1180},
+  "radial_segments": {"mobile":12,"medium":20,"high":32},
+  "draw_batches":8,
+  "geometry": "Six instanced spokes, two solid flanges, annular tape pack and hub, four instanced legs and two guide rails",
+  "texture_resolution":null,
+  "collision": "existing title behavior preserved; visual support, no collider added",
+  "dependency": {"name":"three","version":"0.170.0","license":"MIT","new_dependency":false},
+  "release":"reserve only; no shared asset or production changes"
+}
