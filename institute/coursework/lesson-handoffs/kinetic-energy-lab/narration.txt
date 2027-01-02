@@ -1,0 +1,25 @@
+Blueback University narration transcript — BBU-STEM-018 Kinetic Energy Data Lab
+
+Welcome to the Kinetic Energy Data Lab. Today you will use an action-based cart simulation to collect five synthetic trials and explain what the data show.
+
+Kinetic energy is motion energy. In this classroom model, kinetic energy equals one half times mass times speed squared. Mass is measured in kilograms. Speed is measured in meters per second. Energy is measured in joules.
+
+First, predict. If mass doubles while speed stays the same, what pattern do you expect? Next, make a separate prediction: if speed doubles while mass stays the same, what pattern do you expect? Keep the two questions separate because mass and speed affect the model differently.
+
+Run trial A: one kilogram at two meters per second. The expected value is two joules. This is our baseline.
+
+Run trial B: two kilograms at two meters per second. The expected value is four joules. The mass doubled, and the modeled kinetic energy doubled.
+
+Run trial C: four kilograms at two meters per second. The expected value is eight joules. With speed fixed, the energy follows the mass change in these trials.
+
+Now compare speed. Trial D uses one kilogram at four meters per second. The expected value is eight joules. Speed doubled from two to four, but the energy became four times larger than the two-joule baseline.
+
+Trial E uses one kilogram at six meters per second. The expected value is eighteen joules. Speed tripled from two to six, and the energy became nine times larger than the baseline.
+
+Use the table or graph to make one claim about mass and one claim about speed. Point to at least two values as evidence. A strong claim says what changed, what stayed fixed, and what happened to the modeled energy.
+
+Remember the limitation. This is a frictionless, exact, synthetic classroom model. It does not predict a real collision or certify a real vehicle or device. A physical investigation would need calibrated equipment, repeated trials, uncertainty, and a safe setup.
+
+If the graph is hard to use, select table mode. The same evidence is available in the rows. You may also draw the graph on paper or use a tactile graph.
+
+Before you leave, write one sentence about the evidence you used and one question you would test next.
