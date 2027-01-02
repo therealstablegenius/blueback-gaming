@@ -1,0 +1,23 @@
+asset {"meshes":28,"triangles":740,"three":"170"}
+forward {"distance":17.604166666666625,"angles":[22.005208333333364,22.005208333333364,22.005208333333364,22.005208333333364],"residual":[4.401041666666739,4.401041666666739,-5.5013020833332735,-5.5013020833332735]}
+contact {"i":0,"min":-1.2471733645824656e-8,"max":0.015192270278930553}
+contact {"i":1,"min":-1.2471733645824656e-8,"max":0.015192270278930553}
+contact {"i":2,"min":-1.1920928910669204e-8,"max":0.008355749458892725}
+contact {"i":3,"min":-1.1920928910669204e-8,"max":0.008355749458892725}
+trajectory {"x":3.5150462585287956,"z":10.307420382773703,"yaw":-1.3950000000000016,"v":-1.923571971450144,"me":{"camYaw":-1.3101332763337534,"camPitch":0,"x":3.5150462585287956,"z":10.307420382773703,"speed":1.923571971450144,"yaw":-1.3950000000000016},"camera":[15.10967795859268,6,7.214765254914529]}
+field-work {"cells":[26],"stage":"fallow","tool":"plow","calls":60}
+✔ authored geometry, neutral hubs, model origin, tools, field and mesh budgets (21.270841ms)
+✔ positive signed rolling and exact per-wheel distance (baseline mismatch expected) (17.668223ms)
+✔ reverse signed rolling, stationary zero, and no direction discontinuity (20.540258ms)
+✔ hub follows the axle through forward, reverse, and steering (9.353094ms)
+✔ actual faceted tire geometry keeps axle aligned; nominal ground clearance is unchanged (86.432921ms)
+✔ identical steering, camera and model trajectories can be compared by receipt (10.486586ms)
+✔ actual implement works the same existing field cell; duplicate passes are idempotent (83.539259ms)
+ℹ tests 7
+ℹ suites 0
+ℹ pass 7
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 827.213287
