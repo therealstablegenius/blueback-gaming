@@ -1,0 +1,94 @@
+{
+  "courseId": "BBU-STEM-018",
+  "assessmentType": "formative_practice",
+  "itemCount": 6,
+  "mastery": {
+    "threshold": 5,
+    "outOf": 6,
+    "criticalItems": [
+      "KE-04"
+    ],
+    "retries": "targeted"
+  },
+  "privacy": "device-local practice only; no names, contact information, or telemetry",
+  "items": [
+    {
+      "id": "KE-01",
+      "prompt": "In the model KE = 0.5 × mass × speed², what is KE for 2 kg at 3 m/s?",
+      "choices": [
+        "3 J",
+        "6 J",
+        "9 J",
+        "18 J"
+      ],
+      "answerIndex": 2,
+      "rationale": "0.5 × 2 × 3² = 1 × 9 = 9 J.",
+      "remediation": "Square the speed first, then multiply by mass and one half."
+    },
+    {
+      "id": "KE-02",
+      "prompt": "At a fixed speed of 2 m/s, mass changes from 1 kg to 4 kg. What happens to modeled KE?",
+      "choices": [
+        "It is quartered.",
+        "It is unchanged.",
+        "It doubles.",
+        "It becomes four times larger."
+      ],
+      "answerIndex": 3,
+      "rationale": "With speed fixed, KE is proportional to mass; quadrupling mass quadruples KE.",
+      "remediation": "Compare trials A and C: 2 J becomes 8 J."
+    },
+    {
+      "id": "KE-03",
+      "prompt": "Which comparison isolates the effect of speed?",
+      "choices": [
+        "A and B",
+        "B and C",
+        "A and D",
+        "C and E"
+      ],
+      "answerIndex": 2,
+      "rationale": "A and D both use 1 kg, so only speed changes from 2 to 4 m/s.",
+      "remediation": "Look for a pair with the same mass and different speeds."
+    },
+    {
+      "id": "KE-04",
+      "prompt": "At the same mass, speed triples from 2 m/s to 6 m/s. In this model, how does KE change?",
+      "choices": [
+        "It triples.",
+        "It becomes six times larger.",
+        "It becomes nine times larger.",
+        "It stays the same."
+      ],
+      "answerIndex": 2,
+      "rationale": "Speed is squared, so a threefold speed change produces a 3^2 = 9-fold energy change.",
+      "remediation": "Compare 2^2 with 6^2, or compare trials A and E: 2 J to 18 J."
+    },
+    {
+      "id": "KE-05",
+      "prompt": "Which statement is strongest evidence-based sensemaking?",
+      "choices": [
+        "Energy is always big when an object moves.",
+        "At 2 m/s, 1 kg gives 2 J and 4 kg gives 8 J, so KE rises with mass when speed is fixed.",
+        "The graph proves every real cart has the same energy.",
+        "Speed and mass are the same variable."
+      ],
+      "answerIndex": 1,
+      "rationale": "It states the controlled condition, cites two values, and limits the claim to the modeled trials.",
+      "remediation": "A strong claim names what stayed fixed and cites data."
+    },
+    {
+      "id": "KE-06",
+      "prompt": "Which limitation belongs to this classroom model?",
+      "choices": [
+        "It includes every real friction and air effect.",
+        "It is calibrated for real collision safety.",
+        "It uses exact synthetic inputs and omits friction and air resistance.",
+        "It measures a learner's physical performance."
+      ],
+      "answerIndex": 2,
+      "rationale": "The simulation is a simplified educational model, not a physical measurement or qualification.",
+      "remediation": "Review the model assumptions before making a real-world claim."
+    }
+  ]
+}\n
