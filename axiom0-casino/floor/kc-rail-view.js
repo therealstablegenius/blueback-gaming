@@ -27,6 +27,14 @@ export class KCRailView{
  }
  update(now=Date.now()){
   this.group.visible=this.enabled;if(!this.enabled)return;if(!this.loading&&now>=this.next)this.poll();
+  // Evict time-invalid samples instead of only hiding them: clock catch-up
+  // must not revive a discarded observation before a new eligible response.
+  const hadTracks=this.tracks.length>0;
+  for(let i=this.tracks.length-1;i>=0;i--){
+   const ts=this.tracks[i].ts_ms;
+   if(!Number.isFinite(ts)||now-ts>30000||ts>now+2000)this.tracks.splice(i,1);
+  }
+  if(this.state==='AVAILABLE'&&hadTracks&&!this.tracks.length)this.state='STALE';
   const seen=new Set();for(const t of this.tracks.slice(0,this.limit)){
    if(![t.lat,t.lon,t.ts_ms,t.heading_deg].every(Number.isFinite)||now-t.ts_ms>30000||t.ts_ms>now+2000)continue;
    const {x,z}=this.geo.toMeters(t.lat,t.lon),y=this.ground(x,z);if(!Number.isFinite(y))continue;

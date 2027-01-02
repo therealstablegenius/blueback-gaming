@@ -1,0 +1,93 @@
+✖ rail clock rollback removes actual mesh and discarded observation cannot resurrect (57.045924ms)
+✖ age 30 seconds is inclusive; previously nonempty expiry is stale, not fresh empty (20.937609ms)
+✖ mixed samples retain only current source and original valid position (43.85753ms)
+✖ fictional schedule mode separately labeled, does not revive rejected sample (43.358594ms)
+✔ unconfigured and unavailable remain distinct; no request by disabled view (1.81124ms)
+✔ late response after toggle cannot restore a marker, no extra fetch (0.765994ms)
+✔ fresh observation with temporarily unavailable terrain is not prematurely discarded (1.010323ms)
+ℹ tests 7
+ℹ suites 0
+ℹ pass 3
+ℹ fail 4
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 639.188484
+
+✖ failing tests:
+
+test at experiments/mobility/test-rail-observation-lifecycle.mjs:20:1
+✖ rail clock rollback removes actual mesh and discarded observation cannot resurrect (57.045924ms)
+  AssertionError [ERR_ASSERTION]: a discarded sample must not reappear without a new response
+  
+  1 !== 0
+  
+      at TestContext.<anonymous> (file://candidate/experiments/mobility/test-rail-observation-lifecycle.mjs:27:24)
+      at async Test.run (node:internal/test_runner/test:1439:7)
+      at async startSubtestAfterBootstrap (node:internal/test_runner/harness:358:3) {
+    generatedMessage: false,
+    code: 'ERR_ASSERTION',
+    actual: 1,
+    expected: 0,
+    operator: 'strictEqual',
+    diff: 'simple'
+  }
+
+test at experiments/mobility/test-rail-observation-lifecycle.mjs:33:1
+✖ age 30 seconds is inclusive; previously nonempty expiry is stale, not fresh empty (20.937609ms)
+  AssertionError [ERR_ASSERTION]: Expected values to be strictly equal:
+  + actual - expected
+  
+  + 'AVAILABLE'
+  - 'STALE'
+  
+      at TestContext.<anonymous> (file://candidate/experiments/mobility/test-rail-observation-lifecycle.mjs:35:63)
+      at async Test.run (node:internal/test_runner/test:1439:7)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:1004:7) {
+    generatedMessage: true,
+    code: 'ERR_ASSERTION',
+    actual: 'AVAILABLE',
+    expected: 'STALE',
+    operator: 'strictEqual',
+    diff: 'simple'
+  }
+
+test at experiments/mobility/test-rail-observation-lifecycle.mjs:39:1
+✖ mixed samples retain only current source and original valid position (43.85753ms)
+  AssertionError [ERR_ASSERTION]: Expected values to be strictly deep-equal:
+  + actual - expected
+  
+    [
+  +   'old',
+  +   'future',
+  +   'bad timestamp',
+      'valid'
+    ]
+  
+      at TestContext.<anonymous> (file://candidate/experiments/mobility/test-rail-observation-lifecycle.mjs:42:76)
+      at async Test.run (node:internal/test_runner/test:1439:7)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:1004:7) {
+    generatedMessage: true,
+    code: 'ERR_ASSERTION',
+    actual: [ 'old', 'future', 'bad timestamp', 'valid' ],
+    expected: [ 'valid' ],
+    operator: 'deepStrictEqual',
+    diff: 'simple'
+  }
+
+test at experiments/mobility/test-rail-observation-lifecycle.mjs:46:1
+✖ fictional schedule mode separately labeled, does not revive rejected sample (43.358594ms)
+  AssertionError [ERR_ASSERTION]: Expected values to be strictly equal:
+  
+  1 !== 0
+  
+      at TestContext.<anonymous> (file://candidate/experiments/mobility/test-rail-observation-lifecycle.mjs:49:77)
+      at async Test.run (node:internal/test_runner/test:1439:7)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:1004:7) {
+    generatedMessage: true,
+    code: 'ERR_ASSERTION',
+    actual: 1,
+    expected: 0,
+    operator: 'strictEqual',
+    diff: 'simple'
+  }

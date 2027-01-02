@@ -1,0 +1,19 @@
+✔ observed coordinates preserved; schedule never substituted (1.591599ms)
+✔ invalid, outside region, or old tracks rejected (0.257208ms)
+✔ unconfigured does not issue requests (12.231985ms)
+✔ only eligible fresh civilian tracks, identifiers never forwarded (21.026398ms)
+✔ stale and empty are explicitly distinct (1.354101ms)
+✔ not configured never calls upstream; errors never synthesize a track (20.73543ms)
+✔ concurrent request shares upstream snapshot; auth remains server-side (8.735986ms)
+✔ shortest-angle interpolation, no extrapolation, stale expiry and invalid source (1.83761ms)
+✔ runway endpoints agree with published lengths and map anchor (30.500728ms)
+✔ fictional KMKC cycle lands within 18 seconds, rolls out, takes off, and climbs on the runway axis (0.91551ms)
+✔ airport controls retain separate SIM and observed modes, with an external FlightAware window (21.77982ms)
+ℹ tests 11
+ℹ suites 0
+ℹ pass 11
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 1106.845385
