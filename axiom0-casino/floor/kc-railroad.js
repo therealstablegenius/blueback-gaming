@@ -3,8 +3,8 @@
  * Track, junctions, crossings: Federal Railroad Administration data. Other trains, signal places and dispatching are this game's simulation, never real traffic.
  */
 import * as THREE from './three.module.js';
-import { CELL, G, MPH, NET_NAME, SPACING, STATIONS, TRAINS, ADHESION, MAIN_STATIONS, STREETCAR, STREETCAR_STOPS, MEMBER_CAPACITY, BOOKING_KEY, bookedMembers, runFull, RailNet, RailPath, TrainSim, aspects, signalsOn, stations } from './kc-rail-core.js';
-import { RollingStock, Puffs, signalMast, crossingSet, switchStand, nameBoard, platformPiece, cabFrame } from './kc-rail-stock.js';
+import { CELL, G, MPH, NET_NAME, SPACING, STATIONS, TRAINS, ADHESION, DEPOTS, trainsServing, STREETCAR, STREETCAR_STOPS, MEMBER_CAPACITY, BOOKING_KEY, bookedMembers, runFull, RailNet, RailPath, TrainSim, aspects, signalsOn, stations } from './kc-rail-core.js';
+import { RollingStock, Puffs, signalMast, crossingSet, switchStand, nameBoard, departuresBoard, platformPiece, cabFrame } from './kc-rail-stock.js';
 import { Riders } from './kc-rail-luxury.js';
 import { Aboard, PLANS, FLOOR, NIGHT } from './kc-rail-people.js';
 import { onGrid, tileAt } from './kc-grid.js';
@@ -42,6 +42,41 @@ class StreetcarLine {
     return { x, z, y: (g ?? 0) + 0.45, dx: dx / L, dz: dz / L, rise: 0, curve: 0, arc: this.arc, s, dir: 1 };
   }
   extend() { return true; } extendBack() { return true; } trim() {} junctions() { return []; } limit() { return { mph: 25, listed: false }; }
+}
+
+/** A station's depot, fully built (Howard, 2027-01-02): every station in STATIONS gets one, from DEPOTS in
+ * kc-rail-core.js. Local frame: the group is anchored behind the platform, +x away from the track, +z back
+ * along it, so the open front (x = 0) faces the platform. Hall with door gaps in the front wall, a furnished
+ * waiting room inside \u2014 benches, a ticket and member desk (the in-world face of the MEMBERS-tab booking: the
+ * same store and rules, read by the panel and the tab alike), a departures board listing the trains that stop
+ * here (trainsServing; no times, because the railroad runs no timetable) \u2014 a canopy over the platform, and
+ * for the five main stations a grander hall with wings, a trainshed and restroom signs. Kansas City's hall
+ * carries a clock tower, after Union Station's massing; form only, no architectural claims. */
+function buildDepot(q) {
+  const spec = DEPOTS[q.id] || DEPOTS.kc, { l, d, h } = spec.hall, g = new THREE.Group(); g.userData.depot = spec.tier;
+  const std = (color, roughness = 0.85) => new THREE.MeshStandardMaterial({ color, roughness });
+  const M = { stone: std(0x8a7a63, 0.95), roof: std(0x2a2c2f, 0.8), wood: std(0x6b4022), darkwood: std(0x3f2615), cream: std(0xe9dcc3), floor: std(0x3a3f47, 1), steel: std(0x8b9097, 0.4), glow: new THREE.MeshBasicMaterial({ color: 0xffdf9e }) };
+  const box = (m, x, y, z, sx, sy, sz, rz = 0) => { const b = new THREE.Mesh(new THREE.BoxGeometry(sx, sy, sz), m); b.position.set(x, y, z); if (rz) b.rotation.z = rz; g.add(b); return b; };
+  box(M.floor, d / 2, 0.06, 0, d + 1.4, 0.12, l + 1.4); // the hall floor
+  box(M.stone, d, h / 2, 0, 0.35, h, l); box(M.stone, d / 2, h / 2, -l / 2, d, h, 0.35); box(M.stone, d / 2, h / 2, l / 2, d, h, 0.35); // back and end walls
+  const gaps = [-l / 5, l / 5], edges = [-l / 2, gaps[0] - 0.95, gaps[0] + 0.95, gaps[1] - 0.95, gaps[1] + 0.95, l / 2]; // the front wall, with two door gaps onto the platform
+  for (let i = 0; i < edges.length; i += 2) box(M.stone, 0, h / 2, (edges[i] + edges[i + 1]) / 2, 0.35, h, edges[i + 1] - edges[i]);
+  for (const gz of gaps) box(M.stone, 0, (2.6 + h) / 2, gz, 0.35, h - 2.6, 1.9); // lintels over the doors
+  box(M.roof, d / 2, h + 0.18, 0, d + 1.8, 0.36, l + 1.8); // the roof
+  if (spec.main) { box(M.stone, d / 2, h + 1.15, 0, d * 0.45, 1.95, l * 0.52); box(M.roof, d / 2, h + 2.3, 0, d * 0.56, 0.32, l * 0.6); // a raised clerestory
+    for (const s of [-1, 1]) { box(M.stone, d * 0.32, h * 0.3, s * (l / 2 + l * 0.17), d * 0.64, h * 0.6, l * 0.34); box(M.roof, d * 0.32, h * 0.63, s * (l / 2 + l * 0.17), d * 0.72, 0.28, l * 0.38); } } // wings
+  if (q.id === 'kc') { box(M.stone, d - 2.2, (h + 6) / 2, -l / 2 + 2.2, 4.4, h + 6, 4.4); box(M.roof, d - 2.2, h + 6.3, -l / 2 + 2.2, 5.4, 0.55, 5.4); box(M.glow, d - 4.45, h + 4.1, -l / 2 + 2.2, 0.08, 1.15, 1.15); } // Union Station's clock tower, in massing only
+  box(M.roof, -2.55, 3.12, 0, 5.7, 0.12, l * 0.92, 0.07); for (const z of [-l * 0.4, 0, l * 0.4]) box(M.steel, -5.1, 1.5, z, 0.14, 3.0, 0.14); // the platform canopy and its poles
+  if (spec.trainshed) { box(M.roof, -4.4, 5.65, 0, 9.4, 0.14, l * 1.06, 0.045); for (const z of [-l * 0.45, -l * 0.15, l * 0.15, l * 0.45]) box(M.steel, -8.7, 2.75, z, 0.16, 5.5, 0.16); } // a trainshed over the platform at the main stations
+  const bench = (x, z) => { box(M.wood, x, 0.5, z, 0.55, 0.09, 1.9); box(M.wood, x + 0.26, 0.78, z, 0.09, 0.62, 1.9); box(M.darkwood, x, 0.24, z, 0.45, 0.48, 1.7); };
+  for (const bx of spec.main ? [2.3, 4.9] : [2.4]) for (let z = -l * 0.33; z <= l * 0.33; z += 3.3) bench(bx, z); // bench rows facing the doors
+  box(M.darkwood, d - 1.5, 0.55, 0, 1.1, 1.1, 4.8); box(M.wood, d - 1.5, 1.14, 0, 1.3, 0.08, 5.1); // the ticket and member desk
+  const sign = nameBoard('MEMBERS \u00b7 TICKETS'); sign.scale.setScalar(0.45); sign.position.set(d - 2.15, 1.95, 0); sign.rotation.y = -Math.PI / 2; g.add(sign);
+  const board = departuresBoard(q.name.toUpperCase(), trainsServing(q.id).map((k) => TRAINS[k].name.toUpperCase())); board.position.set(d - 0.3, Math.min(h * 0.58, h - 1.9), 0); board.rotation.y = -Math.PI / 2; g.add(board); // the departures board, on the back wall
+  if (spec.main) for (const s of [-1, 1]) { const r = nameBoard('RESTROOMS'); r.scale.setScalar(0.3); r.position.set(d - 0.3, 2.2, s * l * 0.32); r.rotation.y = -Math.PI / 2; g.add(r); }
+  const name = nameBoard(q.name.toUpperCase()); name.scale.setScalar(1.35); name.position.set(-0.3, h * 0.8, 0); name.rotation.y = -Math.PI / 2; g.add(name); // the station's name over the doors
+  for (let z = -l * 0.38; z <= l * 0.38; z += l * 0.19) box(M.glow, d / 2, h - 0.3, z, 0.5, 0.07, 0.9); box(M.glow, -0.5, 3.32, 0, 0.3, 0.06, l * 0.8); // hall lights, and a lit strip under the canopy edge
+  return g;
 }
 
 export class Railroad {
@@ -232,8 +267,8 @@ export class Railroad {
     this.embarkStreetcar(stop); return true;
   }
   embarkStreetcar(stop) {
-    const sc = this.sc, t = sc.train; this.kind = 'streetcar'; this.player = t; sc.aboard = true; sc.exitNext = false; this.riding = true; this.enter(); this.hud.hidden = false; this.panel.hidden = true; this.aboard = null; this.riders?.clear(); if (this.view === 4) this.view = 0; this.auto = true; this.ptc = false; this.score = { from: t.s, t0: this.clock, stops: 0, over: 0, red: 0, horn: 0, missed: 0, top: 0 }; this.penalty = null; this.done = new Set(); this.station = null; this.board = 0; this.wreck = false; this.sound.start();
-    this.say(`Aboard the KC Streetcar at ${stop.name} \u2014 fare-free, no booking. The operator has the car; press W or S to drive it yourself. V steps off at a stop.`); this.note('V \u2014 exit at the next stop');
+    const sc = this.sc, t = sc.train; this.kind = 'streetcar'; this.player = t; sc.aboard = true; sc.exitNext = false; this.riding = true; this.enter(); this.hud.hidden = false; this.panel.hidden = true; this.aboard = new Aboard(TRAINS.streetcar.cars); this.riders ||= new Riders(this.group, { shadows: !this.low }); this.aboard.setNight(this.dusk() > NIGHT); this.me = { car: 0, z: 6, yaw: 0 }; if (this.view === 4) this.view = 0; this.auto = true; this.ptc = false; this.score = { from: t.s, t0: this.clock, stops: 0, over: 0, red: 0, horn: 0, missed: 0, top: 0 }; this.penalty = null; this.done = new Set(); this.station = null; this.board = 0; this.wreck = false; this.sound.start();
+    this.say(`Aboard the KC Streetcar at ${stop.name} \u2014 fare-free, no booking. The operator has the car; press W or S to drive it yourself, or take the Aboard view and walk through the car while it runs. V steps off at a stop.`); this.note('V \u2014 exit at the next stop');
   }
   /** Would this train want the same track as the player: any single track, or the same side of a double one? */
   shares(o) { const mine = new Map(this.player.path.segs.map((g) => [g.arc, g.dir])); return o.path.segs.some((g) => mine.has(g.arc) && (g.arc.tracks < 2 || mine.get(g.arc) === g.dir) && g.s0 < o.s + 1500); }
@@ -296,11 +331,8 @@ export class Railroad {
     place(this.gates, cross, (c) => crossingSet(c.device, (c.arc.tracks - 1) * SPACING)); for (const c of cross) { const p = this.net.at(c.arc, c.s), g = this.gates.get(c.id).group; g.position.set(p.x, p.y, p.z); g.rotation.y = Math.atan2(p.dx, p.dz); }
     const turns = t ? t.path.junctions(t.s, 1500).filter((j) => j.at < t.path.end).slice(0, 4).map((j) => ({ ...j, id: j.key })) : []; place(this.switches, turns, () => switchStand());
     for (const j of turns) { const p = t.path.at(j.at - 0.5), g = this.switches.get(j.id).group; g.position.set(p.x, p.y, p.z); g.rotation.y = Math.atan2(p.dx, p.dz); this.switches.get(j.id).turn = j.ways[j.on]?.turn || 0; }
-    const st = this.station && t ? [this.station] : []; place(this.stops, st, (q) => { const g = new THREE.Group(); for (let i = 0; i < clamp(Math.ceil((this.player?.length || 160) / 10), 16, 30); i++) g.add(platformPiece()); for (const i of [3, 11]) { const b = nameBoard(q.name); b.userData.at = i; g.add(b); }
-      if (MAIN_STATIONS.includes(q.id)) { // Howard's station rule: a designed main station in every launch city \u2014 hall, roof and a station name board behind the platform, not just a stop point
-        const stone = new THREE.MeshStandardMaterial({ color: 0x8a7a63, roughness: 0.9 }), dark = new THREE.MeshStandardMaterial({ color: 0x2a2c2f, roughness: 0.8 }), hall = new THREE.Mesh(new THREE.BoxGeometry(18, 7, 11), stone); hall.userData.main = 1; const roof = new THREE.Mesh(new THREE.BoxGeometry(19.5, 0.5, 12.5), dark); roof.userData.mainTop = 1; const sign = nameBoard(q.name.toUpperCase()); sign.userData.mainSign = 1; g.add(hall, roof, sign); }
-      return g; });
-    for (const q of st) { const g = this.stops.get(q.id).group; if (this.stops.get(q.id).path === t.path && this.stops.get(q.id).s === q.s) continue; Object.assign(this.stops.get(q.id), { path: t.path, s: q.s }); g.children.forEach((c, i) => { if (c.userData.main || c.userData.mainTop || c.userData.mainSign) { const p = t.path.at(q.s - 15); c.position.set(p.x - p.dz * 13, p.y + (c.userData.main ? 3.5 : c.userData.mainTop ? 7.2 : 5.6), p.z + p.dx * 13); c.rotation.y = Math.atan2(p.dx, p.dz) + Math.PI; return; } const d = q.s + 10 - (c.userData.at ?? i) * 10, p = t.path.at(d), o = c.userData.at === undefined ? 3.75 : 5.2; c.position.set(p.x - p.dz * o, p.y + (c.userData.at === undefined ? 0 : 2.9), p.z + p.dx * o); c.rotation.y = Math.atan2(p.dx, p.dz) + (c.userData.at === undefined ? Math.PI : -Math.PI / 2); }); }
+    const st = this.station && t ? [this.station] : []; place(this.stops, st, (q) => { const g = new THREE.Group(); for (let i = 0; i < clamp(Math.ceil((this.player?.length || 160) / 10), 16, 30); i++) g.add(platformPiece()); for (const i of [3, 11]) { const b = nameBoard(q.name); b.userData.at = i; g.add(b); } g.add(buildDepot(q)); return g; });
+    for (const q of st) { const g = this.stops.get(q.id).group; if (this.stops.get(q.id).path === t.path && this.stops.get(q.id).s === q.s) continue; Object.assign(this.stops.get(q.id), { path: t.path, s: q.s }); g.children.forEach((c, i) => { if (c.userData.depot) { const p = t.path.at(q.s - 15); c.position.set(p.x - p.dz * 11, p.y, p.z + p.dx * 11); c.rotation.y = Math.atan2(p.dx, p.dz) + Math.PI; return; } const d = q.s + 10 - (c.userData.at ?? i) * 10, p = t.path.at(d), o = c.userData.at === undefined ? 3.75 : 5.2; c.position.set(p.x - p.dz * o, p.y + (c.userData.at === undefined ? 0 : 2.9), p.z + p.dx * o); c.rotation.y = Math.atan2(p.dx, p.dz) + (c.userData.at === undefined ? Math.PI : -Math.PI / 2); }); }
   }
   /** The lead engine's headlight, after dark only. */
   headlight(t) {
@@ -312,7 +344,7 @@ export class Railroad {
     const t = this.player; if (!t) return null; this.headlight(t); const cam = this.camera, p = t.path.at(t.s - 3), q = t.path.at(Math.max(t.path.start, t.s - 24)), h = Math.atan2(p.x - q.x, p.z - q.z), back = t.sim.reverser < 0 ? Math.PI : 0, V = new THREE.Vector3(); let snap = !cam.userData.rail; cam.userData.rail = true;
     if (!this.cab) { this.cab = cabFrame(); this.scene.add(this.cab); } this.cab.visible = this.view === 1;
     if (this.view === 4) { // walking the train
-      const me = this.me, pace = (this.stride || 0) * 1.9 * dt; if (pace) { const fwd = Math.cos(look.yaw) >= 0 ? 1 : -1; me.z += pace * fwd; this.walked = (this.walked || 0) + Math.abs(pace); if (Math.abs(me.z) > 13) { const on = me.car - Math.sign(me.z); if (PLANS[t.cars[on]?.kind]) { me.z = -Math.sign(me.z) * 13; me.car = on; } else me.z = Math.sign(me.z) * 12.4; } }
+      const me = this.me, pace = (this.stride || 0) * 1.9 * dt; if (pace) { const fwd = Math.cos(look.yaw) >= 0 ? 1 : -1; me.z += pace * fwd; this.walked = (this.walked || 0) + Math.abs(pace); const lim = Math.max(13, (t.cars[me.car]?.L || 26) / 2 - 0.6); if (Math.abs(me.z) > lim) { const on = me.car - Math.sign(me.z); if (PLANS[t.cars[on]?.kind]) { me.z = -Math.sign(me.z) * 13; me.car = on; } else me.z = Math.sign(me.z) * (lim - 0.5); } }
       const C = this.carAt?.[me.car]; if (C) { cam.position.set(PLANS[t.cars[me.car].kind].aisle(me.z), FLOOR + 1.62 + Math.sin((this.walked || 0) * 8) * 0.018, me.z).applyMatrix4(C); const f = V.setFromMatrixColumn(C, 2), yaw = Math.atan2(f.x, f.z); cam.rotation.set(clamp(look.pitch, -1.2, 1.2), yaw + Math.PI + look.yaw, 0); } return { x: p.x, z: p.z, y: p.y, yaw: h, v: t.v };
     }
     if (this.view === 1) { const s = t.cars[0].kind === 'express' ? 5.1 : 5.3, f = t.path.at(t.s - s), e = -0.62; cam.position.set(f.x - f.dz * e * -1, f.y + 3.5 + Math.sin(this.clock * 9) * 0.004 * Math.min(1, Math.abs(t.v) / 15), f.z + f.dx * e * -1); cam.rotation.set(look.pitch - 0.04, h + Math.PI + look.yaw, 0); this.cab.position.copy(cam.position); this.cab.rotation.set(0, h + Math.PI, 0); }

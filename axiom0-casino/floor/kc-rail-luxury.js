@@ -60,7 +60,25 @@ function crew() {
   k.r(WOOD, -1.4, -0.3, 0.7, 0.75, 1.6, 2.5).chair(-0.95, 3.2, Math.PI, NAVY, { arms: false }).chair(-0.95, 0.95, 0, NAVY, { arms: false }).chair(-0.45, 0.95, 0, NAVY, { arms: false }).wall(-1.9, -1.42, 0.05, LINEN).r(LINEN, -1.4, -0.75, 0.5, 0.62, -5.0, -3.0).r(STEEL, -1.36, -0.8, 0, 0.5, -4.9, -3.1).r(0xc8202c, -1.05, -0.75, 1.55, 1.63, -1.94, -1.92).r(0xc8202c, -0.94, -0.86, 1.44, 1.74, -1.94, -1.92).wall(-5.4, -1.42, 0.05, LINEN); // mess, first aid
   for (let i = 0; i < 9; i++) for (let y = 0; y < 3; y++) { const z = -11.5 + i * 0.66; k.r([LEATHER, NAVY, BLACK, WINE, GREEN][(i * 2 + y * 3) % 5], -1.38, -0.75 + (i % 3) * 0.08, 0.12 + y * 0.78, 0.55 + y * 0.78 + (i % 2) * 0.12, z, z + 0.55).r(STEEL, -1.42, -0.55, 0.06 + y * 0.78, 0.1 + y * 0.78, z, z + 0.66); } return k.done();
 }
-Object.assign(CAR_MODELS, { parlor, suite, diner, cafe, party, lounge, wellness, crew });
+function streetcarSaloon() { // the CAF Urbos 3 opened up like the passenger cars (Howard, 2027-01-02): a low-floor saloon you can walk through while it runs
+  const k = new Room(), E = 14.2, SCBLUE = 0x2a5da8, DOORS = [-9.5, -3.2, 3.2, 9.5];
+  k.truck(9.5, 4, 1.6, 0.35).truck(-9.5, 4, 1.6, 0.35).couplers(29);
+  k.box('fixed', 0x24272c, -1.25, 1.25, 0.3, 0.78, -13.5, 13.5); k.box('fixed', 0x2a2d33, -1.46, 1.46, 0.78, 1.15, -E, E); k.r(CARPET, -1.44, 1.44, -0.1, 0, -E, E);
+  for (const s of [-1, 1]) {
+    const wall = (y0, y1, z0, z1) => { k.box('paint', 0xffffff, Math.min(s * 1.47, s * 1.5), Math.max(s * 1.47, s * 1.5), y0, y1, z0, z1); k.box('room', CREAM, Math.min(s * 1.43, s * 1.47), Math.max(s * 1.43, s * 1.47), y0, y1, z0, z1); };
+    wall(1.15, 1.95, -E, E); wall(3.05, 3.55, -E, E); const n = 11, w = 2 * E / n; for (let i = 0; i <= n; i++) { const z = -E + i * w, g = 0.14; wall(1.95, 3.05, Math.max(-E, z - g), Math.min(E, z + g)); } for (let i = 0; i < n; i++) { const z0 = -E + i * w + 0.14, z1 = z0 + w - 0.28; k.box('clear', 0x9fc3d8, Math.min(s * 1.475, s * 1.485), Math.max(s * 1.475, s * 1.485), 1.95, 3.05, z0, z1); }
+    k.box('fixed', 0x1c4fa0, Math.min(s * 1.45, s * 1.462), Math.max(s * 1.45, s * 1.462), 0.78, 1.3, -E, E); k.box('fixed', GOLD, Math.min(s * 1.45, s * 1.462), Math.max(s * 1.45, s * 1.462), 1.34, 1.5, -E, E); // the blue band and gold pinstripe, as the car wears them outside
+    for (const z of DOORS) { k.box('fixed', 0xb9bdc2, Math.min(s * 1.45, s * 1.468), Math.max(s * 1.45, s * 1.468), 0.82, 3.08, z - 0.65, z + 0.65); k.box('room', STEEL, Math.min(s * 1.4, s * 1.43), Math.max(s * 1.4, s * 1.43), 1.2, 3.02, z - 0.6, z + 0.6); k.box('glow', WARM, Math.min(s * 1.36, s * 1.4), Math.max(s * 1.36, s * 1.4), 3.1, 3.16, z - 0.6, z + 0.6); k.tube('room', STEEL, 'y', 0.028, 2.0, s * 0.72, F + 1.0, z, 8); } // doors where the outside doors are, a pole beside each
+  }
+  const arch = [[-1.5, 3.55], [-1.05, 3.92], [1.05, 3.92], [1.5, 3.55], [1.44, 3.5], [1.0, 3.84], [-1.0, 3.84], [-1.44, 3.5]], lining = [[-1.44, 3.5], [-1.0, 3.84], [1.0, 3.84], [1.44, 3.5], [1.42, 3.48], [0.98, 3.81], [-0.98, 3.81], [-1.42, 3.48]];
+  k.loft('paint', 0xffffff, arch, -E, E); k.loft('room', CREAM, lining, -E, E); for (let z = -12; z <= 12; z += 3) k.box('glow', WARM, -0.14, 0.14, 3.8, 3.84, z - 0.8, z + 0.8);
+  for (const e of [-1, 1]) { const z0 = Math.min(e * (E - 0.08), e * E), z1 = Math.max(e * (E - 0.08), e * E); k.box('paint', 0xffffff, -1.5, 1.5, 1.15, 1.7, z0, z1); k.box('paint', 0xffffff, -1.5, 1.5, 3.25, 3.55, z0, z1); k.box('paint', 0xffffff, -1.5, -1.05, 1.7, 3.25, z0, z1); k.box('paint', 0xffffff, 1.05, 1.5, 1.7, 3.25, z0, z1); k.box('clear', 0x9fc3d8, -1.05, 1.05, 1.7, 3.25, Math.min(e * (E + 0.01), e * (E + 0.03)), Math.max(e * (E + 0.01), e * (E + 0.03))); } // end walls around big glass, both ends
+  k.r(DARKWOOD, -1.43, 1.43, 0, 0.85, 12.5, 12.6).r(BLACK, -0.95, 0.25, 0.35, 0.95, 12.9, 13.9).box('glow', SCREEN, -0.85, 0.1, F + 0.95, F + 1.4, 13.86, 13.9); k.chair(0.62, 13.3, 0, NAVY, { arms: false }); // the driver's partition, console and seat: the cab
+  for (const s of PLANS.streetcar.spots) { const bx = s.x + Math.sign(s.x) * 0.26; k.r(0x33363c, s.x - 0.24, s.x + 0.24, 0, 0.42, s.z - 0.22, s.z + 0.22).r(SCBLUE, s.x - 0.27, s.x + 0.27, 0.42, 0.56, s.z - 0.25, s.z + 0.25).r(SCBLUE, bx - 0.05, bx + 0.05, 0.42, 1.04, s.z - 0.25, s.z + 0.25); } // a seat for every spot in the plan
+  for (const z of [-10.5, -5.25, 0, 5.25, 10.5]) k.tube('room', STEEL, 'y', 0.03, 2.3, 0, F + 1.15, z, 8); k.tube('room', STEEL, 'z', 0.025, 24, 0, F + 2.25, 0, 8); // poles down the middle and a grab rail overhead
+  return k.done();
+}
+Object.assign(CAR_MODELS, { parlor, suite, diner, cafe, party, lounge, wellness, crew, streetcar: streetcarSaloon });
 
 
 /** What the in-car screens play. The feeds are the city's own, named here so the cars and the city never drift apart:

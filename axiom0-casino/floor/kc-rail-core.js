@@ -231,6 +231,26 @@ export const STATIONS = [
 /** The launch corridor's main stations (Howard's station rule, 2027-01-01): a designed main station in every city served, never a flag stop. */
 export const MAIN_STATIONS = ['kc', 'stl', 'chi', 'okc', 'tulsa'];
 
+/** Which trains stop at a station. The stopping passenger trains serve every station on their runs (that is how
+ * findStation in the mode finds them); the streetcar serves only Kansas City, at its Union Station interchange;
+ * freight never takes a platform. No times are listed anywhere: the code runs no timetable, so none is printed. */
+export const trainsServing = (id) => Object.keys(TRAINS).filter((k) => TRAINS[k].stops && (TRAINS[k].streetcar ? id === 'kc' : true));
+
+/** Every depot, fully built (Howard, 2027-01-02): each station in STATIONS gets a complete depot in the scenery
+ * builder — an enterable hall with a waiting room, a ticket and member desk (the in-world face of the MEMBERS-tab
+ * booking, same store and rules), a departures board listing the trains above, benches and a platform canopy.
+ * The five main stations get the fullest treatment: a grand hall with wings and a trainshed over the platform.
+ * hall is length (along the track) x depth (back from the platform) x height, in metres. Form only — no
+ * architectural claims are made for any real depot. */
+export const DEPOTS = Object.fromEntries(STATIONS.map((s) => {
+  const main = MAIN_STATIONS.includes(s.id);
+  return [s.id, { station: s.id, name: s.name, tier: main ? 'main' : 'depot', main,
+    hall: main ? { l: 34, d: 15, h: s.id === 'kc' ? 12 : 10 } : { l: 18, d: 9, h: 6 },
+    trainshed: main, wings: main,
+    parts: main ? ['waiting hall', 'ticket and member desk', 'departures board', 'bench rows', 'restroom signs', 'trainshed canopy', 'platform lamps', 'name boards', 'wings']
+                : ['waiting room', 'ticket and member desk', 'departures board', 'benches', 'platform canopy', 'platform lamps', 'name board'] }];
+}));
+
 /** KC Streetcar (RideKC route 601, KC Streetcar Authority): fare-free, 6.4 miles, 19 stops, Berkley Riverfront to UMKC, mostly along Main Street. Vehicles are CAF Urbos 3 cars. Stop coordinates sit at each stop's real cross-streets on the Main Street alignment. The Union Station stop is the interchange with the HRM main station at Kansas City Union Station. */
 export const STREETCAR = { route: '601', name: 'KC Streetcar', operator: 'KC Streetcar Authority', fareFree: true, miles: 6.4, vehicle: 'CAF Urbos 3' };
 export const STREETCAR_STOPS = [

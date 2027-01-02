@@ -95,6 +95,23 @@ test('stations: Tulsa Union Station stands on the corridor, and all five launch 
   assert.ok(Math.abs(tulsa.lat - 36.1527) < 0.01 && Math.abs(tulsa.lon + 95.9889) < 0.01, 'at Tulsa Union Station\u2019s real ground (36.1527, -95.9889, beside the BNSF Cherokee and UP Tulsa subdivisions in the FRA network)');
   assert.deepEqual([...R.MAIN_STATIONS].sort(), ['chi', 'kc', 'okc', 'stl', 'tulsa']); for (const id of R.MAIN_STATIONS) assert.ok(R.STATIONS.some((s) => s.id === id), id + ' has a main station');
 });
+test('depots: every station has a fully built depot; the five main stations get the fullest treatment (Howard, 2027-01-02)', () => {
+  assert.deepEqual(Object.keys(R.DEPOTS).sort(), R.STATIONS.map((s) => s.id).sort(), 'a depot for every station in STATIONS');
+  for (const s of R.STATIONS) { const dep = R.DEPOTS[s.id]; assert.equal(dep.name, s.name, s.id); for (const part of ['ticket and member desk', 'departures board']) assert.ok(dep.parts.includes(part), `${s.id} has a ${part}`); assert.ok(dep.hall.l >= 18 && dep.hall.d >= 9 && dep.hall.h >= 6, s.id + ' hall is station-sized'); }
+  for (const id of R.MAIN_STATIONS) { const dep = R.DEPOTS[id]; assert.equal(dep.tier, 'main'); assert.ok(dep.trainshed && dep.wings, id + ' trainshed and wings'); assert.ok(dep.hall.l >= 34 && dep.hall.h >= 10, id + ' grand hall'); assert.ok(dep.parts.includes('waiting hall') && dep.parts.includes('restroom signs'), id + ' full interior'); }
+  for (const s of R.STATIONS) if (!R.MAIN_STATIONS.includes(s.id)) { assert.equal(R.DEPOTS[s.id].tier, 'depot', s.id); assert.ok(R.DEPOTS[s.id].parts.includes('waiting room'), s.id + ' still gets its waiting room, desk and board'); }
+  assert.ok(R.DEPOTS.kc.hall.h > R.DEPOTS.stl.hall.h, 'Kansas City Union Station is the grandest hall');
+});
+test('depots: the board lists only trains that stop, and the streetcar only at Kansas City', () => {
+  for (const s of R.STATIONS) { const serving = R.trainsServing(s.id); assert.ok(serving.includes('grand') && serving.includes('passenger'), s.id); assert.ok(!serving.includes('grain') && !serving.includes('intermodal') && !serving.includes('manifest'), 'freight never takes a platform at ' + s.id); assert.equal(serving.includes('streetcar'), s.id === 'kc', 'the streetcar interchange is Kansas City only: ' + s.id); }
+});
+test('depots: the scenery builds the full depot at the station being served, desk and board included', () => {
+  const ui = readFileSync(F + 'kc-railroad.js', 'utf8'), stock = readFileSync(F + 'kc-rail-stock.js', 'utf8');
+  assert.ok(ui.includes('g.add(buildDepot(q))') && ui.includes('userData.depot'), 'the depot builder runs in scenery for the station served');
+  assert.ok(!ui.includes('userData.main = 1'), 'the old single hall block is gone');
+  assert.ok(ui.includes('MEMBERS') && ui.includes('TICKETS'), 'the ticket and member desk is signed');
+  assert.ok(stock.includes('function departuresBoard'), 'the departures board is a stock model'); assert.ok(ui.includes('trainsServing(q.id)'), 'the board lists the trains that stop there');
+});
 test('engines: real names, real published figures (Howard, 2027-01-01)', () => {
   const d = R.STOCK.diesel; assert.equal(d.name, 'GE ES44AC'); assert.equal(d.hp, 4400); assert.ok(Math.abs(d.pull - 183000 * 4.44822) < 2000, 'starting tractive effort 183,000 lbf'); assert.ok(Math.abs(d.pullCont - 166000 * 4.44822) < 2000, 'continuous 166,000 lbf');
   const x = R.STOCK.express; assert.equal(x.name, 'Siemens Charger SC-44'); assert.equal(x.hp, 4400); assert.ok(Math.abs(x.pull - 65000 * 4.44822) < 1500, 'SC-44 starting 65,000 lbf'); assert.equal(R.TRAINS.passenger.top, 125, 'SC-44 top speed');
@@ -133,6 +150,14 @@ test('streetcar keys: V boards at a stop and steps off at a stop; V is still san
   assert.match(ui, /KeyV: \(\) => \{ if \(this\.kind === 'streetcar'\) this\.streetcarKey\(\); else \{ s\.sand/, 'V scoped: streetcar board/exit, sand elsewhere');
   assert.ok(ui.includes('tryBoardStreetcar') && ui.includes('Exiting at the next stop'), 'boarding at stops, exit marked for the next stop');
   assert.ok(ui.includes("code === 'KeyV' && !this.riding"), 'V is heard on foot, beside the car');
+});
+test('streetcar: a walk-through saloon like the passenger cars \u2014 a plan, a furnished car, riders aboard (Howard, 2027-01-02)', () => {
+  const plan = P.PLANS.streetcar; assert.ok(plan, 'the streetcar has a walk-through plan'); assert.equal(plan.spots.length, 26, 'seats down both sides of the saloon');
+  assert.ok(plan.spots.every((s) => Math.abs(s.x) < 1.35 && Math.abs(s.z) < 14.2 && s.use === 'home' && s.pose === 'sit'), 'every seat inside the car'); assert.equal(plan.aisle(0), 0); assert.equal(plan.aisle(12), 0);
+  const a = new P.Aboard(['streetcar'], seeded(7)); assert.equal(a.count, 26, 'a full car of riders'); assert.equal(a.crew.length, 1, 'just the driver');
+  for (let t = 0; t < 600; t += 0.25) a.update(0.25); assert.equal(a.count, 26, 'nobody lost in ten minutes aboard'); for (const p of a.people) assert.ok(Math.abs(p.x) <= 1.4 && Math.abs(p.z) <= 14.21, 'nobody steps outside the car');
+  const lux = readFileSync(F + 'kc-rail-luxury.js', 'utf8'); assert.ok(lux.includes('streetcar: streetcarSaloon'), 'the saloon builder is the streetcar model'); assert.ok(lux.includes('PLANS.streetcar.spots'), 'the builder furnishes the plan\u2019s seats'); assert.ok(lux.includes('DOORS = [-9.5, -3.2, 3.2, 9.5]'), 'interior doors where the outside doors are');
+  const ui = readFileSync(F + 'kc-railroad.js', 'utf8'); assert.ok(ui.includes('new Aboard(TRAINS.streetcar.cars)'), 'boarding the streetcar puts the riders aboard and walk mode with them'); assert.ok(ui.includes("Math.max(13, (t.cars[me.car]?.L || 26) / 2 - 0.6)"), 'the walk reaches the ends of the longer car');
 });
 test('members tab: the railroad booking section is wired to the same store and cap', () => {
   const pm = readFileSync(F + 'kc-premium-members.js', 'utf8');
