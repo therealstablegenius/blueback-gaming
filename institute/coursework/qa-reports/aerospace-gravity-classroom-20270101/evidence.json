@@ -1,0 +1,15 @@
+{
+  "schemaVersion":1,
+  "reviewedAt":"2027-01-01T23:58:00-06:00",
+  "candidate":{"pr":735,"head":"1a532846325a5b58a8429364e282b455fea52370","baseAtQa":"0b0791649e497dce1f701a9b913b22928375fb3b"},
+  "checks":[
+    {"id":"bounded_scope","status":"pass","evidence":"Standalone fictional 2-D classroom; no geographic, operational or production integration claimed."},
+    {"id":"physics_evidence","status":"reported_not_independent","evidence":"Candidate reports 13/13 native tests, 297 derivative samples and preserved trajectory checks."},
+    {"id":"unit_separation","status":"pass","evidence":"Gravity acceleration uses m/s² and a separate visual scale from the velocity arrow."},
+    {"id":"provenance_privacy","status":"pass","evidence":"Candidate records NASA conceptual reference, no real coordinates, no new external media and no learner data."},
+    {"id":"browser_accessibility","status":"hold","evidence":"Candidate records browser launch blocked; keyboard, mobile, screen-reader and reduced-motion checks remain unexecuted."},
+    {"id":"academic_review","status":"hold","evidence":"Qualified physics/instructor review of assumptions and age-appropriate wording remains required."},
+    {"id":"release_gate","status":"hold","evidence":"Full build, school release gates, production map boot and Howard authorization remain outstanding."}
+  ],
+  "releaseDecision":"hold_draft_no_merge_no_deploy"
+}
