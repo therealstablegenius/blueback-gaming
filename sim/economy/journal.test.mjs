@@ -156,3 +156,57 @@ test('reopen reconstructs mixed supply, job, utility, tax and housing commands f
     assert.equal(j.snapshot().commandCount,commands.length);conserved(j);
   }finally{j.close();}
 });
+
+test('silently ignored insert cannot acknowledge either a committed sale or a refused intent',t=>{
+  const path=fixture(t);const j=LocalEconomyJournal.create(path,world);
+  seed(j,1);const before=j.snapshot(), replay=j.exportReplay(), db=new DatabaseSync(path);
+  try {
+    db.exec("CREATE TRIGGER test_ignore BEFORE INSERT ON journal BEGIN SELECT RAISE(IGNORE); END");
+    for(const c of [cmd('sale','buy'),cmd('refusal','buy',2)]){
+      assert.throws(()=>j.execute(c),/Journal write verification mismatch/);
+      assert.deepEqual(j.snapshot(),before);
+      assert.deepEqual(j.exportReplay(),replay);
+    }
+    db.exec('DROP TRIGGER test_ignore');
+    const r=j.execute(cmd('sale','buy'));
+    assert.equal(r.status,'committed');assert.deepEqual(j.execute(cmd('sale','buy')),r);
+    const refused=j.execute(cmd('refusal','buy',2));
+    assert.equal(refused.status,'refused');assert.deepEqual(j.execute(cmd('refusal','buy',2)),refused);
+    assert.equal(j.snapshot().commandCount,6);conserved(j);
+  } finally {db.close();j.close();}
+});
+
+test('successful insert with a replay-consistent but rewritten prior intent is rolled back',t=>{
+  const path=fixture(t);const j=LocalEconomyJournal.create(path,world);
+  j.execute(cmd('original-refusal','buy'));seed(j);
+  const before=j.snapshot(), replay=j.exportReplay(), original=j.receiptPage(null,128);
+  const other=new EconomyPilot(world).execute(cmd('rewritten-refusal','buy'));
+  const literal=s=>"'"+s.replaceAll("'","''")+"'";
+  const db=new DatabaseSync(path);
+  try {
+    // Both old and substituted refusals are valid at genesis and do not change
+    // later receipts or balances. Replay alone cannot distinguish them.
+    db.exec(`CREATE TRIGGER test_rewrite AFTER INSERT ON journal BEGIN
+      UPDATE journal SET cmd_id='rewritten-refusal',command_json=${literal(JSON.stringify(other.command))},
+        receipt_json=${literal(JSON.stringify(other))} WHERE seq=1; END`);
+    assert.throws(()=>j.execute(cmd('sale','buy')),/Journal write verification mismatch/);
+    assert.deepEqual(j.snapshot(),before);assert.deepEqual(j.exportReplay(),replay);
+    assert.deepEqual(j.receiptPage(null,128),original);
+    db.exec('DROP TRIGGER test_rewrite');
+    const r=j.execute(cmd('sale','buy'));assert.equal(r.status,'committed');
+    assert.equal(j.execute(cmd('original-refusal','buy')).status,'refused');
+    assert.equal(j.snapshot().commandCount,6);conserved(j);
+  } finally {db.close();j.close();}
+});
+
+test('successful insert followed by deletion of the new row is never acknowledged',t=>{
+  const path=fixture(t);const j=LocalEconomyJournal.create(path,world);seed(j);
+  const before=j.snapshot(),db=new DatabaseSync(path);
+  try {
+    db.exec('CREATE TRIGGER test_delete_new AFTER INSERT ON journal BEGIN DELETE FROM journal WHERE seq=NEW.seq; END');
+    assert.throws(()=>j.execute(cmd('sale','buy')),/Journal write verification mismatch/);
+    assert.deepEqual(j.snapshot(),before);
+    db.exec('DROP TRIGGER test_delete_new');
+    assert.equal(j.execute(cmd('sale','buy')).status,'committed');conserved(j);
+  } finally{db.close();j.close();}
+});

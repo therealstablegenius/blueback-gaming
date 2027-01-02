@@ -115,9 +115,17 @@ export class LocalShopCheckpoint {
         else throw new Error('Unknown fictional receipt status');
       }
       s.cursor = page.cursor;
-      this.#db.prepare('UPDATE shop_checkpoint SET cursor_json=?, committed=?, refused=?, units=?, charged=?, tax=? WHERE singleton=1')
+      const write = this.#db.prepare('UPDATE shop_checkpoint SET cursor_json=?, committed=?, refused=?, units=?, charged=?, tax=? WHERE singleton=1')
         .run(JSON.stringify(s.cursor),s.committed,s.refused,s.units,s.charged,s.tax);
-      return Object.freeze({scanned:page.scanned,remaining:page.remaining,summary:view(this.#world,s)});
+      // Verify the exact intended checkpoint under the same write lock. Do not
+      // report advanced progress on a silent ignore or altered local update.
+      if (write.changes !== 1) throw new Error('Shop checkpoint write verification mismatch');
+      let actual;
+      try { actual = read(this.#db,this.#world); }
+      catch (cause) { throw new Error('Shop checkpoint write verification mismatch', {cause}); }
+      if (JSON.stringify(actual) !== JSON.stringify(s))
+        throw new Error('Shop checkpoint write verification mismatch');
+      return Object.freeze({scanned:page.scanned,remaining:page.remaining,summary:view(this.#world,actual)});
     });
   }
   close() { this.#db.close(); }

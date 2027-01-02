@@ -218,3 +218,36 @@ test('read-only audit reconciles a lagging, caught-up or empty checkpoint withou
   assert.deepEqual(p.audit(j),{summary:p.snapshot(),pendingRows:0});
   assert.deepEqual(j.snapshot(),src);
 });
+
+test('ignored checkpoint update never reports progress and same page retries exactly',t=>{
+  const f=fixture(t),{j,p}=openBoth(t,f);prepare(j);j.execute(buy('sale'));
+  const old=p.snapshot(), source=j.snapshot(), db=new DatabaseSync(f.dest);
+  try {
+    db.exec('CREATE TRIGGER test_ignore BEFORE UPDATE ON shop_checkpoint BEGIN SELECT RAISE(IGNORE); END');
+    assert.throws(()=>p.sync(j),/Shop checkpoint write verification mismatch/);
+    assert.deepEqual(p.snapshot(),old);assert.deepEqual(j.snapshot(),source);
+    assert.equal(p.audit(j).pendingRows,5);
+    db.exec('DROP TRIGGER test_ignore');
+    const result=p.sync(j);assert.equal(result.scanned,5);assert.equal(result.remaining,0);
+    assert.deepEqual(counts(result.summary),[1,0,1,210,10,200]);
+    assert.equal(p.sync(j).scanned,0);
+  } finally{db.close();}
+});
+
+test('checkpoint write silently erasing a refusal after update rolls back both cursor and totals',t=>{
+  const f=fixture(t),{j,p}=openBoth(t,f);
+  j.execute(buy('initial-refusal'));prepare(j);j.execute(buy('sale'));
+  const old=p.snapshot(),source=j.snapshot(),db=new DatabaseSync(f.dest);
+  try {
+    // This mutation is structurally valid even though it contradicts the page.
+    db.exec('CREATE TRIGGER test_rewrite AFTER UPDATE ON shop_checkpoint BEGIN UPDATE shop_checkpoint SET refused=0; END');
+    assert.throws(()=>p.sync(j),/Shop checkpoint write verification mismatch/);
+    assert.deepEqual(p.snapshot(),old);assert.deepEqual(j.snapshot(),source);
+    assert.equal(p.audit(j).pendingRows,6);
+    db.exec('DROP TRIGGER test_rewrite');
+    const result=p.sync(j);
+    assert.deepEqual(counts(result.summary),[1,1,1,210,10,200]);
+    assert.deepEqual(p.audit(j).summary,result.summary);
+    assert.equal(p.sync(j).scanned,0);
+  } finally{db.close();}
+});

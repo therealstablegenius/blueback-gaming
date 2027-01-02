@@ -168,11 +168,26 @@ export class LocalEconomyJournal {
     // Load after obtaining SQLite's write lock: no stale in-memory balance can win
     // a race. Persist refusals as well as commits, before exposing either receipt.
     return transaction(this.#db, 'BEGIN IMMEDIATE', () => {
-      const { pilot, ids } = readPilot(this.#db, this.#worldId);
+      const { pilot, ids, rows } = readPilot(this.#db, this.#worldId);
       const receipt = pilot.execute(command);
       if (!ids.has(receipt.command.id)) {
-        this.#db.prepare('INSERT INTO journal(seq, cmd_id, command_json, receipt_json) VALUES (?, ?, ?, ?)')
-          .run(ids.size + 1, receipt.command.id, encode(receipt.command), encode(receipt));
+        const expected = {seq: ids.size + 1, cmd_id: receipt.command.id,
+          command_json: encode(receipt.command), receipt_json: encode(receipt)};
+        const write = this.#db.prepare('INSERT INTO journal(seq, cmd_id, command_json, receipt_json) VALUES (?, ?, ?, ?)')
+          .run(expected.seq, expected.cmd_id, expected.command_json, expected.receipt_json);
+        // An SQL statement can report success without persisting the intended
+        // row (e.g. an ignored write or an unexpected local trigger). Verify
+        // the complete exact prefix + appended row before commit/acknowledgment.
+        if (write.changes !== 1) throw new Error('Journal write verification mismatch');
+        let actual;
+        try { actual = readPilot(this.#db, this.#worldId).rows; }
+        catch (cause) { throw new Error('Journal write verification mismatch', {cause}); }
+        const matches = (a,b) => a.seq === b.seq && a.cmd_id === b.cmd_id &&
+          a.command_json === b.command_json && a.receipt_json === b.receipt_json;
+        if (actual.length !== rows.length + 1 ||
+            rows.some((row,i) => !matches(row,actual[i])) ||
+            !matches(expected,actual[rows.length]))
+          throw new Error('Journal write verification mismatch');
       }
       return receipt;
     });
