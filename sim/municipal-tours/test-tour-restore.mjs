@@ -1,0 +1,12 @@
+import test from 'node:test';
+import assert from 'node:assert/strict';
+import {TourBook} from './tour-core.mjs';
+import {restoreTourBook,decodeTourBook} from './tour-restore.mjs';
+const sample=()=>{const b=new TourBook();b.book('animal',540,500);b.reschedule('water',600,510);return b.snapshot();};
+test('round-trip current reservation and history',()=>{const s=sample();const b=decodeTourBook(JSON.stringify(s),510);assert.deepEqual(b.snapshot(),s);assert.equal(b.reminder(585).minutesUntil,15);});
+test('reopen after end expires booking exactly once',()=>{const b=restoreTourBook(sample(),650);assert.equal(b.current,null);assert.equal(b.history.at(-1).status,'expired');assert.equal(b.history.length,2);assert.equal(restoreTourBook(b.snapshot(),651).history.length,2);});
+test('restore preserves cancellation and rescheduling',()=>{const b=restoreTourBook(sample(),520);assert.equal(b.reschedule('parks',840,521).department,'parks');assert.equal(b.cancel(522).status,'cancelled');assert.equal(b.history.length,3);});
+test('no route approval or boarding from save',()=>{const s=sample();for(const change of [{routeStatus:'verified'},{status:'boarded'},{fictional:false},{guide:'Real employee'},{meeting:'Private address'},{id:'bad'},{end:1234}])assert.throws(()=>restoreTourBook({...s,current:{...s.current,...change}},510));assert.equal(restoreTourBook(s,600).board(600,{verified:true}),null);});
+test('version, time rollback, invalid closure and size fail closed',()=>{const s=sample();for(const change of [{version:2},{clock:-1},{history:[{...s.history[0],closedAt:511}]},{history:[{...s.history[0],status:'expired'}]},{history:Array(33).fill(s.history[0])},{current:undefined}])assert.throws(()=>restoreTourBook({...s,...change},510));assert.throws(()=>restoreTourBook(s,509));assert.throws(()=>decodeTourBook(' '.repeat(32769),510));assert.throws(()=>decodeTourBook('{',510));});
+test('restoration strips extraneous fields and detaches objects',()=>{const s=sample();s.current.email='fixture';const b=restoreTourBook(s,510);assert.equal(b.current.email,undefined);s.current.status='tampered';s.history[0].status='tampered';assert.equal(b.current.status,'booked');assert.equal(b.history[0].status,'rescheduled');});
+test('history bound survives restore',()=>{const b=new TourBook();for(let i=0;i<40;i++){b.book('animal',i*1440+540,i*1440);b.cancel(i*1440+1);}const c=restoreTourBook(b.snapshot(),40*1440);assert.equal(c.history.length,32);c.book('animal',40*1440+540,40*1440);c.cancel(40*1440+1);assert.equal(c.history.length,32);});
