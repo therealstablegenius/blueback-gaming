@@ -1,0 +1,64 @@
+name: SH9 goat horn paired reserve evidence
+on:
+  pull_request:
+    branches: ['realism/sh9-creature-contact-20261231-2247']
+    paths:
+      - 'public/slaughterhouse9/infected.js'
+      - 'docs/realism-evidence/2027-01-01-sh9-goat-horns/**'
+      - '.github/workflows/sh9-goat-horns-reserve.yml'
+permissions:
+  contents: read
+jobs:
+  paired:
+    if: github.head_ref == 'realism/sh9-goat-horns-20270101-2247'
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: ${{ github.event.pull_request.head.sha }}
+          fetch-depth: 3
+          persist-credentials: false
+          sparse-checkout: |
+            public/slaughterhouse9
+            src
+            docs/realism-evidence/2027-01-01-sh9-goat-horns
+            axiom0-casino/floor/underground-cave.js
+            in-the-margin/game/js/three.module.js
+            test-slaughterhouse9.mjs
+            package.json
+          sparse-checkout-cone-mode: false
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '24'
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: Prepare immutable paired source fixtures
+        run: bash docs/realism-evidence/2027-01-01-sh9-goat-horns/prepare-fixtures.sh "$RUNNER_TEMP/sh9-horns"
+      - name: Native rig, encounter and inherited release checks
+        run: |
+          set -euo pipefail
+          D="$RUNNER_TEMP/sh9-horns"
+          node "$D/native-test.mjs" "$D" | tee "$D/native-results.json"
+          node --test test-slaughterhouse9.mjs | tee "$D/title-tests.log"
+          mkdir -p "$D/negative"
+          cp -a "$D/baseline" "$D/negative/baseline"
+          cp -a "$D/baseline" "$D/negative/candidate"
+          cp "$D/package.json" "$D/negative/"
+          if node "$D/native-test.mjs" "$D/negative" > "$D/negative-native.log" 2>&1; then exit 1; fi
+          grep -q '6 !== 2' "$D/negative-native.log"
+      - name: Paired desktop and emulated-touch Chromium WebGL
+        run: |
+          set -euo pipefail
+          python -m pip install playwright==1.62.0
+          python -m playwright install --with-deps chromium
+          python "$RUNNER_TEMP/sh9-horns/browser-test.py" | tee "$RUNNER_TEMP/sh9-horns/browser-output.log"
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: sh9-goat-horns-reserve-evidence
+          path: |
+            ${{ runner.temp }}/sh9-horns/evidence/
+            ${{ runner.temp }}/sh9-horns/*results.json
+            ${{ runner.temp }}/sh9-horns/*.log

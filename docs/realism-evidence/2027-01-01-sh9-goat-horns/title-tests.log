@@ -1,0 +1,13 @@
+✔ KC release gate protects each playable module, radio bank and resident list until 7 pm (5.319966ms)
+✔ 500 unique calls with distinct choices, an answer and an explanation (13.50181ms)
+✔ Act I can be cleared without assistance and fails when unattended (87.232631ms)
+✔ The KC pins round-trip. Street and hangar use sampled terrain (3.429778ms)
+✔ Two character packs are distinct. Wildlife uses the single current edition (295.553188ms)
+ℹ tests 5
+ℹ suites 0
+ℹ pass 5
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 869.425874

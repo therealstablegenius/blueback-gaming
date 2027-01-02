@@ -1,0 +1,13 @@
+{
+  "asset": "Slaughterhouse 9 fictional infected Goat curved horn pair",
+  "source": "original procedural geometry in existing infected.js",
+  "reference": {"url":"https://zooidaho.org/animals/fact-sheets/goat/","use":"general curved-horn anatomy concept; no image, text or media ingested"},
+  "geometry": {"units":"existing game units, not verified species scale","ringsPerHorn":10,"sides":8,"trianglesPerHorn":160,"baseRadius":0.102,"lastSampleRadius":0.018561,"centerlineSampledLength":1.47756},
+  "material":"existing bone-colour vertex-colour flat-shaded Phong",
+  "externalAssets": [],
+  "textureBytes":0,
+  "collision":"unchanged existing encounter rules",
+  "qualityTiers":{"existingSingleTier":{"additionalTrianglesPerGoat":128,"additionalStructuralDraws":0}},
+  "license":"original work for existing Blueback repository; existing Three.js MIT r170 unchanged",
+  "scope":"title-local reserve only; no map or shared runtime changes"
+}
