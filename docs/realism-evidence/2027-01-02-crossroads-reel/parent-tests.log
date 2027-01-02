@@ -1,0 +1,141 @@
+✔ nine acts, his titles, his order (3.99502ms)
+✔ every spoken line and stage direction in the script is in the game, word for word (2.532738ms)
+✔ the three choices are his, and the choice is saved for Slaughterhaus 8 (2.189468ms)
+✔ the rules: detector, photographs, the two years, nine witnesses, seven transmissions, the flood (6.911573ms)
+✔ Act V travels the nine districts his script names, on the shared Kansas City atlas (3.11774ms)
+✔ it ships, has a door on the causeway, and leads to the next game (4.751755ms)
+✔ metric footprint, connected controls and batch budget: mobile (23.261948ms)
+✔ metric footprint, connected controls and batch budget: medium (10.532723ms)
+✔ metric footprint, connected controls and batch budget: high (21.071329ms)
+✔ quality tier and shared story scene wiring (3.652006ms)
+✖ actual parent source has an unsupported box; only selected studio hunk is changed (4.861318ms)
+✖ mobile exact Three metric scale, contact, PBR and geometry budget (1.011236ms)
+✖ medium exact Three metric scale, contact, PBR and geometry budget (0.289545ms)
+✖ high exact Three metric scale, contact, PBR and geometry budget (0.296625ms)
+✖ invalid tier is refused and console/previous LED timing unchanged (0.563095ms)
+ℹ tests 15
+ℹ suites 0
+ℹ pass 10
+ℹ fail 5
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 442.411956
+
+✖ failing tests:
+
+test at tests/realism/crossroads-reel.test.mjs:15:1
+✖ actual parent source has an unsupported box; only selected studio hunk is changed (4.861318ms)
+  AssertionError [ERR_ASSERTION]: candidate must replace floating box with supported reel
+      at TestContext.<anonymous> (file:///workspace/scratch/557d4b003e5d/parent/tests/realism/crossroads-reel.test.mjs:20:10)
+      at Test.runInAsyncScope (node:internal/test_runner/test:882:14)
+      at Test.run (node:internal/test_runner/test:1432:25)
+      at Test.start (node:internal/test_runner/test:1292:17)
+      at startSubtestAfterBootstrap (node:internal/test_runner/harness:358:17) {
+    generatedMessage: false,
+    code: 'ERR_ASSERTION',
+    actual: false,
+    expected: true,
+    operator: '==',
+    diff: 'simple'
+  }
+
+test at tests/realism/crossroads-reel.test.mjs:26:3
+✖ mobile exact Three metric scale, contact, PBR and geometry budget (1.011236ms)
+  AssertionError [ERR_ASSERTION]: Expected values to be strictly equal:
+  + actual - expected
+  
+  + 'undefined'
+  - 'function'
+  
+      at TestContext.<anonymous> (file:///workspace/scratch/557d4b003e5d/parent/tests/realism/crossroads-reel.test.mjs:27:12)
+      at Test.runInAsyncScope (node:internal/test_runner/test:882:14)
+      at Test.run (node:internal/test_runner/test:1432:25)
+      at Test.processPendingSubtests (node:internal/test_runner/test:1004:18)
+      at Test.postRun (node:internal/test_runner/test:1572:19)
+      at Test.run (node:internal/test_runner/test:1497:12)
+      at async startSubtestAfterBootstrap (node:internal/test_runner/harness:358:3) {
+    generatedMessage: true,
+    code: 'ERR_ASSERTION',
+    actual: 'undefined',
+    expected: 'function',
+    operator: 'strictEqual',
+    diff: 'simple'
+  }
+
+test at tests/realism/crossroads-reel.test.mjs:26:3
+✖ medium exact Three metric scale, contact, PBR and geometry budget (0.289545ms)
+  AssertionError [ERR_ASSERTION]: Expected values to be strictly equal:
+  + actual - expected
+  
+  + 'undefined'
+  - 'function'
+  
+      at TestContext.<anonymous> (file:///workspace/scratch/557d4b003e5d/parent/tests/realism/crossroads-reel.test.mjs:27:12)
+      at Test.runInAsyncScope (node:internal/test_runner/test:882:14)
+      at Test.run (node:internal/test_runner/test:1432:25)
+      at Test.processPendingSubtests (node:internal/test_runner/test:1004:18)
+      at Test.postRun (node:internal/test_runner/test:1572:19)
+      at Test.run (node:internal/test_runner/test:1497:12)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:1004:7) {
+    generatedMessage: true,
+    code: 'ERR_ASSERTION',
+    actual: 'undefined',
+    expected: 'function',
+    operator: 'strictEqual',
+    diff: 'simple'
+  }
+
+test at tests/realism/crossroads-reel.test.mjs:26:3
+✖ high exact Three metric scale, contact, PBR and geometry budget (0.296625ms)
+  AssertionError [ERR_ASSERTION]: Expected values to be strictly equal:
+  + actual - expected
+  
+  + 'undefined'
+  - 'function'
+  
+      at TestContext.<anonymous> (file:///workspace/scratch/557d4b003e5d/parent/tests/realism/crossroads-reel.test.mjs:27:12)
+      at Test.runInAsyncScope (node:internal/test_runner/test:882:14)
+      at Test.run (node:internal/test_runner/test:1432:25)
+      at Test.processPendingSubtests (node:internal/test_runner/test:1004:18)
+      at Test.postRun (node:internal/test_runner/test:1572:19)
+      at Test.run (node:internal/test_runner/test:1497:12)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:1004:7) {
+    generatedMessage: true,
+    code: 'ERR_ASSERTION',
+    actual: 'undefined',
+    expected: 'function',
+    operator: 'strictEqual',
+    diff: 'simple'
+  }
+
+test at tests/realism/crossroads-reel.test.mjs:66:1
+✖ invalid tier is refused and console/previous LED timing unchanged (0.563095ms)
+  AssertionError [ERR_ASSERTION]: The error is expected to be an instance of "RangeError". Received "TypeError"
+  
+  Error message:
+  
+  buildStudioReel is not a function
+      at TestContext.<anonymous> (file:///workspace/scratch/557d4b003e5d/parent/tests/realism/crossroads-reel.test.mjs:67:10)
+      at Test.runInAsyncScope (node:internal/test_runner/test:882:14)
+      at Test.run (node:internal/test_runner/test:1432:25)
+      at Test.processPendingSubtests (node:internal/test_runner/test:1004:18)
+      at Test.postRun (node:internal/test_runner/test:1572:19)
+      at Test.run (node:internal/test_runner/test:1497:12)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:1004:7) {
+    generatedMessage: true,
+    code: 'ERR_ASSERTION',
+    actual: TypeError: buildStudioReel is not a function
+        at file:///workspace/scratch/557d4b003e5d/parent/tests/realism/crossroads-reel.test.mjs:67:21
+        at getActual (node:assert:611:5)
+        at strict.throws (node:assert:759:24)
+        at TestContext.<anonymous> (file:///workspace/scratch/557d4b003e5d/parent/tests/realism/crossroads-reel.test.mjs:67:10)
+        at Test.runInAsyncScope (node:internal/test_runner/test:882:14)
+        at Test.run (node:internal/test_runner/test:1432:25)
+        at Test.processPendingSubtests (node:internal/test_runner/test:1004:18)
+        at Test.postRun (node:internal/test_runner/test:1572:19)
+        at Test.run (node:internal/test_runner/test:1497:12)
+        at async Test.processPendingSubtests (node:internal/test_runner/test:1004:7),
+    operator: 'throws',
+    diff: 'simple'
+  }

@@ -42,3 +42,68 @@ export function buildStudioConsole(THREE, tier = 'medium') {
   batch('Fader scale marks',new THREE.BoxGeometry(.012,.002,.004),tick,marks);
   return group;
 }
+
+// Original fictional 7-inch open-reel tape and its small floor-supported
+// storage stand. No recording, product likeness or imported media. Keep the
+// collectable and the permanent support separate: the story hides only reel.
+export const REEL_DIMENSIONS = Object.freeze({
+  radius: .0889, tapeWidth: .00635, flange: .002, centerY: 1,
+  x: -3.6, z: -2.6, standWidth: .5, standDepth: .3
+});
+const REEL_SEGMENTS = Object.freeze({ mobile: 12, medium: 20, high: 32 });
+export function buildStudioReel(THREE, tier = 'medium') {
+  const n = REEL_SEGMENTS[tier];
+  if (!n) throw new RangeError('Unknown reel quality tier');
+  const d = REEL_DIMENSIONS, top = d.centerY - d.radius, half = d.tapeWidth/2 + d.flange;
+  const reel = new THREE.Group(), support = new THREE.Group();
+  reel.name = 'Crossroads unlabeled reel'; support.name = 'Crossroads reel stand';
+  reel.position.set(d.x,d.centerY,d.z); support.position.set(d.x,0,d.z);
+  const mat = (color, roughness, metalness = 0) => new THREE.MeshStandardMaterial({color,roughness,metalness});
+  const plastic = mat(0x85898a,.48), oxide = mat(0x4d2921,.74);
+  const wood = mat(0x3e2b21,.68), steel = mat(0x35383b,.47,.62);
+  function annulus(name, inner, outer, width, z, material) {
+    // Solid closed radial profile with a real central opening; axis +Z.
+    const a = width/2;
+    const points = [[inner,-a],[outer,-a],[outer,a],[inner,a],[inner,-a]]
+      .map(([x,y])=>new THREE.Vector2(x,y));
+    const geo = new THREE.LatheGeometry(points,n); geo.rotateX(Math.PI/2);
+    const mesh = new THREE.Mesh(geo,material); mesh.name=name; mesh.position.z=z; reel.add(mesh);
+  }
+  const hubOuter=.032, rimInner=.0775;
+  annulus('Reel hub',.012,hubOuter,2*half,0,plastic);
+  annulus('Wound magnetic tape',hubOuter,.0765,d.tapeWidth,0,oxide);
+  const flangeZ = d.tapeWidth/2+d.flange/2;
+  annulus('Front flange',rimInner,d.radius,d.flange,flangeZ,plastic);
+  annulus('Back flange',rimInner,d.radius,d.flange,-flangeZ,plastic);
+  // Three radial spokes in each flange; overlap the solid hub/rim a little.
+  // Inset their faces by 0.2 mm to avoid coplanar overlap with the annuli.
+  const spokeLength=rimInner-hubOuter+.004, spokeRadius=(rimInner+hubOuter)/2;
+  const spoke=new THREE.InstancedMesh(new THREE.BoxGeometry(spokeLength,.018,d.flange*.8),plastic,6);
+  spoke.name='Flange spokes';
+  const obj=new THREE.Object3D();
+  let i=0;
+  for(const z of [-flangeZ,flangeZ])for(let s=0;s<3;s++){
+    const a=s*Math.PI*2/3;obj.position.set(spokeRadius*Math.cos(a),spokeRadius*Math.sin(a),z);
+    obj.rotation.set(0,0,a);obj.updateMatrix();spoke.setMatrixAt(i++,obj.matrix);
+  }
+  spoke.instanceMatrix.needsUpdate=true;spoke.computeBoundingBox();spoke.computeBoundingSphere();reel.add(spoke);
+
+  const deckThickness=.028, deckBottom=top-deckThickness;
+  const deck=new THREE.Mesh(new THREE.BoxGeometry(d.standWidth,deckThickness,d.standDepth),wood);
+  deck.name='Reel stand deck'; deck.position.y=top-deckThickness/2;support.add(deck);
+  function boxes(name, size, placements, material) {
+    const batch=new THREE.InstancedMesh(new THREE.BoxGeometry(...size),material,placements.length);
+    batch.name=name;const o=new THREE.Object3D();placements.forEach(([x,y,z],i)=>{
+      o.position.set(x,y,z);o.updateMatrix();batch.setMatrixAt(i,o.matrix);
+    });
+    batch.instanceMatrix.needsUpdate=true;batch.computeBoundingBox();batch.computeBoundingSphere();support.add(batch);
+  }
+  boxes('Stand legs',[.034,deckBottom,.034],
+    [-.22,.22].flatMap(x=>[-.12,.12].map(z=>[x,deckBottom/2,z])),steel);
+  // Two guide rails support the vertical reel against tipping while leaving
+  // 0.4 mm clearance on either flange. Its bottom actually seats on the deck.
+  const railDepth=.010, clearance=.0004, railHeight=.022;
+  boxes('Reel guide rails',[.11,railHeight,railDepth],
+    [-1,1].map(s=>[0,top+railHeight/2,s*(half+clearance+railDepth/2)]),wood);
+  return {reel,support};
+}
