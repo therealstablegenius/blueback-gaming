@@ -1,0 +1,8 @@
+BOOT desktop before
+PASS desktop before {"moved":{"x":-170002.2846178727,"z":-24397.802111212633,"mode":"estate","ground":0,"calls":53,"tris":8088,"ctxLost":false},"stale":{"fallbackDisposals":2,"ownDisposals":1,"lateDisposals":0,"loadedDelta":1,"failuresDelta":1,"requestDelta":1,"orphanMap":true,"removed":true,"survivorUsesFallback":true},"tileCount":26}
+BOOT desktop after
+PASS desktop after {"moved":{"x":-170002.2846178727,"z":-24397.802111212633,"mode":"estate","ground":0,"calls":53,"tris":8088,"ctxLost":false},"stale":{"fallbackDisposals":0,"ownDisposals":1,"lateDisposals":1,"loadedDelta":0,"failuresDelta":0,"requestDelta":0,"orphanMap":false,"removed":true,"survivorUsesFallback":true},"tileCount":26}
+BOOT touch before
+PASS touch before {"moved":{"x":-170002.2846178727,"z":-24397.802111212633,"mode":"estate","ground":0,"calls":51,"tris":7176,"ctxLost":false},"stale":{"fallbackDisposals":2,"ownDisposals":1,"lateDisposals":0,"loadedDelta":1,"failuresDelta":1,"requestDelta":1,"orphanMap":true,"removed":true,"survivorUsesFallback":true},"tileCount":26}
+BOOT touch after
+PASS touch after {"moved":{"x":-170002.2846178727,"z":-24397.802111212633,"mode":"estate","ground":0,"calls":51,"tris":7176,"ctxLost":false},"stale":{"fallbackDisposals":0,"ownDisposals":1,"lateDisposals":1,"loadedDelta":0,"failuresDelta":0,"requestDelta":0,"orphanMap":false,"removed":true,"survivorUsesFallback":true},"tileCount":26}

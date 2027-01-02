@@ -64,16 +64,19 @@ export class ImageryGround {
     g.setAttribute('position', new THREE.Float32BufferAttribute(new Float32Array(n * 3), 3)); g.setAttribute('uv', new THREE.Float32BufferAttribute(uv, 2)); g.setIndex(idx);
     const mat = new THREE.MeshStandardMaterial({ color: 0xffffff, map: this.fallback, roughness: 1, polygonOffset: true, polygonOffsetFactor: -lv.z, polygonOffsetUnits: -lv.z });
     const m = new THREE.Mesh(g, mat); m.receiveShadow = true; m.renderOrder = -10 + lv.z; m.visible = !!this.fallback || !this.enabled;
-    const t = { mesh: m, z, used: 0, lv, corners: tileCorners(x, y, z), ver: -1 };
+    const t = { mesh: m, z, used: 0, lv, corners: tileCorners(x, y, z), ver: -1, retired: false, ownedTexture: null };
     this.drape(t);
     // A photo the service doesn't have is cut from the next coarser one, so farmland never covers a real photo.
     const load = (pz) => {
+      if (t.retired) return;
       const c = tileCrop(x, y, z, pz);
       this.loader.load(this.url.replace('{z}', pz).replace('{y}', c.y).replace('{x}', c.x), (tex) => {
+        // An evicted tile no longer owns a material or a pending photo.
+        if (t.retired) { tex.dispose(); return; }
         tex.colorSpace = THREE.SRGBColorSpace; tex.anisotropy = this.maxAniso; tex.generateMipmaps = true;
         tex.repeat.set(c.repeat, c.repeat); tex.offset.set(c.u, c.v);
-        mat.map = tex; mat.needsUpdate = true; m.visible = true; this.loaded++;
-      }, undefined, () => { this.failures++; if (pz > z - 3 && pz > LEVELS[0].z) load(pz - 1); });
+        t.ownedTexture = tex; mat.map = tex; mat.needsUpdate = true; m.visible = true; this.loaded++;
+      }, undefined, () => { if (t.retired) return; this.failures++; if (pz > z - 3 && pz > LEVELS[0].z) load(pz - 1); });
     };
     if (this.enabled) load(z);
     this.scene.add(m); return t;
@@ -92,7 +95,7 @@ export class ImageryGround {
         t.used = frame;
       }
     }
-    for (const [k, t] of this.tiles) if (frame - t.used > 6) { this.scene.remove(t.mesh); t.mesh.geometry.dispose(); t.mesh.material.map?.dispose(); t.mesh.material.dispose(); this.tiles.delete(k); }
+    for (const [k, t] of this.tiles) if (frame - t.used > 6) { t.retired = true; this.scene.remove(t.mesh); t.mesh.geometry.dispose(); t.ownedTexture?.dispose(); t.mesh.material.dispose(); this.tiles.delete(k); }
   }
   get status() { return this.loaded ? `imagery ${this.loaded}` : this.failures > 40 ? 'imagery offline' : !this.enabled ? 'no imagery' : 'imagery…'; }
 }

@@ -1,0 +1,71 @@
+name: Imagery tile lifetime paired reserve evidence
+on:
+  pull_request:
+    branches: [main]
+    paths:
+      - 'axiom0-casino/floor/geo-tiles.js'
+      - '.github/workflows/imagery-tile-lifetime-reserve.yml'
+      - 'docs/realism-evidence/2027-01-02-five-pass-04-imagery/**'
+permissions:
+  contents: read
+jobs:
+  paired:
+    if: github.head_ref == 'realism/imagery-tile-lifetime-20270102-pass4'
+    runs-on: ubuntu-latest
+    timeout-minutes: 25
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: ${{ github.event.pull_request.head.sha }}
+          fetch-depth: 5
+          persist-credentials: false
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '24'
+      - name: Exact source pairs and native ownership regression
+        run: |
+          set -euo pipefail
+          BASE=d7bc964455aea7ab43ded5eb549bfb1109033dde
+          F=axiom0-casino/floor
+          D=docs/realism-evidence/2027-01-02-five-pass-04-imagery
+          export MAP_PAIR="$RUNNER_TEMP/map-native"
+          GAME="$RUNNER_TEMP/map-game"
+          E="$RUNNER_TEMP/map-evidence"
+          mkdir -p "$E"
+          git merge-base --is-ancestor "$BASE" HEAD
+          git rev-parse HEAD | tee "$E/head.txt"
+          git diff --name-only "$BASE" HEAD | tee "$E/changed-files.txt"
+          git diff --quiet "$BASE" HEAD -- "$F/estates.js" "$F/estates-data.js" "$F/estates.html" "$F/estates.css" "$F/three.module.js" "$F/geo-terrain.js" package.json package-lock.json
+          npm install --ignore-scripts --no-audit --no-fund
+          for v in before after; do
+            mkdir -p "$MAP_PAIR/$v" "$GAME/$v/$F"
+            for f in geo-tiles.js estates-data.js three.module.js; do
+              if [ "$v" = before ]; then git show "$BASE:$F/$f" > "$MAP_PAIR/$v/$f"; else cp "$F/$f" "$MAP_PAIR/$v/$f"; fi
+            done
+            printf '{"type":"module"}\n' > "$MAP_PAIR/$v/package.json"
+            dest="$GAME/$v/$F"
+            cp -as "$PWD/$F/." "$dest/"
+            rm "$dest/geo-tiles.js"
+            cp "$MAP_PAIR/$v/geo-tiles.js" "$dest/geo-tiles.js"
+            rm -f "$dest/three.module.js" "$dest/gltf.js" "$dest/i70-kit-loaders.js" "$dest/postfx.js"
+            cp node_modules/three/build/three.module.js "$dest/three.module.js"
+            for pair in gltf-src:gltf i70-kit-src:i70-kit-loaders postfx-src:postfx; do
+              src=${pair%:*}; target=${pair#*:}
+              ./node_modules/.bin/esbuild "$F/$src.js" --bundle --minify --format=esm --target=es2022 --external:three --outfile="$dest/$target.js"
+              sed -i 's/from"three"/from".\/three.module.js"/g' "$dest/$target.js"
+            done
+          done
+          node --test "$D/native.mjs" | tee "$E/native.txt"
+          if EXPECT_VARIANT=before node --test "$D/native.mjs" > "$E/negative.txt" 2>&1; then echo 'Original must reject ownership contract'; exit 1; fi
+          npm install --prefix "$RUNNER_TEMP/map-playwright" --ignore-scripts --no-audit --no-fund playwright@1.62.1
+          "$RUNNER_TEMP/map-playwright/node_modules/.bin/playwright" install --with-deps chromium
+      - name: Actual Estates game desktop and touch using original imagery instance
+        timeout-minutes: 12
+        run: |
+          export PLAYWRIGHT_MODULE="$RUNNER_TEMP/map-playwright/node_modules/playwright/index.mjs"
+          node docs/realism-evidence/2027-01-02-five-pass-04-imagery/browser.mjs "$RUNNER_TEMP/map-game" "$RUNNER_TEMP/map-evidence"
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: imagery-tile-lifetime-reserve-evidence
+          path: ${{ runner.temp }}/map-evidence/
