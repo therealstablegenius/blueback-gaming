@@ -1,0 +1,101 @@
+✖ clock moves backward: current buffer rejects positions beyond original +2s tolerance (2.115978ms)
+✖ forward expiry: last known track becomes STALE; fresh empty snapshot is AVAILABLE (0.453914ms)
+✔ mixed-age original tracks retain current eligible marker and state (0.871123ms)
+✖ existing actual Three view removes future model, releases geometry and reports stale (4.305237ms)
+✖ existing actual Three view ordinary expiry, empty and subsequent valid frame remain distinct (9.045168ms)
+✔ unchanged source mismatch, not configured, disable and late fetch response fail closed (1.226248ms)
+✔ unchanged rail view already rejects a future marker during clock rollback (control) (11.694886ms)
+ℹ tests 7
+ℹ suites 0
+ℹ pass 3
+ℹ fail 4
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 502.755089
+
+✖ failing tests:
+
+test at experiments/mobility/test-observed-air-clock.mjs:22:1
+✖ clock moves backward: current buffer rejects positions beyond original +2s tolerance (2.115978ms)
+  AssertionError [ERR_ASSERTION]: future position must not remain visible
+  
+  1 !== 0
+  
+      at TestContext.<anonymous> (file://<candidate>/experiments/mobility/test-observed-air-clock.mjs:25:9)
+      at Test.runInAsyncScope (node:internal/test_runner/test:882:14)
+      at Test.run (node:internal/test_runner/test:1432:25)
+      at Test.start (node:internal/test_runner/test:1292:17)
+      at startSubtestAfterBootstrap (node:internal/test_runner/harness:358:17) {
+    generatedMessage: false,
+    code: 'ERR_ASSERTION',
+    actual: 1,
+    expected: 0,
+    operator: 'strictEqual',
+    diff: 'simple'
+  }
+
+test at experiments/mobility/test-observed-air-clock.mjs:28:1
+✖ forward expiry: last known track becomes STALE; fresh empty snapshot is AVAILABLE (0.453914ms)
+  AssertionError [ERR_ASSERTION]: Expected values to be strictly equal:
+  + actual - expected
+  
+  + 'AVAILABLE'
+  - 'STALE'
+  
+      at TestContext.<anonymous> (file://<candidate>/experiments/mobility/test-observed-air-clock.mjs:32:9)
+      at Test.runInAsyncScope (node:internal/test_runner/test:882:14)
+      at Test.run (node:internal/test_runner/test:1432:25)
+      at Test.processPendingSubtests (node:internal/test_runner/test:1004:18)
+      at Test.postRun (node:internal/test_runner/test:1572:19)
+      at Test.run (node:internal/test_runner/test:1497:12)
+      at async startSubtestAfterBootstrap (node:internal/test_runner/harness:358:3) {
+    generatedMessage: true,
+    code: 'ERR_ASSERTION',
+    actual: 'AVAILABLE',
+    expected: 'STALE',
+    operator: 'strictEqual',
+    diff: 'simple'
+  }
+
+test at experiments/mobility/test-observed-air-clock.mjs:41:1
+✖ existing actual Three view removes future model, releases geometry and reports stale (4.305237ms)
+  AssertionError [ERR_ASSERTION]: future marker must not survive rollback
+  
+  1 !== 0
+  
+      at TestContext.<anonymous> (file://<candidate>/experiments/mobility/test-observed-air-clock.mjs:49:9)
+      at Test.runInAsyncScope (node:internal/test_runner/test:882:14)
+      at Test.run (node:internal/test_runner/test:1432:25)
+      at Test.processPendingSubtests (node:internal/test_runner/test:1004:18)
+      at Test.postRun (node:internal/test_runner/test:1572:19)
+      at Test.run (node:internal/test_runner/test:1497:12)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:1004:7) {
+    generatedMessage: false,
+    code: 'ERR_ASSERTION',
+    actual: 1,
+    expected: 0,
+    operator: 'strictEqual',
+    diff: 'simple'
+  }
+
+test at experiments/mobility/test-observed-air-clock.mjs:58:1
+✖ existing actual Three view ordinary expiry, empty and subsequent valid frame remain distinct (9.045168ms)
+  AssertionError [ERR_ASSERTION]: The input did not match the regular expression /^Observed feed stale/. Input:
+  
+  'Observed aircraft · 0 shown · 10s interpolation buffer · Fictional QA only'
+  
+      at TestContext.<anonymous> (file://<candidate>/experiments/mobility/test-observed-air-clock.mjs:61:73)
+      at Test.runInAsyncScope (node:internal/test_runner/test:882:14)
+      at Test.run (node:internal/test_runner/test:1432:25)
+      at Test.processPendingSubtests (node:internal/test_runner/test:1004:18)
+      at Test.postRun (node:internal/test_runner/test:1572:19)
+      at Test.run (node:internal/test_runner/test:1497:12)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:1004:7) {
+    generatedMessage: true,
+    code: 'ERR_ASSERTION',
+    actual: 'Observed aircraft · 0 shown · 10s interpolation buffer · Fictional QA only',
+    expected: /^Observed feed stale/,
+    operator: 'match',
+    diff: 'simple'
+  }
