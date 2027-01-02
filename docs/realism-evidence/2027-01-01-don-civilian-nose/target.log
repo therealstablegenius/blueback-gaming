@@ -1,0 +1,13 @@
+✔ civilian nose is a continuous indexed skin sculpt and reduces the combined skin/nose draw and triangle budget (437.299497ms)
+ℹ {"budget":{"meshes":1,"vertices":1373,"triangles":2568},"parts":0,"rayCount":1189,"miss":0,"separate":0,"peak":0.07534284583819989,"maxStep":0.012718073048957723,"features":{"bridge":0.028863340830392964,"tip":0.07485016628224811,"leftWing":0.047722604897401155,"rightWing":0.04921030432593426,"leftRecess":0.0059602784201938375,"rightRecess":0.005483277634100753}}
+✔ refined civilian nasal patch is conforming and preserves surrounding scalp vertices (52.706258ms)
+ℹ {"vertices":1373,"faces":1177,"interior":976,"minArea":0.000059190623978447004}
+ℹ {"exactUnchangedBaseVertices":790}
+ℹ tests 2
+ℹ suites 0
+ℹ pass 2
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 1244.944455

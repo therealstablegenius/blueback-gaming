@@ -1,0 +1,12 @@
+{
+  "asset": "fictional civilian integrated nasal relief",
+  "source": "original Blueback parameterized geometry; existing fictional Don sculpt approach in exact parent 70efa4057231b0f03ba2594d81be9b1441d366e3",
+  "rights": "project-authored; no new third-party dependency or redistribution obligation",
+  "units": "stylized head-local units, not verified physical metres",
+  "mesh": {"combined_before": {"objects": 5, "vertices": 1709, "triangles": 2880}, "combined_after": {"objects": 1, "vertices": 1373, "triangles": 2568}, "tiers": "existing high/medium/mobile use the same budget"},
+  "pbr": {"existing_skin_roughness": 0.73, "metalness": 0, "new_texture_bytes": 0},
+  "collision": "unchanged actor collision and pose hierarchy",
+  "external_assets": [],
+  "geography": "none",
+  "license_notes": "Existing Three r170 MIT remains unchanged. No copied or real-person asset."
+}

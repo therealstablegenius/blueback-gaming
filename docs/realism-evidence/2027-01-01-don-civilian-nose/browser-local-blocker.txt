@@ -1,0 +1,1 @@
+Local Playwright Chromium launch attempted against loopback-only fixtures; /usr/bin/chromium shell wrapper cannot execute /usr/lib/chromium/chromium (exit 127). No local browser captures or measured FPS. See PR-only paired workflow.

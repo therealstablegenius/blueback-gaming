@@ -1,0 +1,9 @@
+✔ failed results never play a success cue, never unlock a chapter, and retain failure narration (5.093542ms)
+ℹ tests 190
+ℹ suites 0
+ℹ pass 190
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 23638.164061
