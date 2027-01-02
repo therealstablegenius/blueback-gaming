@@ -3,6 +3,8 @@
  *  Range ~±2^31, precision 2^-32 (~0.23 nm). Use for position, velocity, attitude integration.
  *  All operations pure functions or in-place on provided buffers to avoid allocation in hot ticks.
  *  Model/controller separation: pure model step + external controller inputs.
+ *  v1.9: zero-GC deterministic optional residual attitude carry (residualAtt, default null) for rate*dt fractional accumulation on yaw/pitch;
+ *        advances long-run frame-rate independence, determinism, edge-case robustness; defaults preserve exact prior lockstep.
  *  v1.8: zero-GC deterministic optional residual position carry (residualPos, default null) for v*dt fractional accumulation;
  *        advances long-run frame-rate independence, determinism, edge-case robustness; defaults preserve exact prior lockstep.
  *  v1.7: zero-GC deterministic optional altitude wind shear (inputs.windShearX/Y/Z, default 0) added to base wind for relative-airspeed drag/lift;
@@ -176,15 +178,17 @@ export function cosApprox(x) {
  * Mutates state in place. No GC — accelerations computed inline, no temporary arrays.
  * Optional residualVel: length-3 BigInt array for fractional carry on velocity (long-run frame-rate independence).
  * Optional residualPos: length-3 BigInt array for fractional carry on position (v*dt); default null preserves prior behavior.
+ * Optional residualAtt: length-2 BigInt array for fractional carry on yaw/pitch rates (rate*dt); default null preserves prior behavior.
  * Optional groundContact: if true, applies zero-GC y=0 plane (clamp, vertical damp, simple friction).
  * Optional liftCoeff: Q32.32 (default 0) for simple lift ~ coeff * dens * relSpeed^2 * sin(pitch) (AoA proxy).
+ * v1.9: zero-GC optional residual attitude carry for improved long-run yaw/pitch determinism (defaults null preserve lockstep).
  * v1.8: zero-GC optional residual position carry for improved long-run determinism (defaults null preserve lockstep).
  * v1.7: zero-GC optional altitude wind shear for relative airspeed (environmental coupling; defaults 0 preserve lockstep).
  * v1.6: zero-GC optional wind for relative airspeed in drag/lift (environmental coupling; defaults 0 preserve lockstep).
  * v1.5: zero-GC deterministic simple lift for aero fidelity (defaults 0 preserve exact prior lockstep).
  * v1.4: ground contact + tighter density for edge-case robustness and low-altitude fidelity (still zero-GC).
  */
-export function vehicleTick(state, inputs, dt, residualVel = null, groundContact = false, liftCoeff = 0n, residualPos = null) {
+export function vehicleTick(state, inputs, dt, residualVel = null, groundContact = false, liftCoeff = 0n, residualPos = null, residualAtt = null) {
   const { pos, vel, yaw, pitch } = state;
   const thrust = inputs.thrust || 0n;
   const turn = inputs.turn || 0n;
@@ -196,9 +200,21 @@ export function vehicleTick(state, inputs, dt, residualVel = null, groundContact
   const shearY = inputs.windShearY || 0n;
   const shearZ = inputs.windShearZ || 0n;
 
-  // Attitude update (simple rates) — higher-fidelity trig
-  state.yaw = add(yaw, mul(turn, dt));
-  state.pitch = clamp(add(pitch, mul(pitchRate, dt)), toFixed(-1.2), toFixed(1.2));
+  // Attitude update with optional residual carry (rate * dt fractional accumulation)
+  const updateAttitude = (current, rate, residualIdx) => {
+    const product = asSigned(rate) * asSigned(dt);
+    const delta = (product >> 32n) & MASK;
+    const frac = product & 0xffffffffn;
+    if (residualAtt) {
+      residualAtt[residualIdx] = (residualAtt[residualIdx] + frac) & MASK;
+      const carry = residualAtt[residualIdx] >> 32n;
+      residualAtt[residualIdx] &= 0xffffffffn;
+      return add(current, add(delta, carry));
+    }
+    return add(current, delta);
+  };
+  state.yaw = updateAttitude(yaw, turn, 0);
+  state.pitch = clamp(updateAttitude(pitch, pitchRate, 1), toFixed(-1.2), toFixed(1.2));
 
   // Body-frame accel from thrust + gravity — fully inline, zero allocation
   const cy = cosApprox(state.yaw);
@@ -311,8 +327,9 @@ export function telemetry3(pos, vel, buffer) {
  * Stricter: also flags residual overflow candidates and non-finite dt equivalents.
  * v1.3: also checks speed for extreme aero cases.
  * v1.8: also validates residualPos range when provided.
+ * v1.9: also validates residualAtt range when provided.
  */
-export function validateState(pos, vel, maxSpeed = 1000, residualVel = null, residualPos = null) {
+export function validateState(pos, vel, maxSpeed = 1000, residualVel = null, residualPos = null, residualAtt = null) {
   const issues = [];
   const maxV = toFixed(maxSpeed);
   for (let i = 0; i < 3; i++) {
@@ -321,6 +338,11 @@ export function validateState(pos, vel, maxSpeed = 1000, residualVel = null, res
     if (asSigned(pos[i]) > (1n << 40n) || asSigned(pos[i]) < -(1n << 40n)) issues.push(`pos[${i}] extreme`);
     if (residualVel && (residualVel[i] < 0n || residualVel[i] > 0xffffffffn)) issues.push(`residualVel[${i}] out of range`);
     if (residualPos && (residualPos[i] < 0n || residualPos[i] > 0xffffffffn)) issues.push(`residualPos[${i}] out of range`);
+  }
+  if (residualAtt) {
+    for (let i = 0; i < 2; i++) {
+      if (residualAtt[i] < 0n || residualAtt[i] > 0xffffffffn) issues.push(`residualAtt[${i}] out of range`);
+    }
   }
   // Additional aero speed check
   const vx2 = mul(vel[0], vel[0]);
