@@ -794,6 +794,12 @@ var TOOLS = [
   { id: "needle", name: "Needle", note: "Suture", unit: "N", lo: 0.2, hi: 1.8, max: 3, def: 0.8 }
 ];
 var DURAL_KNIFE = { ...TOOLS[1], note: "Dura", lo: 0.2, hi: 0.8, max: 1.5, def: 0.55 };
+// The tray above is the cranial room's set. Cardiac rooms use the same tray
+// layout and force bands, but four of its labels name skull instruments
+// (craniotome, scalp-edge clips, flap retractor, Frazier suction). In a heart
+// room those four present as the cardiac instruments the procedure's own
+// steps call for, in the steps' own words.
+var CARDIAC_TRAY = { suction: ["Suction", "Clear the field"], clip: ["Clips", "Clamp the aorta"], retractor: ["Retractor", "Spread the sternum"], saw: ["Sternal saw", "Split the breastbone"] };
 var T = Object.fromEntries(TOOLS.map((t, i) => [t.id, i]));
 var PHASES = [
   { name: "Landmarks", goal: "Touch the pterion, then the superior temporal line", tool: T.probe },
@@ -4100,7 +4106,12 @@ function start(cfg = {}) {
   press("micro", false);
   const c2 = sim.case;
   txt("title", c2.name);
-  $("tools").querySelectorAll("[data-i]").forEach((b2) => b2.hidden = !sim.tools.includes(+b2.dataset.i));
+  const cardiacTray = c2.lib && c2.spec === "Cardiac" ? CARDIAC_TRAY : null;
+  $("tools").querySelectorAll("[data-i]").forEach((b2) => {
+    b2.hidden = !sim.tools.includes(+b2.dataset.i);
+    const t = TOOLS[+b2.dataset.i], v = cardiacTray && cardiacTray[t.id];
+    b2.innerHTML = `${v ? v[0] : t.name}<small>${v ? v[1] : t.note}</small>`;
+  });
   $("fusl").hidden = !sim.fulcrum;
   document.title = "Blueback University Surgical Simulator";
   nav();
@@ -4469,6 +4480,9 @@ function hud() {
   const P = sim.patient, m = sim.m, s = Math.floor(sim.time), [w2, g] = sim.phase >= sim.last ? [0, "Operation complete"] : sim.next;
   txt("hr", `${P.hr.toFixed(0)} bpm`);
   txt("bp", `${P.sys.toFixed(0)}/${P.dia.toFixed(0)}`);
+  // Red is an alarm, not a default: the sim itself times hypotension as
+  // seconds under a MAP of 65, so only a pressure under that line turns red.
+  $("bp").style.color = (P.sys + 2 * P.dia) / 3 < 65 ? "var(--rd)" : "";
   txt("sp", `${P.spo2.toFixed(0)}%`);
   txt("bl", `${P.loss.toFixed(0)} mL`);
   txt("et", `${P.etco2.toFixed(0)} mmHg`);
