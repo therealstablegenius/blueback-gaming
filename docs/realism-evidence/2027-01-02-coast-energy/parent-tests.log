@@ -1,0 +1,40 @@
+{ inspected: 72, maxCoordinateError: 0.000496469501683805 }
+{ inspected: 21, maxError: 1.16992322163334e-7 }
+✔ elapsed area has accurate endpoints and static underlying sector geometry (54.577975ms)
+✔ independent signed shoelace integral equals time fraction, including eccentric and circular coasts (136.653205ms)
+{"sectors":180,"maxCoordinateErrorSvgUnits":0.0004307699830974343,"maxAreaRelativeError":6.458550139143426e-8,"independentAreaIntegrationSamples":24576}
+✔ draw four equal-time sectors with original focus and ellipse radii, independently check area (119.479611ms)
+✔ sector geometry is stable while the marker moves and when switching render tiers (18.096479ms)
+✔ equal-time sector label shows the actual quarter duration and bounded edge cases stay finite (3.269134ms)
+{"checked":303,"maxRadialError":5.141771453054389e-7,"maxAngleError":6.682222775111768e-9,"peak":19.46986586428509}
+{"checked":63,"guideCount":30,"maxGuideError":0.0008578573860796745}
+✔ classroom local velocity components match independent finite differences and angular momentum (28.162959ms)
+✔ all three diagram quality tiers show direction and signed angle without altering original vectors or sectors (15.322744ms)
+18 actual-entry fixture states; no real DOM/browser/input
+✔ actual classroom entry handles both pointer quality profiles and retains all existing metrics (107.588009ms)
+{"derivativeSamples":297,"maxDerivativeError":6.982009733672895e-9,"maxDirectionError":4.440892098500626e-16}
+{"svgStates":45,"maxVectorError":0.0007071360562158898}
+✔ gravity points inward and agrees with independent time derivative of velocity (18.46603ms)
+✔ visible correctly scaled gravity arrow shares spacecraft origin across all three tiers (44.294521ms)
+✔ gravity arrow stays finite in original bounded domain including tiny relative lengths (5.226659ms)
+✔ pinned scalar expression parity across teaching interval (2.236802ms)
+✔ equal radius circular half-period, zero changes (11.000777ms)
+✔ direction, symmetry, independent apsis angular momentum (0.501299ms)
+✔ all samples satisfy focus ellipse, time equation and energy (43.282369ms)
+✔ equal time is not equal geometric angle for eccentric orbits (6.301655ms)
+✔ input domain checks (1.228015ms)
+✔ tier geometry and finite safe SVG (6.19767ms)
+{"states":505,"maxVectorError":0.0006750020943983453,"maxLabelError":0.004991666260139027}
+30 actual-entry desktop/coarse fixture states (not actual browser)
+✔ orthogonal component vectors independently reproduce the original speed and signed radial change (87.545639ms)
+✔ actual entry updates panel with existing 8 metric rows and unchanged orbit tier (24.995356ms)
+✔ velocity tangent agrees with independent central position differentiation and existing speed (22.132609ms)
+✔ vector is drawn at the marker and points in the physically correct screen direction at all tiers (50.654734ms)
+ℹ tests 22
+ℹ suites 0
+ℹ pass 22
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 788.529878

@@ -1,0 +1,17 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 236" role="img" aria-label="Coast energy per kilogram. Kinetic 25.00, gravitational potential −50.00, total mechanical −25.00, all in megajoules per kilogram.">
+    <rect width="400" height="236" rx="9" fill="#0c1524"/>
+    <g font-family="system-ui, sans-serif">
+      <text x="15" y="21" font-size="15" fill="#eef2f8" font-weight="600">Energy during coast</text>
+      <g font-size="11" fill="#b6cbdc"><text x="45" y="43">−50.00</text><text x="200" y="43" text-anchor="middle">0</text><text x="355" y="43" text-anchor="end">+50.00 MJ/kg</text></g>
+      <path d="M45 49 H355 M200 49 V207" fill="none" stroke="#8599af" stroke-width="1" stroke-dasharray="2 4"/>
+      <text x="15" y="73" fill="#8bc8e9" font-size="13">Kinetic</text>
+      <text id="energy-kinetic-value" x="385" y="73" text-anchor="end" fill="#eef2f8" font-size="13">25.00 MJ/kg</text>
+      <rect id="energy-kinetic-bar" x="200.000" y="83" width="77.500" height="12" rx="2" fill="#8bc8e9"/>
+<text x="15" y="126" fill="#f6bd64" font-size="13">Gravitational potential</text>
+      <text id="energy-potential-value" x="385" y="126" text-anchor="end" fill="#eef2f8" font-size="13">−50.00 MJ/kg</text>
+      <rect id="energy-potential-bar" x="45.000" y="136" width="155.000" height="12" rx="2" fill="#f6bd64"/>
+<text x="15" y="179" fill="#c4a9ff" font-size="13">Total mechanical</text>
+      <text id="energy-total-value" x="385" y="179" text-anchor="end" fill="#eef2f8" font-size="13">−25.00 MJ/kg</text>
+      <rect id="energy-total-bar" x="122.500" y="189" width="77.500" height="12" rx="2" fill="#c4a9ff"/>
+      <text x="15" y="223" font-size="11" fill="#b6cbdc">Same signed energy scale for every bar.</text>
+    </g></svg>

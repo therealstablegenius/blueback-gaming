@@ -1,0 +1,15 @@
+{
+  "asset": "Original civilian fictional coast-energy signed schematic",
+  "format": "2D SVG",
+  "source": "Original Blueback classroom code using existing ideal transfer adapter; no external visual or software imports",
+  "conceptualReferences": [
+    "https://openstax.org/books/university-physics-volume-1/pages/13-4-satellite-orbits-and-energy",
+    "https://www.faa.gov/sites/faa.gov/files/about/office_org/headquarters_offices/avs/III.4.1.3_Understanding_Orbits.pdf"
+  ],
+  "newExternalAssets": [],
+  "newExternalCode": [],
+  "existingVendor": {"name":"poliastro","version":"0.17.0","license":"MIT","pin":"c7d12e9b715d3fd60f2be233af707d5b97617d39","licenseBlob":"b27c9562a643906503fde92f6a219ec9b3801270","scope":"unchanged scalar ideal two-body transfer expressions"},
+  "scale": "155 SVG units per smaller-radius potential magnitude; MJ/kg; one signed scale for all fixed scenarios; no geographic coordinates",
+  "geometry": {"signedBars":3,"guidePaths":1,"textures":0,"collision":null,"meshLODs":null},
+  "deployment":"reserve-only, standalone, no production integration"
+}
