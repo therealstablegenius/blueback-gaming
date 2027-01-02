@@ -1,0 +1,29 @@
+{
+  "courseId": "MED-130",
+  "version": "2027-01-02.1",
+  "baseline": {
+    "priorState": "No MED-130 respiratory gas-exchange lesson handoff located in open Doctor Academy search.",
+    "relatedExistingWork": [
+      "MED-110 body planes PR #715",
+      "MED-110 body cavities PR #722",
+      "MED-120 circulation PR #731"
+    ]
+  },
+  "result": {
+    "improvement": "Added a complete alveolar gas-exchange action lab with 3D room controls, text/table fallback, narration transcript, source traceability, six original formative items, rationales, remediation, and a 5/6 mastery gate.",
+    "localVerifier": "17 structural/content checks passed",
+    "files": 6
+  },
+  "uncertainty": [
+    "Browser, mobile-emulated, WebGL, screen-reader, caption, and audio playback checks were not run.",
+    "This is a conceptual synthetic model; no clinical or physical validation is claimed."
+  ],
+  "remainingGates": [
+    "Qualified medical educator review",
+    "Browser/mobile/keyboard/screen-reader/caption verification",
+    "Full repository build and school-only release gate",
+    "Keep draft until all gates pass"
+  ],
+  "privacy": "No names, contact information, patient data, centralized learner records, or telemetry added.",
+  "production": "No main merge, deployment, map change, or map data change."
+}

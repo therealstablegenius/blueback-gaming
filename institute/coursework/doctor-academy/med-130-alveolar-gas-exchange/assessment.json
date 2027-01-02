@@ -1,0 +1,95 @@
+{
+  "courseId": "MED-130",
+  "assessmentType": "formative_practice",
+  "itemCount": 6,
+  "mastery": {
+    "threshold": 5,
+    "outOf": 6,
+    "criticalItems": [
+      "MED130-04"
+    ],
+    "retries": "targeted"
+  },
+  "privacy": "device-local practice only; no names, contact information, patient data, or telemetry",
+  "clinicalBoundary": "Educational anatomy only; no diagnosis or treatment.",
+  "items": [
+    {
+      "id": "MED130-01",
+      "prompt": "Where does the simplified gas-exchange action occur?",
+      "choices": [
+        "In the stomach",
+        "Across the respiratory membrane near an alveolus",
+        "Inside a bone",
+        "Only in the nose"
+      ],
+      "answerIndex": 1,
+      "rationale": "The lab models gas crossing between alveolar air and a surrounding pulmonary capillary across the respiratory membrane.",
+      "remediation": "Select the alveolar air space, capillary, and membrane in the room."
+    },
+    {
+      "id": "MED130-02",
+      "prompt": "In the model, which direction does oxygen move during Step O2?",
+      "choices": [
+        "Capillary to alveolar air",
+        "Alveolar air to capillary",
+        "Diaphragm to trachea",
+        "Heart to stomach"
+      ],
+      "answerIndex": 1,
+      "rationale": "The lesson models oxygen moving from alveolar air into capillary blood.",
+      "remediation": "Replay Step O2 and follow the arrow from the air space to the capillary."
+    },
+    {
+      "id": "MED130-03",
+      "prompt": "In the model, which direction does carbon dioxide move during Step CO2?",
+      "choices": [
+        "Capillary to alveolar air",
+        "Alveolar air to capillary",
+        "Membrane to diaphragm",
+        "Nose to heart"
+      ],
+      "answerIndex": 0,
+      "rationale": "The lesson models carbon dioxide moving from capillary blood into alveolar air to be exhaled.",
+      "remediation": "Replay Step CO2 and read the table direction instead of relying on color."
+    },
+    {
+      "id": "MED130-04",
+      "prompt": "What does ventilation mean in this lesson?",
+      "choices": [
+        "Blood flow through capillaries",
+        "Air movement into and out of the lungs",
+        "A diagnosis of lung disease",
+        "A measurement of a patient's oxygen level"
+      ],
+      "answerIndex": 1,
+      "rationale": "Ventilation is the movement of air into and out of the lungs; perfusion refers to blood flow.",
+      "remediation": "Use the two-column table: ventilation equals air movement, perfusion equals blood flow."
+    },
+    {
+      "id": "MED130-05",
+      "prompt": "Why does the room include a thin respiratory membrane and a large surface-area explanation?",
+      "choices": [
+        "To teach why gas can cross efficiently in the simplified model",
+        "To certify a real patient's lungs",
+        "To calculate a medication dose",
+        "To replace a clinician"
+      ],
+      "answerIndex": 0,
+      "rationale": "The feature supports conceptual anatomy and diffusion reasoning only; it is not a clinical test.",
+      "remediation": "Review the model limits and restate the educational purpose."
+    },
+    {
+      "id": "MED130-06",
+      "prompt": "Which statement respects the model boundary?",
+      "choices": [
+        "The room diagnoses respiratory failure.",
+        "The fictional gradient values are patient measurements.",
+        "The room is an educational model and cannot guide treatment.",
+        "The room grants clinical proficiency."
+      ],
+      "answerIndex": 2,
+      "rationale": "The simulation explicitly excludes diagnosis, treatment, patient-specific interpretation, and credentialing claims.",
+      "remediation": "Read the clinical and privacy boundary, then repeat the item."
+    }
+  ]
+}
