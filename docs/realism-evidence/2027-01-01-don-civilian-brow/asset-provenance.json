@@ -1,0 +1,12 @@
+{
+ "asset":"fictional civilian surface-conforming eyebrows",
+ "source":"original project-authored geometry; adapts the existing title-local original Don head sampler at exact parent 97b0761b66b7af4031cdfd210dbc86656bd903dc",
+ "rights":"project-authored; no new external asset or dependency",
+ "units":"stylized head-local units; not measured physical metres",
+ "mesh":{"before":{"objects":2,"vertices":442,"triangles":704},"after":{"objects":2,"vertices":170,"triangles":256},"tiers":"same existing high/medium/mobile rig budget"},
+ "pbr":{"original_color_hex":"4a3e35","roughness_before":0.72,"roughness_after":0.88,"metalness":0,"added_texture_bytes":0},
+ "collision":"unchanged actor collision and pose hierarchy",
+ "external_assets":[],
+ "geography":"none",
+ "license_notes":"Existing Three r170 MIT unchanged; no external likeness or copied proprietary assets."
+}

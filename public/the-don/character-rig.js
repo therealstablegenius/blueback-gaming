@@ -271,13 +271,13 @@ function updateDonLids(lids,aperture){
     lid.geometry.computeBoundingBox();lid.geometry.computeBoundingSphere();
   }
 }
-// Original Don-only tapered brow surface. Sample the actual indexed head,
+// Original title-local tapered brow surface. Sample the actual indexed head,
 // including its blended facial morphs, instead of rotating a raised capsule
 // through the air above the forehead. The tracked transform remains the
 // existing silent facial-expression control.
 const BROW_COLUMNS=17,BROW_ROWS=5;
 function frontSampler(skin,side,minX,maxX,minY,maxY,capacity){
-  const g=skin.geometry,p=g.attributes.position,indices=g.index.array,poses=g.morphAttributes.position;
+  const g=skin.geometry,p=g.attributes.position,indices=g.index.array,poses=g.morphAttributes.position??[];
   const tris=[],ids=new Set(),xyz=new Float64Array(p.count*3);
   // The full supported expression envelope stays within this anterior patch.
   // Filter once; retain vertex IDs so each frame blends only that patch.
@@ -289,7 +289,10 @@ function frontSampler(skin,side,minX,maxX,minY,maxY,capacity){
     tris.push(t);for(const j of t)ids.add(j);
   }
   const cached=new Int32Array(capacity).fill(-1);
+  let staticReady=false;
   function blend(){
+    if(!poses.length&&staticReady)return;
+    staticReady=true;
     for(const j of ids){
       const i=j*3,x=p.getX(j),y=p.getY(j),z=p.getZ(j);
       let bx=x,by=y,bz=z;
@@ -319,7 +322,7 @@ function frontSampler(skin,side,minX,maxX,minY,maxY,capacity){
   }
   return {blend,depth};
 }
-function buildDonBrow(head,skin,hair,side){
+function buildDonBrow(head,skin,hair,side,civilian=false){
   const g=new T.BufferGeometry(),p=new T.Float32BufferAttribute(new Float32Array(BROW_COLUMNS*BROW_ROWS*3),3),indices=[];
   p.setUsage(T.DynamicDrawUsage);g.setAttribute('position',p);
   for(let row=0;row<BROW_ROWS-1;row++)for(let i=0;i<BROW_COLUMNS-1;i++){
@@ -327,25 +330,25 @@ function buildDonBrow(head,skin,hair,side){
     indices.push(a,b,c,b,d,c);
   }
   g.setIndex(indices);
-  const m=hair.clone();m.color.multiplyScalar(.78);m.roughness=.88;
-  const brow=mesh(head,g,m,side*.107,.16,.218);brow.name='don-attached-brow';
+  const m=hair.clone();if(!civilian)m.color.multiplyScalar(.78);m.roughness=.88;
+  const brow=mesh(head,g,m,side*.107,.16,.218);brow.name=civilian?'civilian-attached-brow':'don-attached-brow';
   brow.rotation.z=side*.085;brow.frustumCulled=false;
-  brow.userData={side,sampler:frontSampler(skin,side,-.01,.205,.083,.25,BROW_COLUMNS*BROW_ROWS),last:null};
+  brow.userData={side,civilian,sampler:frontSampler(skin,side,-.01,.205,.083,.25,BROW_COLUMNS*BROW_ROWS),last:null};
   updateDonBrow(brow,skin);return brow;
 }
 function updateDonBrow(brow,skin){
   const d=brow.userData,p=brow.geometry.attributes.position,{side,sampler}=d;
-  const state=[brow.position.y,brow.rotation.z,...skin.morphTargetInfluences];
+  const state=[brow.position.y,brow.rotation.z,...(skin.morphTargetInfluences??[])];
   if(d.last&&state.every((v,i)=>Math.abs(v-d.last[i])<1e-6))return;
   d.last=state;sampler.blend();
   const cos=Math.cos(brow.rotation.z),sin=Math.sin(brow.rotation.z);
   for(let row=0;row<BROW_ROWS;row++)for(let i=0;i<BROW_COLUMNS;i++){
     const t=2*i/(BROW_COLUMNS-1)-1,v=2*row/(BROW_ROWS-1)-1;
-    const taper=Math.sqrt(Math.max(0,1-t*t)),width=.001+.012*taper*(1-.21*side*t);
-    const x=.074*t,y=.006*(1-t*t)+v*width;
+    const taper=Math.sqrt(Math.max(0,1-t*t)),width=.001+(d.civilian?.010:.012)*taper*(1-.21*side*t);
+    const x=(d.civilian?.071:.074)*t,y=(d.civilian?.008:.006)*(1-t*t)+v*width;
     const hx=brow.position.x+cos*x-sin*y,hy=brow.position.y+sin*x+cos*y;
     const j=row*BROW_COLUMNS+i;
-    const lift=-.0018+.0085*taper*(1-v*v);
+    const lift=-.0018+(d.civilian?.0075:.0085)*taper*(1-v*v);
     p.setXYZ(j,x,y,sampler.depth(hx,hy,j)+lift-brow.position.z);
   }
   p.needsUpdate=true;brow.geometry.computeVertexNormals();
@@ -1003,7 +1006,7 @@ export function buildCharacterRig(don=false,civilian=false,civilianSlot=0){
     // The Don has attached deforming lids; the other rigs keep their original cover.
     const lids=don?buildDonLids(eye,skin):null;
     const lid=lids?null:ell(eye,skin,0,.023,.018,.064,.012,.015);
-    const brow=don?buildDonBrow(head,headSkin,hair,side):ell(head,hairLight,side*.107,.16,.218,.074,.015,.022);
+    const brow=don||civilian?buildDonBrow(head,headSkin,civilian?hairLight:hair,side,civilian):ell(head,hairLight,side*.107,.16,.218,.074,.015,.022);
     brow.rotation.z=side*.085;eyes.push({opening,lid,lids,gaze});brows.push(brow);
   }
   const jaw=group(head,0,-.145,.209);
@@ -1217,7 +1220,7 @@ export function updateCharacterRig(root,p,dt,instant=false,checkIn=null,dialogue
     else u.eyes[i].lid.position.y=.023-blink*.017;
     u.brows[i].position.y=.16+face.brow;
     u.brows[i].rotation.z=(i?1:-1)*(.085+.18*u.hurt+face.tilt);
-    if(u.don)updateDonBrow(u.brows[i],u.headSkin);
+    if(u.don||u.civilian)updateDonBrow(u.brows[i],u.headSkin);
     u.corners[i].position.y=-.132+face.corner;
     u.corners[i].position.x=(i?1:-1)*.06*(1+face.lip);
   }

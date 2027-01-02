@@ -164,3 +164,7 @@ Full current 59-door inventory, inherited non-door/casino coverage and current e
 ## 2027-01-01 — THE DON civilian nasal profile
 
 [Current rotating coverage](realism-evidence/2027-01-01-don-civilian-nose/coverage.md) and [measured evidence](realism-evidence/2027-01-01-don-civilian-nose/README.md) carry the independent HEAVELL, aerospace and prison reserves forward. Four primitive nose shells replaced by local conforming refinement of existing civilian skin; combined 2880→2568 triangles, 192/192 title tests, 29 original waveform checks. Local browser missing; paired PR-only native browser CI requested. No production/map expansion/release authorization. HOLD.
+
+## 2027-01-01 — THE DON civilian attached brows
+
+[Current rotating coverage](realism-evidence/2027-01-01-don-civilian-brow/coverage.md) and [measured evidence](realism-evidence/2027-01-01-don-civilian-brow/README.md): 2,175 excessive scalp-relief samples → 0, 442→170 vertices, 704→256 triangles, 194/194 title tests, 29/29 original waveform checks. Exact child of #797; #799 and independent portfolio work preserved. Paired native-browser CI requested after local executable blocker. All map expansion and production writes remain frozen. HOLD.

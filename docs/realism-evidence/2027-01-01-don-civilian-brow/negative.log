@@ -1,0 +1,55 @@
+✖ civilian eyebrows retain a visible, low-profile contact surface under expressions and injury (904.007861ms)
+ℹ {"budget":{"meshes":2,"vertices":442,"triangles":704},"total":{"visible":2490,"separated":2175,"miss":0,"maxLift":0.07898157177935708},"poses":[{"hp":100,"ctx":null,"visible":415,"separated":347,"miss":0,"maxLift":0.06883455262369961},{"hp":100,"ctx":"humor","visible":422,"separated":380,"miss":0,"maxLift":0.07316057355256106},{"hp":20,"ctx":"wounded","visible":422,"separated":394,"miss":0,"maxLift":0.07898157177935708},{"hp":100,"ctx":"opening","visible":393,"separated":314,"miss":0,"maxLift":0.06589515660144823},{"hp":100,"ctx":"checkin","visible":422,"separated":392,"miss":0,"maxLift":0.07543093339924956},{"hp":100,"ctx":null,"visible":416,"separated":348,"miss":0,"maxLift":0.068834668514625}]}
+✖ civilian brow edges tuck into indexed scalp and central crest remains visible throughout six poses (19.217223ms)
+ℹ tests 2
+ℹ suites 0
+ℹ pass 0
+ℹ fail 2
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 1189.058036
+
+✖ failing tests:
+
+test at the-don-tests/civilian-brow.test.mjs:17:1
+✖ civilian eyebrows retain a visible, low-profile contact surface under expressions and injury (904.007861ms)
+  AssertionError [ERR_ASSERTION]: Expected values to be strictly equal:
+  
+  2175 !== 0
+  
+      at TestContext.<anonymous> (file:///workspace/scratch/0b0fe6138b32/baseline/the-don-tests/civilian-brow.test.mjs:34:9)
+      at Test.runInAsyncScope (node:internal/test_runner/test:882:14)
+      at Test.run (node:internal/test_runner/test:1432:25)
+      at Test.start (node:internal/test_runner/test:1292:17)
+      at startSubtestAfterBootstrap (node:internal/test_runner/harness:358:17) {
+    generatedMessage: true,
+    code: 'ERR_ASSERTION',
+    actual: 2175,
+    expected: 0,
+    operator: 'strictEqual',
+    diff: 'simple'
+  }
+
+test at the-don-tests/civilian-brow.test.mjs:38:1
+✖ civilian brow edges tuck into indexed scalp and central crest remains visible throughout six poses (19.217223ms)
+  AssertionError [ERR_ASSERTION]: Expected values to be strictly equal:
+  
+  221 !== 85
+  
+      at file:///workspace/scratch/0b0fe6138b32/baseline/the-don-tests/civilian-brow.test.mjs:44:11
+      at walk (file:///workspace/scratch/0b0fe6138b32/baseline/the-don-tests/civilian-brow.test.mjs:14:29)
+      at TestContext.<anonymous> (file:///workspace/scratch/0b0fe6138b32/baseline/the-don-tests/civilian-brow.test.mjs:41:2)
+      at Test.runInAsyncScope (node:internal/test_runner/test:882:14)
+      at Test.run (node:internal/test_runner/test:1432:25)
+      at Test.processPendingSubtests (node:internal/test_runner/test:1004:18)
+      at Test.postRun (node:internal/test_runner/test:1572:19)
+      at Test.run (node:internal/test_runner/test:1497:12)
+      at async startSubtestAfterBootstrap (node:internal/test_runner/harness:358:3) {
+    generatedMessage: true,
+    code: 'ERR_ASSERTION',
+    actual: 221,
+    expected: 85,
+    operator: 'strictEqual',
+    diff: 'simple'
+  }

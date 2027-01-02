@@ -1,0 +1,16 @@
+✔ neutral Don brows are visible tapered facial relief rather than raised capsules (855.227932ms)
+ℹ [{"visible":151,"separated":0,"maxLift":0.006046153794619258,"profileHoles":0},{"visible":150,"separated":0,"maxLift":0.006045604815852812,"profileHoles":0}]
+✔ actual head-surface depth tracks expression edges and relief during both roles, including injury blending (2313.89259ms)
+ℹ {"poses":52,"attached":1560,"minEdge":-0.0018000030528337874,"maxEdge":-0.00179999706424816,"minCenter":0.0038222203578506253,"maxCenter":0.0067000004443897865}
+✔ civilian eyebrows retain a visible, low-profile contact surface under expressions and injury (995.003069ms)
+ℹ {"budget":{"meshes":2,"vertices":170,"triangles":256},"total":{"visible":1455,"separated":0,"miss":0,"maxLift":0.005700000720628401},"poses":[{"hp":100,"ctx":null,"visible":242,"separated":0,"miss":0,"maxLift":0.005700000088635554},{"hp":100,"ctx":"humor","visible":242,"separated":0,"miss":0,"maxLift":0.0057000005247873076},{"hp":20,"ctx":"wounded","visible":242,"separated":0,"miss":0,"maxLift":0.005699999718680737},{"hp":100,"ctx":"opening","visible":245,"separated":0,"miss":0,"maxLift":0.005699999934277111},{"hp":100,"ctx":"checkin","visible":242,"separated":0,"miss":0,"maxLift":0.005700000720628401},{"hp":100,"ctx":null,"visible":242,"separated":0,"miss":0,"maxLift":0.005699916941217853}]}
+✔ civilian brow edges tuck into indexed scalp and central crest remains visible throughout six poses (62.659514ms)
+ℹ {"checked":180,"minEdge":-0.0018000953875419445,"maxEdge":-0.001799997884211424,"minCenter":0.0031606906239937116,"maxCenter":0.005700000850166975}
+ℹ tests 4
+ℹ suites 0
+ℹ pass 4
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 3514.187755
