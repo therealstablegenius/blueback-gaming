@@ -15,7 +15,7 @@ Shared graphics foundation for the Blueback games: compressed assets, adaptive q
 | Asset streaming | `src/streaming.js`, `src/grid-streaming.js` | Loads by distance, looks ahead at speed, frees GPU memory. Grid variant swaps LODs |
 | Casino build | `src/casino.js`, `../../deploy/build-engine.mjs` | Ships WebGL and WebGPU bundles and a CSP-safe KTX2 worker |
 | Visual regression | `tools/visual.mjs`, `baselines/` | 9 lab views and 2 deliberate faults that must be caught |
-| Live game regression | `tools/visual-live.mjs`, `baselines-live/` | 4 game pages and a loader smoke scene, desktop and phone |
+| Live game regression | `tools/visual-live.mjs`, `baselines-live/` | 14 game pages and a loader smoke scene, desktop and phone |
 
 ## Run it
 
@@ -67,7 +67,7 @@ GPU texture memory is calculated from encoded size (1 byte per pixel plus mipmap
 
 - **KTX2 saves GPU memory, not always download.** High-tier files can be several times larger than the WebP sources. Medium is the sensible default for most players.
 - No frame rate has been measured on a real GPU or phone. The test machine renders in software.
-- The live gate covers I-70, Killa City, Ozark Deep and She Devil (WebGL canvas only). Neither gate blocks deploys.
+- The live gate covers 14 of the 3D game pages, mostly their opening view (WebGL canvas only). Neither gate blocks deploys.
 - Baselines come from Chromium's software renderer. They catch changes in the look, not driver-specific faults.
 - **WebGPU has not been seen drawing a frame.** The test machine drops any WebGPU device that draws to a canvas, even on a bare page. The lab recovers by restarting on WebGL2. Games should pass `onLost` to `createRenderer` and do the same.
 - three 0.170 cannot upload BC7 under WebGPU, so desktop WebGPU gets BC1/BC3 instead.

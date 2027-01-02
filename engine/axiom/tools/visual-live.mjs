@@ -25,6 +25,16 @@ await mkdir(baselines, { recursive: true }); await mkdir(results, { recursive: t
 
 const PAGES = [
   { name: 'i70', path: '/casino-floor/i70.html?sky=day&wx=clear' },
+  { name: 'bullet-train', path: '/casino-floor/bullet-train.html' },
+  { name: 'courtroom', path: '/casino-floor/courtroom.html' },
+  { name: 'crossing', path: '/casino-floor/crossing.html' },
+  { name: 'drag', path: '/casino-floor/drag.html' },
+  { name: 'estates', path: '/casino-floor/estates.html' },
+  { name: 'paseo', path: '/casino-floor/paseo.html' },
+  { name: 'prospect', path: '/casino-floor/prospect.html' },
+  { name: 'queen', path: '/casino-floor/queen.html' },
+  { name: 'riverboat', path: '/casino-floor/riverboat.html' },
+  { name: 'underground', path: '/casino-floor/underground.html' },
   { name: 'killa-city', path: '/casino-floor/killa-city.html?sky=night&wx=clear' },
   { name: 'ozark-dive', path: '/casino-floor/ozark-dive.html' },
   { name: 'she-devil', path: '/casino-floor/she-devil.html?sky=day&wx=cloudy', click: '#sd-go' },

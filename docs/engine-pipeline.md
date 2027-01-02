@@ -68,7 +68,8 @@ npm run test:visual                 # live games, compare (Node 24)
 npm run test:visual:update          # accept an intended change, then review the PNGs
 ```
 
-The live gate covers I-70, Killa City, Ozark Deep, She Devil and an engine smoke scene at 1280x720 and
+The live gate covers I-70, Killa City, Ozark Deep, She Devil, Show-Me Bullet, Courtroom, The Crossing, the
+drag strip, Estates, Paseo, Prospect, Queen, River Run, Underground and an engine smoke scene at 1280x720 and
 390x844 (`VISUAL_CASE=i70` runs a subset). SwiftShader, seeded `Math.random`, fixed clock, virtual frames.
 Only WebGL canvases are compared (the DOM HUD is hidden, so HUD regressions are not covered). A case fails
 when more than 1% of pixels differ. A PR that intentionally changes these scenes must update
