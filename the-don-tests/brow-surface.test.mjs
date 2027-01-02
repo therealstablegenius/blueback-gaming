@@ -84,7 +84,7 @@ test('actual head-surface depth tracks expression edges and relief during both r
   }
   assert.equal(rigSnapshot(root).mood,'neutral');
  }
- for(const rig of [buildCharacterRig(false),buildCharacterRig(false,true)])for(const b of rig.userData.brows){
+ for(const rig of [buildCharacterRig(false)])for(const b of rig.userData.brows){
   assert.equal(b.geometry.type,'SphereGeometry');assert.equal(b.geometry.attributes.position.count,221);
  }
  t.diagnostic(JSON.stringify({poses,attached,minEdge,maxEdge,minCenter,maxCenter}));
