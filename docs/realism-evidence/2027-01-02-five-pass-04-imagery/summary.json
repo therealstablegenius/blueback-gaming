@@ -1,0 +1,362 @@
+[
+  {
+    "profile": "desktop",
+    "variant": "before",
+    "initial": {
+      "x": -170000.10459785265,
+      "z": -24397.802111212633,
+      "mode": "estate",
+      "ground": 0,
+      "calls": 58,
+      "tris": 8340,
+      "ctxLost": false
+    },
+    "moved": {
+      "x": -170002.2846178727,
+      "z": -24397.802111212633,
+      "mode": "estate",
+      "ground": 0,
+      "calls": 53,
+      "tris": 8088,
+      "ctxLost": false
+    },
+    "life": {
+      "stale": {
+        "fallbackDisposals": 2,
+        "ownDisposals": 1,
+        "lateDisposals": 0,
+        "loadedDelta": 1,
+        "failuresDelta": 1,
+        "requestDelta": 1,
+        "orphanMap": true,
+        "removed": true,
+        "survivorUsesFallback": true
+      },
+      "active": {
+        "tiles": [
+          "15/7803/12000",
+          "9/119/193",
+          "9/119/194",
+          "9/119/195",
+          "9/119/196",
+          "9/119/197",
+          "9/120/193",
+          "9/120/194",
+          "9/120/195",
+          "9/120/196",
+          "9/120/197",
+          "9/121/193",
+          "9/121/194",
+          "9/121/195",
+          "9/121/196",
+          "9/121/197",
+          "9/122/193",
+          "9/122/194",
+          "9/122/195",
+          "9/122/196",
+          "9/122/197",
+          "9/123/193",
+          "9/123/194",
+          "9/123/195",
+          "9/123/196",
+          "9/123/197"
+        ],
+        "indices": 1536,
+        "repeat": [
+          0.5,
+          0.5
+        ],
+        "offset": [
+          0.5,
+          0.5
+        ],
+        "expectedCrop": [
+          0.5,
+          0.5,
+          0.5
+        ],
+        "visible": true,
+        "ctxLost": false,
+        "positions_sha256": "680d52deb1ea05740ba5c38c590b2c5bbf3c8417a0efc6c64fc46c8ea5983f65"
+      }
+    },
+    "errors": [],
+    "http": [
+      [
+        404,
+        "/casino/me"
+      ]
+    ],
+    "blockedCount": 20
+  },
+  {
+    "profile": "desktop",
+    "variant": "after",
+    "initial": {
+      "x": -170000.10459785265,
+      "z": -24397.802111212633,
+      "mode": "estate",
+      "ground": 0,
+      "calls": 58,
+      "tris": 8340,
+      "ctxLost": false
+    },
+    "moved": {
+      "x": -170002.2846178727,
+      "z": -24397.802111212633,
+      "mode": "estate",
+      "ground": 0,
+      "calls": 53,
+      "tris": 8088,
+      "ctxLost": false
+    },
+    "life": {
+      "stale": {
+        "fallbackDisposals": 0,
+        "ownDisposals": 1,
+        "lateDisposals": 1,
+        "loadedDelta": 0,
+        "failuresDelta": 0,
+        "requestDelta": 0,
+        "orphanMap": false,
+        "removed": true,
+        "survivorUsesFallback": true
+      },
+      "active": {
+        "tiles": [
+          "15/7803/12000",
+          "9/119/193",
+          "9/119/194",
+          "9/119/195",
+          "9/119/196",
+          "9/119/197",
+          "9/120/193",
+          "9/120/194",
+          "9/120/195",
+          "9/120/196",
+          "9/120/197",
+          "9/121/193",
+          "9/121/194",
+          "9/121/195",
+          "9/121/196",
+          "9/121/197",
+          "9/122/193",
+          "9/122/194",
+          "9/122/195",
+          "9/122/196",
+          "9/122/197",
+          "9/123/193",
+          "9/123/194",
+          "9/123/195",
+          "9/123/196",
+          "9/123/197"
+        ],
+        "indices": 1536,
+        "repeat": [
+          0.5,
+          0.5
+        ],
+        "offset": [
+          0.5,
+          0.5
+        ],
+        "expectedCrop": [
+          0.5,
+          0.5,
+          0.5
+        ],
+        "visible": true,
+        "ctxLost": false,
+        "positions_sha256": "680d52deb1ea05740ba5c38c590b2c5bbf3c8417a0efc6c64fc46c8ea5983f65"
+      }
+    },
+    "errors": [],
+    "http": [
+      [
+        404,
+        "/casino/me"
+      ]
+    ],
+    "blockedCount": 20
+  },
+  {
+    "profile": "touch",
+    "variant": "before",
+    "initial": {
+      "x": -170000.10459785265,
+      "z": -24397.802111212633,
+      "mode": "estate",
+      "ground": 0,
+      "calls": 51,
+      "tris": 7176,
+      "ctxLost": false
+    },
+    "moved": {
+      "x": -170002.2846178727,
+      "z": -24397.802111212633,
+      "mode": "estate",
+      "ground": 0,
+      "calls": 51,
+      "tris": 7176,
+      "ctxLost": false
+    },
+    "life": {
+      "stale": {
+        "fallbackDisposals": 2,
+        "ownDisposals": 1,
+        "lateDisposals": 0,
+        "loadedDelta": 1,
+        "failuresDelta": 1,
+        "requestDelta": 1,
+        "orphanMap": true,
+        "removed": true,
+        "survivorUsesFallback": true
+      },
+      "active": {
+        "tiles": [
+          "15/7803/12000",
+          "9/119/193",
+          "9/119/194",
+          "9/119/195",
+          "9/119/196",
+          "9/119/197",
+          "9/120/193",
+          "9/120/194",
+          "9/120/195",
+          "9/120/196",
+          "9/120/197",
+          "9/121/193",
+          "9/121/194",
+          "9/121/195",
+          "9/121/196",
+          "9/121/197",
+          "9/122/193",
+          "9/122/194",
+          "9/122/195",
+          "9/122/196",
+          "9/122/197",
+          "9/123/193",
+          "9/123/194",
+          "9/123/195",
+          "9/123/196",
+          "9/123/197"
+        ],
+        "indices": 1536,
+        "repeat": [
+          0.5,
+          0.5
+        ],
+        "offset": [
+          0.5,
+          0.5
+        ],
+        "expectedCrop": [
+          0.5,
+          0.5,
+          0.5
+        ],
+        "visible": true,
+        "ctxLost": false,
+        "positions_sha256": "680d52deb1ea05740ba5c38c590b2c5bbf3c8417a0efc6c64fc46c8ea5983f65"
+      }
+    },
+    "errors": [],
+    "http": [
+      [
+        404,
+        "/casino/me"
+      ]
+    ],
+    "blockedCount": 20
+  },
+  {
+    "profile": "touch",
+    "variant": "after",
+    "initial": {
+      "x": -170000.10459785265,
+      "z": -24397.802111212633,
+      "mode": "estate",
+      "ground": 0,
+      "calls": 51,
+      "tris": 7176,
+      "ctxLost": false
+    },
+    "moved": {
+      "x": -170002.2846178727,
+      "z": -24397.802111212633,
+      "mode": "estate",
+      "ground": 0,
+      "calls": 51,
+      "tris": 7176,
+      "ctxLost": false
+    },
+    "life": {
+      "stale": {
+        "fallbackDisposals": 0,
+        "ownDisposals": 1,
+        "lateDisposals": 1,
+        "loadedDelta": 0,
+        "failuresDelta": 0,
+        "requestDelta": 0,
+        "orphanMap": false,
+        "removed": true,
+        "survivorUsesFallback": true
+      },
+      "active": {
+        "tiles": [
+          "15/7803/12000",
+          "9/119/193",
+          "9/119/194",
+          "9/119/195",
+          "9/119/196",
+          "9/119/197",
+          "9/120/193",
+          "9/120/194",
+          "9/120/195",
+          "9/120/196",
+          "9/120/197",
+          "9/121/193",
+          "9/121/194",
+          "9/121/195",
+          "9/121/196",
+          "9/121/197",
+          "9/122/193",
+          "9/122/194",
+          "9/122/195",
+          "9/122/196",
+          "9/122/197",
+          "9/123/193",
+          "9/123/194",
+          "9/123/195",
+          "9/123/196",
+          "9/123/197"
+        ],
+        "indices": 1536,
+        "repeat": [
+          0.5,
+          0.5
+        ],
+        "offset": [
+          0.5,
+          0.5
+        ],
+        "expectedCrop": [
+          0.5,
+          0.5,
+          0.5
+        ],
+        "visible": true,
+        "ctxLost": false,
+        "positions_sha256": "680d52deb1ea05740ba5c38c590b2c5bbf3c8417a0efc6c64fc46c8ea5983f65"
+      }
+    },
+    "errors": [],
+    "http": [
+      [
+        404,
+        "/casino/me"
+      ]
+    ],
+    "blockedCount": 20
+  }
+]

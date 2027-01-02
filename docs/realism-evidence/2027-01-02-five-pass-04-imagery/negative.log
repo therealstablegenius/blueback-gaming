@@ -1,0 +1,50 @@
+{"baseline":{"fallbackDisposals":2,"ownDisposals":1,"lateDisposals":0,"loadedDelta":1,"failuresDelta":1,"requestDelta":1,"orphanMap":true},"candidate":{"fallbackDisposals":0,"ownDisposals":1,"lateDisposals":1,"loadedDelta":0,"failuresDelta":0,"requestDelta":0,"orphanMap":false},"geometryVertices":289,"triangles":512,"activeTileCount":26,"repeat":[0.5,0.5],"offset":[0.5,0.5]}
+✔ known parent reproduces shared fallback disposal, orphan photo and retry after eviction (1.424474ms)
+✖ candidate retires pending callbacks, keeps shared fallback, disposes tile-owned texture once (2.369425ms)
+✔ same active tile geometry/keys/UV parent crop and visibility (1.66465ms)
+ℹ tests 3
+ℹ suites 0
+ℹ pass 2
+ℹ fail 1
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 589.83392
+
+✖ failing tests:
+
+test at map4/native.mjs:36:1
+✖ candidate retires pending callbacks, keeps shared fallback, disposes tile-owned texture once (2.369425ms)
+  AssertionError [ERR_ASSERTION]: Expected values to be strictly deep-equal:
+  + actual - expected
+  
+    {
+  +   failuresDelta: 1,
+  +   fallbackDisposals: 2,
+  +   lateDisposals: 0,
+  +   loadedDelta: 1,
+  +   orphanMap: true,
+  -   failuresDelta: 0,
+  -   fallbackDisposals: 0,
+  -   lateDisposals: 1,
+  -   loadedDelta: 0,
+  -   orphanMap: false,
+      ownDisposals: 1,
+  +   requestDelta: 1
+  -   requestDelta: 0
+    }
+  
+      at TestContext.<anonymous> (file:///workspace/scratch/7a4f7769e6bd/map4/native.mjs:37:62)
+      at Test.runInAsyncScope (node:internal/test_runner/test:882:14)
+      at Test.run (node:internal/test_runner/test:1432:25)
+      at Test.processPendingSubtests (node:internal/test_runner/test:1004:18)
+      at Test.postRun (node:internal/test_runner/test:1572:19)
+      at Test.run (node:internal/test_runner/test:1497:12)
+      at async startSubtestAfterBootstrap (node:internal/test_runner/harness:358:3) {
+    generatedMessage: true,
+    code: 'ERR_ASSERTION',
+    actual: { fallbackDisposals: 2, ownDisposals: 1, lateDisposals: 0, loadedDelta: 1, failuresDelta: 1, requestDelta: 1, orphanMap: true },
+    expected: { fallbackDisposals: 0, ownDisposals: 1, lateDisposals: 1, loadedDelta: 0, failuresDelta: 0, requestDelta: 0, orphanMap: false },
+    operator: 'deepStrictEqual',
+    diff: 'simple'
+  }
