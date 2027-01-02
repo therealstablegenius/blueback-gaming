@@ -70,9 +70,51 @@ for(const side of [-1,1]){
   box(.9,6,.9,stoneMat,side*8.3,3,z);box(1.04,.28,1.12,trimMat,side*8.3,.14,z);box(1.03,.27,1.05,trimMat,side*8.3,4.8,z);
  }
 }
-for(const z of [-14,-6,2,10])for(let i=0;i<16;i++){
- const a=Math.PI*(i+.5)/16,rx=8.24*Math.cos(a),ry=4.86+1.08*Math.sin(a);const tangent=Math.atan2(1.08*Math.cos(a),-8.24*Math.sin(a));
- batch(boxGeo,stoneMat,rx,ry,z,1.62,.28,.70,0,0,tangent);
+// Original stone voussoirs follow the existing elliptical rib instead of
+// intersecting equal-length boxes. All dimensions are existing scene metres.
+function ribLayout(){
+ const a=8.24,b=1.08,steps=2048,arc=[0];
+ for(let i=1;i<=steps;i++){
+  const t0=Math.PI*(i-1)/steps,t1=Math.PI*i/steps;
+  arc.push(arc[i-1]+Math.hypot(a*(Math.cos(t1)-Math.cos(t0)),b*(Math.sin(t1)-Math.sin(t0))));
+ }
+ const length=arc[steps],count=16,joint=.012;
+ function angleAt(s){
+  let l=0,h=steps;while(h-l>1){const m=(l+h)>>1;if(arc[m]<s)l=m;else h=m;}
+  return Math.PI*(l+(s-arc[l])/(arc[h]-arc[l]))/steps;
+ }
+ const pieces=[];
+ for(let i=0;i<count;i++){
+  const start=i*length/count+(i?joint/2:0),end=(i+1)*length/count-(i<count-1?joint/2:0);
+  pieces.push({from:angleAt(start),to:angleAt(end),mortar:false,length:end-start});
+  if(i<count-1)pieces.push({from:angleAt(end),to:angleAt(end+joint),mortar:true,length:joint});
+ }
+ return pieces;
+}
+function ribSection(t){
+ const a=8.24,b=1.08,x=a*Math.cos(t),y=4.86+b*Math.sin(t);
+ const nx=Math.cos(t)/a,ny=Math.sin(t)/b,n=Math.hypot(nx,ny);
+ const dx=.14*nx/n,dy=.14*ny/n;
+ return [[x+dx,y+dy,.35],[x-dx,y-dy,.35],[x-dx,y-dy,-.35],[x+dx,y+dy,-.35]];
+}
+function ribStrip(from,to,coarse){
+ // Uniform angular subdivision retains the tight springer curve at both tiers.
+ const sections=Math.max(1,Math.ceil((to-from)/(coarse?.16:.10)));
+ const vertices=[],quad=(a,b,c,d)=>vertices.push(...a,...b,...c,...a,...c,...d);
+ let u=ribSection(from);quad(u[0],u[1],u[2],u[3]);
+ for(let i=1;i<=sections;i++){
+  const v=ribSection(i===sections?to:from+(to-from)*i/sections);
+  for(let j=0;j<4;j++){const k=(j+1)%4;quad(u[j],v[j],v[k],u[k]);}
+  u=v;
+ }
+ quad(u[3],u[2],u[1],u[0]);return vertices;
+}
+// Four existing ribs, same stone/trim batches, support locations and bounds.
+for(const piece of ribLayout()){
+ const g=new THREE.BufferGeometry();
+ g.setAttribute('position',new THREE.Float32BufferAttribute(ribStrip(piece.from,piece.to,low),3));g.computeVertexNormals();
+ for(const z of [-14,-6,2,10])batch(g,piece.mortar?trimMat:stoneMat,0,0,z,1,1,1);
+ g.dispose();
 }
 for(const x of [-3.15,3.15])box(.32,4.05,.33,trimMat,x,2.01,-19.46);
 box(6.65,.30,.45,trimMat,0,4.15,-19.45);

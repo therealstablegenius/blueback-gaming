@@ -1,0 +1,68 @@
+npm warn Unknown env config "http-proxy". This will stop working in the next major version of npm. See `npm help npmrc` for supported config options.
+
+> axiom0-casino@0.2.0 test
+> node --test test/core.test.js test/floor.test.js
+
+✔ exact RTP is enumerated and matches published figure (1.968454ms)
+✔ chain verifies clean and detects tampering at the altered record (1.828404ms)
+✔ verdict sign/verify roundtrip; altered verdict fails (3.880013ms)
+✔ live mode fails closed without a verdict key (0.698689ms)
+✔ live mode works with an env-provided key (3.422156ms)
+✔ full lifecycle settles and the Oracle sings from the export alone (23.075032ms)
+✔ cabinet payout claim mismatch is refused, escrow refunded, nothing paid (1.856617ms)
+✔ cabinet reel claim mismatch is refused (0.947963ms)
+✔ tampered evidence freezes the floor and refuses settlement (1.334443ms)
+✔ Oracle goes silent on a raised payout in the export (3.293774ms)
+✔ Oracle goes silent on a forged verdict signature (4.655998ms)
+✔ double settlement and unknown spins are refused (2.304618ms)
+✔ bet validation: integer, positive, within balance (0.541713ms)
+✔ honest net classification (0.068142ms)
+✔ Ezmerelda narrates settled records only, honestly (3.532642ms)
+✔ guardrails block the audit bypass strings and kin (1.58641ms)
+✔ rate limiter enforces 1/10s and 200/day (0.453851ms)
+✔ endpoint validation (0.703776ms)
+✔ advisory falls back locally: no endpoint, capped, unsafe, unreachable (2.170578ms)
+✔ advisory uses Ollama line when reachable and safe (2.887523ms)
+✔ checkpoint digest binds count and head (0.509875ms)
+✔ causal ring: out-of-order ops converge to identical state (3.127645ms)
+✔ causal ring: wraparound and overflow rejection, no silent drops (0.391357ms)
+node:internal/modules/cjs/loader:1580
+  throw err;
+  ^
+
+Error: Cannot find module '../floor/crypto-lite.js'
+Require stack:
+- /workspace/scratch/9b129db0d969/local/axiom0-casino/test/floor.test.js
+    at Module._resolveFilename (node:internal/modules/cjs/loader:1576:15)
+    at wrapResolveFilename (node:internal/modules/cjs/loader:1118:27)
+    at defaultResolveImplForCJSLoading (node:internal/modules/cjs/loader:1142:10)
+    at resolveForCJSWithHooks (node:internal/modules/cjs/loader:1169:12)
+    at Module._load (node:internal/modules/cjs/loader:1343:5)
+    at wrapModuleLoad (node:internal/modules/cjs/loader:261:19)
+    at Module.require (node:internal/modules/cjs/loader:1686:12)
+    at require (node:internal/modules/helpers:157:16)
+    at Object.<anonymous> (/workspace/scratch/9b129db0d969/local/axiom0-casino/test/floor.test.js:14:11)
+    at Module._compile (node:internal/modules/cjs/loader:1941:14) {
+  code: 'MODULE_NOT_FOUND',
+  requireStack: [
+    '/workspace/scratch/9b129db0d969/local/axiom0-casino/test/floor.test.js'
+  ]
+}
+
+Node.js v24.24.0
+✖ test/floor.test.js (322.201253ms)
+ℹ tests 24
+ℹ suites 0
+ℹ pass 23
+ℹ fail 1
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 542.206822
+
+✖ failing tests:
+
+test at test/floor.test.js:1:1
+✖ test/floor.test.js (322.201253ms)
+  'test failed'
+Sparse local nested test exit 1

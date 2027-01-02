@@ -1,0 +1,42 @@
+{
+  originalSamples: 4096,
+  original: { blank: 0, multiple: 2088, max: 3 },
+  newContinuousIntervals: 31,
+  overlaps: 0,
+  gaps: 0,
+  stoneLengthRange: [ 1.0439531033219662, 1.0499531033219671 ]
+}
+✔ existing centreline overlap is removed by 16 stones and 15 full-width mortar joints per rib (93.287303ms)
+✖ actual generated meshes have finite nondegenerate outward winding and unchanged supports/clearance (201.037043ms)
+✔ only the four-rib construction changes; all remaining source is byte-identical (0.315134ms)
+ℹ tests 3
+ℹ suites 0
+ℹ pass 2
+ℹ fail 1
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 741.061833
+
+✖ failing tests:
+
+test at local/tests/realism/dungeon-ribs.test.mjs:44:1
+✖ actual generated meshes have finite nondegenerate outward winding and unchanged supports/clearance (201.037043ms)
+  AssertionError [ERR_ASSERTION]: The expression evaluated to a falsy value:
+  
+    assert(minY>=4.70&&minY<=4.86&&maxY<=6.081&&maxY>=6.07)
+  
+      at TestContext.<anonymous> (file:///workspace/scratch/9b129db0d969/local/tests/realism/dungeon-ribs.test.mjs:59:3)
+      at Test.runInAsyncScope (node:internal/test_runner/test:882:14)
+      at Test.run (node:internal/test_runner/test:1432:25)
+      at Test.processPendingSubtests (node:internal/test_runner/test:1004:18)
+      at Test.postRun (node:internal/test_runner/test:1572:19)
+      at Test.run (node:internal/test_runner/test:1497:12)
+      at async startSubtestAfterBootstrap (node:internal/test_runner/harness:358:3) {
+    generatedMessage: true,
+    code: 'ERR_ASSERTION',
+    actual: false,
+    expected: true,
+    operator: '==',
+    diff: 'simple'
+  }

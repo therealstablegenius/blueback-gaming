@@ -1,0 +1,14 @@
+{
+  "title": "Dungeon Chamber",
+  "asset": "Original segmented masonry ceiling ribs",
+  "authoring": "Original procedural geometry authored within existing fictional scene by Blueback reserve engineer",
+  "license": "Repository-owner original candidate; no third-party artwork imported",
+  "reference": {"url":"https://commons.wikimedia.org/wiki/File:1911_Britannica-Arch1.png","source":"1911 Encyclopaedia Britannica, volume 2 page 342","license":"US public domain per source page","use":"General tapered masonry principle only; not copied or redistributed"},
+  "units":"metres (existing scene convention)",
+  "geometry":{"span":16.48,"rise":1.08,"normalThickness":0.28,"depth":0.70,"jointArcLength":0.012,"stonePiecesPerRib":16,"mortarPiecesPerRib":15,"ribCount":4},
+  "triangles":{"parent":768,"high":2256,"medium":2256,"mobile":1744},
+  "materials":"Existing stoneMat and trimMat; no added albedo, normal, roughness, metalness, occlusion or displacement texture; preserve existing procedural PBR high / Lambert medium-low",
+  "collision":"None added or changed; existing overhead decorative geometry only",
+  "quality":"Adaptive angular tessellation; existing static merge by material; no new draws expected",
+  "dependency":{"three":"0.170.0 existing pin MIT","moduleSha256":"ce1fa418de16a19495a9f72495580e3015d7745c296d3ce0485897f902ddedfb","newDependencies":0}
+}

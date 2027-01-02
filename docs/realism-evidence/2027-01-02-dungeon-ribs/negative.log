@@ -1,0 +1,71 @@
+✖ existing centreline overlap is removed by 16 stones and 15 full-width mortar joints per rib (49.193279ms)
+✖ actual generated meshes have finite nondegenerate outward winding and unchanged supports/clearance (27.998946ms)
+✖ only the four-rib construction changes; all remaining source is byte-identical (3.036304ms)
+ℹ tests 3
+ℹ suites 0
+ℹ pass 0
+ℹ fail 3
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 472.002289
+
+✖ failing tests:
+
+test at local/tests/realism/dungeon-ribs.test.mjs:33:1
+✖ existing centreline overlap is removed by 16 stones and 15 full-width mortar joints per rib (49.193279ms)
+  AssertionError [ERR_ASSERTION]: missing tapered rib layout
+      at TestContext.<anonymous> (file:///workspace/scratch/9b129db0d969/local/tests/realism/dungeon-ribs.test.mjs:35:49)
+      at Test.runInAsyncScope (node:internal/test_runner/test:882:14)
+      at Test.run (node:internal/test_runner/test:1432:25)
+      at Test.start (node:internal/test_runner/test:1292:17)
+      at startSubtestAfterBootstrap (node:internal/test_runner/harness:358:17) {
+    generatedMessage: false,
+    code: 'ERR_ASSERTION',
+    actual: null,
+    expected: true,
+    operator: '==',
+    diff: 'simple'
+  }
+
+test at local/tests/realism/dungeon-ribs.test.mjs:46:1
+✖ actual generated meshes have finite nondegenerate outward winding and unchanged supports/clearance (27.998946ms)
+  AssertionError [ERR_ASSERTION]: The expression evaluated to a falsy value:
+  
+    assert(plan)
+  
+      at TestContext.<anonymous> (file:///workspace/scratch/9b129db0d969/local/tests/realism/dungeon-ribs.test.mjs:48:45)
+      at Test.runInAsyncScope (node:internal/test_runner/test:882:14)
+      at Test.run (node:internal/test_runner/test:1432:25)
+      at Test.processPendingSubtests (node:internal/test_runner/test:1004:18)
+      at Test.postRun (node:internal/test_runner/test:1572:19)
+      at Test.run (node:internal/test_runner/test:1497:12)
+      at async startSubtestAfterBootstrap (node:internal/test_runner/harness:358:3) {
+    generatedMessage: true,
+    code: 'ERR_ASSERTION',
+    actual: null,
+    expected: true,
+    operator: '==',
+    diff: 'simple'
+  }
+
+test at local/tests/realism/dungeon-ribs.test.mjs:69:1
+✖ only the four-rib construction changes; all remaining source is byte-identical (3.036304ms)
+  AssertionError [ERR_ASSERTION]: The expression evaluated to a falsy value:
+  
+    assert(source.includes(start))
+  
+      at TestContext.<anonymous> (file:///workspace/scratch/9b129db0d969/local/tests/realism/dungeon-ribs.test.mjs:70:2)
+      at Test.runInAsyncScope (node:internal/test_runner/test:882:14)
+      at Test.run (node:internal/test_runner/test:1432:25)
+      at Test.processPendingSubtests (node:internal/test_runner/test:1004:18)
+      at Test.postRun (node:internal/test_runner/test:1572:19)
+      at Test.run (node:internal/test_runner/test:1497:12)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:1004:7) {
+    generatedMessage: true,
+    code: 'ERR_ASSERTION',
+    actual: false,
+    expected: true,
+    operator: '==',
+    diff: 'simple'
+  }

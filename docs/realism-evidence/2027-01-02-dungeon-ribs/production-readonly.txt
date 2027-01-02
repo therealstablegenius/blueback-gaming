@@ -1,0 +1,12 @@
+January 2, 2027 Central; read-only HTTPS GET following redirects
+Homepage 200
+/kc-3d 200
+/truth-ave 200
+/africa 200
+/big-blue 200
+/dungeon 200
+HTTP response status only; no production map boot, movement, WebGL or performance proof.
+Main 91d66196a60b5dd54e3a9ae93069614c59848455; dedicated DON 1c87fde006311308057cfebc6186f38cb372e8e6; same 32 narration entries and 29 MP3 blobs as #807.
+In-progress and queued Actions runs empty; map-worker.yml disabled_manually.
+Main and exact-parent workflow triggers inspected. Production main-only/manual; reserve branch does not match main, azure-**, voices, the-don-release, school/reconcile-main or release/misfits-two-preview-games. Old parent Monitor workflow contains restore on schedule/workflow_run, not reserve push/PR; main monitor report-only. General graphics-live PR is read-only validation. Dedicated new workflow exact branch/base/diff gated, contents read, no deploy or release instructions.
+Previous #811 paired CI success, generic live graphics gate failure; #810 paired CI success. No live or production writes.
