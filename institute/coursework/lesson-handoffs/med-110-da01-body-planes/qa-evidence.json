@@ -1,0 +1,66 @@
+{
+  "schemaVersion": 1,
+  "lessonId": "MED-110-DA01",
+  "parentCourseId": "MED-110",
+  "version": "0.1.0-reserve",
+  "checked": "2026-12-31",
+  "status": "reserve-content-check",
+  "checks": [
+    {
+      "name": "outcomes-prerequisites-level",
+      "result": "pass",
+      "evidence": "4 measurable outcomes, 3 prerequisites, introductory anatomy level"
+    },
+    {
+      "name": "source-provenance",
+      "result": "pass",
+      "evidence": "OpenStax Anatomy and Physiology 2e and NCBI Bookshelf with access dates"
+    },
+    {
+      "name": "action-based-3d-room",
+      "result": "pass",
+      "evidence": "rotation, plane selection/offset, layer toggle/restore, reset, labels; no assessment overlay"
+    },
+    {
+      "name": "accessible-fallback",
+      "result": "pass",
+      "evidence": "keyboard path, text state announcements, nonvisual table alternative, transcript"
+    },
+    {
+      "name": "assessment-alignment",
+      "result": "pass",
+      "evidence": "6 original formative items with rationales and critical-item gate"
+    },
+    {
+      "name": "clinical-boundary",
+      "result": "pass",
+      "evidence": "educational-only boundary; no diagnosis, treatment, or credential claim"
+    },
+    {
+      "name": "privacy",
+      "result": "pass",
+      "evidence": "device-local practice, no names/emails/telemetry, synthetic testing only"
+    },
+    {
+      "name": "browser-mobile-screen-reader",
+      "result": "unknown",
+      "evidence": "not executed in this run"
+    },
+    {
+      "name": "qualified-human-review",
+      "result": "pending",
+      "evidence": "medical educator/anatomy reviewer required before publication"
+    },
+    {
+      "name": "site-mapping-and-school-release",
+      "result": "blocked",
+      "evidence": "authorized private Site source and deployed course mapping unavailable; reserve only"
+    }
+  ],
+  "releaseDecision": "HOLD",
+  "limitations": [
+    "Complete written lesson candidate, not a published Doctor Academy part.",
+    "No audio file, browser execution, mobile test, screen-reader test, or student outcome is claimed.",
+    "Parent course exists, but actual Site navigation and lesson mapping remain unverified."
+  ]
+}

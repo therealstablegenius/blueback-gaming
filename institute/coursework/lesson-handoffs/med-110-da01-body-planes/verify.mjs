@@ -1,0 +1,13 @@
+import fs from "node:fs";
+const lesson = fs.readFileSync(new URL("./lesson.md", import.meta.url), "utf8");
+const assessment = JSON.parse(fs.readFileSync(new URL("./assessment.json", import.meta.url), "utf8"));
+const transcript = fs.readFileSync(new URL("./narration.txt", import.meta.url), "utf8");
+const assert = (condition, message) => { if (!condition) throw new Error(message); };
+assert(lesson.includes("MED-110-DA01") && lesson.includes("Clinical boundary"), "lesson identity/boundary");
+assert(lesson.includes("sagittal") && lesson.includes("frontal/coronal") && lesson.includes("transverse"), "plane coverage");
+assert(lesson.includes("Accessible fallback") && lesson.includes("Action acceptance"), "accessibility/action room");
+assert(lesson.includes("assessment overlay"), "assessment separation");
+assert(assessment.items.length === 6 && assessment.items.every(i => i.choices.length === 4 && i.choices.includes(i.answer) && i.rationale), "assessment integrity");
+assert(assessment.items.filter(i => i.critical).map(i => i.id).join(",") === "1,4", "critical-item gate");
+assert(transcript.includes("anatomical position") && transcript.includes("parasagittal") && transcript.includes("transverse"), "transcript coverage");
+console.log("MED-110-DA01 verify passed: lesson, action room, accessibility fallback, assessment, transcript, and clinical boundary");

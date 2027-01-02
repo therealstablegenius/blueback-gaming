@@ -1,0 +1,87 @@
+{
+  "schemaVersion": 1,
+  "id": "MED-110-DA01-FORM-A",
+  "parentLesson": "MED-110-DA01",
+  "type": "formative",
+  "mastery": "At least 5/6 on one complete attempt, including items 1 and 4; otherwise assign remediation. This is educational practice, not medical accreditation or clinical qualification.",
+  "items": [
+    {
+      "id": 1,
+      "prompt": "Which plane divides an organ into anterior and posterior portions?",
+      "choices": [
+        "Sagittal",
+        "Frontal/coronal",
+        "Transverse",
+        "Parasagittal"
+      ],
+      "answer": "Frontal/coronal",
+      "rationale": "The frontal or coronal plane separates front/anterior from back/posterior.",
+      "critical": true
+    },
+    {
+      "id": 2,
+      "prompt": "A sagittal plane is shifted away from the midline and creates unequal right and left portions. What is it called?",
+      "choices": [
+        "Midsagittal",
+        "Transverse",
+        "Parasagittal",
+        "Frontal"
+      ],
+      "answer": "Parasagittal",
+      "rationale": "A parasagittal plane is parallel to the midline but off-center.",
+      "critical": false
+    },
+    {
+      "id": 3,
+      "prompt": "What does a transverse plane separate?",
+      "choices": [
+        "Anterior and posterior",
+        "Right and left only",
+        "Superior and inferior",
+        "Surface and deep only"
+      ],
+      "answer": "Superior and inferior",
+      "rationale": "Transverse planes divide upper/superior from lower/inferior portions.",
+      "critical": false
+    },
+    {
+      "id": 4,
+      "prompt": "The camera moves behind the model. Which statement remains true?",
+      "choices": [
+        "The model's left becomes the model's right",
+        "The model's anatomical frame remains fixed",
+        "The plane changes automatically",
+        "The organs are removed"
+      ],
+      "answer": "The model's anatomical frame remains fixed",
+      "rationale": "Camera perspective does not change the model's anatomical reference frame.",
+      "critical": true
+    },
+    {
+      "id": 5,
+      "prompt": "A hidden layer reappears when its visibility toggle is restored. What does this support?",
+      "choices": [
+        "The structure was removed",
+        "The camera was broken",
+        "The layer was hidden in the model",
+        "The anatomy is diagnosed"
+      ],
+      "answer": "The layer was hidden in the model",
+      "rationale": "Restoring visibility is direct evidence about the model state, not a clinical claim.",
+      "critical": false
+    },
+    {
+      "id": 6,
+      "prompt": "Which description is most reproducible?",
+      "choices": [
+        "The organ is left of the picture",
+        "The organ is near the blue shape",
+        "In anatomical position, the organ is on the model's right in the anterior view",
+        "The organ looks large"
+      ],
+      "answer": "In anatomical position, the organ is on the model's right in the anterior view",
+      "rationale": "It names the reference frame and view rather than relying on screen position or appearance.",
+      "critical": false
+    }
+  ]
+}
