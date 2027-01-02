@@ -47,3 +47,13 @@ Run `node --test *.test.mjs`; the paired loopback browser gate is `python elapse
 
 The new classroom-only `coastEnergy(record,fraction)` reads the existing ideal radius and speed, computing kinetic, gravitational potential and total mechanical energy per unit mass. The original SVG uses one signed MJ/kg scale for all bars and the three fixed classroom scenarios. The total is computed from the two instantaneous terms (rather than imposing a constant result), and a separate analytical energy identity verifies conservation. Endpoint impulses are outside the coast readout. Conceptual reference: [OpenStax University Physics Volume 1, §13.4](https://openstax.org/books/university-physics-volume-1/pages/13-4-satellite-orbits-and-energy); no code, artwork or text copied. No new vendor, dependencies, geography or production integration.
 Run `node --test *.test.mjs` and `python elapsed-area-browser.py --root . --out ./energy-shots --expect-sectors --expect-elapsed --expect-flight-path --expect-components --expect-energy`. See the [reserve evidence](../../../docs/realism-evidence/2027-01-02-coast-energy/README.md) for the exact parent comparison and test limitations.
+
+### Angular momentum comparison (reserve)
+The original departure/current rectangles visualize specific angular momentum
+as radius × transverse speed in the fictional ideal unpowered coast.
+Rectangle width is proportional to radius; height is proportional to
+transverse speed, and both use identical scales within the chosen scenario.
+Their areas are equal (up to SVG coordinate rounding) throughout coast;
+endpoint burns are outside this visualization. The analytic invariant and
+Cartesian cross product are compared across five scenarios in
+`coast-momentum.test.mjs`. No new trajectory, ephemeris or guidance data.

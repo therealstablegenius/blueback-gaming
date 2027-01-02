@@ -1,0 +1,40 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 489" width="400" height="489"><rect width="400" height="489" fill="#0c1524"/><svg x="0" y="0" width="400" height="236" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 236" role="img" aria-label="Coast energy per kilogram. Kinetic 13.53, gravitational potential −30.20, total mechanical −16.67, all in megajoules per kilogram.">
+    <rect width="400" height="236" rx="9" fill="#0c1524"/>
+    <g font-family="system-ui, sans-serif">
+      <text x="15" y="21" font-size="15" fill="#eef2f8" font-weight="600">Energy during coast</text>
+      <g font-size="11" fill="#b6cbdc"><text x="45" y="43">−50.00</text><text x="200" y="43" text-anchor="middle">0</text><text x="355" y="43" text-anchor="end">+50.00 MJ/kg</text></g>
+      <path d="M45 49 H355 M200 49 V207" fill="none" stroke="#8599af" stroke-width="1" stroke-dasharray="2 4"/>
+      <text x="15" y="73" fill="#8bc8e9" font-size="13">Kinetic</text>
+      <text id="energy-kinetic-value" x="385" y="73" text-anchor="end" fill="#eef2f8" font-size="13">13.53 MJ/kg</text>
+      <rect id="energy-kinetic-bar" x="200.000" y="83" width="41.947" height="12" rx="2" fill="#8bc8e9"/>
+<text x="15" y="126" fill="#f6bd64" font-size="13">Gravitational potential</text>
+      <text id="energy-potential-value" x="385" y="126" text-anchor="end" fill="#eef2f8" font-size="13">−30.20 MJ/kg</text>
+      <rect id="energy-potential-bar" x="106.386" y="136" width="93.614" height="12" rx="2" fill="#f6bd64"/>
+<text x="15" y="179" fill="#c4a9ff" font-size="13">Total mechanical</text>
+      <text id="energy-total-value" x="385" y="179" text-anchor="end" fill="#eef2f8" font-size="13">−16.67 MJ/kg</text>
+      <rect id="energy-total-bar" x="148.333" y="189" width="51.667" height="12" rx="2" fill="#c4a9ff"/>
+      <text x="15" y="223" font-size="11" fill="#b6cbdc">Same signed energy scale for every bar.</text>
+    </g></svg><svg x="0" y="236" width="400" height="253" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 253" role="img" aria-label="Specific angular momentum during coast. Departure 65.32 and current 65.32 billion square metres per second. Width is radius, height is transverse speed; their product is represented by the equal rectangle areas.">
+    <rect width="400" height="253" rx="9" fill="#0c1524"/>
+    <g font-family="system-ui, sans-serif">
+      <text x="16" y="18" font-size="15" font-weight="600" fill="#eef2f8">Angular momentum during coast</text>
+      <g>
+      <text x="16" y="36" font-weight="600" fill="#eef2f8" font-size="13">Departure</text>
+      <rect x="16" y="48" width="164" height="90" fill="none" stroke="#62798e" stroke-dasharray="3 3"/>
+      <rect id="momentum-departure-rect" x="16" y="93.0000" width="164.0000" height="45.0000" fill="#8bc8e9" fill-opacity=".65" stroke="#b7e5fc"/>
+      <path d="M16 144 H180" stroke="#8599af"/><text x="16" y="157" font-size="11" fill="#b6cbdc">Radius →</text>
+      <text id="momentum-departure-radius" x="16" y="178" font-size="12" fill="#eef2f8">16000.00 km</text>
+      <text id="momentum-departure-speed" x="16" y="195" font-size="12" fill="#eef2f8">4082.48 m/s</text>
+      <text id="momentum-departure-value" x="16" y="213" font-size="12" fill="#f6bd64">65.32 × 10⁹ m²/s</text>
+    </g><g>
+      <text x="216" y="36" font-weight="600" fill="#eef2f8" font-size="13">Current</text>
+      <rect x="216" y="48" width="164" height="90" fill="none" stroke="#62798e" stroke-dasharray="3 3"/>
+      <rect id="momentum-current-rect" x="216" y="83.6437" width="135.7707" height="54.3563" fill="#8bc8e9" fill-opacity=".65" stroke="#b7e5fc"/>
+      <path d="M216 144 H380" stroke="#8599af"/><text x="216" y="157" font-size="11" fill="#b6cbdc">Radius →</text>
+      <text id="momentum-current-radius" x="216" y="178" font-size="12" fill="#eef2f8">13245.92 km</text>
+      <text id="momentum-current-speed" x="216" y="195" font-size="12" fill="#eef2f8">4931.31 m/s</text>
+      <text id="momentum-current-value" x="216" y="213" font-size="12" fill="#f6bd64">65.32 × 10⁹ m²/s</text>
+    </g>
+      <text x="16" y="237" fill="#b6cbdc" font-size="11">Height = transverse speed; width = radius.</text>
+      <text x="16" y="249" fill="#b6cbdc" font-size="10">Area represents their product, per unit mass.</text>
+    </g></svg></svg>

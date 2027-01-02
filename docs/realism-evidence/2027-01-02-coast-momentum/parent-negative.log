@@ -1,0 +1,8 @@
+{"states":505,"maxRel":2.220446049250313e-15,"maxCartesian":2.220446049250313e-15,"maxAreaSvgSquareUnits":0.008954999999332358}
+✔ rectangle area shows conservative coast momentum independently of radius and direction (29.43141ms)
+✖ entry renders momentum at all 30 desktop and touch-model states without modifying existing panels (6.513684ms)
+ℹ tests 2
+ℹ pass 1
+ℹ fail 1
+✖ failing tests:
+✖ entry renders momentum at all 30 desktop and touch-model states without modifying existing panels (6.513684ms)

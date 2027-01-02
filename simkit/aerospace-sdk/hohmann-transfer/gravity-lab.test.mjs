@@ -5,7 +5,7 @@ import {circularTransfer,atFraction} from './transfer.mjs';
 test('actual classroom entry handles both pointer quality profiles and retains all existing metrics',async()=>{
   let count=0;
   for(const coarse of [false,true]){
-    const events={}, elements={direction:{value:'out'},time:{value:'0'},percent:{},diagram:{},'velocity-components':{},'coast-energy':{},
+    const events={}, elements={direction:{value:'out'},time:{value:'0'},percent:{},diagram:{},'velocity-components':{},'coast-energy':{},'coast-momentum':{},
       metrics:{replaceChildren(...items){this.items=items}}};
     for(const id of ['direction','time'])elements[id].addEventListener=(name,fn)=>events[id+':'+name]=fn;
     globalThis.document={getElementById:id=>elements[id],createElement:tag=>({tag,textContent:''})};
