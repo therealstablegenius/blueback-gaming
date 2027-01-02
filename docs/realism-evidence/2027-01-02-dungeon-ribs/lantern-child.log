@@ -1,0 +1,76 @@
+{
+  quality: 'high',
+  reduced: true,
+  oldGap: 0.5973723872704344,
+  oldLight: 0.6887670143089033,
+  grip: 3.972054645195637e-15,
+  light: 0,
+  up: 1.1102230246251565e-16,
+  minBase: 0.3941075339283069,
+  sole: -1.8041124150158794e-16
+}
+{
+  quality: 'high',
+  reduced: false,
+  oldGap: 0.577730323828468,
+  oldLight: 0.6887670143089033,
+  grip: 3.972054645195637e-15,
+  light: 0,
+  up: 1.1102230246251565e-16,
+  minBase: 0.39611078270455835,
+  sole: -1.6653345369377348e-16
+}
+{
+  quality: 'medium',
+  reduced: true,
+  oldGap: 0.5973723872704344,
+  oldLight: 0.6887670143089033,
+  grip: 3.972054645195637e-15,
+  light: 0,
+  up: 1.1102230246251565e-16,
+  minBase: 0.3941075339283069,
+  sole: -1.8041124150158794e-16
+}
+{
+  quality: 'medium',
+  reduced: false,
+  oldGap: 0.577730323828468,
+  oldLight: 0.6887670143089033,
+  grip: 3.972054645195637e-15,
+  light: 0,
+  up: 1.1102230246251565e-16,
+  minBase: 0.39611078270455835,
+  sole: -1.6653345369377348e-16
+}
+{
+  quality: 'mobile',
+  reduced: true,
+  oldGap: 0.5973723872704344,
+  oldLight: 0.6887670143089033,
+  grip: 3.972054645195637e-15,
+  light: 0,
+  up: 1.1102230246251565e-16,
+  minBase: 0.3941075339283069,
+  sole: -1.8041124150158794e-16
+}
+{
+  quality: 'mobile',
+  reduced: false,
+  oldGap: 0.577730323828468,
+  oldLight: 0.6887670143089033,
+  grip: 3.972054645195637e-15,
+  light: 0,
+  up: 1.1102230246251565e-16,
+  minBase: 0.39611078270455835,
+  sole: -1.6653345369377348e-16
+}
+✔ actual existing source: original floating light and missing bail fail physical contact; new grip follows moving hand and keeps light centered (368.13219ms)
+✔ new original handle is one bounded mesh, both ends intersect existing 0.1m cap, no light count/material/intensity changes (19.902457ms)
+ℹ tests 2
+ℹ suites 0
+ℹ pass 2
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 703.861834

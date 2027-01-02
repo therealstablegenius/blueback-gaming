@@ -1,0 +1,26 @@
+{
+  reduced: false,
+  maxBaselineLowest: 0.07143338751823111,
+  maxCandidateLowest: 1.249000902703301e-16,
+  maxSwing: 0.12000000000000006,
+  idle: 1.3877787807814457e-17
+}
+{
+  reduced: true,
+  maxBaselineLowest: 0.06947628776810483,
+  maxCandidateLowest: 6.938893903907228e-17,
+  maxSwing: 0.12000000000000001,
+  idle: 1.3877787807814457e-17
+}
+{ maxStanceSlipPerStep: 2.174909558005922e-16 }
+✔ native planar reconstruction: one grounded foot, no penetration, fixed level soles over both gait cycles (209.448045ms)
+✔ stance target cancels equal straight-line root travel, swing ends converge without teleporting (17.822293ms)
+✔ real reconstruction responds to both irregular step increments and stationary reset (29.869166ms)
+ℹ tests 3
+ℹ suites 0
+ℹ pass 3
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 542.375173

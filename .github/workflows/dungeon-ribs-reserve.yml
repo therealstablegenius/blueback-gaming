@@ -1,0 +1,71 @@
+name: Dungeon masonry ribs paired reserve evidence
+on:
+  pull_request:
+    branches: ['realism/dungeon-lantern-grip-20261231-1047']
+    paths:
+      - 'axiom0-casino/floor/dungeon-chamber.js'
+      - 'tests/realism/dungeon-ribs*'
+      - '.github/workflows/dungeon-ribs-reserve.yml'
+permissions:
+  contents: read
+jobs:
+  paired:
+    if: github.head_ref == 'realism/dungeon-masonry-ribs-20270102-0847'
+    runs-on: ubuntu-latest
+    timeout-minutes: 25
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: ${{ github.event.pull_request.head.sha }}
+          fetch-depth: 4
+          persist-credentials: false
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '24'
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: Exact local snapshots and inherited native checks
+        shell: bash
+        run: |
+          set -euo pipefail
+          PARENT=d2e710ad77f0bf1a58a1788f23260b3c7c0acd86
+          GAIT=57d5787817de7f8c02f342c49cafc5136a16b2e6
+          OLD=829736141031806d5b3200eb0d256484767776e1
+          F=axiom0-casino/floor
+          B="$RUNNER_TEMP/dungeon-before"
+          A="$RUNNER_TEMP/dungeon-after"
+          E="$RUNNER_TEMP/dungeon-evidence"
+          mkdir -p "$B" "$A" "$E" "$RUNNER_TEMP/dungeon-deps"
+          test "$(git rev-parse HEAD^)" = "$PARENT"
+          for n in dungeon-chamber.html dungeon-chamber.css dungeon-chamber.js; do
+            git show "$PARENT:$F/$n" > "$B/$n"
+            cp "$F/$n" "$A/$n"
+          done
+          cmp "$B/dungeon-chamber.html" "$A/dungeon-chamber.html"
+          cmp "$B/dungeon-chamber.css" "$A/dungeon-chamber.css"
+          git show "$GAIT:$F/dungeon-chamber.js" > "$RUNNER_TEMP/gait.js"
+          git show "$OLD:$F/dungeon-chamber.js" > "$RUNNER_TEMP/old.js"
+          npm install --prefix "$RUNNER_TEMP/dungeon-deps" --ignore-scripts --no-save --no-package-lock three@0.170.0
+          export THREE_MODULE="$RUNNER_TEMP/dungeon-deps/node_modules/three/build/three.module.js"
+          echo "ce1fa418de16a19495a9f72495580e3015d7745c296d3ce0485897f902ddedfb  $THREE_MODULE" | sha256sum -c -
+          cp "$THREE_MODULE" "$B/three.module.js"
+          cp "$THREE_MODULE" "$A/three.module.js"
+          export DUNGEON_PARENT="$B/dungeon-chamber.js" DUNGEON_CANDIDATE="$A/dungeon-chamber.js"
+          RIB_EVIDENCE="$E" node --test tests/realism/dungeon-ribs.test.mjs | tee "$E/ribs-native.log"
+          DUNGEON_BASELINE="$RUNNER_TEMP/old.js" node --test --test-name-pattern='native planar|stance target|real reconstruction' tests/dungeon-gait/gait.test.cjs | tee "$E/gait.log"
+          DUNGEON_BASELINE="$RUNNER_TEMP/gait.js" node --test --test-name-pattern='actual existing source|new original handle' tests/dungeon-lantern/contact.test.mjs | tee "$E/lantern.log"
+          npm --prefix axiom0-casino test | tee "$E/nested-suite.log"
+          (cd axiom0-casino && node src/demo.js) | tee "$E/sandbox-demo.log"
+          python -m pip install playwright==1.62.0
+          python -m playwright install --with-deps chromium
+      - name: Actual paired keyboard and emulated-touch WebGL quest and capture
+        shell: bash
+        run: |
+          set -euo pipefail
+          python tests/realism/dungeon-ribs-browser.py "$RUNNER_TEMP/dungeon-before" "$RUNNER_TEMP/dungeon-after" "$RUNNER_TEMP/dungeon-evidence" | tee "$RUNNER_TEMP/dungeon-evidence/browser.log"
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: dungeon-ribs-reserve-evidence
+          path: ${{ runner.temp }}/dungeon-evidence/
