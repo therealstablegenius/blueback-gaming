@@ -1,0 +1,75 @@
+name: DON civilian mouth paired reserve evidence
+on:
+  pull_request:
+    branches: ['realism/don-civilian-brow-20270101-2347']
+    paths:
+      - 'public/the-don/character-rig.js'
+      - 'the-don-tests/civilian-mouth.test.mjs'
+      - 'the-don-tests/civilian_mouth_browser.py'
+      - '.github/workflows/don-civilian-mouth-reserve.yml'
+permissions:
+  contents: read
+jobs:
+  paired:
+    if: github.head_ref == 'realism/don-civilian-mouth-20270102-0447'
+    runs-on: ubuntu-latest
+    timeout-minutes: 25
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: ${{ github.event.pull_request.head.sha }}
+          fetch-depth: 3
+          persist-credentials: false
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '24'
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: Prepare loopback-only fixtures and exact parent
+        run: |
+          set -euo pipefail
+          PARENT=06f0b82b11bd2b480eca216f4cdc9e695356eb8f
+          git merge-base --is-ancestor "$PARENT" HEAD
+          git diff --quiet "$PARENT" HEAD -- public/the-don ':!public/the-don/character-rig.js'
+          test "$(git hash-object in-the-margin/game/js/three.module.js)" = 6bc781491ae24ffd29ee22c8f019cdb67c2c61b7
+          test "$(git hash-object axiom0-casino/floor/game-input.js)" = 4b86115c18a3ec456b8ac33fc3445f1d6ce1d881
+          mkdir -p public/casino-floor "$RUNNER_TEMP/don-mouth-evidence"
+          cp in-the-margin/game/js/three.module.js public/casino-floor/
+          cp axiom0-casino/floor/game-input.js public/casino-floor/
+          for phase in before after; do
+            mkdir -p "$RUNNER_TEMP/don-$phase/public"
+            cp -a public/the-don public/casino-floor "$RUNNER_TEMP/don-$phase/public/"
+          done
+          git show "$PARENT":public/the-don/character-rig.js > "$RUNNER_TEMP/don-before/public/the-don/character-rig.js"
+          python -m pip install playwright==1.62.0
+          python -m playwright install --with-deps chromium
+      - name: Negative control, title regressions and original media integrity
+        run: |
+          set -euo pipefail
+          E="$RUNNER_TEMP/don-mouth-evidence"
+          cp "$RUNNER_TEMP/don-before/public/the-don/character-rig.js" public/the-don/character-rig.js
+          set +e
+          node --test the-don-tests/civilian-mouth.test.mjs > "$E/before.txt" 2>&1
+          code=$?
+          set -e
+          git show HEAD:public/the-don/character-rig.js > public/the-don/character-rig.js
+          test "$code" -eq 1
+          grep -E 'fail 2' "$E/before.txt"
+          node --test the-don-tests/*.test.mjs | tee "$E/after.txt"
+          node the-don-tests/civilian-mouth-isolation.mjs "$RUNNER_TEMP/don-before" "$RUNNER_TEMP/don-after" | tee "$E/isolation.txt"
+          if ! command -v ffmpeg >/dev/null; then sudo apt-get update && sudo apt-get install -y ffmpeg; fi
+          ffmpeg -version | head -n 1
+          python the-don-tests/verify_reconciled_audio.py | tee "$E/waveforms.txt"
+      - name: Paired desktop and emulated-touch playable cases and closeups
+        run: |
+          set -euo pipefail
+          CHROMIUM=$(python -c 'from playwright.sync_api import sync_playwright; p=sync_playwright().start(); print(p.chromium.executable_path); p.stop()')
+          python the-don-tests/civilian_mouth_browser.py --before "$RUNNER_TEMP/don-before" --after "$RUNNER_TEMP/don-after" --out "$RUNNER_TEMP/don-mouth-evidence/images" --chromium "$CHROMIUM" | tee "$RUNNER_TEMP/don-mouth-evidence/browser.jsonl"
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: don-civilian-mouth-reserve-evidence
+          path: ${{ runner.temp }}/don-mouth-evidence/
+
+

@@ -1,0 +1,1 @@
+Chromium launch attempted via /usr/bin/chromium, but native binary /usr/lib/chromium/chromium missing (exit 127); no navigation or screenshots. Paired read-only exact-head PR workflow staged.

@@ -1,0 +1,13 @@
+✔ civilian mouth retains two visible shallow lips and seam instead of protruding capsules (1465.569023ms)
+ℹ {"budget":{"meshes":3,"vertices":325,"triangles":480},"poses":[{"hp":100,"ctx":null,"raised":0,"lip":194,"seam":41,"holes":0,"maxLift":0.005761334930990236},{"hp":100,"ctx":"humor","raised":0,"lip":210,"seam":51,"holes":0,"maxLift":0.006025985731601097},{"hp":20,"ctx":"wounded","raised":0,"lip":152,"seam":69,"holes":0,"maxLift":0.006088653609929662},{"hp":100,"ctx":"opening","raised":0,"lip":176,"seam":37,"holes":0,"maxLift":0.005761023407676702},{"hp":100,"ctx":"checkin","raised":0,"lip":187,"seam":41,"holes":0,"maxLift":0.005780147325496948},{"hp":100,"ctx":null,"raised":0,"lip":194,"seam":41,"holes":0,"maxLift":0.005761334930990403}],"raised":0}
+✔ civilian lip edges and crests meet the exact skin across six silent expression states (184.549929ms)
+ℹ {"n":180,"minEdge":-0.0018000552027231387,"maxEdge":0.00140016659408837,"minCenter":0.004108980260501327,"maxCenter":0.006200004412470983}
+✔ civilian does not accept recorded companion articulation; existing partner primitive is unchanged (146.190802ms)
+ℹ tests 3
+ℹ suites 0
+ℹ pass 3
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 2037.568202

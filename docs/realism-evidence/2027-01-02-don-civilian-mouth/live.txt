@@ -1,0 +1,1 @@
+Jan 02 2027 approximately 04:49 CST: read-only curl redirect GETs, all 200: / /kc-3d /truth-ave /africa/ /big-blue/ /the-don/. Reachability only. Map worker state disabled_manually per GitHub API.

@@ -1,0 +1,16 @@
+{"role":"don","frame":0,"objects":89,"meshes":41,"sha256":"6d468c4151ef9b3a6bfc28090aeee2a8fd301c630bc792b4280c5ba19fa333a4"}
+{"role":"don","frame":30,"objects":89,"meshes":41,"sha256":"b8c03569100c70e2ffcbfe7aa0ea47c752d9dc74c78705f38b7e3be74f2bdbfd"}
+{"role":"don","frame":60,"objects":89,"meshes":41,"sha256":"d4ea266bc17180c874a08e5f132d6c02d759e22b30f2bd0b9cdae62bf704b961"}
+{"role":"don","frame":90,"objects":89,"meshes":41,"sha256":"9e82549d60dacb0b3ff26faea06b0d5c30ca7e31cc36667699dc406c89fb752a"}
+{"role":"don","frame":120,"objects":89,"meshes":41,"sha256":"4d5c1fdb3a6de3081495d11822a975aaa6b176b896133637ad63fd9816deb36d"}
+{"role":"partner","frame":0,"objects":88,"meshes":42,"sha256":"28fd9bef4c9eebf21e19fbc84415a636be787cbb31985b2498f4cbb5a3e0932c"}
+{"role":"partner","frame":30,"objects":88,"meshes":42,"sha256":"3b337d0f0df944ca7b993d08775cb53cecc10826a0384edcf34f76beb4fbcca8"}
+{"role":"partner","frame":60,"objects":88,"meshes":42,"sha256":"754bda53e549be39da81e61b31cbc353553c13971f98a3340a0e49a33f5b5b67"}
+{"role":"partner","frame":90,"objects":88,"meshes":42,"sha256":"21cfa0cb6d0a4e535b57ade73aa99c5bfec81ec278e46a95f77bb27c239e2665"}
+{"role":"partner","frame":120,"objects":88,"meshes":42,"sha256":"11fac7a696675aca26cf7bb02fe74960671864131de7e65ac72376e31af0bdf9"}
+{"role":"civilian","frame":0,"objects":60,"meshes":37,"sha256":"de804cc592cad66668128a947ceb89d120b7154fa1ae49ff0571125e6ff7cf2d"}
+{"role":"civilian","frame":30,"objects":60,"meshes":37,"sha256":"9ba61e02506cece9ce0bf5d4ec64a5080c37c59c89bdda0cd037e1c5c7f4d64a"}
+{"role":"civilian","frame":60,"objects":60,"meshes":37,"sha256":"d9b21eed6a77dff99312847372d6c296197529493213dda24290f3d7e70a30f3"}
+{"role":"civilian","frame":90,"objects":60,"meshes":37,"sha256":"5007f4aaf822a68acb455bd3fbc9179871b306a3f86106f09606be905c0f1592"}
+{"role":"civilian","frame":120,"objects":60,"meshes":37,"sha256":"fe9fdcc3e740a6a8f49bf0839f7567e612efb2937ffa15e52e55e47b23c09b11"}
+363 paired animation states; 15 geometry/material fingerprint checkpoints passed (civilian mouth meshes and corner controls excluded only).
