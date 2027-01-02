@@ -137,7 +137,9 @@ export default {
   }catch(e){
     // Incident #83 mitigation: never let an unhandled exception become Cloudflare 1101.
     // Controlled 503 keeps health probes and clients from seeing a rendering error while DO/SQLite root cause is isolated.
-    console.error('Worker fetch unhandled', e);
+    // Enhanced logging (2027-01-02): include path and method to aid post-mortem isolation of residual storage/DO exceptions.
+    const url = new URL(request.url);
+    console.error('Worker fetch unhandled', {path: url.pathname, method: request.method, error: e});
     return outage(e);
   }
  }
