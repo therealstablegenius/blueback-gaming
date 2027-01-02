@@ -1,0 +1,35 @@
+{
+  "lessonId": "MED-110-DA01",
+  "candidatePr": 715,
+  "date": "2027-01-01",
+  "status": "reserve-hold",
+  "staticChecks": {
+    "lessonIdentity": "pass",
+    "anatomicalDefinitions": "pass",
+    "actionLabAndRoomSeparation": "pass",
+    "accessibilityFallback": "pass",
+    "assessmentShape": "pass",
+    "criticalAlignment": "pass",
+    "remediationCoverage": "pass",
+    "clinicalBoundary": "pass",
+    "privacyBoundary": "pass",
+    "sourceLinksPresent": "pass"
+  },
+  "pending": [
+    "medical educator/anatomy review",
+    "learner-facing 3D state announcements",
+    "desktop/mobile/WebGL testing",
+    "screen-reader and caption timing validation",
+    "complete repository build",
+    "authorized Site mapping and school-only release gate"
+  ],
+  "notClaimed": [
+    "clinical proficiency",
+    "diagnosis or treatment",
+    "accreditation or licensure eligibility",
+    "patient-specific imaging interpretation",
+    "student outcomes or activity",
+    "production publication"
+  ],
+  "releaseDecision": "HOLD"
+}
