@@ -372,7 +372,8 @@ function driveTractor(dt, f, r, run) {
   t.yaw -= r * dt * 0.9 * clamp(Math.abs(t.v) / 3, 0, 1) * Math.sign(t.v || 1);
   t.x += Math.sin(t.yaw) * t.v * dt; t.z += Math.cos(t.yaw) * t.v * dt;
   const gy = ground(t.x, t.z); t.g.position.set(t.x, gy, t.z); t.g.rotation.y = t.yaw;
-  for (const w of t.g.userData.wheels) w.rotation.x += t.v * dt / 0.8;
+  // Nominal straight-line visual rolling: signed center travel / each modeled tire radius.
+  for (const w of t.g.userData.wheels) w.rotation.x += t.v * dt / w.userData.rollRadius;
   // the implement on the back works the strip under it
   if (t.job && Math.abs(t.v) > 0.6) {
     const ix = t.x - Math.sin(t.yaw) * 3, iz = t.z - Math.cos(t.yaw) * 3, b = t.b, cell = cellAt(ix - b.e.x, iz - b.e.z);

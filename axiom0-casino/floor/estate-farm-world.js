@@ -44,7 +44,15 @@ export function buildTractor() {
   g.add(box(1.5, 1.1, 3.2, green, 0, 1.4, 0.4)); // hood + body
   g.add(box(1.7, 1.6, 1.6, glass, 0, 2.5, -0.6)); g.add(box(1.9, 0.12, 1.9, green, 0, 3.35, -0.6)); // cab
   const stack = new THREE.Mesh(new THREE.CylinderGeometry(0.08, 0.08, 1.4, 8), M(0x333333)); stack.position.set(0.45, 2.6, 1.3); g.add(stack);
-  const wheel = (r, w, x, z) => { const m = new THREE.Mesh(new THREE.CylinderGeometry(r, r, w, 18), tyre); m.rotation.z = Math.PI / 2; m.position.set(x, r, z); const hub = new THREE.Mesh(new THREE.CylinderGeometry(r * 0.5, r * 0.5, w + 0.02, 12), yellow); hub.rotation.z = Math.PI / 2; hub.position.copy(m.position); g.add(m, hub); return m; };
+  const wheel = (r, w, x, z) => {
+    const m = new THREE.Mesh(new THREE.CylinderGeometry(r, r, w, 18), tyre);
+    m.rotation.z = Math.PI / 2; m.position.set(x, r, z);
+    m.userData.rollRadius = r; // same nominal radius as the authored tire, in model metres
+    const hub = new THREE.Mesh(new THREE.CylinderGeometry(r * 0.5, r * 0.5, w + 0.02, 12), yellow);
+    m.add(hub); // centered in tire-local space; inherit the same axle orientation and spin
+    g.add(m);
+    return m;
+  };
   const wheels = [wheel(1.0, 0.6, -1.15, -0.8), wheel(1.0, 0.6, 1.15, -0.8), wheel(0.55, 0.35, -0.9, 1.6), wheel(0.55, 0.35, 0.9, 1.6)];
   const impl = new THREE.Group(); impl.position.set(0, 0, -2.6); g.add(impl);
   const tools = {

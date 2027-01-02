@@ -1,0 +1,100 @@
+forward {"distance":17.604166666666625,"angles":[22.005208333333364,22.005208333333364,22.005208333333364,22.005208333333364],"residual":[4.401041666666739,4.401041666666739,-5.5013020833332735,-5.5013020833332735]}
+contact {"i":0,"min":-1.2471733645824656e-8,"max":0.015192270278930553}
+contact {"i":1,"min":-1.2471733645824656e-8,"max":0.015192270278930553}
+contact {"i":2,"min":-1.1920928910669204e-8,"max":0.008355749458892725}
+contact {"i":3,"min":-1.1920928910669204e-8,"max":0.008355749458892725}
+trajectory {"x":3.5150462585287956,"z":10.307420382773703,"yaw":-1.3950000000000016,"v":-1.923571971450144,"me":{"camYaw":-1.3101332763337534,"camPitch":0,"x":3.5150462585287956,"z":10.307420382773703,"speed":1.923571971450144,"yaw":-1.3950000000000016},"camera":[15.10967795859268,6,7.214765254914529]}
+field-work {"cells":[26],"stage":"fallow","tool":"plow","calls":60}
+✖ authored geometry, neutral hubs, model origin, tools, field and mesh budgets (16.117738ms)
+✖ positive signed rolling and exact per-wheel distance (baseline mismatch expected) (17.447957ms)
+✖ reverse signed rolling, stationary zero, and no direction discontinuity (22.10861ms)
+✖ hub follows the axle through forward, reverse, and steering (36.083086ms)
+✔ actual faceted tire geometry keeps axle aligned; nominal ground clearance is unchanged (60.175489ms)
+✔ identical steering, camera and model trajectories can be compared by receipt (11.028076ms)
+✔ actual implement works the same existing field cell; duplicate passes are idempotent (69.5588ms)
+ℹ tests 7
+ℹ suites 0
+ℹ pass 3
+ℹ fail 4
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 606.31962
+
+✖ failing tests:
+
+test at after/docs/realism-evidence/2027-01-02-five-pass-02-tractor/native.mjs:33:1
+✖ authored geometry, neutral hubs, model origin, tools, field and mesh budgets (16.117738ms)
+  AssertionError [ERR_ASSERTION]: undefined != 1
+      at eq (file:///workspace/scratch/fa9143485fb2/estates-pass2-20270102/after/docs/realism-evidence/2027-01-02-five-pass-02-tractor/native.mjs:16:36)
+      at TestContext.<anonymous> (file:///workspace/scratch/fa9143485fb2/estates-pass2-20270102/after/docs/realism-evidence/2027-01-02-five-pass-02-tractor/native.mjs:36:133)
+      at Test.runInAsyncScope (node:internal/test_runner/test:882:14)
+      at Test.run (node:internal/test_runner/test:1432:25)
+      at Test.start (node:internal/test_runner/test:1292:17)
+      at startSubtestAfterBootstrap (node:internal/test_runner/harness:358:17) {
+    generatedMessage: false,
+    code: 'ERR_ASSERTION',
+    actual: false,
+    expected: true,
+    operator: '==',
+    diff: 'simple'
+  }
+
+test at after/docs/realism-evidence/2027-01-02-five-pass-02-tractor/native.mjs:45:1
+✖ positive signed rolling and exact per-wheel distance (baseline mismatch expected) (17.447957ms)
+  AssertionError [ERR_ASSERTION]: 4.401041666666739 != 0
+      at eq (file:///workspace/scratch/fa9143485fb2/estates-pass2-20270102/after/docs/realism-evidence/2027-01-02-five-pass-02-tractor/native.mjs:16:36)
+      at TestContext.<anonymous> (file:///workspace/scratch/fa9143485fb2/estates-pass2-20270102/after/docs/realism-evidence/2027-01-02-five-pass-02-tractor/native.mjs:49:22)
+      at Test.runInAsyncScope (node:internal/test_runner/test:882:14)
+      at Test.run (node:internal/test_runner/test:1432:25)
+      at Test.processPendingSubtests (node:internal/test_runner/test:1004:18)
+      at Test.postRun (node:internal/test_runner/test:1572:19)
+      at Test.run (node:internal/test_runner/test:1497:12)
+      at async startSubtestAfterBootstrap (node:internal/test_runner/harness:358:3) {
+    generatedMessage: false,
+    code: 'ERR_ASSERTION',
+    actual: false,
+    expected: true,
+    operator: '==',
+    diff: 'simple'
+  }
+
+test at after/docs/realism-evidence/2027-01-02-five-pass-02-tractor/native.mjs:51:1
+✖ reverse signed rolling, stationary zero, and no direction discontinuity (22.10861ms)
+  AssertionError [ERR_ASSERTION]: -20.04166666666667 != -16.033333333333275
+      at eq (file:///workspace/scratch/fa9143485fb2/estates-pass2-20270102/after/docs/realism-evidence/2027-01-02-five-pass-02-tractor/native.mjs:16:36)
+      at file:///workspace/scratch/fa9143485fb2/estates-pass2-20270102/after/docs/realism-evidence/2027-01-02-five-pass-02-tractor/native.mjs:53:86
+      at Array.forEach (<anonymous>)
+      at TestContext.<anonymous> (file:///workspace/scratch/fa9143485fb2/estates-pass2-20270102/after/docs/realism-evidence/2027-01-02-five-pass-02-tractor/native.mjs:53:71)
+      at Test.runInAsyncScope (node:internal/test_runner/test:882:14)
+      at Test.run (node:internal/test_runner/test:1432:25)
+      at Test.processPendingSubtests (node:internal/test_runner/test:1004:18)
+      at Test.postRun (node:internal/test_runner/test:1572:19)
+      at Test.run (node:internal/test_runner/test:1497:12)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:1004:7) {
+    generatedMessage: false,
+    code: 'ERR_ASSERTION',
+    actual: false,
+    expected: true,
+    operator: '==',
+    diff: 'simple'
+  }
+
+test at after/docs/realism-evidence/2027-01-02-five-pass-02-tractor/native.mjs:56:1
+✖ hub follows the axle through forward, reverse, and steering (36.083086ms)
+  AssertionError [ERR_ASSERTION]: 0.21788194444445141 != 0
+      at eq (file:///workspace/scratch/fa9143485fb2/estates-pass2-20270102/after/docs/realism-evidence/2027-01-02-five-pass-02-tractor/native.mjs:16:36)
+      at TestContext.<anonymous> (file:///workspace/scratch/fa9143485fb2/estates-pass2-20270102/after/docs/realism-evidence/2027-01-02-five-pass-02-tractor/native.mjs:61:15)
+      at Test.runInAsyncScope (node:internal/test_runner/test:882:14)
+      at Test.run (node:internal/test_runner/test:1432:25)
+      at Test.processPendingSubtests (node:internal/test_runner/test:1004:18)
+      at Test.postRun (node:internal/test_runner/test:1572:19)
+      at Test.run (node:internal/test_runner/test:1497:12)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:1004:7) {
+    generatedMessage: false,
+    code: 'ERR_ASSERTION',
+    actual: false,
+    expected: true,
+    operator: '==',
+    diff: 'simple'
+  }
