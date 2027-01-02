@@ -1,0 +1,2126 @@
+[
+  {
+    "variant": "base",
+    "device": "desktop",
+    "geometry": [
+      {
+        "n": 1,
+        "kind": "table",
+        "valid": false,
+        "legCount": 2,
+        "plateCount": 0,
+        "floorContact": false,
+        "topContact": false,
+        "plateContact": true,
+        "fit": true,
+        "groundSpan": true,
+        "topHeight": 0.78,
+        "topWidth": 1.6000000000000014,
+        "topDepth": 0.8999999999999999,
+        "legFloor": [
+          -0.0050000000000000044,
+          -0.0050000000000000044
+        ],
+        "legTopOverlap": [
+          0.025000000000000022,
+          0.025000000000000022
+        ],
+        "plateGap": [],
+        "triangles": 36,
+        "meshes": 3,
+        "top": {
+          "min": [
+            16.2,
+            0.72,
+            -2.15
+          ],
+          "max": [
+            17.8,
+            0.78,
+            -1.25
+          ],
+          "triangles": 12,
+          "color": 4861984,
+          "roughness": 0.7,
+          "metalness": 0.02
+        },
+        "legs": [
+          {
+            "min": [
+              16.27,
+              -0.0050000000000000044,
+              -1.73
+            ],
+            "max": [
+              16.330000000000002,
+              0.745,
+              -1.67
+            ],
+            "triangles": 12,
+            "color": 4861984,
+            "roughness": 0.7,
+            "metalness": 0.02
+          },
+          {
+            "min": [
+              17.669999999999998,
+              -0.0050000000000000044,
+              -1.73
+            ],
+            "max": [
+              17.73,
+              0.745,
+              -1.67
+            ],
+            "triangles": 12,
+            "color": 4861984,
+            "roughness": 0.7,
+            "metalness": 0.02
+          }
+        ],
+        "plates": []
+      },
+      {
+        "n": 6,
+        "kind": "table-full",
+        "valid": false,
+        "legCount": 2,
+        "plateCount": 6,
+        "floorContact": false,
+        "topContact": false,
+        "plateContact": false,
+        "fit": true,
+        "groundSpan": true,
+        "topHeight": 0.78,
+        "topWidth": 1.6000000000000014,
+        "topDepth": 0.8999999999999999,
+        "legFloor": [
+          -0.0050000000000000044,
+          -0.0050000000000000044
+        ],
+        "legTopOverlap": [
+          0.025000000000000022,
+          0.025000000000000022
+        ],
+        "plateGap": [
+          0.010000000000000009,
+          0.010000000000000009,
+          0.010000000000000009,
+          0.010000000000000009,
+          0.010000000000000009,
+          0.010000000000000009
+        ],
+        "triangles": 372,
+        "meshes": 9,
+        "top": {
+          "min": [
+            16.7,
+            0.72,
+            -2.15
+          ],
+          "max": [
+            18.3,
+            0.78,
+            -1.25
+          ],
+          "triangles": 12,
+          "color": 4861984,
+          "roughness": 0.7,
+          "metalness": 0.02
+        },
+        "legs": [
+          {
+            "min": [
+              16.77,
+              -0.0050000000000000044,
+              -1.73
+            ],
+            "max": [
+              16.830000000000002,
+              0.745,
+              -1.67
+            ],
+            "triangles": 12,
+            "color": 4861984,
+            "roughness": 0.7,
+            "metalness": 0.02
+          },
+          {
+            "min": [
+              18.169999999999998,
+              -0.0050000000000000044,
+              -1.73
+            ],
+            "max": [
+              18.23,
+              0.745,
+              -1.67
+            ],
+            "triangles": 12,
+            "color": 4861984,
+            "roughness": 0.7,
+            "metalness": 0.02
+          }
+        ],
+        "plates": [
+          {
+            "min": [
+              16.80250720977783,
+              0.79,
+              -2
+            ],
+            "max": [
+              16.997492790222168,
+              0.81,
+              -1.7999999999999998
+            ],
+            "triangles": 56,
+            "color": 14210248,
+            "roughness": 0.5,
+            "metalness": 0.02
+          },
+          {
+            "min": [
+              17.042507209777828,
+              0.79,
+              -1.6
+            ],
+            "max": [
+              17.237492790222166,
+              0.81,
+              -1.4
+            ],
+            "triangles": 56,
+            "color": 14210248,
+            "roughness": 0.5,
+            "metalness": 0.02
+          },
+          {
+            "min": [
+              17.28250720977783,
+              0.79,
+              -2
+            ],
+            "max": [
+              17.47749279022217,
+              0.81,
+              -1.7999999999999998
+            ],
+            "triangles": 56,
+            "color": 14210248,
+            "roughness": 0.5,
+            "metalness": 0.02
+          },
+          {
+            "min": [
+              17.522507209777828,
+              0.79,
+              -1.6
+            ],
+            "max": [
+              17.717492790222167,
+              0.81,
+              -1.4
+            ],
+            "triangles": 56,
+            "color": 14210248,
+            "roughness": 0.5,
+            "metalness": 0.02
+          },
+          {
+            "min": [
+              17.76250720977783,
+              0.79,
+              -2
+            ],
+            "max": [
+              17.95749279022217,
+              0.81,
+              -1.7999999999999998
+            ],
+            "triangles": 56,
+            "color": 14210248,
+            "roughness": 0.5,
+            "metalness": 0.02
+          },
+          {
+            "min": [
+              18.00250720977783,
+              0.79,
+              -1.6
+            ],
+            "max": [
+              18.197492790222167,
+              0.81,
+              -1.4
+            ],
+            "triangles": 56,
+            "color": 14210248,
+            "roughness": 0.5,
+            "metalness": 0.02
+          }
+        ]
+      },
+      {
+        "n": 10,
+        "kind": "table-six",
+        "valid": false,
+        "legCount": 2,
+        "plateCount": 6,
+        "floorContact": false,
+        "topContact": false,
+        "plateContact": false,
+        "fit": true,
+        "groundSpan": true,
+        "topHeight": 0.78,
+        "topWidth": 1.6000000000000014,
+        "topDepth": 0.8999999999999999,
+        "legFloor": [
+          -0.0050000000000000044,
+          -0.0050000000000000044
+        ],
+        "legTopOverlap": [
+          0.025000000000000022,
+          0.025000000000000022
+        ],
+        "plateGap": [
+          0.010000000000000009,
+          0.010000000000000009,
+          0.010000000000000009,
+          0.010000000000000009,
+          0.010000000000000009,
+          0.010000000000000009
+        ],
+        "triangles": 372,
+        "meshes": 9,
+        "top": {
+          "min": [
+            17.45,
+            0.72,
+            -2.15
+          ],
+          "max": [
+            19.05,
+            0.78,
+            -1.25
+          ],
+          "triangles": 12,
+          "color": 4861984,
+          "roughness": 0.7,
+          "metalness": 0.02
+        },
+        "legs": [
+          {
+            "min": [
+              17.52,
+              -0.0050000000000000044,
+              -1.73
+            ],
+            "max": [
+              17.580000000000002,
+              0.745,
+              -1.67
+            ],
+            "triangles": 12,
+            "color": 4861984,
+            "roughness": 0.7,
+            "metalness": 0.02
+          },
+          {
+            "min": [
+              18.919999999999998,
+              -0.0050000000000000044,
+              -1.73
+            ],
+            "max": [
+              18.98,
+              0.745,
+              -1.67
+            ],
+            "triangles": 12,
+            "color": 4861984,
+            "roughness": 0.7,
+            "metalness": 0.02
+          }
+        ],
+        "plates": [
+          {
+            "min": [
+              17.55250720977783,
+              0.79,
+              -2
+            ],
+            "max": [
+              17.747492790222168,
+              0.81,
+              -1.7999999999999998
+            ],
+            "triangles": 56,
+            "color": 14210248,
+            "roughness": 0.5,
+            "metalness": 0.02
+          },
+          {
+            "min": [
+              17.792507209777828,
+              0.79,
+              -1.6
+            ],
+            "max": [
+              17.987492790222166,
+              0.81,
+              -1.4
+            ],
+            "triangles": 56,
+            "color": 14210248,
+            "roughness": 0.5,
+            "metalness": 0.02
+          },
+          {
+            "min": [
+              18.03250720977783,
+              0.79,
+              -2
+            ],
+            "max": [
+              18.22749279022217,
+              0.81,
+              -1.7999999999999998
+            ],
+            "triangles": 56,
+            "color": 14210248,
+            "roughness": 0.5,
+            "metalness": 0.02
+          },
+          {
+            "min": [
+              18.272507209777828,
+              0.79,
+              -1.6
+            ],
+            "max": [
+              18.467492790222167,
+              0.81,
+              -1.4
+            ],
+            "triangles": 56,
+            "color": 14210248,
+            "roughness": 0.5,
+            "metalness": 0.02
+          },
+          {
+            "min": [
+              18.51250720977783,
+              0.79,
+              -2
+            ],
+            "max": [
+              18.70749279022217,
+              0.81,
+              -1.7999999999999998
+            ],
+            "triangles": 56,
+            "color": 14210248,
+            "roughness": 0.5,
+            "metalness": 0.02
+          },
+          {
+            "min": [
+              18.75250720977783,
+              0.79,
+              -1.6
+            ],
+            "max": [
+              18.947492790222167,
+              0.81,
+              -1.4
+            ],
+            "triangles": 56,
+            "color": 14210248,
+            "roughness": 0.5,
+            "metalness": 0.02
+          }
+        ]
+      }
+    ],
+    "movementPixels": 43.833333333333286,
+    "movementMetres": 1.095833333333332,
+    "input": "keyboard",
+    "pauseResume": true,
+    "releaseSettled": true,
+    "render": {
+      "revision": "170",
+      "webgl2": true,
+      "calls": 21,
+      "triangles": 494,
+      "camera": [
+        20,
+        1.65,
+        2.0999999999999996
+      ],
+      "target": [
+        17.5,
+        0.48,
+        -1.7
+      ],
+      "shadow": true,
+      "house": 6,
+      "state": {
+        "clean": 0,
+        "truths": 0,
+        "idx": 5
+      }
+    },
+    "pageErrors": [],
+    "failedRequests": [],
+    "blockedRequests": [],
+    "warnings": []
+  },
+  {
+    "variant": "base",
+    "device": "touch",
+    "geometry": [
+      {
+        "n": 1,
+        "kind": "table",
+        "valid": false,
+        "legCount": 2,
+        "plateCount": 0,
+        "floorContact": false,
+        "topContact": false,
+        "plateContact": true,
+        "fit": true,
+        "groundSpan": true,
+        "topHeight": 0.78,
+        "topWidth": 1.6000000000000014,
+        "topDepth": 0.8999999999999999,
+        "legFloor": [
+          -0.0050000000000000044,
+          -0.0050000000000000044
+        ],
+        "legTopOverlap": [
+          0.025000000000000022,
+          0.025000000000000022
+        ],
+        "plateGap": [],
+        "triangles": 36,
+        "meshes": 3,
+        "top": {
+          "min": [
+            16.2,
+            0.72,
+            -2.15
+          ],
+          "max": [
+            17.8,
+            0.78,
+            -1.25
+          ],
+          "triangles": 12,
+          "color": 4861984,
+          "roughness": 0.7,
+          "metalness": 0.02
+        },
+        "legs": [
+          {
+            "min": [
+              16.27,
+              -0.0050000000000000044,
+              -1.73
+            ],
+            "max": [
+              16.330000000000002,
+              0.745,
+              -1.67
+            ],
+            "triangles": 12,
+            "color": 4861984,
+            "roughness": 0.7,
+            "metalness": 0.02
+          },
+          {
+            "min": [
+              17.669999999999998,
+              -0.0050000000000000044,
+              -1.73
+            ],
+            "max": [
+              17.73,
+              0.745,
+              -1.67
+            ],
+            "triangles": 12,
+            "color": 4861984,
+            "roughness": 0.7,
+            "metalness": 0.02
+          }
+        ],
+        "plates": []
+      },
+      {
+        "n": 6,
+        "kind": "table-full",
+        "valid": false,
+        "legCount": 2,
+        "plateCount": 6,
+        "floorContact": false,
+        "topContact": false,
+        "plateContact": false,
+        "fit": true,
+        "groundSpan": true,
+        "topHeight": 0.78,
+        "topWidth": 1.6000000000000014,
+        "topDepth": 0.8999999999999999,
+        "legFloor": [
+          -0.0050000000000000044,
+          -0.0050000000000000044
+        ],
+        "legTopOverlap": [
+          0.025000000000000022,
+          0.025000000000000022
+        ],
+        "plateGap": [
+          0.010000000000000009,
+          0.010000000000000009,
+          0.010000000000000009,
+          0.010000000000000009,
+          0.010000000000000009,
+          0.010000000000000009
+        ],
+        "triangles": 372,
+        "meshes": 9,
+        "top": {
+          "min": [
+            16.7,
+            0.72,
+            -2.15
+          ],
+          "max": [
+            18.3,
+            0.78,
+            -1.25
+          ],
+          "triangles": 12,
+          "color": 4861984,
+          "roughness": 0.7,
+          "metalness": 0.02
+        },
+        "legs": [
+          {
+            "min": [
+              16.77,
+              -0.0050000000000000044,
+              -1.73
+            ],
+            "max": [
+              16.830000000000002,
+              0.745,
+              -1.67
+            ],
+            "triangles": 12,
+            "color": 4861984,
+            "roughness": 0.7,
+            "metalness": 0.02
+          },
+          {
+            "min": [
+              18.169999999999998,
+              -0.0050000000000000044,
+              -1.73
+            ],
+            "max": [
+              18.23,
+              0.745,
+              -1.67
+            ],
+            "triangles": 12,
+            "color": 4861984,
+            "roughness": 0.7,
+            "metalness": 0.02
+          }
+        ],
+        "plates": [
+          {
+            "min": [
+              16.80250720977783,
+              0.79,
+              -2
+            ],
+            "max": [
+              16.997492790222168,
+              0.81,
+              -1.7999999999999998
+            ],
+            "triangles": 56,
+            "color": 14210248,
+            "roughness": 0.5,
+            "metalness": 0.02
+          },
+          {
+            "min": [
+              17.042507209777828,
+              0.79,
+              -1.6
+            ],
+            "max": [
+              17.237492790222166,
+              0.81,
+              -1.4
+            ],
+            "triangles": 56,
+            "color": 14210248,
+            "roughness": 0.5,
+            "metalness": 0.02
+          },
+          {
+            "min": [
+              17.28250720977783,
+              0.79,
+              -2
+            ],
+            "max": [
+              17.47749279022217,
+              0.81,
+              -1.7999999999999998
+            ],
+            "triangles": 56,
+            "color": 14210248,
+            "roughness": 0.5,
+            "metalness": 0.02
+          },
+          {
+            "min": [
+              17.522507209777828,
+              0.79,
+              -1.6
+            ],
+            "max": [
+              17.717492790222167,
+              0.81,
+              -1.4
+            ],
+            "triangles": 56,
+            "color": 14210248,
+            "roughness": 0.5,
+            "metalness": 0.02
+          },
+          {
+            "min": [
+              17.76250720977783,
+              0.79,
+              -2
+            ],
+            "max": [
+              17.95749279022217,
+              0.81,
+              -1.7999999999999998
+            ],
+            "triangles": 56,
+            "color": 14210248,
+            "roughness": 0.5,
+            "metalness": 0.02
+          },
+          {
+            "min": [
+              18.00250720977783,
+              0.79,
+              -1.6
+            ],
+            "max": [
+              18.197492790222167,
+              0.81,
+              -1.4
+            ],
+            "triangles": 56,
+            "color": 14210248,
+            "roughness": 0.5,
+            "metalness": 0.02
+          }
+        ]
+      },
+      {
+        "n": 10,
+        "kind": "table-six",
+        "valid": false,
+        "legCount": 2,
+        "plateCount": 6,
+        "floorContact": false,
+        "topContact": false,
+        "plateContact": false,
+        "fit": true,
+        "groundSpan": true,
+        "topHeight": 0.78,
+        "topWidth": 1.6000000000000014,
+        "topDepth": 0.8999999999999999,
+        "legFloor": [
+          -0.0050000000000000044,
+          -0.0050000000000000044
+        ],
+        "legTopOverlap": [
+          0.025000000000000022,
+          0.025000000000000022
+        ],
+        "plateGap": [
+          0.010000000000000009,
+          0.010000000000000009,
+          0.010000000000000009,
+          0.010000000000000009,
+          0.010000000000000009,
+          0.010000000000000009
+        ],
+        "triangles": 372,
+        "meshes": 9,
+        "top": {
+          "min": [
+            17.45,
+            0.72,
+            -2.15
+          ],
+          "max": [
+            19.05,
+            0.78,
+            -1.25
+          ],
+          "triangles": 12,
+          "color": 4861984,
+          "roughness": 0.7,
+          "metalness": 0.02
+        },
+        "legs": [
+          {
+            "min": [
+              17.52,
+              -0.0050000000000000044,
+              -1.73
+            ],
+            "max": [
+              17.580000000000002,
+              0.745,
+              -1.67
+            ],
+            "triangles": 12,
+            "color": 4861984,
+            "roughness": 0.7,
+            "metalness": 0.02
+          },
+          {
+            "min": [
+              18.919999999999998,
+              -0.0050000000000000044,
+              -1.73
+            ],
+            "max": [
+              18.98,
+              0.745,
+              -1.67
+            ],
+            "triangles": 12,
+            "color": 4861984,
+            "roughness": 0.7,
+            "metalness": 0.02
+          }
+        ],
+        "plates": [
+          {
+            "min": [
+              17.55250720977783,
+              0.79,
+              -2
+            ],
+            "max": [
+              17.747492790222168,
+              0.81,
+              -1.7999999999999998
+            ],
+            "triangles": 56,
+            "color": 14210248,
+            "roughness": 0.5,
+            "metalness": 0.02
+          },
+          {
+            "min": [
+              17.792507209777828,
+              0.79,
+              -1.6
+            ],
+            "max": [
+              17.987492790222166,
+              0.81,
+              -1.4
+            ],
+            "triangles": 56,
+            "color": 14210248,
+            "roughness": 0.5,
+            "metalness": 0.02
+          },
+          {
+            "min": [
+              18.03250720977783,
+              0.79,
+              -2
+            ],
+            "max": [
+              18.22749279022217,
+              0.81,
+              -1.7999999999999998
+            ],
+            "triangles": 56,
+            "color": 14210248,
+            "roughness": 0.5,
+            "metalness": 0.02
+          },
+          {
+            "min": [
+              18.272507209777828,
+              0.79,
+              -1.6
+            ],
+            "max": [
+              18.467492790222167,
+              0.81,
+              -1.4
+            ],
+            "triangles": 56,
+            "color": 14210248,
+            "roughness": 0.5,
+            "metalness": 0.02
+          },
+          {
+            "min": [
+              18.51250720977783,
+              0.79,
+              -2
+            ],
+            "max": [
+              18.70749279022217,
+              0.81,
+              -1.7999999999999998
+            ],
+            "triangles": 56,
+            "color": 14210248,
+            "roughness": 0.5,
+            "metalness": 0.02
+          },
+          {
+            "min": [
+              18.75250720977783,
+              0.79,
+              -1.6
+            ],
+            "max": [
+              18.947492790222167,
+              0.81,
+              -1.4
+            ],
+            "triangles": 56,
+            "color": 14210248,
+            "roughness": 0.5,
+            "metalness": 0.02
+          }
+        ]
+      }
+    ],
+    "movementPixels": 80.00000000000003,
+    "movementMetres": 2.000000000000001,
+    "input": "CDP touch",
+    "pauseResume": true,
+    "releaseSettled": true,
+    "render": {
+      "revision": "170",
+      "webgl2": true,
+      "calls": 20,
+      "triangles": 482,
+      "camera": [
+        21.936410256410255,
+        2.55624,
+        5.043343589743589
+      ],
+      "target": [
+        17.5,
+        0.48,
+        -1.7
+      ],
+      "shadow": false,
+      "house": 6,
+      "state": {
+        "clean": 0,
+        "truths": 0,
+        "idx": 5
+      }
+    },
+    "pageErrors": [],
+    "failedRequests": [],
+    "blockedRequests": [],
+    "warnings": []
+  },
+  {
+    "variant": "candidate",
+    "device": "desktop",
+    "geometry": [
+      {
+        "n": 1,
+        "kind": "table",
+        "valid": true,
+        "legCount": 4,
+        "plateCount": 0,
+        "floorContact": true,
+        "topContact": true,
+        "plateContact": true,
+        "fit": true,
+        "groundSpan": true,
+        "topHeight": 0.76,
+        "topWidth": 1.6000000000000014,
+        "topDepth": 0.8999999999999999,
+        "legFloor": [
+          0,
+          0,
+          0,
+          0
+        ],
+        "legTopOverlap": [
+          0,
+          0,
+          0,
+          0
+        ],
+        "plateGap": [],
+        "triangles": 60,
+        "meshes": 5,
+        "top": {
+          "min": [
+            16.2,
+            0.7,
+            -2.15
+          ],
+          "max": [
+            17.8,
+            0.76,
+            -1.25
+          ],
+          "triangles": 12,
+          "color": 4861984,
+          "roughness": 0.7,
+          "metalness": 0.02
+        },
+        "legs": [
+          {
+            "min": [
+              16.27,
+              0,
+              -2.0799999999999996
+            ],
+            "max": [
+              16.330000000000002,
+              0.7,
+              -2.02
+            ],
+            "triangles": 12,
+            "color": 4861984,
+            "roughness": 0.7,
+            "metalness": 0.02
+          },
+          {
+            "min": [
+              16.27,
+              0,
+              -1.3800000000000001
+            ],
+            "max": [
+              16.330000000000002,
+              0.7,
+              -1.32
+            ],
+            "triangles": 12,
+            "color": 4861984,
+            "roughness": 0.7,
+            "metalness": 0.02
+          },
+          {
+            "min": [
+              17.669999999999998,
+              0,
+              -2.0799999999999996
+            ],
+            "max": [
+              17.73,
+              0.7,
+              -2.02
+            ],
+            "triangles": 12,
+            "color": 4861984,
+            "roughness": 0.7,
+            "metalness": 0.02
+          },
+          {
+            "min": [
+              17.669999999999998,
+              0,
+              -1.3800000000000001
+            ],
+            "max": [
+              17.73,
+              0.7,
+              -1.32
+            ],
+            "triangles": 12,
+            "color": 4861984,
+            "roughness": 0.7,
+            "metalness": 0.02
+          }
+        ],
+        "plates": []
+      },
+      {
+        "n": 6,
+        "kind": "table-full",
+        "valid": true,
+        "legCount": 4,
+        "plateCount": 6,
+        "floorContact": true,
+        "topContact": true,
+        "plateContact": true,
+        "fit": true,
+        "groundSpan": true,
+        "topHeight": 0.76,
+        "topWidth": 1.6000000000000014,
+        "topDepth": 0.8999999999999999,
+        "legFloor": [
+          0,
+          0,
+          0,
+          0
+        ],
+        "legTopOverlap": [
+          0,
+          0,
+          0,
+          0
+        ],
+        "plateGap": [
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        "triangles": 396,
+        "meshes": 11,
+        "top": {
+          "min": [
+            16.7,
+            0.7,
+            -2.15
+          ],
+          "max": [
+            18.3,
+            0.76,
+            -1.25
+          ],
+          "triangles": 12,
+          "color": 4861984,
+          "roughness": 0.7,
+          "metalness": 0.02
+        },
+        "legs": [
+          {
+            "min": [
+              16.77,
+              0,
+              -2.0799999999999996
+            ],
+            "max": [
+              16.830000000000002,
+              0.7,
+              -2.02
+            ],
+            "triangles": 12,
+            "color": 4861984,
+            "roughness": 0.7,
+            "metalness": 0.02
+          },
+          {
+            "min": [
+              16.77,
+              0,
+              -1.3800000000000001
+            ],
+            "max": [
+              16.830000000000002,
+              0.7,
+              -1.32
+            ],
+            "triangles": 12,
+            "color": 4861984,
+            "roughness": 0.7,
+            "metalness": 0.02
+          },
+          {
+            "min": [
+              18.169999999999998,
+              0,
+              -2.0799999999999996
+            ],
+            "max": [
+              18.23,
+              0.7,
+              -2.02
+            ],
+            "triangles": 12,
+            "color": 4861984,
+            "roughness": 0.7,
+            "metalness": 0.02
+          },
+          {
+            "min": [
+              18.169999999999998,
+              0,
+              -1.3800000000000001
+            ],
+            "max": [
+              18.23,
+              0.7,
+              -1.32
+            ],
+            "triangles": 12,
+            "color": 4861984,
+            "roughness": 0.7,
+            "metalness": 0.02
+          }
+        ],
+        "plates": [
+          {
+            "min": [
+              16.80250720977783,
+              0.76,
+              -2
+            ],
+            "max": [
+              16.997492790222168,
+              0.78,
+              -1.7999999999999998
+            ],
+            "triangles": 56,
+            "color": 14210248,
+            "roughness": 0.5,
+            "metalness": 0.02
+          },
+          {
+            "min": [
+              17.042507209777828,
+              0.76,
+              -1.6
+            ],
+            "max": [
+              17.237492790222166,
+              0.78,
+              -1.4
+            ],
+            "triangles": 56,
+            "color": 14210248,
+            "roughness": 0.5,
+            "metalness": 0.02
+          },
+          {
+            "min": [
+              17.28250720977783,
+              0.76,
+              -2
+            ],
+            "max": [
+              17.47749279022217,
+              0.78,
+              -1.7999999999999998
+            ],
+            "triangles": 56,
+            "color": 14210248,
+            "roughness": 0.5,
+            "metalness": 0.02
+          },
+          {
+            "min": [
+              17.522507209777828,
+              0.76,
+              -1.6
+            ],
+            "max": [
+              17.717492790222167,
+              0.78,
+              -1.4
+            ],
+            "triangles": 56,
+            "color": 14210248,
+            "roughness": 0.5,
+            "metalness": 0.02
+          },
+          {
+            "min": [
+              17.76250720977783,
+              0.76,
+              -2
+            ],
+            "max": [
+              17.95749279022217,
+              0.78,
+              -1.7999999999999998
+            ],
+            "triangles": 56,
+            "color": 14210248,
+            "roughness": 0.5,
+            "metalness": 0.02
+          },
+          {
+            "min": [
+              18.00250720977783,
+              0.76,
+              -1.6
+            ],
+            "max": [
+              18.197492790222167,
+              0.78,
+              -1.4
+            ],
+            "triangles": 56,
+            "color": 14210248,
+            "roughness": 0.5,
+            "metalness": 0.02
+          }
+        ]
+      },
+      {
+        "n": 10,
+        "kind": "table-six",
+        "valid": true,
+        "legCount": 4,
+        "plateCount": 6,
+        "floorContact": true,
+        "topContact": true,
+        "plateContact": true,
+        "fit": true,
+        "groundSpan": true,
+        "topHeight": 0.76,
+        "topWidth": 1.6000000000000014,
+        "topDepth": 0.8999999999999999,
+        "legFloor": [
+          0,
+          0,
+          0,
+          0
+        ],
+        "legTopOverlap": [
+          0,
+          0,
+          0,
+          0
+        ],
+        "plateGap": [
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        "triangles": 396,
+        "meshes": 11,
+        "top": {
+          "min": [
+            17.45,
+            0.7,
+            -2.15
+          ],
+          "max": [
+            19.05,
+            0.76,
+            -1.25
+          ],
+          "triangles": 12,
+          "color": 4861984,
+          "roughness": 0.7,
+          "metalness": 0.02
+        },
+        "legs": [
+          {
+            "min": [
+              17.52,
+              0,
+              -2.0799999999999996
+            ],
+            "max": [
+              17.580000000000002,
+              0.7,
+              -2.02
+            ],
+            "triangles": 12,
+            "color": 4861984,
+            "roughness": 0.7,
+            "metalness": 0.02
+          },
+          {
+            "min": [
+              17.52,
+              0,
+              -1.3800000000000001
+            ],
+            "max": [
+              17.580000000000002,
+              0.7,
+              -1.32
+            ],
+            "triangles": 12,
+            "color": 4861984,
+            "roughness": 0.7,
+            "metalness": 0.02
+          },
+          {
+            "min": [
+              18.919999999999998,
+              0,
+              -2.0799999999999996
+            ],
+            "max": [
+              18.98,
+              0.7,
+              -2.02
+            ],
+            "triangles": 12,
+            "color": 4861984,
+            "roughness": 0.7,
+            "metalness": 0.02
+          },
+          {
+            "min": [
+              18.919999999999998,
+              0,
+              -1.3800000000000001
+            ],
+            "max": [
+              18.98,
+              0.7,
+              -1.32
+            ],
+            "triangles": 12,
+            "color": 4861984,
+            "roughness": 0.7,
+            "metalness": 0.02
+          }
+        ],
+        "plates": [
+          {
+            "min": [
+              17.55250720977783,
+              0.76,
+              -2
+            ],
+            "max": [
+              17.747492790222168,
+              0.78,
+              -1.7999999999999998
+            ],
+            "triangles": 56,
+            "color": 14210248,
+            "roughness": 0.5,
+            "metalness": 0.02
+          },
+          {
+            "min": [
+              17.792507209777828,
+              0.76,
+              -1.6
+            ],
+            "max": [
+              17.987492790222166,
+              0.78,
+              -1.4
+            ],
+            "triangles": 56,
+            "color": 14210248,
+            "roughness": 0.5,
+            "metalness": 0.02
+          },
+          {
+            "min": [
+              18.03250720977783,
+              0.76,
+              -2
+            ],
+            "max": [
+              18.22749279022217,
+              0.78,
+              -1.7999999999999998
+            ],
+            "triangles": 56,
+            "color": 14210248,
+            "roughness": 0.5,
+            "metalness": 0.02
+          },
+          {
+            "min": [
+              18.272507209777828,
+              0.76,
+              -1.6
+            ],
+            "max": [
+              18.467492790222167,
+              0.78,
+              -1.4
+            ],
+            "triangles": 56,
+            "color": 14210248,
+            "roughness": 0.5,
+            "metalness": 0.02
+          },
+          {
+            "min": [
+              18.51250720977783,
+              0.76,
+              -2
+            ],
+            "max": [
+              18.70749279022217,
+              0.78,
+              -1.7999999999999998
+            ],
+            "triangles": 56,
+            "color": 14210248,
+            "roughness": 0.5,
+            "metalness": 0.02
+          },
+          {
+            "min": [
+              18.75250720977783,
+              0.76,
+              -1.6
+            ],
+            "max": [
+              18.947492790222167,
+              0.78,
+              -1.4
+            ],
+            "triangles": 56,
+            "color": 14210248,
+            "roughness": 0.5,
+            "metalness": 0.02
+          }
+        ]
+      }
+    ],
+    "movementPixels": 43.833333333333286,
+    "movementMetres": 1.095833333333332,
+    "input": "keyboard",
+    "pauseResume": true,
+    "releaseSettled": true,
+    "render": {
+      "revision": "170",
+      "webgl2": true,
+      "calls": 23,
+      "triangles": 518,
+      "camera": [
+        20,
+        1.65,
+        2.0999999999999996
+      ],
+      "target": [
+        17.5,
+        0.48,
+        -1.7
+      ],
+      "shadow": true,
+      "house": 6,
+      "state": {
+        "clean": 0,
+        "truths": 0,
+        "idx": 5
+      }
+    },
+    "pageErrors": [],
+    "failedRequests": [],
+    "blockedRequests": [],
+    "warnings": []
+  },
+  {
+    "variant": "candidate",
+    "device": "touch",
+    "geometry": [
+      {
+        "n": 1,
+        "kind": "table",
+        "valid": true,
+        "legCount": 4,
+        "plateCount": 0,
+        "floorContact": true,
+        "topContact": true,
+        "plateContact": true,
+        "fit": true,
+        "groundSpan": true,
+        "topHeight": 0.76,
+        "topWidth": 1.6000000000000014,
+        "topDepth": 0.8999999999999999,
+        "legFloor": [
+          0,
+          0,
+          0,
+          0
+        ],
+        "legTopOverlap": [
+          0,
+          0,
+          0,
+          0
+        ],
+        "plateGap": [],
+        "triangles": 60,
+        "meshes": 5,
+        "top": {
+          "min": [
+            16.2,
+            0.7,
+            -2.15
+          ],
+          "max": [
+            17.8,
+            0.76,
+            -1.25
+          ],
+          "triangles": 12,
+          "color": 4861984,
+          "roughness": 0.7,
+          "metalness": 0.02
+        },
+        "legs": [
+          {
+            "min": [
+              16.27,
+              0,
+              -2.0799999999999996
+            ],
+            "max": [
+              16.330000000000002,
+              0.7,
+              -2.02
+            ],
+            "triangles": 12,
+            "color": 4861984,
+            "roughness": 0.7,
+            "metalness": 0.02
+          },
+          {
+            "min": [
+              16.27,
+              0,
+              -1.3800000000000001
+            ],
+            "max": [
+              16.330000000000002,
+              0.7,
+              -1.32
+            ],
+            "triangles": 12,
+            "color": 4861984,
+            "roughness": 0.7,
+            "metalness": 0.02
+          },
+          {
+            "min": [
+              17.669999999999998,
+              0,
+              -2.0799999999999996
+            ],
+            "max": [
+              17.73,
+              0.7,
+              -2.02
+            ],
+            "triangles": 12,
+            "color": 4861984,
+            "roughness": 0.7,
+            "metalness": 0.02
+          },
+          {
+            "min": [
+              17.669999999999998,
+              0,
+              -1.3800000000000001
+            ],
+            "max": [
+              17.73,
+              0.7,
+              -1.32
+            ],
+            "triangles": 12,
+            "color": 4861984,
+            "roughness": 0.7,
+            "metalness": 0.02
+          }
+        ],
+        "plates": []
+      },
+      {
+        "n": 6,
+        "kind": "table-full",
+        "valid": true,
+        "legCount": 4,
+        "plateCount": 6,
+        "floorContact": true,
+        "topContact": true,
+        "plateContact": true,
+        "fit": true,
+        "groundSpan": true,
+        "topHeight": 0.76,
+        "topWidth": 1.6000000000000014,
+        "topDepth": 0.8999999999999999,
+        "legFloor": [
+          0,
+          0,
+          0,
+          0
+        ],
+        "legTopOverlap": [
+          0,
+          0,
+          0,
+          0
+        ],
+        "plateGap": [
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        "triangles": 396,
+        "meshes": 11,
+        "top": {
+          "min": [
+            16.7,
+            0.7,
+            -2.15
+          ],
+          "max": [
+            18.3,
+            0.76,
+            -1.25
+          ],
+          "triangles": 12,
+          "color": 4861984,
+          "roughness": 0.7,
+          "metalness": 0.02
+        },
+        "legs": [
+          {
+            "min": [
+              16.77,
+              0,
+              -2.0799999999999996
+            ],
+            "max": [
+              16.830000000000002,
+              0.7,
+              -2.02
+            ],
+            "triangles": 12,
+            "color": 4861984,
+            "roughness": 0.7,
+            "metalness": 0.02
+          },
+          {
+            "min": [
+              16.77,
+              0,
+              -1.3800000000000001
+            ],
+            "max": [
+              16.830000000000002,
+              0.7,
+              -1.32
+            ],
+            "triangles": 12,
+            "color": 4861984,
+            "roughness": 0.7,
+            "metalness": 0.02
+          },
+          {
+            "min": [
+              18.169999999999998,
+              0,
+              -2.0799999999999996
+            ],
+            "max": [
+              18.23,
+              0.7,
+              -2.02
+            ],
+            "triangles": 12,
+            "color": 4861984,
+            "roughness": 0.7,
+            "metalness": 0.02
+          },
+          {
+            "min": [
+              18.169999999999998,
+              0,
+              -1.3800000000000001
+            ],
+            "max": [
+              18.23,
+              0.7,
+              -1.32
+            ],
+            "triangles": 12,
+            "color": 4861984,
+            "roughness": 0.7,
+            "metalness": 0.02
+          }
+        ],
+        "plates": [
+          {
+            "min": [
+              16.80250720977783,
+              0.76,
+              -2
+            ],
+            "max": [
+              16.997492790222168,
+              0.78,
+              -1.7999999999999998
+            ],
+            "triangles": 56,
+            "color": 14210248,
+            "roughness": 0.5,
+            "metalness": 0.02
+          },
+          {
+            "min": [
+              17.042507209777828,
+              0.76,
+              -1.6
+            ],
+            "max": [
+              17.237492790222166,
+              0.78,
+              -1.4
+            ],
+            "triangles": 56,
+            "color": 14210248,
+            "roughness": 0.5,
+            "metalness": 0.02
+          },
+          {
+            "min": [
+              17.28250720977783,
+              0.76,
+              -2
+            ],
+            "max": [
+              17.47749279022217,
+              0.78,
+              -1.7999999999999998
+            ],
+            "triangles": 56,
+            "color": 14210248,
+            "roughness": 0.5,
+            "metalness": 0.02
+          },
+          {
+            "min": [
+              17.522507209777828,
+              0.76,
+              -1.6
+            ],
+            "max": [
+              17.717492790222167,
+              0.78,
+              -1.4
+            ],
+            "triangles": 56,
+            "color": 14210248,
+            "roughness": 0.5,
+            "metalness": 0.02
+          },
+          {
+            "min": [
+              17.76250720977783,
+              0.76,
+              -2
+            ],
+            "max": [
+              17.95749279022217,
+              0.78,
+              -1.7999999999999998
+            ],
+            "triangles": 56,
+            "color": 14210248,
+            "roughness": 0.5,
+            "metalness": 0.02
+          },
+          {
+            "min": [
+              18.00250720977783,
+              0.76,
+              -1.6
+            ],
+            "max": [
+              18.197492790222167,
+              0.78,
+              -1.4
+            ],
+            "triangles": 56,
+            "color": 14210248,
+            "roughness": 0.5,
+            "metalness": 0.02
+          }
+        ]
+      },
+      {
+        "n": 10,
+        "kind": "table-six",
+        "valid": true,
+        "legCount": 4,
+        "plateCount": 6,
+        "floorContact": true,
+        "topContact": true,
+        "plateContact": true,
+        "fit": true,
+        "groundSpan": true,
+        "topHeight": 0.76,
+        "topWidth": 1.6000000000000014,
+        "topDepth": 0.8999999999999999,
+        "legFloor": [
+          0,
+          0,
+          0,
+          0
+        ],
+        "legTopOverlap": [
+          0,
+          0,
+          0,
+          0
+        ],
+        "plateGap": [
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        "triangles": 396,
+        "meshes": 11,
+        "top": {
+          "min": [
+            17.45,
+            0.7,
+            -2.15
+          ],
+          "max": [
+            19.05,
+            0.76,
+            -1.25
+          ],
+          "triangles": 12,
+          "color": 4861984,
+          "roughness": 0.7,
+          "metalness": 0.02
+        },
+        "legs": [
+          {
+            "min": [
+              17.52,
+              0,
+              -2.0799999999999996
+            ],
+            "max": [
+              17.580000000000002,
+              0.7,
+              -2.02
+            ],
+            "triangles": 12,
+            "color": 4861984,
+            "roughness": 0.7,
+            "metalness": 0.02
+          },
+          {
+            "min": [
+              17.52,
+              0,
+              -1.3800000000000001
+            ],
+            "max": [
+              17.580000000000002,
+              0.7,
+              -1.32
+            ],
+            "triangles": 12,
+            "color": 4861984,
+            "roughness": 0.7,
+            "metalness": 0.02
+          },
+          {
+            "min": [
+              18.919999999999998,
+              0,
+              -2.0799999999999996
+            ],
+            "max": [
+              18.98,
+              0.7,
+              -2.02
+            ],
+            "triangles": 12,
+            "color": 4861984,
+            "roughness": 0.7,
+            "metalness": 0.02
+          },
+          {
+            "min": [
+              18.919999999999998,
+              0,
+              -1.3800000000000001
+            ],
+            "max": [
+              18.98,
+              0.7,
+              -1.32
+            ],
+            "triangles": 12,
+            "color": 4861984,
+            "roughness": 0.7,
+            "metalness": 0.02
+          }
+        ],
+        "plates": [
+          {
+            "min": [
+              17.55250720977783,
+              0.76,
+              -2
+            ],
+            "max": [
+              17.747492790222168,
+              0.78,
+              -1.7999999999999998
+            ],
+            "triangles": 56,
+            "color": 14210248,
+            "roughness": 0.5,
+            "metalness": 0.02
+          },
+          {
+            "min": [
+              17.792507209777828,
+              0.76,
+              -1.6
+            ],
+            "max": [
+              17.987492790222166,
+              0.78,
+              -1.4
+            ],
+            "triangles": 56,
+            "color": 14210248,
+            "roughness": 0.5,
+            "metalness": 0.02
+          },
+          {
+            "min": [
+              18.03250720977783,
+              0.76,
+              -2
+            ],
+            "max": [
+              18.22749279022217,
+              0.78,
+              -1.7999999999999998
+            ],
+            "triangles": 56,
+            "color": 14210248,
+            "roughness": 0.5,
+            "metalness": 0.02
+          },
+          {
+            "min": [
+              18.272507209777828,
+              0.76,
+              -1.6
+            ],
+            "max": [
+              18.467492790222167,
+              0.78,
+              -1.4
+            ],
+            "triangles": 56,
+            "color": 14210248,
+            "roughness": 0.5,
+            "metalness": 0.02
+          },
+          {
+            "min": [
+              18.51250720977783,
+              0.76,
+              -2
+            ],
+            "max": [
+              18.70749279022217,
+              0.78,
+              -1.7999999999999998
+            ],
+            "triangles": 56,
+            "color": 14210248,
+            "roughness": 0.5,
+            "metalness": 0.02
+          },
+          {
+            "min": [
+              18.75250720977783,
+              0.76,
+              -1.6
+            ],
+            "max": [
+              18.947492790222167,
+              0.78,
+              -1.4
+            ],
+            "triangles": 56,
+            "color": 14210248,
+            "roughness": 0.5,
+            "metalness": 0.02
+          }
+        ]
+      }
+    ],
+    "movementPixels": 64.16666666666663,
+    "movementMetres": 1.6041666666666656,
+    "input": "CDP touch",
+    "pauseResume": true,
+    "releaseSettled": true,
+    "render": {
+      "revision": "170",
+      "webgl2": true,
+      "calls": 22,
+      "triangles": 506,
+      "camera": [
+        21.936410256410255,
+        2.55624,
+        5.043343589743589
+      ],
+      "target": [
+        17.5,
+        0.48,
+        -1.7
+      ],
+      "shadow": false,
+      "house": 6,
+      "state": {
+        "clean": 0,
+        "truths": 0,
+        "idx": 5
+      }
+    },
+    "pageErrors": [],
+    "failedRequests": [],
+    "blockedRequests": [],
+    "warnings": []
+  }
+]
