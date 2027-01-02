@@ -215,6 +215,15 @@ function buildPrisonCell(id,side,zCenter){
   box(steel,wx,.83,wz,.68,.23,.78,zone);box(dark,wx,.955,wz,.50,.04,.57,zone);
   tube(trim,wx-sgn*.27,1.11,wz,.025,.26,0,0,zone);tube(trim,wx-sgn*.18,1.23,wz,.022,.20,0,Math.PI/2,zone);
   box(steel,wx,1.42,zCenter+.95,.60,.09,1.25,zone);
+  // The original shelf is 350 mm clear of the outer wall. Seat its underside on
+  // two wall-mounted steel brackets; keep the shelf footprint and existing batch.
+  for(const z of [zCenter+.95-.44,zCenter+.95+.44]){
+    box(steel,wx-sgn*.64,1.21,z,.04,.35,.10,zone);
+    box(steel,wx-sgn*.21,1.35,z,.88,.05,.08,zone);
+    const span=.75,rise=.22;
+    batch(boxGeo,steel,wx-sgn*.255,1.22,z,Math.hypot(span,rise),.042,.065,
+      0,0,Math.atan2(rise,sgn*span),zone);
+  }
   box(concreteMat,frontX,2.1,zCenter-1.7,.35,4.2,3.4,zone);
   box(enamel,frontX+sgn*.19,.66,zCenter-1.7,.04,1.32,3.37,zone);
   box(dark,frontX,4.13,zCenter+.0,.45,.22,6.8,zone);
