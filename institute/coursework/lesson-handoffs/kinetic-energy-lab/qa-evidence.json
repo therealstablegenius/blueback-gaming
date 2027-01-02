@@ -1,0 +1,29 @@
+{
+  "courseId": "BBU-STEM-018",
+  "version": "2027-01-02.1",
+  "baseline": {
+    "priorState": "No BBU-STEM-018 complete lesson handoff located in open STEM commit search.",
+    "existingRelatedWork": [
+      "BBU-STEM-016 reflection lab PR #709",
+      "BBU-STEM-017 force balance lab PR #760"
+    ]
+  },
+  "result": {
+    "improvement": "Added a complete middle-school kinetic-energy action lab with worked example, five synthetic trials, narration transcript, accessible table fallback, separate formative assessment, remediation, and source traceability.",
+    "localVerifier": "15 structural/content checks passed",
+    "files": 6
+  },
+  "uncertainty": [
+    "Browser and mobile-emulated interaction not run in this handoff.",
+    "Screen-reader and caption playback audit not run in this handoff.",
+    "No physical validation is claimed; all values are synthetic classroom-model values."
+  ],
+  "remainingGates": [
+    "Independent curriculum/subject-matter review",
+    "Browser, mobile, keyboard, screen-reader, and caption verification",
+    "Full repository build and school-only release gate",
+    "Publish only after review; keep in reserve meanwhile"
+  ],
+  "privacy": "No learner names, contact information, centralized records, or telemetry added.",
+  "production": "No main merge, deployment, map change, or map data change."
+}\n
