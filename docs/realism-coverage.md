@@ -154,3 +154,8 @@ Full current 59-door inventory, inherited non-door/casino coverage and current e
 ## 2027-01-01 — THE DON original civilian scalp contour
 
 [Current portfolio inventory and evidence](realism-evidence/2027-01-01-don-civilian-scalp/coverage.md) preserves the dedicated storytelling stack and separately active Ales, Diesel, aerospace and other drafts. [Measured evidence](realism-evidence/2027-01-01-don-civilian-scalp/README.md) describes one civilian-only original hair mesh: 221 → 193 vertices, unchanged 352 triangles and one mesh, 192 actual scalp intersections, new tests 1/2 → 2/2, final 187/187 title tests and 29/29 original waveform checks. Local Chromium executable unavailable; paired playable/visual CI staged on reserve PR. No map expansion, shared engine, audio, production or account writes. HOLD.
+
+
+## 2027-01-01 — Don civilian auricle
+
+[Current rotating inventory](realism-evidence/2027-01-01-don-civilian-ear/coverage.md) carries forward the Howard Mall terminal reserve #791 and the civilian scalp hair #788. [Measured title-local character evidence](realism-evidence/2027-01-01-don-civilian-ear/README.md): four primitive ear shells replaced by two original closed cartilage surfaces, 1408→960 ear triangles, 190/190 scoped tests, 29/29 original MP3 waveforms. Local Chromium missing; head-specific paired native desktop/touch CI attached. No map, production, or release authorization.

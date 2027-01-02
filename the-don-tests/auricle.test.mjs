@@ -78,6 +78,6 @@ test('cartilage ridges and bowl are measurable geometry with medial attachment a
   }
   metrics.push({side,helixAboveBowl:depth(at(5))-depth(0),internalRidge:depth(at(3))-depth(at(4)),buried,exposed});
  }
- for(const other of [buildCharacterRig(false),buildCharacterRig(false,true)])assert.equal(earParts(other).length,4,'partner and civilians keep their original silhouettes');
+ assert.equal(earParts(buildCharacterRig(false)).length,4,'coalition partner keeps its original ear silhouettes');
  t.diagnostic(JSON.stringify(metrics));
 });

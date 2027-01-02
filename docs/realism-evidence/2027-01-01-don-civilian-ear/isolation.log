@@ -1,0 +1,16 @@
+{"role":"don","frame":0,"objects":89,"meshes":41,"sha256":"6d468c4151ef9b3a6bfc28090aeee2a8fd301c630bc792b4280c5ba19fa333a4"}
+{"role":"don","frame":30,"objects":89,"meshes":41,"sha256":"b8c03569100c70e2ffcbfe7aa0ea47c752d9dc74c78705f38b7e3be74f2bdbfd"}
+{"role":"don","frame":60,"objects":89,"meshes":41,"sha256":"d4ea266bc17180c874a08e5f132d6c02d759e22b30f2bd0b9cdae62bf704b961"}
+{"role":"don","frame":90,"objects":89,"meshes":41,"sha256":"9e82549d60dacb0b3ff26faea06b0d5c30ca7e31cc36667699dc406c89fb752a"}
+{"role":"don","frame":120,"objects":89,"meshes":41,"sha256":"4d5c1fdb3a6de3081495d11822a975aaa6b176b896133637ad63fd9816deb36d"}
+{"role":"partner","frame":0,"objects":88,"meshes":42,"sha256":"28fd9bef4c9eebf21e19fbc84415a636be787cbb31985b2498f4cbb5a3e0932c"}
+{"role":"partner","frame":30,"objects":88,"meshes":42,"sha256":"3b337d0f0df944ca7b993d08775cb53cecc10826a0384edcf34f76beb4fbcca8"}
+{"role":"partner","frame":60,"objects":88,"meshes":42,"sha256":"754bda53e549be39da81e61b31cbc353553c13971f98a3340a0e49a33f5b5b67"}
+{"role":"partner","frame":90,"objects":88,"meshes":42,"sha256":"21cfa0cb6d0a4e535b57ade73aa99c5bfec81ec278e46a95f77bb27c239e2665"}
+{"role":"partner","frame":120,"objects":88,"meshes":42,"sha256":"11fac7a696675aca26cf7bb02fe74960671864131de7e65ac72376e31af0bdf9"}
+{"role":"civilian","frame":0,"objects":67,"meshes":44,"sha256":"26e6d4385900be0be8231aebfb20a8f8d9ddce0bc9ff0e9c94ac6675abe3253d"}
+{"role":"civilian","frame":30,"objects":67,"meshes":44,"sha256":"d5ced0e6f7432825ca7c2211ab9b9d4045d29f23bdd844753a71b95ad33de9e8"}
+{"role":"civilian","frame":60,"objects":67,"meshes":44,"sha256":"5a24aaa0a0643594d7042cefb102c6cb4476d6fe63dea13298ae8df219dbe261"}
+{"role":"civilian","frame":90,"objects":67,"meshes":44,"sha256":"e1815f15e386f064794ceec87bb19771426f82416e30fbc33b7f775f816d8237"}
+{"role":"civilian","frame":120,"objects":67,"meshes":44,"sha256":"ba32050c5f1f84259bcba02d4f567f048d160c66b167535842a462780a3dc237"}
+363 paired animation states; 15 geometry/material fingerprint checkpoints passed (civilian ears excluded only).

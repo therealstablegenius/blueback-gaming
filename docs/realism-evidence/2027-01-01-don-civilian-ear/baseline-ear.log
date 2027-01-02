@@ -1,0 +1,54 @@
+✖ civilian ears use one closed, mirrored skin surface per side with a reduced geometry budget (58.879622ms)
+ℹ {"draws":4,"vertices":884,"triangles":1408,"bounds":[[[-0.33,-0.097,-0.061],[-0.202,0.089,0.031]],[[-0.30700000000000005,-0.055999999999999994,-0.002999999999999999],[-0.255,0.048,0.033]],[[0.202,-0.097,-0.061],[0.33,0.089,0.031]],[[0.255,-0.055999999999999994,-0.002999999999999999],[0.30700000000000005,0.048,0.033]]]}
+✖ civilian cartilage has physical relief and intersects the actual scalp at the medial rim throughout motion (19.334709ms)
+✔ new civilian pinnae are only present on the survivor role, keeping both hero profiles intact (133.813952ms)
+ℹ tests 3
+ℹ suites 0
+ℹ pass 1
+ℹ fail 2
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 463.315918
+
+✖ failing tests:
+
+test at the-don-tests/civilian-ear.test.mjs:13:1
+✖ civilian ears use one closed, mirrored skin surface per side with a reduced geometry budget (58.879622ms)
+  AssertionError [ERR_ASSERTION]: Expected values to be strictly equal:
+  
+  4 !== 2
+  
+      at TestContext.<anonymous> (file:///<fixture>/baseline/the-don-tests/civilian-ear.test.mjs:16:10)
+      at Test.runInAsyncScope (node:internal/test_runner/test:882:14)
+      at Test.run (node:internal/test_runner/test:1432:25)
+      at Test.start (node:internal/test_runner/test:1292:17)
+      at startSubtestAfterBootstrap (node:internal/test_runner/harness:358:17) {
+    generatedMessage: true,
+    code: 'ERR_ASSERTION',
+    actual: 4,
+    expected: 2,
+    operator: 'strictEqual',
+    diff: 'simple'
+  }
+
+test at the-don-tests/civilian-ear.test.mjs:46:1
+✖ civilian cartilage has physical relief and intersects the actual scalp at the medial rim throughout motion (19.334709ms)
+  AssertionError [ERR_ASSERTION]: Expected values to be strictly equal:
+  
+  4 !== 2
+  
+      at TestContext.<anonymous> (file:///<fixture>/baseline/the-don-tests/civilian-ear.test.mjs:48:10)
+      at Test.runInAsyncScope (node:internal/test_runner/test:882:14)
+      at Test.run (node:internal/test_runner/test:1432:25)
+      at Test.processPendingSubtests (node:internal/test_runner/test:1004:18)
+      at Test.postRun (node:internal/test_runner/test:1572:19)
+      at Test.run (node:internal/test_runner/test:1497:12)
+      at async startSubtestAfterBootstrap (node:internal/test_runner/harness:358:3) {
+    generatedMessage: true,
+    code: 'ERR_ASSERTION',
+    actual: 4,
+    expected: 2,
+    operator: 'strictEqual',
+    diff: 'simple'
+  }

@@ -574,19 +574,22 @@ function buildSuitFront(chest,cloth,white,tie){
 // antihelix, concha, tragus, lobule). A single closed skin surface per ear
 // replaces the two intersecting ellipsoids. The medial rim intersects the
 // existing head; no moving parts, texture, separate dark insert or new material.
-function buildDonEar(head,skin,side){
-  const segments=32,positions=[],indices=[];
+function buildDonEar(head,skin,side,civilian=false){
+  // The civilian uses its own slightly narrower pinna proportions and a
+  // lower segment count; the existing Don profile remains exactly the same.
+  const segments=civilian?24:32,positions=[],indices=[];
   function point(r,angle,depth){
     const nx=r*Math.cos(angle),ny=r*Math.sin(angle);
     // A gently swept outline, a narrower lower lobule and asymmetric width
     // keep the ear within the existing stylized head's scale envelope.
-    const width=nx>=0?.036:.082;
+    const width=nx>=0?(civilian?.033:.036):(civilian?.073:.082);
     const u=nx*width*(1-.22*Math.max(0,-ny))+.009*ny;
-    const y=-.004+ny*.093;
+    const y=-.004+ny*(civilian?.088:.093);
     // Rotate the relief outward to face the three-quarter inspection view.
     // Keep the medial part beneath the skin rather than a detached cup.
-    const x=.280+.819152*u+.573576*depth;
-    const z=-.018-.573576*u+.819152*depth;
+    const d=civilian?depth*.92:depth;
+    const x=(civilian?.273:.280)+.819152*u+.573576*d;
+    const z=(civilian?-.020:-.018)-.573576*u+.819152*d;
     positions.push(side*x,y,z);
   }
   const front=[0,.20,.40,.58,.73,.86,.94,1],frontDepth=[.012,.012,.027,.039,.024,.049,.031,.007];
@@ -627,7 +630,7 @@ function buildDonEar(head,skin,side){
   const geo=new T.BufferGeometry();
   geo.setAttribute('position',new T.Float32BufferAttribute(positions,3));
   geo.setIndex(indices);geo.computeVertexNormals();geo.computeBoundingBox();geo.computeBoundingSphere();
-  const ear=mesh(head,geo,skin);ear.name=side<0?'don-ear-left':'don-ear-right';
+  const ear=mesh(head,geo,skin);ear.name=(civilian?'civilian-ear-':'don-ear-')+(side<0?'left':'right');
   return ear;
 }
 // Original swept stylized hairstyle. The same skull proportions as sculptHead
@@ -909,7 +912,7 @@ export function buildCharacterRig(don=false,civilian=false,civilianSlot=0){
   const head=group(chest,0,1.10,0);head.scale.set(.60,.58,.60);
   const headSkin=sculptHead(head,skin,don,civilian);
   const donNeck=don?buildDonNeck(chest,head,skin):null;
-  for(const side of [-1,1]){if(don)buildDonEar(head,skin,side);else{ell(head,skin,side*.266,-.004,-.015,.064,.093,.046);ell(head,skinShadow,side*.281,-.004,.015,.026,.052,.018);}}
+  for(const side of [-1,1]){if(don)buildDonEar(head,skin,side);else if(civilian)buildDonEar(head,skin,side,true);else{ell(head,skin,side*.266,-.004,-.015,.064,.093,.046);ell(head,skinShadow,side*.281,-.004,.015,.026,.052,.018);}}
   // The Don's nose is part of his indexed skin, so every expression deforms
   // it along with the cheeks and forehead. Keep other rigs' original noses.
   if(!don){
