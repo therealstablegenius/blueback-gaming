@@ -68,10 +68,28 @@ export class LiveCity {
       this.store.focus(t.c, t.r, this.ring + 1);
       for (const [key, e] of this.live) { const [c, r] = key.split(',').map(Number); if (Math.max(Math.abs(c - t.c), Math.abs(r - t.r)) > this.ring + 1) this.drop(key, e); }
       for (const [key, q] of this.want) if (!this.live.has(key)) this.store.load(q.c, q.r).then(async (tile) => { if (tile && this.prepare && !tile.prepared) { await this.prepare(tile); tile.prepared = true; } if (tile && !this.live.has(key) && !this.ready.includes(tile)) this.ready.push(tile); });
+      // Half-built squares (Issue #729): the usable partial geometry stays on
+      // screen, but a bounded, coalesced backoff retry asks the store again -
+      // and only a complete copy may replace what is already standing.
+      for (const [key, e] of this.live) {
+        if (!e.partial || e.retrying || !this.want.has(key) || now < (e.retryAt || 0) || (e.tries || 0) >= 8) continue;
+        e.retrying = true; e.tries = (e.tries || 0) + 1; e.retryAt = now + Math.min(60000 * 2 ** e.tries, 960000);
+        const [c, r] = key.split(',').map(Number);
+        this.store.load(c, r).then(async (tile) => {
+          e.retrying = false;
+          if (this.live.get(key) !== e) return; // dropped or replaced while we fetched
+          if (!tile || tile.missing.length) { if (tile) { this.store.tiles.delete(key); this.store.rest.set(key, Date.now() + Math.max(30000, e.retryAt - performance.now())); } return; } // still half a square: keep what stands, ask again at the next backoff
+          if (this.prepare && !tile.prepared) { await this.prepare(tile); tile.prepared = true; }
+          if (this.live.get(key) !== e || !this.want.has(key)) return;
+          if (!this.ready.includes(tile)) this.ready.push(tile);
+        });
+      }
     }
-    while (this.ready.length) { const tile = this.ready.shift(), key = tile.c + ',' + tile.r; if (!this.want.has(key) || this.live.has(key)) continue; this.build(tile, key); break; }
+    while (this.ready.length) { const tile = this.ready.shift(), key = tile.c + ',' + tile.r; if (!this.want.has(key)) continue; const cur = this.live.get(key); if (cur) { if (!cur.partial || tile.missing.length) continue; this.replace(tile, key); } else this.build(tile, key); break; }
   }
-  build(tile, key = tile.c + ',' + tile.r) {
+  /** Build a tile's scene entry - geometry, colliders, corners - without attaching it.
+   *  build() commits a fresh entry; replace() swaps one in whole. */
+  assemble(tile) {
     const e = { tile, group: null };
     if (!this.skip(tile.c, tile.r)) {
       const built = buildGeometry(tile, { height: tile.height, triangulate, detail: this.detail, step: this.step, lift: this.lift, omit: this.omit, mapFoliage: this.mapFoliage, ...this.options(tile) });
@@ -80,12 +98,28 @@ export class LiveCity {
       for (const [k, l] of Object.entries(built.layers)) { const m = mesh(l, this.materials[k], this.surfaceUV?.(l, k, tile.origin)); const flat = k === 'road' || k === 'walk' || k === 'line' || k === 'white'; m.receiveShadow = this.shadows; m.castShadow = this.shadows && !flat; if (tile.height && flat) m.renderOrder = 1; m.userData.layer = k; e.group.add(m); }
       if (tile.ground) e.group.add(tile.ground);
       if (tile.waterMesh) e.group.add(tile.waterMesh);
-      this.group.add(e.group); this.onTile?.(tile);
     }
-    this.live.set(key, e); this.tally();
-    if (tile.missing.length) { this.store.tiles.delete(key); this.store.rest.set(key, Date.now() + 60000); } // half a square: ask again when we come back
+    return e;
   }
-  drop(key, e) { this.live.delete(key); if (e.group) { this.group.remove(e.group); e.group.traverse((o) => { if (o.isMesh) { o.geometry.dispose(); if (o.userData.own) { o.userData.disposed = true; for(const tex of new Set([o.userData.photo,o.userData.nasa,o.material.map]))tex?.dispose(); o.userData.photo = o.userData.nasa = null; o.material.dispose(); } } }); e.tile.ground = null; e.tile.prepared = false; this.offTile?.(e.tile); } this.tally(); }
+  /** Take an entry's meshes out of the scene and dispose them; drop() and replace() share this. */
+  teardown(e) { if (e.group) { this.group.remove(e.group); e.group.traverse((o) => { if (o.isMesh) { o.geometry.dispose(); if (o.userData.own) { o.userData.disposed = true; for(const tex of new Set([o.userData.photo,o.userData.nasa,o.material.map]))tex?.dispose(); o.userData.photo = o.userData.nasa = null; o.material.dispose(); } } }); e.tile.ground = null; e.tile.prepared = false; this.offTile?.(e.tile); } }
+  build(tile, key = tile.c + ',' + tile.r) {
+    const e = this.assemble(tile);
+    if (e.group) { this.group.add(e.group); this.onTile?.(tile); }
+    this.live.set(key, e); this.tally();
+    if (tile.missing.length) { e.partial = true; e.tries = 0; e.retryAt = performance.now() + 60000; this.store.tiles.delete(key); this.store.rest.set(key, Date.now() + 60000); } // half a square: it stands for now; the bounded retry in update() asks again (#729)
+  }
+  /** A complete copy of a half-built square arrived: swap it in whole - new entry
+   *  committed, old meshes disposed, offTile/onTile fired together - so geometry
+   *  and colliders can never be a mix of the old and new copies (#729). */
+  replace(tile, key = tile.c + ',' + tile.r) {
+    const old = this.live.get(key); if (!old || !old.partial || tile.missing.length) return;
+    const e = this.assemble(tile);
+    this.live.set(key, e); this.teardown(old);
+    if (e.group) { this.group.add(e.group); this.onTile?.(tile); }
+    this.tally();
+  }
+  drop(key, e) { this.live.delete(key); this.teardown(e); this.tally(); }
   tally() { const c = this.count = { buildings: 0, addresses: 0, streets: 0 }, names = new Set(); for (const { tile } of this.live.values()) { c.buildings += tile.buildings.length; c.addresses += tile.addresses.length; for (const s of tile.streets) if (s.cls <= 3) names.add(s.name); } c.streets = names.size; }
   near(x, z, reach) { const out = [], a = this.tileOf(x - reach, z + reach), b = this.tileOf(x + reach, z - reach); for (let c = a.c; c <= b.c; c++) for (let r = a.r; r <= b.r; r++) { const e = this.live.get(c + ',' + r); if (e) out.push(e.tile); } return out; }
   addresses(x, z, r = 45) { return this.near(x, z, r).flatMap((t) => t.index.near(x, z, r)).sort((a, b) => a.d - b.d); }

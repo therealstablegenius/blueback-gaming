@@ -415,15 +415,26 @@ export function addressIndex(list, cell = 40) {
  *  long drive; and raw tile JSON persists in Cache Storage, so a tile fetched once
  *  never pays the server build again on this device - repeat visits, backtracking
  *  and return trips into the expansion cities stream from local cache. The tile
- *  data is static and versioned (v:1); any cache failure degrades to the network. */
+ *  data is static and versioned (v:1); any cache failure degrades to the network.
+ *  Only a COMPLETE tile is ever persisted (Issue #729): the server deliberately
+ *  never caches a half tile and answers it max-age=60 so the client asks again
+ *  after the source recovers. A persisted record that names missing layers is
+ *  stale by definition - it is dropped on its own (the rest of the cache is
+ *  untouched) and the network is asked instead. */
 export class TileStore {
-  constructor(toMeters, { base = '/api/kc/tile/', parallel = 6, keep = 120, fetcher = (u) => fetch(u) } = {}) { Object.assign(this, { toMeters, base, parallel, keep, fetcher }); this.tiles = new Map(); this.jobs = new Map(); this.rest = new Map(); this.queue = []; this.active = 0; this.focusAt = null;
+  constructor(toMeters, { base = '/api/kc/tile/', parallel = 6, keep = 120, fetcher = (u) => fetch(u) } = {}) { Object.assign(this, { toMeters, base, parallel, keep, fetcher }); this.tiles = new Map(); this.jobs = new Map(); this.rest = new Map(); this.staleAt = new Map(); this.queue = []; this.active = 0; this.focusAt = null;
     this.pcache = null;
     if (typeof caches !== 'undefined') { try { this.pcache = caches.open('kc-tiles-v1'); this.pcache.catch(() => { this.pcache = null; }); } catch { this.pcache = null; } }
   }
   get(c, r) { return this.tiles.get(c + ',' + r); }
   load(c, r) {
-    const k = c + ',' + r; if (this.tiles.has(k)) return Promise.resolve(this.tiles.get(k)); if (this.jobs.has(k)) return this.jobs.get(k);
+    const k = c + ',' + r, held = this.tiles.get(k);
+    // A held half tile is served while it is fresh - the server answers one
+    // max-age=60 for the same reason - but once it is stale a load asks again,
+    // so a recovered source replaces it instead of the gap becoming permanent (#729).
+    if (held && (!held.missing.length || (this.staleAt.get(k) || 0) > Date.now())) return Promise.resolve(held);
+    if (held) this.tiles.delete(k);
+    if (this.jobs.has(k)) return this.jobs.get(k);
     if (!onGrid(c, r) || (this.rest.get(k) || 0) > Date.now()) return Promise.resolve(null);
     if (!this.focusAt) this.focusAt = { c, r }; // focus() owns the centre from here on; load() only seeds it
     const p = new Promise((done) => this.queue.push({ c, r, k, done })); this.jobs.set(k, p); this.pump(); return p;
@@ -432,17 +443,21 @@ export class TileStore {
   focus(c, r, n) { this.focusAt = { c, r }; this.queue = this.queue.filter((q) => { const far = Math.max(Math.abs(q.c - c), Math.abs(q.r - r)) > n; if (far) { this.jobs.delete(q.k); q.done(null); } return !far; }); }
   /** Evict the remembered tile farthest from the player's centre - never the centre tile itself. */
   evict() {
-    const f = this.focusAt; if (!f) { this.tiles.delete(this.tiles.keys().next().value); return; }
+    const f = this.focusAt; if (!f) { const k = this.tiles.keys().next().value; this.tiles.delete(k); this.staleAt.delete(k); return; }
     let worst = null, wd = 0;
     for (const k of this.tiles.keys()) { const i = k.indexOf(','), d = Math.max(Math.abs(Number(k.slice(0, i)) - f.c), Math.abs(Number(k.slice(i + 1)) - f.r)); if (d > wd) { wd = d; worst = k; } }
-    this.tiles.delete(worst || this.tiles.keys().next().value);
+    const gone = worst || this.tiles.keys().next().value; this.tiles.delete(gone); this.staleAt.delete(gone);
   }
-  /** Raw tile JSON: local persistent cache first, network second, network result stored. */
+  /** Raw tile JSON: local persistent cache first, network second, network result
+   *  stored - but only complete v:1 records ever enter or leave the cache. A
+   *  cached half tile (missing layers named) is stale: drop just that entry and
+   *  ask the network, so a recovered source is seen on the next load (#729). */
   async rawTile(url, skipCache = false) {
     const cache = !skipCache && this.pcache ? await this.pcache.catch(() => null) : null;
-    if (cache) { try { const hit = await cache.match(url); if (hit) return { raw: await hit.json(), cache, fromCache: true }; } catch { /* fall through to the network */ } }
+    const complete = (raw) => raw && raw.v === 1 && !(raw.missing && raw.missing.length);
+    if (cache) { try { const hit = await cache.match(url); if (hit) { const raw = await hit.json(); if (complete(raw)) return { raw, cache, fromCache: true }; try { await cache.delete(url); } catch { /* ignore */ } } } catch { /* fall through to the network */ } }
     const res = await this.fetcher(url); if (!res.ok) throw Error('HTTP ' + res.status); const raw = await res.json();
-    if (cache && raw && raw.v === 1) { try { cache.put(url, new Response(JSON.stringify(raw), { headers: { 'Content-Type': 'application/json' } })); } catch { /* persistence is best-effort */ } }
+    if (cache && complete(raw)) { try { cache.put(url, new Response(JSON.stringify(raw), { headers: { 'Content-Type': 'application/json' } })); } catch { /* persistence is best-effort */ } }
     return { raw, cache, fromCache: false };
   }
   async pump() {
@@ -452,7 +467,10 @@ export class TileStore {
         let t = null;
         try { const url = this.base + q.c + '/' + q.r; let got = await this.rawTile(url);
           if ((!got.raw || got.raw.v !== 1) && got.fromCache) { if (got.cache) { try { await got.cache.delete(url); } catch { /* ignore */ } } got = await this.rawTile(url, true); }
-          const raw = got.raw; if (!raw || raw.v !== 1) throw Error('tile version'); t = decodeTile(raw, this.toMeters); t.made = fillAddresses(t); t.index = addressIndex(t.addresses); this.tiles.set(q.k, t); if (this.tiles.size > this.keep) this.evict(); }
+          const raw = got.raw; if (!raw || raw.v !== 1) throw Error('tile version'); t = decodeTile(raw, this.toMeters); t.made = fillAddresses(t); t.index = addressIndex(t.addresses);
+          const prev = this.tiles.get(q.k); if (t.missing.length && prev && !prev.missing.length) t = prev; // a half tile never displaces a complete one already in memory (#729)
+          else { this.tiles.set(q.k, t); if (this.tiles.size > this.keep) this.evict(); }
+          if (t.missing.length) this.staleAt.set(q.k, Date.now() + 60000); else this.staleAt.delete(q.k); }
         catch { this.rest.set(q.k, Date.now() + 30000); }
         this.jobs.delete(q.k); this.active--; q.done(t); this.pump();
       })();
