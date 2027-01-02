@@ -1,0 +1,7 @@
+/health 200
+/kc-3d 200 (canonical route)
+/truth-ave 200 (canonical route)
+/africa 200 (canonical route)
+/big-blue 200 (canonical route)
+/heavell 200 (canonical route)
+/the-don 200 (canonical route)
