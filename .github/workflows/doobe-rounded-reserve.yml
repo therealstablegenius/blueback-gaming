@@ -1,0 +1,58 @@
+name: DooBeFlunkin rounded tabletop paired reserve evidence
+on:
+  pull_request:
+    branches: ['realism/doobe-cafeteria-20261227-0647']
+    paths:
+      - 'axiom0-casino/floor/doobe-cafeteria.js'
+      - 'tests/realism/doobe-rounded-*'
+      - '.github/workflows/doobe-rounded-reserve.yml'
+permissions:
+  contents: read
+jobs:
+  paired:
+    if: github.head_ref == 'realism/doobe-rounded-tabletop-20270102-0747'
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: ${{ github.event.pull_request.head.sha }}
+          fetch-depth: 3
+          persist-credentials: false
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '24'
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: Assemble two exact source snapshots, not a deployment
+        shell: bash
+        run: |
+          set -euo pipefail
+          PARENT=9807aa63484a9d83c22bd25bf739f2fe9f6aefb8
+          F=axiom0-casino/floor
+          E="$RUNNER_TEMP/doobe-evidence"
+          mkdir -p "$E" "$RUNNER_TEMP/doobe-before" "$RUNNER_TEMP/doobe-after" "$RUNNER_TEMP/doobe-deps"
+          git merge-base --is-ancestor "$PARENT" HEAD
+          git diff --quiet "$PARENT" HEAD -- "$F/story-engine.js" "$F/story-kit.js" "$F/walk-kit.js" "$F/doobeflunkin.js" "$F/doobeflunkin-book.js" deploy/build-casino.mjs
+          git archive "$PARENT" "$F" tests/realism/doobe-cafeteria.test.mjs deploy/build-casino.mjs package.json | tar -x -C "$RUNNER_TEMP/doobe-before"
+          git archive HEAD "$F" tests/realism/doobe-cafeteria.test.mjs tests/realism/doobe-rounded-tabletop.test.mjs deploy/build-casino.mjs package.json | tar -x -C "$RUNNER_TEMP/doobe-after"
+          npm install --prefix "$RUNNER_TEMP/doobe-deps" --ignore-scripts --no-save --no-package-lock three@0.170.0
+          THREE="$RUNNER_TEMP/doobe-deps/node_modules/three/build/three.module.js"
+          echo "ce1fa418de16a19495a9f72495580e3015d7745c296d3ce0485897f902ddedfb  $THREE" | sha256sum -c -
+          for variant in before after; do
+            cp "$THREE" "$RUNNER_TEMP/doobe-$variant/$F/three.module.js"
+            (cd "$RUNNER_TEMP/doobe-$variant" && node --test tests/realism/doobe*.test.mjs) | tee "$E/$variant-native.txt"
+          done
+          python -m pip install playwright==1.62.0
+          python -m playwright install --with-deps chromium
+      - name: Actual local saved-chapter desktop and emulated-touch playback
+        shell: bash
+        run: |
+          set -euo pipefail
+          python tests/realism/doobe-rounded-browser.py "$RUNNER_TEMP/doobe-before/axiom0-casino/floor" "$RUNNER_TEMP/doobe-after/axiom0-casino/floor" "$RUNNER_TEMP/doobe-evidence" | tee "$RUNNER_TEMP/doobe-evidence/browser.log"
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: doobe-rounded-reserve-evidence
+          path: ${{ runner.temp }}/doobe-evidence/

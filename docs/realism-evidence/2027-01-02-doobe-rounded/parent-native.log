@@ -1,0 +1,20 @@
+✔ slaughterhaus-8: the game holds every line of the script, in order (25.010608ms)
+✔ alone: the game holds every line of the script, in order (8.628381ms)
+✔ magic-girl-black: the game holds every line of the script, in order (8.371857ms)
+✔ doobeflunkin: the game holds every line of the script, in order (3.548477ms)
+✔ the-gay-area: the game holds every line of the script, in order (23.347575ms)
+✔ the four games ship, each with a route, a door, a page and the engine (0.997058ms)
+✔ the saga: Slaughterhaus 8 reads the Crossroads choice and plays the branch that is true (1.096964ms)
+✔ every objective in every live game becomes something to do (1.297239ms)
+✔ metric fit and grounded support: standard (4.751357ms)
+✔ metric fit and grounded support: mobile (2.043412ms)
+✔ quality tier removes only optional bench rails (6.872491ms)
+✔ actual game scoped wiring and packaging (1.67941ms)
+ℹ tests 12
+ℹ suites 0
+ℹ pass 12
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 355.004807

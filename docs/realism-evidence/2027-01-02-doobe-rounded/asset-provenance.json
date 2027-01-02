@@ -1,0 +1,18 @@
+{
+  "asset": "doobe-fictional-cafeteria-rounded-tabletop",
+  "source": "axiom0-casino/floor/doobe-cafeteria.js",
+  "provenance": "Original Blueback procedural geometry; no external images, geometry, design copying, audio or code imports. Existing table frame, feet, labels, and colors preserved.",
+  "reference": {
+    "title": "Dover High School 1012-FFE dining furniture DN-12",
+    "url": "https://bidcondocs.delaware.gov/CSD/1012-DHS-FFE-specbook.pdf#page=136",
+    "use": "Prior #317 factual dimensional reference, nominal 96 × 30 × 29 inches; not used as geometry/asset license. Radius chosen as original fictional design, not measured from manufacturer model.",
+    "previous_review": "2026-12-27"
+  },
+  "fictional": true,
+  "metric": {"table_envelope_m":[2.44,0.74,0.76],"outer_radius_m":0.035,"laminate_radius_m":0.025,"reveal_m":0.01,"edge_thickness_m":0.038,"laminate_thickness_m":0.002},
+  "material_parameters": {"laminate":{"roughness":0.57,"metalness":0},"edge":{"roughness":0.82,"metalness":0},"painted_frame":{"roughness":0.48,"metalness":0.15},"rubber_feet":{"roughness":0.95,"metalness":0},"seat":{"roughness":0.72,"metalness":0}},
+  "tiers":{"standard_high":{"corner_segments":4,"total_prop_triangles":1710,"max_draws":8},"low":{"corner_segments":2,"total_prop_triangles":1374,"max_draws":8}},
+  "textures":{"new":0,"retained_label_count":3,"retained_resolution":[256,128]},
+  "collision":"No collision or path changes. Existing visual floor support and contact retained; not a physical seating or safety certification.",
+  "deduplication":"Two original topology variants use existing material instancing and no asset files; no cross-title library addition without compatibility evidence."
+}
