@@ -108,3 +108,64 @@ export function buildLimestoneLining({w,d,h=6}, tier='medium') {
   group.userData={tier, provenance:'blueback-original-fictional-carbonate', units:'m'};
   return group;
 }
+
+
+// Original damp sediment / worn carbonate surface for the existing fictional set.
+// This never moves the floor plane or changes collision. The tile is periodic in
+// both axes, authored in metres, and distinct from the vertical bedding texture.
+export const LIMESTONE_FLOOR_TILE = Object.freeze({ size: 128, metres: 2.4 });
+let floorMaterial;
+function floorTextures() {
+  const N=LIMESTONE_FLOOR_TILE.size, wrap=(v,n)=>((v%n)+n)%n;
+  const hash=(x,y)=>{
+    let v=Math.imul(x+23,374761393)^Math.imul(y+47,668265263);
+    v=Math.imul(v^(v>>>13),1274126177);
+    return ((v^(v>>>16))>>>0)/4294967295;
+  };
+  function noise(x,y,grid) {
+    const u=x*grid/N,v=y*grid/N,ix=Math.floor(u),iy=Math.floor(v);
+    const a=smooth(u-ix),b=smooth(v-iy);
+    const h=(i,j)=>hash(wrap(i,grid),wrap(j,grid));
+    return THREE.MathUtils.lerp(THREE.MathUtils.lerp(h(ix,iy),h(ix+1,iy),a),
+      THREE.MathUtils.lerp(h(ix,iy+1),h(ix+1,iy+1),a),b);
+  }
+  const heights=new Float32Array(N*N), albedo=new Uint8Array(N*N*4),
+    normals=new Uint8Array(N*N*4), roughness=new Uint8Array(N*N*4);
+  for(let y=0;y<N;y++) for(let x=0;x<N;x++){
+    const i=y*N+x, broad=noise(x,y,4), fine=noise(x,y,16), grain=noise(x,y,64);
+    // Nonmetal mineral variation, no specular "wet mirror" or actual puddles.
+    const damp=smooth((broad-.32)/.50), tone=0.68+0.23*fine+0.09*grain-0.23*damp;
+    albedo.set([Math.round(151*tone),Math.round(140*tone),Math.round(122*tone),255],i*4);
+    const r=Math.round(242-58*damp+10*(grain-.5));
+    roughness.set([r,r,r,255],i*4);
+    heights[i]=.003*broad+.0022*fine+.0016*grain;
+  }
+  const at=(x,y)=>heights[wrap(y,N)*N+wrap(x,N)], step=LIMESTONE_FLOOR_TILE.metres/N;
+  const normal=new THREE.Vector3();
+  for(let y=0;y<N;y++) for(let x=0;x<N;x++){
+    normal.set((at(x-1,y)-at(x+1,y))/(2*step),(at(x,y-1)-at(x,y+1))/(2*step),1).normalize();
+    normals.set([normal.x,normal.y,normal.z].map(v=>Math.round(127.5*(v+1))).concat(255),(y*N+x)*4);
+  }
+  const texture=(bytes,srgb=false)=>{
+    const t=new THREE.DataTexture(bytes,N,N,THREE.RGBAFormat);
+    if(srgb)t.colorSpace=THREE.SRGBColorSpace;
+    t.wrapS=t.wrapT=THREE.RepeatWrapping;
+    t.minFilter=THREE.LinearMipmapLinearFilter;t.magFilter=THREE.LinearFilter;
+    t.generateMipmaps=true;t.anisotropy=4;t.needsUpdate=true;return t;
+  };
+  return {map:texture(albedo,true),normalMap:texture(normals),roughnessMap:texture(roughness)};
+}
+export function styleLimestoneFloor(mesh) {
+  // Only the existing horizontal top's UVs change. Vertices, indices, normals,
+  // world transform, ground height and original box silhouette remain exact.
+  const {position:p,normal:n,uv}=mesh.geometry.attributes;
+  for(let i=0;i<p.count;i++) if(n.getY(i)>.99)
+    uv.setXY(i,p.getX(i)/LIMESTONE_FLOOR_TILE.metres,-p.getZ(i)/LIMESTONE_FLOOR_TILE.metres);
+  uv.needsUpdate=true;
+  floorMaterial ||= new THREE.MeshStandardMaterial({
+    ...floorTextures(),color:0xffffff,roughness:1,metalness:0,normalScale:new THREE.Vector2(1,1)
+  });
+  mesh.material=floorMaterial;
+  mesh.name='slaughterhaus8-limestone-floor';
+  return mesh;
+}

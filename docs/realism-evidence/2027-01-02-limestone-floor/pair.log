@@ -1,0 +1,16 @@
+floor triangles unchanged 12 top plane 7.450580569168253e-10
+top repeats 9.166666984558105 14.166666984558105 top texel pitch m 0.01875
+albedo red [ 73, 148 ] roughness byte [ 179, 247 ] normal z [ 255, 255 ] seam/inside adjacent red delta 7 11 base bytes 196608
+✔ verified flat parent becomes textured nonmetal top on the exact original floor box (3.619473ms)
+✔ metric top UVs, side UVs preserved, and no new floor draw batch (29.770752ms)
+✔ 3 original periodic maps have bounded variation and valid tangent normals, shared across tiers and stage reloads (73.143588ms)
+✔ all existing authored wall meshes, lamps, collision, and room dimensions preserved for each tier (96.402655ms)
+✔ other cave title and Slaughterhaus noncave gym retain exact authored floor and geometry (16.33683ms)
+ℹ tests 5
+ℹ suites 0
+ℹ pass 5
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 228.956795

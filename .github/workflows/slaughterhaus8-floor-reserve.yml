@@ -1,0 +1,88 @@
+name: Slaughterhaus 8 floor paired reserve QA
+on:
+  push:
+    branches: ['realism/slaughterhaus8-floor-20270102-0347']
+permissions:
+  contents: read
+concurrency:
+  group: slaughterhaus8-floor-reserve-${{ github.ref }}
+  cancel-in-progress: true
+jobs:
+  paired:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 25
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: ${{ github.sha }}
+          filter: blob:none
+          persist-credentials: false
+          sparse-checkout-cone-mode: false
+          sparse-checkout: |
+            /axiom0-casino/floor/*.js
+            /axiom0-casino/floor/*.html
+            /axiom0-casino/floor/*.css
+            /axiom0-casino/floor/*.json
+            /axiom0-casino/floor/hrm-opening.mp4
+            /docs/scripts/
+            /test-misfits.mjs
+            /tools/script-book.mjs
+            /tests/realism/slaughterhaus8-limestone.test.mjs
+            /tests/realism/slaughterhaus8-floor-pair.mjs
+            /tests/realism/slaughterhaus8-floor-browser.py
+            /deploy/build-casino.mjs
+            /src/site-assets.ts
+            /public/index.html
+            /public/casino-audio.js
+            /public/media/blueback-opening.mp4
+            /package.json
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '24'
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: Install scoped test dependencies
+        run: |
+          npm install --prefix "$RUNNER_TEMP/floor-deps" --ignore-scripts --no-audit --no-fund three@0.170.0
+          python -m pip install playwright==1.62.0
+          python -m playwright install --with-deps chromium
+      - name: Verify exact parent and candidate
+        env:
+          BASE: a4cfd1b13a827aede2b0325ed1cafd6be11f418a
+        run: |
+          set -euo pipefail
+          test "$(git rev-parse HEAD)" = "$GITHUB_SHA"
+          git fetch --no-tags --depth=1 origin "$BASE"
+          test "$(git rev-parse "$BASE")" = "$BASE"
+          test "$(git diff --name-only "$BASE" HEAD -- axiom0-casino | sort)" = "$(printf '%s\n' axiom0-casino/floor/slaughterhaus-8-cave.js axiom0-casino/floor/story-engine.js | sort)"
+          mkdir -p "$RUNNER_TEMP/parent" "$RUNNER_TEMP/evidence" before
+          cp -a axiom0-casino docs deploy src tests public tools test-misfits.mjs package.json "$RUNNER_TEMP/parent/"
+          for f in story-engine.js slaughterhaus-8-cave.js; do
+            git show "$BASE:axiom0-casino/floor/$f" > "$RUNNER_TEMP/parent/axiom0-casino/floor/$f"
+          done
+          test "$(git hash-object "$RUNNER_TEMP/parent/axiom0-casino/floor/story-engine.js")" = 62d98d7ba42cd78558552b374d5a7615c61b4094
+          test "$(git hash-object "$RUNNER_TEMP/parent/axiom0-casino/floor/slaughterhaus-8-cave.js")" = 65cb38cb1275377f63ffa1eea972933714ef3992
+          for root in "$RUNNER_TEMP/parent" "$GITHUB_WORKSPACE"; do
+            mkdir -p "$root/node_modules"
+            ln -s "$RUNNER_TEMP/floor-deps/node_modules/three" "$root/node_modules/three"
+            cp "$RUNNER_TEMP/floor-deps/node_modules/three/build/three.module.js" "$root/axiom0-casino/floor/three.module.js"
+            test "$(git hash-object "$root/axiom0-casino/floor/three.module.js")" = 6bc781491ae24ffd29ee22c8f019cdb67c2c61b7
+            printf '{"type":"module"}\n' > "$root/axiom0-casino/floor/package.json"
+          done
+          cp -a "$RUNNER_TEMP/parent/axiom0-casino/floor" before/floor
+      - name: Paired native and anthology checks
+        run: |
+          set -euo pipefail
+          (cd "$RUNNER_TEMP/parent" && node --test test-misfits.mjs tests/realism/slaughterhaus8-limestone.test.mjs) | tee "$RUNNER_TEMP/evidence/parent-existing.log"
+          node --test test-misfits.mjs tests/realism/slaughterhaus8-limestone.test.mjs | tee "$RUNNER_TEMP/evidence/candidate-existing.log"
+          node tests/realism/slaughterhaus8-floor-pair.mjs "$RUNNER_TEMP/parent" . | tee "$RUNNER_TEMP/evidence/pair.log"
+      - name: Actual paired reserve chamber and unaffected classroom
+        env:
+          FLOOR_EVIDENCE: ${{ runner.temp }}/evidence
+        run: python tests/realism/slaughterhaus8-floor-browser.py
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: slaughterhaus8-floor-${{ github.sha }}
+          path: ${{ runner.temp }}/evidence
