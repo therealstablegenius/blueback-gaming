@@ -150,8 +150,8 @@ for(const side of [-1,1]){
  const shoulder=pivot(body,side*.26,.5,0);part(shoulder,sphere,attire,side*.025,-.14,0,.09,.19,.09);
  const elbow=pivot(shoulder,0,-.28,0);part(elbow,sphere,attire,0,-.13,0,.065,.17,.065);part(elbow,sphere,skin,0,-.27,.025,.056,.075,.048);
  const hip=pivot(body,side*.132,0,0);part(hip,sphere,attire,0,-.23,0,.112,.255,.105);
- const knee=pivot(hip,0,-.42,0);part(knee,sphere,attire,0,-.18,0,.078,.21,.075);const foot=part(knee,sphere,leather,0,-.40,.065,.082,.08,.155);
- limbs.push({side,shoulder,elbow,hip,knee,foot});
+ const knee=pivot(hip,0,-.42,0);part(knee,sphere,attire,0,-.18,0,.078,.21,.075);const ankle=pivot(knee,0,-.40,0);const foot=part(ankle,sphere,leather,0,0,.065,.082,.08,.155);
+ limbs.push({side,shoulder,elbow,hip,knee,ankle,foot});
 }
 const shadowBytes=new Uint8Array(64*64*4);for(let y=0;y<64;y++)for(let x=0;x<64;x++){const i=(y*64+x)*4,r=Math.hypot((x+.5)/32-1,(y+.5)/32-1);shadowBytes[i+3]=Math.round(180*Math.max(0,1-r)**.80);}
 const shadowTex=new THREE.DataTexture(shadowBytes,64,64);shadowTex.needsUpdate=true;shadowTex.magFilter=shadowTex.minFilter=THREE.LinearFilter;
@@ -161,9 +161,36 @@ const propContacts=new THREE.InstancedMesh(new THREE.PlaneGeometry(1,1),contact.
 for(const [i,[x,z,w,d]] of [[-4.8,-3.5,2.5,4.5],[5.2,-8.5,2.3,2.2],[-4.5,4.5,2.6,1.5],[0,-19.82,6.2,.9]].entries()){
  contactDummy.position.set(x,.012,z);contactDummy.rotation.set(-Math.PI/2,0,0);contactDummy.scale.set(w,d,1);contactDummy.updateMatrix();propContacts.setMatrixAt(i,contactDummy.matrix);
 }scene.add(propContacts);
-let gait=0;function pose(distance){gait+=distance*5.4;const moving=distance>0;
- for(const l of limbs){const wave=moving?Math.sin(gait+l.side*Math.PI*.5):0,lift=moving?Math.max(0,-wave):0;l.hip.rotation.x=wave*.47;l.knee.rotation.x=-lift*.67;l.foot.rotation.x=-l.hip.rotation.x-l.knee.rotation.x;l.shoulder.rotation.x=-wave*.42;l.elbow.rotation.x=-.12-lift*.25;}
- body.position.y=.91+(!reduced.matches&&moving?.024*Math.abs(Math.sin(gait)):0);
+// Original, presentation-only sagittal two-link IK. Game movement and collisions stay unchanged.
+// Lengths are the existing hip/knee/foot offsets in metric scene units; flat sole radius is .08 m.
+// Gait cycle begins in stance; its 60% support interval cancels straight-line player displacement.
+const strideLength=1.05, stanceFraction=.60, thighLength=.42, shinLength=.40, soleRadius=.08;
+let gait=0;
+function strideTarget(phase) {
+ const p=(phase%1+1)%1, half=strideLength*stanceFraction/2;
+ if(p<stanceFraction)return {z:half-p*strideLength,y:soleRadius,stance:true};
+ const t=(p-stanceFraction)/(1-stanceFraction), ease=t*t*(3-2*t);
+ return {z:-half+2*half*ease,y:soleRadius+.12*Math.sin(Math.PI*t)**2,stance:false};
+}
+function legAngles(hipY,target) {
+ const drop=hipY-target.y,z=target.z;
+ const k=Math.acos(Math.max(-1,Math.min(1,(drop*drop+z*z-thighLength**2-shinLength**2)/(2*thighLength*shinLength))));
+ const h=Math.atan2(-z,drop)-Math.atan2(shinLength*Math.sin(k),thighLength+shinLength*Math.cos(k));
+ return {hip:h,knee:k,foot:-h-k};
+}
+function pose(distance){
+ const moving=distance>0;
+ gait=(gait+distance/strideLength)%1;
+ const targets=limbs.map((l)=>moving?strideTarget(gait+(l.side>0?.5:0)):{z:0,y:soleRadius,stance:true});
+ // Stay just inside full extension; reduced-motion keeps the existing torso bob disabled.
+ // The pelvis moves only visually; player root, camera, quest and interaction radii are untouched.
+ body.position.y=moving?(reduced.matches?.825:Math.min(.89,...targets.map(t=>t.y+Math.sqrt(.81**2-t.z**2)))):.90;
+ for(let i=0;i<limbs.length;i++){
+  const l=limbs[i],a=legAngles(body.position.y,targets[i]);
+  const wave=moving?Math.sin((gait+(l.side>0?.5:0))*2*Math.PI):0,lift=Math.max(0,-wave);
+  l.hip.rotation.x=a.hip;l.knee.rotation.x=a.knee;l.ankle.rotation.x=a.foot;
+  l.shoulder.rotation.x=-wave*.42;l.elbow.rotation.x=-.12-lift*.25;
+ }
 }
 const lantern = new THREE.PointLight(0xffe3a9, high?20:7, 15, 2); lantern.position.set(.42, 1.75, .52); player.add(lantern);
 const lamp=pivot(player,.42,1.13,.22),glass=new THREE.MeshBasicMaterial({color:0xffc669,toneMapped:false});

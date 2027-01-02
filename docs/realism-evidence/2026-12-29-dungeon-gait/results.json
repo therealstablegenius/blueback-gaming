@@ -1,0 +1,94 @@
+{
+  "high-before": {
+    "minSole": 0.007468757125424844,
+    "maxSole": 0.34739464612328336,
+    "maxLowestFoot": 0.06942955199252744,
+    "bothOffFloor": 42,
+    "idleSole": 0.010000000000000023,
+    "rootTravel": 2.1000000000000005,
+    "draws": 118,
+    "triangles": 9398,
+    "quest": true,
+    "samples": 42
+  },
+  "high-after": {
+    "minSole": -1.249000902703301e-16,
+    "maxSole": 0.11932984957350745,
+    "maxLowestFoot": 6.938893903907228e-17,
+    "bothOffFloor": 0,
+    "idleSole": 1.3877787807814457e-17,
+    "rootTravel": 2.1000000000000005,
+    "draws": 118,
+    "triangles": 9398,
+    "quest": true,
+    "samples": 42
+  },
+  "medium-before": {
+    "minSole": 0.007468757125424844,
+    "maxSole": 0.34739464612328336,
+    "maxLowestFoot": 0.06942955199252744,
+    "bothOffFloor": 42,
+    "idleSole": 0.010000000000000023,
+    "rootTravel": 2.1000000000000005,
+    "draws": 118,
+    "triangles": 9398,
+    "quest": true,
+    "samples": 42
+  },
+  "medium-after": {
+    "minSole": -1.249000902703301e-16,
+    "maxSole": 0.11932984957350745,
+    "maxLowestFoot": 6.938893903907228e-17,
+    "bothOffFloor": 0,
+    "idleSole": 1.3877787807814457e-17,
+    "rootTravel": 2.1000000000000005,
+    "draws": 118,
+    "triangles": 9398,
+    "quest": true,
+    "samples": 42
+  },
+  "mobile-before": {
+    "minSole": 0.007468757125424844,
+    "maxSole": 0.34739464612328336,
+    "maxLowestFoot": 0.06942955199252744,
+    "bothOffFloor": 42,
+    "idleSole": 0.010000000000000023,
+    "rootTravel": 2.1000000000000005,
+    "draws": 111,
+    "triangles": 6570,
+    "quest": true,
+    "samples": 42
+  },
+  "mobile-after": {
+    "minSole": -1.249000902703301e-16,
+    "maxSole": 0.11932984957350745,
+    "maxLowestFoot": 6.938893903907228e-17,
+    "bothOffFloor": 0,
+    "idleSole": 1.3877787807814457e-17,
+    "rootTravel": 2.1000000000000005,
+    "draws": 111,
+    "triangles": 6570,
+    "quest": true,
+    "samples": 42
+  },
+  "live-raf-keyboard-before": {
+    "movedAndStopped": true,
+    "normalMotion": true,
+    "errors": []
+  },
+  "live-raf-keyboard-after": {
+    "movedAndStopped": true,
+    "normalMotion": true,
+    "errors": []
+  },
+  "live-raf-touch-before": {
+    "movedAndStopped": true,
+    "normalMotion": true,
+    "errors": []
+  },
+  "live-raf-touch-after": {
+    "movedAndStopped": true,
+    "normalMotion": true,
+    "errors": []
+  }
+}
