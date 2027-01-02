@@ -1,0 +1,117 @@
+{
+  "courseId": "BBU-STEM-018",
+  "title": "Kinetic Energy Data Lab",
+  "version": "2027-01-02.1",
+  "status": "complete_lesson_reserve",
+  "gradeBand": "6-8",
+  "level": "middle school",
+  "durationMinutes": {
+    "min": 45,
+    "max": 60
+  },
+  "prerequisites": [
+    "unit rate",
+    "mass in kilograms",
+    "speed in meters per second",
+    "reading tables and graphs"
+  ],
+  "standards": [
+    {
+      "framework": "NGSS",
+      "code": "MS-PS3-1",
+      "alignment": "Construct and interpret graphical displays describing relationships of kinetic energy to mass and speed.",
+      "source": "https://www.nextgenscience.org/pe/ms-ps3-1-energy"
+    }
+  ],
+  "outcomes": [
+    "Construct a data table and graph for kinetic-energy trials.",
+    "Describe the effect of mass on modeled kinetic energy while speed is fixed.",
+    "Describe the effect of speed on modeled kinetic energy while mass is fixed.",
+    "Use evidence to identify a squared-speed trend.",
+    "Identify a limitation of a simplified classroom model."
+  ],
+  "model": {
+    "equation": "KE = 0.5 * massKg * speedMps^2",
+    "units": {
+      "mass": "kg",
+      "speed": "m/s",
+      "energy": "J"
+    },
+    "assumptions": [
+      "synthetic exact inputs",
+      "no friction",
+      "no air resistance",
+      "no collision modeling"
+    ],
+    "intendedUse": "educational graphing and evidence practice only"
+  },
+  "lab": {
+    "mode": "action_based_simulator",
+    "controls": [
+      "select mass",
+      "select speed",
+      "run trial",
+      "pause",
+      "reset",
+      "table mode",
+      "graph cursor"
+    ],
+    "trials": [
+      {
+        "id": "A",
+        "massKg": 1,
+        "speedMps": 2,
+        "expectedJ": 2
+      },
+      {
+        "id": "B",
+        "massKg": 2,
+        "speedMps": 2,
+        "expectedJ": 4
+      },
+      {
+        "id": "C",
+        "massKg": 4,
+        "speedMps": 2,
+        "expectedJ": 8
+      },
+      {
+        "id": "D",
+        "massKg": 1,
+        "speedMps": 4,
+        "expectedJ": 8
+      },
+      {
+        "id": "E",
+        "massKg": 1,
+        "speedMps": 6,
+        "expectedJ": 18
+      }
+    ],
+    "accessibleFallback": "table rows plus hand-drawn or tactile graph; no graph-only claim is required",
+    "privacy": "device-local notes only; no names, contact information, or telemetry"
+  },
+  "instruction": {
+    "launch": "Predict the effect of doubling mass and separately predict the effect of doubling speed.",
+    "workedExample": "For 2 kg at 3 m/s, KE = 0.5 * 2 * 3^2 = 9 J.",
+    "sensemaking": "Compare ratios in the fixed-speed and fixed-mass trial groups, then cite two table values as evidence.",
+    "remediation": "Use sentence frames and table mode with one variable held constant.",
+    "extension": "Design a sixth synthetic trial at 4 m/s and justify the prediction before calculating."
+  },
+  "narration": {
+    "transcriptFile": "narration.txt",
+    "captionsRequired": true,
+    "browserSpeechRequired": false
+  },
+  "assessment": {
+    "externalToSimulator": true,
+    "file": "assessment.json",
+    "mastery": "5 of 6 correct; item 4 is critical",
+    "retry": "targeted retry with rationale and remediation"
+  },
+  "sources": [
+    "https://www.nextgenscience.org/pe/ms-ps3-1-energy",
+    "https://www.energy.gov/cmei/buildings/zero-energy-buildings-schools"
+  ],
+  "disclaimer": "Educational simulation only; not a physical, vehicle, sports, engineering, safety, licensing, or clinical qualification."
+}
