@@ -1,0 +1,109 @@
+{
+  "assessmentId": "MED-120-AS01-CIRCULATION-MASTERY",
+  "courseId": "MED-120",
+  "lessonReference": "BBU-LESSON-MED-120-W1-W8-01",
+  "level": "grades 6-8",
+  "assessmentType": "formative-practice",
+  "roomSeparation": "Formal assessment is outside the interactive simulator room.",
+  "privacy": "Synthetic or device-local attempts only; no names, contact information, or telemetry.",
+  "mastery": {
+    "requiredCorrect": 6,
+    "itemCount": 8,
+    "criticalItems": [1, 5],
+    "retryPolicy": "Unlimited local retries after targeted remediation; retain only the current device-local attempt.",
+    "failClosed": true,
+    "feedback": "Each incorrect response links to a concept-specific replay, not a guessed grade or professional-readiness label."
+  },
+  "sourceBasis": [
+    {
+      "title": "How Blood Flows through the Heart",
+      "publisher": "National Heart, Lung, and Blood Institute",
+      "url": "https://www.nhlbi.nih.gov/health/heart/blood-flow"
+    },
+    {
+      "title": "MS-LS1-3 From Molecules to Organisms: Structures and Processes",
+      "publisher": "Next Generation Science Standards",
+      "url": "https://www.nextgenscience.org/pe/ms-ls1-3-molecules-organisms-structures-and-processes"
+    }
+  ],
+  "questions": [
+    {
+      "id": 1,
+      "prompt": "Which sequence best represents oxygen-poor blood leaving the right ventricle in the simplified model?",
+      "choices": ["Right ventricle → pulmonary artery → lungs", "Right ventricle → aorta → body", "Left ventricle → pulmonary artery → lungs", "Right atrium → aorta → lungs"],
+      "answerIndex": 0,
+      "rationale": "The simplified model sends oxygen-poor blood from the right ventricle through the pulmonary artery to the lungs.",
+      "critical": true,
+      "remediation": "Replay the pulmonary-loop path and label the right ventricle, pulmonary artery, and lungs."
+    },
+    {
+      "id": 2,
+      "prompt": "Where does oxygen-rich blood return after the lungs in this model?",
+      "choices": ["Right atrium", "Left atrium", "Right ventricle", "Aorta"],
+      "answerIndex": 1,
+      "rationale": "The model routes oxygen-rich blood from the lungs through pulmonary veins to the left atrium.",
+      "remediation": "Trace the token from lungs to the left atrium before moving it to the left ventricle."
+    },
+    {
+      "id": 3,
+      "prompt": "What is the role of the left ventricle in the simplified circulation map?",
+      "choices": ["It sends flow to the lungs", "It receives body return directly", "It pumps flow toward the body", "It is a vessel rather than a chamber"],
+      "answerIndex": 2,
+      "rationale": "The left ventricle is the model’s starting chamber for systemic flow toward the body.",
+      "remediation": "Rebuild the systemic loop from left ventricle to body and back to right atrium."
+    },
+    {
+      "id": 4,
+      "prompt": "A ten-token practice round completes three transfers on one edge. How many token transfers occurred on that edge?",
+      "choices": ["3", "10", "13", "30"],
+      "answerIndex": 3,
+      "rationale": "Ten tokens transferred in each of three rounds gives 10 × 3 = 30 transfers.",
+      "remediation": "Use the local token counter and multiply tokens per round by completed rounds."
+    },
+    {
+      "id": 5,
+      "prompt": "Which statement stays within the scope of this educational model?",
+      "choices": ["A practice score proves a learner can treat a patient", "A model transition demonstrates the configured path between nodes", "A reversed arrow diagnoses a heart disorder", "A token count predicts a person’s health"],
+      "answerIndex": 1,
+      "rationale": "The model supports claims about its configured nodes and transitions only; it does not establish clinical performance or health.",
+      "critical": true,
+      "remediation": "Review the model limitations and rewrite one overclaim as an evidence-limited observation."
+    },
+    {
+      "id": 6,
+      "prompt": "Which evidence would show that a wrong destination was safely rejected by the simulator?",
+      "choices": ["The page title changed", "The token moved anyway", "The state and token position remained unchanged and a text message appeared", "A learner received a credential"],
+      "answerIndex": 2,
+      "rationale": "A blocked transition preserves state and reports the reason without inventing a success.",
+      "remediation": "Attempt one invalid edge in the action room and record the unchanged state."
+    },
+    {
+      "id": 7,
+      "prompt": "Which metacognitive reflection best supports revision?",
+      "choices": ["I guessed and will keep guessing", "I confused the pulmonary and systemic loops; I will redraw both with arrows before retrying", "The simulator should give me a license", "No evidence is needed"],
+      "answerIndex": 1,
+      "rationale": "The response identifies a specific misconception and a concrete corrective action.",
+      "remediation": "Use the reflection template: misconception, evidence, next test."
+    },
+    {
+      "id": 8,
+      "prompt": "If the 3D canvas is unavailable, what is the correct assessment path?",
+      "choices": ["Skip all learning evidence", "Use the text fallback and answer from the same node-and-edge model", "Use a clinical interpretation instead", "Treat missing rendering as a correct answer"],
+      "answerIndex": 1,
+      "rationale": "The accessible fallback preserves the same conceptual model without claiming that an unavailable visual was observed.",
+      "remediation": "Open the fallback table, trace both loops, then retry the item."
+    }
+  ],
+  "capstone": {
+    "title": "Explain two linked circulation loops",
+    "prompt": "Create a labeled, sourced diagram or text-table model showing the pulmonary and systemic loops, one deliberate wrong edge, the blocked-state evidence, and one limitation of the token model.",
+    "rubric": [
+      {"criterion":"Node accuracy","points":2,"evidence":"Names the four chambers and the body/lung exchange nodes correctly."},
+      {"criterion":"Directionality","points":2,"evidence":"Arrows show the pulmonary and systemic paths without reversal."},
+      {"criterion":"Evidence","points":2,"evidence":"Records one valid transition and one blocked transition from the simulator or fallback."},
+      {"criterion":"Model limits","points":2,"evidence":"States that symbolic tokens omit physiological units and clinical interpretation."},
+      {"criterion":"Metacognition","points":2,"evidence":"Identifies one error, evidence for it, and a specific revision."}
+    ],
+    "mastery": "8/10 points with Directionality and Model limits each scoring 2; retry after targeted feedback; no credential claim."
+  }
+}

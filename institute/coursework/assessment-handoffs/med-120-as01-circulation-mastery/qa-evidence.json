@@ -1,0 +1,39 @@
+{
+  "assessmentId": "MED-120-AS01-CIRCULATION-MASTERY",
+  "courseId": "MED-120",
+  "date": "2026-12-31",
+  "status": "reserve-hold",
+  "implemented": [
+    "eight original formative questions",
+    "answer keys and rationales",
+    "critical-item mastery gate",
+    "targeted remediation and local retries",
+    "capstone rubric with transparent scoring",
+    "metacognitive reflection prompts",
+    "source links to NIH/NHLBI and NGSS",
+    "device-local/synthetic privacy boundary",
+    "clinical and credentialing boundary"
+  ],
+  "tests": [
+    {
+      "command": "node verify.mjs",
+      "result": "passed",
+      "evidence": "MED-120-AS01 verify passed: 8 items, rationales, retries, mastery, capstone, and metacognition."
+    }
+  ],
+  "pending": [
+    "independent answer-key audit",
+    "learner-facing UI wiring",
+    "keyboard/mobile and screen-reader validation",
+    "complete repository build",
+    "qualified content review where appropriate",
+    "school-only release gate"
+  ],
+  "not_claimed": [
+    "clinical proficiency",
+    "accreditation or licensure eligibility",
+    "student outcomes or activity",
+    "production publication"
+  ],
+  "nextAction": "Independent answer-key and accessibility review before any publish decision."
+}
